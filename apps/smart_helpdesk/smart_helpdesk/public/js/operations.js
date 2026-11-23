@@ -75,106 +75,261 @@
     measurements: [{fieldname:'metric',fieldtype:'Data',label:'Chỉ tiêu',reqd:1,in_list_view:1},
       {fieldname:'value',fieldtype:'Float',label:'Giá trị',in_list_view:1}, {fieldname:'unit',fieldtype:'Data',label:'Đơn vị',reqd:1,in_list_view:1}],
     observations: [{fieldname:'key',fieldtype:'Data',label:'Mã checklist',reqd:1,in_list_view:1},
-      {fieldname:'result',fieldtype:'Select',options:'Passed\nAbnormal\nNot applicable\nNot performed',label:'Kết quả',reqd:1,in_list_view:1},
+      {fieldname:'result',fieldtype:'Select',options:'Passed\nAbnormal\nNot applicable\nNot performed',label:'Kết quả',reqd:1,in_list_view:1,default:'Passed'},
       {fieldname:'value',fieldtype:'Float',label:'Giá trị',in_list_view:1}, {fieldname:'unit',fieldtype:'Data',label:'Đơn vị',in_list_view:1},
       {fieldname:'reason',fieldtype:'Data',label:'Lý do'}],
     findings: [{fieldname:'description',fieldtype:'Data',label:'Bất thường',reqd:1,in_list_view:1},
-      {fieldname:'severity',fieldtype:'Data',label:'Mức ảnh hưởng',reqd:1,in_list_view:1},
+      {fieldname:'severity',fieldtype:'Select',options:'Low\nMedium\nHigh\nUrgent',label:'Mức ảnh hưởng',reqd:1,in_list_view:1,default:'Medium'},
       {fieldname:'service_owner',fieldtype:'Link',options:'User',label:'Người theo tiếp',reqd:1,in_list_view:1},
       {fieldname:'due_at',fieldtype:'Datetime',label:'Hạn xử lý',reqd:1}]
   };
   const cleanRows = (rows, fields) => (rows || []).map(row => Object.fromEntries(fields.map(f => [f.fieldname, row[f.fieldname] ?? null])));
+
   async function submit(command, payload, key, dialog, refresh) {
-    const response = await frappe.call({method:'smart_helpdesk.api.execute',type:'POST',
-      args:{command,payload:JSON.stringify(payload),idempotency_key:key},freeze:true,freeze_message:'Đang ghi nhận nghiệp vụ…'});
-    dialog.hide();
-    if (refresh) refresh();
-    const record = response.message;
-    if (record.doctype && record.name) {
-      frappe.show_alert({message:'Đã ghi nhận: ' + (record.status || record.name),indicator:'green'});
-      frappe.set_route('Form',record.doctype,record.name);
-    } else {
-      // Structured read results are reviewable, with escaped values.
-      frappe.msgprint({title:'Kết quả',message:'<pre style="white-space:pre-wrap">'+frappe.utils.escape_html(JSON.stringify(record,null,2))+'</pre>'});
+    try {
+      const response = await frappe.call({
+        method: 'smart_helpdesk.api.execute',
+        type: 'POST',
+        args: { command, payload: JSON.stringify(payload), idempotency_key: key },
+        freeze: true,
+        freeze_message: 'Đang ghi nhận nghiệp vụ…'
+      });
+      dialog.hide();
+      const record = response.message;
+      if (record && record.doctype && record.name) {
+        frappe.show_alert({
+          message: 'Đã ghi nhận: ' + (labels[command] || command) + ' (' + (record.status || record.name) + ')',
+          indicator: 'green'
+        });
+        if (window.cur_frm && cur_frm.doc && cur_frm.doc.doctype === record.doctype && cur_frm.doc.name === record.name) {
+          cur_frm.reload_doc();
+        } else {
+          frappe.set_route('Form', record.doctype, record.name);
+        }
+      } else {
+        frappe.msgprint({
+          title: 'Kết quả',
+          message: '<pre style="white-space:pre-wrap">' + frappe.utils.escape_html(JSON.stringify(record, null, 2)) + '</pre>'
+        });
+      }
+      if (refresh) refresh();
+    } catch (err) {
+      // Keep dialog open on failure, regenerate idempotency key for retry without data loss
+      dialog.key = crypto.randomUUID();
+      let errDetail = 'Thao tác không thành công';
+      if (err && err.message) {
+        errDetail = err.message;
+      } else if (err && err._server_messages) {
+        try {
+          const msgs = JSON.parse(err._server_messages);
+          errDetail = JSON.parse(msgs[0]).message || msgs[0];
+        } catch(e) {
+          errDetail = err._server_messages;
+        }
+      }
+      frappe.msgprint({
+        title: 'Lỗi ghi nhận nghiệp vụ',
+        indicator: 'red',
+        message: errDetail
+      });
     }
   }
+
   function argumentField(arg, current) {
-    const name=arg.name;
-    let field={fieldname:name,label:fieldLabels[name] || name,reqd:arg.required,default:arg.default};
-    if (links[name]) Object.assign(field,{fieldtype:'Link',options:links[name]});
-    else if (selects[name]) Object.assign(field,{fieldtype:'Select',options:selects[name]});
-    else if (tables[name]) Object.assign(field,{fieldtype:'Table',fields:tables[name],in_place_edit:true,data:[]});
-    else if (['approve','completed','required_for_restoration','auto_revision'].includes(name)) Object.assign(field,{fieldtype:'Check',reqd:0});
-    else if (name.endsWith('_at') || ['as_of','starts_at','ends_at','period_start','period_end'].includes(name)) field.fieldtype='Datetime';
-    else if (['delivery_date','new_due'].includes(name)) field.fieldtype='Date';
-    else if (['hours','billable_hours','rate','labor_cost_rate'].includes(name)) field.fieldtype='Float';
-    else field.fieldtype=['reason','evidence','criteria','outcome','scope_text','response','subject'].includes(name)?'Small Text':'Data';
-    if (name==='needed_at') field.fieldtype='Date';
-    if (current && (links[name]===current.doctype)) field.default=current.name;
-    else if (current && current[name] != null && typeof current[name] !== 'object') field.default=current[name];
+    const name = arg.name;
+    const now = frappe.datetime ? frappe.datetime.now_datetime() : new Date().toISOString().slice(0, 19).replace('T', ' ');
+    let field = { fieldname: name, label: fieldLabels[name] || name, reqd: arg.required, default: arg.default };
+
+    if (links[name]) Object.assign(field, { fieldtype: 'Link', options: links[name] });
+    else if (selects[name]) Object.assign(field, { fieldtype: 'Select', options: selects[name] });
+    else if (tables[name]) Object.assign(field, { fieldtype: 'Table', fields: tables[name], in_place_edit: true, data: [] });
+    else if (['approve', 'completed', 'required_for_restoration', 'auto_revision'].includes(name)) Object.assign(field, { fieldtype: 'Check', reqd: 0 });
+    else if (name.endsWith('_at') || ['as_of', 'starts_at', 'ends_at', 'period_start', 'period_end'].includes(name)) field.fieldtype = 'Datetime';
+    else if (['delivery_date', 'new_due'].includes(name)) field.fieldtype = 'Date';
+    else if (['hours', 'billable_hours', 'rate', 'labor_cost_rate'].includes(name)) field.fieldtype = 'Float';
+    else field.fieldtype = ['reason', 'evidence', 'criteria', 'outcome', 'scope_text', 'response', 'subject'].includes(name) ? 'Small Text' : 'Data';
+
+    if (name === 'needed_at') field.fieldtype = 'Date';
+
+    // Sensible defaults for timestamps and operational fields
+    if (name.endsWith('_at') && !field.default) field.default = now;
+    if (name === 'starts_at' && !field.default) field.default = now;
+    if (name === 'ends_at' && !field.default && frappe.datetime) {
+      field.default = frappe.datetime.add_to_date(now, { hours: 2 });
+    }
+    if (name === 'owner' && !field.default) field.default = frappe.session ? frappe.session.user : '';
+    if (name === 'package_key' && !field.default) field.default = 'MAIN';
+    if (name === 'required_for_restoration') field.default = 1;
+    if (name === 'completed') field.default = 1;
+    if (name === 'auto_revision') field.default = 1;
+    if (name === 'service_type' && !field.default) field.default = 'Repair';
+    if (name === 'priority' && !field.default) field.default = 'Medium';
+    if (name === 'work_kind' && !field.default) field.default = 'Labor';
+    if (name === 'disposition' && !field.default) field.default = 'Repair';
+    if (name === 'currency' && !field.default) field.default = 'VND';
+
+    if (current && (links[name] === current.doctype)) field.default = current.name;
+    else if (current && current[name] != null && typeof current[name] !== 'object') field.default = current[name];
+
     return field;
   }
+
   async function openCommand(current, refresh) {
-    const {message:catalog}=await frappe.call('smart_helpdesk.api.catalog');
-    const relevant=current ? catalog.filter(c=>(actionsByType[current.doctype]||[]).includes(c.command)) : catalog.filter(c=>c.command!=='register');
-    if(!relevant.length) {frappe.msgprint('Không có thao tác phù hợp với vai trò và loại hồ sơ này.');return;}
-    const choose = new frappe.ui.Dialog({title:'Thao tác nghiệp vụ',fields:[{fieldname:'command',label:'Thao tác',fieldtype:'Select',
-      options:relevant.map(c=>({value:c.command,label:labels[c.command]||c.command})),reqd:1}],
-      primary_action_label:'Tiếp tục',primary_action(values){
-        choose.hide(); const selected=catalog.find(c=>c.command===values.command); const key=crypto.randomUUID();
-        const fields=selected.arguments.map(arg=>argumentField(arg,current));
-        if(current && selected.command==='create_work_order') {
-          const kinds={'SHD Incident':'INCIDENT','SHD Request':'SERVICE_REQUEST','SHD PM Occurrence':'PM_OCCURRENCE'};
-          if(kinds[current.doctype]) {
-            fields.find(f=>f.fieldname==='origin_kind').default=current.incident?'INCIDENT':kinds[current.doctype];
-            fields.find(f=>f.fieldname==='origin').default=current.incident || current.name;
+    const {message:catalog} = await frappe.call('smart_helpdesk.api.catalog');
+    const relevant = current ? catalog.filter(c=>(actionsByType[current.doctype]||[]).includes(c.command)) : catalog.filter(c=>c.command!=='register');
+    if(!relevant.length) {
+      frappe.msgprint('Không có thao tác phù hợp với vai trò và loại hồ sơ này.');
+      return;
+    }
+    const choose = new frappe.ui.Dialog({
+      title: 'Thao tác nghiệp vụ',
+      fields: [{
+        fieldname: 'command', label: 'Thao tác', fieldtype: 'Select',
+        options: relevant.map(c=>({value:c.command,label:labels[c.command]||c.command})), reqd: 1
+      }],
+      primary_action_label: 'Tiếp tục',
+      primary_action(values){
+        choose.hide();
+        const selected = catalog.find(c=>c.command===values.command);
+        let key = crypto.randomUUID();
+        const fields = selected.arguments.map(arg=>argumentField(arg,current));
+
+        // Intelligent prefill for create_work_order
+        if (current && selected.command === 'create_work_order') {
+          const kinds = {'SHD Incident':'INCIDENT','SHD Request':'SERVICE_REQUEST','SHD PM Occurrence':'PM_OCCURRENCE'};
+          if (kinds[current.doctype]) {
+            const kindField = fields.find(f=>f.fieldname==='origin_kind');
+            const originField = fields.find(f=>f.fieldname==='origin');
+            if (kindField) kindField.default = current.incident ? 'INCIDENT' : kinds[current.doctype];
+            if (originField) originField.default = current.incident || current.name;
+          }
+          if (current.subject) {
+            const scopeField = fields.find(f=>f.fieldname==='scope_text');
+            if (scopeField && !scopeField.default) scopeField.default = current.subject;
           }
         }
+
+        // Auto prefill generic record_type and name for commands operating on current doc
         if (current && fields.some(f=>f.fieldname==='record_type')) {
-          fields.find(f=>f.fieldname==='record_type').default=current.doctype;
-          fields.find(f=>f.fieldname==='name').default=current.name;
+          fields.find(f=>f.fieldname==='record_type').default = current.doctype;
+          fields.find(f=>f.fieldname==='name').default = current.name;
         }
-        const dialog=new frappe.ui.Dialog({title:labels[selected.command]||selected.command,fields,size:'large',
-          primary_action_label:'Ghi nhận',async primary_action(payload){
-            for(const name of Object.keys(tables)) if(payload[name]) payload[name]=cleanRows(payload[name],tables[name]);
-            for(const name of ['approve','completed','required_for_restoration','auto_revision']) if(name in payload) payload[name]=Boolean(payload[name]);
-            if(selected.command==='finish_visit') payload.evidence={note:payload.evidence};
-            await submit(selected.command,payload,key,dialog,refresh);
-          }});dialog.show();
-      }});choose.show();
+
+        const dialog = new frappe.ui.Dialog({
+          title: labels[selected.command] || selected.command,
+          fields,
+          size: 'large',
+          primary_action_label: 'Ghi nhận',
+          async primary_action(payload){
+            for(const name of Object.keys(tables)) {
+              if(payload[name]) payload[name] = cleanRows(payload[name], tables[name]);
+            }
+            for(const name of ['approve','completed','required_for_restoration','auto_revision']) {
+              if(name in payload) payload[name] = Boolean(payload[name]);
+            }
+            if(selected.command==='finish_visit') {
+              payload.evidence = { note: payload.evidence };
+            }
+            await submit(selected.command, payload, dialog.key || key, dialog, refresh);
+          }
+        });
+
+        // Preload PM checklist template observations when completing a PM occurrence
+        if (current && selected.command === 'complete_pm' && current.plan) {
+          frappe.db.get_value('SHD PM Plan', current.plan, 'checklist').then(r => {
+            if (r && r.message && r.message.checklist) {
+              let cl = r.message.checklist;
+              if (typeof cl === 'string') {
+                try { cl = JSON.parse(cl); } catch(e) {}
+              }
+              if (Array.isArray(cl)) {
+                const obsField = dialog.get_field('observations');
+                if (obsField && (!obsField.df.data || obsField.df.data.length === 0)) {
+                  obsField.df.data = cl.map(item => ({
+                    key: item.key,
+                    unit: item.unit || '',
+                    result: 'Passed',
+                    value: null,
+                    reason: ''
+                  }));
+                  obsField.refresh();
+                }
+              }
+            }
+          });
+        }
+
+        dialog.show();
+      }
+    });
+    choose.show();
   }
+
   async function openMaster(refresh) {
-    const {message:catalog}=await frappe.call('smart_helpdesk.api.master_catalog');
-    const choose=new frappe.ui.Dialog({title:'Tạo hồ sơ nghiệp vụ',fields:[{fieldname:'type',fieldtype:'Select',label:'Loại hồ sơ',
-      options:Object.keys(catalog),reqd:1}],primary_action_label:'Tiếp tục',primary_action(values){
-      choose.hide(); const recordType=values.type; const key=crypto.randomUUID();
-      const fields=catalog[recordType].map(f=>({...f,fieldtype:f.fieldtype==='JSON'?'Code':f.fieldtype,
-        options:f.fieldtype==='JSON'?'JSON':f.options}));
-      const dialog=new frappe.ui.Dialog({title:'Tạo '+recordType,fields,size:'large',primary_action_label:'Lưu hồ sơ',
-        async primary_action(input){
-          const payload={...input};
-          for(const f of catalog[recordType]) if(f.fieldtype==='JSON' && payload[f.fieldname]) payload[f.fieldname]=JSON.parse(payload[f.fieldname]);
-          await submit('register',{record_type:recordType,values:payload},key,dialog,refresh);
-        }});dialog.show();
-    }});choose.show();
+    const {message:catalog} = await frappe.call('smart_helpdesk.api.master_catalog');
+    const choose = new frappe.ui.Dialog({
+      title: 'Tạo hồ sơ nghiệp vụ',
+      fields: [{
+        fieldname: 'type', fieldtype: 'Select', label: 'Loại hồ sơ',
+        options: Object.keys(catalog), reqd: 1
+      }],
+      primary_action_label: 'Tiếp tục',
+      primary_action(values){
+        choose.hide();
+        const recordType = values.type;
+        const key = crypto.randomUUID();
+        const fields = catalog[recordType].map(f=>({
+          ...f,
+          fieldtype: f.fieldtype === 'JSON' ? 'Code' : f.fieldtype,
+          options: f.fieldtype === 'JSON' ? 'JSON' : f.options
+        }));
+        const dialog = new frappe.ui.Dialog({
+          title: 'Tạo ' + recordType,
+          fields,
+          size: 'large',
+          primary_action_label: 'Lưu hồ sơ',
+          async primary_action(input){
+            const payload = { ...input };
+            for(const f of catalog[recordType]) {
+              if(f.fieldtype==='JSON' && payload[f.fieldname]) {
+                payload[f.fieldname] = JSON.parse(payload[f.fieldname]);
+              }
+            }
+            await submit('register', { record_type: recordType, values: payload }, key, dialog, refresh);
+          }
+        });
+        dialog.show();
+      }
+    });
+    choose.show();
   }
-  window.shd_operations={openCommand,openMaster};
-  const names=['Site','Access Grant','Contact Authority','Equipment','Agreement','Entitlement','Request','Incident','Work Source',
+
+  window.shd_operations = { openCommand, openMaster };
+
+  const names = ['Site','Access Grant','Contact Authority','Equipment','Agreement','Entitlement','Request','Incident','Work Source',
     'Work Order','Technician','Visit','Time Log','Acceptance','Wait Interval','PM Plan','PM Occurrence','Finding','Reservation',
     'Material Use','Compatibility','Demand','Estimate','Charge','Knowledge','KPI Snapshot','Event','Command'];
+
   for(const shortName of names){
-    const doctype='SHD '+shortName;
-    frappe.ui.form.on(doctype,{refresh(frm){
-      frm.disable_save();
-      if(frm.is_new()) {frappe.set_route('List',doctype); return;}
-      frm.add_custom_button('Thao tác nghiệp vụ',()=>openCommand(frm.doc,()=>frm.reload_doc()));
-    }});
-    frappe.listview_settings[doctype]={onload(list){
-      const current={doctype};
-      list.set_primary_action=()=>list.page.set_primary_action('Thao tác nghiệp vụ',()=>openCommand(current,()=>list.refresh()));
-      list.make_new_doc=()=>openCommand(current,()=>list.refresh());
-      list.set_primary_action();
-      list.page.add_inner_button('Tạo hồ sơ',()=>openMaster(()=>list.refresh()));
-    }};
+    const doctype = 'SHD ' + shortName;
+    frappe.ui.form.on(doctype, {
+      refresh(frm){
+        frm.disable_save();
+        if(frm.is_new()) {
+          frappe.set_route('List', doctype);
+          return;
+        }
+        frm.add_custom_button('Thao tác nghiệp vụ', () => openCommand(frm.doc, () => frm.reload_doc()));
+      }
+    });
+    frappe.listview_settings[doctype] = {
+      onload(list){
+        const current = { doctype };
+        list.set_primary_action = () => list.page.set_primary_action('Thao tác nghiệp vụ', () => openCommand(current, () => list.refresh()));
+        list.make_new_doc = () => openCommand(current, () => list.refresh());
+        list.set_primary_action();
+        list.page.add_inner_button('Tạo hồ sơ', () => openMaster(() => list.refresh()));
+      }
+    };
   }
 })();
