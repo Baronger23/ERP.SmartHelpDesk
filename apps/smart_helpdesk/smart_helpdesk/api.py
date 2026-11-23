@@ -135,3 +135,10 @@ def master_catalog():
         if frappe.session.user == "Administrator" or user_roles & (permitted_roles | {"AIS Service Manager"}):
             result[name] = [f for f in COMMON[:3] + SCHEMAS[name] if not (name == "SHD Site" and f["fieldname"] == "site")]
     return result
+
+
+@frappe.whitelist()
+def sla_queue(**kwargs):
+    from smart_helpdesk.sla import get_sla_queue
+    return get_sla_queue(**kwargs)
+
