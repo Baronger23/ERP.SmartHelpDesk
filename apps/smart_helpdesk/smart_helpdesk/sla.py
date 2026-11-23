@@ -155,7 +155,9 @@ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=No
                 wait_map[it.request] = it
 
     now = now_datetime()
-    DUE_SOON_THRESHOLD = timedelta(minutes=60)
+    # Configuration threshold from A01 when available (site config / system settings); fallback to 60 mins
+    configured_threshold = frappe.conf.get("shd_due_soon_minutes") or 60
+    DUE_SOON_THRESHOLD = timedelta(minutes=int(configured_threshold))
 
     computed = []
     summary = {

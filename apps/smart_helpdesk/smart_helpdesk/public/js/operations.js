@@ -748,7 +748,8 @@
     if (!doc.restored_at && now > restDue) {
       return ['Quá hạn khôi phục', 'red', ''];
     }
-    const threshold = 60 * 60 * 1000;
+    const configuredThresholdMin = (frappe.boot && frappe.boot.shd_due_soon_minutes) ? Number(frappe.boot.shd_due_soon_minutes) : 60;
+    const threshold = configuredThresholdMin * 60 * 1000;
     if ((!doc.acknowledged_at && (respDue - now) <= threshold) || (!doc.restored_at && (restDue - now) <= threshold)) {
       return ['Sắp đến hạn', 'orange', ''];
     }
