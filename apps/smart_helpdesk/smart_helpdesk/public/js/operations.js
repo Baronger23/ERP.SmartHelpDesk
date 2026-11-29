@@ -1327,7 +1327,839 @@
     loadSchedule();
   }
 
-  window.shd_operations = { openCommand, openMaster, openSlaQueue, openDispatchSchedule };
+  function formatLocalDatetime(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    const hh = String(dateObj.getHours()).padStart(2, '0');
+    const mm = String(dateObj.getMinutes()).padStart(2, '0');
+    const ss = String(dateObj.getSeconds()).padStart(2, '0');
+    return `${y}-${m}-${d} ${hh}:${mm}:${ss}`;
+  }
+
+  function ensureTechWorkspaceStyles() {
+    if (document.getElementById('shd-tech-ws-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'shd-tech-ws-styles';
+    style.textContent = `
+      .shd-tech-ws, .shd-tech-ws * { box-sizing: border-box; }
+      .shd-tech-ws {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #0F172A;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      .shd-tech-grid {
+        display: grid;
+        grid-template-columns: 310px minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+        width: 100%;
+      }
+      .shd-tech-grid > *, .shd-tech-row-2 > *, .shd-tech-row-3 > * {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .shd-tech-ws input, .shd-tech-ws select, .shd-tech-ws textarea {
+        max-width: 100%;
+        min-width: 0;
+      }
+      .shd-tech-ws input[type="text"], .shd-tech-ws input[type="file"], .shd-tech-ws select, .shd-tech-ws textarea {
+        width: 100%;
+      }
+      .shd-tech-ws input[type="checkbox"] {
+        width: auto;
+        flex-shrink: 0;
+      }
+      .shd-tech-ws code {
+        word-break: break-word;
+      }
+      .shd-tech-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 8px;
+        padding: 12px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+        overflow-wrap: anywhere;
+      }
+      .shd-tech-wo-item {
+        padding: 8px 10px;
+        border: 1px solid #E2E8F0;
+        border-radius: 6px;
+        cursor: pointer;
+        background: #FFFFFF;
+        margin-bottom: 6px;
+      }
+      .shd-tech-wo-item.is-selected {
+        border-color: #2563EB;
+        background: #EFF6FF;
+      }
+      .shd-tech-steps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .shd-tech-step {
+        font-size: 11px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        border: 1px solid #CBD5E1;
+        background: #F8FAFC;
+        color: #475569;
+        font-weight: 600;
+      }
+      .shd-tech-step.is-done {
+        background: #ECFDF5;
+        border-color: #A7F3D0;
+        color: #047857;
+      }
+      .shd-tech-step.is-active {
+        background: #DBEAFE;
+        border-color: #93C5FD;
+        color: #1D4ED8;
+      }
+      .shd-tech-row-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .shd-tech-row-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        margin-top: 8px;
+      }
+      @media (max-width: 767px) {
+        .shd-tech-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .shd-tech-row-2, .shd-tech-row-3 {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .shd-tech-ws .btn {
+          width: 100%;
+          min-height: 36px;
+        }
+        .shd-tech-ws .shd-tech-inline-btn {
+          width: auto;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  async function openTechnicianWorkspace(refreshParent, initialWorkOrder) {
+    ensureTechWorkspaceStyles();
+
+    let wsData = null;
+    let selectedWoName = initialWorkOrder || null;
+    let filterStatus = '';
+    let includeCompleted = false;
+    let isLoading = false;
+    let isSubmitting = false;
+    let pendingIntentKey = null;
+    let pendingIntentSig = null;
+    let serverClockDeltaMs = 0;
+
+    function currentServerDatetime() {
+      return formatLocalDatetime(new Date(Date.now() + serverClockDeltaMs));
+    }
+
+    const dialog = new frappe.ui.Dialog({
+      title: 'Tác nghiệp kỹ thuật viên & Bằng chứng hiện trường (M03)',
+      size: 'extra-large',
+      static: true
+    });
+
+    const $wrapper = $(`
+      <div class="shd-tech-ws">
+        <div class="shd-tech-card" style="background: #F8FAFC; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; justify-content: space-between;">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; flex: 1; min-width: 0;">
+            <div style="min-width: 0; flex: 1;">
+              <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Trạng thái Work Order</label>
+              <select class="form-control input-sm tech-filter-status" style="height: 34px; font-size: 12px;">
+                <option value="">Tất cả trạng thái</option>
+                <option value="Assigned">Assigned</option>
+                <option value="In progress">In progress</option>
+                <option value="Technically complete">Technically complete</option>
+                <option value="Customer accepted">Customer accepted</option>
+              </select>
+            </div>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; margin: 0 4px 6px 0; cursor: pointer;">
+              <input type="checkbox" class="tech-include-completed">
+              <span>Hiện cả Closed / Cancelled</span>
+            </label>
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="tech-scope-badge" style="font-size: 11px; color: #475569;"></span>
+            <button type="button" class="btn btn-default btn-sm tech-btn-refresh shd-tech-inline-btn">Làm mới</button>
+          </div>
+        </div>
+
+        <div class="shd-tech-grid">
+          <div class="shd-tech-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span style="font-weight: 600; font-size: 13px;">Công việc được giao</span>
+              <span class="tech-wo-count" style="font-size: 11px; color: #64748B;">0 WO</span>
+            </div>
+            <div class="tech-wo-list" style="max-height: 520px; overflow-y: auto;">
+              <div style="padding: 16px; text-align: center; color: #64748B; font-size: 12px;">Đang tải danh sách công việc...</div>
+            </div>
+          </div>
+
+          <div class="tech-detail-pane" style="display: flex; flex-direction: column; gap: 10px; min-width: 0;">
+            <div class="shd-tech-card" style="text-align: center; color: #64748B; font-size: 13px; padding: 28px 12px;">
+              Chọn một Work Order để bắt đầu hoặc tiếp tục tác nghiệp hiện trường.
+            </div>
+          </div>
+        </div>
+      </div>
+    `);
+
+    dialog.$body.html($wrapper);
+
+    function statusBadgeHtml(status) {
+      const palette = {
+        Planned: 'background: #E0E7FF; color: #3730A3;',
+        Assigned: 'background: #DBEAFE; color: #1D4ED8;',
+        'In progress': 'background: #FEF3C7; color: #B45309;',
+        'Technically complete': 'background: #D1FAE5; color: #047857;',
+        'Customer accepted': 'background: #DCFCE7; color: #166534;',
+        Closed: 'background: #F1F5F9; color: #334155;',
+        Started: 'background: #FEF3C7; color: #B45309;',
+        Completed: 'background: #D1FAE5; color: #047857;',
+        Incomplete: 'background: #FEE2E2; color: #B91C1C;'
+      };
+      return `<span class="badge" style="${palette[status] || 'background: #F1F5F9; color: #334155;'} font-weight: 600;">${frappe.utils.escape_html(status || '')}</span>`;
+    }
+
+    function getIntentKey(command, payload) {
+      const sig = JSON.stringify({ command, payload });
+      if (!pendingIntentKey || pendingIntentSig !== sig) {
+        pendingIntentSig = sig;
+        pendingIntentKey = `b04-${crypto.randomUUID()}`;
+      }
+      return pendingIntentKey;
+    }
+
+    function clearIntentKey() {
+      pendingIntentKey = null;
+      pendingIntentSig = null;
+    }
+
+    async function runTechCommand(command, payload, freezeMsg) {
+      if (isSubmitting) return null;
+      isSubmitting = true;
+      const key = getIntentKey(command, payload);
+      try {
+        const res = await executeCommand(command, payload, key, freezeMsg || 'Đang thực hiện thao tác...');
+        clearIntentKey();
+        frappe.show_alert({
+          message: `Đã ghi nhận: ${labels[command] || command}`,
+          indicator: 'green'
+        });
+        await loadWorkspace(selectedWoName);
+        if (typeof refreshParent === 'function') refreshParent();
+        return res;
+      } catch (err) {
+        frappe.msgprint({
+          title: 'Không thể thực hiện thao tác',
+          indicator: 'red',
+          message: frappe.utils.escape_html(extractServerError(err))
+        });
+        return null;
+      } finally {
+        isSubmitting = false;
+      }
+    }
+
+    function renderWoList() {
+      const wos = (wsData && wsData.work_orders) || [];
+      $wrapper.find('.tech-wo-count').text(`${wos.length} WO`);
+      const scopeText = wsData && wsData.is_pure_technician
+        ? `KTV: ${wsData.actor} (chỉ WO được phân công)`
+        : `Tài khoản: ${(wsData && wsData.actor) || ''}`;
+      $wrapper.find('.tech-scope-badge').text(scopeText);
+
+      const $list = $wrapper.find('.tech-wo-list');
+      if (!wos.length) {
+        $list.html('<div style="padding: 18px 8px; text-align: center; color: #64748B; font-size: 12px;">Không có Work Order phù hợp bộ lọc.</div>');
+        return;
+      }
+
+      const html = wos.map(w => {
+        const selected = w.work_order === selectedWoName ? 'is-selected' : '';
+        const cb = w.callback_context || {};
+        const cbBadge = cb.is_callback
+          ? '<span class="badge" style="background: #FEE2E2; color: #B91C1C;">Callback</span>'
+          : '';
+        const mvBadge = cb.visit_count > 1
+          ? `<span class="badge" style="background: #FEF3C7; color: #92400E;">${cb.visit_count} lượt</span>`
+          : '';
+        return `
+          <div class="shd-tech-wo-item ${selected}" data-wo="${frappe.utils.escape_html(w.work_order)}">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+              <strong style="font-size: 12px; font-family: 'JetBrains Mono', monospace;">${frappe.utils.escape_html(w.work_order)}</strong>
+              <div>${statusBadgeHtml(w.status)} ${cbBadge} ${mvBadge}</div>
+            </div>
+            <div style="font-size: 12px; font-weight: 500; margin-top: 4px;">${frappe.utils.escape_html(w.subject || w.scope || '')}</div>
+            <div style="font-size: 11px; color: #475569; margin-top: 2px;">
+              ${frappe.utils.escape_html(w.customer || '')}${w.site_title ? ' · ' + frappe.utils.escape_html(w.site_title) : ''}
+              ${w.equipment_code ? ' · TB: ' + frappe.utils.escape_html(w.equipment_code) : ''}
+            </div>
+            <div style="font-size: 11px; color: #64748B; margin-top: 2px;">
+              Lịch: ${frappe.utils.escape_html(w.scheduled_start_local || 'Chưa xếp lịch')}${w.scheduled_end_local ? ' → ' + frappe.utils.escape_html(w.scheduled_end_local) : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+      $list.html(html);
+    }
+
+    function renderDetail() {
+      const $pane = $wrapper.find('.tech-detail-pane');
+      const detail = wsData && wsData.detail;
+      if (!detail || !detail.work_order) {
+        $pane.html('<div class="shd-tech-card" style="text-align: center; color: #64748B; font-size: 13px; padding: 28px 12px;">Chọn một Work Order để xem chi tiết và thao tác.</div>');
+        return;
+      }
+
+      const wo = detail.work_order;
+      const wf = detail.workflow_state || {};
+      const visits = detail.visits || [];
+      const reservations = detail.reservations || [];
+      const woAttachments = detail.wo_attachments || [];
+      const allAttachments = [
+        ...woAttachments,
+        ...visits.flatMap(v => v.attachments || [])
+      ];
+      const cb = wo.callback_context || {};
+      const est = detail.estimate_gate || {};
+      const activeVisit = visits.find(v => v.status === 'Started') || null;
+      const loggableVisits = visits.filter(v => v.status === 'Completed' || v.status === 'Incomplete');
+      const nowStr = currentServerDatetime();
+
+      const step1Class = activeVisit || visits.length ? 'is-done' : (wf.can_start_visit ? 'is-active' : '');
+      const step2Class = activeVisit ? 'is-active' : (visits.some(v => v.status === 'Completed') ? 'is-done' : '');
+      const step3Class = visits.some(v => v.status === 'Completed') ? 'is-done' : (activeVisit ? 'is-active' : '');
+      const step4Class = visits.some(v => (v.time_logs || []).length > 0) ? 'is-done' : (wf.can_log_time ? 'is-active' : '');
+      const step5Class = wf.is_technically_complete ? 'is-done' : (wf.can_restore ? 'is-active' : '');
+
+      let estHtml = '';
+      if (est.has_estimate) {
+        const estStatus = est.gate_visible
+          ? `Dự toán ${frappe.utils.escape_html(est.estimate_id || '')}: <strong>${frappe.utils.escape_html(est.status || '')}</strong>${est.is_expired ? ' (Đã hết hạn)' : ''}`
+          : frappe.utils.escape_html(est.note || 'Work Order có dự toán đính kèm.');
+        estHtml = `<div style="font-size: 12px; padding: 6px 8px; border-radius: 6px; background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E;">${estStatus}</div>`;
+      }
+
+      const cbInfo = cb.incident
+        ? `Incident: <strong>${frappe.utils.escape_html(cb.incident)}</strong> · Số lượt Visit: <strong>${cb.visit_count || 0}</strong>${cb.is_callback ? ` · <span style="color:#B91C1C;font-weight:600;">Callback của ${frappe.utils.escape_html(cb.callback_of || '')}</span>` : ' · Không phải Callback'}${cb.visit_count > 1 ? ' · <span style="color:#B45309;">Nhiều lượt xử lý (ảnh hưởng FTFR)</span>' : ''}`
+        : `Nguồn: ${frappe.utils.escape_html(wo.origin_doctype || '')} ${frappe.utils.escape_html(wo.origin_id || '')} · Số lượt Visit: <strong>${cb.visit_count || 0}</strong>`;
+
+      let startCardHtml = '';
+      if (wf.can_start_visit) {
+        startCardHtml = `
+          <div class="shd-tech-card" data-section="start-visit">
+            <div style="font-weight: 600; font-size: 13px; margin-bottom: 8px;">1. Bắt đầu chuyến đi (start_visit)</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end;">
+              <div style="flex: 1; min-width: 0;">
+                <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Thời điểm bắt đầu (YYYY-MM-DD HH:MM:SS)</label>
+                <input type="text" class="form-control input-sm tech-start-at" value="${nowStr}">
+              </div>
+              <button type="button" class="btn btn-primary btn-sm tech-btn-start-visit">Bắt đầu chuyến</button>
+            </div>
+          </div>
+        `;
+      }
+
+      let evidenceCardHtml = '';
+      const targetOpts = [];
+      if (activeVisit) {
+        targetOpts.push(`<option value="SHD Visit::${frappe.utils.escape_html(activeVisit.visit)}">SHD Visit (${frappe.utils.escape_html(activeVisit.visit)} — Đang Started)</option>`);
+      }
+      targetOpts.push(`<option value="SHD Work Order::${frappe.utils.escape_html(wo.work_order)}">SHD Work Order (${frappe.utils.escape_html(wo.work_order)})</option>`);
+
+      const filesHtml = allAttachments.length
+        ? allAttachments.map(f => `
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid #E2E8F0; border-radius: 6px; margin-top: 6px; font-size: 12px; flex-wrap: wrap;">
+              <div style="min-width: 0;">
+                <a href="${frappe.utils.escape_html(f.file_url || '#')}" target="_blank" rel="noopener noreferrer" style="font-weight: 600; color: #1D4ED8; word-break: break-all;">${frappe.utils.escape_html(f.file_name || f.name)}</a>
+                <div style="font-size: 11px; color: #64748B;">${frappe.utils.escape_html(f.attached_to_doctype)}: ${frappe.utils.escape_html(f.attached_to_name)} · ${Number(f.file_size || 0)} bytes · Riêng tư (Private)</div>
+              </div>
+            </div>
+          `).join('')
+        : '<div style="font-size: 12px; color: #64748B; margin-top: 6px;">Chưa có tệp bằng chứng riêng tư nào.</div>';
+
+      evidenceCardHtml = `
+        <div class="shd-tech-card" data-section="evidence">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px;">
+            <span style="font-weight: 600; font-size: 13px;">2. Bằng chứng hiện trường riêng tư (Private File)</span>
+            <span class="badge" style="background: #F1F5F9; color: #334155;">is_private = 1</span>
+          </div>
+          ${wf.can_upload_evidence ? `
+            <div class="shd-tech-row-2" style="margin-bottom: 8px;">
+              <div>
+                <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Đính kèm vào</label>
+                <select class="form-control input-sm tech-file-target">${targetOpts.join('')}</select>
+              </div>
+              <div>
+                <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Chọn tệp (jpg, png, webp, pdf, txt, csv ≤ 10MB)</label>
+                <input type="file" class="form-control input-sm tech-file-input" accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.txt,.csv" style="padding-top: 4px;">
+              </div>
+            </div>
+            <button type="button" class="btn btn-default btn-sm tech-btn-upload-file">Tải tệp bằng chứng riêng tư</button>
+          ` : '<div style="font-size: 12px; color: #64748B;">Upload mở khi Work Order ở trạng thái Assigned / In progress.</div>'}
+          <div class="tech-file-list" style="margin-top: 6px;">${filesHtml}</div>
+        </div>
+      `;
+
+      let materialCardHtml = '';
+      if (detail.inventory_scope_restricted) {
+        materialCardHtml = `
+          <div class="shd-tech-card" data-section="materials">
+            <div style="font-weight: 600; font-size: 13px; margin-bottom: 4px;">3. Vật tư giữ chỗ & Xuất dùng (consume)</div>
+            <div style="font-size: 12px; color: #B45309;">Tài khoản hiện chưa có grant Inventory trên công ty/kho của Work Order này.</div>
+          </div>
+        `;
+      } else {
+        const resRows = reservations.length
+          ? reservations.map(r => `
+              <div style="border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px; margin-top: 6px; font-size: 12px;">
+                <div style="display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap;">
+                  <strong>${frappe.utils.escape_html(r.item_name || r.item)} (${frappe.utils.escape_html(r.item)})</strong>
+                  ${statusBadgeHtml(r.status)}
+                </div>
+                <div style="font-size: 11px; color: #475569; margin-top: 3px;">
+                  Giữ chỗ: <code>${frappe.utils.escape_html(r.reservation)}</code> · Kho: ${frappe.utils.escape_html(r.warehouse)} · Còn lại: <strong>${frappe.utils.escape_html(r.remaining_qty)}</strong> / ${frappe.utils.escape_html(r.quantity)} ${frappe.utils.escape_html(r.uom || '')}
+                  ${r.expires_at_local ? ' · Hết hạn: ' + frappe.utils.escape_html(r.expires_at_local) : ''}
+                  ${r.is_expired ? ' <span style="color:#DC2626;font-weight:600;">(Đã hết hạn)</span>' : ''}
+                </div>
+                ${r.can_consume ? `
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center;">
+                    <input type="number" step="0.01" min="0.01" max="${frappe.utils.escape_html(r.remaining_qty)}" class="form-control input-sm tech-consume-qty" data-res="${frappe.utils.escape_html(r.reservation)}" value="${frappe.utils.escape_html(r.remaining_qty)}" style="width: 110px;">
+                    <button type="button" class="btn btn-primary btn-xs tech-btn-consume" data-res="${frappe.utils.escape_html(r.reservation)}">Xuất dùng vật tư (consume)</button>
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')
+          : '<div style="font-size: 12px; color: #64748B;">Work Order này chưa có dòng giữ chỗ vật tư.</div>';
+
+        materialCardHtml = `
+          <div class="shd-tech-card" data-section="materials">
+            <div style="font-weight: 600; font-size: 13px; margin-bottom: 4px;">3. Vật tư giữ chỗ & Xuất dùng (consume)</div>
+            <div style="font-size: 11px; color: #475569; margin-bottom: 6px;">
+              Lưu ý: Chỉ KTV đang có Visit <strong>Started</strong> mới gọi được <code>consume</code> (tạo Stock Entry Material Issue). Để nhả giữ chỗ (<code>release_reservation</code>) hoặc chuyển kho, liên hệ Thủ kho / Điều phối.
+            </div>
+            ${resRows}
+          </div>
+        `;
+      }
+
+      let finishCardHtml = '';
+      if (wf.can_finish_visit && activeVisit) {
+        finishCardHtml = `
+          <div class="shd-tech-card" data-section="finish-visit">
+            <div style="font-weight: 600; font-size: 13px; margin-bottom: 8px;">4. Kết thúc chuyến đi hiện tại (${frappe.utils.escape_html(activeVisit.visit)})</div>
+            <div class="shd-tech-row-2">
+              <div>
+                <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Kết quả thực hiện (outcome)</label>
+                <input type="text" class="form-control input-sm tech-finish-outcome" placeholder="vd: Đã thay van áp suất, chạy thử ổn">
+              </div>
+              <div>
+                <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Thời điểm kết thúc (occurred_at)</label>
+                <input type="text" class="form-control input-sm tech-finish-at" value="${nowStr}">
+              </div>
+            </div>
+            <div style="margin-top: 8px;">
+              <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Ghi chú bằng chứng hiện trường</label>
+              <textarea rows="2" class="form-control input-sm tech-finish-notes" placeholder="Mô tả tình trạng thiết bị, kiểm tra an toàn..."></textarea>
+            </div>
+            <div style="margin-top: 8px;">
+              <label style="font-size: 12px; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" class="tech-finish-completed" checked>
+                <span>Hoàn thành chuyến này (Completed). Bỏ chọn nếu chưa xong và cần chuyến kế tiếp (Incomplete).</span>
+              </label>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm tech-btn-finish-visit" data-visit="${frappe.utils.escape_html(activeVisit.visit)}" style="margin-top: 8px;">Kết thúc chuyến (finish_visit)</button>
+          </div>
+        `;
+      }
+
+      let logTimeCardHtml = '';
+      if (wf.can_log_time && loggableVisits.length) {
+        const vOpts = loggableVisits.map(v => {
+          const rem = v.remaining_loggable_hours !== null && v.remaining_loggable_hours !== undefined ? v.remaining_loggable_hours : '';
+          return `<option value="${frappe.utils.escape_html(v.visit)}" data-rem="${rem}">${frappe.utils.escape_html(v.visit)} (${v.status}, tối đa còn ${rem === '' ? '?' : rem} giờ)</option>`;
+        }).join('');
+        const firstRem = loggableVisits[0].remaining_loggable_hours;
+        const defaultHrs = firstRem && firstRem > 0 ? Math.min(1, firstRem) : 0.25;
+        logTimeCardHtml = `
+          <div class="shd-tech-card" data-section="log-time">
+            <div style="font-weight: 600; font-size: 13px; margin-bottom: 8px;">5. Ghi nhận giờ công (log_time)</div>
+            <div class="shd-tech-row-2">
+              <div>
+                <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Chuyến đi</label>
+                <select class="form-control input-sm tech-log-visit">${vOpts}</select>
+              </div>
+              <div>
+                <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Loại công việc</label>
+                <select class="form-control input-sm tech-log-kind">
+                  <option value="Labor">Labor (Thi công/Sửa chữa)</option>
+                  <option value="Travel">Travel (Di chuyển)</option>
+                  <option value="Waiting">Waiting (Chờ hiện trường)</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Số giờ thực tế (hours)</label>
+                <input type="number" step="any" min="0.0001" class="form-control input-sm tech-log-hours" value="${defaultHrs}">
+              </div>
+              <div>
+                <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Số giờ tính phí (billable_hours)</label>
+                <input type="number" step="any" min="0" class="form-control input-sm tech-log-billable" value="${defaultHrs}">
+              </div>
+            </div>
+            <button type="button" class="btn btn-default btn-sm tech-btn-log-time" style="margin-top: 8px;">Ghi nhận giờ công (log_time)</button>
+          </div>
+        `;
+      }
+
+      let restoreCardHtml = '';
+      if (wf.can_restore) {
+        restoreCardHtml = `
+          <div class="shd-tech-card" data-section="restore" style="border-color: #A7F3D0; background: #F0FDF4;">
+            <div style="font-weight: 600; font-size: 13px; color: #065F46; margin-bottom: 4px;">6. Xác nhận hoàn tất kỹ thuật / Khôi phục vận hành (restore)</div>
+            <div style="font-size: 11px; color: #047857; margin-bottom: 8px;">
+              Thao tác này đưa Work Order sang <strong>Technically complete</strong> (tách biệt với bước Khách hàng nghiệm thu <code>accept_work</code> và Đóng ca <code>close_request</code>).
+            </div>
+            <div class="shd-tech-row-2">
+              <div>
+                <label style="font-size: 11px; color: #065F46; display: block; margin-bottom: 2px;">Tiêu chí khôi phục (criteria)</label>
+                <input type="text" class="form-control input-sm tech-restore-criteria" value="Thiết bị hoạt động bình thường sau sửa chữa">
+              </div>
+              <div>
+                <label style="font-size: 11px; color: #065F46; display: block; margin-bottom: 2px;">Thời điểm khôi phục (occurred_at)</label>
+                <input type="text" class="form-control input-sm tech-restore-at" value="${nowStr}">
+              </div>
+            </div>
+            <div class="shd-tech-row-3">
+              <div>
+                <label style="font-size: 11px; color: #065F46; display: block; margin-bottom: 2px;">Thông số đo</label>
+                <input type="text" class="form-control input-sm tech-restore-metric" value="operating_pressure">
+              </div>
+              <div>
+                <label style="font-size: 11px; color: #065F46; display: block; margin-bottom: 2px;">Giá trị</label>
+                <input type="text" class="form-control input-sm tech-restore-value" value="8.0">
+              </div>
+              <div>
+                <label style="font-size: 11px; color: #065F46; display: block; margin-bottom: 2px;">Đơn vị</label>
+                <input type="text" class="form-control input-sm tech-restore-unit" value="bar">
+              </div>
+            </div>
+            <button type="button" class="btn btn-success btn-sm tech-btn-restore" style="margin-top: 8px;">Xác nhận hoàn tất kỹ thuật (restore)</button>
+          </div>
+        `;
+      } else if (wf.awaiting_customer_acceptance) {
+        restoreCardHtml = `
+          <div class="shd-tech-card" style="border-color: #93C5FD; background: #EFF6FF;">
+            <div style="font-weight: 600; font-size: 13px; color: #1E40AF;">Đã hoàn tất kỹ thuật (Technically complete)</div>
+            <div style="font-size: 12px; color: #1D4ED8; margin-top: 4px;">
+              Đang chờ Khách hàng hoặc Điều phối có thẩm quyền xác nhận nghiệm thu (<code>accept_work</code>). Kỹ thuật viên không tự nghiệm thu thay khách hàng.
+            </div>
+          </div>
+        `;
+      } else if (wf.is_customer_accepted) {
+        restoreCardHtml = `
+          <div class="shd-tech-card" style="border-color: #A7F3D0; background: #ECFDF5;">
+            <div style="font-weight: 600; font-size: 13px; color: #065F46;">Khách hàng đã nghiệm thu (${frappe.utils.escape_html(wo.status)})</div>
+            <div style="font-size: 12px; color: #047857; margin-top: 4px;">
+              Khôi phục lúc: ${frappe.utils.escape_html(wo.restored_at || '-')} · Nghiệm thu lúc: ${frappe.utils.escape_html(wo.accepted_at || '-')}
+            </div>
+          </div>
+        `;
+      }
+
+      const visitsHtml = visits.length
+        ? visits.map(v => {
+            const logsTxt = (v.time_logs || []).map(l => `${l.work_kind}: ${l.hours}h (billable ${l.billable_hours}h)`).join('; ');
+            const matTxt = (v.material_uses || []).map(m => `${m.item} × ${m.quantity} (${m.warehouse})`).join('; ');
+            return `
+              <div style="border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px; margin-top: 6px; font-size: 12px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+                  <strong>Lượt #${v.sequence}: ${frappe.utils.escape_html(v.visit)}</strong>
+                  ${statusBadgeHtml(v.status)}
+                </div>
+                <div style="font-size: 11px; color: #475569; margin-top: 3px;">
+                  Bắt đầu: ${frappe.utils.escape_html(v.started_at_local || '-')} · Kết thúc: ${frappe.utils.escape_html(v.ended_at_local || 'Đang mở')}
+                  ${v.duration_hours !== null && v.duration_hours !== undefined ? ` · Thời lượng: ${v.duration_hours}h` : ''}
+                </div>
+                ${v.outcome ? `<div style="font-size: 12px; margin-top: 4px;">Kết quả: ${frappe.utils.escape_html(v.outcome)}</div>` : ''}
+                ${logsTxt ? `<div style="font-size: 11px; color: #0369A1; margin-top: 3px;">Giờ công: ${frappe.utils.escape_html(logsTxt)}</div>` : ''}
+                ${matTxt ? `<div style="font-size: 11px; color: #047857; margin-top: 3px;">Vật tư đã dùng: ${frappe.utils.escape_html(matTxt)}</div>` : ''}
+              </div>
+            `;
+          }).join('')
+        : '<div style="font-size: 12px; color: #64748B;">Chưa có chuyến đi nào được mở cho Work Order này.</div>';
+
+      $pane.html(`
+        <div class="shd-tech-card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+            <div>
+              <div style="font-size: 15px; font-weight: 700;">${frappe.utils.escape_html(wo.work_order)} · ${frappe.utils.escape_html(wo.subject || wo.scope || '')}</div>
+              <div style="font-size: 12px; color: #475569; margin-top: 2px;">
+                Khách hàng: <strong>${frappe.utils.escape_html(wo.customer || '')}</strong> · Site: ${frappe.utils.escape_html(wo.site_title || wo.site || '')}
+                ${wo.equipment_code ? ` · Thiết bị: ${frappe.utils.escape_html(wo.equipment_code)} (${frappe.utils.escape_html(wo.equipment_model || '')})` : ''}
+              </div>
+              <div style="font-size: 11px; color: #64748B; margin-top: 2px;">
+                KTV: ${frappe.utils.escape_html(wo.technician || 'Chưa gán')} · Hạn phản hồi: ${frappe.utils.escape_html(wo.response_due || '-')} · Hạn khôi phục: ${frappe.utils.escape_html(wo.restoration_due || '-')}
+              </div>
+            </div>
+            <div>${statusBadgeHtml(wo.status)}</div>
+          </div>
+
+          <div style="margin-top: 8px; font-size: 12px; padding: 6px 8px; border-radius: 6px; background: #F8FAFC; border: 1px solid #E2E8F0;">
+            ${cbInfo}
+          </div>
+          ${estHtml ? `<div style="margin-top: 6px;">${estHtml}</div>` : ''}
+
+          <div class="shd-tech-steps" style="margin-top: 10px;">
+            <span class="shd-tech-step ${step1Class}">1. Bắt đầu chuyến</span>
+            <span class="shd-tech-step ${step2Class}">2. Vật tư & Bằng chứng</span>
+            <span class="shd-tech-step ${step3Class}">3. Kết thúc chuyến</span>
+            <span class="shd-tech-step ${step4Class}">4. Ghi giờ công</span>
+            <span class="shd-tech-step ${step5Class}">5. Hoàn tất kỹ thuật</span>
+          </div>
+        </div>
+
+        ${startCardHtml}
+        ${evidenceCardHtml}
+        ${materialCardHtml}
+        ${finishCardHtml}
+        ${logTimeCardHtml}
+        ${restoreCardHtml}
+
+        <div class="shd-tech-card" data-section="visit-history">
+          <div style="font-weight: 600; font-size: 13px; margin-bottom: 4px;">Lịch sử Visit & Nhật ký tác nghiệp</div>
+          ${visitsHtml}
+        </div>
+      `);
+    }
+
+    async function loadWorkspace(preferredWo) {
+      if (isLoading) return;
+      isLoading = true;
+      try {
+        const res = await frappe.call({
+          method: 'smart_helpdesk.service_queries.get_technician_workspace',
+          type: 'POST',
+          args: {
+            work_order_id: preferredWo || '',
+            status: filterStatus || '',
+            include_completed: includeCompleted ? 1 : 0
+          }
+        });
+        wsData = (res && res.message && res.message.data) || {};
+        if (wsData.server_now_local) {
+          const srvMs = new Date(String(wsData.server_now_local).replace(' ', 'T')).getTime();
+          if (Number.isFinite(srvMs)) {
+            serverClockDeltaMs = srvMs - Date.now();
+          }
+        }
+        selectedWoName = wsData.selected_work_order || ((wsData.work_orders || [])[0] && wsData.work_orders[0].work_order) || null;
+        renderWoList();
+        renderDetail();
+      } catch (err) {
+        $wrapper.find('.tech-detail-pane').html(`
+          <div class="shd-tech-card" style="border-color: #FECACA; background: #FEF2F2; color: #991B1B; font-size: 12px;">
+            Không thể tải không gian tác nghiệp KTV: ${frappe.utils.escape_html(extractServerError(err))}
+          </div>
+        `);
+      } finally {
+        isLoading = false;
+      }
+    }
+
+    $wrapper.on('change', '.tech-filter-status', function() {
+      filterStatus = $(this).val();
+      loadWorkspace(null);
+    });
+
+    $wrapper.on('change', '.tech-include-completed', function() {
+      includeCompleted = $(this).is(':checked');
+      loadWorkspace(null);
+    });
+
+    $wrapper.on('click', '.tech-btn-refresh', () => loadWorkspace(selectedWoName));
+
+    $wrapper.on('click', '.shd-tech-wo-item', function() {
+      const woId = $(this).attr('data-wo');
+      if (woId) {
+        selectedWoName = woId;
+        loadWorkspace(woId);
+      }
+    });
+
+    $wrapper.on('click', '.tech-btn-start-visit', async function() {
+      if (!selectedWoName) return;
+      const occurredAt = ($wrapper.find('.tech-start-at').val() || '').trim() || currentServerDatetime();
+      await runTechCommand('start_visit', {
+        work_order_id: selectedWoName,
+        occurred_at: occurredAt
+      }, 'Đang mở chuyến đi...');
+    });
+
+    $wrapper.on('click', '.tech-btn-upload-file', async function() {
+      if (isSubmitting) return;
+      const targetVal = ($wrapper.find('.tech-file-target').val() || '').split('::');
+      const doctype = targetVal[0];
+      const docname = targetVal[1];
+      const inputEl = $wrapper.find('.tech-file-input').get(0);
+      const fileObj = inputEl && inputEl.files && inputEl.files[0];
+      if (!doctype || !docname) {
+        frappe.msgprint('Chưa xác định hồ sơ đính kèm.');
+        return;
+      }
+      if (!fileObj) {
+        frappe.msgprint('Vui lòng chọn tệp bằng chứng để tải lên.');
+        return;
+      }
+
+      isSubmitting = true;
+      const $btn = $(this);
+      $btn.prop('disabled', true).text('Đang tải tệp...');
+      try {
+        const fd = new FormData();
+        fd.append('attached_to_doctype', doctype);
+        fd.append('attached_to_name', docname);
+        fd.append('is_private', '1');
+        fd.append('file', fileObj);
+
+        const resp = await fetch('/api/method/smart_helpdesk.service_queries.upload_evidence', {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'X-Frappe-CSRF-Token': frappe.csrf_token || ''
+          },
+          body: fd
+        });
+        const body = await resp.json().catch(() => ({}));
+        if (!resp.ok || body.exc) {
+          throw new Error(extractServerError(body));
+        }
+        frappe.show_alert({ message: 'Đã tải lên tệp bằng chứng riêng tư', indicator: 'green' });
+        await loadWorkspace(selectedWoName);
+      } catch (err) {
+        frappe.msgprint({
+          title: 'Lỗi tải bằng chứng',
+          indicator: 'red',
+          message: frappe.utils.escape_html(extractServerError(err))
+        });
+      } finally {
+        isSubmitting = false;
+        $btn.prop('disabled', false).text('Tải tệp bằng chứng riêng tư');
+      }
+    });
+
+    $wrapper.on('click', '.tech-btn-consume', async function() {
+      const resId = $(this).attr('data-res');
+      const activeVisitId = wsData && wsData.detail && wsData.detail.workflow_state && wsData.detail.workflow_state.active_visit_id;
+      if (!resId || !activeVisitId) return;
+      const qtyStr = ($wrapper.find(`.tech-consume-qty[data-res="${resId}"]`).val() || '').trim();
+      const qty = Number(qtyStr);
+      if (!qty || qty <= 0) {
+        frappe.msgprint('Số lượng xuất dùng phải lớn hơn 0.');
+        return;
+      }
+      await runTechCommand('consume', {
+        reservation: resId,
+        visit: activeVisitId,
+        quantity: qty
+      }, 'Đang xuất dùng vật tư...');
+    });
+
+    $wrapper.on('click', '.tech-btn-finish-visit', async function() {
+      const visitId = $(this).attr('data-visit');
+      if (!visitId) return;
+      const outcome = ($wrapper.find('.tech-finish-outcome').val() || '').trim();
+      const notes = ($wrapper.find('.tech-finish-notes').val() || '').trim();
+      const occurredAt = ($wrapper.find('.tech-finish-at').val() || '').trim() || currentServerDatetime();
+      const completed = $wrapper.find('.tech-finish-completed').is(':checked');
+      if (!outcome) {
+        frappe.msgprint('Vui lòng nhập kết quả thực hiện (outcome).');
+        return;
+      }
+      const evidencePayload = {
+        notes: notes || outcome,
+        checklist_completed: completed,
+        uploaded_files: ((wsData && wsData.detail && wsData.detail.wo_attachments) || []).length
+          + (((wsData && wsData.detail && wsData.detail.visits) || []).find(v => v.visit === visitId)?.attachments || []).length
+      };
+      await runTechCommand('finish_visit', {
+        visit: visitId,
+        outcome,
+        evidence: evidencePayload,
+        occurred_at: occurredAt,
+        completed
+      }, 'Đang kết thúc chuyến đi...');
+    });
+
+    $wrapper.on('change', '.tech-log-visit', function() {
+      const rem = Number($(this).find(':selected').attr('data-rem'));
+      if (rem > 0) {
+        const val = Math.min(1, rem);
+        $wrapper.find('.tech-log-hours').val(val);
+        $wrapper.find('.tech-log-billable').val(val);
+      }
+    });
+
+    $wrapper.on('click', '.tech-btn-log-time', async function() {
+      const visitId = $wrapper.find('.tech-log-visit').val();
+      const workKind = $wrapper.find('.tech-log-kind').val();
+      const hours = Number($wrapper.find('.tech-log-hours').val());
+      const billableHours = Number($wrapper.find('.tech-log-billable').val());
+      if (!visitId || !hours || hours <= 0) {
+        frappe.msgprint('Vui lòng chọn chuyến đi và nhập số giờ > 0.');
+        return;
+      }
+      await runTechCommand('log_time', {
+        visit: visitId,
+        hours,
+        billable_hours: Number.isFinite(billableHours) ? billableHours : 0,
+        work_kind: workKind
+      }, 'Đang ghi nhận giờ công...');
+    });
+
+    $wrapper.on('click', '.tech-btn-restore', async function() {
+      if (!selectedWoName) return;
+      const criteria = ($wrapper.find('.tech-restore-criteria').val() || '').trim();
+      const occurredAt = ($wrapper.find('.tech-restore-at').val() || '').trim() || currentServerDatetime();
+      const metric = ($wrapper.find('.tech-restore-metric').val() || '').trim();
+      const value = ($wrapper.find('.tech-restore-value').val() || '').trim();
+      const unit = ($wrapper.find('.tech-restore-unit').val() || '').trim();
+      if (!criteria || !metric || !value) {
+        frappe.msgprint('Vui lòng nhập đầy đủ tiêu chí và thông số đo kiểm trước khi xác nhận hoàn tất kỹ thuật.');
+        return;
+      }
+      await runTechCommand('restore', {
+        work_order_id: selectedWoName,
+        criteria,
+        measurements: [{ metric, value, unit }],
+        occurred_at: occurredAt
+      }, 'Đang ghi nhận hoàn tất kỹ thuật...');
+    });
+
+    dialog.show();
+    loadWorkspace(selectedWoName);
+  }
+
+  window.shd_operations = { openCommand, openMaster, openSlaQueue, openDispatchSchedule, openTechnicianWorkspace };
 
   const names = ['Site','Access Grant','Contact Authority','Equipment','Agreement','Entitlement','Request','Incident','Work Source',
     'Work Order','Technician','Visit','Time Log','Acceptance','Wait Interval','PM Plan','PM Occurrence','Finding','Reservation',
@@ -1349,6 +2181,9 @@
         if (doctype === 'SHD Work Order' || doctype === 'SHD Technician') {
           frm.add_custom_button('Lịch điều phối', () => openDispatchSchedule(() => frm.reload_doc(), doctype === 'SHD Work Order' ? frm.doc.name : null));
         }
+        if (doctype === 'SHD Work Order' || doctype === 'SHD Visit' || doctype === 'SHD Time Log') {
+          frm.add_custom_button('Tác nghiệp KTV', () => openTechnicianWorkspace(() => frm.reload_doc(), doctype === 'SHD Work Order' ? frm.doc.name : frm.doc.work_order || null));
+        }
       }
     });
     frappe.listview_settings[doctype] = {
@@ -1363,6 +2198,9 @@
         }
         if (doctype === 'SHD Work Order' || doctype === 'SHD Technician' || doctype === 'SHD Request') {
           list.page.add_inner_button('Lịch điều phối', () => openDispatchSchedule(() => list.refresh()));
+        }
+        if (doctype === 'SHD Work Order' || doctype === 'SHD Visit' || doctype === 'SHD Time Log') {
+          list.page.add_inner_button('Tác nghiệp KTV', () => openTechnicianWorkspace(() => list.refresh()));
         }
       }
     };

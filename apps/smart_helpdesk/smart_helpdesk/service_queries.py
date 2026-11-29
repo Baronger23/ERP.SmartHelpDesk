@@ -1,11 +1,14 @@
-"""Contract IC-06 & B03 permission-aware service read queries (owned by Member 2: M02/M03/M04/M08)."""
+"""Contract IC-06, B03 & B04 permission-aware service read/evidence APIs (Member 2: M02/M03/M04/M08)."""
+import base64
+import binascii
 from datetime import UTC, datetime, time, timedelta
 from decimal import Decimal
 import json
+import os
 from zoneinfo import ZoneInfo
 
 import frappe
-from frappe.utils import get_datetime, getdate, now_datetime
+from frappe.utils import cint, get_datetime, getdate, now_datetime
 
 from smart_helpdesk.core import data, read
 from smart_helpdesk.security import grants, permits, roles
@@ -21,6 +24,8 @@ VALID_KINDS = ("REQUEST", "PM", "FINDING")
 ATTENTION_ORDER = {"OVERDUE": 0, "DUE_SOON": 1, "MISSING_DATA": 2, "WAITING": 3}
 SCHEDULE_ROLES = {"AIS Dispatcher", "AIS Service Manager", "AIS Field Technician"}
 WO_ASSIGNABLE_STATUSES = ("Planned", "Assigned")
+ALLOWED_EVIDENCE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".pdf", ".txt", ".csv"}
+MAX_EVIDENCE_BYTES = 10 * 1024 * 1024
 
 
 def _parse_kinds(kinds):
@@ -857,5 +862,510 @@ def check_dispatch_candidates(work_order_id, starts_at, ends_at, required_skill=
             "wo_assignable": wo_assignable,
             "material_readiness": readiness,
             "candidates": candidates,
+        },
+    }
+
+
+def _batch_callback_and_visit_counts(work_orders, wo_context):
+    """Resolve read-only callback and FTFR visit count context per Work Order."""
+    if not work_orders:
+        return {}
+    inc_ids = list({
+        wo_context[w.name]["origin_id"]
+        for w in work_orders
+        if wo_context.get(w.name, {}).get("origin_kind") == "INCIDENT" and wo_context[w.name].get("origin_id")
+    })
+    incidents = {}
+    if inc_ids:
+        for inc in frappe.qb.get_query(
+            "SHD Incident",
+            fields=["name", "callback_of", "callback_classification", "callback_window_hours", "restored_at", "detected_at"],
+            filters=[["name", "in", inc_ids]],
+            ignore_permissions=False,
+        ).run(as_dict=True):
+            incidents[inc.name] = inc
+
+    wo_names = [w.name for w in work_orders]
+    visit_counts = {}
+    if wo_names:
+        for v in frappe.qb.get_query(
+            "SHD Visit",
+            fields=["name", "work_order"],
+            filters=[["work_order", "in", wo_names]],
+            ignore_permissions=False,
+        ).run(as_dict=True):
+            visit_counts[v.work_order] = visit_counts.get(v.work_order, 0) + 1
+
+    out = {}
+    for w in work_orders:
+        info = wo_context.get(w.name, {})
+        inc = incidents.get(info.get("origin_id")) if info.get("origin_kind") == "INCIDENT" else None
+        v_count = visit_counts.get(w.name, 0)
+        cb_class = inc.callback_classification if inc else None
+        out[w.name] = {
+            "incident": inc.name if inc else None,
+            "callback_of": inc.callback_of if inc else None,
+            "callback_classification": cb_class,
+            "callback_window_hours": float(inc.callback_window_hours) if inc and inc.callback_window_hours else None,
+            "is_callback": cb_class == "Callback",
+            "visit_count": v_count,
+            "multi_visit": v_count > 1,
+        }
+    return out
+
+
+def _estimate_gate_summary(wo, tz_name):
+    """Expose only approval gate status without leaking financial rates/amounts to technicians (D06)."""
+    if not wo.estimate:
+        return {"has_estimate": False}
+    can_read_fin = permits(frappe._dict(
+        doctype="SHD Estimate", company=wo.company, customer=wo.customer, site=wo.site, work_order=wo.name
+    ), "read")
+    if not can_read_fin:
+        return {
+            "has_estimate": True,
+            "gate_visible": False,
+            "status": None,
+            "note": "Work order có dự toán đính kèm; hệ thống kiểm tra duyệt tự động khi thực hiện.",
+        }
+    est = frappe.db.get_value("SHD Estimate", wo.estimate, ["name", "status", "expires_at"], as_dict=True)
+    if not est:
+        return {"has_estimate": True, "gate_visible": False, "status": None}
+    expired = bool(est.expires_at and get_datetime(est.expires_at) <= now_datetime())
+    return {
+        "has_estimate": True,
+        "gate_visible": True,
+        "estimate_id": est.name,
+        "status": est.status,
+        "expires_at": iso_timestamp(est.expires_at, tz_name),
+        "is_expired": expired,
+        "approved_ready": est.status == "Approved" and not expired,
+    }
+
+
+def _fetch_wo_attachments(wo_name, visit_names, tz_name):
+    """Fetch private File attachments linked to authorized Work Order or its Visits."""
+    filters = [
+        ["is_private", "=", 1],
+        ["attached_to_doctype", "in", ["SHD Work Order", "SHD Visit"]],
+        ["attached_to_name", "in", [wo_name, *visit_names]],
+    ]
+    rows = frappe.get_all(
+        "File",
+        fields=["name", "file_name", "file_url", "file_size", "is_private", "attached_to_doctype", "attached_to_name", "creation"],
+        filters=filters,
+        order_by="creation desc, name asc",
+    )
+    out = []
+    for f in rows:
+        if (f.attached_to_doctype == "SHD Work Order" and f.attached_to_name != wo_name) or (
+            f.attached_to_doctype == "SHD Visit" and f.attached_to_name not in visit_names
+        ):
+            continue
+        out.append({
+            "name": f.name,
+            "file_name": f.file_name,
+            "file_url": f.file_url,
+            "file_size": int(f.file_size or 0),
+            "is_private": bool(f.is_private),
+            "attached_to_doctype": f.attached_to_doctype,
+            "attached_to_name": f.attached_to_name,
+            "created_at": iso_timestamp(f.creation, tz_name),
+        })
+    return out
+
+
+def _build_wo_execution_detail(wo, wo_card, user, user_roles, tz_name):
+    """Build detailed Visit, Time Log, Material Reservation/Use, File Evidence and Workflow state for a WO."""
+    visits_raw = frappe.qb.get_query(
+        "SHD Visit",
+        fields=["name", "revision", "status", "work_order", "technician", "started_at", "ended_at", "outcome", "evidence"],
+        filters=[["work_order", "=", wo.name]],
+        order_by="started_at asc, name asc",
+        ignore_permissions=False,
+    ).run(as_dict=True)
+    visit_names = [v.name for v in visits_raw]
+
+    logs_by_visit = {}
+    if visit_names:
+        # Never select cost_rate so technician views never touch internal labor valuation.
+        for row in frappe.qb.get_query(
+            "SHD Time Log",
+            fields=["name", "revision", "visit", "work_order", "technician", "hours", "billable_hours", "work_kind", "status"],
+            filters=[["visit", "in", visit_names]],
+            order_by="creation asc, name asc",
+            ignore_permissions=False,
+        ).run(as_dict=True):
+            logs_by_visit.setdefault(row.visit, []).append({
+                "source": source_ref("SHD Time Log", row.name, row.revision),
+                "name": row.name,
+                "hours": float(row.hours or 0),
+                "billable_hours": float(row.billable_hours or 0),
+                "work_kind": row.work_kind,
+                "status": row.status,
+            })
+
+    # Inventory visibility check (Reservations & Material Uses without unit_cost)
+    has_inv_read = any(
+        g.company == wo.company
+        and g.resource_type in ("All", "Inventory")
+        and (not g.valid_until or get_datetime(g.valid_until) > now_datetime())
+        and "read" in {a.strip() for a in (g.actions or "").split(",")}
+        for g in grants(user)
+    ) if user != "Administrator" else True
+
+    uses_by_visit = {}
+    reservations = []
+    if has_inv_read:
+        if visit_names:
+            for row in frappe.qb.get_query(
+                "SHD Material Use",
+                fields=["name", "revision", "visit", "work_order", "reservation", "item", "warehouse", "quantity", "stock_entry", "status"],
+                filters=[["visit", "in", visit_names]],
+                order_by="creation asc, name asc",
+                ignore_permissions=False,
+            ).run(as_dict=True):
+                uses_by_visit.setdefault(row.visit, []).append({
+                    "source": source_ref("SHD Material Use", row.name, row.revision),
+                    "name": row.name,
+                    "reservation": row.reservation,
+                    "item": row.item,
+                    "warehouse": row.warehouse,
+                    "quantity": str(Decimal(str(row.quantity or 0))),
+                    "stock_entry": row.stock_entry,
+                    "status": row.status,
+                })
+
+        res_rows = frappe.qb.get_query(
+            "SHD Reservation",
+            fields=["name", "revision", "work_order", "item", "warehouse", "quantity", "remaining_qty", "expires_at", "status"],
+            filters=[["work_order", "=", wo.name]],
+            order_by="creation asc, name asc",
+            ignore_permissions=False,
+        ).run(as_dict=True)
+        item_codes = list({r.item for r in res_rows if r.item})
+        item_meta = {}
+        if item_codes:
+            for it in frappe.get_all("Item", filters={"name": ["in", item_codes]}, fields=["name", "item_name", "stock_uom"]):
+                item_meta[it.name] = it
+        now = now_datetime()
+        active_visit = next((v for v in visits_raw if v.status == "Started"), None)
+        can_consume_role = (user == "Administrator" or bool(user_roles & {"AIS Field Technician", "AIS Warehouse Keeper", "AIS Service Manager"}))
+        for r in res_rows:
+            qty = Decimal(str(r.quantity or 0))
+            rem = Decimal(str(r.remaining_qty or 0))
+            used = max(Decimal(0), qty - rem) if r.status in ("Held", "Partially consumed", "Consumed") else Decimal(0)
+            exp_dt = get_datetime(r.expires_at) if r.expires_at else None
+            is_expired = bool(exp_dt and exp_dt <= now)
+            has_wh_operate = permits(frappe._dict(
+                doctype="SHD Reservation", company=wo.company, customer=wo.customer, site=wo.site,
+                warehouse=r.warehouse, work_order=wo.name,
+            ), "operate")
+            meta = item_meta.get(r.item, {})
+            reservations.append({
+                "source": source_ref("SHD Reservation", r.name, r.revision),
+                "reservation": r.name,
+                "item": r.item,
+                "item_name": meta.get("item_name") or r.item,
+                "uom": meta.get("stock_uom") or "",
+                "warehouse": r.warehouse,
+                "quantity": str(qty),
+                "remaining_qty": str(rem),
+                "used_qty": str(used),
+                "status": r.status,
+                "expires_at": iso_timestamp(r.expires_at, tz_name),
+                "expires_at_local": str(r.expires_at) if r.expires_at else None,
+                "is_expired": is_expired,
+                "can_consume": bool(
+                    active_visit and can_consume_role and has_wh_operate
+                    and r.status in ("Held", "Partially consumed") and not is_expired and rem > 0
+                ),
+            })
+
+    attachments = _fetch_wo_attachments(wo.name, visit_names, tz_name)
+    files_by_visit = {}
+    wo_attachments = []
+    for f in attachments:
+        if f["attached_to_doctype"] == "SHD Visit":
+            files_by_visit.setdefault(f["attached_to_name"], []).append(f)
+        else:
+            wo_attachments.append(f)
+
+    visits = []
+    for idx, v in enumerate(visits_raw, start=1):
+        v_logs = logs_by_visit.get(v.name, [])
+        duration_hrs = None
+        remaining_log_hrs = None
+        if v.started_at and v.ended_at:
+            duration_hrs = round((get_datetime(v.ended_at) - get_datetime(v.started_at)).total_seconds() / 3600.0, 4)
+            logged = sum(l["hours"] for l in v_logs)
+            remaining_log_hrs = round(max(0.0, duration_hrs - logged), 4)
+        visits.append({
+            "source": source_ref("SHD Visit", v.name, v.revision),
+            "visit": v.name,
+            "sequence": idx,
+            "status": v.status,
+            "technician": v.technician,
+            "started_at": iso_timestamp(v.started_at, tz_name),
+            "ended_at": iso_timestamp(v.ended_at, tz_name),
+            "started_at_local": str(v.started_at) if v.started_at else None,
+            "ended_at_local": str(v.ended_at) if v.ended_at else None,
+            "duration_hours": duration_hrs,
+            "remaining_loggable_hours": remaining_log_hrs,
+            "outcome": v.outcome or "",
+            "evidence": data(v.evidence) if v.evidence else None,
+            "time_logs": v_logs,
+            "material_uses": uses_by_visit.get(v.name, []),
+            "attachments": files_by_visit.get(v.name, []),
+        })
+
+    active_visit = next((v for v in visits if v["status"] == "Started"), None)
+    has_completed_visit = any(v["status"] == "Completed" for v in visits)
+    is_assigned_tech_or_manager = (
+        user == "Administrator"
+        or "AIS Service Manager" in user_roles
+        or (user == wo.technician and "AIS Field Technician" in user_roles)
+    )
+    is_tech_role = (user == "Administrator" or bool(user_roles & {"AIS Field Technician", "AIS Service Manager"}))
+    wo_operate = permits(wo, "operate")
+
+    workflow_state = {
+        "active_visit_id": active_visit["visit"] if active_visit else None,
+        "can_start_visit": bool(
+            wo_operate and wo.status in ("Assigned", "In progress") and wo.technician
+            and not active_visit and is_assigned_tech_or_manager
+        ),
+        "can_finish_visit": bool(
+            wo_operate and active_visit and is_tech_role
+            and (user == "Administrator" or "AIS Service Manager" in user_roles or active_visit["technician"] == user)
+        ),
+        "can_log_time": bool(wo_operate and is_tech_role and any(v["status"] in ("Completed", "Incomplete") for v in visits)),
+        "can_restore": bool(
+            wo_operate and is_tech_role and wo.status == "In progress"
+            and not active_visit and has_completed_visit
+        ),
+        "can_upload_evidence": bool(wo_operate and is_tech_role and wo.status in ("Assigned", "In progress") and (
+            user == "Administrator" or "AIS Service Manager" in user_roles or wo.technician == user
+        )),
+        "can_consume_material": any(r["can_consume"] for r in reservations),
+        # Strictly separate technical completion/restoration from customer acceptance
+        "is_technically_complete": wo.status in ("Technically complete", "Customer accepted", "Closed"),
+        "awaiting_customer_acceptance": wo.status == "Technically complete",
+        "is_customer_accepted": wo.status in ("Customer accepted", "Closed"),
+        "is_closed": wo.status == "Closed",
+        "can_accept_work": False,
+    }
+
+    return {
+        "work_order": wo_card,
+        "estimate_gate": _estimate_gate_summary(wo, tz_name),
+        "visits": visits,
+        "reservations": reservations,
+        "inventory_scope_restricted": not has_inv_read,
+        "wo_attachments": wo_attachments,
+        "workflow_state": workflow_state,
+    }
+
+
+@frappe.whitelist(methods=["POST"])
+def get_technician_workspace(work_order_id=None, status=None, include_completed=False):
+    """B04: Permission-scoped Technician execution workspace (WO list, visits, time, materials, files, callback)."""
+    user, user_roles = _require_schedule_role()
+    tz_name = site_timezone()
+    observed_at = datetime.now(UTC).isoformat()
+
+    selected_wo_doc = None
+    if work_order_id:
+        selected_wo_doc = read("SHD Work Order", work_order_id, "read")
+
+    filters = []
+    if not cint(include_completed) and not work_order_id:
+        filters.append(["status", "not in", ["Closed", "Cancelled"]])
+    if status:
+        filters.append(["status", "=", status])
+
+    is_pure_tech = (
+        user != "Administrator"
+        and "AIS Field Technician" in user_roles
+        and not (user_roles & {"AIS Dispatcher", "AIS Service Manager"})
+    )
+    if is_pure_tech:
+        filters.append(["technician", "=", user])
+
+    wo_fields = [
+        "name", "revision", "company", "customer", "site", "status", "source",
+        "package_key", "scope", "required_for_restoration", "technician",
+        "required_skill", "scheduled_start", "scheduled_end", "restored_at",
+        "accepted_at", "estimate", "restoration_evidence", "material_requirements", "creation",
+    ]
+    wos = frappe.qb.get_query(
+        "SHD Work Order",
+        fields=wo_fields,
+        filters=filters,
+        order_by="scheduled_start asc, creation desc, name asc",
+        limit=100,
+        ignore_permissions=False,
+    ).run(as_dict=True)
+
+    if selected_wo_doc and not any(w.name == selected_wo_doc.name for w in wos):
+        wos.insert(0, selected_wo_doc)
+
+    ctx = _batch_work_order_context(wos)
+    cb_ctx = _batch_callback_and_visit_counts(wos, ctx)
+    now = now_datetime()
+    needed_map = {w.name: (get_datetime(w.scheduled_end) if w.scheduled_end else now) for w in wos}
+    readiness = _batch_material_readiness(wos, needed_map, tz_name)
+
+    cards = []
+    wo_by_name = {}
+    for w in wos:
+        wo_by_name[w.name] = w
+        card = _serialize_work_order_card(w, ctx, readiness, tz_name)
+        card["restored_at"] = iso_timestamp(w.restored_at, tz_name)
+        card["accepted_at"] = iso_timestamp(w.accepted_at, tz_name)
+        card["restoration_evidence"] = data(w.restoration_evidence) if w.restoration_evidence else None
+        card["callback_context"] = cb_ctx.get(w.name, {})
+        cards.append(card)
+
+    target_name = None
+    if selected_wo_doc:
+        target_name = selected_wo_doc.name
+    elif cards:
+        # Prefer active/assigned WOs first
+        in_prog = next((c["work_order"] for c in cards if c["status"] == "In progress"), None)
+        assigned = next((c["work_order"] for c in cards if c["status"] == "Assigned"), None)
+        target_name = in_prog or assigned or cards[0]["work_order"]
+
+    detail = None
+    if target_name and target_name in wo_by_name:
+        target_card = next(c for c in cards if c["work_order"] == target_name)
+        detail = _build_wo_execution_detail(wo_by_name[target_name], target_card, user, user_roles, tz_name)
+
+    return {
+        "contract_version": "1.0",
+        "observed_at": observed_at,
+        "timezone": tz_name,
+        "data": {
+            "actor": user,
+            "is_pure_technician": is_pure_tech,
+            "server_now_local": str(now.replace(microsecond=0)),
+            "work_orders": cards,
+            "selected_work_order": target_name,
+            "detail": detail,
+        },
+    }
+
+
+@frappe.whitelist(methods=["POST"])
+def upload_evidence(attached_to_doctype=None, attached_to_name=None, is_private=1, content_base64=None, file_name=None):
+    """B04: Upload private field evidence attached to an authorized SHD Visit or SHD Work Order."""
+    user = frappe.session.user
+    if not user or user == "Guest":
+        frappe.throw("Authentication required", frappe.PermissionError)
+    user_roles = roles(user)
+    if user != "Administrator" and not (user_roles & {"AIS Field Technician", "AIS Dispatcher", "AIS Service Manager"}):
+        frappe.throw("Role does not permit uploading field evidence", frappe.PermissionError)
+
+    # Support both multipart/form-data (browser File input) and JSON base64 payloads
+    form = getattr(frappe.local, "form_dict", None) or {}
+    doctype = attached_to_doctype or form.get("attached_to_doctype")
+    docname = attached_to_name or form.get("attached_to_name")
+    raw_private = form.get("is_private") if ("is_private" in form and attached_to_doctype is None) else is_private
+    if cint(raw_private) != 1:
+        frappe.throw("Service files must be private and attached to an authorized record")
+
+    if doctype not in ("SHD Visit", "SHD Work Order") or not docname:
+        frappe.throw("Evidence must attach to an existing SHD Visit or SHD Work Order")
+
+    parent = read(doctype, docname, "operate")
+    is_pure_tech = (
+        user != "Administrator"
+        and "AIS Field Technician" in user_roles
+        and not (user_roles & {"AIS Dispatcher", "AIS Service Manager"})
+    )
+    if is_pure_tech and parent.get("technician") != user:
+        frappe.throw("Assigned technician must attach evidence for this work", frappe.PermissionError)
+
+    if doctype == "SHD Visit" and parent.status != "Started":
+        frappe.throw("Field evidence for a visit must be uploaded while the visit is Started")
+    if doctype == "SHD Work Order" and parent.status not in ("Assigned", "In progress"):
+        frappe.throw("Field evidence can only be uploaded for Assigned or In progress work orders")
+
+    req_obj = getattr(frappe.local, "request", None)
+    files = (getattr(req_obj, "files", None) or {}) if req_obj else {}
+    if "file" in files:
+        uploaded = files["file"]
+        raw_name = uploaded.filename or file_name or ""
+        raw_bytes = uploaded.stream.read()
+    elif content_base64 and file_name:
+        raw_name = file_name
+        try:
+            raw_bytes = base64.b64decode(content_base64, validate=True)
+        except (binascii.Error, ValueError):
+            frappe.throw("Invalid base64 evidence payload")
+    else:
+        frappe.throw("Evidence file content and filename are required")
+
+    safe_name = os.path.basename(str(raw_name).strip())
+    ext = os.path.splitext(safe_name)[1].lower()
+    if not safe_name or ext not in ALLOWED_EVIDENCE_EXTENSIONS:
+        frappe.throw("Unsupported evidence file type; allowed: jpg, jpeg, png, gif, webp, pdf, txt, csv")
+    if not raw_bytes:
+        frappe.throw("Evidence file cannot be empty")
+
+    from frappe.utils.file_manager import get_max_file_size
+
+    max_allowed = min(int(get_max_file_size() or MAX_EVIDENCE_BYTES), MAX_EVIDENCE_BYTES)
+    if len(raw_bytes) > max_allowed:
+        frappe.throw(f"Evidence file exceeds maximum allowed size ({max_allowed} bytes)")
+
+    file_doc = frappe.get_doc({
+        "doctype": "File",
+        "attached_to_doctype": doctype,
+        "attached_to_name": docname,
+        "file_name": safe_name,
+        "is_private": 1,
+        "content": raw_bytes,
+    })
+    # Security checks (`read(..., "operate")`, tech scope, private flag & protect_file validate hook) already enforced.
+    file_doc.insert(ignore_permissions=True)
+
+    return {
+        "contract_version": "1.0",
+        "observed_at": datetime.now(UTC).isoformat(),
+        "timezone": site_timezone(),
+        "data": {
+            "file": {
+                "name": file_doc.name,
+                "file_name": file_doc.file_name,
+                "file_url": file_doc.file_url,
+                "file_size": int(file_doc.file_size or len(raw_bytes)),
+                "is_private": 1,
+                "attached_to_doctype": doctype,
+                "attached_to_name": docname,
+            }
+        },
+    }
+
+
+@frappe.whitelist(methods=["POST"])
+def get_evidence_files(work_order_id):
+    """B04: Permission-scoped list of private evidence files for a Work Order and its Visits."""
+    user, _ = _require_schedule_role()
+    tz_name = site_timezone()
+    wo = read("SHD Work Order", work_order_id, "read")
+    visits = frappe.qb.get_query(
+        "SHD Visit",
+        fields=["name"],
+        filters=[["work_order", "=", wo.name]],
+        ignore_permissions=False,
+    ).run(pluck="name")
+    return {
+        "contract_version": "1.0",
+        "observed_at": datetime.now(UTC).isoformat(),
+        "timezone": tz_name,
+        "data": {
+            "work_order": source_ref("SHD Work Order", wo.name, wo.revision),
+            "files": _fetch_wo_attachments(wo.name, visits, tz_name),
         },
     }
