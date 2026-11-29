@@ -504,8 +504,14 @@
         const ownerEsc = frappe.utils.escape_html(item.owner || '');
         const respDue = frappe.utils.escape_html(item.response_due || '-');
         const restDue = frappe.utils.escape_html(item.restoration_due || '-');
-        const waitReason = frappe.utils.escape_html(item.wait_reason || '-');
-        const currentEta = frappe.utils.escape_html(item.current_eta || '-');
+        const waits = Array.isArray(item.waits) ? item.waits : [];
+        const waitReasonHtml = waits.length > 1
+          ? waits.map(w => `<div>• ${frappe.utils.escape_html(w.reason || '-')}</div>`).join('')
+          : frappe.utils.escape_html(item.wait_reason || '-');
+        const currentEtaHtml = waits.length > 1
+          ? waits.map(w => `<div>• ${frappe.utils.escape_html(w.eta_display || w.eta || '-')}</div>`).join('')
+          : frappe.utils.escape_html(item.current_eta || '-');
+        const waitReasonTitle = frappe.utils.escape_html(item.wait_reason || '-');
         const statusEsc = frappe.utils.escape_html(item.status || '');
         const pBadge = priorityBadges[item.priority] || `<span class="badge">${item.priority}</span>`;
         const sBadge = slaBadges[item.sla_status] || `<span class="badge">${item.sla_label}</span>`;
@@ -523,8 +529,8 @@
             <td>${ownerEsc || '<span style="color: #94A3B8;">-</span>'}</td>
             <td style="font-family: 'JetBrains Mono', monospace; font-size: 11px;">${respDue}</td>
             <td style="font-family: 'JetBrains Mono', monospace; font-size: 11px;">${restDue}</td>
-            <td style="max-width: 140px; overflow: hidden; text-overflow: ellipsis;" title="${waitReason}">${waitReason}</td>
-            <td style="font-family: 'JetBrains Mono', monospace; font-size: 11px;">${currentEta}</td>
+            <td style="max-width: 180px; overflow: hidden; text-overflow: ellipsis;" title="${waitReasonTitle}">${waitReasonHtml}</td>
+            <td style="font-family: 'JetBrains Mono', monospace; font-size: 11px;">${currentEtaHtml}</td>
             <td>
               <span class="label label-default" style="margin-right: 4px;">${statusEsc}</span>
               ${sBadge}
@@ -556,6 +562,7 @@
       try {
         const res = await frappe.call({
           method: 'smart_helpdesk.api.sla_queue',
+          type: 'POST',
           args: {
             status: currentFilters.status || undefined,
             customer: currentFilters.customer || undefined,
@@ -730,28 +737,30 @@
     'response_due', 'restoration_due', 'acknowledged_at', 'restored_at', 'status'
   ];
   frappe.listview_settings['SHD Request'].get_indicator = function(doc) {
-    if (doc.status === 'Waiting') {
-      return ['Đang chờ', 'orange', 'status,=,Waiting'];
-    }
     if (doc.status === 'Closed' || doc.status === 'Cancelled' || doc.status === 'Rejected') {
       return [doc.status, 'gray', `status,=,${doc.status}`];
     }
     const now = new Date();
     const respDue = doc.response_due ? new Date(doc.response_due) : null;
     const restDue = doc.restoration_due ? new Date(doc.restoration_due) : null;
-    if (!respDue || !restDue) {
-      return ['Thiếu deadline', 'gray', ''];
-    }
-    if (!doc.acknowledged_at && now > respDue) {
+    if (!doc.acknowledged_at && respDue && now > respDue) {
       return ['Quá hạn phản hồi', 'red', ''];
     }
-    if (!doc.restored_at && now > restDue) {
+    if (!doc.restored_at && restDue && now > restDue) {
       return ['Quá hạn khôi phục', 'red', ''];
     }
-    const configuredThresholdMin = (frappe.boot && frappe.boot.shd_due_soon_minutes) ? Number(frappe.boot.shd_due_soon_minutes) : 60;
-    const threshold = configuredThresholdMin * 60 * 1000;
-    if ((!doc.acknowledged_at && (respDue - now) <= threshold) || (!doc.restored_at && (restDue - now) <= threshold)) {
+    const rawThreshold = (frappe.boot && frappe.boot.shd_due_soon_minutes) || 60;
+    const respMin = typeof rawThreshold === 'object' ? (rawThreshold.RESPONSE || rawThreshold.default || 60) : Number(rawThreshold);
+    const restMin = typeof rawThreshold === 'object' ? (rawThreshold.RESTORATION || rawThreshold.default || 60) : Number(rawThreshold);
+    if ((!doc.acknowledged_at && respDue && (respDue - now) <= respMin * 60 * 1000) ||
+        (!doc.restored_at && restDue && (restDue - now) <= restMin * 60 * 1000)) {
       return ['Sắp đến hạn', 'orange', ''];
+    }
+    if ((!doc.acknowledged_at && !respDue) || (!doc.restored_at && !restDue)) {
+      return ['Thiếu deadline', 'gray', ''];
+    }
+    if (doc.status === 'Waiting') {
+      return ['Đang chờ', 'orange', 'status,=,Waiting'];
     }
     return ['Đang trong hạn', 'green', ''];
   };

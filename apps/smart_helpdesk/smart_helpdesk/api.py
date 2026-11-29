@@ -137,7 +137,7 @@ def master_catalog():
     return result
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def sla_queue(**kwargs):
     from smart_helpdesk.sla import get_sla_queue
     return get_sla_queue(**kwargs)

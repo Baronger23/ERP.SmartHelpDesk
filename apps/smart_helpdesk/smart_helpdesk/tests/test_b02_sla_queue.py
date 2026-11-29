@@ -190,6 +190,61 @@ def setup_b02_fixtures():
         r_custb.insert(ignore_permissions=True)
         FIXTURES["cust_b"] = r_custb.name
 
+        # 8. Ca trễ phản hồi nhưng thiếu restoration_due (partial deadline must not mask overdue)
+        r_partial_overdue = frappe.get_doc({
+            "doctype": "SHD Request",
+            "company": COMPANY,
+            "customer": CUSTOMER_A,
+            "site": site_a,
+            "equipment": eq_a,
+            "subject": "B02 Ca tre phan hoi thieu han khoi phuc",
+            "priority": "High",
+            "service_owner": "acc.dispatch@example.invalid",
+            "status": "Open",
+            "reported_at": now - timedelta(hours=2),
+            "received_at": now - timedelta(hours=2),
+            "response_due": now - timedelta(minutes=20),
+        })
+        r_partial_overdue.insert(ignore_permissions=True)
+        FIXTURES["partial_overdue"] = r_partial_overdue.name
+
+        # 9. Ca có 2 active wait intervals (must keep waits array without merging into fake single ETA)
+        r_multiwait = frappe.get_doc({
+            "doctype": "SHD Request",
+            "company": COMPANY,
+            "customer": CUSTOMER_A,
+            "site": site_a,
+            "equipment": eq_a,
+            "subject": "B02 Ca nhieu khoang cho",
+            "priority": "Medium",
+            "service_owner": "acc.dispatch@example.invalid",
+            "status": "Waiting",
+            "reported_at": now - timedelta(hours=3),
+            "received_at": now - timedelta(hours=3),
+            "acknowledged_at": now - timedelta(hours=2),
+            "response_due": now - timedelta(hours=1),
+            "restoration_due": now + timedelta(hours=16),
+        })
+        r_multiwait.insert(ignore_permissions=True)
+        FIXTURES["multi_wait"] = r_multiwait.name
+
+        for idx, (reason_txt, eta_hrs) in enumerate([
+            ("Chờ duyệt dự toán", 4),
+            ("Chờ vật tư nhập kho", 10),
+        ]):
+            frappe.get_doc({
+                "doctype": "SHD Wait Interval",
+                "company": COMPANY,
+                "customer": CUSTOMER_A,
+                "site": site_a,
+                "request": r_multiwait.name,
+                "reason": reason_txt,
+                "service_owner": "acc.dispatch@example.invalid",
+                "status": "Waiting",
+                "started_at": now - timedelta(minutes=30 - idx * 10),
+                "eta": now + timedelta(hours=eta_hrs),
+            }).insert(ignore_permissions=True)
+
         frappe.db.commit()
     finally:
         frappe.flags.shd_install = False
@@ -356,6 +411,79 @@ def run():
 
     frappe.set_user("Administrator")
     print("PASS: Security & Scoping tests passed with 100% isolation.")
+
+    # 7. Test Contract Invariants (Partial Deadline, Multi-Wait, SourceRef, Urgency Sort)
+    print("--- Test 7: Contract Invariants (Partial overdue, Multi-wait, SourceRef, Urgency sort) ---")
+    res_full = get_sla_queue(page_length=100)
+    full_by_req = {it["request"]: it for it in res_full["items"]}
+
+    partial_item = full_by_req[FIXTURES["partial_overdue"]]
+    assert partial_item["sla_status"] == "overdue_response", (
+        f"Partial deadline must not hide overdue_response, got {partial_item['sla_status']}"
+    )
+
+    multiwait_item = full_by_req[FIXTURES["multi_wait"]]
+    assert len(multiwait_item["waits"]) == 2, (
+        f"Expected 2 active waits preserved in waits array, got {len(multiwait_item['waits'])}"
+    )
+    assert partial_item["source"]["doctype"] == "SHD Request"
+    assert isinstance(partial_item["source"]["revision"], int)
+    assert partial_item["source"]["modified"] is None
+
+    # Urgency ordering: overdue_response comes before on_track
+    order_list = [it["request"] for it in res_full["items"]]
+    assert order_list.index(FIXTURES["overdue_response"]) < order_list.index(FIXTURES["on_track"])
+    print("PASS: Contract invariants verified on SLA queue.")
+
+    # 8. Test IC-06 Endpoint (smart_helpdesk.service_queries.list_attention_items)
+    print("--- Test 8: Verify IC-06 service_queries.list_attention_items ---")
+    from smart_helpdesk.service_queries import list_attention_items
+
+    ic06 = list_attention_items(kinds=["REQUEST"], offset=0, limit=50)
+    assert ic06["contract_version"] == "1.0"
+    assert "observed_at" in ic06 and "timezone" in ic06
+    assert "page" in ic06 and set(ic06["page"]) == {"offset", "limit", "has_more"}
+    att_items = ic06["data"]["items"]
+
+    # Check both RESPONSE (DUE_SOON) and RESTORATION (on-track omitted) on DUESOON
+    duesoon_rows = [x for x in att_items if x["source"]["name"] == FIXTURES["due_soon"]]
+    assert len(duesoon_rows) == 1 and duesoon_rows[0]["due_kind"] == "RESPONSE"
+    assert duesoon_rows[0]["attention"] == "DUE_SOON"
+
+    # Check partial_overdue emits both RESPONSE (OVERDUE) and RESTORATION (MISSING_DATA)
+    partial_rows = {x["due_kind"]: x for x in att_items if x["source"]["name"] == FIXTURES["partial_overdue"]}
+    assert partial_rows["RESPONSE"]["attention"] == "OVERDUE"
+    assert partial_rows["RESTORATION"]["attention"] == "MISSING_DATA"
+    assert partial_rows["RESTORATION"]["due_at"] is None
+
+    # Check multi_wait preserves 2 waits on RESTORATION obligation
+    mw_rows = [x for x in att_items if x["source"]["name"] == FIXTURES["multi_wait"]]
+    assert len(mw_rows) == 1 and mw_rows[0]["due_kind"] == "RESTORATION"
+    assert mw_rows[0]["attention"] == "WAITING"
+    assert len(mw_rows[0]["waits"]) == 2
+
+    # Check pagination on IC-06
+    ic06_p1 = list_attention_items(kinds=["REQUEST"], offset=0, limit=2)
+    assert len(ic06_p1["data"]["items"]) == 2
+    assert ic06_p1["page"]["has_more"] is True
+
+    # Check IC-06 scoping isolation for Customer A
+    frappe.set_user("acc.customer.a@example.invalid")
+    ic06_tamper = list_attention_items(customer="ACC Customer B", kinds=["REQUEST"])
+    assert ic06_tamper["data"]["items"] == []
+    assert ic06_tamper["page"]["has_more"] is False
+
+    # Check IC-06 Guest denial
+    frappe.set_user("Guest")
+    ic06_guest_blocked = False
+    try:
+        list_attention_items()
+    except frappe.PermissionError:
+        ic06_guest_blocked = True
+    assert ic06_guest_blocked
+
+    frappe.set_user("Administrator")
+    print("PASS: IC-06 list_attention_items verified.")
     print("=== ALL B02 ACCEPTANCE TESTS PASSED SUCCESSFULLY ===")
 
 

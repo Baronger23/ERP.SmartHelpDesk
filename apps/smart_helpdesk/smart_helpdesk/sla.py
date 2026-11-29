@@ -44,6 +44,92 @@ def validate_policy(policy):
         deadline("2026-01-01 00:00:00", float(policy[key]), policy)
 
 
+def site_timezone():
+    import frappe
+    from frappe.utils import get_system_timezone
+
+    return get_system_timezone() or "Asia/Ho_Chi_Minh"
+
+
+def iso_timestamp(value, tz_name=None):
+    if not value:
+        return None
+    from frappe.utils import get_datetime
+
+    zone = ZoneInfo(tz_name or site_timezone())
+    dt = get_datetime(value)
+    dt = dt.replace(tzinfo=zone) if dt.tzinfo is None else dt.astimezone(zone)
+    return dt.isoformat()
+
+
+def source_ref(doctype, name, revision=None, modified=None):
+    is_shd = doctype.startswith("SHD ")
+    return {
+        "doctype": doctype,
+        "name": name,
+        "revision": int(revision or 1) if is_shd else None,
+        "modified": None if is_shd else (str(modified) if modified else None),
+    }
+
+
+def due_soon_threshold(due_kind=None):
+    """Read A01 threshold configuration when available (scalar or per-kind map); fallback 60 mins."""
+    import frappe
+
+    raw = frappe.conf.get("shd_due_soon_minutes")
+    if isinstance(raw, dict):
+        minutes = raw.get(due_kind) or raw.get("default") or 60
+    else:
+        minutes = raw or 60
+    return timedelta(minutes=max(1, int(minutes)))
+
+
+def active_waits_by_request(req_names, tz_name=None):
+    """Return all active SHD Wait Intervals per request without merging multiple waits into one fake ETA."""
+    import frappe
+
+    wait_map = {}
+    if not req_names:
+        return wait_map
+    tz = tz_name or site_timezone()
+    intervals = frappe.qb.get_query(
+        "SHD Wait Interval",
+        fields=["name", "revision", "request", "reason", "service_owner", "eta", "started_at"],
+        filters=[["request", "in", req_names], ["status", "=", "Waiting"]],
+        order_by="started_at asc, name asc",
+        ignore_permissions=False,
+    ).run(as_dict=True)
+    for it in intervals:
+        wait_map.setdefault(it.request, []).append({
+            "source": source_ref("SHD Wait Interval", it.name, it.revision),
+            "reason": it.reason or "",
+            "owner": it.service_owner or "",
+            "eta": iso_timestamp(it.eta, tz),
+            "eta_display": str(it.eta) if it.eta else "",
+            "started_at": iso_timestamp(it.started_at, tz),
+        })
+    return wait_map
+
+
+def _empty_queue_response(page, page_length, tz_name):
+    return {
+        "items": [],
+        "total_count": 0,
+        "page": page,
+        "page_length": page_length,
+        "timezone": tz_name,
+        "summary": {
+            "total": 0,
+            "on_track": 0,
+            "due_soon": 0,
+            "overdue_response": 0,
+            "overdue_restoration": 0,
+            "on_wait": 0,
+            "missing_deadline": 0,
+        },
+    }
+
+
 def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=None,
                   sla_status=None, search=None, page=1, page_length=20):
     """Scoped, server-paginated service request queue with authoritative SLA tracking."""
@@ -56,17 +142,14 @@ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=No
 
     page = max(1, int(page or 1))
     page_length = min(100, max(1, int(page_length or 20)))
+    tz_name = site_timezone()
 
-    from smart_helpdesk.security import grants, roles
-    user_roles = roles(user)
-    is_admin = (user == "Administrator" or "AIS Service Manager" in user_roles)
+    from smart_helpdesk.security import grants
 
-    # Scoping resolution from active grants
-    allowed_companies = set()
-    allowed_customers = set()
-    allowed_sites = set()
+    # Base query: all open requests
+    filters = [["status", "not in", ["Closed", "Rejected", "Cancelled"]]]
 
-    if not is_admin:
+    if user != "Administrator":
         active_grants = [
             g for g in grants(user)
             if g.resource_type in ("All", "Service")
@@ -74,58 +157,23 @@ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=No
             and "read" in {a.strip() for a in (g.actions or "").split(",")}
         ]
         if not active_grants:
-            return {
-                "items": [], "total_count": 0, "page": page, "page_length": page_length,
-                "summary": {"total": 0, "on_track": 0, "due_soon": 0, "overdue_response": 0,
-                            "overdue_restoration": 0, "on_wait": 0, "missing_deadline": 0}
-            }
+            return _empty_queue_response(page, page_length, tz_name)
 
-        allowed_companies = {g.company for g in active_grants if g.company}
-        for g in active_grants:
-            if g.customer:
-                allowed_customers.add(g.customer)
-            if g.site:
-                allowed_sites.add(g.site)
+        allowed_customers = {g.customer for g in active_grants if g.customer}
+        allowed_sites = {g.site for g in active_grants if g.site}
+        # Only reject if ALL grants for this user are restricted to specific customers/sites
+        all_customer_scoped = all(bool(g.customer) for g in active_grants)
+        all_site_scoped = all(bool(g.site) for g in active_grants)
 
-    # Base query: all open requests
-    filters = [["status", "not in", ["Closed", "Rejected", "Cancelled"]]]
+        if customer and all_customer_scoped and customer not in allowed_customers:
+            return _empty_queue_response(page, page_length, tz_name)
+        if site and all_site_scoped and site not in allowed_sites:
+            return _empty_queue_response(page, page_length, tz_name)
 
-    if not is_admin:
-        if allowed_companies:
-            filters.append(["company", "in", list(allowed_companies)])
-        if allowed_customers:
-            if customer:
-                if customer not in allowed_customers:
-                    return {
-                        "items": [], "total_count": 0, "page": page, "page_length": page_length,
-                        "summary": {"total": 0, "on_track": 0, "due_soon": 0, "overdue_response": 0,
-                                    "overdue_restoration": 0, "on_wait": 0, "missing_deadline": 0}
-                    }
-                filters.append(["customer", "=", customer])
-            else:
-                filters.append(["customer", "in", list(allowed_customers)])
-        elif customer:
-            filters.append(["customer", "=", customer])
-
-        if allowed_sites:
-            if site:
-                if site not in allowed_sites:
-                    return {
-                        "items": [], "total_count": 0, "page": page, "page_length": page_length,
-                        "summary": {"total": 0, "on_track": 0, "due_soon": 0, "overdue_response": 0,
-                                    "overdue_restoration": 0, "on_wait": 0, "missing_deadline": 0}
-                    }
-                filters.append(["site", "=", site])
-            else:
-                filters.append(["site", "in", list(allowed_sites)])
-        elif site:
-            filters.append(["site", "=", site])
-    else:
-        if customer:
-            filters.append(["customer", "=", customer])
-        if site:
-            filters.append(["site", "=", site])
-
+    if customer:
+        filters.append(["customer", "=", customer])
+    if site:
+        filters.append(["site", "=", site])
     if status and status not in ("Closed", "Rejected", "Cancelled"):
         filters.append(["status", "=", status])
     if owner:
@@ -134,30 +182,34 @@ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=No
         filters.append(["priority", "=", priority])
 
     fields = [
-        "name", "company", "customer", "site", "equipment", "incident", "status",
+        "name", "revision", "company", "customer", "site", "equipment", "incident", "status",
         "priority", "service_owner", "subject", "reported_at", "received_at",
         "acknowledged_at", "response_due", "restoration_due", "restored_at",
         "accepted_at", "creation"
     ]
-    records = frappe.get_all("SHD Request", filters=filters, fields=fields, order_by="creation desc")
+    records = frappe.qb.get_query(
+        "SHD Request",
+        fields=fields,
+        filters=filters,
+        order_by="creation desc, name asc",
+        ignore_permissions=False,
+    ).run(as_dict=True)
 
     req_names = [r.name for r in records]
-    wait_map = {}
-    if req_names:
-        intervals = frappe.get_all(
-            "SHD Wait Interval",
-            filters={"request": ["in", req_names], "status": "Waiting"},
-            fields=["request", "reason", "eta", "started_at"],
-            order_by="started_at desc"
-        )
-        for it in intervals:
-            if it.request not in wait_map:
-                wait_map[it.request] = it
+    wait_map = active_waits_by_request(req_names, tz_name)
 
     now = now_datetime()
-    # Configuration threshold from A01 when available (site config / system settings); fallback to 60 mins
-    configured_threshold = frappe.conf.get("shd_due_soon_minutes") or 60
-    DUE_SOON_THRESHOLD = timedelta(minutes=int(configured_threshold))
+    resp_threshold = due_soon_threshold("RESPONSE")
+    rest_threshold = due_soon_threshold("RESTORATION")
+
+    urgency_rank = {
+        "overdue_response": 0,
+        "overdue_restoration": 1,
+        "due_soon": 2,
+        "missing_deadline": 3,
+        "on_wait": 4,
+        "on_track": 5,
+    }
 
     computed = []
     summary = {
@@ -171,48 +223,47 @@ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=No
     }
 
     for r in records:
-        interval = wait_map.get(r.name)
-        wait_reason = interval.reason if interval else None
-        current_eta = str(interval.eta) if interval and interval.eta else None
-        is_waiting = bool(r.status == "Waiting" or interval is not None)
+        waits = wait_map.get(r.name, [])
+        is_waiting = bool(r.status == "Waiting" or waits)
+        if len(waits) == 1:
+            wait_reason = waits[0]["reason"]
+            current_eta = waits[0]["eta_display"]
+        elif len(waits) > 1:
+            wait_reason = " | ".join(w["reason"] for w in waits if w["reason"])
+            current_eta = " | ".join(w["eta_display"] or "Chưa chốt ETA" for w in waits)
+        else:
+            wait_reason = ""
+            current_eta = ""
 
         resp_due = get_datetime(r.response_due) if r.response_due else None
         rest_due = get_datetime(r.restoration_due) if r.restoration_due else None
         resp_done = get_datetime(r.acknowledged_at) if r.acknowledged_at else None
         rest_done = get_datetime(r.restored_at) if r.restored_at else None
 
-        if not resp_due or not rest_due:
-            s_status = "missing_deadline"
-            s_label = "Thiếu deadline"
-            s_color = "gray"
-        elif not resp_done and now > resp_due:
-            s_status = "overdue_response"
-            s_label = "Quá hạn phản hồi"
-            s_color = "red"
-        elif not rest_done and now > rest_due:
-            s_status = "overdue_restoration"
-            s_label = "Quá hạn khôi phục"
-            s_color = "red"
+        # Evaluate unfinished obligations in urgency order so missing one due date never hides an overdue breach.
+        if not resp_done and resp_due and now > resp_due:
+            s_status, s_label, s_color = "overdue_response", "Quá hạn phản hồi", "red"
+        elif not rest_done and rest_due and now > rest_due:
+            s_status, s_label, s_color = "overdue_restoration", "Quá hạn khôi phục", "red"
+        elif (not resp_done and resp_due and (resp_due - now) <= resp_threshold) or \
+             (not rest_done and rest_due and (rest_due - now) <= rest_threshold):
+            s_status, s_label, s_color = "due_soon", "Sắp đến hạn", "orange"
+        elif (not resp_done and not resp_due) or (not rest_done and not rest_due):
+            s_status, s_label, s_color = "missing_deadline", "Thiếu deadline", "gray"
         elif is_waiting:
-            s_status = "on_wait"
-            s_label = "Đang chờ"
-            s_color = "yellow"
-        elif (not resp_done and (resp_due - now) <= DUE_SOON_THRESHOLD) or \
-             (not rest_done and (rest_due - now) <= DUE_SOON_THRESHOLD):
-            s_status = "due_soon"
-            s_label = "Sắp đến hạn"
-            s_color = "orange"
+            s_status, s_label, s_color = "on_wait", "Đang chờ", "yellow"
         else:
-            s_status = "on_track"
-            s_label = "Đang trong hạn"
-            s_color = "green"
+            s_status, s_label, s_color = "on_track", "Đang trong hạn", "green"
 
         summary[s_status] = summary.get(s_status, 0) + 1
 
         rem_resp = round((resp_due - now).total_seconds() / 60) if resp_due and not resp_done else None
         rem_rest = round((rest_due - now).total_seconds() / 60) if rest_due and not rest_done else None
+        active_dues = [d for d, done in ((resp_due, resp_done), (rest_due, rest_done)) if d and not done]
+        earliest_due = min(active_dues) if active_dues else datetime.max
 
         item = {
+            "source": source_ref("SHD Request", r.name, r.revision),
             "request": r.name,
             "incident": r.incident or "",
             "customer": r.customer or "",
@@ -222,8 +273,11 @@ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=No
             "owner": r.service_owner or "",
             "response_due": str(r.response_due) if r.response_due else "",
             "restoration_due": str(r.restoration_due) if r.restoration_due else "",
-            "wait_reason": wait_reason or "",
-            "current_eta": current_eta or "",
+            "response_due_iso": iso_timestamp(r.response_due, tz_name),
+            "restoration_due_iso": iso_timestamp(r.restoration_due, tz_name),
+            "wait_reason": wait_reason,
+            "current_eta": current_eta,
+            "waits": waits,
             "is_waiting": is_waiting,
             "status": r.status,
             "subject": r.subject or "",
@@ -231,9 +285,12 @@ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=No
             "sla_label": s_label,
             "sla_color": s_color,
             "time_remaining_response_min": rem_resp,
-            "time_remaining_restoration_min": rem_rest
+            "time_remaining_restoration_min": rem_rest,
+            "_sort_key": (urgency_rank[s_status], earliest_due, r.name),
         }
         computed.append(item)
+
+    computed.sort(key=lambda row: row.pop("_sort_key"))
 
     filtered = computed
     if sla_status:
@@ -262,6 +319,7 @@ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=No
         "total_count": total_count,
         "page": page,
         "page_length": page_length,
+        "timezone": tz_name,
         "summary": summary
     }
 
