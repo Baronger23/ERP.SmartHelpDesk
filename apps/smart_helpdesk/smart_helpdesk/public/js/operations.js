@@ -21,6 +21,7 @@
   const fieldLabels = {
     requirements: 'Vật tư cần chuẩn bị', invoice: 'Hóa đơn dịch vụ', selling_price_list: 'Bảng giá bán', auto_revision: 'Tự nối với bản báo cáo trước',
     work_order_id: 'Gói công việc', request: 'Yêu cầu', origin_kind: 'Loại nguồn việc', origin: 'Nguồn việc',
+    expected_revision: 'Phiên bản hiện tại (tùy chọn)',
     scope_text: 'Phạm vi công việc', required_for_restoration: 'Bắt buộc để khôi phục', package_key: 'Mã gói việc',
     company: 'Công ty', customer: 'Khách hàng', site: 'Địa điểm', equipment: 'Thiết bị', subject: 'Nội dung yêu cầu',
     reported_at: 'Thời điểm khách báo', received_at: 'Thời điểm AIS nhận', occurred_at: 'Thời điểm thực tế',
@@ -85,15 +86,52 @@
   };
   const cleanRows = (rows, fields) => (rows || []).map(row => Object.fromEntries(fields.map(f => [f.fieldname, row[f.fieldname] ?? null])));
 
+  function extractServerError(err) {
+    const src = (err && err.responseJSON) ? err.responseJSON : err;
+    if (src && src._server_messages) {
+      try {
+        const msgs = JSON.parse(src._server_messages);
+        const first = JSON.parse(msgs[0]);
+        if (first && first.message) return first.message;
+      } catch (e) { /* ignore parse failure */ }
+    }
+    if (src && src.message) return src.message;
+    if (src && src.exception) return String(src.exception).split('\n')[0];
+    if (err && err.message) return err.message;
+    if (src && src.exc_type) return `${src.exc_type}`;
+    return 'Không có quyền truy cập hoặc lỗi xử lý trên máy chủ';
+  }
+
+  async function executeCommand(command, payload, idempotencyKey, freezeMessage) {
+    if (frappe.dom && frappe.dom.freeze) frappe.dom.freeze(freezeMessage || 'Đang ghi nhận nghiệp vụ…');
+    try {
+      const resp = await fetch('/api/method/smart_helpdesk.api.execute', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          'X-Frappe-CSRF-Token': frappe.csrf_token || ''
+        },
+        body: JSON.stringify({ command, payload, idempotency_key: idempotencyKey })
+      });
+      const body = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        const msg = extractServerError(body);
+        const err = new Error(msg);
+        err._server_messages = body._server_messages;
+        err.exc_type = body.exc_type;
+        throw err;
+      }
+      return body;
+    } finally {
+      if (frappe.dom && frappe.dom.unfreeze) frappe.dom.unfreeze();
+    }
+  }
+
   async function submit(command, payload, key, dialog, refresh) {
     try {
-      const response = await frappe.call({
-        method: 'smart_helpdesk.api.execute',
-        type: 'POST',
-        args: { command, payload: JSON.stringify(payload), idempotency_key: key },
-        freeze: true,
-        freeze_message: 'Đang ghi nhận nghiệp vụ…'
-      });
+      const response = await executeCommand(command, payload, key, 'Đang ghi nhận nghiệp vụ…');
       dialog.hide();
       const record = response.message;
       if (record && record.doctype && record.name) {
@@ -135,6 +173,14 @@
     }
   }
 
+  function addHoursStr(baseStr, hours) {
+    const dt = new Date(String(baseStr).replace(' ', 'T'));
+    if (Number.isNaN(dt.getTime())) return baseStr;
+    dt.setHours(dt.getHours() + hours);
+    const pad = n => String(n).padStart(2, '0');
+    return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())}:${pad(dt.getSeconds())}`;
+  }
+
   function argumentField(arg, current) {
     const name = arg.name;
     const now = frappe.datetime ? frappe.datetime.now_datetime() : new Date().toISOString().slice(0, 19).replace('T', ' ');
@@ -150,12 +196,16 @@
     else field.fieldtype = ['reason', 'evidence', 'criteria', 'outcome', 'scope_text', 'response', 'subject'].includes(name) ? 'Small Text' : 'Data';
 
     if (name === 'needed_at') field.fieldtype = 'Date';
+    if (name === 'expected_revision') {
+      field.fieldtype = 'Int';
+      if (current && current.doctype === 'SHD Work Order' && current.revision != null) field.default = current.revision;
+    }
 
     // Sensible defaults for timestamps and operational fields
     if (name.endsWith('_at') && !field.default) field.default = now;
     if (name === 'starts_at' && !field.default) field.default = now;
-    if (name === 'ends_at' && !field.default && frappe.datetime) {
-      field.default = frappe.datetime.add_to_date(now, { hours: 2 });
+    if (name === 'ends_at' && !field.default) {
+      field.default = addHoursStr(now, 2);
     }
     if (name === 'owner' && !field.default) field.default = frappe.session ? frappe.session.user : '';
     if (name === 'package_key' && !field.default) field.default = 'MAIN';
@@ -696,7 +746,588 @@
     loadData();
   }
 
-  window.shd_operations = { openCommand, openMaster, openSlaQueue };
+  function formatDateInput(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function toDatetimeLocalValue(strVal) {
+    if (!strVal) return '';
+    return String(strVal).trim().replace(' ', 'T').slice(0, 16);
+  }
+
+  function fromDatetimeLocalValue(localVal) {
+    if (!localVal) return '';
+    const norm = String(localVal).trim().replace('T', ' ');
+    return norm.length === 16 ? `${norm}:00` : norm;
+  }
+
+  async function openDispatchSchedule(refreshParent, initialWorkOrder) {
+    const today = new Date();
+    const plus2 = new Date(today);
+    plus2.setDate(today.getDate() + 2);
+
+    let filters = {
+      start_date: formatDateInput(today),
+      end_date: formatDateInput(plus2),
+      technician: '',
+      status: '',
+      skill: '',
+      work_order: initialWorkOrder || '',
+      customer: '',
+      site: ''
+    };
+    let scheduleData = null;
+    let selectedWoName = initialWorkOrder || null;
+    let isLoading = false;
+    let isSubmitting = false;
+    let pendingIntentKey = null;
+    let pendingPayloadHash = null;
+
+    const dialog = new frappe.ui.Dialog({
+      title: 'Lịch điều phối kỹ thuật viên & Work Order (M03)',
+      size: 'extra-large',
+      static: true
+    });
+
+    const $wrapper = $(`
+      <div class="shd-dispatch-console" style="font-family: Inter, sans-serif; color: #0F172A; display: flex; flex-direction: column; gap: 12px;">
+        <!-- Top Filter Bar -->
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; background: #F8FAFC; padding: 10px 12px; border-radius: 8px; border: 1px solid #E2E8F0; align-items: flex-end;">
+          <div style="min-width: 125px;">
+            <label style="font-size: 11px; color: #475569; margin-bottom: 2px; display: block;">Từ ngày</label>
+            <input type="date" class="form-control input-sm disp-start-date" value="${filters.start_date}" style="height: 30px; font-size: 12px;">
+          </div>
+          <div style="min-width: 125px;">
+            <label style="font-size: 11px; color: #475569; margin-bottom: 2px; display: block;">Đến ngày</label>
+            <input type="date" class="form-control input-sm disp-end-date" value="${filters.end_date}" style="height: 30px; font-size: 12px;">
+          </div>
+          <div style="display: flex; gap: 4px; padding-bottom: 1px;">
+            <button class="btn btn-default btn-xs disp-preset" data-days="0" style="height: 30px;">Hôm nay</button>
+            <button class="btn btn-default btn-xs disp-preset" data-days="2" style="height: 30px;">+3 ngày</button>
+            <button class="btn btn-default btn-xs disp-preset" data-days="6" style="height: 30px;">+7 ngày</button>
+          </div>
+          <div style="flex: 1; min-width: 140px;">
+            <label style="font-size: 11px; color: #475569; margin-bottom: 2px; display: block;">Kỹ thuật viên</label>
+            <select class="form-control input-sm disp-tech" style="height: 30px; font-size: 12px;">
+              <option value="">Tất cả kỹ thuật viên</option>
+            </select>
+          </div>
+          <div style="min-width: 120px;">
+            <label style="font-size: 11px; color: #475569; margin-bottom: 2px; display: block;">Trạng thái WO</label>
+            <select class="form-control input-sm disp-status" style="height: 30px; font-size: 12px;">
+              <option value="">Tất cả trạng thái</option>
+              <option value="Planned">Planned</option>
+              <option value="Assigned">Assigned</option>
+              <option value="In progress">In progress</option>
+              <option value="Technically complete">Technically complete</option>
+              <option value="Customer accepted">Customer accepted</option>
+            </select>
+          </div>
+          <div style="min-width: 100px; flex: 1;">
+            <label style="font-size: 11px; color: #475569; margin-bottom: 2px; display: block;">Kỹ năng</label>
+            <input type="text" class="form-control input-sm disp-skill" placeholder="vd: compressor" style="height: 30px; font-size: 12px;">
+          </div>
+          <div style="min-width: 110px; flex: 1;">
+            <label style="font-size: 11px; color: #475569; margin-bottom: 2px; display: block;">Work Order</label>
+            <input type="text" class="form-control input-sm disp-wo" placeholder="Mã WO" value="${frappe.utils.escape_html(filters.work_order)}" style="height: 30px; font-size: 12px;">
+          </div>
+          <div style="min-width: 105px; flex: 1;">
+            <label style="font-size: 11px; color: #475569; margin-bottom: 2px; display: block;">Khách hàng</label>
+            <input type="text" class="form-control input-sm disp-customer" placeholder="Customer" style="height: 30px; font-size: 12px;">
+          </div>
+          <div style="display: flex; gap: 4px; padding-bottom: 1px;">
+            <button class="btn btn-default btn-xs disp-refresh" style="height: 30px; padding: 0 10px;">Làm mới</button>
+            <button class="btn btn-default btn-xs disp-reset" style="height: 30px; color: #64748B;">Xóa lọc</button>
+          </div>
+        </div>
+
+        <!-- Alert / Status Banner -->
+        <div class="disp-global-error" style="display: none; padding: 10px 12px; border-radius: 6px; background: #FEF2F2; border: 1px solid #FECACA; color: #DC2626; font-size: 12px;"></div>
+
+        <!-- Split Workspace -->
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: stretch;">
+          <!-- Left Column: Timeline by Technician & Day + Assignable Backlog -->
+          <div style="flex: 1.55; min-width: 420px; display: flex; flex-direction: column; gap: 12px;">
+            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 12px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span style="font-weight: 600; font-size: 13px;">Lịch tác nghiệp theo kỹ thuật viên</span>
+                <span class="disp-window-meta" style="font-size: 11px; color: #64748B; font-family: 'JetBrains Mono', monospace;"></span>
+              </div>
+              <div class="disp-timeline-body" style="max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
+                <div style="padding: 24px; text-align: center; color: #64748B;">Đang tải dữ liệu...</div>
+              </div>
+            </div>
+
+            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 12px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span style="font-weight: 600; font-size: 13px;">Danh sách Work Order cần điều phối / đang mở</span>
+                <span class="disp-backlog-count" style="font-size: 11px; color: #64748B;"></span>
+              </div>
+              <div class="disp-backlog-body" style="max-height: 210px; overflow-y: auto;"></div>
+            </div>
+          </div>
+
+          <!-- Right Column: Selected WO Detail & Assignment / Reschedule Panel -->
+          <div class="disp-inspector" style="flex: 1; min-width: 310px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px;">
+            <div style="padding: 36px 12px; text-align: center; color: #64748B; font-size: 13px;">
+              Chọn một Work Order từ lịch hoặc danh sách chờ để xem chi tiết, kiểm tra điều kiện và phân công.
+            </div>
+          </div>
+        </div>
+      </div>
+    `);
+
+    dialog.$body.html($wrapper);
+
+    function materialBadge(readiness) {
+      if (!readiness || readiness.status === 'NOT_REQUIRED') {
+        return '<span class="badge" style="background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0;">Không cần vật tư</span>';
+      }
+      if (readiness.status === 'READY') {
+        return '<span class="badge" style="background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0;">Vật tư sẵn sàng</span>';
+      }
+      if (readiness.status === 'SHORTAGE') {
+        return '<span class="badge" style="background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA;">Thiếu giữ chỗ vật tư</span>';
+      }
+      return '<span class="badge" style="background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A;">Chưa xác minh quyền kho</span>';
+    }
+
+    function woStatusBadge(status) {
+      const palette = {
+        Planned: 'background: #E0E7FF; color: #3730A3;',
+        Assigned: 'background: #DBEAFE; color: #1D4ED8;',
+        'In progress': 'background: #FEF3C7; color: #B45309;',
+        'Technically complete': 'background: #D1FAE5; color: #047857;',
+        'Customer accepted': 'background: #ECFDF5; color: #047857;'
+      };
+      return `<span class="badge" style="${palette[status] || 'background: #F1F5F9; color: #334155;'} font-weight: 600;">${frappe.utils.escape_html(status || '')}</span>`;
+    }
+
+    function findSelectedWo() {
+      if (!scheduleData || !selectedWoName) return null;
+      return (scheduleData.bookings || []).find(w => w.work_order === selectedWoName)
+        || (scheduleData.unassigned_work_orders || []).find(w => w.work_order === selectedWoName)
+        || null;
+    }
+
+    function populateTechFilter(techs) {
+      const $sel = $wrapper.find('.disp-tech');
+      const prev = filters.technician;
+      const opts = ['<option value="">Tất cả kỹ thuật viên</option>'].concat(
+        (techs || []).map(t => `<option value="${frappe.utils.escape_html(t.user)}">${frappe.utils.escape_html(t.full_name || t.user)} (${frappe.utils.escape_html((t.skills || []).join(', '))})</option>`)
+      );
+      $sel.html(opts.join(''));
+      if (prev) $sel.val(prev);
+    }
+
+    function renderTimeline(data) {
+      const techs = data.technicians || [];
+      const bookings = data.bookings || [];
+      const bookingsByTech = {};
+      bookings.forEach(b => {
+        if (!b.technician) return;
+        if (!bookingsByTech[b.technician]) bookingsByTech[b.technician] = [];
+        bookingsByTech[b.technician].push(b);
+      });
+
+      const $body = $wrapper.find('.disp-timeline-body');
+      if (techs.length === 0 && bookings.length === 0) {
+        $body.html('<div style="padding: 24px; text-align: center; color: #64748B; font-size: 12px;">Không có kỹ thuật viên hoặc booking nào trong khoảng thời gian và phạm vi quyền hiện tại.</div>');
+        return;
+      }
+
+      // If technician list is restricted (e.g. AIS Field Technician view), group bookings by assigned tech
+      const rows = techs.length > 0 ? techs : Object.keys(bookingsByTech).map(u => ({
+        user: u, full_name: u, skills: [], available_from_local: '', available_until_local: '', enabled: true
+      }));
+
+      const html = rows.map(t => {
+        const list = bookingsByTech[t.user] || [];
+        const skillsHtml = (t.skills || []).map(s => `<span class="badge" style="background: #F1F5F9; color: #334155; font-size: 10px; margin-right: 3px;">${frappe.utils.escape_html(s)}</span>`).join('');
+        const availText = t.available_from_local
+          ? `Khả dụng: ${frappe.utils.escape_html(t.available_from_local.slice(0, 16))} → ${frappe.utils.escape_html((t.available_until_local || '').slice(0, 16))}`
+          : '';
+        const slotsHtml = list.length === 0
+          ? '<div style="font-size: 11px; color: #94A3B8; padding: 4px 0;">Chưa có booking trong khoảng ngày đã chọn</div>'
+          : list.map(b => {
+            const isSel = b.work_order === selectedWoName;
+            const slotStart = (b.scheduled_start_local || '').slice(5, 16);
+            const slotEnd = (b.scheduled_end_local || '').slice(5, 16);
+            return `
+              <div class="disp-wo-pick" data-wo="${frappe.utils.escape_html(b.work_order)}" style="cursor: pointer; padding: 6px 8px; border-radius: 6px; border: 1px solid ${isSel ? '#1D4ED8' : '#E2E8F0'}; background: ${isSel ? '#EFF6FF' : '#F8FAFC'}; margin-top: 4px; display: flex; justify-content: space-between; gap: 8px; align-items: center;">
+                <div style="font-size: 11px;">
+                  <div style="font-weight: 600; color: #0F172A;">
+                    <span style="font-family: 'JetBrains Mono', monospace; color: #1D4ED8;">${frappe.utils.escape_html(slotStart)} → ${frappe.utils.escape_html(slotEnd)}</span>
+                    · <a href="/desk#Form/SHD%20Work%20Order/${encodeURIComponent(b.work_order)}" onclick="event.stopPropagation();">${frappe.utils.escape_html(b.work_order)}</a>
+                  </div>
+                  <div style="color: #475569; margin-top: 2px;">
+                    ${frappe.utils.escape_html(b.customer || '')} / ${frappe.utils.escape_html(b.site_title || b.site || '')} · Kỹ năng: <b>${frappe.utils.escape_html(b.required_skill || '-')}</b>
+                  </div>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 3px;">
+                  ${woStatusBadge(b.status)}
+                  ${materialBadge(b.material_readiness)}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+        return `
+          <div style="border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px 10px; background: #FFFFFF;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px;">
+              <div>
+                <span style="font-weight: 600; font-size: 12px;">${frappe.utils.escape_html(t.full_name || t.user)}</span>
+                <span style="font-size: 11px; color: #64748B;"> (${frappe.utils.escape_html(t.user)})</span>
+                ${t.enabled === false ? '<span class="badge" style="background: #FEE2E2; color: #DC2626;">Khóa</span>' : ''}
+                <span style="margin-left: 4px;">${skillsHtml}</span>
+              </div>
+              <div style="font-size: 10px; color: #64748B; font-family: 'JetBrains Mono', monospace;">${availText}</div>
+            </div>
+            <div>${slotsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      $body.html(html);
+    }
+
+    function renderBacklog(data) {
+      const list = data.unassigned_work_orders || [];
+      $wrapper.find('.disp-backlog-count').text(`${list.length} gói việc`);
+      const $body = $wrapper.find('.disp-backlog-body');
+      if (list.length === 0) {
+        $body.html('<div style="padding: 18px; text-align: center; color: #64748B; font-size: 12px;">Không có Work Order phù hợp điều kiện lọc.</div>');
+        return;
+      }
+
+      const rows = list.map(wo => {
+        const isSel = wo.work_order === selectedWoName;
+        const slotInfo = wo.technician
+          ? `${frappe.utils.escape_html(wo.technician)} (${frappe.utils.escape_html((wo.scheduled_start_local || '').slice(5, 16))})`
+          : '<span style="color: #B45309;">Chưa gán</span>';
+        return `
+          <tr class="disp-wo-pick" data-wo="${frappe.utils.escape_html(wo.work_order)}" style="cursor: pointer; background: ${isSel ? '#EFF6FF' : '#FFFFFF'};">
+            <td><a href="/desk#Form/SHD%20Work%20Order/${encodeURIComponent(wo.work_order)}" onclick="event.stopPropagation();" style="font-weight: 600; color: #1D4ED8;">${frappe.utils.escape_html(wo.work_order)}</a></td>
+            <td>${woStatusBadge(wo.status)}</td>
+            <td style="font-size: 11px;">${frappe.utils.escape_html(wo.customer || '')} / ${frappe.utils.escape_html(wo.site_title || wo.site || '')}</td>
+            <td style="font-size: 11px; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${frappe.utils.escape_html(wo.scope || '')}">${frappe.utils.escape_html(wo.scope || '')}</td>
+            <td style="font-size: 11px;">${slotInfo}</td>
+            <td>${materialBadge(wo.material_readiness)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      $body.html(`
+        <table class="table table-bordered table-hover" style="margin-bottom: 0; font-size: 12px;">
+          <thead style="background: #F1F5F9;">
+            <tr>
+              <th>Work Order</th>
+              <th>Trạng thái</th>
+              <th>Khách hàng / Site</th>
+              <th>Phạm vi</th>
+              <th>KTV / Lịch hiện tại</th>
+              <th>Vật tư</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `);
+    }
+
+    function renderInspector() {
+      const wo = findSelectedWo();
+      const $panel = $wrapper.find('.disp-inspector');
+      if (!wo) {
+        $panel.html('<div style="padding: 36px 12px; text-align: center; color: #64748B; font-size: 13px;">Chọn một Work Order từ lịch hoặc danh sách chờ để xem chi tiết, kiểm tra điều kiện và phân công.</div>');
+        return;
+      }
+
+      const canAssignRole = scheduleData && scheduleData.capabilities && scheduleData.capabilities.can_assign;
+      const editable = Boolean(canAssignRole && wo.can_reassign);
+      const techs = (scheduleData && scheduleData.technicians) || [];
+      const nowLocal = frappe.datetime ? frappe.datetime.now_datetime() : formatDateInput(new Date()) + ' 08:00:00';
+      const defaultStart = wo.scheduled_start_local ? toDatetimeLocalValue(wo.scheduled_start_local) : toDatetimeLocalValue(nowLocal);
+      const defaultEnd = wo.scheduled_end_local
+        ? toDatetimeLocalValue(wo.scheduled_end_local)
+        : toDatetimeLocalValue(addHoursStr(nowLocal, 2));
+      const defaultTech = wo.technician || (techs[0] ? techs[0].user : '');
+      const defaultSkill = wo.required_skill || (techs[0] && techs[0].skills && techs[0].skills[0] ? techs[0].skills[0] : '');
+
+      const techOpts = techs.length > 0
+        ? techs.map(t => `<option value="${frappe.utils.escape_html(t.user)}" ${t.user === defaultTech ? 'selected' : ''}>${frappe.utils.escape_html(t.full_name || t.user)} [${frappe.utils.escape_html((t.skills || []).join(', '))}]</option>`).join('')
+        : (defaultTech ? `<option value="${frappe.utils.escape_html(defaultTech)}" selected>${frappe.utils.escape_html(defaultTech)}</option>` : '<option value="">Không có KTV khả dụng trong phạm vi</option>');
+
+      const matItemsHtml = (wo.material_readiness && wo.material_readiness.items && wo.material_readiness.items.length > 0)
+        ? wo.material_readiness.items.map(it => {
+          const expNote = Number(it.expired_before_needed_at_qty || 0) > 0
+            ? ` <span style="color: #DC2626;">(Hết hạn trước kết thúc ca: ${frappe.utils.escape_html(it.expired_before_needed_at_qty)})</span>`
+            : '';
+          return `<div style="font-size: 11px; color: #334155;">• ${frappe.utils.escape_html(it.item)} @ ${frappe.utils.escape_html(it.warehouse)}: cần <b>${frappe.utils.escape_html(it.required_qty)}</b>, đã giữ hợp lệ <b>${frappe.utils.escape_html(it.reserved_for_work_order_qty)}</b>, thiếu <b>${frappe.utils.escape_html(it.shortage_qty)}</b>${expNote}</div>`;
+        }).join('')
+        : '';
+
+      const originLink = wo.origin_doctype && wo.origin_id
+        ? `<a href="/desk#Form/${encodeURIComponent(wo.origin_doctype)}/${encodeURIComponent(wo.origin_id)}">${frappe.utils.escape_html(wo.origin_id)}</a> (${frappe.utils.escape_html(wo.origin_kind || '')})`
+        : '-';
+
+      let disabledNotice = '';
+      if (!canAssignRole) {
+        disabledNotice = '<div style="padding: 8px 10px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 6px; font-size: 11px; color: #B45309;">Vai trò hiện tại chỉ có quyền xem lịch; chỉ Điều phối viên hoặc Quản lý dịch vụ mới được gán/đổi lịch.</div>';
+      } else if (!wo.can_reassign) {
+        disabledNotice = `<div style="padding: 8px 10px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 6px; font-size: 11px; color: #B45309;">Work Order đang ở trạng thái <b>${frappe.utils.escape_html(wo.status)}</b>. Theo contract workflow hiện hành, chỉ đổi kỹ thuật viên/slot khi Work Order ở trạng thái Planned hoặc Assigned.</div>`;
+      }
+
+      $panel.html(`
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2E8F0; padding-bottom: 8px;">
+          <div>
+            <a href="/desk#Form/SHD%20Work%20Order/${encodeURIComponent(wo.work_order)}" style="font-size: 14px; font-weight: 700; color: #1D4ED8;">${frappe.utils.escape_html(wo.work_order)}</a>
+            <span style="font-size: 11px; color: #64748B; font-family: 'JetBrains Mono', monospace;"> (rev ${wo.revision})</span>
+          </div>
+          ${woStatusBadge(wo.status)}
+        </div>
+
+        <div style="font-size: 12px; display: flex; flex-direction: column; gap: 4px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px 10px;">
+          <div><b>Khách hàng / Site:</b> ${frappe.utils.escape_html(wo.customer || '')} — ${frappe.utils.escape_html(wo.site_title || wo.site || '')}</div>
+          <div><b>Nguồn việc:</b> ${originLink}</div>
+          <div><b>Thiết bị:</b> ${frappe.utils.escape_html(wo.equipment_code || wo.equipment || '-')} ${wo.equipment_model ? `(${frappe.utils.escape_html(wo.equipment_model)})` : ''}</div>
+          <div><b>Phạm vi:</b> ${frappe.utils.escape_html(wo.scope || '')}</div>
+          <div><b>Lịch hiện tại:</b> ${wo.technician ? `${frappe.utils.escape_html(wo.technician)} (${frappe.utils.escape_html((wo.scheduled_start_local || '').slice(0, 16))} → ${frappe.utils.escape_html((wo.scheduled_end_local || '').slice(0, 16))})` : 'Chưa gán'}</div>
+          <div><b>Vật tư:</b> ${materialBadge(wo.material_readiness)}</div>
+          ${matItemsHtml}
+        </div>
+
+        ${disabledNotice}
+
+        <div style="display: flex; flex-direction: column; gap: 8px; ${editable ? '' : 'opacity: 0.65; pointer-events: none;'}">
+          <div>
+            <label style="font-size: 11px; font-weight: 600; color: #334155;">Kỹ thuật viên</label>
+            <select class="form-control input-sm form-assign-tech" style="height: 30px; font-size: 12px;">${techOpts}</select>
+          </div>
+          <div>
+            <label style="font-size: 11px; font-weight: 600; color: #334155;">Kỹ năng yêu cầu</label>
+            <input type="text" class="form-control input-sm form-assign-skill" value="${frappe.utils.escape_html(defaultSkill)}" placeholder="vd: compressor" style="height: 30px; font-size: 12px;">
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <div style="flex: 1;">
+              <label style="font-size: 11px; font-weight: 600; color: #334155;">Bắt đầu</label>
+              <input type="datetime-local" class="form-control input-sm form-assign-start" value="${defaultStart}" style="height: 30px; font-size: 12px;">
+            </div>
+            <div style="flex: 1;">
+              <label style="font-size: 11px; font-weight: 600; color: #334155;">Kết thúc</label>
+              <input type="datetime-local" class="form-control input-sm form-assign-end" value="${defaultEnd}" style="height: 30px; font-size: 12px;">
+            </div>
+          </div>
+          <div style="display: flex; gap: 6px; margin-top: 2px;">
+            <button class="btn btn-default btn-sm btn-precheck-candidates" style="flex: 1;">Kiểm tra điều kiện</button>
+            <button class="btn btn-primary btn-sm btn-submit-assign" style="flex: 1.4; background: #1D4ED8; border: none; color: #FFFFFF;">${wo.status === 'Assigned' ? 'Cập nhật lịch / Đổi KTV' : 'Xác nhận phân công'}</button>
+          </div>
+        </div>
+
+        <div class="disp-action-feedback" style="display: none; font-size: 12px; padding: 8px 10px; border-radius: 6px;"></div>
+        <div class="disp-precheck-results" style="font-size: 11px;"></div>
+      `);
+    }
+
+    async function loadSchedule() {
+      if (isLoading) return;
+      isLoading = true;
+      $wrapper.find('.disp-global-error').hide();
+      $wrapper.find('.disp-timeline-body').html('<div style="padding: 24px; text-align: center; color: #64748B;"><i class="fa fa-spinner fa-spin"></i> Đang tải lịch điều phối...</div>');
+      try {
+        const res = await frappe.call({
+          method: 'smart_helpdesk.service_queries.get_dispatch_schedule',
+          type: 'POST',
+          args: {
+            start_date: filters.start_date || undefined,
+            end_date: filters.end_date || undefined,
+            technician: filters.technician || undefined,
+            status: filters.status || undefined,
+            skill: filters.skill || undefined,
+            work_order: filters.work_order || undefined,
+            customer: filters.customer || undefined,
+            site: filters.site || undefined
+          }
+        });
+        scheduleData = (res.message && res.message.data) || { technicians: [], bookings: [], unassigned_work_orders: [] };
+        const win = scheduleData.window || {};
+        $wrapper.find('.disp-window-meta').text(`${win.start_date || ''} → ${win.end_date || ''} (${(res.message && res.message.timezone) || ''})`);
+        populateTechFilter(scheduleData.technicians || []);
+        renderTimeline(scheduleData);
+        renderBacklog(scheduleData);
+        renderInspector();
+      } catch (err) {
+        const msg = extractServerError(err);
+        $wrapper.find('.disp-global-error').html(`<b>Lỗi tải lịch:</b> ${frappe.utils.escape_html(msg)}`).show();
+        $wrapper.find('.disp-timeline-body').html('<div style="padding: 24px; text-align: center; color: #DC2626;">Không tải được dữ liệu lịch.</div>');
+        $wrapper.find('.disp-backlog-body').html('');
+      } finally {
+        isLoading = false;
+      }
+    }
+
+    $wrapper.on('click', '.disp-wo-pick', function() {
+      selectedWoName = $(this).data('wo');
+      pendingIntentKey = null;
+      pendingPayloadHash = null;
+      if (scheduleData) {
+        renderTimeline(scheduleData);
+        renderBacklog(scheduleData);
+        renderInspector();
+      }
+    });
+
+    $wrapper.on('click', '.disp-preset', function() {
+      const span = Number($(this).data('days') || 0);
+      const s = new Date();
+      const e = new Date(s);
+      e.setDate(s.getDate() + span);
+      filters.start_date = formatDateInput(s);
+      filters.end_date = formatDateInput(e);
+      $wrapper.find('.disp-start-date').val(filters.start_date);
+      $wrapper.find('.disp-end-date').val(filters.end_date);
+      loadSchedule();
+    });
+
+    let dispDebounce;
+    const triggerReload = (immediate = false) => {
+      clearTimeout(dispDebounce);
+      if (immediate) loadSchedule();
+      else dispDebounce = setTimeout(loadSchedule, 300);
+    };
+
+    $wrapper.find('.disp-start-date, .disp-end-date, .disp-tech, .disp-status').on('change', function() {
+      filters.start_date = $wrapper.find('.disp-start-date').val();
+      filters.end_date = $wrapper.find('.disp-end-date').val();
+      filters.technician = $wrapper.find('.disp-tech').val();
+      filters.status = $wrapper.find('.disp-status').val();
+      triggerReload(true);
+    });
+
+    $wrapper.find('.disp-skill, .disp-wo, .disp-customer').on('input', function() {
+      filters.skill = $wrapper.find('.disp-skill').val().trim();
+      filters.work_order = $wrapper.find('.disp-wo').val().trim();
+      filters.customer = $wrapper.find('.disp-customer').val().trim();
+      triggerReload(false);
+    });
+
+    $wrapper.find('.disp-refresh').on('click', () => loadSchedule());
+    $wrapper.find('.disp-reset').on('click', () => {
+      const s = new Date();
+      const e = new Date(s);
+      e.setDate(s.getDate() + 2);
+      filters = { start_date: formatDateInput(s), end_date: formatDateInput(e), technician: '', status: '', skill: '', work_order: '', customer: '', site: '' };
+      $wrapper.find('.disp-start-date').val(filters.start_date);
+      $wrapper.find('.disp-end-date').val(filters.end_date);
+      $wrapper.find('.disp-tech').val('');
+      $wrapper.find('.disp-status').val('');
+      $wrapper.find('.disp-skill, .disp-wo, .disp-customer').val('');
+      loadSchedule();
+    });
+
+    $wrapper.on('click', '.btn-precheck-candidates', async function() {
+      const wo = findSelectedWo();
+      if (!wo) return;
+      const startsAt = fromDatetimeLocalValue($wrapper.find('.form-assign-start').val());
+      const endsAt = fromDatetimeLocalValue($wrapper.find('.form-assign-end').val());
+      const reqSkill = $wrapper.find('.form-assign-skill').val().trim();
+      const $resBox = $wrapper.find('.disp-precheck-results');
+      $resBox.html('<div style="color: #64748B;">Đang kiểm tra ứng viên trên server...</div>');
+      try {
+        const res = await frappe.call({
+          method: 'smart_helpdesk.service_queries.check_dispatch_candidates',
+          type: 'POST',
+          args: { work_order_id: wo.work_order, starts_at: startsAt, ends_at: endsAt, required_skill: reqSkill }
+        });
+        const info = (res.message && res.message.data) || {};
+        const cands = info.candidates || [];
+        if (cands.length === 0) {
+          $resBox.html('<div style="color: #64748B;">Không có kỹ thuật viên nào trong phạm vi.</div>');
+          return;
+        }
+        const rows = cands.map(c => {
+          const badge = c.eligible
+            ? '<span class="badge" style="background: #ECFDF5; color: #047857;">Đủ điều kiện</span>'
+            : `<span class="badge" style="background: #FEF2F2; color: #DC2626;">Không đạt</span> <span style="color: #DC2626;">${frappe.utils.escape_html((c.reasons || []).join('; '))}</span>`;
+          return `<div style="padding: 4px 6px; border-bottom: 1px solid #E2E8F0; background: #FFFFFF;"><b>${frappe.utils.escape_html(c.full_name || c.technician)}</b>: ${badge}</div>`;
+        }).join('');
+        $resBox.html(`<div style="border: 1px solid #E2E8F0; border-radius: 6px; overflow: hidden;">${rows}</div>`);
+      } catch (err) {
+        $resBox.html(`<div style="color: #DC2626;">${frappe.utils.escape_html(extractServerError(err))}</div>`);
+      }
+    });
+
+    $wrapper.on('click', '.btn-submit-assign', async function() {
+      const wo = findSelectedWo();
+      if (!wo || isSubmitting) return;
+      const technician = $wrapper.find('.form-assign-tech').val();
+      const required_skill = $wrapper.find('.form-assign-skill').val().trim();
+      const starts_at = fromDatetimeLocalValue($wrapper.find('.form-assign-start').val());
+      const ends_at = fromDatetimeLocalValue($wrapper.find('.form-assign-end').val());
+
+      const $fb = $wrapper.find('.disp-action-feedback');
+      if (!technician || !required_skill || !starts_at || !ends_at) {
+        $fb.css({ display: 'block', background: '#FEF2F2', border: '1px solid #FECACA', color: '#DC2626' })
+          .text('Vui lòng nhập đầy đủ kỹ thuật viên, kỹ năng và khung giờ hợp lệ.');
+        return;
+      }
+
+      const payload = {
+        work_order_id: wo.work_order,
+        technician,
+        starts_at,
+        ends_at,
+        required_skill,
+        expected_revision: wo.revision
+      };
+      const payloadSig = JSON.stringify(payload);
+      if (pendingPayloadHash !== payloadSig || !pendingIntentKey) {
+        pendingIntentKey = crypto.randomUUID();
+        pendingPayloadHash = payloadSig;
+      }
+
+      isSubmitting = true;
+      const $btn = $(this);
+      $btn.prop('disabled', true).text('Đang ghi nhận...');
+      $fb.hide();
+
+      try {
+        const response = await executeCommand('assign', payload, pendingIntentKey, 'Đang khóa lịch và xác nhận phân công...');
+        const receipt = response.message;
+        if (receipt && receipt.doctype && receipt.name) {
+          pendingIntentKey = null;
+          pendingPayloadHash = null;
+          frappe.show_alert({ message: `Đã phân công ${receipt.name} (rev ${receipt.revision})`, indicator: 'green' });
+          await loadSchedule();
+          if (typeof refreshParent === 'function') refreshParent();
+        }
+      } catch (err) {
+        const msg = extractServerError(err);
+        // If server rejected due to validation/stale state, reset intent key for next edited attempt unless transient conflict
+        if (!msg.includes('CONCURRENCY_CONFLICT')) {
+          pendingIntentKey = null;
+          pendingPayloadHash = null;
+        }
+        const staleBtn = msg.includes('STALE_VERSION')
+          ? ' <button class="btn btn-default btn-xs disp-reload-stale" style="margin-left: 6px;">Tải lại lịch mới nhất</button>'
+          : '';
+        $fb.css({ display: 'block', background: '#FEF2F2', border: '1px solid #FECACA', color: '#DC2626' })
+          .html(`<b>Từ chối phân công:</b> ${frappe.utils.escape_html(msg)}${staleBtn}`);
+      } finally {
+        isSubmitting = false;
+        $btn.prop('disabled', false).text(wo.status === 'Assigned' ? 'Cập nhật lịch / Đổi KTV' : 'Xác nhận phân công');
+      }
+    });
+
+    $wrapper.on('click', '.disp-reload-stale', () => loadSchedule());
+
+    dialog.show();
+    loadSchedule();
+  }
+
+  window.shd_operations = { openCommand, openMaster, openSlaQueue, openDispatchSchedule };
 
   const names = ['Site','Access Grant','Contact Authority','Equipment','Agreement','Entitlement','Request','Incident','Work Source',
     'Work Order','Technician','Visit','Time Log','Acceptance','Wait Interval','PM Plan','PM Occurrence','Finding','Reservation',
@@ -715,6 +1346,9 @@
         if (doctype === 'SHD Request' || doctype === 'SHD Incident') {
           frm.add_custom_button('Hàng đợi SLA/ETA', () => openSlaQueue(() => frm.reload_doc()));
         }
+        if (doctype === 'SHD Work Order' || doctype === 'SHD Technician') {
+          frm.add_custom_button('Lịch điều phối', () => openDispatchSchedule(() => frm.reload_doc(), doctype === 'SHD Work Order' ? frm.doc.name : null));
+        }
       }
     });
     frappe.listview_settings[doctype] = {
@@ -726,6 +1360,9 @@
         list.page.add_inner_button('Tạo hồ sơ', () => openMaster(() => list.refresh()));
         if (doctype === 'SHD Request' || doctype === 'SHD Incident') {
           list.page.add_inner_button('Hàng đợi SLA/ETA', () => openSlaQueue(() => list.refresh()));
+        }
+        if (doctype === 'SHD Work Order' || doctype === 'SHD Technician' || doctype === 'SHD Request') {
+          list.page.add_inner_button('Lịch điều phối', () => openDispatchSchedule(() => list.refresh()));
         }
       }
     };

@@ -208,10 +208,19 @@ def create_work_order(origin_kind, origin, scope_text, package_key="MAIN", requi
 
 
 @command("AIS Dispatcher")
-def assign(work_order_id, technician, starts_at, ends_at, required_skill):
+def assign(work_order_id, technician, starts_at, ends_at, required_skill, expected_revision=None):
     wo = work_order(work_order_id)
+    if expected_revision is not None and str(expected_revision).strip() != "":
+        try:
+            expected_rev = int(expected_revision)
+        except (TypeError, ValueError):
+            frappe.throw("Invalid expected_revision")
+        if int(wo.revision or 0) != expected_rev:
+            frappe.throw("STALE_VERSION: Work order booking has changed since you loaded it; refresh and retry")
     if wo.status not in ("Planned", "Assigned"):
         frappe.throw("Assignment changes require a planned work order")
+    if not frappe.db.exists("User", {"name": technician, "enabled": 1}):
+        frappe.throw("Enabled technician user required")
     profile_name = frappe.db.get_value("SHD Technician", {"user": technician, "company": wo.company, "status": "Active"})
     if not profile_name:
         frappe.throw("No active technician profile")
@@ -219,7 +228,8 @@ def assign(work_order_id, technician, starts_at, ends_at, required_skill):
     start, end = get_datetime(starts_at), get_datetime(ends_at)
     if end <= start or not get_datetime(profile.available_from) <= start < end <= get_datetime(profile.available_until):
         frappe.throw("Technician is unavailable")
-    if required_skill not in data(profile.skills):
+    skill = (required_skill or "").strip() if isinstance(required_skill, str) else required_skill
+    if not skill or skill not in data(profile.skills):
         frappe.throw("Technician lacks required skill")
     conflicts = frappe.db.sql("""SELECT name FROM `tabSHD Work Order` WHERE technician=%s AND status NOT IN ('Closed','Cancelled')
         AND scheduled_start < %s AND scheduled_end > %s FOR UPDATE""", (technician, end, start), as_dict=True)
@@ -227,7 +237,7 @@ def assign(work_order_id, technician, starts_at, ends_at, required_skill):
         frappe.throw("Technician is already booked")
     from smart_helpdesk.inventory import check_material_readiness
     check_material_readiness(wo, end)
-    change(wo, "WorkOrderAssigned", {"technician": technician, "required_skill": required_skill,
+    change(wo, "WorkOrderAssigned", {"technician": technician, "required_skill": skill,
                                     "scheduled_start": start, "scheduled_end": end, "status": "Assigned"})
     return result(wo)
 

@@ -257,7 +257,7 @@ def run():
     # 1. Test as Administrator: verify 6 SLA cases
     print("--- Test 1: Verify 6 distinct SLA statuses as Admin ---")
     frappe.set_user("Administrator")
-    res = get_sla_queue(page_length=50)
+    res = get_sla_queue(search="B02 ", page_length=100)
     items_by_req = {it["request"]: it for it in res["items"]}
 
     req_ontrack = FIXTURES["on_track"]
@@ -414,7 +414,7 @@ def run():
 
     # 7. Test Contract Invariants (Partial Deadline, Multi-Wait, SourceRef, Urgency Sort)
     print("--- Test 7: Contract Invariants (Partial overdue, Multi-wait, SourceRef, Urgency sort) ---")
-    res_full = get_sla_queue(page_length=100)
+    res_full = get_sla_queue(search="B02 ", page_length=100)
     full_by_req = {it["request"]: it for it in res_full["items"]}
 
     partial_item = full_by_req[FIXTURES["partial_overdue"]]
@@ -443,7 +443,15 @@ def run():
     assert ic06["contract_version"] == "1.0"
     assert "observed_at" in ic06 and "timezone" in ic06
     assert "page" in ic06 and set(ic06["page"]) == {"offset", "limit", "has_more"}
-    att_items = ic06["data"]["items"]
+
+    att_items = []
+    offset_cursor = 0
+    while True:
+        page_resp = list_attention_items(kinds=["REQUEST"], offset=offset_cursor, limit=100)
+        att_items.extend(page_resp["data"]["items"])
+        if not page_resp["page"]["has_more"]:
+            break
+        offset_cursor += 100
 
     # Check both RESPONSE (DUE_SOON) and RESTORATION (on-track omitted) on DUESOON
     duesoon_rows = [x for x in att_items if x["source"]["name"] == FIXTURES["due_soon"]]
