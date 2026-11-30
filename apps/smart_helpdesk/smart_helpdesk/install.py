@@ -47,7 +47,12 @@ def sync():
             "Purchase Order": [dict(field("custom_shd_demand", "Link", "SHD Demand"), read_only=1)],
             "Purchase Receipt": [dict(field("custom_shd_demand", "Link", "SHD Demand"), read_only=1)],
             "Sales Invoice": [dict(field("custom_shd_work_order", "Link", "SHD Work Order"), read_only=1)],
+            "Notification Log": [
+                {**field("custom_shd_dedup_key", "Data"), "length": 140, "read_only": 1, "hidden": 1},
+                {**field("custom_shd_alert_meta", "Code", "JSON"), "read_only": 1, "hidden": 1},
+            ],
         })
+        frappe.db.add_unique("Notification Log", ["custom_shd_dedup_key"], "shd_notification_dedup_unique")
         # Client Scripts are no longer created here: the SHD DocTypes are now
         # standard (non-custom) DocTypes, so the doctype_js / doctype_list_js
         # hooks in hooks.py load public/js/operations.js directly. (The old

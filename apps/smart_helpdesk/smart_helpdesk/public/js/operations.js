@@ -3876,6 +3876,326 @@
     loadDashboard();
   }
 
+  async function openNotificationsCenter(refreshParent) {
+    ensureTechWorkspaceStyles();
+
+    const RULE_LABELS = {
+      SLA_RESPONSE: 'SLA Phản hồi',
+      SLA_RESTORATION: 'SLA Khôi phục',
+      SUPPLY_ETA: 'ETA Vật tư',
+      PM_DUE: 'PM Định kỳ',
+      FINDING_DUE: 'Finding quá hạn',
+      AGREEMENT_EXPIRY: 'Hợp đồng sắp hết hiệu lực',
+      SYSTEM: 'Hệ thống'
+    };
+
+    const LEVEL_BADGE = {
+      OVERDUE: { label: 'Quá hạn', bg: '#FEE2E2', color: '#991B1B' },
+      ETA_EXCEEDED: { label: 'Vượt ETA hẹn', bg: '#FEF3C7', color: '#92400E' },
+      DUE_SOON: { label: 'Sắp đến hạn', bg: '#FEF3C7', color: '#B45309' },
+      EXPIRING_SOON: { label: 'Sắp hết hiệu lực', bg: '#E0E7FF', color: '#3730A3' },
+      ALERT: { label: 'Cảnh báo', bg: '#E2E8F0', color: '#334155' },
+      INFO: { label: 'Thông tin', bg: '#E2E8F0', color: '#334155' }
+    };
+
+    let state = {
+      filter_read: 'ALL',
+      rule: '',
+      search: '',
+      offset: 0,
+      limit: 10
+    };
+    let listData = null;
+    let isLoading = false;
+    let isMutating = false;
+
+    const dialog = new frappe.ui.Dialog({
+      title: 'Trung tâm Cảnh báo & Thông báo (M02 / M04 / B07)',
+      size: 'extra-large',
+      static: true
+    });
+
+    const $wrapper = $(`
+      <div class="shd-tech-ws">
+        <div class="shd-tech-card" style="background: #F8FAFC;">
+          <div class="shd-tech-row-3" style="margin-top: 0;">
+            <div>
+              <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Trạng thái đọc</label>
+              <select class="form-control input-sm notif-filter-read">
+                <option value="ALL">Tất cả thông báo</option>
+                <option value="UNREAD">Chưa đọc</option>
+                <option value="READ">Đã đọc</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Loại cảnh báo</label>
+              <select class="form-control input-sm notif-filter-rule">
+                <option value="">Tất cả loại cảnh báo</option>
+                <option value="SLA_RESPONSE">SLA Phản hồi</option>
+                <option value="SLA_RESTORATION">SLA Khôi phục</option>
+                <option value="SUPPLY_ETA">ETA Vật tư (IC-03)</option>
+                <option value="PM_DUE">PM Định kỳ</option>
+                <option value="FINDING_DUE">Finding quá hạn</option>
+                <option value="AGREEMENT_EXPIRY">Hợp đồng sắp hết hiệu lực</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Tìm theo mã / nội dung</label>
+              <input type="text" class="form-control input-sm notif-filter-search" placeholder="Mã hồ sơ, từ khóa...">
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; justify-content: space-between;">
+            <span class="notif-summary-note" style="font-size: 12px; color: #334155;">Đang tải...</span>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-default btn-sm notif-btn-refresh shd-tech-inline-btn">Làm mới</button>
+              <button type="button" class="btn btn-default btn-sm notif-btn-read-all shd-tech-inline-btn">Đánh dấu tất cả đã đọc</button>
+              <button type="button" class="btn btn-primary btn-sm notif-btn-trigger shd-tech-inline-btn" style="display: none;">Chạy kiểm tra cảnh báo ngay</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="notif-list-area"></div>
+        <div class="notif-monitor-area"></div>
+      </div>
+    `);
+
+    dialog.$body.html($wrapper);
+
+    function renderLoading() {
+      $wrapper.find('.notif-list-area').html(`
+        <div class="shd-tech-card" style="text-align: center; padding: 20px; color: #475569; font-size: 12px;">
+          Đang tải danh sách thông báo & kiểm tra quyền truy cập chứng từ nguồn...
+        </div>
+      `);
+    }
+
+    function renderError(msg) {
+      $wrapper.find('.notif-list-area').html(`
+        <div class="shd-tech-card" style="background: #FEF2F2; border-color: #FECACA; color: #991B1B; font-size: 12px;">
+          <strong>Không tải được danh sách thông báo:</strong> ${frappe.utils.escape_html(msg)}
+        </div>
+      `);
+    }
+
+    function renderList() {
+      const data = listData && listData.data;
+      const page = (listData && listData.page) || {};
+      if (!data) return;
+
+      const items = data.items || [];
+      const caps = data.capabilities || {};
+      $wrapper.find('.notif-btn-trigger').toggle(Boolean(caps.can_trigger_alert_cycle));
+      $wrapper.find('.notif-summary-note').html(
+        `Chưa đọc: <strong>${data.unread_count || 0}</strong> · Khớp bộ lọc: <strong>${data.total_filtered || 0}</strong>`
+      );
+
+      if (!items.length) {
+        $wrapper.find('.notif-list-area').html(`
+          <div class="shd-tech-card" style="text-align: center; padding: 22px; color: #64748B; font-size: 12px;">
+            Không có thông báo nào phù hợp bộ lọc hiện tại.
+          </div>
+        `);
+      } else {
+        const rowsHtml = items.map(item => {
+          const badge = LEVEL_BADGE[item.level] || LEVEL_BADGE.ALERT;
+          const ruleLabel = RULE_LABELS[item.rule] || item.rule;
+          const unreadStyle = item.read
+            ? 'background: #FFFFFF; border-color: #E2E8F0;'
+            : 'background: #F8FAFC; border-left: 4px solid #1D4ED8; border-color: #BFDBFE;';
+          const readBadge = item.read
+            ? '<span class="badge" style="background: #F1F5F9; color: #475569;">Đã đọc</span>'
+            : '<span class="badge" style="background: #DBEAFE; color: #1D4ED8;">Chưa đọc</span>';
+          const openBtn = (item.accessible && item.source)
+            ? `<a href="${deskRouteUrl(item.source.doctype, item.source.name)}" class="btn btn-xs btn-default shd-tech-inline-btn notif-open-doc" data-doctype="${frappe.utils.escape_html(item.source.doctype)}" data-name="${frappe.utils.escape_html(item.source.name)}">Mở ${frappe.utils.escape_html(item.source.name)}</a>`
+            : `<span class="badge" style="background: #F1F5F9; color: #64748B;">Không thể mở (ngoài scope hiện tại)</span>`;
+          const markBtn = !item.read
+            ? `<button type="button" class="btn btn-xs btn-default shd-tech-inline-btn notif-btn-read-one" data-id="${frappe.utils.escape_html(item.notification_id)}">Đánh dấu đã đọc</button>`
+            : '';
+
+          return `
+            <div class="shd-tech-card" style="${unreadStyle} margin-bottom: 8px;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+                <div style="min-width: 0; flex: 1 1 240px;">
+                  <div style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-bottom: 4px;">
+                    ${readBadge}
+                    <span class="badge" style="background: ${badge.bg}; color: ${badge.color};">${frappe.utils.escape_html(badge.label)}</span>
+                    <span class="badge" style="background: #E2E8F0; color: #0F172A;">${frappe.utils.escape_html(ruleLabel)}</span>
+                    ${item.bucket ? `<span style="font-size: 10px; color: #64748B; font-family: 'JetBrains Mono', monospace;">${frappe.utils.escape_html(item.bucket)}</span>` : ''}
+                  </div>
+                  <div style="font-weight: 700; font-size: 13px; color: #0F172A; word-break: break-word;">${frappe.utils.escape_html(item.title || '')}</div>
+                  <div style="font-size: 12px; color: #334155; margin-top: 3px; word-break: break-word;">${frappe.utils.escape_html(item.description || '')}</div>
+                  <div style="font-size: 11px; color: #64748B; margin-top: 4px;">
+                    Gửi lúc: <strong>${frappe.utils.escape_html(item.created_at || '-')}</strong>
+                    ${item.due_at ? ` · Hạn gốc: <strong>${frappe.utils.escape_html(item.due_at)}</strong>` : ''}
+                    ${item.customer ? ` · Khách: <strong>${frappe.utils.escape_html(item.customer)}</strong>` : ''}
+                  </div>
+                </div>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; flex-shrink: 0;">
+                  ${openBtn}
+                  ${markBtn}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        $wrapper.find('.notif-list-area').html(`
+          ${rowsHtml}
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+            <span style="font-size: 11px; color: #64748B;">Đang hiển thị ${page.offset + 1}–${page.offset + items.length} / ${data.total_filtered || items.length}</span>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" class="btn btn-xs btn-default notif-btn-prev" ${page.offset > 0 ? '' : 'disabled'}>← Trước</button>
+              <button type="button" class="btn btn-xs btn-default notif-btn-next" ${page.has_more ? '' : 'disabled'}>Sau →</button>
+            </div>
+          </div>
+        `);
+      }
+
+      const mon = data.monitor;
+      if (!mon) {
+        $wrapper.find('.notif-monitor-area').empty();
+        return;
+      }
+      const runs = mon.recent_runs || [];
+      const runsHtml = runs.length
+        ? runs.map(r => `
+            <div style="padding: 6px 8px; border: 1px solid #E2E8F0; border-radius: 6px; margin-bottom: 4px; font-size: 11px; background: #FFFFFF;">
+              <strong>Run ${frappe.utils.escape_html(r.run_id)}</strong>
+              · <span class="badge" style="background: ${r.status === 'SUCCESS' ? '#DCFCE7' : '#FEF3C7'}; color: ${r.status === 'SUCCESS' ? '#166534' : '#92400E'};">${frappe.utils.escape_html(r.status)}</span>
+              · User: <code>${frappe.utils.escape_html(r.service_user || '-')}</code>
+              · Sent: <strong>${r.sent || 0}</strong>, Dedup: <strong>${r.deduplicated || 0}</strong>, Skipped(scope/stale): <strong>${(r.skipped_scope || 0) + (r.skipped_stale || 0)}</strong>, Lỗi: <strong>${r.errors_count || 0}</strong>
+              · C03 ETA: <code>${frappe.utils.escape_html(r.c03_eta_status || 'PENDING_INTEGRATION')}</code>
+            </div>
+          `).join('')
+        : '<div style="font-size: 11px; color: #64748B;">Chưa có lịch sử lượt chạy job cảnh báo trong phiên này.</div>';
+
+      $wrapper.find('.notif-monitor-area').html(`
+        <div class="shd-tech-card" style="background: #F8FAFC; margin-top: 10px;">
+          <div style="font-weight: 700; font-size: 12px; margin-bottom: 6px;">Giám sát Job Cảnh báo & Policy (A01 / A06 / IC-07)</div>
+          <div style="font-size: 11px; color: #475569; margin-bottom: 6px;">
+            Service Identity (<code>shd_notification_user</code>): <strong>${mon.service_user_configured ? 'Đã cấu hình' : 'Chưa cấu hình (chờ A06)'}</strong>
+            · Nguồn ngưỡng: <code>${frappe.utils.escape_html(mon.config_source || 'fallback_pending_a01_d04')}</code>
+          </div>
+          ${runsHtml}
+        </div>
+      `);
+    }
+
+    async function loadNotifications() {
+      if (isLoading) return;
+      isLoading = true;
+      renderLoading();
+      try {
+        const res = await frappe.call({
+          method: 'smart_helpdesk.service_queries.get_user_notifications',
+          type: 'POST',
+          args: state
+        });
+        listData = (res && res.message) || null;
+        renderList();
+      } catch (err) {
+        renderError(extractServerError(err));
+      } finally {
+        isLoading = false;
+      }
+    }
+
+    $wrapper.on('change', '.notif-filter-read, .notif-filter-rule', () => {
+      state.filter_read = $wrapper.find('.notif-filter-read').val() || 'ALL';
+      state.rule = $wrapper.find('.notif-filter-rule').val() || '';
+      state.offset = 0;
+      loadNotifications();
+    });
+    $wrapper.on('input', '.notif-filter-search', () => {
+      state.search = ($wrapper.find('.notif-filter-search').val() || '').trim();
+      state.offset = 0;
+      loadNotifications();
+    });
+    $wrapper.on('click', '.notif-btn-refresh', () => loadNotifications());
+    $wrapper.on('click', '.notif-btn-prev', () => {
+      state.offset = Math.max(0, state.offset - state.limit);
+      loadNotifications();
+    });
+    $wrapper.on('click', '.notif-btn-next', () => {
+      state.offset += state.limit;
+      loadNotifications();
+    });
+
+    $wrapper.on('click', '.notif-btn-read-one', async function() {
+      if (isMutating) return;
+      const nid = $(this).attr('data-id');
+      if (!nid) return;
+      isMutating = true;
+      try {
+        await frappe.call({
+          method: 'smart_helpdesk.service_queries.mark_user_notification_read',
+          type: 'POST',
+          args: { notification_id: nid }
+        });
+        await loadNotifications();
+        if (typeof refreshParent === 'function') refreshParent();
+      } catch (err) {
+        frappe.msgprint(extractServerError(err));
+      } finally {
+        isMutating = false;
+      }
+    });
+
+    $wrapper.on('click', '.notif-btn-read-all', async function() {
+      if (isMutating) return;
+      isMutating = true;
+      try {
+        await frappe.call({
+          method: 'smart_helpdesk.service_queries.mark_user_notification_read',
+          type: 'POST',
+          args: { mark_all: 1 }
+        });
+        await loadNotifications();
+        if (typeof refreshParent === 'function') refreshParent();
+      } catch (err) {
+        frappe.msgprint(extractServerError(err));
+      } finally {
+        isMutating = false;
+      }
+    });
+
+    $wrapper.on('click', '.notif-btn-trigger', async function() {
+      if (isMutating) return;
+      isMutating = true;
+      try {
+        const res = await frappe.call({
+          method: 'smart_helpdesk.service_queries.run_alert_monitor',
+          type: 'POST',
+          args: { run_now: 1 }
+        });
+        const rr = res && res.message && res.message.data && res.message.data.run_result;
+        if (rr && rr.enabled) {
+          frappe.show_alert({ message: `Đã chạy kiểm tra cảnh báo: gửi mới ${rr.sent}, bỏ qua trùng ${rr.deduplicated}`, indicator: 'green' });
+        } else {
+          frappe.show_alert({ message: 'Chưa cấu hình shd_notification_user (chờ A06)', indicator: 'orange' });
+        }
+        await loadNotifications();
+      } catch (err) {
+        frappe.msgprint(extractServerError(err));
+      } finally {
+        isMutating = false;
+      }
+    });
+
+    $wrapper.on('click', '.notif-open-doc', function(e) {
+      e.preventDefault();
+      const dt = $(this).attr('data-doctype');
+      const dn = $(this).attr('data-name');
+      dialog.hide();
+      if (dt && dn) {
+        frappe.set_route('Form', dt, dn);
+      }
+    });
+
+    dialog.show();
+    loadNotifications();
+  }
+
   window.shd_operations = {
     openCommand,
     openMaster,
@@ -3884,7 +4204,8 @@
     openTechnicianWorkspace,
     openEquipmentProfile,
     openPmWorkspace,
-    openKpiDashboard
+    openKpiDashboard,
+    openNotificationsCenter
   };
 
   const names = ['Site','Access Grant','Contact Authority','Equipment','Agreement','Entitlement','Request','Incident','Work Source',
@@ -3923,6 +4244,9 @@
         if (['SHD KPI Snapshot', 'SHD Request', 'SHD PM Occurrence', 'SHD Work Order', 'SHD Charge'].includes(doctype)) {
           frm.add_custom_button('Dashboard KPI', () => openKpiDashboard(() => frm.reload_doc(), doctype === 'SHD KPI Snapshot' ? frm.doc.name : null));
         }
+        if (['SHD Request', 'SHD Work Order', 'SHD PM Occurrence', 'SHD Finding', 'SHD Agreement', 'SHD Demand'].includes(doctype)) {
+          frm.add_custom_button('Cảnh báo & Thông báo', () => openNotificationsCenter(() => frm.reload_doc()));
+        }
       }
     });
     frappe.listview_settings[doctype] = {
@@ -3950,9 +4274,21 @@
         if (['SHD KPI Snapshot', 'SHD Request', 'SHD PM Occurrence', 'SHD Charge'].includes(doctype)) {
           list.page.add_inner_button('Dashboard KPI', () => openKpiDashboard(() => list.refresh()));
         }
+        if (['SHD Request', 'SHD Work Order', 'SHD PM Occurrence', 'SHD Finding', 'SHD Agreement', 'SHD Demand'].includes(doctype)) {
+          list.page.add_inner_button('Cảnh báo & Thông báo', () => openNotificationsCenter(() => list.refresh()));
+        }
       }
     };
   }
+
+  frappe.listview_settings['Notification Log'] = frappe.listview_settings['Notification Log'] || {};
+  const _origNotifOnload = frappe.listview_settings['Notification Log'].onload;
+  frappe.listview_settings['Notification Log'].onload = function(list) {
+    if (typeof _origNotifOnload === 'function') {
+      _origNotifOnload(list);
+    }
+    list.page.add_inner_button('Trung tâm Cảnh báo SHD', () => openNotificationsCenter(() => list.refresh()));
+  };
 
   // Enhanced SLA indicators for SHD Request list view
   frappe.listview_settings['SHD Request'].add_fields = [

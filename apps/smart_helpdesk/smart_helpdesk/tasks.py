@@ -90,3 +90,12 @@ def build_daily_reports():
         return {"enabled": True, "snapshots": count}
     finally:
         frappe.set_user(original)
+
+
+def dispatch_due_alerts():
+    user = service_user("shd_notification_user")
+    if not user:
+        return {"enabled": False, "sent": 0, "reason": "shd_notification_user not configured"}
+    from smart_helpdesk.alerts import run_alert_cycle
+
+    return {"enabled": True, **run_alert_cycle(service_identity=user)}

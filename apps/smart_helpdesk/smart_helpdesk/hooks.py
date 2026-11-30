@@ -35,6 +35,11 @@ permission_query_conditions = {
     for name in _SCHEMAS
 }
 has_permission = {name: "smart_helpdesk.security.has_permission" for name in _SCHEMAS}
+has_permission["Notification Log"] = "smart_helpdesk.security.notification_has_permission"
 doctype_js = {name: "public/js/operations.js" for name in _SCHEMAS}
 doctype_list_js = {name: "public/js/operations.js" for name in _SCHEMAS}
-scheduler_events = {"daily": ["smart_helpdesk.tasks.generate_due_pm", "smart_helpdesk.tasks.build_daily_reports"]}
+doctype_list_js["Notification Log"] = "public/js/operations.js"
+scheduler_events = {
+    "hourly": ["smart_helpdesk.tasks.dispatch_due_alerts"],
+    "daily": ["smart_helpdesk.tasks.generate_due_pm", "smart_helpdesk.tasks.build_daily_reports"],
+}

@@ -3207,3 +3207,114 @@ def get_kpi_drilldown(
         },
         "page": {"offset": parsed_offset, "limit": parsed_limit, "has_more": has_more},
     }
+
+
+@frappe.whitelist(methods=["POST"])
+def get_user_notifications(filter_read="ALL", rule=None, search=None, offset=0, limit=20):
+    """B07: Paginated, live-permission-checked in-app notifications for the authenticated user."""
+    user = frappe.session.user
+    if not user or user == "Guest":
+        frappe.throw("Authentication required", frappe.PermissionError)
+
+    parsed_offset, parsed_limit = _parse_pagination(offset, limit)
+    tz_name = site_timezone()
+    observed_at = datetime.now(UTC).isoformat()
+
+    from smart_helpdesk.alerts import (
+        ALERT_RULES,
+        fetch_user_notifications,
+        get_alert_policy,
+        get_recent_alert_runs,
+    )
+
+    res = fetch_user_notifications(
+        user,
+        filter_read=filter_read,
+        rule=rule,
+        search=search,
+        offset=parsed_offset,
+        limit=parsed_limit,
+    )
+    user_roles = roles(user)
+    can_monitor = user == "Administrator" or bool(user_roles & {"AIS Service Manager", "AIS Dispatcher"})
+    can_trigger = bool(
+        (user == "Administrator" or "AIS Service Manager" in user_roles)
+        and frappe.conf.get("shd_notification_user")
+    )
+    policy = get_alert_policy() if can_monitor else None
+    recent_runs = get_recent_alert_runs()[:5] if can_monitor else []
+
+    return {
+        "contract_version": "1.0",
+        "observed_at": observed_at,
+        "timezone": tz_name,
+        "data": {
+            "user": user,
+            "unread_count": res["unread_count"],
+            "total_filtered": res["total_filtered"],
+            "rules": list(ALERT_RULES),
+            "items": res["items"],
+            "capabilities": {
+                "can_monitor": can_monitor,
+                "can_trigger_alert_cycle": can_trigger,
+            },
+            "monitor": {
+                "service_user_configured": bool(frappe.conf.get("shd_notification_user")),
+                "config_source": policy["config_source"] if policy else None,
+                "recent_runs": recent_runs,
+            } if can_monitor else None,
+        },
+        "page": {"offset": parsed_offset, "limit": parsed_limit, "has_more": res["has_more"]},
+    }
+
+
+@frappe.whitelist(methods=["POST"])
+def mark_user_notification_read(notification_id=None, mark_all=False):
+    """B07: Mark current user's Notification Log row(s) as read without touching source docs."""
+    user = frappe.session.user
+    if not user or user == "Guest":
+        frappe.throw("Authentication required", frappe.PermissionError)
+    from smart_helpdesk.alerts import mark_user_notifications_read
+
+    mark_all_flag = mark_all in (True, 1, "1", "true", "True")
+    out = mark_user_notifications_read(user, notification_id=notification_id, mark_all=mark_all_flag)
+    return {
+        "contract_version": "1.0",
+        "observed_at": datetime.now(UTC).isoformat(),
+        "timezone": site_timezone(),
+        "data": out,
+    }
+
+
+@frappe.whitelist(methods=["POST"])
+def run_alert_monitor(run_now=False):
+    """B07: Inspect alert scheduler policy/history or invoke configured service-user cycle."""
+    user = frappe.session.user
+    if not user or user == "Guest":
+        frappe.throw("Authentication required", frappe.PermissionError)
+    user_roles = roles(user)
+    if user != "Administrator" and not (user_roles & {"AIS Service Manager", "AIS Dispatcher"}):
+        frappe.throw("Alert monitor requires Service Manager or Dispatcher role", frappe.PermissionError)
+
+    from smart_helpdesk.alerts import get_alert_policy, get_recent_alert_runs
+
+    run_result = None
+    if run_now in (True, 1, "1", "true", "True"):
+        if user != "Administrator" and "AIS Service Manager" not in user_roles:
+            frappe.throw("Manual alert cycle execution requires Service Manager role", frappe.PermissionError)
+        from smart_helpdesk.tasks import dispatch_due_alerts
+
+        run_result = dispatch_due_alerts()
+
+    policy = get_alert_policy()
+    return {
+        "contract_version": "1.0",
+        "observed_at": datetime.now(UTC).isoformat(),
+        "timezone": site_timezone(),
+        "data": {
+            "policy": policy,
+            "service_user_configured": bool(frappe.conf.get("shd_notification_user")),
+            "recent_runs": get_recent_alert_runs()[:10],
+            "run_result": run_result,
+        },
+    }

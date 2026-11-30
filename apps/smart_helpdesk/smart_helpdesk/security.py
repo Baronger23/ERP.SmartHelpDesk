@@ -77,6 +77,20 @@ def has_permission(doc, user=None, permission_type=None, **kwargs):
     return permits(doc, user=user)
 
 
+def notification_has_permission(doc, user=None, permission_type=None, **kwargs):
+    user = user or frappe.session.user
+    if user == "Administrator":
+        return None
+    if doc.get("app") != "smart_helpdesk":
+        return None
+    if user == "Guest" or doc.get("for_user") != user:
+        return False
+    dt, dn = doc.get("document_type"), doc.get("document_name")
+    if dt in SCHEMAS and dn and frappe.db.exists(dt, dn):
+        return permits(frappe.get_doc(dt, dn), "read", user=user)
+    return None
+
+
 def query_conditions(doctype, user=None):
     user = user or frappe.session.user
     if user == "Administrator":
