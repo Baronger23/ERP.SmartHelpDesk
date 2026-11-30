@@ -20,26 +20,49 @@ def generate_due_pm():
     user = service_user("shd_scheduler_user")
     if not user:
         return {"enabled": False, "created": 0}
+    try:
+        max_per_run = int(frappe.conf.get("shd_pm_max_per_run") or 50)
+    except (TypeError, ValueError):
+        max_per_run = 50
+    max_per_run = min(max(max_per_run, 1), 200)
     original = frappe.session.user
     count = 0
     try:
         frappe.set_user(user)
         # get_list applies the same row permissions as Desk; no administrator-wide scan.
-        plans = frappe.get_list("SHD PM Plan", filters={"status": "Active"}, fields=["name", "revision", "first_due", "interval_days"], limit_page_length=0)
+        plans = frappe.get_list(
+            "SHD PM Plan",
+            filters={"status": "Active"},
+            fields=["name", "revision", "equipment", "first_due", "interval_days"],
+            order_by="first_due asc, name asc",
+            limit_page_length=0,
+        )
         for plan in plans:
-            latest = (getdate() - getdate(plan.first_due)).days // int(plan.interval_days)
+            interval = int(plan.interval_days or 0)
+            if interval <= 0:
+                continue
+            if plan.equipment and not frappe.get_list(
+                "SHD Equipment", filters={"name": plan.equipment, "status": "Active"}, limit_page_length=1
+            ):
+                continue
+            latest = (getdate() - getdate(plan.first_due)).days // interval
             if latest < 0:
                 continue
-            existing = set(frappe.get_list("SHD PM Occurrence", filters={"plan": plan.name, "plan_version": plan.revision}, pluck="period_key", limit_page_length=0))
+            existing = set(frappe.get_list(
+                "SHD PM Occurrence",
+                filters={"plan": plan.name, "plan_version": plan.revision},
+                pluck="period_key",
+                limit_page_length=0,
+            ))
             for ordinal in range(latest + 1):
                 if str(ordinal) in existing:
                     continue
                 execute("generate_pm", {"plan": plan.name, "period_key": str(ordinal)},
                         f"scheduled-pm:{plan.name}:{plan.revision}:{ordinal}")
                 count += 1
-                if count >= 50:
-                    return {"enabled": True, "created": count, "catchup_may_remain": True}
-        return {"enabled": True, "created": count, "catchup_may_remain": False}
+                if count >= max_per_run:
+                    return {"enabled": True, "created": count, "catchup_may_remain": True, "service_user": user}
+        return {"enabled": True, "created": count, "catchup_may_remain": False, "service_user": user}
     finally:
         frappe.set_user(original)
 

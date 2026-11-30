@@ -89,7 +89,7 @@ def _setup_b03_fixtures():
 
     site_a = frappe.db.get_value("SHD Site", {"customer": CUSTOMER_A})
     site_b = frappe.db.get_value("SHD Site", {"customer": CUSTOMER_B})
-    eq_a = frappe.db.get_value("SHD Equipment", {"site": site_a})
+    eq_a = frappe.db.get_value("SHD Equipment", {"site": site_a, "equipment_code": "ACC-EQ-001"}) or frappe.db.get_value("SHD Equipment", {"site": site_a})
     eq_b = frappe.db.get_value("SHD Equipment", {"site": site_b})
     if not eq_b:
         eq_b = _call("Administrator", "register", record_type="SHD Equipment", values={

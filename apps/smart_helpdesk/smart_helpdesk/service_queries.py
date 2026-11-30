@@ -178,14 +178,23 @@ def _pm_attention_items(customer, site, owner, now, tz_name):
             plan_owners[p.name] = p.service_owner
 
     pm_threshold = due_soon_threshold("PM_ORIGINAL")
+    today = getdate(now)
     items = []
     for r in rows:
         pm_owner = plan_owners.get(r.plan) or None
         if owner and pm_owner != owner:
             continue
-        due_dt = get_datetime(r.due_original) if r.due_original else None
-        attention = _classify_deadline(due_dt, now, pm_threshold, is_waiting=False)
-        if not attention:
+        due_d = getdate(r.due_original) if r.due_original else None
+        if not due_d:
+            attention = "MISSING_DATA"
+            sort_due = datetime.max
+        elif due_d < today:
+            attention = "OVERDUE"
+            sort_due = datetime.combine(due_d, time.max)
+        elif due_d == today or (datetime.combine(due_d, time.min) - now) <= pm_threshold:
+            attention = "DUE_SOON"
+            sort_due = datetime.combine(due_d, time.max)
+        else:
             continue
         items.append({
             "source": source_ref("SHD PM Occurrence", r.name, r.revision),
@@ -199,7 +208,7 @@ def _pm_attention_items(customer, site, owner, now, tz_name):
             "due_kind": "PM_ORIGINAL",
             "attention": attention,
             "waits": [],
-            "_sort_due": due_dt or datetime.max,
+            "_sort_due": sort_due,
         })
     return items
 
@@ -1368,4 +1377,830 @@ def get_evidence_files(work_order_id):
             "work_order": source_ref("SHD Work Order", wo.name, wo.revision),
             "files": _fetch_wo_attachments(wo.name, visits, tz_name),
         },
+    }
+
+
+def _pm_due_state(due_original, status, completed_at, now, pm_threshold):
+    due_d = getdate(due_original) if due_original else None
+    today = getdate(now)
+    if status == "Cancelled":
+        return "CANCELLED"
+    if status == "Completed":
+        if not due_d or not completed_at:
+            return "COMPLETED"
+        return "COMPLETED_ON_TIME" if getdate(completed_at) <= due_d else "COMPLETED_LATE"
+    if not due_d:
+        return "MISSING_DATA"
+    if due_d < today:
+        return "OVERDUE"
+    if due_d == today or (datetime.combine(due_d, time.min) - now) <= pm_threshold:
+        return "DUE_SOON"
+    return "ON_SCHEDULE"
+
+
+def _site_title_map(site_names):
+    site_names = list({s for s in site_names if s})
+    if not site_names:
+        return {}
+    return {
+        s.name: (s.title or s.name)
+        for s in frappe.qb.get_query(
+            "SHD Site", fields=["name", "title"], filters=[["name", "in", site_names]], ignore_permissions=False
+        ).run(as_dict=True)
+    }
+
+
+def _equipment_work_orders_query(eq_row, wo_status=None):
+    from pypika import Criterion
+
+    eq_scope = {"company": eq_row.company, "customer": eq_row.customer, "site": eq_row.site}
+    origin_pairs = []
+    for doctype, field in (("SHD Incident", "incident"), ("SHD Request", "request"), ("SHD PM Occurrence", "pm_occurrence")):
+        sub = frappe.qb.get_query(
+            doctype,
+            fields=["name"],
+            filters={**eq_scope, "equipment": eq_row.name},
+            ignore_permissions=False,
+        )
+        origin_pairs.append((field, sub))
+
+    src_tbl = frappe.qb.DocType("SHD Work Source")
+    src_query = frappe.qb.get_query("SHD Work Source", fields=["name"], filters=eq_scope, ignore_permissions=False).where(
+        Criterion.any(src_tbl[field].isin(sub) for field, sub in origin_pairs)
+    )
+
+    wo_tbl = frappe.qb.DocType("SHD Work Order")
+    filters = {**eq_scope}
+    if wo_status:
+        filters["status"] = wo_status
+    return frappe.qb.get_query(
+        "SHD Work Order",
+        fields=[
+            "name", "revision", "company", "customer", "site", "status", "source",
+            "package_key", "scope", "required_for_restoration", "technician",
+            "required_skill", "scheduled_start", "scheduled_end", "restored_at",
+            "accepted_at", "creation",
+        ],
+        filters=filters,
+        order_by="creation desc, name desc",
+        ignore_permissions=False,
+    ).where(wo_tbl.source.isin(src_query))
+
+
+def _enrich_pm_occurrences(pm_rows, tz_name, include_checklist=False):
+    if not pm_rows:
+        return []
+    now = now_datetime()
+    pm_threshold = due_soon_threshold("PM_ORIGINAL")
+    pm_names = [r.name for r in pm_rows]
+    plan_names = list({r.plan for r in pm_rows if r.plan})
+    eq_names = list({r.equipment for r in pm_rows if r.equipment})
+
+    plan_map = {}
+    if plan_names:
+        for p in frappe.qb.get_query(
+            "SHD PM Plan",
+            fields=["name", "revision", "interval_days", "service_owner", "status"],
+            filters=[["name", "in", plan_names]],
+            ignore_permissions=False,
+        ).run(as_dict=True):
+            plan_map[p.name] = p
+
+    eq_map = {}
+    if eq_names:
+        for e in frappe.qb.get_query(
+            "SHD Equipment",
+            fields=["name", "equipment_code", "model", "serial_number", "criticality"],
+            filters=[["name", "in", eq_names]],
+            ignore_permissions=False,
+        ).run(as_dict=True):
+            eq_map[e.name] = e
+
+    sites = _site_title_map([r.site for r in pm_rows])
+
+    src_rows = frappe.qb.get_query(
+        "SHD Work Source",
+        fields=["name", "pm_occurrence"],
+        filters=[["pm_occurrence", "in", pm_names]],
+        ignore_permissions=False,
+    ).run(as_dict=True)
+    src_to_pm = {s.name: s.pm_occurrence for s in src_rows}
+    pm_wo_by_pm = {}
+    if src_to_pm:
+        for w in frappe.qb.get_query(
+            "SHD Work Order",
+            fields=["name", "revision", "source", "package_key", "status", "technician", "scheduled_start", "scheduled_end", "restored_at"],
+            filters=[["source", "in", list(src_to_pm.keys())], ["package_key", "=", "PM_MAIN"]],
+            ignore_permissions=False,
+        ).run(as_dict=True):
+            pm_id = src_to_pm.get(w.source)
+            if pm_id:
+                pm_wo_by_pm[pm_id] = w
+
+    finding_counts = {}
+    for f in frappe.qb.get_query(
+        "SHD Finding",
+        fields=["name", "pm_occurrence", "status"],
+        filters=[["pm_occurrence", "in", pm_names]],
+        ignore_permissions=False,
+    ).run(as_dict=True):
+        entry = finding_counts.setdefault(f.pm_occurrence, {"total": 0, "open": 0})
+        entry["total"] += 1
+        if f.status in ("Open", "Monitoring", "Repair pending"):
+            entry["open"] += 1
+
+    out = []
+    for r in pm_rows:
+        plan = plan_map.get(r.plan)
+        eq = eq_map.get(r.equipment)
+        wo = pm_wo_by_pm.get(r.name)
+        det = data(r.details) or {}
+        fc = finding_counts.get(r.name, {"total": 0, "open": 0})
+        due_state = _pm_due_state(r.due_original, r.status, r.completed_at, now, pm_threshold)
+        item = {
+            "source": source_ref("SHD PM Occurrence", r.name, r.revision),
+            "occurrence": r.name,
+            "plan": r.plan,
+            "plan_version": int(r.plan_version or 1),
+            "interval_days": int(plan.interval_days) if plan and plan.interval_days else None,
+            "service_owner": plan.service_owner if plan else None,
+            "equipment": r.equipment,
+            "equipment_code": eq.equipment_code if eq else None,
+            "equipment_model": eq.model if eq else None,
+            "serial_number": eq.serial_number if eq else None,
+            "company": r.company,
+            "customer": r.customer or "",
+            "site": r.site or "",
+            "site_title": sites.get(r.site) or r.site or "",
+            "period_key": r.period_key,
+            "due_original": str(r.due_original) if r.due_original else None,
+            "due_adjusted": str(r.due_adjusted) if r.due_adjusted else None,
+            "is_postponed": bool(r.due_adjusted),
+            "pm_due_state": due_state,
+            "postponement": {
+                "reason": det.get("postponement_reason"),
+                "approved_by": det.get("approved_by"),
+            } if (r.due_adjusted or det.get("postponement_reason")) else None,
+            "status": r.status,
+            "completed_at": iso_timestamp(r.completed_at, tz_name),
+            "pm_work_order": {
+                "source": source_ref("SHD Work Order", wo.name, wo.revision),
+                "work_order": wo.name,
+                "status": wo.status,
+                "technician": wo.technician,
+                "scheduled_start": iso_timestamp(wo.scheduled_start, tz_name),
+                "scheduled_end": iso_timestamp(wo.scheduled_end, tz_name),
+                "restored_at": iso_timestamp(wo.restored_at, tz_name),
+                "can_complete_pm_now": bool(r.status == "Scheduled" and wo.status in ("In progress", "Technically complete", "Customer accepted")),
+            } if wo else None,
+            "findings_total": fc["total"],
+            "open_findings_count": fc["open"],
+        }
+        if include_checklist:
+            item["checklist"] = data(r.checklist) or []
+            item["observations"] = data(r.observations) or []
+        out.append(item)
+    return out
+
+
+def _enrich_findings(finding_rows, tz_name):
+    if not finding_rows:
+        return []
+    pm_names = list({f.pm_occurrence for f in finding_rows if f.pm_occurrence})
+    eq_names = list({f.equipment for f in finding_rows if f.equipment})
+    inc_names = list({f.incident for f in finding_rows if f.incident})
+
+    pm_map = {}
+    if pm_names:
+        for p in frappe.qb.get_query(
+            "SHD PM Occurrence",
+            fields=["name", "revision", "plan", "period_key", "due_original", "status"],
+            filters=[["name", "in", pm_names]],
+            ignore_permissions=False,
+        ).run(as_dict=True):
+            pm_map[p.name] = p
+
+    eq_map = {}
+    if eq_names:
+        for e in frappe.qb.get_query(
+            "SHD Equipment",
+            fields=["name", "equipment_code", "model", "serial_number"],
+            filters=[["name", "in", eq_names]],
+            ignore_permissions=False,
+        ).run(as_dict=True):
+            eq_map[e.name] = e
+
+    inc_map = {}
+    wo_by_inc = {}
+    if inc_names:
+        for inc in frappe.qb.get_query(
+            "SHD Incident",
+            fields=["name", "revision", "status", "subject", "restored_at", "accepted_at"],
+            filters=[["name", "in", inc_names]],
+            ignore_permissions=False,
+        ).run(as_dict=True):
+            inc_map[inc.name] = inc
+
+        src_rows = frappe.qb.get_query(
+            "SHD Work Source",
+            fields=["name", "incident"],
+            filters=[["incident", "in", inc_names]],
+            ignore_permissions=False,
+        ).run(as_dict=True)
+        src_to_inc = {s.name: s.incident for s in src_rows}
+        if src_to_inc:
+            for w in frappe.qb.get_query(
+                "SHD Work Order",
+                fields=["name", "revision", "source", "package_key", "scope", "status", "technician", "restored_at", "accepted_at"],
+                filters=[["source", "in", list(src_to_inc.keys())]],
+                order_by="creation asc, name asc",
+                ignore_permissions=False,
+            ).run(as_dict=True):
+                inc_id = src_to_inc.get(w.source)
+                if inc_id:
+                    wo_by_inc.setdefault(inc_id, []).append({
+                        "source": source_ref("SHD Work Order", w.name, w.revision),
+                        "work_order": w.name,
+                        "package_key": w.package_key,
+                        "scope": w.scope,
+                        "status": w.status,
+                        "technician": w.technician,
+                        "restored_at": iso_timestamp(w.restored_at, tz_name),
+                        "accepted_at": iso_timestamp(w.accepted_at, tz_name),
+                    })
+
+    sites = _site_title_map([f.site for f in finding_rows])
+    out = []
+    for f in finding_rows:
+        pm = pm_map.get(f.pm_occurrence)
+        eq = eq_map.get(f.equipment)
+        inc = inc_map.get(f.incident) if f.incident else None
+        det = data(f.details) or {}
+        out.append({
+            "source": source_ref("SHD Finding", f.name, f.revision),
+            "finding": f.name,
+            "status": f.status,
+            "description": f.description,
+            "severity": f.severity,
+            "service_owner": f.service_owner,
+            "due_at": iso_timestamp(f.due_at, tz_name),
+            "due_at_local": str(f.due_at) if f.due_at else None,
+            "company": f.company,
+            "customer": f.customer or "",
+            "site": f.site or "",
+            "site_title": sites.get(f.site) or f.site or "",
+            "equipment": f.equipment,
+            "equipment_code": eq.equipment_code if eq else None,
+            "equipment_model": eq.model if eq else None,
+            "pm_occurrence": {
+                "source": source_ref("SHD PM Occurrence", pm.name, pm.revision),
+                "occurrence": pm.name,
+                "plan": pm.plan,
+                "period_key": pm.period_key,
+                "due_original": str(pm.due_original) if pm.due_original else None,
+                "status": pm.status,
+            } if pm else None,
+            "classification_reason": det.get("classification_reason"),
+            "incident": {
+                "source": source_ref("SHD Incident", inc.name, inc.revision),
+                "incident": inc.name,
+                "status": inc.status,
+                "restored_at": iso_timestamp(inc.restored_at, tz_name),
+                "accepted_at": iso_timestamp(inc.accepted_at, tz_name),
+            } if inc else None,
+            "repair_work_orders": wo_by_inc.get(f.incident, []) if f.incident else [],
+        })
+    return out
+
+
+@frappe.whitelist(methods=["POST"])
+def get_equipment_directory(search=None, customer=None, site=None, status=None, criticality=None, offset=0, limit=20):
+    """B05: Permission-scoped Equipment directory with server-side pagination and open counters."""
+    user = frappe.session.user
+    if not user or user == "Guest":
+        frappe.throw("Authentication required", frappe.PermissionError)
+    parsed_offset, parsed_limit = _parse_pagination(offset, limit)
+    tz_name = site_timezone()
+    observed_at = datetime.now(UTC).isoformat()
+
+    if not _user_allows_scope_filter(customer, site):
+        return {
+            "contract_version": "1.0",
+            "observed_at": observed_at,
+            "timezone": tz_name,
+            "data": {"items": []},
+            "page": {"offset": parsed_offset, "limit": parsed_limit, "has_more": False},
+        }
+
+    filters = []
+    if customer:
+        filters.append(["customer", "=", customer])
+    if site:
+        filters.append(["site", "=", site])
+    if status:
+        filters.append(["status", "=", status])
+    if criticality:
+        filters.append(["criticality", "=", criticality])
+
+    eq_tbl = frappe.qb.DocType("SHD Equipment")
+    query = frappe.qb.get_query(
+        "SHD Equipment",
+        fields=[
+            "name", "revision", "company", "customer", "site", "status",
+            "equipment_code", "model", "serial_number", "criticality",
+        ],
+        filters=filters,
+        order_by="equipment_code asc, name asc",
+        limit=parsed_limit + 1,
+        offset=parsed_offset,
+        ignore_permissions=False,
+    )
+    if search and str(search).strip():
+        q = f"%{str(search).strip()}%"
+        query = query.where(
+            eq_tbl.equipment_code.like(q)
+            | eq_tbl.model.like(q)
+            | eq_tbl.serial_number.like(q)
+            | eq_tbl.customer.like(q)
+            | eq_tbl.name.like(q)
+        )
+    rows = query.run(as_dict=True)
+    has_more = len(rows) > parsed_limit
+    page_rows = rows[:parsed_limit]
+    eq_names = [r.name for r in page_rows]
+    sites = _site_title_map([r.site for r in page_rows])
+
+    pm_open_map = {}
+    finding_open_map = {}
+    plan_count_map = {}
+    if eq_names:
+        for p in frappe.qb.get_query(
+            "SHD PM Plan",
+            fields=["name", "equipment"],
+            filters=[["equipment", "in", eq_names], ["status", "=", "Active"]],
+            ignore_permissions=False,
+        ).run(as_dict=True):
+            plan_count_map[p.equipment] = plan_count_map.get(p.equipment, 0) + 1
+        for occ in frappe.qb.get_query(
+            "SHD PM Occurrence",
+            fields=["name", "equipment"],
+            filters=[["equipment", "in", eq_names], ["status", "=", "Scheduled"]],
+            ignore_permissions=False,
+        ).run(as_dict=True):
+            pm_open_map[occ.equipment] = pm_open_map.get(occ.equipment, 0) + 1
+        for f in frappe.qb.get_query(
+            "SHD Finding",
+            fields=["name", "equipment"],
+            filters=[["equipment", "in", eq_names], ["status", "in", ["Open", "Monitoring", "Repair pending"]]],
+            ignore_permissions=False,
+        ).run(as_dict=True):
+            finding_open_map[f.equipment] = finding_open_map.get(f.equipment, 0) + 1
+
+    items = [
+        {
+            "source": source_ref("SHD Equipment", r.name, r.revision),
+            "equipment": r.name,
+            "equipment_code": r.equipment_code,
+            "model": r.model,
+            "serial_number": r.serial_number,
+            "criticality": r.criticality or "",
+            "status": r.status,
+            "company": r.company,
+            "customer": r.customer or "",
+            "site": r.site or "",
+            "site_title": sites.get(r.site) or r.site or "",
+            "active_pm_plans": plan_count_map.get(r.name, 0),
+            "open_pm_occurrences": pm_open_map.get(r.name, 0),
+            "open_findings": finding_open_map.get(r.name, 0),
+        }
+        for r in page_rows
+    ]
+    return {
+        "contract_version": "1.0",
+        "observed_at": observed_at,
+        "timezone": tz_name,
+        "data": {"items": items},
+        "page": {"offset": parsed_offset, "limit": parsed_limit, "has_more": has_more},
+    }
+
+
+@frappe.whitelist(methods=["POST"])
+def get_equipment_profile(
+    equipment_id,
+    wo_offset=0,
+    wo_limit=10,
+    pm_offset=0,
+    pm_limit=10,
+    finding_offset=0,
+    finding_limit=10,
+    wo_status=None,
+    pm_status=None,
+    finding_status=None,
+):
+    """B05: Permission-scoped Equipment Profile with paginated WO, PM and Finding history traced from sources."""
+    user = frappe.session.user
+    if not user or user == "Guest":
+        frappe.throw("Authentication required", frappe.PermissionError)
+    wo_off, wo_lim = _parse_pagination(wo_offset, wo_limit)
+    pm_off, pm_lim = _parse_pagination(pm_offset, pm_limit)
+    find_off, find_lim = _parse_pagination(finding_offset, finding_limit)
+    tz_name = site_timezone()
+    observed_at = datetime.now(UTC).isoformat()
+
+    eq = read("SHD Equipment", equipment_id, "read")
+    sites = _site_title_map([eq.site])
+
+    # Active / historical PM plans on this equipment
+    plans = [
+        {
+            "source": source_ref("SHD PM Plan", p.name, p.revision),
+            "plan": p.name,
+            "plan_version": int(p.revision or 1),
+            "status": p.status,
+            "first_due": str(p.first_due) if p.first_due else None,
+            "interval_days": int(p.interval_days or 0),
+            "service_owner": p.service_owner,
+            "checklist": data(p.checklist) or [],
+        }
+        for p in frappe.qb.get_query(
+            "SHD PM Plan",
+            fields=["name", "revision", "status", "first_due", "interval_days", "service_owner", "checklist"],
+            filters=[["equipment", "=", eq.name]],
+            order_by="creation desc, name asc",
+            ignore_permissions=False,
+        ).run(as_dict=True)
+    ]
+
+    # Compatible parts (only if user has Inventory read permission in scope)
+    has_inv_read = any(
+        g.company == eq.company
+        and g.resource_type in ("All", "Inventory")
+        and (not g.valid_until or get_datetime(g.valid_until) > now_datetime())
+        and "read" in {a.strip() for a in (g.actions or "").split(",")}
+        for g in grants(user)
+    ) if user != "Administrator" else True
+    compatible_items = []
+    if has_inv_read:
+        comp_rows = frappe.qb.get_query(
+            "SHD Compatibility",
+            fields=["name", "revision", "item", "evidence"],
+            filters=[
+                ["company", "=", eq.company],
+                ["customer", "=", eq.customer],
+                ["site", "=", eq.site],
+                ["model", "=", eq.model],
+                ["status", "=", "Active"],
+            ],
+            order_by="item asc, name asc",
+            ignore_permissions=False,
+        ).run(as_dict=True)
+        item_codes = list({c.item for c in comp_rows if c.item})
+        item_meta = {
+            it.name: it
+            for it in (
+                frappe.get_all("Item", filters={"name": ["in", item_codes]}, fields=["name", "item_name", "stock_uom"])
+                if item_codes else []
+            )
+        }
+        for c in comp_rows:
+            meta = item_meta.get(c.item, {})
+            compatible_items.append({
+                "source": source_ref("SHD Compatibility", c.name, c.revision),
+                "item": c.item,
+                "item_name": meta.get("item_name") or c.item,
+                "uom": meta.get("stock_uom") or "",
+                "evidence": c.evidence,
+            })
+
+    # Work Orders traced exclusively via SHD Work Source XOR
+    wo_rows = _equipment_work_orders_query(eq, wo_status=wo_status).limit(wo_lim + 1).offset(wo_off).run(as_dict=True)
+    wo_has_more = len(wo_rows) > wo_lim
+    wo_page = wo_rows[:wo_lim]
+    wo_ctx = _batch_work_order_context(wo_page)
+    wo_items = []
+    for w in wo_page:
+        info = wo_ctx.get(w.name, {})
+        wo_items.append({
+            "source": source_ref("SHD Work Order", w.name, w.revision),
+            "work_order": w.name,
+            "status": w.status,
+            "package_key": w.package_key,
+            "scope": w.scope,
+            "required_for_restoration": bool(w.required_for_restoration),
+            "origin_kind": info.get("origin_kind"),
+            "origin_doctype": info.get("origin_doctype"),
+            "origin_id": info.get("origin_id"),
+            "technician": w.technician,
+            "scheduled_start": iso_timestamp(w.scheduled_start, tz_name),
+            "scheduled_end": iso_timestamp(w.scheduled_end, tz_name),
+            "restored_at": iso_timestamp(w.restored_at, tz_name),
+            "accepted_at": iso_timestamp(w.accepted_at, tz_name),
+        })
+
+    # PM Occurrences (paginated, newest period first)
+    pm_filters = [["equipment", "=", eq.name]]
+    if pm_status:
+        pm_filters.append(["status", "=", pm_status])
+    pm_rows = frappe.qb.get_query(
+        "SHD PM Occurrence",
+        fields=[
+            "name", "revision", "company", "customer", "site", "status", "plan", "plan_version",
+            "equipment", "period_key", "due_original", "due_adjusted", "completed_at",
+            "checklist", "observations", "details",
+        ],
+        filters=pm_filters,
+        order_by="due_original desc, name desc",
+        limit=pm_lim + 1,
+        offset=pm_off,
+        ignore_permissions=False,
+    ).run(as_dict=True)
+    pm_has_more = len(pm_rows) > pm_lim
+    pm_items = _enrich_pm_occurrences(pm_rows[:pm_lim], tz_name, include_checklist=True)
+
+    # Findings (paginated, open/newest first)
+    find_filters = [["equipment", "=", eq.name]]
+    if finding_status:
+        find_filters.append(["status", "=", finding_status])
+    find_rows = frappe.qb.get_query(
+        "SHD Finding",
+        fields=[
+            "name", "revision", "company", "customer", "site", "status", "pm_occurrence",
+            "equipment", "description", "severity", "service_owner", "due_at", "incident", "details",
+        ],
+        filters=find_filters,
+        order_by="due_at asc, name desc",
+        limit=find_lim + 1,
+        offset=find_off,
+        ignore_permissions=False,
+    ).run(as_dict=True)
+    find_has_more = len(find_rows) > find_lim
+    find_items = _enrich_findings(find_rows[:find_lim], tz_name)
+
+    open_pm_count = len(frappe.qb.get_query(
+        "SHD PM Occurrence", fields=["name"], filters=[["equipment", "=", eq.name], ["status", "=", "Scheduled"]], ignore_permissions=False
+    ).run())
+    open_finding_count = len(frappe.qb.get_query(
+        "SHD Finding", fields=["name"], filters=[["equipment", "=", eq.name], ["status", "in", ["Open", "Monitoring", "Repair pending"]]], ignore_permissions=False
+    ).run())
+    open_wo_count = len(_equipment_work_orders_query(eq).where(
+        frappe.qb.DocType("SHD Work Order").status.notin(["Closed", "Cancelled"])
+    ).run())
+
+    return {
+        "contract_version": "1.0",
+        "observed_at": observed_at,
+        "timezone": tz_name,
+        "data": {
+            "equipment": {
+                "source": source_ref("SHD Equipment", eq.name, eq.revision),
+                "equipment": eq.name,
+                "equipment_code": eq.equipment_code,
+                "model": eq.model,
+                "serial_number": eq.serial_number,
+                "criticality": eq.criticality or "",
+                "status": eq.status,
+                "company": eq.company,
+                "customer": eq.customer or "",
+                "site": eq.site or "",
+                "site_title": sites.get(eq.site) or eq.site or "",
+                "configuration": data(eq.configuration) or {},
+            },
+            "summary": {
+                "open_work_orders": open_wo_count,
+                "open_pm_occurrences": open_pm_count,
+                "open_findings": open_finding_count,
+                "active_pm_plans": sum(1 for p in plans if p["status"] == "Active"),
+            },
+            "active_plans": plans,
+            "compatibility_restricted": not has_inv_read,
+            "compatible_items": compatible_items,
+            "work_orders": {"items": wo_items, "page": {"offset": wo_off, "limit": wo_lim, "has_more": wo_has_more}},
+            "pm_occurrences": {"items": pm_items, "page": {"offset": pm_off, "limit": pm_lim, "has_more": pm_has_more}},
+            "findings": {"items": find_items, "page": {"offset": find_off, "limit": find_lim, "has_more": find_has_more}},
+        },
+    }
+
+
+def _fetch_postpone_history(occurrence_doc, tz_name):
+    """Fetch PMPostponed audit entries strictly after parent occurrence read permission succeeds."""
+    rows = frappe.get_all(
+        "SHD Event",
+        fields=["name", "aggregate_version", "occurred_at", "actor", "payload"],
+        filters={
+            "aggregate_type": "SHD PM Occurrence",
+            "aggregate_id": occurrence_doc.name,
+            "event_type": "PMPostponed",
+            "company": occurrence_doc.company,
+        },
+        order_by="aggregate_version asc, name asc",
+    )
+    history = []
+    for row in rows:
+        pl = data(row.payload) or {}
+        det = data(pl.get("details")) or {}
+        history.append({
+            "event": row.name,
+            "version": int(row.aggregate_version or 1),
+            "occurred_at": iso_timestamp(row.occurred_at, tz_name),
+            "actor": row.actor,
+            "due_original": str(pl.get("due_original") or ""),
+            "due_adjusted": str(pl.get("due_adjusted") or ""),
+            "reason": det.get("postponement_reason") or "",
+            "approved_by": det.get("approved_by") or row.actor,
+        })
+    return history
+
+
+@frappe.whitelist(methods=["POST"])
+def get_pm_workspace(occurrence_id=None, equipment=None, customer=None, site=None, status=None, finding_status=None, offset=0, limit=20):
+    """B05: Permission-scoped PM Checklist Execution, Postponement, and Finding Management Workspace."""
+    user, user_roles = _require_schedule_role()
+    parsed_offset, parsed_limit = _parse_pagination(offset, limit)
+    tz_name = site_timezone()
+    observed_at = datetime.now(UTC).isoformat()
+    now = now_datetime()
+
+    selected_occ_doc = None
+    if occurrence_id:
+        selected_occ_doc = read("SHD PM Occurrence", occurrence_id, "read")
+
+    if not _user_allows_scope_filter(customer, site):
+        return {
+            "contract_version": "1.0",
+            "observed_at": observed_at,
+            "timezone": tz_name,
+            "data": {"occurrences": [], "findings_queue": [], "plans": [], "selected_occurrence": None},
+            "page": {"offset": parsed_offset, "limit": parsed_limit, "has_more": False},
+        }
+
+    occ_filters = []
+    if equipment:
+        occ_filters.append(["equipment", "=", equipment])
+    if customer:
+        occ_filters.append(["customer", "=", customer])
+    if site:
+        occ_filters.append(["site", "=", site])
+    if status:
+        occ_filters.append(["status", "=", status])
+
+    occ_rows = frappe.qb.get_query(
+        "SHD PM Occurrence",
+        fields=[
+            "name", "revision", "company", "customer", "site", "status", "plan", "plan_version",
+            "equipment", "period_key", "due_original", "due_adjusted", "completed_at",
+            "checklist", "observations", "details",
+        ],
+        filters=occ_filters,
+        order_by="due_original asc, name desc",
+        limit=parsed_limit + 1,
+        offset=parsed_offset,
+        ignore_permissions=False,
+    ).run(as_dict=True)
+    has_more = len(occ_rows) > parsed_limit
+    page_occ = occ_rows[:parsed_limit]
+    if selected_occ_doc and not any(r.name == selected_occ_doc.name for r in page_occ):
+        page_occ.insert(0, selected_occ_doc)
+
+    occurrences = _enrich_pm_occurrences(page_occ, tz_name, include_checklist=True)
+
+    target_occ_name = selected_occ_doc.name if selected_occ_doc else (
+        next((o["occurrence"] for o in occurrences if o["status"] == "Scheduled"), None)
+        or (occurrences[0]["occurrence"] if occurrences else None)
+    )
+    selected_detail = None
+    if target_occ_name:
+        target_occ_dto = next((o for o in occurrences if o["occurrence"] == target_occ_name), None)
+        if target_occ_dto:
+            occ_for_perm = selected_occ_doc if (selected_occ_doc and selected_occ_doc.name == target_occ_name) else read("SHD PM Occurrence", target_occ_name, "read")
+            occ_findings_rows = frappe.qb.get_query(
+                "SHD Finding",
+                fields=[
+                    "name", "revision", "company", "customer", "site", "status", "pm_occurrence",
+                    "equipment", "description", "severity", "service_owner", "due_at", "incident", "details",
+                ],
+                filters=[["pm_occurrence", "=", target_occ_name]],
+                order_by="due_at asc, name asc",
+                ignore_permissions=False,
+            ).run(as_dict=True)
+            selected_detail = {
+                **target_occ_dto,
+                "postpone_history": _fetch_postpone_history(occ_for_perm, tz_name),
+                "findings": _enrich_findings(occ_findings_rows, tz_name),
+            }
+
+    # Plans in scope (for generate_pm bar)
+    plan_filters = [["status", "=", "Active"]]
+    if equipment:
+        plan_filters.append(["equipment", "=", equipment])
+    if customer:
+        plan_filters.append(["customer", "=", customer])
+    if site:
+        plan_filters.append(["site", "=", site])
+    plan_rows = frappe.qb.get_query(
+        "SHD PM Plan",
+        fields=["name", "revision", "company", "customer", "site", "equipment", "first_due", "interval_days", "service_owner", "status"],
+        filters=plan_filters,
+        order_by="first_due asc, name asc",
+        limit=50,
+        ignore_permissions=False,
+    ).run(as_dict=True)
+    plan_names = [p.name for p in plan_rows]
+    next_period_by_plan = {}
+    if plan_names:
+        for p in plan_rows:
+            existing_keys = frappe.qb.get_query(
+                "SHD PM Occurrence",
+                fields=["period_key"],
+                filters=[["plan", "=", p.name], ["plan_version", "=", p.revision]],
+                ignore_permissions=False,
+            ).run(pluck="period_key")
+            ints = []
+            for k in existing_keys:
+                try:
+                    ints.append(int(k))
+                except (TypeError, ValueError):
+                    pass
+            next_period_by_plan[p.name] = (max(ints) + 1) if ints else 0
+
+    plans = [
+        {
+            "source": source_ref("SHD PM Plan", p.name, p.revision),
+            "plan": p.name,
+            "plan_version": int(p.revision or 1),
+            "equipment": p.equipment,
+            "customer": p.customer,
+            "site": p.site,
+            "first_due": str(p.first_due) if p.first_due else None,
+            "interval_days": int(p.interval_days or 0),
+            "suggested_next_period": next_period_by_plan.get(p.name, 0),
+        }
+        for p in plan_rows
+    ]
+
+    # Findings Queue across authorized scope (keeps Open/Monitoring/Repair pending tracked after PM completion)
+    fq_filters = []
+    if equipment:
+        fq_filters.append(["equipment", "=", equipment])
+    if customer:
+        fq_filters.append(["customer", "=", customer])
+    if site:
+        fq_filters.append(["site", "=", site])
+    if finding_status:
+        fq_filters.append(["status", "=", finding_status])
+    else:
+        fq_filters.append(["status", "in", ["Open", "Monitoring", "Repair pending"]])
+
+    fq_rows = frappe.qb.get_query(
+        "SHD Finding",
+        fields=[
+            "name", "revision", "company", "customer", "site", "status", "pm_occurrence",
+            "equipment", "description", "severity", "service_owner", "due_at", "incident", "details",
+        ],
+        filters=fq_filters,
+        order_by="due_at asc, name desc",
+        limit=50,
+        ignore_permissions=False,
+    ).run(as_dict=True)
+    findings_queue = _enrich_findings(fq_rows, tz_name)
+
+    can_dispatch = (user == "Administrator" or bool(user_roles & {"AIS Dispatcher", "AIS Service Manager"}))
+    can_tech = (user == "Administrator" or bool(user_roles & {"AIS Field Technician", "AIS Dispatcher", "AIS Service Manager"}))
+
+    # Eligible service owners for finding assignment dropdown
+    owner_candidates = frappe.get_all(
+        "Has Role",
+        filters={"role": ["in", ["AIS Dispatcher", "AIS Service Manager", "AIS Field Technician"]], "parenttype": "User"},
+        pluck="parent",
+    )
+    owner_users = []
+    if owner_candidates:
+        owner_users = frappe.get_all(
+            "User",
+            filters={"name": ["in", list(set(owner_candidates))], "enabled": 1},
+            fields=["name", "full_name"],
+            order_by="full_name asc, name asc",
+            limit=50,
+        )
+
+    return {
+        "contract_version": "1.0",
+        "observed_at": observed_at,
+        "timezone": tz_name,
+        "data": {
+            "actor": user,
+            "server_now_local": str(now.replace(microsecond=0)),
+            "capabilities": {
+                "can_generate_pm": can_dispatch,
+                "can_postpone_pm": can_dispatch,
+                "can_complete_pm": can_tech,
+                "can_classify_finding": can_dispatch,
+                "can_create_repair_wo": can_dispatch,
+            },
+            "plans": plans,
+            "occurrences": occurrences,
+            "selected_occurrence": selected_detail,
+            "findings_queue": findings_queue,
+            "owner_options": [{"user": u.name, "full_name": u.full_name or u.name} for u in owner_users],
+        },
+        "page": {"offset": parsed_offset, "limit": parsed_limit, "has_more": has_more},
     }
