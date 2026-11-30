@@ -2,6 +2,12 @@
 
 Phiên bản đề xuất `0.1` · 24/11/2026 · Đối chiếu mã nguồn tại `d175103`.
 
+Điểm vào hiện hành: [docs home](../README.md). Các lựa chọn cho phần C đã được
+agent chọn theo ủy quyền người dùng trong [sổ quyết định C](../decisions/c01-c06.md),
+gồm D01/D02/D03/D06 và readiness v2. Đây là baseline triển khai C, chưa là
+tuyên bố team đã review/merge. Giữ interface v1 cho caller cũ; interface mới chỉ
+được coi đã chạy khi [tracker](../delivery/README.md) có bằng chứng tương ứng.
+
 ## 1. Phạm vi áp dụng
 
 Tài liệu này chốt điểm giao giữa các task trong [bảng phân công](phan_cong_3_nguoi_hoan_thien_du_an.md). Người 1 là **Bạn**, người 2 là **Thành viên 2**, người 3 là **Thành viên 3**. Mỗi người có thể xây giao diện và test bằng dữ liệu mẫu trước khi đầu cung cấp API hoàn thành.
@@ -159,6 +165,17 @@ Endpoint `POST smart_helpdesk.supply_queries.get_material_readiness`. Input gồ
 
 Write dùng `declare_materials`, `reserve`, `transfer_reserved`, `consume`, `release_reservation`. Ví dụ `required=2`, `actual=3`, `held=2`, `available=1`, WO đang giữ hợp lệ 1 thì thiếu 1. Test thêm hold hết hạn còn held, kho ngoài scope, chuyển reservation sang xe, hai người tranh tồn và consume cạnh tranh với release.
 
+IC-02 bổ sung tương thích: `POST smart_helpdesk.supply_queries.get_material_readiness_v2`
+giữ input v1 nhưng trả `contract_version=2.0`. Mỗi item có `plan_line` SourceRef
+nullable cho lịch sử, `item`, `uom`, các decimal string `planned_qty`,
+`consumed_qty`, `remaining_required_qty`, `usable_reserved_qty`, `shortage_qty`
+và `reservations` (source, warehouse, status, remaining_qty, expires_at).
+`data.locations` tách riêng actual/held/available theo item/kho; không cộng lượng
+kế hoạch lặp qua các kho nhận custody. `ready` tính theo lượng còn cần cho các
+lượt tiếp theo; WO đã Technically complete/Customer accepted/terminal không còn
+nhu cầu tiêu hao. Hold quá hạn và kho cách ly/đang chờ kiểm kê không usable.
+V1 giữ nguyên semantics cũ để consumer chuyển phiên bản có chủ đích.
+
 ### IC-03 — M06 cấp cung ứng và ETA cho M02/M03
 
 **Đề xuất** · Cung cấp Thành viên 3 · Dùng Thành viên 2, task C03/B02/B07.
@@ -183,7 +200,7 @@ Endpoint `POST smart_helpdesk.finance_queries.get_work_order_finance`. Input `wo
 
 Native SourceRef phải kiểm cả quyền native và quan hệ SHD/scope. Payment Sources chỉ trả allocation liên quan invoice này. Giữ riêng từng invoice, không cộng khác currency. Snapshot KPI tiếp tục tính theo reporting.py; B06 hiển thị kết quả snapshot, dùng read mới để drill-down và đối chiếu.
 
-Write dùng `propose_estimate`, `reconcile_charge`, `prepare_invoice`, `cancel_service_invoice` hiện có. Submit invoice và Payment Entry theo entry point native đã được A02/C04 nghiệm thu quyền. Luồng bỏ draft cần C04 chốt cách giải phóng charge trước khi công bố UI xóa/hủy draft. Test draft không ghi revenue, submit có revenue, trả một phần còn công nợ, cancel điều chỉnh snapshot mới và invoice giữ update_stock=0.
+Write dùng `propose_estimate`, `reconcile_charge`, `prepare_invoice`, `cancel_service_invoice` và `abandon_draft_invoice` theo plan C. Invoice DTO thêm `abandoned` boolean; bỏ draft giữ record/audit và reopen đúng charge, không xóa lịch sử. Submit invoice/Payment Entry dùng native permission cùng SHD scope guard. Mức kiểm chứng quyền xem tracker/evidence, không suy tất cả native roles đã được audit. Các DTO C có [schema thực thi](contracts/c-delivery.schema.json).
 
 ### IC-05 — M09 cấp bằng chứng cho AI-1
 

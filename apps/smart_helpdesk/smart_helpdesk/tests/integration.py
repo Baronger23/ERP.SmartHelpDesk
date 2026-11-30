@@ -289,7 +289,8 @@ class BusinessIntegration(unittest.TestCase):
         self.assertEqual(req["material_request"], call("requisition", demand=demand)["material_request"])
         supplier = frappe.get_doc({"doctype": "Supplier", "supplier_name": "SHD Test Supplier",
             "supplier_group": "All Supplier Groups", "supplier_type": "Company"}).insert()
-        quarantine = frappe.get_doc({"doctype": "Warehouse", "warehouse_name": "SHD Quarantine", "company": self.company}).insert()
+        quarantine = frappe.get_doc({"doctype": "Warehouse", "warehouse_name": "SHD Quarantine",
+                                     "company": self.company, "is_rejected_warehouse": 1}).insert()
         po = call("prepare_purchase_order", demand=demand, supplier=supplier.name, rate="100", delivery_date=str(self.future.date()))
         call("approve_purchase_order", demand=demand, binding_hash=po["binding_hash"], reason="Approve source and price")
         receipt = call("receive_purchase", key="receipt-stable-1", demand=demand, accepted_quantity="4",

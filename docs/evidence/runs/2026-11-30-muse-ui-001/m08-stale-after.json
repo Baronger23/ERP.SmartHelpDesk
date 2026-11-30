@@ -1,0 +1,142 @@
+{
+  "title": "Nhu cầu và mua hàng",
+  "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+  "controls": [
+    {
+      "fieldname": "work_order_id",
+      "label": "work_order_id",
+      "type": "input:text",
+      "value": "la16dfsl4h",
+      "placeholder": "Gói công việc"
+    },
+    {
+      "fieldname": "command",
+      "label": "Thao tác",
+      "type": "select:select-one",
+      "value": "update_demand_eta",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "demand",
+      "label": "Nhu cầu mua",
+      "type": "input:text",
+      "value": "la23qerp63",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "expected_revision",
+      "label": "Phiên bản đang xem",
+      "type": "input:text",
+      "value": "6",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "eta",
+      "label": "Dự kiến đáp ứng",
+      "type": "input:text",
+      "value": "2026-12-04",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "reason",
+      "label": "Lý do / căn cứ",
+      "type": "textarea:textarea",
+      "value": "MUSE-QA stale revision attempt",
+      "placeholder": ""
+    }
+  ],
+  "btns": [
+    "Discard",
+    "Save",
+    "Thao tác nghiệp vụ",
+    "Actions",
+    "Tải lại",
+    "la81adrnsa",
+    "PUR-ORD-2026-00002",
+    "MAT-PRE-2026-00002",
+    "MAT-MR-2026-00002",
+    "Mở",
+    "Thao tác",
+    "Tiếp tục",
+    "Ghi nhận",
+    "Confirm"
+  ],
+  "tables": [
+    {
+      "headers": [
+        "Vật tư",
+        "Trạng thái",
+        "Kho",
+        "Cần",
+        "Đã đặt",
+        "Nhận tốt",
+        "Nhận lỗi ròng",
+        "Đáp ứng có căn cứ",
+        "Còn thiếu",
+        "ETA mua",
+        "Chứng từ",
+        "Thao tác"
+      ],
+      "rows": [
+        [
+          "ACC-SPARE",
+          "Partially fulfilled",
+          "Muse 0efc9a4d Stores - SAC",
+          "5.0",
+          "4.0",
+          "3.0",
+          "1.0",
+          "4.0",
+          "1.0",
+          "2026-12-03",
+          "la81adrnsaPUR-ORD-2026-00002MAT-PRE-2026-00002MAT-MR-2026-00002",
+          "MởThao tác"
+        ]
+      ]
+    }
+  ],
+  "modals": [
+    {
+      "title": "Cập nhật ETA cung ứng",
+      "text": "Cập nhật ETA cung ứng\nNhu cầu mua\ndemand\nPhiên bản đang xem\nexpected_revision\nDự kiến đáp ứng\neta\nLý do / căn cứ\nreason\nGhi nhận",
+      "inputs": [
+        {
+          "name": "demand",
+          "type": "text",
+          "value": "la23qerp63",
+          "placeholder": ""
+        },
+        {
+          "name": "expected_revision",
+          "type": "text",
+          "value": "6",
+          "placeholder": ""
+        },
+        {
+          "name": "eta",
+          "type": "text",
+          "value": "2026-12-04",
+          "placeholder": ""
+        },
+        {
+          "name": "reason",
+          "type": "textarea",
+          "value": "MUSE-QA stale revision attempt",
+          "placeholder": ""
+        }
+      ],
+      "buttons": [
+        "Ghi nhận"
+      ]
+    },
+    {
+      "title": "Message",
+      "text": "Message\nSTALE_VERSION: resource changed",
+      "inputs": [],
+      "buttons": [
+        "Confirm"
+      ]
+    }
+  ],
+  "bodyText": "Smart Helpdesk\nSmart Helpdesk\nSearch\nCtrl+K\nNotification\nHome\nM01 · Khách hàng & hợp đồng\nM02 · Tiếp nhận & SLA\nM03 · Điều phối & tác nghiệp\nM04 · Thiết bị & bảo trì\nM05 · Kho & vật tư\nM06 · Mua hàng\nM07 · Chi phí & hóa đơn\nM08 · Báo cáo & KPI\nM09 · Tri thức kỹ thuật\nM10 · Quản trị & kiểm soát\nNhu cầu & mua hàng\n\np\npurchasing\nacc.purchasing@example.invalid\nThao tác nghiệp vụ\nTải lại\nwork_order_id\n\nQuan sát lúc 2026-11-30T12:09:38.981235+00:00 · Asia/Ho_Chi_Minh\n\nNhu cầu và nguồn mua\nVật tư\tTrạng thái\tKho\tCần\tĐã đặt\tNhận tốt\tNhận lỗi ròng\tĐáp ứng có căn cứ\tCòn thiếu\tETA mua\tChứng từ\tThao tác\nACC-SPARE\tPartially fulfilled\tMuse 0efc9a4d Stores - SAC\t5.0\t4.0\t3.0\t1.0\t4.0\t1.0\t2026-12-03\tla81adrnsaPUR-ORD-2026-00002MAT-PRE-2026-00002MAT-MR-2026-00002\tMởThao tác\nCập nhật ETA cung ứng\nNhu cầu mua\ndemand\nPhiên bản đang xem\nexpected_revision\nDự kiến đáp ứng\neta\nLý do / căn cứ\nreason\nGhi nhận\nMessage\nSTALE_VERSION: resource changed"
+}

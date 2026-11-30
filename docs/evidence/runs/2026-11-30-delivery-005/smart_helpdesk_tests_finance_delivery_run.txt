@@ -1,0 +1,75 @@
+{"scope": "finance_delivery", "tests": 6, "success": false, "failures": 0, "errors": 1, "contract_examples": {"finance": {"contract_version": "1.0", "observed_at": "2026-11-30T10:15:15.025760+00:00", "timezone": "Asia/Ho_Chi_Minh", "data": {"work_order": {"doctype": "SHD Work Order", "name": "vnpfifrhen", "revision": 6, "modified": "2026-11-30T17:15:14.643911+07:00"}, "currency": "VND", "charges": [{"source": {"doctype": "SHD Charge", "name": "vnqeg726gl", "revision": 2, "modified": "2026-11-30T17:15:14.709535+07:00"}, "status": "Allocated", "source_type": "Material", "source_name": "vnqdpuru90", "billing_policy": "Billable", "quantity": "1.0", "rate": "120.0", "cost": "100.0", "invoice": {"doctype": "Sales Invoice", "name": "ACC-SINV-2026-00002", "revision": null, "modified": "2026-11-30T17:15:14.985845+07:00"}}], "invoices": [{"source": {"doctype": "Sales Invoice", "name": "ACC-SINV-2026-00002", "revision": null, "modified": "2026-11-30T17:15:14.985845+07:00"}, "docstatus": 1, "currency": "VND", "net_total": "120.0", "grand_total": "120.0", "outstanding_amount": "0", "abandoned": false, "payment_sources": [{"doctype": "Payment Entry", "name": "ACC-PAY-2026-00002", "revision": null, "modified": "2026-11-30T17:15:14.959255+07:00"}, {"doctype": "Payment Entry", "name": "ACC-PAY-2026-00001", "revision": null, "modified": "2026-11-30T17:15:14.865376+07:00"}]}]}}}}
+Traceback (most recent call last):
+  File "/home/shd/frappe-bench/apps/frappe/frappe/commands/utils.py", line 297, in execute
+    ret = frappe.get_attr(method)(*fn_args, **fn_kwargs)
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/finance_delivery.py", line 174, in run
+    raise RuntimeError("Finance delivery tests failed")
+RuntimeError: Finance delivery tests failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/bench_helper.py", line 48, in invoke
+    return super().invoke(ctx)
+           ~~~~~~~~~~~~~~^^^^^
+  File "/home/shd/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 1970, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/shd/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 1353, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shd/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 907, in invoke
+    return callback(*args, **kwargs)
+  File "/home/shd/frappe-bench/env/lib/python3.14/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/home/shd/frappe-bench/apps/frappe/frappe/commands/__init__.py", line 28, in _func
+    ret = f(ctx.obj, *args, **kwargs)
+  File "/home/shd/frappe-bench/apps/frappe/frappe/commands/utils.py", line 301, in execute
+    ret = eval(code, globals(), locals())  # nosemgrep
+  File "<bench execute>", line 1, in <module>
+NameError: name 'smart_helpdesk' is not defined
+
+name 'smart_helpdesk' is not defined
+test_abandon_then_reinvoice_and_replay_does_not_reopen_new_allocation (smart_helpdesk.tests.finance_delivery.FinanceDelivery.test_abandon_then_reinvoice_and_replay_does_not_reopen_new_allocation) ... ok
+test_changed_draft_is_not_submitted_or_silently_reconciled (smart_helpdesk.tests.finance_delivery.FinanceDelivery.test_changed_draft_is_not_submitted_or_silently_reconciled) ... ok
+test_fractional_labor_native_invoice_matches_approved_vnd_total (smart_helpdesk.tests.finance_delivery.FinanceDelivery.test_fractional_labor_native_invoice_matches_approved_vnd_total) ... ERROR
+test_fractional_vnd_estimate_uses_bound_rounding_and_rejects_changed_profile (smart_helpdesk.tests.finance_delivery.FinanceDelivery.test_fractional_vnd_estimate_uses_bound_rounding_and_rejects_changed_profile) ... ok
+test_partial_then_full_native_payment_does_not_issue_stock_again (smart_helpdesk.tests.finance_delivery.FinanceDelivery.test_partial_then_full_native_payment_does_not_issue_stock_again) ... ok
+test_technician_consumes_with_service_inventory_and_no_finance_grant (smart_helpdesk.tests.finance_delivery.FinanceDelivery.test_technician_consumes_with_service_inventory_and_no_finance_grant) ... ok
+
+======================================================================
+ERROR: test_fractional_labor_native_invoice_matches_approved_vnd_total (smart_helpdesk.tests.finance_delivery.FinanceDelivery.test_fractional_labor_native_invoice_matches_approved_vnd_total)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/finance_delivery.py", line 150, in test_fractional_labor_native_invoice_matches_approved_vnd_total
+    time = call("log_time", visit=visit, hours="3", billable_hours="1.5", work_kind="Labor")
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/integration.py", line 15, in call
+    return execute(command, payload, key or frappe.generate_hash(length=20))
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/api.py", line 97, in execute
+    value = handler(**normalize_dates(payload))
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/operations.py", line 295, in log_time
+    frappe.throw("Completed visit and billable hours no greater than actual required")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/messages.py", line 159, in throw
+    msgprint(
+    ~~~~~~~~^
+    	msg,
+     ^^^^
+    ...<7 lines>...
+    	allow_dangerous_html=allow_dangerous_html,
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/messages.py", line 118, in msgprint
+    _raise_exception()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/messages.py", line 59, in _raise_exception
+    raise exc
+frappe.exceptions.ValidationError: Completed visit and billable hours no greater than actual required
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.934s
+
+FAILED (errors=1)

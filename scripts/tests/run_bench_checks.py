@@ -33,14 +33,23 @@ import time
 from urllib.parse import urlparse
 from urllib.error import URLError
 from urllib.request import Request, urlopen
+from evidence import code_reference
 
 ROOT = Path(__file__).resolve().parents[2]
 APP_DIR = ROOT / "apps" / "smart_helpdesk"
+RUN_STARTED = datetime.now(timezone.utc).isoformat()
+COMMANDS = []
 SUITES = ("smart_helpdesk.tests.integration.run",
           "smart_helpdesk.tests.integration.run_concurrency",
           "smart_helpdesk.tests.http_smoke.run",
           "smart_helpdesk.tests.acceptance.run",
           "smart_helpdesk.tests.ai_context.run")
+DELIVERY_SUITES = ("smart_helpdesk.tests.supply_queries.run",
+                   "smart_helpdesk.tests.inventory_delivery.run",
+                   "smart_helpdesk.tests.finance_delivery.run",
+                   "smart_helpdesk.tests.review_delivery.run")
+DELIVERY_SUITES += ("smart_helpdesk.tests.concurrency_delivery.run",)
+DELIVERY_SUITES += ("smart_helpdesk.tests.native_access.run",)
 
 
 def fail(message, process=None):
@@ -60,14 +69,18 @@ def run(arguments, cwd, check=True, env=None):
                              stdin=subprocess.DEVNULL,
                              capture_output=True, text=True, encoding="utf-8",
                              errors="replace")
+    COMMANDS.append({"command": " ".join(shown), "exit_code": process.returncode})
     if check and process.returncode:
         fail(f"command failed ({process.returncode})", process)
     return process
 
 
-def bench_execute(bench, bench_dir, site, method):
+def bench_execute(bench, bench_dir, site, method, evidence_dir=None):
     process = run([bench, "--site", site, "execute", method], cwd=bench_dir,
                   check=False)
+    if evidence_dir:
+        (evidence_dir / (method.replace(".", "_") + ".txt")).write_text(
+            process.stdout + process.stderr, encoding="utf-8")
     if process.returncode:
         print(((process.stdout or "") + (process.stderr or ""))[-8000:])
         return {"scope": method, "success": False,
@@ -141,8 +154,16 @@ def main():
     parser.add_argument("--site", default="shd-test.localhost")
     parser.add_argument("--admin-password", default="admin")
     parser.add_argument("--db-root-password", default=os.environ.get("SHD_DB_ROOT_PASSWORD"))
+    parser.add_argument("--db-root-username", default="root")
+    parser.add_argument("--app-path", type=Path, default=APP_DIR,
+                        help="explicit app source to verify; defaults to this repository")
+    parser.add_argument("--output", type=Path, default=None,
+                        help="report path; default is a new evidence run directory")
     parser.add_argument("--db-root-password-file", type=Path, default=None)
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--delivery", action="store_true", help="include C01–C06 delivery suites")
+    parser.add_argument("--suite", action="append", choices=SUITES + DELIVERY_SUITES,
+                        help="run selected suites; repeat for targeted reruns on a disposable site")
     parser.add_argument("--keep-site", action="store_true",
                         help="do not drop an existing test site first (still rebuilds nothing)")
     args = parser.parse_args()
@@ -166,14 +187,19 @@ def main():
 
     # 1. Make sure THIS repo's app is the one the bench runs.
     bench_app = bench_dir / "apps" / "smart_helpdesk"
+    app_dir = args.app_path.resolve()
     if not bench_app.exists():
-        print(f"Linking {bench_app} -> {APP_DIR}")
-        os.symlink(APP_DIR, bench_app)
+        print(f"Linking {bench_app} -> {app_dir}")
+        os.symlink(app_dir, bench_app)
         run([bench_dir / "env" / "bin" / "pip", "install", "-e", "apps/smart_helpdesk"],
             cwd=bench_dir)
-    elif Path(os.path.realpath(bench_app)) != Path(os.path.realpath(APP_DIR)):
-        print(f"WARNING: bench app is {os.path.realpath(bench_app)}, "
-              f"not this repo's {APP_DIR}; testing the bench copy.")
+    elif Path(os.path.realpath(bench_app)) != app_dir:
+        fail(f"bench app points to {os.path.realpath(bench_app)}, not requested source {app_dir}; resolve the app link before testing")
+    imported = run([bench_dir / "env" / "bin" / "python", "-c",
+                    "import smart_helpdesk; print(smart_helpdesk.__file__)"], cwd=bench_dir)
+    imported_app = Path(imported.stdout.strip().splitlines()[-1]).resolve().parent.parent
+    if imported_app != app_dir:
+        fail(f"Python imports {imported_app}, not requested source {app_dir}; reinstall the editable app before testing")
     apps_txt = bench_dir / "sites" / "apps.txt"
     names = apps_txt.read_text(encoding="utf-8").split() if apps_txt.exists() else []
     if "smart_helpdesk" not in names:
@@ -196,15 +222,17 @@ def main():
 
 
 def _run_all(args, bench, bench_dir, site, password, redis_procs):
+    if tcp_open(args.port):
+        fail(f"port {args.port} is already in use; refusing to test against an unrelated web process")
     # 2. Blank test site: drop any previous one, create fresh, install apps.
     if not args.keep_site:
         run([bench, "drop-site", site, "--force", "--no-backup",
-             "--db-root-username", "root", "--db-root-password", password],
+             "--db-root-username", args.db_root_username, "--db-root-password", password],
             cwd=bench_dir, check=False)
     if not (bench_dir / "sites" / site).exists():
         # --db-root-username must be explicit: without it frappe prompts
         # "Enter mysql super user [root]:" and blocks forever on a TTY.
-        run([bench, "new-site", site, "--db-root-username", "root",
+        run([bench, "new-site", site, "--db-root-username", args.db_root_username,
              "--db-root-password", password,
              "--admin-password", args.admin_password, "--install-app", "erpnext"],
             cwd=bench_dir)
@@ -215,7 +243,11 @@ def _run_all(args, bench, bench_dir, site, password, redis_procs):
 
     checks = []
     web = None
-    log_path = ROOT / "data" / "bench_web.log"
+    output = args.output or ROOT / "docs" / "evidence" / "runs" / (
+        datetime.now(timezone.utc).strftime("%Y-%m-%d-bench-%H%M%S-%f")
+    ) / "business_validation.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    log_path = output.parent / "web.txt"
     try:
         # 3. Fixtures (buying price / currency / master data) and the HTTP
         #    token are prepared BEFORE the web server starts.
@@ -228,14 +260,15 @@ def _run_all(args, bench, bench_dir, site, password, redis_procs):
         log_path.parent.mkdir(parents=True, exist_ok=True)
         with open(log_path, "w", encoding="utf-8") as log:
             web = subprocess.Popen([bench, "--site", site, "serve",
-                                    "--port", str(args.port)],
+                                    "--port", str(args.port), "--noreload"],
                                    cwd=bench_dir, stdin=subprocess.DEVNULL,
+                                   env={**os.environ, "CI": "1"},
                                    stdout=log, stderr=log)
         if not wait_for_web(site, args.port):
             fail(f"web server did not answer on port {args.port}; see {log_path}")
         print(f"Web serving {site} on :{args.port}")
-        for method in SUITES:
-            checks.append(bench_execute(bench, bench_dir, site, method))
+        for method in args.suite or SUITES + (DELIVERY_SUITES if args.delivery else ()):
+            checks.append(bench_execute(bench, bench_dir, site, method, output.parent))
     finally:
         if web is not None:
             web.terminate()
@@ -253,13 +286,31 @@ def _run_all(args, bench, bench_dir, site, password, redis_procs):
                    "success": calendar.returncode == 0})
 
     success = all(c.get("success") for c in checks)
-    output = ROOT / "data" / "business_validation.json"
+    version_code = (
+        "import frappe,erpnext,json,sys,subprocess,smart_helpdesk;"
+        f"frappe.init(site={site!r},sites_path='.');frappe.connect();"
+        "print(json.dumps({'frappe':frappe.__version__,'erpnext':erpnext.__version__,"
+        "'database':frappe.db.sql('SELECT VERSION()')[0][0],'python':sys.version.split()[0],"
+        "'node':subprocess.check_output(['node','--version'],text=True).strip(),"
+        "'app_path':smart_helpdesk.__file__}));frappe.destroy()"
+    )
+    runtime = run([bench_dir / "env" / "bin" / "python", "-c", version_code], cwd=bench_dir / "sites")
+    versions = json.loads(runtime.stdout.strip().splitlines()[-1])
     output.write_text(json.dumps({
         "checked_at": datetime.now(timezone.utc).isoformat(),
-        "environment": {"runner": "bench", "site": site, "frappe": "16.33.1",
-                        "erpnext": "16.34.2", "database": "MariaDB 11.8"},
+        "environment": {"runner": "bench", "site": site, **versions},
         "ai_runtime_included": False, "success": success, "results": checks},
         indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (output.parent / "result.json").write_text(json.dumps({
+        "run_id": output.parent.name, "started_at": RUN_STARTED,
+        "finished_at": datetime.now(timezone.utc).isoformat(),
+        "task_ids": ["C01", "C02", "C03", "C04", "C05", "C06"] if args.delivery else ["S00"],
+        "code_ref": code_reference(args.app_path),
+        "layer": "native", "environment": {"site": site, "port": args.port, **versions},
+        "commands": COMMANDS, "results": [{"test_id": c.get("scope"),
+            "status": "PASS" if c.get("success") else "FAIL", "artifact": output.name} for c in checks],
+        "limitations": ["Synthetic dataset; does not prove browser acceptance, migration/restore or human domain review."],
+        "overall_status": "PASS" if success else "FAIL"}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for check in checks:
         print(("PASS " if check.get("success") else "FAIL "), check.get("scope"))
     print("Evidence:", output)

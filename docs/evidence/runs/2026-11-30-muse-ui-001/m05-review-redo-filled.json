@@ -1,0 +1,104 @@
+{
+  "title": "Vật tư và giữ chỗ",
+  "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+  "controls": [
+    {
+      "fieldname": "work_order_id",
+      "label": "work_order_id",
+      "type": "input:text",
+      "value": "la1sluannk",
+      "placeholder": "Gói công việc"
+    },
+    {
+      "fieldname": "needed_at",
+      "label": "needed_at",
+      "type": "input:text",
+      "value": "2026-11-30 18:54:54",
+      "placeholder": "Cần giữ đến (giờ site)"
+    },
+    {
+      "fieldname": "command",
+      "label": "Thao tác",
+      "type": "select:select-one",
+      "value": "prepare_stock_review",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "work_order_id",
+      "label": "Gói công việc",
+      "type": "input:text",
+      "value": "la1sluannk",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "reconciliation",
+      "label": "Phiếu kiểm kê",
+      "type": "input:text",
+      "value": "MAT-RECO-2026-00001",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "reason",
+      "label": "Lý do / căn cứ",
+      "type": "textarea:textarea",
+      "value": "MUSE-QA stock count counted 1 vs book 2, evidence attached",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "evidence_refs",
+      "label": "ID các file bằng chứng riêng tư",
+      "type": "textarea:textarea",
+      "value": "3d5df09451\n\n",
+      "placeholder": ""
+    }
+  ],
+  "btns": [
+    "Discard",
+    "Save",
+    "Thao tác nghiệp vụ",
+    "Giữ chỗ quá hạn",
+    "Actions",
+    "Tải lại",
+    "Tiếp tục",
+    "Expand",
+    "Ghi nhận"
+  ],
+  "tables": [],
+  "modals": [
+    {
+      "title": "Gửi kiểm kê để duyệt",
+      "text": "Gửi kiểm kê để duyệt\nGói công việc\nwork_order_id\nPhiếu kiểm kê\nreconciliation\nLý do / căn cứ\nreason\nID các file bằng chứng riêng tư\n1\n3d5df09451\nExpand\nevidence_refs\nGhi nhận",
+      "inputs": [
+        {
+          "name": "work_order_id",
+          "type": "text",
+          "value": "la1sluannk",
+          "placeholder": ""
+        },
+        {
+          "name": "reconciliation",
+          "type": "text",
+          "value": "MAT-RECO-2026-00001",
+          "placeholder": ""
+        },
+        {
+          "name": "reason",
+          "type": "textarea",
+          "value": "MUSE-QA stock count counted 1 vs book 2, evidence attached",
+          "placeholder": ""
+        },
+        {
+          "name": "",
+          "type": "textarea",
+          "value": "3d5df09451\n\n",
+          "placeholder": ""
+        }
+      ],
+      "buttons": [
+        "Expand",
+        "Ghi nhận"
+      ]
+    }
+  ],
+  "bodyText": "Smart Helpdesk\nSmart Helpdesk\nSearch\nCtrl+K\nNotification\nHome\nM01 · Khách hàng & hợp đồng\nM02 · Tiếp nhận & SLA\nM03 · Điều phối & tác nghiệp\nM04 · Thiết bị & bảo trì\nM05 · Kho & vật tư\nM06 · Mua hàng\nM07 · Chi phí & hóa đơn\nM08 · Báo cáo & KPI\nM09 · Tri thức kỹ thuật\nM10 · Quản trị & kiểm soát\nVật tư & giữ chỗ\nNhu cầu & mua hàng\n\nk\nkeeper\nacc.keeper@example.invalid\nThao tác nghiệp vụ\nGiữ chỗ quá hạn\nTải lại\nwork_order_id\nneeded_at\n\nQuan sát lúc 2026-11-30T11:54:58.979065+00:00 · Asia/Ho_Chi_Minh\n\nĐủ vật tư theo kế hoạch còn lại\nTồn thực, giữ chỗ và khả dụng\n\nKhông có mục phù hợp trong phạm vi được cấp.\n\nKế hoạch và lượng còn cần\n\nKhông có mục phù hợp trong phạm vi được cấp.\n\nNơi giữ và reservation\n\nKhông có mục phù hợp trong phạm vi được cấp.\n\nNovember,\n2026\nSU\nMO\nTU\nWE\nTH\nFR\nSA\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n1\n2\n3\n4\n5\n18\n:\n54\n:\n54\nToday\nGửi kiểm kê để duyệt\nGói công việc\nwork_order_id\nPhiếu kiểm kê\nreconciliation\nLý do / căn cứ\nreason\nID các file bằng chứng riêng tư\n1\n3d5df09451\nExpand\nevidence_refs\nGhi nhận"
+}

@@ -37,6 +37,21 @@ def seed():
     _require_test_site()
     frappe.set_user("Administrator")
     created = []
+    frappe.db.set_single_value("System Settings", "time_zone", "Asia/Ho_Chi_Minh")
+    frappe.db.set_default("time_zone", "Asia/Ho_Chi_Minh")
+    # Dedicated synthetic VND economy; never change shared/live system settings.
+    frappe.db.set_single_value("System Settings", "currency_precision", "0")
+    frappe.db.set_single_value("System Settings", "rounding_method", "Banker's Rounding")
+    frappe.db.set_single_value("System Settings", "use_number_format_from_currency", 1)
+    frappe.db.set_default("currency_precision", "0")
+    frappe.db.set_default("rounding_method", "Banker's Rounding")
+    frappe.db.set_default("use_number_format_from_currency", 1)
+    frappe.db.set_value("Currency", "VND", "number_format", "#,###")
+    from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+    for field in ("rate", "base_rate", "net_rate", "base_net_rate", "price_list_rate", "base_price_list_rate", "qty"):
+        make_property_setter("Sales Invoice Item", field, "precision", "6", "Int")
+    frappe.clear_cache(doctype="System Settings")
+    frappe.clear_cache(doctype="Currency")
 
     def ensure(doctype, name, doc):
         if not frappe.db.exists(doctype, name):

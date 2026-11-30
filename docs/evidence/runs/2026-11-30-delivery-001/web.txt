@@ -1,0 +1,38 @@
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8000
+ * Running on http://172.28.195.225:8000
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+ * Debugger is active!
+* Debugger PIN: [REDACTED]
+127.0.0.1 - - [30/Nov/2026 02:03:36] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:03:45] "POST /api/method/smart_helpdesk.api.execute HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:03:45] "POST /api/method/smart_helpdesk.api.execute HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:03:45] "[31m[1mPOST /api/method/smart_helpdesk.api.execute HTTP/1.1[0m" 417 -
+127.0.0.1 - - [30/Nov/2026 02:03:45] "[31m[1mGET /api/method/smart_helpdesk.api.execute HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 02:03:45] "[31m[1mGET /api/method/smart_helpdesk.api.catalog HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 02:03:58] "POST /api/method/smart_helpdesk.ai_context.get_context HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:03:58] "POST /api/method/smart_helpdesk.ai_context.get_context HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:03:58] "[31m[1mPOST /api/method/smart_helpdesk.ai_context.get_context HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 02:03:58] "[31m[1mPOST /api/method/smart_helpdesk.ai_context.get_context HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 02:03:58] "[31m[1mPOST /api/method/smart_helpdesk.ai_context.get_context HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 02:03:58] "[31m[1mPOST /api/method/smart_helpdesk.ai_context.get_context HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 02:03:58] "[31m[1mGET /api/method/smart_helpdesk.ai_context.get_context HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 02:03:58] "[31m[1mPOST /api/method/smart_helpdesk.ai_context.get_context HTTP/1.1[0m" 417 -
+127.0.0.1 - - [30/Nov/2026 02:03:59] "POST /api/method/smart_helpdesk.supply_queries.get_material_readiness HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:04:00] "POST /api/method/smart_helpdesk.supply_queries.get_material_readiness HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:04:00] "POST /api/method/smart_helpdesk.supply_queries.get_material_readiness HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:04:00] "POST /api/method/smart_helpdesk.supply_queries.get_material_readiness HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:04:00] "[31m[1mPOST /api/method/smart_helpdesk.supply_queries.get_material_readiness_v2 HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 02:04:00] "POST /api/method/smart_helpdesk.supply_queries.get_material_readiness_v2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:04:00] "POST /api/method/smart_helpdesk.supply_queries.get_material_readiness HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:04:00] "POST /api/method/smart_helpdesk.supply_queries.get_supply_status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:04:00] "[31m[1mPOST /api/method/smart_helpdesk.finance_queries.get_work_order_finance HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 02:04:00] "[31m[1mPOST /api/method/smart_helpdesk.supply_queries.get_material_readiness HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 02:04:00] "[31m[1mPOST /api/method/smart_helpdesk.supply_queries.get_material_readiness HTTP/1.1[0m" 417 -
+127.0.0.1 - - [30/Nov/2026 02:04:00] "[31m[1mPOST /api/method/smart_helpdesk.supply_queries.get_material_readiness HTTP/1.1[0m" 417 -
+127.0.0.1 - - [30/Nov/2026 02:04:00] "[31m[1mGET /api/method/smart_helpdesk.supply_queries.get_material_readiness HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 02:04:00] "[31m[1mPOST /api/method/smart_helpdesk.supply_queries.get_material_readiness HTTP/1.1[0m" 403 -
+/home/shd/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-2pmmh_wh'}
+  warnings.warn(

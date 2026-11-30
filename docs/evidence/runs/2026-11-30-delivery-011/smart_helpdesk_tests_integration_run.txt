@@ -1,0 +1,28 @@
+{"scope": "live_erpnext_mariadb_integration", "site": "shd-test.verify.localhost", "tests": 21, "failures": 0, "errors": 0, "success": true}
+{"scope": "live_erpnext_mariadb_integration", "site": "shd-test.verify.localhost", "tests": 21, "failures": 0, "errors": 0, "success": true}
+test_01_receipt_retry_and_conflict (smart_helpdesk.tests.integration.BusinessIntegration.test_01_receipt_retry_and_conflict) ... ok
+test_02_shared_incident_no_duplicate_work (smart_helpdesk.tests.integration.BusinessIntegration.test_02_shared_incident_no_duplicate_work) ... ok
+test_03_restoration_waits_for_all_packages (smart_helpdesk.tests.integration.BusinessIntegration.test_03_restoration_waits_for_all_packages) ... ok
+test_04_separate_restoration_acceptance_invoice (smart_helpdesk.tests.integration.BusinessIntegration.test_04_separate_restoration_acceptance_invoice) ... ok
+test_05_reservation_native_stock_guard (smart_helpdesk.tests.integration.BusinessIntegration.test_05_reservation_native_stock_guard) ... ok
+test_06_consumption_is_real_ledger_and_one_effect (smart_helpdesk.tests.integration.BusinessIntegration.test_06_consumption_is_real_ledger_and_one_effect) ... ok
+test_07_changed_estimate_requires_new_decision (smart_helpdesk.tests.integration.BusinessIntegration.test_07_changed_estimate_requires_new_decision) ... ok
+test_08_pm_period_and_finding_lifecycle (smart_helpdesk.tests.integration.BusinessIntegration.test_08_pm_period_and_finding_lifecycle) ... ok
+test_09_scope_api_list_file_and_direct_mutation (smart_helpdesk.tests.integration.BusinessIntegration.test_09_scope_api_list_file_and_direct_mutation) ... ok
+test_10_correction_preserves_event_and_updates_projection (smart_helpdesk.tests.integration.BusinessIntegration.test_10_correction_preserves_event_and_updates_projection) ... ok
+test_11_report_revision_and_missing_data (smart_helpdesk.tests.integration.BusinessIntegration.test_11_report_revision_and_missing_data) ... ok
+test_12_unexpected_identity_arguments_rejected (smart_helpdesk.tests.integration.BusinessIntegration.test_12_unexpected_identity_arguments_rejected) ... ok
+test_13_real_invoice_sources_and_no_double_stock (smart_helpdesk.tests.integration.BusinessIntegration.test_13_real_invoice_sources_and_no_double_stock) ... ok
+test_14_purchase_partial_receipt_reject_and_retry (smart_helpdesk.tests.integration.BusinessIntegration.test_14_purchase_partial_receipt_reject_and_retry) ... ok
+test_15_technician_scope_and_revoked_receipt (smart_helpdesk.tests.integration.BusinessIntegration.test_15_technician_scope_and_revoked_receipt) ... ok
+test_16_knowledge_review_and_live_revocation (smart_helpdesk.tests.integration.BusinessIntegration.test_16_knowledge_review_and_live_revocation) ... ok
+test_17_materials_required_before_scheduling (smart_helpdesk.tests.integration.BusinessIntegration.test_17_materials_required_before_scheduling) ... ok
+test_18_service_grant_does_not_grant_inventory (smart_helpdesk.tests.integration.BusinessIntegration.test_18_service_grant_does_not_grant_inventory) ... ok
+test_19_scheduler_uses_scoped_identity_and_is_repeatable (smart_helpdesk.tests.integration.BusinessIntegration.test_19_scheduler_uses_scoped_identity_and_is_repeatable) ... ok
+test_20_report_scheduler_replays_without_new_snapshot (smart_helpdesk.tests.integration.BusinessIntegration.test_20_report_scheduler_replays_without_new_snapshot) ... ok
+test_21_technician_can_read_use_without_internal_cost (smart_helpdesk.tests.integration.BusinessIntegration.test_21_technician_can_read_use_without_internal_cost) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 4.987s
+
+OK

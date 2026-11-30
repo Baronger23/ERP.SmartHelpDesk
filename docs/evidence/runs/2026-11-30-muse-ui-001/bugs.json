@@ -1,0 +1,24 @@
+[
+  {
+    "id": "B01",
+    "case_id": "M09",
+    "severity": "low",
+    "impact": "low",
+    "title": "Purchase receipt submit warns \"Please setup default outgoing Email Account from Tools > Email Account\"",
+    "repro": "As keeper, on demand la23qerp63, run \"Nhận và kiểm tra hàng mua\" (receive_purchase) for the supplementary PO PUR-ORD-2026-00003 with accepted_quantity 1. After submit, the warning appears (the receipt MAT-PRE-2026-00004 is still created, docstatus 1).",
+    "expected": "No email-account warning, or email notification sent.",
+    "actual": "Warning shown; receipt created correctly. The test site has no default outgoing email account configured.",
+    "note": "Site-config observation, not a flow failure. Fix by configuring a default outgoing email account on the test site (or suppressing the notification for this flow)."
+  },
+  {
+    "id": "B02",
+    "case_id": "M18",
+    "severity": "low",
+    "impact": "low",
+    "title": "Top \"Thao tác nghiệp vụ\" toolbar button hidden at 390px viewport",
+    "repro": "As tech_a, open /desk/shd-materials at 390x844. The top \"Thao tác nghiệp vụ\" button (and \"Actions\") renders 0x0 (hidden by the responsive toolbar); \"Tải lại\" and the per-row \"Mở\"/\"Thao tác\" buttons remain visible.",
+    "expected": "The primary command entry point is reachable on mobile.",
+    "actual": "The same command dialog is reachable via the per-row \"Thao tác\" buttons and fits the viewport (left 8, right 382 of 390). The flow is usable, but the primary entry point is not visible.",
+    "note": "Recorded as an observation, not a FAIL, because the command flow remains usable on mobile via row actions."
+  }
+]

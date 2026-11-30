@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IC-02 Frappe HTTP success response v1.0",
+  "type": "object",
+  "required": ["message"],
+  "properties": {
+    "message": {
+      "type": "object",
+      "required": ["contract_version", "observed_at", "timezone", "data"],
+      "properties": {
+        "contract_version": {"const": "1.0"},
+        "observed_at": {"type": "string", "format": "date-time"},
+        "timezone": {"type": "string", "minLength": 1},
+        "data": {
+          "type": "object",
+          "required": ["work_order", "needed_at", "ready", "items"],
+          "properties": {
+            "work_order": {"$ref": "#/$defs/source"},
+            "needed_at": {"type": "string", "format": "date-time"},
+            "ready": {"type": "boolean"},
+            "items": {"type": "array", "items": {"$ref": "#/$defs/item"}}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "decimal": {"type": "string", "pattern": "^-?[0-9]+(\\.[0-9]+)?$"},
+    "source": {
+      "type": "object",
+      "required": ["doctype", "name", "revision", "modified"],
+      "properties": {
+        "doctype": {"enum": ["SHD Work Order", "SHD Reservation"]},
+        "name": {"type": "string", "minLength": 1},
+        "revision": {"type": "integer", "minimum": 1},
+        "modified": {"type": ["string", "null"], "format": "date-time"}
+      }
+    },
+    "reservation": {
+      "type": "object",
+      "required": ["source", "status", "remaining_qty", "expires_at", "usable_through_needed_at"],
+      "properties": {
+        "source": {"$ref": "#/$defs/source"},
+        "status": {"enum": ["Held", "Partially consumed", "Consumed", "Released", "Transferred"]},
+        "remaining_qty": {"$ref": "#/$defs/decimal"},
+        "expires_at": {"type": "string", "format": "date-time"},
+        "usable_through_needed_at": {"type": "boolean"}
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["item", "warehouse", "uom", "required_qty", "actual_qty", "held_qty", "available_qty", "reserved_for_work_order_qty", "shortage_qty", "reservations"],
+      "properties": {
+        "item": {"type": "string", "minLength": 1},
+        "warehouse": {"type": "string", "minLength": 1},
+        "uom": {"type": "string", "minLength": 1},
+        "required_qty": {"$ref": "#/$defs/decimal"},
+        "actual_qty": {"$ref": "#/$defs/decimal"},
+        "held_qty": {"$ref": "#/$defs/decimal"},
+        "available_qty": {"$ref": "#/$defs/decimal"},
+        "reserved_for_work_order_qty": {"$ref": "#/$defs/decimal"},
+        "shortage_qty": {"$ref": "#/$defs/decimal"},
+        "reservations": {"type": "array", "items": {"$ref": "#/$defs/reservation"}}
+      }
+    }
+  }
+}

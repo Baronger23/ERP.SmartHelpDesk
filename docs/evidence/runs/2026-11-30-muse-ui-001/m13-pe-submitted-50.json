@@ -1,0 +1,561 @@
+{
+  "title": "ACC Customer A - ACC-PAY-2026-00002",
+  "url": "http://shd-test.final.localhost:8000/desk/payment-entry/ACC-PAY-2026-00002",
+  "controls": [
+    {
+      "fieldname": "__newname",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "naming_series",
+      "label": "Series",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "payment_type",
+      "label": "Payment Type",
+      "type": "select:select-one",
+      "value": "Receive",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "payment_order_status",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "posting_date",
+      "label": "Posting Date",
+      "type": "input:text",
+      "value": "2026-11-30",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "type": "input:text",
+      "value": "SHD Acceptance",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "mode_of_payment",
+      "label": "Mode of Payment",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "party_type",
+      "label": "Party Type",
+      "type": "input:text",
+      "value": "Customer",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "party",
+      "label": "Party",
+      "type": "input:text",
+      "value": "ACC Customer A",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "party_name",
+      "label": "Party Name",
+      "type": "input:text",
+      "value": "ACC Customer A",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "book_advance_payments_in_separate_party_account",
+      "label": "Book Advance Payments in Separate Party Account\n\nbook_advance_payments_in_separate_party_account",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "reconcile_on_advance_payment_date",
+      "label": "reconcile_on_advance_payment_date",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "apply_tds",
+      "label": "Consider for Tax Withholding\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tapply_tds",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "tax_withholding_category",
+      "label": "Tax Withholding Category",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "bank_account",
+      "label": "Company Bank Account",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "party_bank_account",
+      "label": "Party Bank Account",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "contact_person",
+      "label": "Contact",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "contact_email",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "paid_from",
+      "label": "Account Paid From",
+      "type": "input:text",
+      "value": "Debtors - SAC",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "paid_from_account_type",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "paid_from_account_currency",
+      "label": "Account Currency (From)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "paid_to",
+      "label": "Account Paid To",
+      "type": "input:text",
+      "value": "Cash - SAC",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "paid_to_account_type",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "paid_to_account_currency",
+      "label": "Account Currency (To)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "paid_amount",
+      "label": "Paid Amount (VND)",
+      "type": "input:text",
+      "value": "50",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "paid_amount_after_tax",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "source_exchange_rate",
+      "label": "Source Exchange Rate",
+      "type": "input:text",
+      "value": "1.000000000",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_paid_amount",
+      "label": "Paid Amount (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_paid_amount_after_tax",
+      "label": "Paid Amount After Tax (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "received_amount",
+      "label": "Received Amount (VND)",
+      "type": "input:text",
+      "value": "50",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "received_amount_after_tax",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "target_exchange_rate",
+      "label": "Target Exchange Rate",
+      "type": "input:text",
+      "value": "1.000000000",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_received_amount",
+      "label": "Received Amount (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_received_amount_after_tax",
+      "label": "Received Amount After Tax (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "get_outstanding_invoices",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "get_outstanding_orders",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "references",
+      "label": "Payment References",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "total_allocated_amount",
+      "label": "Total Allocated Amount (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_total_allocated_amount",
+      "label": "Total Allocated Amount (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "unallocated_amount",
+      "label": "Unallocated Amount (VND)",
+      "type": "input:text",
+      "value": "0",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "difference_amount",
+      "label": "Difference Amount (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "write_off_difference_amount",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "purchase_taxes_and_charges_template",
+      "label": "Purchase Taxes and Charges Template",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "sales_taxes_and_charges_template",
+      "label": "Sales Taxes and Charges Template",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "taxes",
+      "label": "Advance Taxes and Charges",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_total_taxes_and_charges",
+      "label": "Total Taxes and Charges (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "total_taxes_and_charges",
+      "label": "Total Taxes and Charges (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "deductions",
+      "label": "Payment Deductions or Loss",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "tax_withholding_group",
+      "label": "Tax Withholding Group",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "ignore_tax_withholding_threshold",
+      "label": "Ignore Tax Withholding Threshold\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tignore_tax_withholding_threshold",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "override_tax_withholding_entries",
+      "label": "Edit Tax Withholding Entries\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\toverride_tax_withholding_entries",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "tax_withholding_entries",
+      "label": "Tax Withholding Entries",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "reference_no",
+      "label": "Cheque/Reference No",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "reference_date",
+      "label": "Cheque/Reference Date",
+      "type": "input:text",
+      "value": "2026-11-30",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "clearance_date",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "project",
+      "label": "Project",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "cost_center",
+      "label": "Cost Center",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "custom_remarks",
+      "label": "Custom Remarks\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tcustom_remarks",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "remarks",
+      "label": "Remarks",
+      "type": "textarea:textarea",
+      "value": "Amount VND 50 received from ACC Customer A\nAmount VND 50 adjusted against Sales Invoice ACC-SINV-2026-00004",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_in_words",
+      "label": "In Words (Company Currency)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "is_opening",
+      "label": "Is Opening",
+      "type": "select:select-one",
+      "value": "No",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "title",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "letter_head",
+      "label": "Letter Head",
+      "type": "input:text",
+      "value": "Company Letterhead - Grey",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "print_heading",
+      "label": "Print Heading",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "bank",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "bank_account_no",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "payment_order",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "in_words",
+      "label": "In Words",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "amended_from",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "auto_repeat",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "comment",
+      "label": "comment",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    }
+  ],
+  "btns": [
+    "Discard",
+    "Save",
+    "Ledger",
+    "Actions",
+    "Cancel",
+    "Actions",
+    "Submit",
+    "Get Outstanding Invoices",
+    "Get Outstanding Orders",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Write Off Difference Amount",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Comment",
+    "New Email",
+    "No",
+    "Yes"
+  ],
+  "tables": [],
+  "modals": [],
+  "bodyText": "Payments\nERPNext\nSearch\nCtrl+K\nNotification\nDashboard\nPayments\nPayment Entry\nJournal Entry\nPayment Request\nPayment Order\nPayment Reconciliation\nUnreconcile Payment\nProcess Payment Reconciliation\nRepost Payment Ledger\nReports\n\na\naccounting\nacc.accounting@example.invalid\nPayments\nPayment Entry\nACC Customer A\nSubmitted\nLedger\nActions\nCancel\nBank Transaction\nType of Payment\nPayment Type\nReceive\npayment_type\nPosting Date\n2026-11-30\nposting_date\nCompany\nSHD Acceptance\ncompany\nPayment From / To\nParty\nACC Customer A\nparty\nParty Name\nparty_name\nBook Advance Payments in Separate Party Account\n\nbook_advance_payments_in_separate_party_account\nAccounts \nAmount\nPaid Amount (VND)\nVND 50\npaid_amount\nReference\nreferences\nPayment References\nNo.\nType\nName\nDue Date\nGrand Total (VND)\nOutstanding (VND)\nAllocated (VND)\n1\nSales Invoice\nACC-SINV-2026-00004\n2026-11-30\nVND 120\nVND 70\nVND 50\nWriteoff\nTotal Allocated Amount (VND)\nVND 50\ntotal_allocated_amount\nUnallocated Amount (VND)\nVND 0\nunallocated_amount\nDifference Amount (Company Currency) (VND)\nVND 0\ndifference_amount\nTotal Taxes and Charges (VND)\nVND 0\ntotal_taxes_and_charges\nTransaction ID\nCheque/Reference Date\n2026-11-30\nreference_date\nMore Information \nComments\na\ncomment\n\n\n\n\nActivity\nNew Email\nYou submitted this document · just now\nYou changed the value of Status from Draft to Submitted · just now\nYou changed the values for Outstanding from ₹ 120.00 to ₹ 70.00 in row #1 · just now\nYou last edited this · just now\nYou created this · just now\nACC Customer A\nACC-PAY-2026-00002\nAssign\nAttachments\nTags\nShare\nLast Edited By You\n\njust now\nCreated By You\n\njust now\nNovember,\n2026\nSU\nMO\nTU\nWE\nTH\nFR\nSA\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n1\n2\n3\n4\n5\nToday\nNovember,\n2026\nSU\nMO\nTU\nWE\nTH\nFR\nSA\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n1\n2\n3\n4\n5\nToday\nSubmitted"
+}

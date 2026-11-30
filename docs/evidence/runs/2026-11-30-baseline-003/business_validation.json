@@ -1,0 +1,97 @@
+{
+  "checked_at": "2026-11-29T18:56:47.553555+00:00",
+  "environment": {
+    "runner": "bench",
+    "site": "shd-test.baseline.localhost",
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "database": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+    "python": "3.14.10",
+    "node": "v24.22.3",
+    "app_path": "/home/shd/shd-baseline/apps/smart_helpdesk/smart_helpdesk/__init__.py"
+  },
+  "ai_runtime_included": false,
+  "success": false,
+  "results": [
+    {
+      "scope": "pre_web_fixtures",
+      "site": "shd-test.baseline.localhost",
+      "created": [],
+      "buying_price": {
+        "item": "SHD-TEST-PART",
+        "price_list": "SHD Buying VND",
+        "rate": 100,
+        "currency": "VND"
+      },
+      "success": true
+    },
+    {
+      "scope": "pre_web_http_token",
+      "site": "shd-test.baseline.localhost",
+      "ready": true,
+      "success": true
+    },
+    {
+      "scope": "live_erpnext_mariadb_integration",
+      "site": "shd-test.baseline.localhost",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "success": true
+    },
+    {
+      "scope": "live_mariadb_concurrency",
+      "success": true,
+      "total_held": "2.0",
+      "outcomes": [
+        {
+          "outcome": "Held",
+          "name": "5fej3r1ok2"
+        },
+        {
+          "outcome": "Rejected",
+          "reason": "INSUFFICIENT_STOCK: another work order may have reserved this stock"
+        }
+      ]
+    },
+    {
+      "scope": "live_authenticated_http",
+      "site": "shd-test.baseline.localhost",
+      "checks": {
+        "authenticated_write": true,
+        "http_retry_same_id": true,
+        "changed_payload_conflict": true,
+        "get_cannot_mutate": true,
+        "guest_denied": true
+      },
+      "success": true
+    },
+    {
+      "scope": "smart_helpdesk.tests.acceptance.run",
+      "success": false,
+      "error": "exit 1"
+    },
+    {
+      "scope": "live_ai1_erp_context",
+      "site": "shd-test.baseline.localhost",
+      "checks": {
+        "equipment_with_source_revision": true,
+        "repair_and_pm_history": true,
+        "unassigned_orders_excluded": true,
+        "only_eligible_sop_with_citation": true,
+        "scope_and_existence_protected": true,
+        "no_knowledge_grant_returns_empty": true,
+        "customer_role_denied": true,
+        "guest_denied": true,
+        "get_denied": true,
+        "blank_question_rejected": true
+      },
+      "success": true
+    },
+    {
+      "scope": "deterministic_sla_calendar",
+      "tests": 5,
+      "success": true
+    }
+  ]
+}

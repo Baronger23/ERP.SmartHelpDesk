@@ -1,4 +1,4 @@
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_EVEN
 
 import frappe
 from frappe.utils import get_datetime, now_datetime
@@ -19,14 +19,53 @@ from smart_helpdesk.core import (
 from smart_helpdesk.security import authority, roles
 
 
-def estimate_binding(wo, lines, currency, expires_at):
-    return {**scope(wo), "work_order": wo.name, "scope": wo.scope, "generation_version": wo.generation_version,
+def money_profile(currency):
+    if currency != "VND":
+        frappe.throw("MONEY_PROFILE_UNAVAILABLE: this delivery profile supports VND demo billing")
+    precision = frappe.db.get_single_value("System Settings", "currency_precision")
+    rounding = frappe.db.get_single_value("System Settings", "rounding_method")
+    if str(precision) != "0" or rounding != "Banker's Rounding":
+        frappe.throw("MONEY_PROFILE_UNAVAILABLE: configure currency precision 0 and Banker's Rounding for the VND demo")
+    from frappe.model.meta import get_field_precision
+    item_meta = frappe.get_meta("Sales Invoice Item")
+    item = frappe._dict(currency=currency)
+    amount_precision = get_field_precision(item_meta.get_field("amount"), item, currency)
+    rate_precision = get_field_precision(item_meta.get_field("rate"), item, currency)
+    qty_precision = get_field_precision(item_meta.get_field("qty"), item, currency)
+    if amount_precision != 0 or rate_precision != 6 or qty_precision != 6:
+        frappe.throw("MONEY_PROFILE_UNAVAILABLE: VND amount precision 0 and invoice rate/quantity precision 6 required")
+    return {"version": "vnd-demo-1", "currency": "VND", "currency_precision": 0,
+            "rounding_method": rounding, "tax_policy": "untaxed-demo",
+            "amount_precision": amount_precision, "rate_precision": rate_precision, "quantity_precision": qty_precision}
+
+
+def estimate_binding(wo, lines, currency, expires_at, profile=None):
+    value = {**scope(wo), "work_order": wo.name, "scope": wo.scope, "generation_version": wo.generation_version,
             "lines": lines, "currency": currency, "expires_at": str(get_datetime(expires_at))}
+    if profile is not None:
+        value["money_profile"] = profile
+    return value
 
 
-def valid_approval(wo):
-    estimate = locked("SHD Estimate", wo.estimate)
-    binding = estimate_binding(wo, data(estimate.lines), estimate.currency, estimate.expires_at)
+def valid_approval(wo, *, operational=False):
+    if operational:
+        # Internal gate for two authenticated workflows, never a public read
+        # capability or a way to grant technicians access to financial fields.
+        if frappe.flags.shd_command_type not in {"consume", "start_visit"}:
+            frappe.throw("Operational approval gate is internal", frappe.PermissionError)
+        from smart_helpdesk.core import same_scope
+        from smart_helpdesk.security import require
+        require(wo, "operate")
+        estimate = frappe.get_doc("SHD Estimate", wo.estimate, for_update=True)
+        same_scope(wo, estimate)
+        if estimate.work_order != wo.name:
+            frappe.throw("Estimate is not for this work order")
+    else:
+        estimate = locked("SHD Estimate", wo.estimate)
+    profile = (data(estimate.details) or {}).get("money_profile")
+    if profile is not None and profile != money_profile(estimate.currency):
+        frappe.throw("STALE_APPROVAL: monetary profile changed; obtain a new approval")
+    binding = estimate_binding(wo, data(estimate.lines), estimate.currency, estimate.expires_at, profile)
     if estimate.status != "Approved" or estimate.binding_hash != digest(binding) or get_datetime(estimate.expires_at) <= now_datetime():
         frappe.throw("STALE_APPROVAL: approve the current exact scope, prices and quantities")
     # Re-evaluate current authority; a revoked customer representative cannot authorize future work.
@@ -45,6 +84,7 @@ def propose_estimate(work_order_id, lines, currency, expires_at):
     if wo.status in ("Technically complete", "Customer accepted") or get_datetime(expires_at) <= now_datetime():
         frappe.throw("Open scope and future approval expiry required")
     entries = data(lines)
+    profile = money_profile(currency)
     if not isinstance(entries, list) or not entries:
         frappe.throw("Estimate lines required")
     total = Decimal(0)
@@ -57,10 +97,11 @@ def propose_estimate(work_order_id, lines, currency, expires_at):
             frappe.throw("Enabled ERP item required")
         line["quantity"] = str(number(line["quantity"]))
         line["rate"] = str(number(line["rate"], False))
-        total += Decimal(line["quantity"]) * Decimal(line["rate"])
+        total += (Decimal(line["quantity"]) * Decimal(line["rate"])).quantize(Decimal(1), rounding=ROUND_HALF_EVEN)
     estimate = create("SHD Estimate", {**scope(wo), "work_order": wo.name, "lines": entries,
         "currency": currency, "amount": total, "expires_at": get_datetime(expires_at),
-        "binding_hash": digest(estimate_binding(wo, entries, currency, expires_at))}, "Awaiting approval")
+        "details": {"money_profile": profile},
+        "binding_hash": digest(estimate_binding(wo, entries, currency, expires_at, profile))}, "Awaiting approval")
     if wo.estimate:
         old = locked("SHD Estimate", wo.estimate)
         change(old, "EstimateSuperseded", {"status": "Superseded"})
@@ -79,7 +120,7 @@ def decide_estimate(estimate, binding_hash, approve, reason):
         frappe.throw("Explicit decision and reason required")
     change(doc, "EstimateApproved" if approve else "EstimateRejected", {"status": "Approved" if approve else "Rejected",
         "approved_by": frappe.session.user if approve else None, "approved_at": now_datetime() if approve else None,
-        "details": {"decision_reason": reason}})
+        "details": {**(data(doc.details) or {}), "decision_reason": reason}})
     return result(doc)
 
 
@@ -155,6 +196,10 @@ def prepare_invoice(work_order_id, selling_price_list=None):
         "conversion_rate": 1, "plc_conversion_rate": 1, "ignore_pricing_rule": 1,
         "items": [{"item_code": c.item, "qty": c.quantity, "rate": c.rate} for c in charges]})
     invoice.insert(ignore_permissions=True)
+    if invoice.taxes or invoice.total_taxes_and_charges:
+        frappe.throw("TAX_PROFILE_UNAVAILABLE: this delivery profile requires an explicitly untaxed demo invoice")
+    invoice.custom_shd_invoice_binding = digest(invoice_binding(invoice))
+    invoice.save(ignore_permissions=True)
     for charge in charges:
         doc = locked("SHD Charge", charge.name)
         change(doc, "ChargeAllocated", {"sales_invoice": invoice.name, "status": "Allocated"})
@@ -168,6 +213,17 @@ def validate_invoice(doc, method=None):
         frappe.throw("Service invoice origin cannot be removed or changed")
     if not doc.get("custom_shd_work_order"):
         return
+    if previous and previous.get("custom_shd_invoice_binding") != doc.get("custom_shd_invoice_binding") and not (
+        frappe.flags.shd_command_type == "prepare_invoice" and not previous.get("custom_shd_invoice_binding")
+    ):
+        frappe.throw("Service invoice approval binding cannot be changed")
+    if previous and previous.get("custom_shd_abandoned") and not doc.get("custom_shd_abandoned"):
+        frappe.throw("An abandoned service draft cannot be reopened")
+    if doc.get("custom_shd_abandoned"):
+        if method == "before_submit" or frappe.flags.shd_command_type != "abandon_draft_invoice":
+            frappe.throw("ABANDONED_DRAFT: create a new invoice from reconciled charges")
+    if doc.get("custom_shd_invoice_binding") and digest(invoice_binding(doc)) != doc.custom_shd_invoice_binding:
+        frappe.throw("STALE_INVOICE: abandon the changed draft and prepare a new invoice")
     if doc.update_stock:
         frappe.throw("Service material was already issued; invoice must not issue stock again")
     if method != "before_submit":
@@ -178,11 +234,60 @@ def validate_invoice(doc, method=None):
     estimate = valid_approval(wo)
     if doc.currency != estimate.currency:
         frappe.throw("Invoice currency differs from approval")
+    if doc.taxes or doc.total_taxes_and_charges:
+        frappe.throw("Tax changes require a versioned estimate/tax profile approval")
     charges = frappe.get_all("SHD Charge", filters={"sales_invoice": doc.name}, fields=["item", "quantity", "rate"])
     expected = sorted((c.item, Decimal(str(c.quantity)), Decimal(str(c.rate))) for c in charges)
     actual = sorted((i.item_code, Decimal(str(i.qty)), Decimal(str(i.rate))) for i in doc.items)
     if not expected or expected != actual or doc.discount_amount or doc.additional_discount_percentage:
         frappe.throw("Invoice lines must match reconciled approved charges; adjustments require separate review")
+
+
+def invoice_binding(doc):
+    return {"company": doc.company, "customer": doc.customer, "currency": doc.currency,
+            "update_stock": doc.update_stock, "work_order": doc.get("custom_shd_work_order"),
+            "items": [{"item": r.item_code, "qty": str(r.qty), "rate": str(r.rate)} for r in doc.items],
+            "taxes": [{"account": r.account_head, "rate": str(r.rate), "amount": str(r.tax_amount)} for r in doc.taxes],
+            "net_total": str(doc.net_total), "grand_total": str(doc.grand_total),
+            "discount_amount": str(doc.discount_amount or 0),
+            "additional_discount_percentage": str(doc.additional_discount_percentage or 0)}
+
+
+@command("AIS Billing Accountant")
+def abandon_draft_invoice(invoice, expected_modified, reason):
+    initial = frappe.get_doc("Sales Invoice", invoice)
+    if not initial.get("custom_shd_work_order"):
+        frappe.throw("Service invoice required")
+    wo = locked("SHD Work Order", initial.custom_shd_work_order)
+    doc = frappe.get_doc("Sales Invoice", invoice, for_update=True)
+    doc.check_permission("write")
+    from smart_helpdesk.core import check_modified
+    check_modified(doc, expected_modified)
+    if doc.docstatus != 0 or doc.get("custom_shd_abandoned"):
+        frappe.throw("STALE_VERSION: active invoice draft changed")
+    if not isinstance(reason, str) or not reason.strip():
+        frappe.throw("Abandonment reason required")
+    charges = frappe.get_all("SHD Charge", filters={"sales_invoice": invoice}, pluck="name", order_by="name")
+    for name in charges:
+        charge = locked("SHD Charge", name)
+        if charge.work_order != wo.name or charge.status != "Allocated":
+            frappe.throw("Invoice charge allocation changed")
+        change(charge, "DraftInvoiceAbandoned", {"sales_invoice": None, "status": "Reconciled",
+            "details": {**(data(charge.details) or {}), "abandoned_invoice": invoice, "abandon_reason": reason}})
+    doc.custom_shd_abandoned = 1
+    doc.custom_shd_abandon_reason = reason
+    doc.save()
+    from smart_helpdesk.core import event
+    for key, value in scope(wo).items():
+        doc.set(key, value)
+    doc.revision = 1
+    event(doc, "DraftInvoiceAbandoned")
+    return {"doctype": doc.doctype, "name": doc.name, "docstatus": 0, "abandoned": True, "charges": charges}
+
+
+def protect_invoice_delete(doc, method=None):
+    if doc.get("custom_shd_work_order"):
+        frappe.throw("Service invoice history cannot be deleted; abandon a draft with a reason")
 
 
 def invoice_event(doc, method=None):

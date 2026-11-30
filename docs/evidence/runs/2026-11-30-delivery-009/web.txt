@@ -1,0 +1,41 @@
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8000
+ * Running on http://172.28.195.225:8000
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [30/Nov/2026 17:25:04] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:25:05] "POST /api/method/frappe.client.get HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "[31m[1mPOST /api/method/frappe.client.get HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "POST /api/method/frappe.client.get_list HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "POST /api/method/frappe.client.get HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "[31m[1mPOST /api/method/frappe.client.get HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "POST /api/method/frappe.client.get_list HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "POST /api/method/frappe.client.get HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "[31m[1mPOST /api/method/frappe.client.get HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "POST /api/method/frappe.client.get_list HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "POST /api/method/frappe.client.get HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "[31m[1mPOST /api/method/frappe.client.get HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "POST /api/method/frappe.client.get_list HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "POST /api/method/frappe.client.get HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "[31m[1mPOST /api/method/frappe.client.get HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "POST /api/method/frappe.client.get_list HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "GET /api/method/frappe.desk.reportview.export_query?doctype=Sales+Invoice&fields=["name",+"grand_total"]&filters=[["name",+"%3D",+"ACC-SINV-2026-00001"]]&file_format_type=CSV&title=Synthetic+export HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "GET /api/method/frappe.desk.reportview.export_query?doctype=Sales+Invoice&fields=["name",+"grand_total"]&filters=[["name",+"%3D",+"ACC-SINV-2026-00001"]]&file_format_type=CSV&title=Synthetic+export HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "GET /private/files/native-scope-73a90b431ed441.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "[31m[1mGET /private/files/native-scope-73a90b431ed441.txt HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "[31m[1mPOST /api/method/frappe.client.set_value HTTP/1.1[0m" 417 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "[31m[1mPOST /api/method/frappe.client.set_value HTTP/1.1[0m" 417 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "GET /private/files/native-scope-73a90b431ed441.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 17:25:06] "[35m[1mGET /files/native-scope-73a90b431ed441.txt HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "/home/shd/frappe-bench/apps/frappe/frappe/middlewares.py", line 31, in __call__
+    return super().__call__(environ, patch_start_response)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shd/frappe-bench/env/lib/python3.14/site-packages/werkzeug/middleware/shared_data.py", line 244, in __call__
+    real_filename, file_loader = loader(path[len(search_path) :])
+                                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shd/frappe-bench/apps/frappe/frappe/middlewares.py", line 40, in loader
+    raise NotFound
+werkzeug.exceptions.NotFound: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+/home/shd/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-1aedvnb0'}
+  warnings.warn(

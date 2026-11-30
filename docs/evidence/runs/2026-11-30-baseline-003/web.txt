@@ -1,0 +1,24 @@
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8000
+ * Running on http://172.28.195.225:8000
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+ * Debugger is active!
+* Debugger PIN: [REDACTED]
+127.0.0.1 - - [30/Nov/2026 01:56:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 01:56:37] "POST /api/method/smart_helpdesk.api.execute HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 01:56:37] "POST /api/method/smart_helpdesk.api.execute HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 01:56:37] "[31m[1mPOST /api/method/smart_helpdesk.api.execute HTTP/1.1[0m" 417 -
+127.0.0.1 - - [30/Nov/2026 01:56:37] "[31m[1mGET /api/method/smart_helpdesk.api.execute HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 01:56:37] "[31m[1mGET /api/method/smart_helpdesk.api.catalog HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 01:56:46] "POST /api/method/smart_helpdesk.ai_context.get_context HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 01:56:46] "POST /api/method/smart_helpdesk.ai_context.get_context HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 01:56:46] "[31m[1mPOST /api/method/smart_helpdesk.ai_context.get_context HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 01:56:46] "[31m[1mPOST /api/method/smart_helpdesk.ai_context.get_context HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 01:56:46] "[31m[1mPOST /api/method/smart_helpdesk.ai_context.get_context HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 01:56:46] "[31m[1mPOST /api/method/smart_helpdesk.ai_context.get_context HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 01:56:46] "[31m[1mGET /api/method/smart_helpdesk.ai_context.get_context HTTP/1.1[0m" 403 -
+127.0.0.1 - - [30/Nov/2026 01:56:46] "[31m[1mPOST /api/method/smart_helpdesk.ai_context.get_context HTTP/1.1[0m" 417 -
+/home/shd/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-9rxfj1by'}
+  warnings.warn(

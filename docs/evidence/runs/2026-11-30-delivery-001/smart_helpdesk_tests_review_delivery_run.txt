@@ -1,0 +1,117 @@
+{"scope": "review_delivery", "tests": 4, "success": false, "failures": 0, "errors": 3, "contract_examples": {"catalog": {"contract_version": "1.0", "observed_at": "2026-11-29T19:04:08.346104+00:00", "timezone": "Asia/Ho_Chi_Minh", "data": {"items": [{"source": {"doctype": "SHD Knowledge", "name": "9sjprnmi8u", "revision": 2, "modified": "2026-11-30T02:04:08.311003+07:00"}, "title": "Synthetic overflow 5", "model": "TEST-R1", "document_version": "1", "status": "Published", "effective_from": "2026-11-30T02:04:07.964352+07:00", "effective_until": "2026-12-01T02:04:07.964352+07:00", "source_reference": "synthetic:overflow:5", "reviewed_by": "Administrator", "author": "Administrator", "lesson_work_order": null}, {"source": {"doctype": "SHD Knowledge", "name": "9sivncl4en", "revision": 2, "modified": "2026-11-30T02:04:08.283946+07:00"}, "title": "Synthetic overflow 4", "model": "TEST-R1", "document_version": "1", "status": "Published", "effective_from": "2026-11-30T02:04:07.964352+07:00", "effective_until": "2026-12-01T02:04:07.964352+07:00", "source_reference": "synthetic:overflow:4", "reviewed_by": "Administrator", "author": "Administrator", "lesson_work_order": null}]}, "page": {"offset": 0, "limit": 2, "has_more": true}}}}
+Traceback (most recent call last):
+  File "/home/shd/frappe-bench/apps/frappe/frappe/commands/utils.py", line 297, in execute
+    ret = frappe.get_attr(method)(*fn_args, **fn_kwargs)
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/review_delivery.py", line 158, in run
+    raise RuntimeError("Review delivery tests failed")
+RuntimeError: Review delivery tests failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/bench_helper.py", line 48, in invoke
+    return super().invoke(ctx)
+           ~~~~~~~~~~~~~~^^^^^
+  File "/home/shd/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 1970, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/shd/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 1353, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shd/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 907, in invoke
+    return callback(*args, **kwargs)
+  File "/home/shd/frappe-bench/env/lib/python3.14/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/home/shd/frappe-bench/apps/frappe/frappe/commands/__init__.py", line 28, in _func
+    ret = f(ctx.obj, *args, **kwargs)
+  File "/home/shd/frappe-bench/apps/frappe/frappe/commands/utils.py", line 301, in execute
+    ret = eval(code, globals(), locals())  # nosemgrep
+  File "<bench execute>", line 1, in <module>
+NameError: name 'smart_helpdesk' is not defined
+
+name 'smart_helpdesk' is not defined
+test_gold_corpus_filters_revocation_and_truncation (smart_helpdesk.tests.review_delivery.ReviewDelivery.test_gold_corpus_filters_revocation_and_truncation) ... ok
+test_lesson_rechecks_source_permission_and_author_cannot_publish (smart_helpdesk.tests.review_delivery.ReviewDelivery.test_lesson_rechecks_source_permission_and_author_cannot_publish) ... ERROR
+test_lesson_requires_accepted_matching_source_and_revocation_is_immediate (smart_helpdesk.tests.review_delivery.ReviewDelivery.test_lesson_requires_accepted_matching_source_and_revocation_is_immediate) ... ERROR
+test_stock_count_freezes_material_until_review_and_supports_recount (smart_helpdesk.tests.review_delivery.ReviewDelivery.test_stock_count_freezes_material_until_review_and_supports_recount) ... ERROR
+
+======================================================================
+ERROR: test_lesson_rechecks_source_permission_and_author_cannot_publish (smart_helpdesk.tests.review_delivery.ReviewDelivery.test_lesson_rechecks_source_permission_and_author_cannot_publish)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/review_delivery.py", line 95, in test_lesson_rechecks_source_permission_and_author_cannot_publish
+    call("activate", record_type="SHD Knowledge", name=lesson)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/integration.py", line 15, in call
+    return execute(command, payload, key or frappe.generate_hash(length=20))
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/api.py", line 97, in execute
+    value = handler(**normalize_dates(payload))
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/operations.py", line 106, in activate
+    validate_lesson(doc)
+    ~~~~~~~~~~~~~~~^^^^^
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/knowledge.py", line 12, in validate_lesson
+    same_scope(wo, frappe._dict(values))
+                   ~~~~~~~~~~~~^^^^^^^^
+TypeError: 'SHDKnowledge' object is not iterable
+
+======================================================================
+ERROR: test_lesson_requires_accepted_matching_source_and_revocation_is_immediate (smart_helpdesk.tests.review_delivery.ReviewDelivery.test_lesson_requires_accepted_matching_source_and_revocation_is_immediate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/review_delivery.py", line 69, in test_lesson_requires_accepted_matching_source_and_revocation_is_immediate
+    call("activate", record_type="SHD Knowledge", name=lesson)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/integration.py", line 15, in call
+    return execute(command, payload, key or frappe.generate_hash(length=20))
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/api.py", line 97, in execute
+    value = handler(**normalize_dates(payload))
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/operations.py", line 106, in activate
+    validate_lesson(doc)
+    ~~~~~~~~~~~~~~~^^^^^
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/knowledge.py", line 12, in validate_lesson
+    same_scope(wo, frappe._dict(values))
+                   ~~~~~~~~~~~~^^^^^^^^
+TypeError: 'SHDKnowledge' object is not iterable
+
+======================================================================
+ERROR: test_stock_count_freezes_material_until_review_and_supports_recount (smart_helpdesk.tests.review_delivery.ReviewDelivery.test_stock_count_freezes_material_until_review_and_supports_recount)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/review_delivery.py", line 48, in test_stock_count_freezes_material_until_review_and_supports_recount
+    approved = call("review_stock_reconciliation", reconciliation=doc.name,
+                    expected_modified=revised["expected_modified"], binding_hash=revised["binding_hash"],
+                    reason="Reservations resolved; accept true count", evidence_refs=[evidence.name])
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/integration.py", line 15, in call
+    return execute(command, payload, key or frappe.generate_hash(length=20))
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/api.py", line 97, in execute
+    value = handler(**normalize_dates(payload))
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/stock_review.py", line 93, in review_stock_reconciliation
+    frappe.throw("STALE_APPROVAL: stock count changed")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/messages.py", line 159, in throw
+    msgprint(
+    ~~~~~~~~^
+    	msg,
+     ^^^^
+    ...<7 lines>...
+    	allow_dangerous_html=allow_dangerous_html,
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/messages.py", line 118, in msgprint
+    _raise_exception()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/messages.py", line 59, in _raise_exception
+    raise exc
+frappe.exceptions.ValidationError: STALE_APPROVAL: stock count changed
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.824s
+
+FAILED (errors=3)

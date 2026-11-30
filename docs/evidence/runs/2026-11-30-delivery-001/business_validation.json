@@ -1,0 +1,255 @@
+{
+  "checked_at": "2026-11-29T19:04:10.196993+00:00",
+  "environment": {
+    "runner": "bench",
+    "site": "shd-test.delivery.localhost",
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "database": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+    "python": "3.14.10",
+    "node": "v24.22.3",
+    "app_path": "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/__init__.py"
+  },
+  "ai_runtime_included": false,
+  "success": false,
+  "results": [
+    {
+      "scope": "pre_web_fixtures",
+      "site": "shd-test.delivery.localhost",
+      "created": [
+        "erpnext_fixtures:Vietnam",
+        "Currency:VND(enabled)",
+        "Company:SHD Integration",
+        "Customer:SHD Test Customer",
+        "Price List:SHD Selling VND",
+        "Price List:SHD Buying VND",
+        "Fiscal Year:2026",
+        "Item:SHD-TEST-PART",
+        "Item:SHD-TEST-LABOR",
+        "Item Price:SHD-TEST-PART@SHD Buying VND=100 VND",
+        "Stock Entry:opening 2 x SHD-TEST-PART",
+        "User:shd.tech@example.invalid",
+        "User:shd.customer@example.invalid",
+        "User:shd.dispatch@example.invalid",
+        "User:shd.accounting@example.invalid",
+        "SHD Technician:shd.tech@example.invalid"
+      ],
+      "buying_price": {
+        "item": "SHD-TEST-PART",
+        "price_list": "SHD Buying VND",
+        "rate": 100,
+        "currency": "VND"
+      },
+      "success": true
+    },
+    {
+      "scope": "pre_web_http_token",
+      "site": "shd-test.delivery.localhost",
+      "ready": true,
+      "success": true
+    },
+    {
+      "scope": "live_erpnext_mariadb_integration",
+      "site": "shd-test.delivery.localhost",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "success": true
+    },
+    {
+      "scope": "live_mariadb_concurrency",
+      "success": true,
+      "total_held": "2.0",
+      "outcomes": [
+        {
+          "outcome": "Rejected",
+          "reason": "INSUFFICIENT_STOCK: another work order may have reserved this stock"
+        },
+        {
+          "outcome": "Held",
+          "name": "9l5n2hqs3v"
+        }
+      ]
+    },
+    {
+      "scope": "live_authenticated_http",
+      "site": "shd-test.delivery.localhost",
+      "checks": {
+        "authenticated_write": true,
+        "http_retry_same_id": true,
+        "changed_payload_conflict": true,
+        "get_cannot_mutate": true,
+        "guest_denied": true
+      },
+      "success": true
+    },
+    {
+      "scope": "smart_helpdesk.tests.acceptance.run",
+      "success": false,
+      "error": "exit 1"
+    },
+    {
+      "scope": "live_ai1_erp_context",
+      "site": "shd-test.delivery.localhost",
+      "checks": {
+        "equipment_with_source_revision": true,
+        "repair_and_pm_history": true,
+        "unassigned_orders_excluded": true,
+        "only_eligible_sop_with_citation": true,
+        "scope_and_existence_protected": true,
+        "no_knowledge_grant_returns_empty": true,
+        "customer_role_denied": true,
+        "guest_denied": true,
+        "get_denied": true,
+        "blank_question_rejected": true
+      },
+      "success": true
+    },
+    {
+      "scope": "live_ic02_material_readiness",
+      "site": "shd-test.delivery.localhost",
+      "checks": {
+        "empty_ready": true,
+        "shortage_and_expired_other_hold": true,
+        "own_expired_hold_not_usable": true,
+        "only_own_reservation_sources": true,
+        "ready_when_reserved": true,
+        "hidden_warehouse_denies_whole_response": true,
+        "transfer_uses_target_reservation": true,
+        "v1_semantics_preserved_after_transfer": true,
+        "ic03_scoped_empty": true,
+        "keeper_cannot_read_finance": true,
+        "unknown_id_denied": true,
+        "naive_timestamp_denied": true,
+        "unexpected_fields_denied": true,
+        "get_denied": true,
+        "guest_denied": true
+      },
+      "success": true,
+      "contract_examples": {
+        "readiness": {
+          "contract_version": "2.0",
+          "observed_at": "2026-11-29T19:04:00.264424+00:00",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "data": {
+            "work_order": {
+              "doctype": "SHD Work Order",
+              "name": "9pu8dgacl6",
+              "revision": 2,
+              "modified": "2026-11-30T02:04:00.016458+07:00"
+            },
+            "needed_at": "2026-11-30T03:03:58.869345+07:00",
+            "ready": true,
+            "items": [
+              {
+                "plan_line": {
+                  "doctype": "SHD Material Plan Line",
+                  "name": "9q06s9f913",
+                  "revision": 1,
+                  "modified": "2026-11-30T02:04:00.010556+07:00"
+                },
+                "item": "ACC-PART",
+                "uom": "Nos",
+                "planned_qty": "2.0",
+                "consumed_qty": "0",
+                "remaining_required_qty": "2.0",
+                "usable_reserved_qty": "2.0",
+                "shortage_qty": "0",
+                "reservations": [
+                  {
+                    "source": {
+                      "doctype": "SHD Reservation",
+                      "name": "9q2h13lnpd",
+                      "revision": 1,
+                      "modified": "2026-11-30T02:04:00.208453+07:00"
+                    },
+                    "warehouse": "IC02 Van 57c4c087 - SAC",
+                    "status": "Held",
+                    "remaining_qty": "1.0",
+                    "expires_at": "2026-12-01T02:03:58.869345+07:00"
+                  },
+                  {
+                    "source": {
+                      "doctype": "SHD Reservation",
+                      "name": "9q1je5m19s",
+                      "revision": 2,
+                      "modified": "2026-11-30T02:04:00.153707+07:00"
+                    },
+                    "warehouse": "IC02 Stores 57c4c087 - SAC",
+                    "status": "Transferred",
+                    "remaining_qty": "0",
+                    "expires_at": "2026-12-01T02:03:58.869345+07:00"
+                  },
+                  {
+                    "source": {
+                      "doctype": "SHD Reservation",
+                      "name": "9q0fo888in",
+                      "revision": 1,
+                      "modified": "2026-11-30T02:04:00.117230+07:00"
+                    },
+                    "warehouse": "IC02 Stores 57c4c087 - SAC",
+                    "status": "Held",
+                    "remaining_qty": "1.0",
+                    "expires_at": "2026-12-01T02:03:58.869345+07:00"
+                  }
+                ]
+              }
+            ],
+            "locations": [
+              {
+                "item": "ACC-PART",
+                "warehouse": "IC02 Stores 57c4c087 - SAC",
+                "uom": "Nos",
+                "actual_qty": "2.0",
+                "held_qty": "2.0",
+                "available_qty": "0"
+              },
+              {
+                "item": "ACC-PART",
+                "warehouse": "IC02 Van 57c4c087 - SAC",
+                "uom": "Nos",
+                "actual_qty": "1.0",
+                "held_qty": "1.0",
+                "available_qty": "0"
+              }
+            ]
+          }
+        },
+        "supply": {
+          "contract_version": "1.0",
+          "observed_at": "2026-11-29T19:04:00.281099+00:00",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "data": {
+            "work_order": {
+              "doctype": "SHD Work Order",
+              "name": "9pu8dgacl6",
+              "revision": 2,
+              "modified": "2026-11-30T02:04:00.016458+07:00"
+            },
+            "demands": []
+          }
+        }
+      }
+    },
+    {
+      "scope": "smart_helpdesk.tests.inventory_delivery.run",
+      "success": false,
+      "error": "exit 1"
+    },
+    {
+      "scope": "smart_helpdesk.tests.finance_delivery.run",
+      "success": false,
+      "error": "exit 1"
+    },
+    {
+      "scope": "smart_helpdesk.tests.review_delivery.run",
+      "success": false,
+      "error": "exit 1"
+    },
+    {
+      "scope": "deterministic_sla_calendar",
+      "tests": 5,
+      "success": true
+    }
+  ]
+}

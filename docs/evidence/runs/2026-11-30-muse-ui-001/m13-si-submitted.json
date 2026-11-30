@@ -1,0 +1,1269 @@
+{
+  "title": "ACC Customer A - ACC-SINV-2026-00004",
+  "url": "http://shd-test.final.localhost:8000/desk/sales-invoice/ACC-SINV-2026-00004",
+  "controls": [
+    {
+      "fieldname": "__newname",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "custom_shd_invoice_binding",
+      "label": "Custom Shd Invoice Binding",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "custom_shd_abandon_reason",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "custom_shd_work_order",
+      "label": "Custom Shd Work Order",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "custom_shd_abandoned",
+      "label": "Custom Shd Abandoned\n\ncustom_shd_abandoned",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "type": "input:text",
+      "value": "SHD Acceptance",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "company_tax_id",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "naming_series",
+      "label": "Series",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "type": "input:text",
+      "value": "ACC Customer A",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "customer_name",
+      "label": "Customer Name",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "tax_id",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "posting_date",
+      "label": "Posting Date",
+      "type": "input:text",
+      "value": "2026-11-30",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "posting_time",
+      "label": "Posting Time",
+      "type": "input:text",
+      "value": "19:26:48",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "set_posting_time",
+      "label": "Edit Posting Date and Time\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tset_posting_time",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "due_date",
+      "label": "Payment Due Date",
+      "type": "input:text",
+      "value": "2026-11-30",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "is_pos",
+      "label": "Include Payment (POS)\n\nis_pos",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "pos_profile",
+      "label": "POS Profile",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "is_consolidated",
+      "label": "Is Consolidated\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tis_consolidated",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "is_return",
+      "label": "Is Return (Credit Note)\n\nis_return",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "return_against",
+      "label": "Return Against",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "update_outstanding_for_self",
+      "label": "Update Outstanding for Self\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\tCredit Note will update it's own outstanding amount, even if 'Return Against' is specified.\n\t\t\t\n\t\tupdate_outstanding_for_self",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "update_billed_amount_in_sales_order",
+      "label": "Update Billed Amount in Sales Order\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tupdate_billed_amount_in_sales_order",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "update_billed_amount_in_delivery_note",
+      "label": "Update Billed Amount in Delivery Note\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tupdate_billed_amount_in_delivery_note",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "is_debit_note",
+      "label": "Is Rate Adjustment Entry (Debit Note)\n\nIssue a debit note against an existing Sales Invoice to adjust the rate. The quantity will be retained from the original invoice.\n\nis_debit_note",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "apply_tds",
+      "label": "Consider for Tax Withholding\n\napply_tds",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "amended_from",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "is_created_using_pos",
+      "label": "is_created_using_pos",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "pos_closing_entry",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "has_subcontracted",
+      "label": "has_subcontracted",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "cost_center",
+      "label": "Cost Center",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "project",
+      "label": "Project",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "currency",
+      "label": "Currency",
+      "type": "input:text",
+      "value": "VND",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "conversion_rate",
+      "label": "Exchange Rate",
+      "type": "input:text",
+      "value": "1.000000000",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "selling_price_list",
+      "label": "Price List",
+      "type": "input:text",
+      "value": "ACC Selling VND",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "price_list_currency",
+      "label": "Price List Currency",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "plc_conversion_rate",
+      "label": "Price List Exchange Rate",
+      "type": "input:text",
+      "value": "1.000000000",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "ignore_pricing_rule",
+      "label": "Ignore Pricing Rule\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tignore_pricing_rule",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "scan_barcode",
+      "label": "Scan Barcode",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "last_scanned_warehouse",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "update_stock",
+      "label": "Update Stock\n\nupdate_stock",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "set_warehouse",
+      "label": "Source Warehouse",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "set_target_warehouse",
+      "label": "Set Target Warehouse",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "items",
+      "label": "Items",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "total_qty",
+      "label": "Total Quantity",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "total_net_weight",
+      "label": "Total Net Weight",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_total",
+      "label": "Total (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_net_total",
+      "label": "Net Total (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "total",
+      "label": "Total (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "net_total",
+      "label": "Net Total (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "tax_category",
+      "label": "Tax Category",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "taxes_and_charges",
+      "label": "Sales Taxes and Charges Template",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "shipping_rule",
+      "label": "Shipping Rule",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "incoterm",
+      "label": "Incoterm",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "named_place",
+      "label": "Named Place",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "taxes",
+      "label": "Sales Taxes and Charges",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_total_taxes_and_charges",
+      "label": "Total Taxes and Charges (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "total_taxes_and_charges",
+      "label": "Total Taxes and Charges (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "use_company_roundoff_cost_center",
+      "label": "Use Company default Cost Center for Round off\n\nuse_company_roundoff_cost_center",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "grand_total",
+      "label": "Grand Total (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "in_words",
+      "label": "In Words",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "disable_rounded_total",
+      "label": "Disable Rounded Total\n\ndisable_rounded_total",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "rounding_adjustment",
+      "label": "Rounding Adjustment (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "rounded_total",
+      "label": "Rounded Total (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_grand_total",
+      "label": "Grand Total (Company Currency (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_in_words",
+      "label": "In Words",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_rounding_adjustment",
+      "label": "Rounding Adjustment (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_rounded_total",
+      "label": "Rounded Total (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "total_advance",
+      "label": "Total Advance (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "outstanding_amount",
+      "label": "Outstanding Amount (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "tax_withholding_group",
+      "label": "Tax Withholding Group",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "ignore_tax_withholding_threshold",
+      "label": "Ignore Tax Withholding Threshold\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tignore_tax_withholding_threshold",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "override_tax_withholding_entries",
+      "label": "Edit Tax Withholding Entries\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\toverride_tax_withholding_entries",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "tax_withholding_entries",
+      "label": "Tax Withholding Entries",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "apply_discount_on",
+      "label": "Apply Additional Discount On",
+      "type": "select:select-one",
+      "value": "Grand Total",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_discount_amount",
+      "label": "Additional Discount Amount (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "coupon_code",
+      "label": "Coupon Code",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "additional_discount_percentage",
+      "label": "Additional Discount Percentage",
+      "type": "input:text",
+      "value": "0.000",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "discount_amount",
+      "label": "Additional Discount Amount (VND)",
+      "type": "input:text",
+      "value": "0",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "is_cash_or_non_trade_discount",
+      "label": "Is Cash or Non Trade Discount\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tis_cash_or_non_trade_discount",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "additional_discount_account",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "other_charges_calculation",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "item_wise_tax_details",
+      "label": "Item Wise Tax Details",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "pricing_rules",
+      "label": "Pricing Rule Detail",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "packed_items",
+      "label": "Packed Items",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "product_bundle_help",
+      "label": "product_bundle_help",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "timesheets",
+      "label": "Time Sheets",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "total_billing_hours",
+      "label": "Total Billing Hours",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "total_billing_amount",
+      "label": "Total Billing Amount (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "cash_bank_account",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "payments",
+      "label": "Sales Invoice Payment",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_paid_amount",
+      "label": "Paid Amount (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "paid_amount",
+      "label": "Paid Amount (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_change_amount",
+      "label": "Base Change Amount (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "change_amount",
+      "label": "Change Amount (VND)",
+      "type": "input:text",
+      "value": "0",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "account_for_change_amount",
+      "label": "Account for Change Amount",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "allocate_advances_automatically",
+      "label": "Allocate Advances Automatically (FIFO)\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tallocate_advances_automatically",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "only_include_allocated_payments",
+      "label": "Only Include Allocated Payments\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\tAdvance payments allocated against orders will only be fetched\n\t\t\t\n\t\tonly_include_allocated_payments",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "get_advances",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "advances",
+      "label": "Advances",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "write_off_amount",
+      "label": "Write Off Amount (VND)",
+      "type": "input:text",
+      "value": "0",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_write_off_amount",
+      "label": "Write Off Amount (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "write_off_outstanding_amount_automatically",
+      "label": "Write Off Outstanding Amount\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\twrite_off_outstanding_amount_automatically",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "write_off_account",
+      "label": "Write Off Account",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "write_off_cost_center",
+      "label": "Write Off Cost Center",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "redeem_loyalty_points",
+      "label": "Redeem Loyalty Points\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tredeem_loyalty_points",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "loyalty_points",
+      "label": "Loyalty Points",
+      "type": "input:text",
+      "value": "0",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "loyalty_amount",
+      "label": "Loyalty Amount (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "loyalty_program",
+      "label": "Loyalty Program",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "dont_create_loyalty_points",
+      "label": "Don't Create Loyalty Points\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tdont_create_loyalty_points",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "loyalty_redemption_account",
+      "label": "Redemption Account",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "loyalty_redemption_cost_center",
+      "label": "Redemption Cost Center",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "customer_address",
+      "label": "Customer Address",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "address_display",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "contact_person",
+      "label": "Contact Person",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "contact_display",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "contact_mobile",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "contact_email",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "territory",
+      "label": "Territory",
+      "type": "input:text",
+      "value": "All Territories",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "shipping_address_name",
+      "label": "Shipping Address Name",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "shipping_address",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "dispatch_address_name",
+      "label": "Dispatch Address Name",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "dispatch_address",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "company_address",
+      "label": "Company Address Name",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "company_address_display",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "company_contact_person",
+      "label": "Company Contact Person",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "ignore_default_payment_terms_template",
+      "label": "ignore_default_payment_terms_template",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "payment_terms_template",
+      "label": "Payment Terms Template",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "payment_schedule",
+      "label": "Payment Schedule",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "tc_name",
+      "label": "Terms",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "terms",
+      "label": "Terms and Conditions Details",
+      "type": "select:select-one",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "po_no",
+      "label": "Customer's Purchase Order",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "po_date",
+      "label": "Customer's Purchase Order Date",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "debit_to",
+      "label": "Debit To",
+      "type": "input:text",
+      "value": "Debtors - SAC",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "party_account_currency",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "is_opening",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "unrealized_profit_loss_account",
+      "label": "Unrealized Profit / Loss Account",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "against_income_account",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "sales_partner",
+      "label": "Sales Partner",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "amount_eligible_for_commission",
+      "label": "Amount Eligible for Commission (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "commission_rate",
+      "label": "Commission Rate (%)",
+      "type": "input:text",
+      "value": "0.000",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "total_commission",
+      "label": "Total Commission (VND)",
+      "type": "input:text",
+      "value": "0",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "sales_team",
+      "label": "Sales Contributions and Incentives",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "letter_head",
+      "label": "Letter Head",
+      "type": "input:text",
+      "value": "Company Letterhead - Grey",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "group_same_items",
+      "label": "Group same items\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tgroup_same_items",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "select_print_heading",
+      "label": "Print Heading",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "language",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "subscription",
+      "label": "Subscription",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "from_date",
+      "label": "From Date",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "to_date",
+      "label": "To Date",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "auto_repeat",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "update_auto_repeat_reference",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "utm_source",
+      "label": "Source",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "utm_medium",
+      "label": "Medium",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "utm_campaign",
+      "label": "Campaign",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "utm_content",
+      "label": "Content",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "remarks",
+      "label": "Remarks",
+      "type": "textarea:textarea",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "customer_group",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "title",
+      "label": "Title",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "is_internal_customer",
+      "label": "Is Internal Customer\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tis_internal_customer",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "represents_company",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "inter_company_invoice_reference",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "is_discounted",
+      "label": "Is Discounted\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tis_discounted",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "comment",
+      "label": "comment",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    }
+  ],
+  "btns": [
+    "Discard",
+    "Save",
+    "Thao tác dịch vụ",
+    "View",
+    "Create",
+    "Actions",
+    "Submit",
+    "Details",
+    "Payments",
+    "Address & Contact",
+    "Terms",
+    "More Info",
+    "Connections",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Get Advances Received",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Update Auto Repeat Reference",
+    "Comment",
+    "New Email",
+    "No",
+    "Yes",
+    "New",
+    "Print",
+    "Email"
+  ],
+  "tables": [],
+  "modals": [],
+  "bodyText": "Home\nERPNext\nSearch\nCtrl+K\nNotification\nItem\nHome\nCustomer\nSupplier\nSales Invoice\n\na\naccounting\nacc.accounting@example.invalid\nHome\nSales Invoice\nACC Customer A\nUnpaid\nThao tác dịch vụ\nView\nCreate\nDetails\nPayments\nAddress & Contact\nTerms\nMore Info\nConnections\nCustom Shd Invoice Binding\n9d4ce06b8e6dcdc81296efdd9d1e4200a729631a1f9eb4c03848671d35150573\ncustom_shd_invoice_binding\nCustom Shd Work Order\nl8mbe10a5b\ncustom_shd_work_order\nCustom Shd Abandoned\n\ncustom_shd_abandoned\nCompany\nSHD Acceptance\ncompany\nCustomer\nACC Customer A\ncustomer\nPosting Date\n2026-11-30\nposting_date\nPosting Time\n19:31:31\nposting_time\nPayment Due Date\n2026-11-30\ndue_date\nInclude Payment (POS)\n\nis_pos\nIs Return (Credit Note)\n\nis_return\nIs Rate Adjustment Entry (Debit Note)\n\nIssue a debit note against an existing Sales Invoice to adjust the rate. The quantity will be retained from the original invoice.\n\nis_debit_note\nConsider for Tax Withholding\n\napply_tds\nCurrency and Price List \nItems\nUpdate Stock\n\nupdate_stock\nitems\nItems\nNo.\nItem\nQuantity\nRate (VND)\nAmount (VND)\nWarehouse\n1\nACC-PART\n1\nVND 120\nVND 120\nDownload\nTotal Quantity\n1\ntotal_qty\nTotal (VND)\nVND 120\ntotal\nTotal Taxes and Charges (Company Currency) (VND)\nVND 0\nbase_total_taxes_and_charges\nTotal Taxes and Charges (VND)\nVND 0\ntotal_taxes_and_charges\nTotals (VND)\nUse Company default Cost Center for Round off\n\nuse_company_roundoff_cost_center\nGrand Total (VND)\nVND 120\ngrand_total\nIn Words\nVND One Hundred And Twenty only.\nin_words\nDisable Rounded Total\n\ndisable_rounded_total\nRounding Adjustment (VND)\nVND 0\nrounding_adjustment\nRounded Total (VND)\nVND 120\nrounded_total\nTotal Advance (VND)\nVND 0\ntotal_advance\nOutstanding Amount (VND)\nVND 120\noutstanding_amount\nComments\na\ncomment\n\n\n\n\nActivity\nNew Email\nYou submitted this document · just now\nYou changed the value of Posting Time from 19:26:48 to 19:31:31, Status from Draft to Unpaid · just now\nYou changed the values for Qty (Company) from 0 to 8 in row #1 · just now\nYou last edited this · just now\nYou changed the value of Custom Shd Invoice Binding from null to 9d4ce06b8e6dcdc81296efdd9d1e4200a729631a..., Additional Discount Percentage from 0 to null, Additional Discount Amount (VND) from 0 to null · 4 minutes ago\nYou changed the values for Incoming Rate (Costing) from 0 to null in row #1, Credit Days from 0 to null in row #1, Credit Months from 0 to null in row #1 · 4 minutes ago\nYou created this · 4 minutes ago\nACC Customer A\nACC-SINV-2026-00004\nAssign\nAttachments\nTags\nShare\nLast Edited By You\n\njust now\nCreated By You\n\n4 minutes ago\nNovember,\n2026\nSU\nMO\nTU\nWE\nTH\nFR\nSA\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n1\n2\n3\n4\n5\nToday\n19\n:\n26\n:\n48\nToday\nNovember,\n2026\nSU\nMO\nTU\nWE\nTH\nFR\nSA\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n1\n2\n3\n4\n5\nToday\nNovember,\n2026\nSU\nMO\nTU\nWE\nTH\nFR\nSA\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n1\n2\n3\n4\n5\nToday\nNovember,\n2026\nSU\nMO\nTU\nWE\nTH\nFR\nSA\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n1\n2\n3\n4\n5\nToday\nNovember,\n2026\nSU\nMO\nTU\nWE\nTH\nFR\nSA\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n1\n2\n3\n4\n5\nToday\nSubmitted\nSales Invoice has been submitted successfully\nNew\nPrint\nEmail"
+}

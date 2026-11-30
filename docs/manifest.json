@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "managed_roots": [
+    "docs/governance",
+    "docs/product",
+    "docs/decisions",
+    "docs/delivery",
+    "docs/operations",
+    "docs/evidence",
+    "docs/archive",
+    "docs/implementation/c01_c06",
+    "docs/implementation/contracts"
+  ],
+  "documents": [
+    {
+      "id": "agent-rules",
+      "path": "AGENTS.md",
+      "kind": "agent",
+      "status": "Active",
+      "scope": "product"
+    },
+    {
+      "id": "docs-home",
+      "path": "docs/README.md",
+      "kind": "navigation",
+      "status": "Active",
+      "scope": "product"
+    },
+    {
+      "id": "docs-governance",
+      "path": "docs/governance/documentation.md",
+      "kind": "governance",
+      "status": "Active",
+      "scope": "product"
+    },
+    {
+      "id": "product-baseline",
+      "path": "docs/product/baseline.md",
+      "kind": "scope",
+      "status": "Active",
+      "scope": "product"
+    },
+    {
+      "id": "delivery-tracker",
+      "path": "docs/delivery/README.md",
+      "kind": "tracker",
+      "status": "Active",
+      "scope": "product"
+    },
+    {
+      "id": "c-decisions",
+      "path": "docs/decisions/c01-c06.md",
+      "kind": "decisions",
+      "status": "Active",
+      "scope": "C01-C06"
+    },
+    {
+      "id": "c-plan",
+      "path": "docs/delivery/c01-c06/plan.md",
+      "kind": "plan",
+      "status": "Active",
+      "scope": "C01-C06"
+    },
+    {
+      "id": "c-acceptance",
+      "path": "docs/delivery/c01-c06/acceptance.md",
+      "kind": "acceptance",
+      "status": "Active",
+      "scope": "C01-C06"
+    },
+    {
+      "id": "operations-index",
+      "path": "docs/operations/README.md",
+      "kind": "operations",
+      "status": "Active",
+      "scope": "product"
+    },
+    {
+      "id": "evidence-convention",
+      "path": "docs/evidence/README.md",
+      "kind": "evidence",
+      "status": "Active",
+      "scope": "product"
+    },
+    {
+      "id": "ic02-contract",
+      "path": "docs/implementation/contracts/IC-02/README.md",
+      "kind": "contract",
+      "status": "Active",
+      "scope": "product"
+    },
+    {
+      "id": "c-sources",
+      "path": "docs/delivery/c01-c06/sources.md",
+      "kind": "sources",
+      "status": "Reference",
+      "scope": "C01-C06"
+    },
+    {
+      "id": "c-first-review",
+      "path": "docs/archive/2026-11-30/c01-c06-review.md",
+      "kind": "snapshot",
+      "status": "Archived",
+      "scope": "C01-C06",
+      "replaced_by": "docs/delivery/c01-c06/sources.md"
+    },
+    {
+      "id": "c-legacy-link-1",
+      "path": "docs/implementation/c01_c06/ke_hoach_trien_khai.md",
+      "kind": "redirect",
+      "status": "Redirect",
+      "scope": "C01-C06",
+      "target": "docs/delivery/c01-c06/plan.md"
+    },
+    {
+      "id": "c-legacy-link-2",
+      "path": "docs/implementation/c01_c06/nghiem_thu.md",
+      "kind": "redirect",
+      "status": "Redirect",
+      "scope": "C01-C06",
+      "target": "docs/delivery/c01-c06/acceptance.md"
+    },
+    {
+      "id": "c-legacy-link-3",
+      "path": "docs/implementation/c01_c06/nguon_va_hien_trang.md",
+      "kind": "redirect",
+      "status": "Redirect",
+      "scope": "C01-C06",
+      "target": "docs/delivery/c01-c06/sources.md"
+    },
+    {
+      "id": "c-legacy-link-4",
+      "path": "docs/implementation/c01_c06/quyet_dinh_can_chot.md",
+      "kind": "redirect",
+      "status": "Redirect",
+      "scope": "C01-C06",
+      "target": "docs/decisions/c01-c06.md"
+    },
+    {
+      "id": "c-legacy-link-5",
+      "path": "docs/implementation/review_C01_C06_2026-11-30.md",
+      "kind": "redirect",
+      "status": "Redirect",
+      "scope": "C01-C06",
+      "target": "docs/delivery/c01-c06/sources.md"
+    },
+    {
+      "id": "repo-runbook",
+      "path": "README.md",
+      "kind": "runbook",
+      "status": "Active",
+      "scope": "product",
+      "managed": false
+    },
+    {
+      "id": "ui-tokens",
+      "path": "DESIGN.md",
+      "kind": "design",
+      "status": "Active",
+      "scope": "product",
+      "managed": false
+    },
+    {
+      "id": "domain-design",
+      "path": "docs/design/05_domain_workflow_contracts.md",
+      "kind": "domain",
+      "status": "Active",
+      "scope": "product",
+      "managed": false
+    },
+    {
+      "id": "design-home",
+      "path": "docs/design/readme.md",
+      "kind": "navigation",
+      "status": "Active",
+      "scope": "product",
+      "managed": false
+    },
+    {
+      "id": "system-architecture",
+      "path": "docs/design/02_kien_truc_logic_va_du_lieu.md",
+      "kind": "architecture",
+      "status": "Active",
+      "scope": "product",
+      "managed": false
+    },
+    {
+      "id": "team-assignment",
+      "path": "docs/implementation/phan_cong_3_nguoi_hoan_thien_du_an.md",
+      "kind": "ownership",
+      "status": "Active",
+      "scope": "product",
+      "managed": false
+    },
+    {
+      "id": "team-contract",
+      "path": "docs/implementation/contract_tich_hop_nhom_3_nguoi.md",
+      "kind": "contract",
+      "status": "Active",
+      "scope": "product",
+      "managed": false
+    },
+    {
+      "id": "business-runbook",
+      "path": "docs/implementation/business_modules.md",
+      "kind": "runbook",
+      "status": "Active",
+      "scope": "product",
+      "managed": false
+    },
+    {
+      "id": "ai1-contract",
+      "path": "docs/implementation/ai1_erp_context.md",
+      "kind": "contract",
+      "status": "Active",
+      "scope": "product",
+      "managed": false
+    },
+    {
+      "id": "testing-delegation",
+      "path": "docs/governance/testing.md",
+      "kind": "governance",
+      "status": "Active",
+      "scope": "product"
+    },
+    {
+      "id": "c-muse-handoff",
+      "path": "docs/delivery/c01-c06/muse.md",
+      "kind": "execution",
+      "status": "Active",
+      "scope": "C01-C06 browser QA"
+    }
+  ],
+  "authorities": [
+    {
+      "topic": "document-navigation",
+      "path": "docs/README.md"
+    },
+    {
+      "topic": "document-rules",
+      "path": "docs/governance/documentation.md"
+    },
+    {
+      "topic": "product-scope",
+      "path": "docs/product/baseline.md"
+    },
+    {
+      "topic": "implementation-status",
+      "path": "docs/delivery/README.md"
+    },
+    {
+      "topic": "c-decisions",
+      "path": "docs/decisions/c01-c06.md"
+    },
+    {
+      "topic": "c-delivery-design",
+      "path": "docs/delivery/c01-c06/plan.md"
+    },
+    {
+      "topic": "c-acceptance-criteria",
+      "path": "docs/delivery/c01-c06/acceptance.md"
+    },
+    {
+      "topic": "domain-invariants",
+      "path": "docs/design/05_domain_workflow_contracts.md"
+    },
+    {
+      "topic": "cross-team-contract",
+      "path": "docs/implementation/contract_tich_hop_nhom_3_nguoi.md"
+    },
+    {
+      "topic": "ui-tokens",
+      "path": "DESIGN.md"
+    },
+    {
+      "topic": "base-install-runbook",
+      "path": "README.md"
+    },
+    {
+      "topic": "testing-delegation",
+      "path": "docs/governance/testing.md"
+    },
+    {
+      "topic": "c-browser-test-handoff",
+      "path": "docs/delivery/c01-c06/muse.md"
+    }
+  ]
+}

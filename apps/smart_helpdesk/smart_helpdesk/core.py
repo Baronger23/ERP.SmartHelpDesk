@@ -35,6 +35,22 @@ def timestamp(value):
     return result
 
 
+def check_modified(doc, expected):
+    """Optimistic native timestamp checks accept the DTO's explicit offset."""
+    from zoneinfo import ZoneInfo
+    from frappe.utils import get_system_timezone
+    try:
+        if not isinstance(expected, str) or len(expected) > 80:
+            raise ValueError
+        value = get_datetime(expected)
+        if value.tzinfo:
+            value = value.astimezone(ZoneInfo(get_system_timezone())).replace(tzinfo=None)
+        if value != get_datetime(doc.modified):
+            raise ValueError
+    except (TypeError, ValueError):
+        frappe.throw("STALE_VERSION: resource changed")
+
+
 def locked(doctype, name, action="operate"):
     # Table name comes only from compiled command handlers, never user input.
     doc = frappe.get_doc(doctype, name, for_update=True)

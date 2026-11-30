@@ -20,13 +20,21 @@ doc_events = {
         "before_cancel": "smart_helpdesk.inventory.protect_holds",
     },
     "Stock Ledger Entry": {"before_insert": "smart_helpdesk.inventory.protect_ledger"},
-    "File": {"validate": "smart_helpdesk.security.protect_file"},
+    "Warehouse": {"validate": "smart_helpdesk.inventory.protect_warehouse_classification"},
+    "Stock Reconciliation": {
+        "validate": "smart_helpdesk.stock_review.protect_reconciliation",
+        "before_submit": "smart_helpdesk.stock_review.protect_reconciliation",
+        "before_cancel": "smart_helpdesk.stock_review.protect_reconciliation",
+        "on_trash": "smart_helpdesk.stock_review.protect_reconciliation",
+    },
+    "File": {"before_validate": "smart_helpdesk.security.protect_file", "validate": "smart_helpdesk.security.protect_file"},
     "Sales Invoice": {
         "validate": "smart_helpdesk.commercial.validate_invoice",
         "before_submit": "smart_helpdesk.commercial.validate_invoice",
         "on_submit": "smart_helpdesk.commercial.invoice_event",
         "before_cancel": "smart_helpdesk.commercial.protect_invoice_cancel",
         "on_cancel": "smart_helpdesk.commercial.invoice_event",
+        "on_trash": "smart_helpdesk.commercial.protect_invoice_delete",
     },
     "Purchase Order": {"before_submit": "smart_helpdesk.inventory.protect_purchase_order"},
 }
@@ -35,6 +43,10 @@ permission_query_conditions = {
     for name in _SCHEMAS
 }
 has_permission = {name: "smart_helpdesk.security.has_permission" for name in _SCHEMAS}
+for _native in ("Sales Invoice", "Stock Entry", "Payment Entry", "Material Request", "Purchase Order", "Purchase Receipt", "Stock Reconciliation"):
+    has_permission[_native] = "smart_helpdesk.native_security.has_permission"
+    permission_query_conditions[_native] = "smart_helpdesk.native_security.query_" + _native.lower().replace(" ", "_")
 doctype_js = {name: "public/js/operations.js" for name in _SCHEMAS}
+doctype_js.update({name: "public/js/operations.js" for name in ("Stock Reconciliation", "Purchase Receipt", "Sales Invoice")})
 doctype_list_js = {name: "public/js/operations.js" for name in _SCHEMAS}
 scheduler_events = {"daily": ["smart_helpdesk.tasks.generate_due_pm", "smart_helpdesk.tasks.build_daily_reports"]}
