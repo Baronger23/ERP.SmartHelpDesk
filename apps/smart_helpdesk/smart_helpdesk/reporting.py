@@ -25,6 +25,8 @@ def facts_at(events, as_of):
 
 @command("AIS Billing Accountant")
 def snapshot_kpis(company, period_start, period_end, customer=None, site=None, as_of=None, supersedes=None, auto_revision=False):
+    customer = customer or None
+    site = site or None
     start, end = get_datetime(period_start), get_datetime(period_end)
     cut = get_datetime(as_of) if as_of else now_datetime()
     if end <= start or cut > now_datetime():
@@ -109,8 +111,14 @@ def snapshot_kpis(company, period_start, period_end, customer=None, site=None, a
     if auto_revision:
         if supersedes:
             frappe.throw("Choose automatic revision or an explicit previous snapshot")
-        previous_rows = frappe.get_list("SHD KPI Snapshot", filters={"company": company, "customer": customer,
-            "site": site, "period_start": start, "period_end": end}, fields=["name"], order_by="creation desc", limit_page_length=1)
+        rev_filters = [
+            ["company", "=", company],
+            ["customer", "=", customer] if customer else ["customer", "is", "not set"],
+            ["site", "=", site] if site else ["site", "is", "not set"],
+            ["period_start", "=", start],
+            ["period_end", "=", end],
+        ]
+        previous_rows = frappe.get_list("SHD KPI Snapshot", filters=rev_filters, fields=["name"], order_by="creation desc", limit_page_length=1)
         supersedes = previous_rows[0].name if previous_rows else None
     previous = read("SHD KPI Snapshot", supersedes) if supersedes else None
     if previous and (previous.company != company or previous.customer != customer or previous.site != site or

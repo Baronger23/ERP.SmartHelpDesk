@@ -2204,3 +2204,1006 @@ def get_pm_workspace(occurrence_id=None, equipment=None, customer=None, site=Non
         },
         "page": {"offset": parsed_offset, "limit": parsed_limit, "has_more": has_more},
     }
+
+
+KPI_ROLES = {"AIS Service Manager", "AIS Billing Accountant", "AIS Dispatcher"}
+KPI_SNAPSHOT_ROLES = {"AIS Service Manager", "AIS Billing Accountant"}
+KPI_DRILLDOWN_GROUPS = ("SLA_RESPONSE", "SLA_RESTORATION", "FTFR", "PM", "FINANCE")
+
+
+def _require_kpi_role():
+    user = frappe.session.user
+    if not user or user == "Guest":
+        frappe.throw("Authentication required", frappe.PermissionError)
+    user_roles = roles(user)
+    if user != "Administrator" and not (user_roles & KPI_ROLES):
+        frappe.throw("KPI Dashboard requires Service Manager, Billing Accountant or Dispatcher role", frappe.PermissionError)
+    return user, user_roles
+
+
+def _has_finance_snapshot_access(user, user_roles, company=None, customer=None, site=None, exact=False):
+    if user == "Administrator":
+        return True
+    if not (user_roles & KPI_SNAPSHOT_ROLES):
+        return False
+    now = now_datetime()
+    active_fin = [
+        g for g in grants(user)
+        if g.resource_type in ("All", "Finance")
+        and (not g.valid_until or get_datetime(g.valid_until) > now)
+        and "read" in {a.strip() for a in (g.actions or "").split(",")}
+    ]
+    if not active_fin:
+        return False
+    for g in active_fin:
+        if company and g.company != company:
+            continue
+        if customer and g.customer and g.customer != customer:
+            continue
+        if exact and not customer and g.customer:
+            continue
+        if site and g.site and g.site != site:
+            continue
+        if exact and not site and g.site:
+            continue
+        return True
+    return False
+
+
+def _get_ic04_provider():
+    try:
+        from smart_helpdesk.finance_queries import get_work_order_finance
+        return get_work_order_finance
+    except ImportError:
+        return None
+
+
+def _ratio_dict(numerator, denominator, missing=0):
+    return {
+        "numerator": numerator,
+        "denominator": denominator,
+        "rate": (numerator / denominator) if denominator else None,
+        "missing": missing,
+    }
+
+
+def _authorized_scope_filters(company=None, customer=None, site=None):
+    flt = []
+    if company:
+        flt.append(["company", "=", company])
+    if customer:
+        flt.append(["customer", "=", customer])
+    if site:
+        flt.append(["site", "=", site])
+    return flt
+
+
+def _compute_live_operational_kpis(company, customer, site, start_dt, end_dt, cut_dt, tz_name):
+    """Compute live operational SLA/FTFR/PM cohorts strictly via permission-filtered queries (no Finance/Cost/Snapshot)."""
+    base_flt = _authorized_scope_filters(company, customer, site)
+    req_rows = frappe.qb.get_query(
+        "SHD Request",
+        fields=[
+            "name", "revision", "company", "customer", "site", "status", "subject",
+            "priority", "service_owner", "service_type", "incident", "equipment",
+            "received_at", "acknowledged_at", "response_due", "restoration_due", "restored_at",
+        ],
+        filters=base_flt + [
+            ["received_at", ">=", start_dt],
+            ["received_at", "<", end_dt],
+            ["status", "not in", ["Duplicate", "Cancelled", "Rejected"]],
+        ],
+        order_by="received_at desc, name desc",
+        ignore_permissions=False,
+    ).run(as_dict=True)
+
+    wait_map = active_waits_by_request([r.name for r in req_rows], tz_name)
+
+    sla_results = {}
+    for metric_name, due_field, done_field in (("response_sla", "response_due", "acknowledged_at"),
+                                               ("restoration_sla", "restoration_due", "restored_at")):
+        eligible, met, missing = 0, 0, 0
+        for r in req_rows:
+            raw_due = r.get(due_field)
+            if not raw_due:
+                missing += 1
+                continue
+            due = get_datetime(raw_due)
+            done = get_datetime(r.get(done_field)) if r.get(done_field) else None
+            if due <= cut_dt or (done and done <= cut_dt):
+                eligible += 1
+                met += int(bool(done and done <= due))
+        sla_results[metric_name] = _ratio_dict(met, eligible, missing)
+
+    waiting_count = sum(1 for r in req_rows if r.status == "Waiting" or bool(wait_map.get(r.name)))
+    missing_owner_count = sum(1 for r in req_rows if not r.service_owner)
+    overdue_unrestored_count = sum(
+        1 for r in req_rows
+        if r.restoration_due and not r.restored_at and get_datetime(r.restoration_due) < cut_dt
+    )
+
+    # FTFR cohort
+    inc_rows = frappe.qb.get_query(
+        "SHD Incident",
+        fields=[
+            "name", "revision", "company", "customer", "site", "equipment", "subject",
+            "restored_at", "callback_of", "callback_classification", "callback_window_hours", "status",
+        ],
+        filters=base_flt + [
+            ["restored_at", ">=", start_dt],
+            ["restored_at", "<", end_dt],
+        ],
+        order_by="restored_at desc, name desc",
+        ignore_permissions=False,
+    ).run(as_dict=True)
+
+    inc_names = [i.name for i in inc_rows]
+    src_by_inc = {}
+    wo_by_inc = {}
+    visits_by_wo = {}
+    callbacks_by_inc = {}
+
+    if inc_names:
+        for s in frappe.qb.get_query(
+            "SHD Work Source",
+            fields=["name", "incident"],
+            filters=[["incident", "in", inc_names]],
+            ignore_permissions=False,
+        ).run(as_dict=True):
+            src_by_inc[s.name] = s.incident
+        if src_by_inc:
+            wo_rows = frappe.qb.get_query(
+                "SHD Work Order",
+                fields=["name", "source"],
+                filters=[["source", "in", list(src_by_inc.keys())]],
+                ignore_permissions=False,
+            ).run(as_dict=True)
+            wo_names = [w.name for w in wo_rows]
+            for w in wo_rows:
+                inc_id = src_by_inc.get(w.source)
+                if inc_id:
+                    wo_by_inc.setdefault(inc_id, set()).add(w.name)
+            if wo_names:
+                for v in frappe.qb.get_query(
+                    "SHD Visit",
+                    fields=["name", "work_order", "status", "started_at"],
+                    filters=[["work_order", "in", wo_names]],
+                    order_by="started_at asc, name asc",
+                    ignore_permissions=False,
+                ).run(as_dict=True):
+                    if v.started_at:
+                        visits_by_wo.setdefault(v.work_order, []).append(v)
+
+        for cb in frappe.qb.get_query(
+            "SHD Incident",
+            fields=["name", "callback_of", "callback_classification"],
+            filters=[["callback_of", "in", inc_names], ["callback_classification", "=", "Callback"]],
+            ignore_permissions=False,
+        ).run(as_dict=True):
+            callbacks_by_inc.setdefault(cb.callback_of, []).append(cb.name)
+
+    ft_eligible, fixed, pending_obs, ft_missing = 0, 0, 0, 0
+    callback_count, multi_visit_count = 0, 0
+    for inc in inc_rows:
+        restored = get_datetime(inc.restored_at)
+        win = inc.callback_window_hours
+        if win is None or float(win) <= 0:
+            ft_missing += 1
+            continue
+        if restored + timedelta(hours=float(win)) > cut_dt:
+            pending_obs += 1
+            continue
+        ft_eligible += 1
+        wos = wo_by_inc.get(inc.name, set())
+        vis = sorted((v for wid in wos for v in visits_by_wo.get(wid, [])), key=lambda x: str(x.started_at))
+        cbs = callbacks_by_inc.get(inc.name, [])
+        if cbs:
+            callback_count += 1
+        if len(vis) > 1:
+            multi_visit_count += 1
+        if len(vis) == 1 and vis[0].status == "Completed" and not cbs:
+            fixed += 1
+
+    # PM cohort
+    pm_rows = frappe.qb.get_query(
+        "SHD PM Occurrence",
+        fields=[
+            "name", "revision", "company", "customer", "site", "plan", "plan_version",
+            "equipment", "period_key", "due_original", "due_adjusted", "completed_at", "status",
+        ],
+        filters=base_flt + [
+            ["due_original", ">=", start_dt.date()],
+            ["due_original", "<", end_dt.date()],
+        ],
+        order_by="due_original asc, name asc",
+        ignore_permissions=False,
+    ).run(as_dict=True)
+
+    pm_orig_met = sum(
+        1 for p in pm_rows
+        if p.completed_at and get_datetime(p.completed_at).date() <= getdate(p.due_original)
+    )
+    pm_adj_met = sum(
+        1 for p in pm_rows
+        if p.completed_at and get_datetime(p.completed_at).date() <= getdate(p.due_adjusted or p.due_original)
+    )
+    postponed_count = sum(1 for p in pm_rows if p.due_adjusted)
+    overdue_orig_count = sum(
+        1 for p in pm_rows
+        if p.status != "Completed" and getdate(p.due_original) < cut_dt.date()
+    )
+
+    open_findings_count = len(frappe.qb.get_query(
+        "SHD Finding",
+        fields=["name"],
+        filters=base_flt + [["status", "in", ["Open", "Monitoring", "Repair pending"]]],
+        ignore_permissions=False,
+    ).run())
+    repair_pending_findings = len(frappe.qb.get_query(
+        "SHD Finding",
+        fields=["name"],
+        filters=base_flt + [["status", "=", "Repair pending"]],
+        ignore_permissions=False,
+    ).run())
+
+    return {
+        "response_sla": sla_results["response_sla"],
+        "restoration_sla": sla_results["restoration_sla"],
+        "first_time_fix": {
+            **_ratio_dict(fixed, ft_eligible, ft_missing),
+            "pending_observation": pending_obs,
+        },
+        "pm_original": _ratio_dict(pm_orig_met, len(pm_rows), 0),
+        "operational_context": {
+            "cohort_requests": len(req_rows),
+            "waiting_count": waiting_count,
+            "missing_owner_count": missing_owner_count,
+            "overdue_unrestored_count": overdue_unrestored_count,
+            "ftfr_incidents_total": len(inc_rows),
+            "callback_count": callback_count,
+            "multi_visit_count": multi_visit_count,
+            "pm_adjusted_parallel": _ratio_dict(pm_adj_met, len(pm_rows), 0),
+            "postponed_count": postponed_count,
+            "overdue_original_count": overdue_orig_count,
+            "open_findings_count": open_findings_count,
+            "repair_pending_findings_count": repair_pending_findings,
+        },
+    }
+
+
+def _snapshot_finance_summary(snap_doc, metrics, tz_name):
+    """Build financial KPI + native invoice breakdown (Draft/Submitted/Cancelled) for Finance-authorized users only."""
+    fin = dict(metrics.get("service_cohort_finance") or {})
+    ic04 = _get_ic04_provider()
+
+    req_sources = metrics.get("request_sources") or []
+    cohort_wos = []
+    if req_sources:
+        req_rows = frappe.qb.get_query(
+            "SHD Request",
+            fields=["name", "incident"],
+            filters=[["name", "in", req_sources]],
+            ignore_permissions=False,
+        ).run(as_dict=True)
+        inc_ids = list({r.incident for r in req_rows if r.incident})
+        src_filters = []
+        if inc_ids:
+            for s in frappe.qb.get_query(
+                "SHD Work Source", fields=["name"], filters=[["incident", "in", inc_ids]], ignore_permissions=False
+            ).run(pluck="name"):
+                src_filters.append(s)
+        for s in frappe.qb.get_query(
+            "SHD Work Source", fields=["name"], filters=[["request", "in", req_sources]], ignore_permissions=False
+        ).run(pluck="name"):
+            src_filters.append(s)
+        if src_filters:
+            cohort_wos = frappe.qb.get_query(
+                "SHD Work Order",
+                fields=["name", "estimate", "status"],
+                filters=[["source", "in", list(set(src_filters))]],
+                ignore_permissions=False,
+            ).run(as_dict=True)
+
+    wo_names = [w.name for w in cohort_wos]
+    invoice_breakdown = {
+        "native_invoice_restricted": False,
+        "draft": {"count": 0, "net_total": "0", "grand_total": "0"},
+        "submitted": {"count": 0, "net_total": "0", "grand_total": "0", "outstanding_amount": "0"},
+        "cancelled": {"count": 0, "net_total": "0", "grand_total": "0"},
+    }
+    estimate_summary = {"approved_count": 0, "approved_amount": "0", "awaiting_count": 0, "awaiting_amount": "0"}
+    charge_summary = {"reconciled_count": 0, "allocated_count": 0}
+
+    if wo_names:
+        try:
+            inv_rows = frappe.qb.get_query(
+                "Sales Invoice",
+                fields=["name", "docstatus", "currency", "net_total", "grand_total", "outstanding_amount", "modified"],
+                filters=[["custom_shd_work_order", "in", wo_names]],
+                ignore_permissions=False,
+            ).run(as_dict=True)
+            buckets = {
+                0: {"count": 0, "net": Decimal(0), "grand": Decimal(0), "out": Decimal(0)},
+                1: {"count": 0, "net": Decimal(0), "grand": Decimal(0), "out": Decimal(0)},
+                2: {"count": 0, "net": Decimal(0), "grand": Decimal(0), "out": Decimal(0)},
+            }
+            for inv in inv_rows:
+                b = buckets.get(int(inv.docstatus or 0))
+                if b:
+                    b["count"] += 1
+                    b["net"] += Decimal(str(inv.net_total or 0))
+                    b["grand"] += Decimal(str(inv.grand_total or 0))
+                    b["out"] += Decimal(str(inv.outstanding_amount or 0))
+            invoice_breakdown["draft"] = {"count": buckets[0]["count"], "net_total": str(buckets[0]["net"]), "grand_total": str(buckets[0]["grand"])}
+            invoice_breakdown["submitted"] = {
+                "count": buckets[1]["count"],
+                "net_total": str(buckets[1]["net"]),
+                "grand_total": str(buckets[1]["grand"]),
+                "outstanding_amount": str(buckets[1]["out"]),
+            }
+            invoice_breakdown["cancelled"] = {"count": buckets[2]["count"], "net_total": str(buckets[2]["net"]), "grand_total": str(buckets[2]["grand"])}
+        except frappe.PermissionError:
+            invoice_breakdown["native_invoice_restricted"] = True
+
+        for est in frappe.qb.get_query(
+            "SHD Estimate",
+            fields=["name", "status", "amount"],
+            filters=[["work_order", "in", wo_names]],
+            ignore_permissions=False,
+        ).run(as_dict=True):
+            if est.status == "Approved":
+                estimate_summary["approved_count"] += 1
+                estimate_summary["approved_amount"] = str(Decimal(estimate_summary["approved_amount"]) + Decimal(str(est.amount or 0)))
+            elif est.status == "Awaiting approval":
+                estimate_summary["awaiting_count"] += 1
+                estimate_summary["awaiting_amount"] = str(Decimal(estimate_summary["awaiting_amount"]) + Decimal(str(est.amount or 0)))
+
+        for ch in frappe.qb.get_query(
+            "SHD Charge",
+            fields=["name", "status"],
+            filters=[["work_order", "in", wo_names]],
+            ignore_permissions=False,
+        ).run(as_dict=True):
+            if ch.status == "Reconciled":
+                charge_summary["reconciled_count"] += 1
+            elif ch.status == "Allocated":
+                charge_summary["allocated_count"] += 1
+
+    return {
+        "c04_integrated": bool(ic04),
+        "integration_note": None if ic04 else "PENDING_INTEGRATION: Chưa có smart_helpdesk.finance_queries (C04) cho chi tiết Payment Entry allocation; số liệu doanh thu/chi phí lấy từ SHD KPI Snapshot và Sales Invoice docstatus=1.",
+        "cohort_finance": fin,
+        "invoice_breakdown": invoice_breakdown,
+        "estimate_summary": estimate_summary,
+        "charge_summary": charge_summary,
+    }
+
+
+def _annotate_snapshot_revisions(snap_rows, tz_name):
+    superseded_by_map = {}
+    by_name = {s.name: s for s in snap_rows}
+    for s in snap_rows:
+        if s.supersedes:
+            superseded_by_map.setdefault(s.supersedes, []).append(s.name)
+
+    rev_depth_cache = {}
+
+    def depth(sid):
+        if sid in rev_depth_cache:
+            return rev_depth_cache[sid]
+        cur = by_name.get(sid)
+        if not cur or not cur.supersedes or cur.supersedes not in by_name:
+            rev_depth_cache[sid] = 1
+            return 1
+        d = depth(cur.supersedes) + 1
+        rev_depth_cache[sid] = d
+        return d
+
+    out = []
+    for s in snap_rows:
+        det = data(s.details) or {}
+        m = data(s.metrics) or {}
+        out.append({
+            "source": source_ref("SHD KPI Snapshot", s.name, s.revision),
+            "snapshot": s.name,
+            "company": s.company,
+            "customer": s.customer or "",
+            "site": s.site or "",
+            "status": s.status,
+            "formula_version": s.formula_version,
+            "period_start": iso_timestamp(s.period_start, tz_name),
+            "period_end": iso_timestamp(s.period_end, tz_name),
+            "as_of": iso_timestamp(s.as_of, tz_name),
+            "watermark": iso_timestamp(s.watermark, tz_name),
+            "supersedes": s.supersedes or None,
+            "superseded_by": superseded_by_map.get(s.name, []),
+            "is_latest": s.name not in superseded_by_map,
+            "revision_index": depth(s.name),
+            "label": det.get("label") or s.status or "Provisional",
+            "reason": det.get("reason") or "",
+            "source_events_count": len(data(s.source_events) or []),
+            "metrics_summary": {
+                "response_sla": m.get("response_sla"),
+                "restoration_sla": m.get("restoration_sla"),
+                "first_time_fix": m.get("first_time_fix"),
+                "pm_original": m.get("pm_original"),
+            },
+        })
+    return out
+
+
+def _snapshot_delta(cur_metrics, prev_metrics):
+    if not prev_metrics:
+        return None
+    delta = {}
+    for key in ("response_sla", "restoration_sla", "pm_original", "first_time_fix"):
+        c = cur_metrics.get(key) or {}
+        p = prev_metrics.get(key) or {}
+        delta[key] = {
+            "numerator_delta": int(c.get("numerator") or 0) - int(p.get("numerator") or 0),
+            "denominator_delta": int(c.get("denominator") or 0) - int(p.get("denominator") or 0),
+            "missing_delta": int(c.get("missing") or 0) - int(p.get("missing") or 0),
+        }
+    cf = cur_metrics.get("service_cohort_finance") or {}
+    pf = prev_metrics.get("service_cohort_finance") or {}
+    delta["submitted_net_revenue_delta"] = str(
+        Decimal(str(cf.get("submitted_net_revenue") or 0)) - Decimal(str(pf.get("submitted_net_revenue") or 0))
+    )
+    return delta
+
+
+@frappe.whitelist(methods=["POST"])
+def get_kpi_dashboard(
+    snapshot_id=None,
+    company=None,
+    customer=None,
+    site=None,
+    period_start=None,
+    period_end=None,
+    as_of=None,
+    offset=0,
+    limit=20,
+):
+    """B06: Permission-scoped KPI Dashboard grounded in SHD KPI Snapshot + reporting semantics."""
+    user, user_roles = _require_kpi_role()
+    parsed_offset, parsed_limit = _parse_pagination(offset, limit)
+    tz_name = site_timezone()
+    observed_at = datetime.now(UTC).isoformat()
+    now = now_datetime()
+
+    company = (company or "").strip() or None
+    customer = (customer or "").strip() or None
+    site = (site or "").strip() or None
+
+    # Scope options visible to user
+    visible_sites = frappe.qb.get_query(
+        "SHD Site", fields=["name", "title", "company", "customer"], filters=[["status", "=", "Active"]],
+        order_by="company asc, customer asc, title asc", ignore_permissions=False,
+    ).run(as_dict=True)
+    companies = sorted({s.company for s in visible_sites if s.company})
+    customers = sorted({s.customer for s in visible_sites if s.customer})
+
+    has_fin_access = _has_finance_snapshot_access(user, user_roles, company=company, customer=customer, site=site)
+
+    selected_snap_doc = None
+    if snapshot_id:
+        if user != "Administrator" and not (user_roles & KPI_SNAPSHOT_ROLES):
+            frappe.throw("KPI Snapshot access requires Service Manager or Billing Accountant role", frappe.PermissionError)
+        selected_snap_doc = read("SHD KPI Snapshot", snapshot_id, "read")
+        if not _has_finance_snapshot_access(user, user_roles, company=selected_snap_doc.company,
+                                            customer=selected_snap_doc.customer or None, site=selected_snap_doc.site or None, exact=True):
+            frappe.throw("Finance permission required for this KPI Snapshot", frappe.PermissionError)
+        has_fin_access = True
+        company = selected_snap_doc.company
+        customer = selected_snap_doc.customer or None
+        site = selected_snap_doc.site or None
+        start_dt = get_datetime(selected_snap_doc.period_start)
+        end_dt = get_datetime(selected_snap_doc.period_end)
+        cut_dt = get_datetime(selected_snap_doc.as_of)
+    else:
+        default_end = datetime.combine(now.date() + timedelta(days=1), time.min)
+        default_start = default_end - timedelta(days=30)
+        start_dt = _parse_local_datetime(period_start, tz_name) if period_start else default_start
+        end_dt = _parse_local_datetime(period_end, tz_name) if period_end else default_end
+        cut_dt = _parse_local_datetime(as_of, tz_name) if as_of else now
+        if end_dt <= start_dt:
+            frappe.throw("period_end must be after period_start")
+
+    if not _user_allows_scope_filter(customer, site) and not has_fin_access:
+        return {
+            "contract_version": "1.0",
+            "observed_at": observed_at,
+            "timezone": tz_name,
+            "data": {
+                "mode": "FORBIDDEN_SCOPE",
+                "capabilities": {"can_view_snapshots": False, "can_view_finance": False, "can_generate_snapshot": False},
+                "snapshots": [],
+                "selected_snapshot": None,
+                "kpis": None,
+                "finance": None,
+                "filter_options": {"companies": [], "customers": [], "sites": []},
+            },
+            "page": {"offset": parsed_offset, "limit": parsed_limit, "has_more": False},
+        }
+
+    snapshots_meta = []
+    snap_has_more = False
+    if has_fin_access:
+        snap_flt = _authorized_scope_filters(company, customer, site)
+        all_snaps = frappe.qb.get_query(
+            "SHD KPI Snapshot",
+            fields=[
+                "name", "revision", "company", "customer", "site", "status",
+                "period_start", "period_end", "as_of", "formula_version", "watermark",
+                "metrics", "source_events", "supersedes", "details", "creation",
+            ],
+            filters=snap_flt,
+            order_by="creation desc, name desc",
+            ignore_permissions=False,
+        ).run(as_dict=True)
+        annotated = _annotate_snapshot_revisions(all_snaps, tz_name)
+        snap_page = annotated[parsed_offset:parsed_offset + parsed_limit + 1]
+        snap_has_more = len(snap_page) > parsed_limit
+        snapshots_meta = snap_page[:parsed_limit]
+        if not selected_snap_doc and all_snaps:
+            # Pick latest matching window snapshot or most recent authorized snapshot
+            matching = next(
+                (s for s in all_snaps if get_datetime(s.period_start) == start_dt and get_datetime(s.period_end) == end_dt),
+                None,
+            ) or all_snaps[0]
+            selected_snap_doc = matching
+            if not period_start and not period_end:
+                company = matching.company
+                customer = matching.customer or None
+                site = matching.site or None
+                start_dt = get_datetime(matching.period_start)
+                end_dt = get_datetime(matching.period_end)
+                cut_dt = get_datetime(matching.as_of)
+
+    live_ops = _compute_live_operational_kpis(company, customer, site, start_dt, end_dt, cut_dt, tz_name)
+
+    selected_snap_meta = None
+    finance_payload = None
+    delta_payload = None
+    if selected_snap_doc and has_fin_access:
+        snap_metrics = data(selected_snap_doc.metrics) or {}
+        annotated_sel = next((a for a in snapshots_meta if a["snapshot"] == selected_snap_doc.name), None)
+        if not annotated_sel:
+            annotated_sel = _annotate_snapshot_revisions([selected_snap_doc], tz_name)[0]
+        selected_snap_meta = annotated_sel
+        if selected_snap_doc.supersedes and permits(frappe._dict(
+            doctype="SHD KPI Snapshot", company=selected_snap_doc.company,
+            customer=selected_snap_doc.customer, site=selected_snap_doc.site,
+        ), "read"):
+            prev_raw = frappe.db.get_value("SHD KPI Snapshot", selected_snap_doc.supersedes, "metrics")
+            if prev_raw:
+                delta_payload = _snapshot_delta(snap_metrics, data(prev_raw))
+
+        kpis_payload = {
+            "response_sla": snap_metrics.get("response_sla") or _ratio_dict(0, 0, 0),
+            "restoration_sla": snap_metrics.get("restoration_sla") or _ratio_dict(0, 0, 0),
+            "first_time_fix": snap_metrics.get("first_time_fix") or {**_ratio_dict(0, 0, 0), "pending_observation": 0},
+            "pm_original": snap_metrics.get("pm_original") or _ratio_dict(0, 0, 0),
+            "operational_context": live_ops["operational_context"],
+        }
+        finance_payload = _snapshot_finance_summary(selected_snap_doc, snap_metrics, tz_name)
+        mode = "SNAPSHOT"
+    else:
+        kpis_payload = live_ops
+        mode = "LIVE_OPERATIONAL"
+
+    can_gen_snap = bool(
+        (user == "Administrator" or bool(user_roles & KPI_SNAPSHOT_ROLES))
+        and _has_finance_snapshot_access(user, user_roles, company=company or (companies[0] if companies else None), customer=customer, site=site, exact=True)
+    )
+
+    return {
+        "contract_version": "1.0",
+        "observed_at": observed_at,
+        "timezone": tz_name,
+        "data": {
+            "actor": user,
+            "mode": mode,
+            "window": {
+                "company": company,
+                "customer": customer,
+                "site": site,
+                "period_start": iso_timestamp(start_dt, tz_name),
+                "period_end": iso_timestamp(end_dt, tz_name),
+                "as_of": iso_timestamp(cut_dt, tz_name),
+                "period_start_local": str(start_dt),
+                "period_end_local": str(end_dt),
+                "as_of_local": str(cut_dt),
+            },
+            "capabilities": {
+                "can_view_snapshots": has_fin_access,
+                "can_view_finance": has_fin_access,
+                "can_generate_snapshot": can_gen_snap,
+            },
+            "selected_snapshot": selected_snap_meta,
+            "delta_vs_previous": delta_payload,
+            "snapshots": snapshots_meta,
+            "kpis": kpis_payload,
+            "finance": finance_payload,
+            "filter_options": {
+                "companies": companies,
+                "customers": customers,
+                "sites": [{"site": s.name, "title": s.title or s.name, "company": s.company, "customer": s.customer} for s in visible_sites],
+            },
+        },
+        "page": {"offset": parsed_offset, "limit": parsed_limit, "has_more": snap_has_more},
+    }
+
+
+@frappe.whitelist(methods=["POST"])
+def get_kpi_drilldown(
+    kpi_group,
+    bucket="ALL",
+    snapshot_id=None,
+    company=None,
+    customer=None,
+    site=None,
+    period_start=None,
+    period_end=None,
+    as_of=None,
+    offset=0,
+    limit=20,
+):
+    """B06: Server-paginated, permission-scoped KPI drill-down to contributing Requests, Incidents, PMs, Invoices."""
+    user, user_roles = _require_kpi_role()
+    if kpi_group not in KPI_DRILLDOWN_GROUPS:
+        frappe.throw(f"Invalid kpi_group; expected one of {KPI_DRILLDOWN_GROUPS}")
+    parsed_offset, parsed_limit = _parse_pagination(offset, limit)
+    tz_name = site_timezone()
+    observed_at = datetime.now(UTC).isoformat()
+    now = now_datetime()
+
+    company = (company or "").strip() or None
+    customer = (customer or "").strip() or None
+    site = (site or "").strip() or None
+
+    snap_doc = None
+    if snapshot_id:
+        if user != "Administrator" and not (user_roles & KPI_SNAPSHOT_ROLES):
+            frappe.throw("Snapshot drill-down requires Service Manager or Billing Accountant role", frappe.PermissionError)
+        snap_doc = read("SHD KPI Snapshot", snapshot_id, "read")
+        if not _has_finance_snapshot_access(user, user_roles, company=snap_doc.company,
+                                            customer=snap_doc.customer or None, site=snap_doc.site or None, exact=True):
+            frappe.throw("Finance permission required for this KPI Snapshot", frappe.PermissionError)
+        has_fin_access = True
+        company = snap_doc.company
+        customer = snap_doc.customer or None
+        site = snap_doc.site or None
+        start_dt = get_datetime(snap_doc.period_start)
+        end_dt = get_datetime(snap_doc.period_end)
+        cut_dt = get_datetime(snap_doc.as_of)
+    else:
+        has_fin_access = _has_finance_snapshot_access(user, user_roles, company=company, customer=customer, site=site)
+        if kpi_group == "FINANCE":
+            if user != "Administrator" and not (user_roles & KPI_SNAPSHOT_ROLES):
+                frappe.throw("Financial KPI drill-down requires Service Manager or Billing Accountant role", frappe.PermissionError)
+            if not has_fin_access:
+                frappe.throw("Finance permission required for financial drill-down", frappe.PermissionError)
+        default_end = datetime.combine(now.date() + timedelta(days=1), time.min)
+        default_start = default_end - timedelta(days=30)
+        start_dt = _parse_local_datetime(period_start, tz_name) if period_start else default_start
+        end_dt = _parse_local_datetime(period_end, tz_name) if period_end else default_end
+        cut_dt = _parse_local_datetime(as_of, tz_name) if as_of else now
+
+    if not _user_allows_scope_filter(customer, site) and not has_fin_access:
+        return {
+            "contract_version": "1.0",
+            "observed_at": observed_at,
+            "timezone": tz_name,
+            "data": {"kpi_group": kpi_group, "bucket": bucket, "items": [], "total_in_bucket": 0},
+            "page": {"offset": parsed_offset, "limit": parsed_limit, "has_more": False},
+        }
+
+    base_flt = _authorized_scope_filters(company, customer, site)
+    rows_out = []
+
+    if kpi_group in ("SLA_RESPONSE", "SLA_RESTORATION"):
+        due_field = "response_due" if kpi_group == "SLA_RESPONSE" else "restoration_due"
+        done_field = "acknowledged_at" if kpi_group == "SLA_RESPONSE" else "restored_at"
+        reqs = frappe.qb.get_query(
+            "SHD Request",
+            fields=[
+                "name", "revision", "company", "customer", "site", "status", "subject",
+                "priority", "service_owner", "equipment", "incident",
+                "received_at", "acknowledged_at", "response_due", "restoration_due", "restored_at",
+            ],
+            filters=base_flt + [
+                ["received_at", ">=", start_dt],
+                ["received_at", "<", end_dt],
+                ["status", "not in", ["Duplicate", "Cancelled", "Rejected"]],
+            ],
+            order_by="received_at desc, name desc",
+            ignore_permissions=False,
+        ).run(as_dict=True)
+        wait_map = active_waits_by_request([r.name for r in reqs], tz_name)
+        for r in reqs:
+            raw_due = r.get(due_field)
+            raw_done = r.get(done_field)
+            waits = wait_map.get(r.name, [])
+            is_wait = bool(r.status == "Waiting" or waits)
+            if not raw_due:
+                cls = "MISSING"
+            else:
+                due_dt = get_datetime(raw_due)
+                done_dt = get_datetime(raw_done) if raw_done else None
+                if done_dt and done_dt <= cut_dt:
+                    cls = "MET" if done_dt <= due_dt else "MISSED"
+                elif due_dt <= cut_dt:
+                    cls = "MISSED"
+                else:
+                    cls = "WAITING" if is_wait else "PENDING"
+            if bucket not in ("ALL", "", None):
+                if bucket == "WAITING" and not is_wait:
+                    continue
+                if bucket != "WAITING" and cls != bucket:
+                    continue
+            rows_out.append({
+                "source": source_ref("SHD Request", r.name, r.revision),
+                "name": r.name,
+                "customer": r.customer or "",
+                "site": r.site or "",
+                "status": r.status,
+                "priority": r.priority or "",
+                "owner": r.service_owner or "",
+                "subject": r.subject,
+                "due_at": iso_timestamp(raw_due, tz_name),
+                "completed_at": iso_timestamp(raw_done, tz_name),
+                "classification": cls,
+                "waits": waits,
+            })
+
+    elif kpi_group == "FTFR":
+        inc_rows = frappe.qb.get_query(
+            "SHD Incident",
+            fields=[
+                "name", "revision", "company", "customer", "site", "equipment", "subject",
+                "restored_at", "callback_of", "callback_classification", "callback_window_hours", "status",
+            ],
+            filters=base_flt + [
+                ["restored_at", ">=", start_dt],
+                ["restored_at", "<", end_dt],
+            ],
+            order_by="restored_at desc, name desc",
+            ignore_permissions=False,
+        ).run(as_dict=True)
+        inc_names = [i.name for i in inc_rows]
+        src_by_inc = {}
+        wo_by_inc = {}
+        visits_by_wo = {}
+        callbacks_by_inc = {}
+        if inc_names:
+            for s in frappe.qb.get_query(
+                "SHD Work Source", fields=["name", "incident"], filters=[["incident", "in", inc_names]], ignore_permissions=False
+            ).run(as_dict=True):
+                src_by_inc[s.name] = s.incident
+            if src_by_inc:
+                wos = frappe.qb.get_query(
+                    "SHD Work Order", fields=["name", "source"], filters=[["source", "in", list(src_by_inc.keys())]], ignore_permissions=False
+                ).run(as_dict=True)
+                for w in wos:
+                    wo_by_inc.setdefault(src_by_inc[w.source], set()).add(w.name)
+                if wos:
+                    for v in frappe.qb.get_query(
+                        "SHD Visit", fields=["name", "work_order", "status", "started_at"],
+                        filters=[["work_order", "in", [w.name for w in wos]]], order_by="started_at asc, name asc", ignore_permissions=False,
+                    ).run(as_dict=True):
+                        if v.started_at:
+                            visits_by_wo.setdefault(v.work_order, []).append(v)
+            for cb in frappe.qb.get_query(
+                "SHD Incident", fields=["name", "callback_of"],
+                filters=[["callback_of", "in", inc_names], ["callback_classification", "=", "Callback"]],
+                ignore_permissions=False,
+            ).run(as_dict=True):
+                callbacks_by_inc.setdefault(cb.callback_of, []).append(cb.name)
+        for inc in inc_rows:
+            win = inc.callback_window_hours
+            restored = get_datetime(inc.restored_at)
+            wos = sorted(wo_by_inc.get(inc.name, set()))
+            vis = [v for wid in wos for v in visits_by_wo.get(wid, [])]
+            cbs = callbacks_by_inc.get(inc.name, [])
+            if win is None or float(win) <= 0:
+                cls = "MISSING_WINDOW"
+                obs_end = None
+            else:
+                obs_end = restored + timedelta(hours=float(win))
+                if obs_end > cut_dt:
+                    cls = "PENDING_OBSERVATION"
+                elif len(vis) == 1 and vis[0].status == "Completed" and not cbs:
+                    cls = "FIXED"
+                else:
+                    cls = "NOT_FIXED"
+            if bucket not in ("ALL", "", None) and cls != bucket:
+                continue
+            rows_out.append({
+                "source": source_ref("SHD Incident", inc.name, inc.revision),
+                "name": inc.name,
+                "customer": inc.customer or "",
+                "site": inc.site or "",
+                "equipment": inc.equipment,
+                "subject": inc.subject,
+                "restored_at": iso_timestamp(inc.restored_at, tz_name),
+                "callback_window_hours": float(win) if win is not None else None,
+                "observation_ends_at": iso_timestamp(obs_end, tz_name),
+                "visit_count": len(vis),
+                "callback_incidents": cbs,
+                "classification": cls,
+            })
+
+    elif kpi_group == "PM":
+        if bucket == "OPEN_FINDINGS":
+            find_rows = frappe.qb.get_query(
+                "SHD Finding",
+                fields=[
+                    "name", "revision", "company", "customer", "site", "status", "pm_occurrence",
+                    "equipment", "description", "severity", "service_owner", "due_at", "incident", "details",
+                ],
+                filters=base_flt + [["status", "in", ["Open", "Monitoring", "Repair pending"]]],
+                order_by="due_at asc, name desc",
+                ignore_permissions=False,
+            ).run(as_dict=True)
+            rows_out = _enrich_findings(find_rows, tz_name)
+        else:
+            pm_rows = frappe.qb.get_query(
+                "SHD PM Occurrence",
+                fields=[
+                    "name", "revision", "company", "customer", "site", "status", "plan", "plan_version",
+                    "equipment", "period_key", "due_original", "due_adjusted", "completed_at", "details",
+                ],
+                filters=base_flt + [
+                    ["due_original", ">=", start_dt.date()],
+                    ["due_original", "<", end_dt.date()],
+                ],
+                order_by="due_original asc, name asc",
+                ignore_permissions=False,
+            ).run(as_dict=True)
+            enriched = _enrich_pm_occurrences(pm_rows, tz_name, include_checklist=False)
+            for item in enriched:
+                on_time = bool(item["completed_at"] and item["pm_due_state"] == "COMPLETED_ON_TIME")
+                if bucket == "ON_TIME" and not on_time:
+                    continue
+                if bucket == "LATE_OR_OVERDUE" and item["pm_due_state"] not in ("OVERDUE", "COMPLETED_LATE"):
+                    continue
+                if bucket == "POSTPONED" and not item["is_postponed"]:
+                    continue
+                item["classification"] = item["pm_due_state"]
+                rows_out.append(item)
+
+    elif kpi_group == "FINANCE":
+        snap_metrics = data(snap_doc.metrics) if snap_doc else {}
+        req_sources = snap_metrics.get("request_sources") or []
+        if not snap_doc:
+            req_sources = frappe.qb.get_query(
+                "SHD Request",
+                fields=["name"],
+                filters=base_flt + [
+                    ["received_at", ">=", start_dt],
+                    ["received_at", "<", end_dt],
+                    ["status", "not in", ["Duplicate", "Cancelled", "Rejected"]],
+                ],
+                ignore_permissions=False,
+            ).run(pluck="name")
+        wo_rows = []
+        if req_sources:
+            req_rows = frappe.qb.get_query(
+                "SHD Request", fields=["name", "incident"], filters=[["name", "in", req_sources]], ignore_permissions=False
+            ).run(as_dict=True)
+            inc_ids = list({r.incident for r in req_rows if r.incident})
+            src_ids = []
+            if inc_ids:
+                src_ids.extend(frappe.qb.get_query(
+                    "SHD Work Source", fields=["name"], filters=[["incident", "in", inc_ids]], ignore_permissions=False
+                ).run(pluck="name"))
+            src_ids.extend(frappe.qb.get_query(
+                "SHD Work Source", fields=["name"], filters=[["request", "in", req_sources]], ignore_permissions=False
+            ).run(pluck="name"))
+            if src_ids:
+                wo_rows = frappe.qb.get_query(
+                    "SHD Work Order",
+                    fields=["name", "revision", "customer", "site", "scope", "status", "estimate"],
+                    filters=[["source", "in", list(set(src_ids))]],
+                    order_by="creation desc, name desc",
+                    ignore_permissions=False,
+                ).run(as_dict=True)
+        wo_names = [w.name for w in wo_rows]
+        inv_by_wo = {}
+        if wo_names:
+            try:
+                for inv in frappe.qb.get_query(
+                    "Sales Invoice",
+                    fields=["name", "custom_shd_work_order", "docstatus", "currency", "net_total", "grand_total", "outstanding_amount", "modified"],
+                    filters=[["custom_shd_work_order", "in", wo_names]],
+                    ignore_permissions=False,
+                ).run(as_dict=True):
+                    inv_by_wo.setdefault(inv.custom_shd_work_order, []).append({
+                        "source": source_ref("Sales Invoice", inv.name, None, inv.modified),
+                        "invoice": inv.name,
+                        "docstatus": int(inv.docstatus or 0),
+                        "status_label": {0: "Draft", 1: "Submitted", 2: "Cancelled"}.get(int(inv.docstatus or 0), "Unknown"),
+                        "currency": inv.currency,
+                        "net_total": str(Decimal(str(inv.net_total or 0))),
+                        "grand_total": str(Decimal(str(inv.grand_total or 0))),
+                        "outstanding_amount": str(Decimal(str(inv.outstanding_amount or 0))),
+                    })
+            except frappe.PermissionError:
+                pass
+        charge_by_wo = {}
+        mat_cost_by_wo = {}
+        labor_cost_by_wo = {}
+        if wo_names:
+            for ch in frappe.qb.get_query(
+                "SHD Charge",
+                fields=["name", "revision", "work_order", "status", "billing_policy", "cost", "rate", "quantity", "sales_invoice"],
+                filters=[["work_order", "in", wo_names]],
+                ignore_permissions=False,
+            ).run(as_dict=True):
+                charge_by_wo.setdefault(ch.work_order, []).append({
+                    "source": source_ref("SHD Charge", ch.name, ch.revision),
+                    "status": ch.status,
+                    "billing_policy": ch.billing_policy,
+                    "sales_invoice": ch.sales_invoice,
+                })
+            for mu in frappe.qb.get_query(
+                "SHD Material Use",
+                fields=["name", "work_order", "quantity", "unit_cost"],
+                filters=[["work_order", "in", wo_names]],
+                ignore_permissions=False,
+            ).run(as_dict=True):
+                mat_cost_by_wo[mu.work_order] = mat_cost_by_wo.get(mu.work_order, Decimal(0)) + (
+                    Decimal(str(mu.quantity or 0)) * Decimal(str(mu.unit_cost or 0))
+                )
+            for tl in frappe.qb.get_query(
+                "SHD Time Log",
+                fields=["name", "work_order", "hours", "cost_rate", "details"],
+                filters=[["work_order", "in", wo_names]],
+                ignore_permissions=False,
+            ).run(as_dict=True):
+                entry = labor_cost_by_wo.setdefault(tl.work_order, {"cost": Decimal(0), "missing": 0})
+                if (data(tl.details) or {}).get("cost_basis"):
+                    entry["cost"] += Decimal(str(tl.hours or 0)) * Decimal(str(tl.cost_rate or 0))
+                else:
+                    entry["missing"] += 1
+
+        for w in wo_rows:
+            invs = inv_by_wo.get(w.name, [])
+            if bucket == "SUBMITTED_INVOICE" and not any(i["docstatus"] == 1 for i in invs):
+                continue
+            if bucket == "DRAFT_OR_CANCELLED" and not any(i["docstatus"] in (0, 2) for i in invs):
+                continue
+            if bucket == "MISSING_COST" and labor_cost_by_wo.get(w.name, {}).get("missing", 0) == 0:
+                continue
+            lc = labor_cost_by_wo.get(w.name, {"cost": Decimal(0), "missing": 0})
+            rows_out.append({
+                "source": source_ref("SHD Work Order", w.name, w.revision),
+                "work_order": w.name,
+                "customer": w.customer or "",
+                "site": w.site or "",
+                "scope": w.scope,
+                "status": w.status,
+                "material_cost": str(mat_cost_by_wo.get(w.name, Decimal(0))),
+                "labor_cost": str(lc["cost"]),
+                "missing_labor_valuations": lc["missing"],
+                "charges": charge_by_wo.get(w.name, []),
+                "invoices": invs,
+            })
+
+    total_in_bucket = len(rows_out)
+    window = rows_out[parsed_offset:parsed_offset + parsed_limit + 1]
+    has_more = len(window) > parsed_limit
+    return {
+        "contract_version": "1.0",
+        "observed_at": observed_at,
+        "timezone": tz_name,
+        "data": {
+            "kpi_group": kpi_group,
+            "bucket": bucket,
+            "snapshot_id": snap_doc.name if snap_doc else None,
+            "total_in_bucket": total_in_bucket,
+            "items": window[:parsed_limit],
+        },
+        "page": {"offset": parsed_offset, "limit": parsed_limit, "has_more": has_more},
+    }

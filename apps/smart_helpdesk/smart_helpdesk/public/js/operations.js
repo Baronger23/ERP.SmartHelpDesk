@@ -3277,6 +3277,605 @@
     loadPmWorkspace(selectedOccId);
   }
 
+  async function openKpiDashboard(refreshParent, initialSnapshotId) {
+    ensureTechWorkspaceStyles();
+
+    let filters = {
+      snapshot_id: initialSnapshotId || '',
+      company: '',
+      customer: '',
+      site: '',
+      period_start: '',
+      period_end: '',
+      as_of: ''
+    };
+    let dashData = null;
+    let drillState = {
+      kpi_group: 'SLA_RESPONSE',
+      bucket: 'ALL',
+      offset: 0,
+      limit: 10
+    };
+    let drillData = null;
+    let isLoading = false;
+    let isSubmitting = false;
+
+    const dialog = new frappe.ui.Dialog({
+      title: 'Dashboard & Drill-down KPI Dịch vụ (M08)',
+      size: 'extra-large',
+      static: true
+    });
+
+    const $wrapper = $(`
+      <div class="shd-tech-ws">
+        <div class="shd-tech-card" style="background: #F8FAFC;">
+          <div class="shd-tech-row-3" style="margin-top: 0;">
+            <div>
+              <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Công ty (Company)</label>
+              <select class="form-control input-sm kpi-filter-company"><option value="">Tất cả theo quyền</option></select>
+            </div>
+            <div>
+              <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Khách hàng (Customer)</label>
+              <select class="form-control input-sm kpi-filter-customer"><option value="">Tất cả khách hàng</option></select>
+            </div>
+            <div>
+              <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Địa điểm (Site)</label>
+              <select class="form-control input-sm kpi-filter-site"><option value="">Tất cả site</option></select>
+            </div>
+          </div>
+          <div class="shd-tech-row-3" style="margin-top: 8px;">
+            <div>
+              <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Từ kỳ (period_start)</label>
+              <input type="text" class="form-control input-sm kpi-filter-start" placeholder="YYYY-MM-DD HH:MM:SS">
+            </div>
+            <div>
+              <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Đến trước kỳ (period_end)</label>
+              <input type="text" class="form-control input-sm kpi-filter-end" placeholder="YYYY-MM-DD HH:MM:SS">
+            </div>
+            <div class="kpi-snapshot-field">
+              <label style="font-size: 11px; color: #475569; display: block; margin-bottom: 2px;">Snapshot / Revision</label>
+              <select class="form-control input-sm kpi-select-snapshot"><option value="">Tự động theo kỳ / Live</option></select>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; justify-content: space-between;">
+            <span class="kpi-mode-note" style="font-size: 11px; color: #475569;"></span>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-default btn-sm kpi-btn-refresh shd-tech-inline-btn">Làm mới</button>
+              <button type="button" class="btn btn-primary btn-sm kpi-btn-snapshot shd-tech-inline-btn" style="display: none;">Tạo Snapshot mới (auto_revision)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-meta-banner"></div>
+        <div class="kpi-cards-area"></div>
+        <div class="kpi-finance-area"></div>
+        <div class="kpi-revisions-area"></div>
+        <div class="kpi-drilldown-area"></div>
+      </div>
+    `);
+
+    dialog.$body.html($wrapper);
+
+    function pctStr(metric) {
+      if (!metric || !metric.denominator || metric.rate === null || metric.rate === undefined) return 'N/A';
+      return `${(Number(metric.rate) * 100).toFixed(1)}%`;
+    }
+
+    function pctWidth(metric) {
+      if (!metric || !metric.denominator || metric.rate === null || metric.rate === undefined) return 0;
+      return Math.max(0, Math.min(100, Math.round(Number(metric.rate) * 100)));
+    }
+
+    function populateFilterSelects(opts, win) {
+      const companies = (opts && opts.companies) || [];
+      const customers = (opts && opts.customers) || [];
+      const sites = (opts && opts.sites) || [];
+      const $co = $wrapper.find('.kpi-filter-company');
+      const $cu = $wrapper.find('.kpi-filter-customer');
+      const $si = $wrapper.find('.kpi-filter-site');
+
+      $co.html(['<option value="">Tất cả theo quyền</option>'].concat(
+        companies.map(c => `<option value="${frappe.utils.escape_html(c)}">${frappe.utils.escape_html(c)}</option>`)
+      ).join('')).val(filters.company || (win && win.company) || '');
+
+      $cu.html(['<option value="">Tất cả khách hàng</option>'].concat(
+        customers.map(c => `<option value="${frappe.utils.escape_html(c)}">${frappe.utils.escape_html(c)}</option>`)
+      ).join('')).val(filters.customer || '');
+
+      $si.html(['<option value="">Tất cả site</option>'].concat(
+        sites.map(s => `<option value="${frappe.utils.escape_html(s.site)}">${frappe.utils.escape_html(s.title)} (${frappe.utils.escape_html(s.customer)})</option>`)
+      ).join('')).val(filters.site || '');
+
+      if (win) {
+        if (!$wrapper.find('.kpi-filter-start').val() && win.period_start_local) {
+          $wrapper.find('.kpi-filter-start').val(win.period_start_local);
+        }
+        if (!$wrapper.find('.kpi-filter-end').val() && win.period_end_local) {
+          $wrapper.find('.kpi-filter-end').val(win.period_end_local);
+        }
+      }
+
+      const snaps = (dashData && dashData.snapshots) || [];
+      const caps = (dashData && dashData.capabilities) || {};
+      const selSnap = (dashData && dashData.selected_snapshot && dashData.selected_snapshot.snapshot) || '';
+      $wrapper.find('.kpi-snapshot-field').toggle(Boolean(caps.can_view_snapshots));
+      const $snapSel = $wrapper.find('.kpi-select-snapshot');
+      $snapSel.html(['<option value="">(Mới nhất / Theo bộ lọc kỳ)</option>'].concat(
+        snaps.map(s => `<option value="${frappe.utils.escape_html(s.snapshot)}">${frappe.utils.escape_html(s.snapshot)} · Rev v${s.revision_index}${s.is_latest ? ' (Mới nhất)' : ' (Đã thay thế)'} · ${frappe.utils.escape_html(s.as_of || '')}</option>`)
+      ).join('')).val(filters.snapshot_id || selSnap || '');
+    }
+
+    function renderMetaBanner() {
+      const caps = (dashData && dashData.capabilities) || {};
+      const snap = dashData && dashData.selected_snapshot;
+      const win = (dashData && dashData.window) || {};
+      const delta = dashData && dashData.delta_vs_previous;
+      $wrapper.find('.kpi-btn-snapshot').toggle(Boolean(caps.can_generate_snapshot));
+
+      if (!snap) {
+        $wrapper.find('.kpi-mode-note').text(caps.can_view_snapshots
+          ? 'Chưa có SHD KPI Snapshot khớp bộ lọc — đang hiển thị số liệu Live Operational theo công thức reporting.py.'
+          : 'Chế độ Tác nghiệp trực tiếp (Live Operational Cohort — không có quyền đọc SHD KPI Snapshot / Tài chính).');
+        $wrapper.find('.kpi-meta-banner').html(`
+          <div class="shd-tech-card" style="background: #EFF6FF; border-color: #BFDBFE; font-size: 12px;">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+              <div><strong>Nguồn dữ liệu:</strong> Live Operational Cohort · <strong>Công thức:</strong> <code>ais-p1-v1</code></div>
+              <div><strong>Kỳ:</strong> ${frappe.utils.escape_html(win.period_start || '-')} → ${frappe.utils.escape_html(win.period_end || '-')} · <strong>As Of:</strong> ${frappe.utils.escape_html(win.as_of || '-')}</div>
+            </div>
+          </div>
+        `);
+        return;
+      }
+
+      $wrapper.find('.kpi-mode-note').text(`Đang đọc từ SHD KPI Snapshot ${snap.snapshot} (Rev v${snap.revision_index})`);
+      const revBadge = snap.is_latest
+        ? '<span class="badge" style="background: #DCFCE7; color: #166534;">Bản mới nhất</span>'
+        : `<span class="badge" style="background: #FEF3C7; color: #92400E;">Đã thay thế bởi ${frappe.utils.escape_html((snap.superseded_by || []).join(', '))}</span>`;
+
+      const deltaHtml = delta ? `
+        <div style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed #CBD5E1; font-size: 11px; color: #334155;">
+          <strong>Thay đổi so với bản trước (<code>${frappe.utils.escape_html(snap.supersedes || '')}</code>):</strong>
+          SLA Phản hồi (${delta.response_sla.numerator_delta >= 0 ? '+' : ''}${delta.response_sla.numerator_delta}/${delta.response_sla.denominator_delta >= 0 ? '+' : ''}${delta.response_sla.denominator_delta}) ·
+          SLA Khôi phục (${delta.restoration_sla.numerator_delta >= 0 ? '+' : ''}${delta.restoration_sla.numerator_delta}/${delta.restoration_sla.denominator_delta >= 0 ? '+' : ''}${delta.restoration_sla.denominator_delta}) ·
+          FTFR (${delta.first_time_fix.numerator_delta >= 0 ? '+' : ''}${delta.first_time_fix.numerator_delta}/${delta.first_time_fix.denominator_delta >= 0 ? '+' : ''}${delta.first_time_fix.denominator_delta}) ·
+          PM (${delta.pm_original.numerator_delta >= 0 ? '+' : ''}${delta.pm_original.numerator_delta}/${delta.pm_original.denominator_delta >= 0 ? '+' : ''}${delta.pm_original.denominator_delta}) ·
+          Doanh thu net: ${frappe.utils.escape_html(delta.submitted_net_revenue_delta)}
+        </div>
+      ` : '';
+
+      $wrapper.find('.kpi-meta-banner').html(`
+        <div class="shd-tech-card" style="background: #F8FAFC; border-color: #CBD5E1; font-size: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+            <div>
+              <strong>Snapshot:</strong> <a href="${deskRouteUrl('SHD KPI Snapshot', snap.snapshot)}" style="font-family: 'JetBrains Mono', monospace; font-weight: 700;">${frappe.utils.escape_html(snap.snapshot)}</a>
+              · Rev <strong>v${snap.revision_index}</strong> ${revBadge}
+              <span class="badge" style="background: #E0E7FF; color: #3730A3;">${frappe.utils.escape_html(snap.label || snap.status)}</span>
+            </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px;">
+              formula: <strong>${frappe.utils.escape_html(snap.formula_version)}</strong> · events: <strong>${snap.source_events_count}</strong>
+            </div>
+          </div>
+          <div style="font-size: 11px; color: #475569; margin-top: 4px;">
+            Kỳ: <strong>${frappe.utils.escape_html(snap.period_start || '-')}</strong> → <strong>${frappe.utils.escape_html(snap.period_end || '-')}</strong>
+            · As Of: <strong>${frappe.utils.escape_html(snap.as_of || '-')}</strong>
+            · Watermark: <strong>${frappe.utils.escape_html(snap.watermark || '-')}</strong>
+            ${snap.supersedes ? ` · Kế thừa từ: <a href="#" class="kpi-jump-snap" data-snap="${frappe.utils.escape_html(snap.supersedes)}">${frappe.utils.escape_html(snap.supersedes)}</a>` : ''}
+          </div>
+          ${deltaHtml}
+        </div>
+      `);
+    }
+
+    function renderKpiCards() {
+      const kpis = dashData && dashData.kpis;
+      if (!kpis) {
+        $wrapper.find('.kpi-cards-area').empty();
+        return;
+      }
+      const rSla = kpis.response_sla || {};
+      const cSla = kpis.restoration_sla || {};
+      const ftfr = kpis.first_time_fix || {};
+      const pm = kpis.pm_original || {};
+      const ctx = kpis.operational_context || {};
+      const pmAdj = ctx.pm_adjusted_parallel || {};
+
+      function bar(metric, color) {
+        const w = pctWidth(metric);
+        return `<div style="height: 6px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin: 6px 0;"><div style="width: ${w}%; height: 100%; background: ${color};"></div></div>`;
+      }
+
+      $wrapper.find('.kpi-cards-area').html(`
+        <div class="shd-tech-row-2">
+          <div class="shd-tech-card">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px;">
+              <span style="font-weight: 700; font-size: 13px;">1. SLA Phản hồi (response_sla)</span>
+              <span style="font-size: 20px; font-weight: 700; color: #1D4ED8; font-family: 'JetBrains Mono', monospace;">${pctStr(rSla)}</span>
+            </div>
+            ${bar(rSla, '#1D4ED8')}
+            <div style="font-size: 12px; color: #334155;">Đạt: <strong>${rSla.numerator || 0} / ${rSla.denominator || 0}</strong> · Thiếu deadline: <strong>${rSla.missing || 0}</strong></div>
+            <div style="font-size: 11px; color: #64748B; margin-top: 3px;">Ca nhận trong kỳ đã phản hồi hoặc đến hạn response_due tính đến as_of (không gộp SLA khôi phục).</div>
+            <div style="display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px;">
+              <button type="button" class="btn btn-default btn-xs kpi-btn-drill shd-tech-inline-btn" data-group="SLA_RESPONSE" data-bucket="ALL">Xem tất cả</button>
+              <button type="button" class="btn btn-default btn-xs kpi-btn-drill shd-tech-inline-btn" data-group="SLA_RESPONSE" data-bucket="MISSED">Trễ hạn</button>
+              <button type="button" class="btn btn-default btn-xs kpi-btn-drill shd-tech-inline-btn" data-group="SLA_RESPONSE" data-bucket="MISSING">Thiếu mốc (${rSla.missing || 0})</button>
+            </div>
+          </div>
+
+          <div class="shd-tech-card">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px;">
+              <span style="font-weight: 700; font-size: 13px;">2. SLA Khôi phục (restoration_sla)</span>
+              <span style="font-size: 20px; font-weight: 700; color: #0284C7; font-family: 'JetBrains Mono', monospace;">${pctStr(cSla)}</span>
+            </div>
+            ${bar(cSla, '#0284C7')}
+            <div style="font-size: 12px; color: #334155;">Đạt: <strong>${cSla.numerator || 0} / ${cSla.denominator || 0}</strong> · Thiếu deadline: <strong>${cSla.missing || 0}</strong> · Đang chờ: <strong>${ctx.waiting_count || 0}</strong></div>
+            <div style="font-size: 11px; color: #64748B; margin-top: 3px;">Policy hiện hành <code>No pause</code>: thời gian chờ vẫn giữ đồng hồ SLA chạy.</div>
+            <div style="display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px;">
+              <button type="button" class="btn btn-default btn-xs kpi-btn-drill shd-tech-inline-btn" data-group="SLA_RESTORATION" data-bucket="ALL">Xem tất cả</button>
+              <button type="button" class="btn btn-default btn-xs kpi-btn-drill shd-tech-inline-btn" data-group="SLA_RESTORATION" data-bucket="MISSED">Trễ khôi phục</button>
+              <button type="button" class="btn btn-default btn-xs kpi-btn-drill shd-tech-inline-btn" data-group="SLA_RESTORATION" data-bucket="WAITING">Đang chờ (${ctx.waiting_count || 0})</button>
+            </div>
+          </div>
+
+          <div class="shd-tech-card">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px;">
+              <span style="font-weight: 700; font-size: 13px;">3. First Time Fix Rate (FTFR)</span>
+              <span style="font-size: 20px; font-weight: 700; color: #047857; font-family: 'JetBrains Mono', monospace;">${pctStr(ftfr)}</span>
+            </div>
+            ${bar(ftfr, '#047857')}
+            <div style="font-size: 12px; color: #334155;">
+              Đạt FTFR: <strong>${ftfr.numerator || 0} / ${ftfr.denominator || 0}</strong>
+              · Chờ đủ cửa sổ: <strong style="color: #B45309;">${ftfr.pending_observation || 0}</strong>
+              · Thiếu cửa sổ: <strong>${ftfr.missing || 0}</strong>
+            </div>
+            <div style="font-size: 11px; color: #64748B; margin-top: 3px;">
+              1 lượt Visit Completed + 0 Callback trong <code>callback_window_hours</code> (Callback: ${ctx.callback_count || 0}, Nhiều lượt: ${ctx.multi_visit_count || 0}). Ca chưa hết cửa sổ không tính vào mẫu số.
+            </div>
+            <div style="display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px;">
+              <button type="button" class="btn btn-default btn-xs kpi-btn-drill shd-tech-inline-btn" data-group="FTFR" data-bucket="ALL">Xem tất cả</button>
+              <button type="button" class="btn btn-default btn-xs kpi-btn-drill shd-tech-inline-btn" data-group="FTFR" data-bucket="PENDING_OBSERVATION">Chờ quan sát (${ftfr.pending_observation || 0})</button>
+              <button type="button" class="btn btn-default btn-xs kpi-btn-drill shd-tech-inline-btn" data-group="FTFR" data-bucket="NOT_FIXED">Không đạt / Callback</button>
+            </div>
+          </div>
+
+          <div class="shd-tech-card">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px;">
+              <span style="font-weight: 700; font-size: 13px;">4. PM đúng hạn gốc (pm_original)</span>
+              <span style="font-size: 20px; font-weight: 700; color: #B45309; font-family: 'JetBrains Mono', monospace;">${pctStr(pm)}</span>
+            </div>
+            ${bar(pm, '#B45309')}
+            <div style="font-size: 12px; color: #334155;">
+              Đúng hạn gốc: <strong>${pm.numerator || 0} / ${pm.denominator || 0}</strong>
+              · Song song theo hạn điều chỉnh: <strong>${pctStr(pmAdj)}</strong> (${pmAdj.numerator || 0}/${pmAdj.denominator || 0})
+            </div>
+            <div style="font-size: 11px; color: #64748B; margin-top: 3px;">
+              KPI chính thức luôn bám <code>due_original</code> (Hoãn: ${ctx.postponed_count || 0}, Quá hạn gốc: ${ctx.overdue_original_count || 0}, Finding mở: ${ctx.open_findings_count || 0}).
+            </div>
+            <div style="display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px;">
+              <button type="button" class="btn btn-default btn-xs kpi-btn-drill shd-tech-inline-btn" data-group="PM" data-bucket="ALL">Kỳ PM trong hạn</button>
+              <button type="button" class="btn btn-default btn-xs kpi-btn-drill shd-tech-inline-btn" data-group="PM" data-bucket="POSTPONED">Đã hoãn (${ctx.postponed_count || 0})</button>
+              <button type="button" class="btn btn-default btn-xs kpi-btn-drill shd-tech-inline-btn" data-group="PM" data-bucket="OPEN_FINDINGS">Finding mở (${ctx.open_findings_count || 0})</button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function renderFinanceArea() {
+      const caps = (dashData && dashData.capabilities) || {};
+      const finWrap = dashData && dashData.finance;
+      const $area = $wrapper.find('.kpi-finance-area');
+      if (!caps.can_view_finance || !finWrap) {
+        $area.html(`
+          <div class="shd-tech-card" style="background: #F8FAFC; font-size: 12px; color: #475569;">
+            <strong>5. Nhóm KPI Tài chính (Finance Cohort):</strong> Dữ liệu doanh thu, giá vốn, hóa đơn được ẩn theo phân quyền <code>Finance</code> / <code>SENSITIVE</code>.
+          </div>
+        `);
+        return;
+      }
+
+      const f = finWrap.cohort_finance || {};
+      const ccy = f.currency || '';
+      const inv = finWrap.invoice_breakdown || {};
+      const est = finWrap.estimate_summary || {};
+      const snapObj = dashData && dashData.selected_snapshot;
+      const liveHint = (snapObj && !snapObj.is_latest) ? ' (hiện hành live)' : '';
+      const ch = finWrap.charge_summary || {};
+      const contribText = (f.provisional_contribution !== null && f.provisional_contribution !== undefined)
+        ? `${f.provisional_contribution} ${ccy}`
+        : `Chưa đủ căn cứ (thiếu ${f.missing_labor_valuations || 0} bản ghi cost_rate giờ công)`;
+
+      $area.html(`
+        <div class="shd-tech-card" style="border-color: #CBD5E1;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+            <span style="font-weight: 700; font-size: 13px;">5. Tài chính Cohort Dịch vụ & Tách bạch Chứng từ</span>
+            ${finWrap.integration_note ? `<span class="badge" style="background: #FFFBEB; color: #92400E;">IC-04 (C04): PENDING_INTEGRATION</span>` : '<span class="badge" style="background: #ECFDF5; color: #047857;">IC-04 Đã kết nối</span>'}
+          </div>
+          ${finWrap.integration_note ? `<div style="font-size: 11px; color: #92400E; margin-bottom: 8px;">${frappe.utils.escape_html(finWrap.integration_note)}</div>` : ''}
+          <div class="shd-tech-row-3" style="margin-top: 0;">
+            <div style="padding: 8px; border: 1px solid #A7F3D0; background: #ECFDF5; border-radius: 6px; font-size: 12px;">
+              <div style="font-size: 11px; color: #065F46;">Doanh thu ghi sổ tại as_of (Submitted docstatus=1)</div>
+              <div style="font-size: 16px; font-weight: 700; color: #047857; font-family: 'JetBrains Mono', monospace;">${frappe.utils.escape_html(String(f.submitted_net_revenue || '0'))} ${frappe.utils.escape_html(ccy)}</div>
+              <div style="font-size: 11px; color: #047857;">${(inv.submitted && inv.submitted.count) || 0} hóa đơn đã submit${liveHint} · Còn nợ: ${frappe.utils.escape_html((inv.submitted && inv.submitted.outstanding_amount) || '0')} ${frappe.utils.escape_html(ccy)}</div>
+            </div>
+            <div style="padding: 8px; border: 1px solid #E2E8F0; background: #F8FAFC; border-radius: 6px; font-size: 12px;">
+              <div style="font-size: 11px; color: #475569;">Chi phí trực tiếp đã ghi nhận</div>
+              <div>Vật tư: <strong>${frappe.utils.escape_html(String(f.known_material_cost || '0'))} ${frappe.utils.escape_html(ccy)}</strong></div>
+              <div>Nhân công: <strong>${frappe.utils.escape_html(String(f.known_labor_cost || '0'))} ${frappe.utils.escape_html(ccy)}</strong> (Thiếu basis: ${f.missing_labor_valuations || 0})</div>
+              <div style="font-size: 11px; color: #334155; margin-top: 2px;">Đóng góp tạm: <strong>${frappe.utils.escape_html(contribText)}</strong></div>
+            </div>
+            <div style="padding: 8px; border: 1px solid #FDE68A; background: #FFFBEB; border-radius: 6px; font-size: 12px;">
+              <div style="font-size: 11px; color: #92400E;">Chứng từ tách riêng khỏi Doanh thu</div>
+              <div>Invoice Draft (0): <strong>${(inv.draft && inv.draft.count) || 0}</strong> (${frappe.utils.escape_html((inv.draft && inv.draft.net_total) || '0')} ${frappe.utils.escape_html(ccy)})</div>
+              <div>Invoice Cancelled (2): <strong>${(inv.cancelled && inv.cancelled.count) || 0}</strong> (${frappe.utils.escape_html((inv.cancelled && inv.cancelled.net_total) || '0')} ${frappe.utils.escape_html(ccy)})</div>
+              <div>Estimate đã duyệt: ${est.approved_count || 0} (${frappe.utils.escape_html(est.approved_amount || '0')}) · Charge Reconciled: ${ch.reconciled_count || 0}</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
+            <button type="button" class="btn btn-default btn-xs kpi-btn-drill shd-tech-inline-btn" data-group="FINANCE" data-bucket="ALL">Drill-down Tài chính Cohort</button>
+            <button type="button" class="btn btn-default btn-xs kpi-btn-drill shd-tech-inline-btn" data-group="FINANCE" data-bucket="SUBMITTED_INVOICE">Hóa đơn Submitted</button>
+            <button type="button" class="btn btn-default btn-xs kpi-btn-drill shd-tech-inline-btn" data-group="FINANCE" data-bucket="DRAFT_OR_CANCELLED">Hóa đơn Draft / Cancelled</button>
+            <button type="button" class="btn btn-default btn-xs kpi-btn-drill shd-tech-inline-btn" data-group="FINANCE" data-bucket="MISSING_COST">Thiếu cost_rate giờ công</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function renderRevisionsArea() {
+      const snaps = (dashData && dashData.snapshots) || [];
+      const caps = (dashData && dashData.capabilities) || {};
+      const $area = $wrapper.find('.kpi-revisions-area');
+      if (!caps.can_view_snapshots || !snaps.length) {
+        $area.empty();
+        return;
+      }
+      const selId = (dashData.selected_snapshot && dashData.selected_snapshot.snapshot) || '';
+      const rows = snaps.map(s => `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 8px; border: 1px solid ${s.snapshot === selId ? '#2563EB' : '#E2E8F0'}; background: ${s.snapshot === selId ? '#EFF6FF' : '#FFFFFF'}; border-radius: 6px; margin-top: 4px; font-size: 12px;">
+          <div>
+            <a href="#" class="kpi-jump-snap" data-snap="${frappe.utils.escape_html(s.snapshot)}" style="font-family: 'JetBrains Mono', monospace; font-weight: 700;">${frappe.utils.escape_html(s.snapshot)}</a>
+            · Rev <strong>v${s.revision_index}</strong>
+            ${s.is_latest ? '<span class="badge" style="background: #DCFCE7; color: #166534;">Hiện hành</span>' : '<span class="badge" style="background: #F1F5F9; color: #475569;">Bản cũ (được giữ nguyên)</span>'}
+            <span style="color: #475569; font-size: 11px;">As Of: ${frappe.utils.escape_html(s.as_of || '-')} · ${s.supersedes ? `Kế thừa ${frappe.utils.escape_html(s.supersedes)}` : 'Bản gốc'}</span>
+          </div>
+          <div style="font-size: 11px; color: #334155;">
+            SLA Resp ${pctStr(s.metrics_summary.response_sla)} · Rest ${pctStr(s.metrics_summary.restoration_sla)} · FTFR ${pctStr(s.metrics_summary.first_time_fix)} · PM ${pctStr(s.metrics_summary.pm_original)}
+          </div>
+        </div>
+      `).join('');
+
+      $area.html(`
+        <div class="shd-tech-card">
+          <div style="font-weight: 600; font-size: 13px; margin-bottom: 4px;">Lịch sử Snapshot & Revision (bản cũ luôn được bảo toàn)</div>
+          ${rows}
+        </div>
+      `);
+    }
+
+    function renderDrilldownArea() {
+      const $area = $wrapper.find('.kpi-drilldown-area');
+      if (!drillData) {
+        $area.html('<div class="shd-tech-card" style="text-align: center; color: #64748B; font-size: 12px;">Nhấn nút xem chi tiết trên từng nhóm KPI để drill-down danh sách chứng từ nguồn.</div>');
+        return;
+      }
+      const d = drillData.data || {};
+      const page = drillData.page || {};
+      const items = d.items || [];
+
+      const rowsHtml = items.length ? items.map(it => {
+        if (d.kpi_group === 'FINANCE') {
+          const invTxt = (it.invoices || []).map(i =>
+            `<a href="${deskRouteUrl('Sales Invoice', i.invoice)}">${frappe.utils.escape_html(i.invoice)}</a> (${frappe.utils.escape_html(i.status_label)}: ${frappe.utils.escape_html(i.net_total)} ${frappe.utils.escape_html(i.currency || '')})`
+          ).join('; ') || 'Chưa lập hóa đơn';
+          return `
+            <div style="border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px; margin-top: 6px; font-size: 12px;">
+              <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+                <a href="${deskRouteUrl('SHD Work Order', it.work_order)}" style="font-weight: 700;">${frappe.utils.escape_html(it.work_order)}</a>
+                <span class="badge" style="background: #F1F5F9; color: #334155;">${frappe.utils.escape_html(it.status)}</span>
+              </div>
+              <div style="font-size: 11px; color: #475569; margin-top: 2px;">${frappe.utils.escape_html(it.scope || '')} · Khách: ${frappe.utils.escape_html(it.customer)}</div>
+              <div style="font-size: 11px; color: #334155; margin-top: 2px;">Vật tư: ${frappe.utils.escape_html(it.material_cost)} · Nhân công: ${frappe.utils.escape_html(it.labor_cost)} (Thiếu cost_rate: ${it.missing_labor_valuations})</div>
+              <div style="font-size: 11px; color: #1D4ED8; margin-top: 2px;">Hóa đơn: ${invTxt}</div>
+            </div>
+          `;
+        }
+        if (d.kpi_group === 'PM' && d.bucket === 'OPEN_FINDINGS') {
+          return `
+            <div style="border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px; margin-top: 6px; font-size: 12px;">
+              <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+                <a href="${deskRouteUrl('SHD Finding', it.finding)}" style="font-weight: 700;">${frappe.utils.escape_html(it.finding)}</a>
+                ${findingStatusBadgeHtml(it.status)}
+              </div>
+              <div style="margin-top: 2px;">${frappe.utils.escape_html(it.description || '')}</div>
+              <div style="font-size: 11px; color: #475569; margin-top: 2px;">Máy: ${frappe.utils.escape_html(it.equipment_code || it.equipment)} · Owner: ${frappe.utils.escape_html(it.service_owner)} · Hạn: ${frappe.utils.escape_html(it.due_at_local || '-')}</div>
+            </div>
+          `;
+        }
+        if (d.kpi_group === 'PM') {
+          return `
+            <div style="border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px; margin-top: 6px; font-size: 12px;">
+              <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+                <a href="${deskRouteUrl('SHD PM Occurrence', it.occurrence)}" style="font-weight: 700;">${frappe.utils.escape_html(it.occurrence)}</a>
+                ${pmDueBadgeHtml(it.pm_due_state)}
+              </div>
+              <div style="font-size: 11px; color: #475569; margin-top: 2px;">
+                Máy: ${frappe.utils.escape_html(it.equipment_code || it.equipment)} · Kỳ #${frappe.utils.escape_html(it.period_key)}
+                · Hạn gốc: <strong>${frappe.utils.escape_html(it.due_original || '-')}</strong>
+                ${it.due_adjusted ? ` · Hạn điều chỉnh: <strong>${frappe.utils.escape_html(it.due_adjusted)}</strong>` : ''}
+                · Findings mở: ${it.open_findings_count}
+              </div>
+            </div>
+          `;
+        }
+        if (d.kpi_group === 'FTFR') {
+          return `
+            <div style="border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px; margin-top: 6px; font-size: 12px;">
+              <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+                <a href="${deskRouteUrl('SHD Incident', it.name)}" style="font-weight: 700;">${frappe.utils.escape_html(it.name)}</a>
+                <span class="badge" style="background: #EFF6FF; color: #1D4ED8;">${frappe.utils.escape_html(it.classification)}</span>
+              </div>
+              <div style="margin-top: 2px;">${frappe.utils.escape_html(it.subject || '')}</div>
+              <div style="font-size: 11px; color: #475569; margin-top: 2px;">
+                Khôi phục: ${frappe.utils.escape_html(it.restored_at || '-')} · Kết thúc quan sát: ${frappe.utils.escape_html(it.observation_ends_at || 'Thiếu cửa sổ')}
+                · Lượt Visit: ${it.visit_count} · Callbacks: ${(it.callback_incidents || []).length}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div style="border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px; margin-top: 6px; font-size: 12px;">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+              <a href="${deskRouteUrl('SHD Request', it.name)}" style="font-weight: 700;">${frappe.utils.escape_html(it.name)}</a>
+              <span class="badge" style="background: ${it.classification === 'MET' ? '#DCFCE7' : (it.classification === 'MISSED' ? '#FEE2E2' : '#F1F5F9')}; color: #0F172A;">${frappe.utils.escape_html(it.classification)}</span>
+            </div>
+            <div style="margin-top: 2px;">${frappe.utils.escape_html(it.subject || '')}</div>
+            <div style="font-size: 11px; color: #475569; margin-top: 2px;">
+              Khách: ${frappe.utils.escape_html(it.customer)} · Trạng thái: ${frappe.utils.escape_html(it.status)}
+              · Hạn: ${frappe.utils.escape_html(it.due_at || 'Thiếu deadline')} · Hoàn thành: ${frappe.utils.escape_html(it.completed_at || 'Chưa xong')}
+            </div>
+          </div>
+        `;
+      }).join('') : '<div style="padding: 12px; text-align: center; color: #64748B; font-size: 12px;">Không có chứng từ nào trong nhóm này.</div>';
+
+      $area.html(`
+        <div class="shd-tech-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span style="font-weight: 700; font-size: 13px;">Drill-down nguồn: ${frappe.utils.escape_html(d.kpi_group || '')} / ${frappe.utils.escape_html(d.bucket || 'ALL')} (${d.total_in_bucket || 0} bản ghi)</span>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" class="btn btn-default btn-xs kpi-drill-prev shd-tech-inline-btn" ${!page.offset || page.offset <= 0 ? 'disabled' : ''}>← Trước</button>
+              <button type="button" class="btn btn-default btn-xs kpi-drill-next shd-tech-inline-btn" ${!page.has_more ? 'disabled' : ''}>Sau →</button>
+            </div>
+          </div>
+          ${rowsHtml}
+        </div>
+      `);
+    }
+
+    async function loadDrilldown() {
+      const win = (dashData && dashData.window) || {};
+      const selSnap = (dashData && dashData.selected_snapshot && dashData.selected_snapshot.snapshot) || '';
+      try {
+        const res = await frappe.call({
+          method: 'smart_helpdesk.service_queries.get_kpi_drilldown',
+          type: 'POST',
+          args: {
+            kpi_group: drillState.kpi_group,
+            bucket: drillState.bucket,
+            snapshot_id: selSnap || '',
+            company: filters.company || win.company || '',
+            customer: filters.customer !== '' ? filters.customer : (win.customer || ''),
+            site: filters.site !== '' ? filters.site : (win.site || ''),
+            period_start: filters.period_start || win.period_start_local || '',
+            period_end: filters.period_end || win.period_end_local || '',
+            as_of: filters.as_of || win.as_of_local || '',
+            offset: drillState.offset,
+            limit: drillState.limit
+          }
+        });
+        drillData = res && res.message;
+        renderDrilldownArea();
+      } catch (err) {
+        $wrapper.find('.kpi-drilldown-area').html(`<div class="shd-tech-card" style="background: #FEF2F2; color: #991B1B; font-size: 12px;">${frappe.utils.escape_html(extractServerError(err))}</div>`);
+      }
+    }
+
+    async function loadDashboard() {
+      if (isLoading) return;
+      isLoading = true;
+      try {
+        const res = await frappe.call({
+          method: 'smart_helpdesk.service_queries.get_kpi_dashboard',
+          type: 'POST',
+          args: filters
+        });
+        dashData = (res && res.message && res.message.data) || {};
+        populateFilterSelects(dashData.filter_options, dashData.window);
+        renderMetaBanner();
+        renderKpiCards();
+        renderFinanceArea();
+        renderRevisionsArea();
+        await loadDrilldown();
+      } catch (err) {
+        $wrapper.find('.kpi-cards-area').html(`<div class="shd-tech-card" style="background: #FEF2F2; color: #991B1B; font-size: 12px;">${frappe.utils.escape_html(extractServerError(err))}</div>`);
+      } finally {
+        isLoading = false;
+      }
+    }
+
+    $wrapper.on('change', '.kpi-filter-company, .kpi-filter-customer, .kpi-filter-site', function() {
+      filters.snapshot_id = '';
+      filters.company = $wrapper.find('.kpi-filter-company').val();
+      filters.customer = $wrapper.find('.kpi-filter-customer').val();
+      filters.site = $wrapper.find('.kpi-filter-site').val();
+      loadDashboard();
+    });
+
+    $wrapper.on('change', '.kpi-select-snapshot', function() {
+      filters.snapshot_id = $(this).val();
+      loadDashboard();
+    });
+
+    $wrapper.on('click', '.kpi-jump-snap', function(e) {
+      e.preventDefault();
+      filters.snapshot_id = $(this).attr('data-snap') || '';
+      loadDashboard();
+    });
+
+    $wrapper.on('click', '.kpi-btn-refresh', () => {
+      filters.period_start = $wrapper.find('.kpi-filter-start').val().trim();
+      filters.period_end = $wrapper.find('.kpi-filter-end').val().trim();
+      loadDashboard();
+    });
+
+    $wrapper.on('click', '.kpi-btn-snapshot', async function() {
+      if (isSubmitting) return;
+      const win = (dashData && dashData.window) || {};
+      const co = $wrapper.find('.kpi-filter-company').val() || win.company;
+      const cu = $wrapper.find('.kpi-filter-customer').val() || null;
+      const si = $wrapper.find('.kpi-filter-site').val() || null;
+      const ps = ($wrapper.find('.kpi-filter-start').val() || win.period_start_local || '').trim();
+      const pe = ($wrapper.find('.kpi-filter-end').val() || win.period_end_local || '').trim();
+      if (!co || !ps || !pe) {
+        frappe.msgprint('Vui lòng chọn Company và kỳ period_start / period_end.');
+        return;
+      }
+      isSubmitting = true;
+      const $btn = $(this);
+      $btn.prop('disabled', true).text('Đang tạo Snapshot...');
+      try {
+        const res = await executeCommand('snapshot_kpis', {
+          company: co,
+          customer: cu,
+          site: si,
+          period_start: ps,
+          period_end: pe,
+          auto_revision: true
+        }, `b06-snap-${crypto.randomUUID()}`, 'Đang tạo KPI Snapshot...');
+        const created = res && res.message;
+        frappe.show_alert({ message: `Đã tạo Snapshot ${created && created.name ? created.name : ''}`, indicator: 'green' });
+        filters.snapshot_id = (created && created.name) || '';
+        await loadDashboard();
+        if (typeof refreshParent === 'function') refreshParent();
+      } catch (err) {
+        frappe.msgprint({ title: 'Không thể tạo Snapshot', indicator: 'red', message: frappe.utils.escape_html(extractServerError(err)) });
+      } finally {
+        isSubmitting = false;
+        $btn.prop('disabled', false).text('Tạo Snapshot mới (auto_revision)');
+      }
+    });
+
+    $wrapper.on('click', '.kpi-btn-drill', function() {
+      drillState.kpi_group = $(this).attr('data-group');
+      drillState.bucket = $(this).attr('data-bucket') || 'ALL';
+      drillState.offset = 0;
+      loadDrilldown();
+    });
+    $wrapper.on('click', '.kpi-drill-prev', () => { drillState.offset = Math.max(0, drillState.offset - drillState.limit); loadDrilldown(); });
+    $wrapper.on('click', '.kpi-drill-next', () => { drillState.offset += drillState.limit; loadDrilldown(); });
+
+    dialog.show();
+    loadDashboard();
+  }
+
   window.shd_operations = {
     openCommand,
     openMaster,
@@ -3284,7 +3883,8 @@
     openDispatchSchedule,
     openTechnicianWorkspace,
     openEquipmentProfile,
-    openPmWorkspace
+    openPmWorkspace,
+    openKpiDashboard
   };
 
   const names = ['Site','Access Grant','Contact Authority','Equipment','Agreement','Entitlement','Request','Incident','Work Source',
@@ -3320,6 +3920,9 @@
             doctype === 'SHD Equipment' ? frm.doc.name : frm.doc.equipment || null
           ));
         }
+        if (['SHD KPI Snapshot', 'SHD Request', 'SHD PM Occurrence', 'SHD Work Order', 'SHD Charge'].includes(doctype)) {
+          frm.add_custom_button('Dashboard KPI', () => openKpiDashboard(() => frm.reload_doc(), doctype === 'SHD KPI Snapshot' ? frm.doc.name : null));
+        }
       }
     });
     frappe.listview_settings[doctype] = {
@@ -3343,6 +3946,9 @@
         }
         if (['SHD PM Occurrence', 'SHD PM Plan', 'SHD Finding', 'SHD Equipment'].includes(doctype)) {
           list.page.add_inner_button('Bảo trì định kỳ & Finding', () => openPmWorkspace(() => list.refresh()));
+        }
+        if (['SHD KPI Snapshot', 'SHD Request', 'SHD PM Occurrence', 'SHD Charge'].includes(doctype)) {
+          list.page.add_inner_button('Dashboard KPI', () => openKpiDashboard(() => list.refresh()));
         }
       }
     };

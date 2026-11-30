@@ -87,8 +87,8 @@ def _setup_b03_fixtures():
             "available_until": future + timedelta(days=30),
         })
 
-    site_a = frappe.db.get_value("SHD Site", {"customer": CUSTOMER_A})
-    site_b = frappe.db.get_value("SHD Site", {"customer": CUSTOMER_B})
+    site_a = frappe.db.get_value("SHD Site", {"customer": CUSTOMER_A, "title": "ACC Factory A"}) or frappe.db.get_value("SHD Site", {"customer": CUSTOMER_A})
+    site_b = frappe.db.get_value("SHD Site", {"customer": CUSTOMER_B, "title": "ACC Factory B"}) or frappe.db.get_value("SHD Site", {"customer": CUSTOMER_B})
     eq_a = frappe.db.get_value("SHD Equipment", {"site": site_a, "equipment_code": "ACC-EQ-001"}) or frappe.db.get_value("SHD Equipment", {"site": site_a})
     eq_b = frappe.db.get_value("SHD Equipment", {"site": site_b})
     if not eq_b:
