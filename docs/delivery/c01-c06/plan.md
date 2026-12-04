@@ -2,7 +2,11 @@
 
 Status: Active | Scope: C01–C06 | Updated: 2026-11-30
 
-Phiên bản 1.0, baseline thiết kế triển khai theo [14 quyết định đã chọn](../../decisions/c01-c06.md).
+Phiên bản 1.0 với guard C-D15 bổ sung02/12, theo [sổ quyết định đã chọn](../../decisions/c01-c06.md).
+
+Phạm vi kiểm thử02/12 được người dùng điều chỉnh: không chạy R04/M19 về mạng
+chập chờn/mất phản hồi sau commit qua browser. Giữ NOT RUN ngoài phạm vi đợt
+hiện tại, không tính PASS hoặc blocker; giữ nguyên code/idempotency/native tests.
 Người dùng ủy quyền agent lựa chọn; không còn vòng hỏi chốt từng điểm. Không
 coi lựa chọn thiết kế là trạng thái code đã hoàn thành hoặc nhóm đã tích hợp.
 
@@ -46,6 +50,19 @@ Runtime model/portal/lịch/KPI/scheduler do chủ module khác giữ; C cung c�
 và ca kiểm cần thiết. Không sửa lõi Frappe/ERPNext.
 
 ## 2. Hiện trạng và bằng chứng
+
+B02 đóng nguồn PO: áp dụng C-D17, quyền manager SHD hẹp thay native PO write và
+Data prefill thay Link riêng trong dialog đóng nguồn. Native verify manager tối
+thiểu đạt5/5 tại purchase-supply-permission-001 ngày03/12; Muse resume đã đạt B02
+browser và MC06 giao dịch Fulfilled rev11. C-BR-004 được sửa read model theo C-D18;
+Codex tự kiểm chỉ đọc API/browser với6pure tests, 7ảnh và business SHA/counts
+không đổi, run browser-procurement-summary-001. Không replay receive/return.
+
+B01 nhận/trả hàng mua: áp dụng [C-D16](../../decisions/c01-c06.md#c-d16--thủ-kho-nhậntrả-hàng-mua-không-cần-quyền-kế-toán),
+adapter native có giới hạn, không thêm Accounts User cho keeper. Native regression
+`2026-12-02-receipt-permission-004` đạt4/4 trên verify; Muse002 đã kiểm browser.
+Hai fixture procurement mới prep006/prep007 được chuẩn bị cho MC03/MC05 và MC06;
+ca Muse001 và ca học cũ chỉ đọc. Task/ID hiện hành tại [phiếu Muse](muse.md).
 
 Xem [tracker](../README.md), [nguồn khảo sát](sources.md) và
 [quy ước evidence](../../evidence/README.md). Baseline nghiên cứu là
@@ -259,6 +276,16 @@ KPI doanh thu vẫn lấy **net_total submitted** theo reporting hiện tại; p
 chỉ thay công nợ, không tăng revenue lần nữa. Snapshot cũ giữ nguyên; thay đổi
 submit/cancel được phản ánh ở revision mới do B06 đối chiếu [P10/F05/F06].
 
+### 7.1 Guard dependency khi hủy invoice
+
+R05/C-BR-001 bổ sung theo C-D15 ngày02/12/2026: `cancel_service_invoice` khóa
+invoice và đọc/khóa linked Payment Entry Reference/Journal Entry Account với
+parent docstatus<2. Có dependency thì trả `PAYMENT_DEPENDENCY` trước native cancel,
+không unlink hoặc reopen charge, độc lập Accounts Settings. Không dependency mới
+cho native reversal; bảo toàn scope/role, signature và receipt replay. Kiểm native
+PE submitted/draft, JE, unlink bật/tắt và unpaid cancellation/replay trên verify;
+browser retest riêng với invoice/PE mới. Evidence và trạng thái xem tracker.
+
 ## 8. Thiết kế C05/C06 và quyền
 
 ### 8.1 Màn hình C05
@@ -353,5 +380,42 @@ các cấp bằng chứng khác nhau; không thay thế lẫn nhau. C01–C06 ho
 - Các vai trò dùng được trên UI, negative tests native/file/export đạt;
   migration/retry/concurrency đạt và nhóm khác làm lại được từ tài liệu.
 
+## 11. UX ghi nhận từ thực hành có hướng dẫn
+
+Ngày 01/12/2026, người dùng thực hành ca mới từ Request đến Visit/Material Use
+và nhận xét giao diện chưa hoàn thiện, thao tác cồng kềnh. Đây là quan sát UAT,
+không phải một suite browser mới đã PASS. Tiến độ/ưu tiên giữ tại delivery tracker.
+
+| Quan sát thực tế | Hướng cải thiện |
+|---|---|
+| Phải tìm hoặc sao chép mã WO, Visit, Reservation giữa nhiều hồ sơ. | Trang chi tiết ca tổng hợp ngữ cảnh; tự truyền IDs vào thao tác và mở chứng từ liên quan. Hiện mã nghiệp vụ/tên dễ đọc. |
+| Menu command dài, có thao tác không phù hợp với bước hiện tại; picker KTV liệt kê mọi User. | Hành động theo trạng thái và vai trò; picker lọc hồ sơ KTV đủ scope/skill, server vẫn kiểm lại. |
+| Nhu cầu, bằng chứng và metadata lộ JSON; bằng chứng finish_visit phải nhập JSON thủ công. | Form/bảng/upload hoặc ghi chú cho người dùng; chuyển cấu trúc ở adapter, giữ raw JSON ở phần kỹ thuật. |
+| Ngày kết thúc bị chọn sang năm2027 nhưng lỗi đầu tiên là scope chung chung. | Kiểm ngày/hạn giữ/khả dụng ngay trong form; thông báo có hướng xử lý và không lộ hồ sơ ngoài quyền. Lỗi scope KTV của fixture đã sửa riêng, không coi là bug permission engine. |
+| Estimate có currency=VND, amount=120 nhưng form hiện ký hiệu rupee. | Sửa binding định dạng tiền theo currency, kiểm giá trị và hiển thị cùng nhau. Không đổi số tiền/currency đã duyệt để sửa ký hiệu. |
+
+Lát đề xuất UX01: một trang chi tiết ca trong Desk hiện tại, mở theo WO, nhóm
+tiếp nhận/chuẩn bị/thực hiện/nghiệm thu/tài chính, có hành động kế tiếp và nguồn
+native. Ưu tiên lát sửa chữa có vật tư sẵn trước; mua hàng là nhánh mở rộng sau.
+Không dựng frontend độc lập hoặc thay lõi ERPNext chỉ để cải thiện thao tác.
+
+Tiêu chí của lát mới: người dùng không phải nhập IDs/hash/JSON; thao tác hiện
+đúng vai trò/trạng thái, kết quả và lỗi rõ; nội dung duyệt và nguồn charge/native
+giữ nguyên; retry vẫn cùng ý định. Mỗi command kiểm quyền/transaction như hiện tại,
+không tự duyệt hoặc tự nghiệm thu. Form kết thúc lượt có thể gom nhập giờ/kết quả,
+nhưng phải xác nhận thời gian thực và kiểm thời lượng, không tự tính phí từ giờ máy.
+Đổi tài khoản trong bài học là do một người mô phỏng nhiều vai; sản phẩm thật
+cần hàng việc riêng theo vai trò thay cho luân phiên đăng nhập cùng một phiên.
+
 Nếu phát hiện blocker mới, cập nhật quyết định/test và phạm vi trước khi gọi Done;
 không giữ nhãn hoàn tất cho một task còn thiếu tiêu chí bắt buộc.
+
+## 12. Guard đọc tri thức và điều hướng — C-D19
+
+C06/C05 dùng publication guard chung cho native list/form/file, thống nhất cửa
+sổ hiệu lực [from, until) với catalog. Quyền history chỉ Reviewer/Service Manager
+và vẫn kiểm scope/WO nguồn; không thay command operate/publish/revoke. Catalog
+dùng route shd-knowledge-catalog; triển khai trên site hiện có bằng reload riêng
+hai Page và sync shortcut/sidebar Smart Helpdesk, không whole-site migrate.
+Đối chiếu read-only snapshot bảo vệ ca đã xong. Trạng thái kiểm thực ở tracker;
+không suy phần MC15–MC18 còn thiếu đã hoàn tất từ việc sửa hai bug này.

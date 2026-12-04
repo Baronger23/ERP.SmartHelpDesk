@@ -316,7 +316,7 @@ def restore(work_order_id, criteria, measurements, occurred_at):
         frappe.throw("Restoration cannot precede visit completion")
     if wo.estimate:
         from smart_helpdesk.commercial import valid_approval
-        valid_approval(wo)
+        valid_approval(wo, operational=True)
     change(wo, "WorkOrderRestored", {"restored_at": at, "status": "Technically complete",
         "restoration_evidence": {"criteria": criteria, "measurements": data(measurements)}}, at)
     source = read("SHD Work Source", wo.source)

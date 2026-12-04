@@ -1,0 +1,58 @@
+{
+  "run": "2026-12-02-muse-c-remaining-002",
+  "started_at": "2026-12-02T17:19:31.743+07:00",
+  "actor": "inv-keeper-85e11808@example.invalid",
+  "role": "AIS Warehouse Keeper + Stock User",
+  "fixture": "prep006 (key 85e11808)",
+  "browser": {
+    "mode": "headless",
+    "playwright": "1.63.0",
+    "chromium": "156.0.8078.4",
+    "executable": "C:\\Users\\Administrator\\AppData\\Local\\ms-playwright\\chromium-1248\\chrome-win64\\chrome.exe",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "steps": [
+    {
+      "id": "01-keeper-landing",
+      "route": "/login -> /desk",
+      "url": "http://shd-test.final.localhost:8000/desk",
+      "screenshot": "screenshots/probe/probe-keeper-landing.png",
+      "shows": "Safe landing after keeper login (Desk).",
+      "observed": "url=http://shd-test.final.localhost:8000/desk title=Desktop"
+    },
+    {
+      "id": "02-demand",
+      "route": "/desk/shd-demand/gmq1o300od",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-demand/gmq1o300od",
+      "screenshot": "screenshots/probe/probe-demand-gmq1o300od.png",
+      "shows": "Demand gmq1o300od page.",
+      "observed": "Smart Helpdesk Smart Helpdesk Search Ctrl+K Notification Home M01 · Khách hàng & hợp đồng M02 · Tiếp nhận & SLA M03 · Điều phối & tác nghiệp M04 · Thiết bị & bảo trì M05 · Kho & vật tư M06 · Mua hàng M07 · Chi phí & hóa đơn M08 · Báo cáo & KPI M09 · Tri thức kỹ thuật M10 · Quản trị & kiểm soát Vật tư & giữ chỗ Nhu cầu & mua hàng Qi QA inventory keeper inv-keeper-85e11808@example.invalid Smart Helpdesk SHD Demand gmq1o300od Ordered Thao tác nghiệp vụ Company SHD Acceptance company Customer ACC Customer A customer Site gmch1ut3r6 site Status Ordered status Revision 5 revision Details { \"allocation_initialized\": true, \"approval_reason\": \"Synthetic prerequisite: independent approval of 4 missing units\", \"approved_by\": \"inv-manager-85e11808@example.invalid\", \"approved_hash\": \"3ead211cf903a18bc094cf93c8e40d5f438f116535332ffd95554e9b0e533f8d\", \"net_quantity\": \"4.0\", \"purchase_binding_hash\": \"3ead211cf903a18bc094cf93c8e40d5f438f116535332ffd95554e9b0e533f8d\" } details Work Order gmnc6lq6fs work_order Item ACC-PART item Warehouse Inv 85e11808 Stores - SAC warehouse Quantity 5 quantity Needed At 2026-12-07 needed_at Material Request MAT-MR-2026-00007 material_request Purchase Order PUR-ORD-20",
+      "checks": {
+        "ordered": true,
+        "revision5": true,
+        "qty5": true,
+        "po": true
+      }
+    },
+    {
+      "id": "03-po",
+      "route": "/app/purchase-order/PUR-ORD-2026-00006",
+      "url": "http://shd-test.final.localhost:8000/desk/purchase-order/PUR-ORD-2026-00006",
+      "screenshot": "screenshots/probe/probe-po-00006.png",
+      "shows": "Purchase Order PUR-ORD-2026-00006 form.",
+      "observed": "Buying ERPNext Search Ctrl+K Notification Home Dashboard Material Request Request for Quotation Supplier Quotation Purchase Order Setup Reports Settings Qi QA inventory keeper inv-keeper-85e11808@example.invalid Buying Purchase Order ACC Supplier To Receive and Bill Update Items Create Details Terms More Info Connections Custom Shd Demand gmq1o300od custom_shd_demand Supplier ACC Supplier supplier Date 2026-12-02 transaction_date Required By 2026-12-07 schedule_date Company SHD Acceptance company Is Subcontracted is_subcontracted Currency and Price List Currency INR currency Exchange Rate 281.160000000 1 INR = [?] VND conversion_rate Price List SHD Buying VND buying_price_list items Items No. Item Code Required By Quantity UOM Rate (INR) Amount (INR) Target Warehouse 1 ACC-PART 2026-12-07 4 Nos ₹ 100.00 ₹ 400.00 Inv 85e11808 Stores - SAC Download Total Quantity 4 total_qty Total (Company Currency) (VND) VND 112,464 base_total Total (INR) ₹ 400 total Totals (INR) Grand Total (INR) ₹ 400 grand_total In Words INR Four Hundred only. in_words Disable Rounded Total disable_rounded_total Rounding Adjustment (INR) ₹ 0 rounding_adjustment Rounded Total (INR) ₹ 400 rounded_total Totals (Comp",
+      "checks": {
+        "submitted": false,
+        "qty4": true,
+        "rate100": true,
+        "po": true
+      }
+    }
+  ],
+  "errors": [],
+  "finished_at": "2026-12-02T17:19:46.706+07:00",
+  "status": "PASS"
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "id": "C-BR-001",
+    "priority": "P1",
+    "case_id": "R05",
+    "classification": "Contract/acceptance violation: invoice cancellation with payment dependency",
+    "scope": "C04/C05 cancel_service_invoice on site with unlink_payment_on_cancellation_of_invoice=1",
+    "reproduction": [
+      "Create isolated accepted WO and service invoice120 through approved charge workflow.",
+      "Submit invoice and submit Payment Entry50 linked to it (fixture setup).",
+      "As service manager open invoice, Thao tác dịch vụ -> Duyệt hủy hóa đơn dịch vụ.",
+      "Provide reason and submit while payment dependency remains."
+    ],
+    "expected": "Cancellation refused; invoice remains submitted, Payment Entry reference intact",
+    "actual": "Invoice Cancelled (docstatus2); payment remains submitted50 but references removed; charge Reconciled, sales_invoice null. Native unlink setting=1; custom cancel lacks explicit dependency check.",
+    "evidence": [
+      "screenshots/R05-01-partly-paid-before.jpg",
+      "screenshots/R05-02-cancel-form.jpg",
+      "screenshots/R05-03-unexpected-cancel.jpg",
+      "before.json",
+      "after-r02-r05.json",
+      "cancel-policy-diagnostic.json"
+    ],
+    "code": "apps/smart_helpdesk/smart_helpdesk/commercial.py:cancel_service_invoice",
+    "recommended_fix": "Enforce an explicit server-side payment/dependency precheck before doc.cancel, independent of native unlink setting; add native regression on disposable site and retest browser using a fresh paid fixture. Do not change shared Accounts Settings to force PASS.",
+    "status": "OPEN; no code/config fix in this test run"
+  },
+  {
+    "id": "C-BR-OBS-002",
+    "priority": "P3",
+    "classification": "Synthetic fixture/native Customer picker permission warning",
+    "case_id": "R03",
+    "actual": "Reader B link selector emitted Insufficient Permission for Customer; command still returned results[] total0 and direct lesson URL denied.",
+    "status": "Observation only; not a source-scope leak or proof of minimum production permissions",
+    "evidence": [
+      "screenshots/R03-17-reader-b-empty.jpg"
+    ]
+  }
+]

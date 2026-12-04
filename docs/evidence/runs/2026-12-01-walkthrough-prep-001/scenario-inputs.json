@@ -1,0 +1,41 @@
+{
+  "site": "h1dti7sem7",
+  "created_at_site_time": "2026-12-01 20:08:32.539090",
+  "valid_until": "2026-12-08 20:08:32.539090",
+  "fixture_key": "c9dc1b",
+  "company": "SHD Acceptance",
+  "customer": "ACC Customer A",
+  "equipment": "h1fnh42o6l",
+  "equipment_code": "LEARN-P01-C9DC1B",
+  "warehouse": "Learn c9dc1b Stores - SAC",
+  "item": "ACC-PART",
+  "opening_stock_entry": "MAT-STE-2026-00023",
+  "agreement": "h1kjqb5r30",
+  "policy": {
+    "anchor": "received_at",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "calendar": "24x7",
+    "response_minutes": 30,
+    "restoration_minutes": 240,
+    "pause_policy": "No pause",
+    "callback_window_hours": 24
+  },
+  "users": {
+    "dispatcher": "learn-dispatcher-c9dc1b@example.invalid",
+    "technician": "learn-technician-c9dc1b@example.invalid",
+    "keeper": "learn-keeper-c9dc1b@example.invalid",
+    "purchasing": "learn-purchasing-c9dc1b@example.invalid",
+    "accounting": "learn-accounting-c9dc1b@example.invalid",
+    "manager": "learn-manager-c9dc1b@example.invalid",
+    "customer": "learn-customer-c9dc1b@example.invalid"
+  },
+  "password_file": "/home/shd/.shd-walkthrough-c9dc1b-password",
+  "subject": "Học kiểm thử c9dc1b: Máy bơm P-01 rung bất thường",
+  "stage": "Masters ready; learner has not created a Request",
+  "limits": [
+    "Synthetic customer has training Desk access only; production portal not verified.",
+    "Do not call this setup a repair workflow PASS. No Request/WO/charge/invoice created.",
+    "Training dispatcher also has native Sales User for Customer/Company selection; this is not a minimum-role certification."
+  ],
+  "frappe_site": "shd-test.final.localhost"
+}

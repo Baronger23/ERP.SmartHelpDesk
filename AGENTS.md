@@ -27,11 +27,12 @@
 - Keep one maintained source per topic. Update the canonical document in place;
   do not create another dated plan/report to restate current state. Old reports
   and redirect pages are historical references, not implementation instructions.
-- For browser regression, follow [testing delegation](docs/governance/testing.md).
-  Prepare a batched Muse handoff with concrete fixtures, expected results and
-  artifacts; prefer reading its report over repeating every UI click. The user
-  confirmed Muse can use SSH and the host browser, but verify the actual execution
-  connection before dispatch. A prepared packet or metadata ledger is not execution.
+- For browser regression, follow [browser testing](docs/governance/testing.md).
+  Codex directly executes browser tests by default; use Muse only when the user
+  requests it. Verify the actual browser/site connection before writing. Capture
+  every test step with a screenshot and a plain-language business explanation,
+  expected/actual results and source IDs for a later illustrated flow report.
+  Preserve historical reports; do not replay completed cases to obtain missing images.
 - When behavior changes, update its decision/contract, plan, acceptance mapping
   and delivery status in the same change as applicable. Record actual runs using
   the [evidence convention](docs/evidence/README.md). Never invent PASS evidence.

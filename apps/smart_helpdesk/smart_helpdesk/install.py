@@ -101,10 +101,15 @@ def sync_delivery_shortcuts():
     import json
     workspace = frappe.get_doc("Workspace", "Smart Helpdesk")
     content = json.loads(workspace.content or "[]")
-    existing = {row.link_to for row in workspace.shortcuts if row.type == "Page"}
     changed = False
+    # Avoid the native SHD Knowledge list route while preserving workspace layout.
+    for row in workspace.shortcuts:
+        if row.type == "Page" and row.link_to == "shd-knowledge":
+            row.link_to = "shd-knowledge-catalog"
+            changed = True
+    existing = {row.link_to for row in workspace.shortcuts if row.type == "Page"}
     for label, route in (("Vật tư & giữ chỗ", "shd-materials"), ("Nhu cầu & mua hàng", "shd-purchasing"),
-                         ("Đối soát & công nợ", "shd-finance"), ("Catalog tri thức", "shd-knowledge")):
+                         ("Đối soát & công nợ", "shd-finance"), ("Catalog tri thức", "shd-knowledge-catalog")):
         if route in existing:
             continue
         workspace.append("shortcuts", {"label": label, "type": "Page", "link_to": route, "color": "Blue"})
@@ -113,3 +118,13 @@ def sync_delivery_shortcuts():
     if changed:
         workspace.content = json.dumps(content, ensure_ascii=False)
         workspace.save(ignore_permissions=True)
+    # Frappe 16 stores the Desk navigation separately from workspace shortcuts.
+    if frappe.db.exists("Workspace Sidebar", "Smart Helpdesk"):
+        sidebar = frappe.get_doc("Workspace Sidebar", "Smart Helpdesk")
+        sidebar_changed = False
+        for row in sidebar.items:
+            if row.link_type == "Page" and row.link_to == "shd-knowledge":
+                row.link_to = "shd-knowledge-catalog"
+                sidebar_changed = True
+        if sidebar_changed:
+            sidebar.save(ignore_permissions=True)

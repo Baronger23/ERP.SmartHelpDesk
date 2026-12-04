@@ -1,0 +1,59 @@
+- generic: Smart Helpdesk
+- generic: Smart Helpdesk
+- button:
+- generic: Search
+- generic: Ctrl+K
+- generic: Notification
+- link "Home":
+  - /url: /desk/smart-helpdesk
+  - generic: Home
+- link "M01 · Khách hàng & hợp đồng":
+  - /url: /desk/shd-agreement
+  - generic: M01 · Khách hàng & hợp đồng
+- link "M02 · Tiếp nhận & SLA":
+  - /url: /desk/shd-request
+  - generic: M02 · Tiếp nhận & SLA
+- link "M03 · Điều phối & tác nghiệp":
+  - /url: /desk/shd-work-order
+  - generic: M03 · Điều phối & tác nghiệp
+- link "M04 · Thiết bị & bảo trì":
+  - /url: /desk/shd-pm-occurrence
+  - generic: M04 · Thiết bị & bảo trì
+- link "M05 · Kho & vật tư":
+  - /url: /desk/shd-reservation
+  - generic: M05 · Kho & vật tư
+- link "M06 · Mua hàng":
+  - /url: /desk/shd-demand
+  - generic: M06 · Mua hàng
+- link "M07 · Chi phí & hóa đơn":
+  - /url: /desk/shd-charge
+  - generic: M07 · Chi phí & hóa đơn
+- link "M08 · Báo cáo & KPI":
+  - /url: /desk/shd-kpi-snapshot
+  - generic: M08 · Báo cáo & KPI
+- link "M09 · Tri thức kỹ thuật":
+  - /url: /desk/shd-knowledge
+  - generic: M09 · Tri thức kỹ thuật
+- link "M10 · Quản trị & kiểm soát":
+  - /url: /desk/shd-access-grant
+  - generic: M10 · Quản trị & kiểm soát
+- link "Vật tư & giữ chỗ":
+  - /url: /desk/shd-materials
+  - generic: Vật tư & giữ chỗ
+- link "Catalog tri thức":
+  - /url: /desk/shd-knowledge
+  - generic: Catalog tri thức
+- paragraph
+- generic "User Menu":
+  - generic "tech_a":
+    - generic "tech_a": t
+- banner
+- contentinfo
+- dialog [active]:
+  - heading "Not permitted" [level=4]
+  - button:
+  - text: Not allowed via controller permission check
+  - separator
+  - text: You need the 'read' permission on
+  - strong: SHD Knowledge
+  - text: ll6jg3ot85 to perform this action.

@@ -1,0 +1,62 @@
+{
+  "site": "shd-test.final.localhost",
+  "prepared_at": "2026-12-01T18:05:54.672701+00:00",
+  "key": "d897b842",
+  "users": {
+    "checker": "followup-checker-d897b842@example.invalid",
+    "tech": "followup-tech-d897b842@example.invalid",
+    "customer": "followup-customer-d897b842@example.invalid"
+  },
+  "roles": {
+    "checker": [
+      "AIS Service Manager",
+      "Purchase Manager",
+      "Stock Manager",
+      "Accounts User"
+    ],
+    "tech": [
+      "AIS Field Technician",
+      "Stock User"
+    ],
+    "customer": [
+      "AIS Customer Portal"
+    ]
+  },
+  "original_reader_a": null,
+  "password_file": "/home/shd/.shd-followups-d897b842-password",
+  "scopes": {
+    "A": {
+      "company": "SHD Acceptance",
+      "customer": "ACC Customer A",
+      "site": "v8ch82o45p"
+    },
+    "B": {
+      "company": "SHD Acceptance",
+      "customer": "ACC Customer B",
+      "site": "v8ci5t30d9"
+    }
+  },
+  "model": "QA-FOLLOWUP-D897B842",
+  "past": "2026-12-01 21:05:52.237206",
+  "future": "2026-12-05 01:05:52.237206",
+  "warehouse": "Followup d897b842 Stores - SAC",
+  "R02": {},
+  "R03": {
+    "accepted_work_order": "v8iuph1aso",
+    "unaccepted_work_order": null,
+    "title": "Synthetic QA lesson d897b842",
+    "source_reference": "synthetic:followup:d897b842"
+  },
+  "R05": {
+    "work_order": "v8iuph1aso",
+    "invoice": "ACC-SINV-2026-00007",
+    "payment": "ACC-PAY-2026-00007",
+    "charge": "v8n2t8dknm",
+    "total": 120,
+    "outstanding": 70
+  },
+  "limitations": [
+    "Repair/SI submit/payment seeded through API/native setup; customer decisions use configured customer authority via API, not browser/portal acceptance.",
+    "Only isolated synthetic sites/users added; shared users/passwords and old completed cases unchanged."
+  ]
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "test_id": "C-BR-006",
+    "status": "PASS",
+    "expected": "Consumer current Published only; history requires role and scope; file follows source access.",
+    "actual": "Browser steps1–8,16–22; native18/18; unit8/8.",
+    "artifacts": [
+      "steps.json",
+      "native-publication-check.json",
+      "unit-publication.txt"
+    ]
+  },
+  {
+    "test_id": "C-BR-005",
+    "status": "PASS",
+    "expected": "Sidebar and Desk search open real catalog; model/query filters work.",
+    "actual": "Browser steps9–15: canonical route, ACC-R1 single SOP, empty query result then restoration.",
+    "artifacts": [
+      "steps.json",
+      "screens.html"
+    ]
+  },
+  {
+    "test_id": "PRESERVE-COMPLETED-CASES",
+    "status": "PASS",
+    "expected": "No business transactions or grant changes.",
+    "actual": "Business SHA/counts and Knowledge/role/grant/file fingerprint unchanged; MC06 good4/rejected-net0/allocated5/short0.",
+    "artifacts": [
+      "native-before.json",
+      "native-after.json",
+      "fixture-before.json",
+      "fixture-after.json"
+    ]
+  }
+]

@@ -234,6 +234,20 @@ def get_material_readiness_v2(work_order_id=None, needed_at=None, **unexpected):
                      "ready": all(Decimal(r["shortage_qty"]) == 0 for r in items), "items": items, "locations": location_rows}}
 
 
+def _received_totals(receipts, rows):
+    """ERPNext rejected-only returns put the negative quantity in qty, not rejected_qty."""
+    returns = {receipt.name for receipt in receipts if receipt.is_return}
+    accepted, rejected = Decimal(0), Decimal(0)
+    for row in rows:
+        qty = Decimal(str(row.qty or 0))
+        if row.parent in returns and row.return_qty_from_rejected_warehouse:
+            rejected += qty
+        else:
+            accepted += qty
+            rejected += Decimal(str(row.rejected_qty or 0))
+    return accepted, rejected
+
+
 @frappe.whitelist(methods=["POST"])
 def get_supply_status(work_order_id=None, **unexpected):
     read_arguments("smart_helpdesk.supply_queries.get_supply_status", unexpected, {"work_order_id"})
@@ -250,9 +264,12 @@ def get_supply_status(work_order_id=None, **unexpected):
         orders = frappe.get_all("Purchase Order", filters={"custom_shd_demand": doc.name, "docstatus": 1}, pluck="name")
         ordered = sum((Decimal(str(r.qty)) for r in frappe.get_all("Purchase Order Item",
             filters={"parent": ["in", orders], "item_code": doc.item}, fields=["qty"])) , Decimal(0)) if orders else Decimal(0)
-        receipts = frappe.get_all("Purchase Receipt", filters={"custom_shd_demand": doc.name, "docstatus": 1}, pluck="name")
+        receipt_records = frappe.get_all("Purchase Receipt",
+            filters={"custom_shd_demand": doc.name, "docstatus": 1}, fields=["name", "is_return"])
+        receipts = [receipt.name for receipt in receipt_records]
         rows = frappe.get_all("Purchase Receipt Item", filters={"parent": ["in", receipts], "item_code": doc.item},
-                              fields=["qty", "rejected_qty"]) if receipts else []
+                              fields=["parent", "qty", "rejected_qty", "return_qty_from_rejected_warehouse"]) if receipts else []
+        accepted, rejected = _received_totals(receipt_records, rows)
         allocated = allocated_quantity(doc)
         documents = []
         for decision in frappe.get_list("SHD Demand Supply", filters={"demand": doc.name},
@@ -267,8 +284,8 @@ def get_supply_status(work_order_id=None, **unexpected):
         demands.append({"source": _source(doc, zone), "status": doc.status, "item": doc.item,
             "warehouse": doc.warehouse, "uom": frappe.db.get_value("Item", doc.item, "stock_uom"),
             "requested_qty": _decimal(doc.quantity), "ordered_qty": _decimal(ordered),
-            "accepted_qty": _decimal(sum((Decimal(str(r.qty)) for r in rows), Decimal(0))),
-            "rejected_qty": _decimal(sum((Decimal(str(r.rejected_qty or 0)) for r in rows), Decimal(0))),
+            "accepted_qty": _decimal(accepted),
+            "rejected_qty": _decimal(rejected),
             "usable_allocated_qty": _decimal(allocated) if allocated is not None else None,
             "remaining_to_fulfil_qty": _decimal(max(Decimal(0), Decimal(str(doc.quantity)) - allocated)) if allocated is not None else None,
             "eta": str(doc.eta) if doc.eta else None, "documents": documents})

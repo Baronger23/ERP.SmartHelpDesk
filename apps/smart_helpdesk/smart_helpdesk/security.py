@@ -5,6 +5,21 @@ from frappe.utils import get_datetime, now_datetime
 from smart_helpdesk.schema import INTERNAL, SCHEMAS, SENSITIVE
 
 
+KNOWLEDGE_HISTORY_ROLES = {"AIS Knowledge Reviewer", "AIS Service Manager"}
+
+
+def _knowledge_read_allowed(doc, user_roles):
+    """Publication is a read boundary, including native forms and attachments."""
+    if user_roles & KNOWLEDGE_HISTORY_ROLES:
+        return True  # Scope and source-WO checks still apply in permits/query_conditions.
+    if doc.get("status") != "Published" or not doc.get("effective_from") or not doc.get("effective_until"):
+        return False
+    try:
+        return get_datetime(doc.effective_from) <= now_datetime() < get_datetime(doc.effective_until)
+    except (TypeError, ValueError):
+        return False
+
+
 def roles(user=None):
     return set(frappe.get_roles(user or frappe.session.user))
 
@@ -36,6 +51,8 @@ def permits(doc, action="read", user=None):
     if user == "Guest":
         return False
     user_roles = roles(user)
+    if doc.doctype == "SHD Knowledge" and action == "read" and not _knowledge_read_allowed(doc, user_roles):
+        return False
     if doc.doctype in SENSITIVE and not user_roles & {"AIS Service Manager", "AIS Billing Accountant"}:
         return False
     if doc.doctype in INTERNAL and "AIS Service Manager" not in user_roles and not (
@@ -118,6 +135,9 @@ def query_conditions(doctype, user=None):
         elif meta.has_field("work_order"):
             condition += " AND " + table + ".work_order IN (SELECT name FROM `tabSHD Work Order` WHERE technician=" + frappe.db.escape(user) + ")"
     if doctype == "SHD Knowledge":
+        if not user_roles & KNOWLEDGE_HISTORY_ROLES:
+            at = frappe.db.escape(str(now_datetime()))
+            condition += " AND " + table + ".status='Published' AND " + table + ".effective_from<=" + at + " AND " + table + ".effective_until>" + at
         source_condition = query_conditions("SHD Work Order", user)
         same_scope = " AND ".join("COALESCE(`tabSHD Work Order`." + key + ",'')=COALESCE(" + table + "." + key + ",'')" for key in ("company", "customer", "site"))
         condition += " AND (COALESCE(" + table + ".lesson_work_order,'')='' OR " + table + ".lesson_work_order IN (SELECT name FROM `tabSHD Work Order` WHERE (" + (source_condition or "1=1") + ") AND " + same_scope + "))"

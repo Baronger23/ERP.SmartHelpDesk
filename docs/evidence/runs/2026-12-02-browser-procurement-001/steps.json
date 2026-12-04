@@ -1,0 +1,414 @@
+[
+  {
+    "case_id": "G05",
+    "step_id": "01-new-order",
+    "at": "2026-12-01T19:32:50.149Z",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Ca mới có kho tốt1 và kho lỗi1",
+    "action": "Thủ kho đọc WO mới",
+    "expected": "Planned đúngscope mới",
+    "actual": "WOh772ad5fk7 Planned; chưa demand/hold, native-before xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7"
+    },
+    "screenshot": "screenshots/G05-01-new-order.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "02-quarantine-reserve-form",
+    "at": "2026-12-01T19:33:09.301Z",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Hàng lỗi không được giữ cho ca sửa",
+    "action": "Giữ1 ACC-PART ở Reject, hạn còn hiệu lực",
+    "expected": "QUARANTINED_STOCK",
+    "actual": "Form đúng kho Reject1",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7"
+    },
+    "screenshot": "screenshots/G05-02-quarantine-reserve-form.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "03-quarantine-reserve-denied",
+    "at": "2026-12-01T19:33:13.890Z",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Kho lỗi không thể cấp giữ cho ca sửa",
+    "action": "Gửi reserve1 từ Reject",
+    "expected": "Từ chối",
+    "actual": "Server QUARANTINED_STOCK",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7"
+    },
+    "screenshot": "screenshots/G05-03-quarantine-reserve-denied.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "04-good-stock-reserve-form",
+    "at": "2026-12-01T19:33:23.293Z",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Chỉ vật tư tốt được giữ cho nhu cầu",
+    "action": "Chuyển kho Stores, quantity1",
+    "expected": "Held1",
+    "actual": "Form khoStores đúngfixture8c1856f3",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7"
+    },
+    "screenshot": "screenshots/G05-04-good-stock-reserve-form.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "05-good-stock-held",
+    "at": "2026-12-01T19:33:30.002Z",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Kho tốt1 được giữ riêng cho ca",
+    "action": "Gửi reserveStores1",
+    "expected": "Held1",
+    "actual": "Reservationih16th206j Held1 Stores",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "root_reservation": "ih16th206j"
+    },
+    "screenshot": "screenshots/G05-05-good-stock-held.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "06-quarantine-transfer-form",
+    "at": "2026-12-01T19:33:57.679Z",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Không tạo custody usable tại kho cách ly",
+    "action": "Chuyển holdStores1 sang Reject",
+    "expected": "QUARANTINED_STOCK",
+    "actual": "Form holdih16th206j→Reject8c1856f3 qty1",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "root_reservation": "ih16th206j"
+    },
+    "screenshot": "screenshots/G05-06-quarantine-transfer-form.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "07-quarantine-transfer-denied",
+    "at": "2026-12-01T19:34:02.167Z",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Hold không được chuyển thành hàng dùng tại kho lỗi",
+    "action": "Gửi transferReserved1 sang Reject",
+    "expected": "Từ chối, không tạo native transfer",
+    "actual": "Server QUARANTINED_STOCK",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "root_reservation": "ih16th206j"
+    },
+    "screenshot": "screenshots/G05-07-quarantine-transfer-denied.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "08-demand-five-form",
+    "at": "2026-12-01T19:35:14.962Z",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager/Stock User/Accounts User; scoped Service/Inventory",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Nhu cầu là tổng5, lượng mua được tính sau phân bổ kho",
+    "action": "Purchasing nhập demand5 tại Stores mới, ngày07/12",
+    "expected": "Tạo demand5 rồi phân bổ1/mua4",
+    "actual": "Form quantity5 đúngWO/kho",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "root_reservation": "ih16th206j"
+    },
+    "screenshot": "screenshots/G05-08-demand-five-form.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "09-demand-created",
+    "at": "2026-12-01T19:35:19.964Z",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager/Stock User/Accounts User; scoped Service/Inventory",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Nhu cầu tổng5 được lưu trước mua",
+    "action": "Gửi create demand5",
+    "expected": "Open qty5",
+    "actual": "Demandjk1u0g9u5k Open revision1 qty5",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "root_reservation": "ih16th206j",
+      "demand": "jk1u0g9u5k"
+    },
+    "screenshot": "screenshots/G05-09-demand-created.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "10-requisition-form",
+    "at": "2026-12-01T19:35:33.518Z",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager/Stock User/Accounts User; scoped Service/Inventory",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Lấy nguồn có sẵn trước khi mua phần thiếu",
+    "action": "Chuẩn bị đề nghị mua cho demand5",
+    "expected": "Phân bổ hold1, MR chỉ4",
+    "actual": "Form demandjk1u0g9u5k",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "root_reservation": "ih16th206j",
+      "demand": "jk1u0g9u5k"
+    },
+    "screenshot": "screenshots/G05-10-requisition-form.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "11-requisition-created",
+    "at": "2026-12-01T19:35:40.161Z",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager/Stock User/Accounts User; scoped Service/Inventory",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Đề nghị mua chỉ bao phủ phần thiếu sau phân bổ",
+    "action": "Gửi requisition",
+    "expected": "Net4, một MR",
+    "actual": "Demand5; details allocation_initialized true, net_quantity4; MR00006",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "root_reservation": "ih16th206j",
+      "demand": "jk1u0g9u5k",
+      "material_request": "MAT-MR-2026-00006"
+    },
+    "screenshot": "screenshots/G05-11-requisition-created.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "12-native-mr-quantity-four",
+    "at": "2026-12-01T19:35:56.990Z",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager/Stock User/Accounts User; scoped Service/Inventory",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Nguồn ERPNext xác nhận chỉ mua phần thiếu4",
+    "action": "Đọc dòng Material Request00006",
+    "expected": "Quantity4 tại Stores",
+    "actual": "MR Draft một dòng ACC-PART quantity4; không phải5",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "root_reservation": "ih16th206j",
+      "demand": "jk1u0g9u5k",
+      "material_request": "MAT-MR-2026-00006"
+    },
+    "screenshot": "screenshots/G05-12-native-mr-quantity-four.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "13-prepare-po-form",
+    "at": "2026-12-01T19:36:20.826Z",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager/Stock User/Accounts User; scoped Service/Inventory",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Đơn mua phải theo phần thiếu đã tính",
+    "action": "Chọn ACC Supplier, rate100, giao07/12 cho demand5",
+    "expected": "PO Draft4, chưa nhận hàng",
+    "actual": "Form demandjk1u0g9u5k đúngNCC/giá/ngày",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "root_reservation": "ih16th206j",
+      "demand": "jk1u0g9u5k",
+      "material_request": "MAT-MR-2026-00006"
+    },
+    "screenshot": "screenshots/G05-13-prepare-po-form.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "14-purchase-order-prepared",
+    "at": "2026-12-01T19:36:28.855Z",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager/Stock User/Accounts User; scoped Service/Inventory",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Nội dung đơn mua được đóng dấu để duyệt đúng bản",
+    "action": "Gửi prepare PO",
+    "expected": "DraftPO4 có binding hash",
+    "actual": "Demandrevision4, PO00005 và purchase_binding_hash",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "root_reservation": "ih16th206j",
+      "demand": "jk1u0g9u5k",
+      "material_request": "MAT-MR-2026-00006",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "binding_hash": "91ec9d2c81231c713cce4c6642043efac9be3dec9c9214b880a61526a85fbd91"
+    },
+    "screenshot": "screenshots/G05-14-purchase-order-prepared.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "15-independent-approve-form",
+    "at": "2026-12-01T19:37:40.761Z",
+    "actor": "inv-manager-8c1856f3@example.invalid",
+    "role": "AIS Service Manager + Stock Manager/Accounts User",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Người khác người lập duyệt đúng phiên bản PO",
+    "action": "Manager nhập lý do, binding hash91ec...",
+    "expected": "PO Submitted4, demandOrdered",
+    "actual": "Form đúngdemand/hash/lý do; actor khác maker",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "root_reservation": "ih16th206j",
+      "demand": "jk1u0g9u5k",
+      "material_request": "MAT-MR-2026-00006",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "binding_hash": "91ec9d2c81231c713cce4c6642043efac9be3dec9c9214b880a61526a85fbd91"
+    },
+    "screenshot": "screenshots/G05-15-independent-approve-form.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "16-purchase-approved",
+    "at": "2026-12-01T19:37:56.862Z",
+    "actor": "inv-manager-8c1856f3@example.invalid",
+    "role": "AIS Service Manager + Stock Manager/Accounts User",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Đơn mua được duyệt bởi người khác người lập",
+    "action": "Gửi approve PO với đúng binding",
+    "expected": "DemandOrdered, approved_by manager",
+    "actual": "Ordered revision5, approved_hash giữ91ec..., approved_by inv-manager8c1856f3",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "root_reservation": "ih16th206j",
+      "demand": "jk1u0g9u5k",
+      "material_request": "MAT-MR-2026-00006",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "binding_hash": "91ec9d2c81231c713cce4c6642043efac9be3dec9c9214b880a61526a85fbd91"
+    },
+    "screenshot": "screenshots/G05-16-purchase-approved.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "17-close-short-blank-reason-form",
+    "at": "2026-12-01T19:38:12.463Z",
+    "actor": "inv-manager-8c1856f3@example.invalid",
+    "role": "AIS Service Manager + Stock Manager/Accounts User",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Quản lý phải giải thích vì sao ngừng mua phần thiếu",
+    "action": "Để trống lý do, đúng revision5",
+    "expected": "Form yêu cầu lý do",
+    "actual": "Form reason trống bắt buộc",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "root_reservation": "ih16th206j",
+      "demand": "jk1u0g9u5k",
+      "material_request": "MAT-MR-2026-00006",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "binding_hash": "91ec9d2c81231c713cce4c6642043efac9be3dec9c9214b880a61526a85fbd91"
+    },
+    "screenshot": "screenshots/G05-17-close-short-blank-reason-form.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "18-close-short-reason-required",
+    "at": "2026-12-01T19:38:16.901Z",
+    "actor": "inv-manager-8c1856f3@example.invalid",
+    "role": "AIS Service Manager + Stock Manager/Accounts User",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Không đóng thiếu thiếu căn cứ",
+    "action": "Bấm Ghi nhận khi trống reason",
+    "expected": "Missing Values Required",
+    "actual": "UI chặn thiếu Lý do/căn cứ; chưa là bằng chứng server",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "root_reservation": "ih16th206j",
+      "demand": "jk1u0g9u5k",
+      "material_request": "MAT-MR-2026-00006",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "binding_hash": "91ec9d2c81231c713cce4c6642043efac9be3dec9c9214b880a61526a85fbd91"
+    },
+    "screenshot": "screenshots/G05-18-close-short-reason-required.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "19-close-short-open-po-form",
+    "at": "2026-12-01T19:38:21.446Z",
+    "actor": "inv-manager-8c1856f3@example.invalid",
+    "role": "AIS Service Manager + Stock Manager/Accounts User",
+    "screen": "Native Chrome via CUA",
+    "purpose": "Không đóng thiếu khi đơn mua đã duyệt còn chờ hàng",
+    "action": "Manager nhập reason, revision5, PO4 mở",
+    "expected": "Server chặn pending supply",
+    "actual": "Form lý do và revision5",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "root_reservation": "ih16th206j",
+      "demand": "jk1u0g9u5k",
+      "material_request": "MAT-MR-2026-00006",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "binding_hash": "91ec9d2c81231c713cce4c6642043efac9be3dec9c9214b880a61526a85fbd91"
+    },
+    "screenshot": "screenshots/G05-19-close-short-open-po-form.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  },
+  {
+    "case_id": "G05",
+    "step_id": "20-close-short-open-po-denied",
+    "at": "2026-12-01T19:38:29.578Z",
+    "actor": "inv-manager-8c1856f3@example.invalid",
+    "role": "AIS Service Manager + Stock Manager/Accounts User",
+    "screen": "Native Chrome via CUA",
+    "purpose": "PO còn chờ nhận không được bị bỏ quên khi đóng nhu cầu",
+    "action": "Manager gửi đóng thiếu có lý do",
+    "expected": "Từ chối pending supply",
+    "actual": "Server Resolve or close pending purchase supply before closing demand short",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "root_reservation": "ih16th206j",
+      "demand": "jk1u0g9u5k",
+      "material_request": "MAT-MR-2026-00006",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "binding_hash": "91ec9d2c81231c713cce4c6642043efac9be3dec9c9214b880a61526a85fbd91"
+    },
+    "screenshot": "screenshots/G05-20-close-short-open-po-denied.png",
+    "image_crop": "Removed Chrome tab/address/bookmark strip top120px; application pixels unchanged."
+  }
+]

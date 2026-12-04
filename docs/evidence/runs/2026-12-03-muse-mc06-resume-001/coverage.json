@@ -1,0 +1,222 @@
+{
+  "run_id": "2026-12-03-muse-mc06-resume-001",
+  "continuation_of": "2026-12-02-muse-c-remaining-002",
+  "batch": "MC06 resume after B02 fix: 4 remaining steps on prep007 (close source, supplementary prep, approval, supplementary receive)",
+  "inherited_legs": [
+    {
+      "case_id": "MC06",
+      "leg": "receive 3 good + 1 defective",
+      "document": "MAT-PRE-2026-00006",
+      "source_run": "2026-12-02-muse-c-remaining-002",
+      "status": "PASS (inherited, NOT re-run)"
+    },
+    {
+      "case_id": "MC06",
+      "leg": "return 1 defective to supplier",
+      "document": "MAT-PRE-2026-00007",
+      "source_run": "2026-12-02-muse-c-remaining-002",
+      "status": "PASS (inherited, NOT re-run)"
+    }
+  ],
+  "new_browser_steps": [
+    {
+      "step": 1,
+      "action": "close_purchase_supply",
+      "actor": "inv-manager-51faa76d@example.invalid",
+      "status": "PASS"
+    },
+    {
+      "step": 2,
+      "action": "prepare_supplementary_purchase",
+      "actor": "inv-purchaser-51faa76d@example.invalid",
+      "status": "PASS"
+    },
+    {
+      "step": 3,
+      "action": "approve_supplementary_purchase",
+      "actor": "inv-manager-51faa76d@example.invalid",
+      "status": "PASS"
+    },
+    {
+      "step": 4,
+      "action": "receive_purchase (supplementary PO)",
+      "actor": "inv-keeper-51faa76d@example.invalid",
+      "status": "PASS"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "MC06",
+      "acceptance_ids": [
+        "T23"
+      ],
+      "status": "PASS",
+      "covered_by": "newly run (this run, 4 steps) + inherited legs from run 002",
+      "summary": "supp_PO=PUR-ORD-2026-00008 supp_PR=MAT-PRE-2026-00008 bins={\"Stores\":5,\"Van\":0,\"Reject\":1} demand=Fulfilled usable=5 po_pointer_ok=true"
+    },
+    {
+      "case_id": "MC07",
+      "acceptance_ids": [
+        "C01",
+        "T15"
+      ],
+      "status": "NOT RUN",
+      "covered_by": "not run — out of scope this batch",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)"
+    },
+    {
+      "case_id": "MC08",
+      "acceptance_ids": [
+        "C02",
+        "T04"
+      ],
+      "status": "NOT RUN",
+      "covered_by": "not run — out of scope this batch",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)"
+    },
+    {
+      "case_id": "MC09",
+      "acceptance_ids": [
+        "C02",
+        "T09",
+        "T10",
+        "T11"
+      ],
+      "status": "NOT RUN",
+      "covered_by": "not run — out of scope this batch",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)"
+    },
+    {
+      "case_id": "MC10",
+      "acceptance_ids": [
+        "C03",
+        "T25"
+      ],
+      "status": "NOT RUN",
+      "covered_by": "not run — out of scope this batch",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)"
+    },
+    {
+      "case_id": "MC11",
+      "acceptance_ids": [
+        "C04",
+        "T29",
+        "T31"
+      ],
+      "status": "NOT RUN",
+      "covered_by": "not run — out of scope this batch",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)"
+    },
+    {
+      "case_id": "MC12",
+      "acceptance_ids": [
+        "C04",
+        "T30"
+      ],
+      "status": "NOT RUN",
+      "covered_by": "not run — out of scope this batch",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)"
+    },
+    {
+      "case_id": "MC13",
+      "acceptance_ids": [
+        "C04",
+        "T27",
+        "T28"
+      ],
+      "status": "NOT RUN",
+      "covered_by": "not run — out of scope this batch",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)"
+    },
+    {
+      "case_id": "MC14",
+      "acceptance_ids": [
+        "C04",
+        "T35"
+      ],
+      "status": "NOT RUN",
+      "covered_by": "not run — out of scope this batch",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)"
+    },
+    {
+      "case_id": "MC15",
+      "acceptance_ids": [
+        "C05",
+        "T26",
+        "T43"
+      ],
+      "status": "NOT RUN",
+      "covered_by": "not run — out of scope this batch",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)"
+    },
+    {
+      "case_id": "MC16",
+      "acceptance_ids": [
+        "C05",
+        "T42"
+      ],
+      "status": "NOT RUN",
+      "covered_by": "not run — out of scope this batch",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)"
+    },
+    {
+      "case_id": "MC17",
+      "acceptance_ids": [
+        "C06",
+        "T38"
+      ],
+      "status": "NOT RUN",
+      "covered_by": "not run — out of scope this batch",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)"
+    },
+    {
+      "case_id": "MC18",
+      "acceptance_ids": [
+        "C06",
+        "T36",
+        "T40"
+      ],
+      "status": "NOT RUN",
+      "covered_by": "not run — out of scope this batch",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)"
+    },
+    {
+      "case_id": "R04/M19",
+      "acceptance_ids": [
+        "T13",
+        "T42"
+      ],
+      "status": "NOT RUN",
+      "covered_by": "not run — out of scope this batch",
+      "summary": "NOT RUN by design (no network-fault tests)"
+    }
+  ],
+  "covered_by_old_run_only": [
+    {
+      "case_id": "MC03",
+      "note": "PASS in run 002 (prep006) — referenced only, not replayed"
+    },
+    {
+      "case_id": "MC05",
+      "note": "PASS in run 002 (prep006) — referenced only, not replayed"
+    },
+    {
+      "case_id": "MC01/MC02/MC04",
+      "note": "PASS in run 001 — referenced only, not replayed"
+    },
+    {
+      "case_id": "R01/R02/R03/R05",
+      "note": "PASS by Codex — referenced only, not replayed"
+    },
+    {
+      "case_id": "G01/G03",
+      "note": "PASS in recorded scope — referenced only, not replayed"
+    }
+  ],
+  "not_run_by_design": [
+    {
+      "case_id": "R04/M19",
+      "reason": "no network fault / interception / abort / throttle tests of any kind"
+    }
+  ]
+}

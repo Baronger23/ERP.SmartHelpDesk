@@ -1,0 +1,374 @@
+[
+  {
+    "case_id": "MC06",
+    "acceptance_ids": [
+      "T23"
+    ],
+    "status": "PASS",
+    "actor": "inv-keeper-51faa76d@example.invalid -> inv-manager-51faa76d@example.invalid -> inv-purchaser-51faa76d@example.invalid -> inv-manager-51faa76d@example.invalid -> inv-keeper-51faa76d@example.invalid",
+    "inputs": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "original_purchase_receipt": "MAT-PRE-2026-00006",
+      "return_receipt": "MAT-PRE-2026-00007",
+      "supplementary_supply": "668e8rkj6n",
+      "supplementary_po": "PUR-ORD-2026-00008",
+      "supplementary_receipt": "MAT-PRE-2026-00008",
+      "accepted": 1,
+      "rejected": 0,
+      "inherited_legs": "receive PR MAT-PRE-2026-00006 + return PR MAT-PRE-2026-00007 from run 2026-12-02-muse-c-remaining-002 (NOT re-run)",
+      "new_steps": "close_purchase_supply + prepare_supplementary_purchase + approve_supplementary_purchase + receive_purchase (this run)"
+    },
+    "expected": "Trả hàng lỗi không trừ usable lần hai; mua bù đúng 1, sau nhận tốt shortage 0 / usable 5; một nguồn phân bổ cho mỗi lượng cung; giữ liên kết demand/MR/PO/PR/return/supplement; con trỏ PO gốc không đổi; demand Fulfilled.",
+    "actual": {
+      "original_purchase_receipt": "MAT-PRE-2026-00006",
+      "return_purchase_receipt": "MAT-PRE-2026-00007",
+      "supplementary_supply": "668e8rkj6n",
+      "supplementary_po": "PUR-ORD-2026-00008",
+      "supplementary_receipt": "MAT-PRE-2026-00008",
+      "purchase_receipts": [
+        {
+          "name": "MAT-PRE-2026-00008",
+          "docstatus": 1,
+          "is_return": 0
+        },
+        {
+          "name": "MAT-PRE-2026-00007",
+          "docstatus": 1,
+          "is_return": 1
+        },
+        {
+          "name": "MAT-PRE-2026-00006",
+          "docstatus": 1,
+          "is_return": 0
+        }
+      ],
+      "bins": {
+        "Stores": 5,
+        "Van": 0,
+        "Reject": 1
+      },
+      "demand_status": "Fulfilled",
+      "demand_revision": 11,
+      "usable_alloc_total": 5,
+      "net_quantity_primary_source_only": 4,
+      "last_receipt": "MAT-PRE-2026-00008",
+      "last_supply": "668e8rkj6n",
+      "po_pointer": "PUR-ORD-2026-00007",
+      "po_pointer_unchanged": true,
+      "allocations": [
+        {
+          "name": "a2pr39jo74",
+          "qty": 1,
+          "status": "Allocated",
+          "purchase_receipt": "MAT-PRE-2026-00008"
+        },
+        {
+          "name": "a54kjgpshc",
+          "qty": 3,
+          "status": "Allocated",
+          "purchase_receipt": "MAT-PRE-2026-00006"
+        },
+        {
+          "name": "grru1b40ru",
+          "qty": 1,
+          "status": "Allocated",
+          "purchase_receipt": null
+        }
+      ]
+    },
+    "actual_summary": "supp_PO=PUR-ORD-2026-00008 supp_PR=MAT-PRE-2026-00008 bins={\"Stores\":5,\"Van\":0,\"Reject\":1} demand=Fulfilled usable=5 po_pointer_ok=true",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_po": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n",
+      "purchase_receipt": "MAT-PRE-2026-00006",
+      "return_receipt": "MAT-PRE-2026-00007",
+      "supplementary_receipt": "MAT-PRE-2026-00008"
+    },
+    "artifacts": [
+      "screenshots/mc06r-close-filled.png",
+      "screenshots/mc06r-close-after.png",
+      "screenshots/mc06r-supp-filled.png",
+      "screenshots/mc06r-supp-after.png",
+      "screenshots/mc06r-approve-filled.png",
+      "screenshots/mc06r-approve-after.png",
+      "screenshots/mc06r-receive-filled.png",
+      "screenshots/mc06r-receive-after.png",
+      "screenshots/mc06r-purchasing-final.png",
+      "native-after-close-prep007.json",
+      "native-after-supp-prep007.json",
+      "native-after-approve-prep007.json",
+      "native-after-receive-prep007.json"
+    ],
+    "b02_status": "FIXED-VERIFIED-IN-BROWSER"
+  },
+  {
+    "case_id": "MC07",
+    "acceptance_ids": [
+      "C01",
+      "T15"
+    ],
+    "status": "NOT RUN",
+    "actor": "—",
+    "inputs": {
+      "note": "Out of scope this batch (MC06 resume only); no suitable fixture in prep007."
+    },
+    "expected": "Branch runs on a dedicated fixture per the Batch 2-5 table in the task file (in a later batch).",
+    "actual": {
+      "not_run_reason": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+      "browser_steps_run": 0
+    },
+    "actual_summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+    "document_ids": {},
+    "artifacts": []
+  },
+  {
+    "case_id": "MC08",
+    "acceptance_ids": [
+      "C02",
+      "T04"
+    ],
+    "status": "NOT RUN",
+    "actor": "—",
+    "inputs": {
+      "note": "Out of scope this batch (MC06 resume only); no suitable fixture in prep007."
+    },
+    "expected": "Branch runs on a dedicated fixture per the Batch 2-5 table in the task file (in a later batch).",
+    "actual": {
+      "not_run_reason": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+      "browser_steps_run": 0
+    },
+    "actual_summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+    "document_ids": {},
+    "artifacts": []
+  },
+  {
+    "case_id": "MC09",
+    "acceptance_ids": [
+      "C02",
+      "T09",
+      "T10",
+      "T11"
+    ],
+    "status": "NOT RUN",
+    "actor": "—",
+    "inputs": {
+      "note": "Out of scope this batch (MC06 resume only); no suitable fixture in prep007."
+    },
+    "expected": "Branch runs on a dedicated fixture per the Batch 2-5 table in the task file (in a later batch).",
+    "actual": {
+      "not_run_reason": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+      "browser_steps_run": 0
+    },
+    "actual_summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+    "document_ids": {},
+    "artifacts": []
+  },
+  {
+    "case_id": "MC10",
+    "acceptance_ids": [
+      "C03",
+      "T25"
+    ],
+    "status": "NOT RUN",
+    "actor": "—",
+    "inputs": {
+      "note": "Out of scope this batch (MC06 resume only); no suitable fixture in prep007."
+    },
+    "expected": "Branch runs on a dedicated fixture per the Batch 2-5 table in the task file (in a later batch).",
+    "actual": {
+      "not_run_reason": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+      "browser_steps_run": 0
+    },
+    "actual_summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+    "document_ids": {},
+    "artifacts": []
+  },
+  {
+    "case_id": "MC11",
+    "acceptance_ids": [
+      "C04",
+      "T29",
+      "T31"
+    ],
+    "status": "NOT RUN",
+    "actor": "—",
+    "inputs": {
+      "note": "Out of scope this batch (MC06 resume only); no suitable fixture in prep007."
+    },
+    "expected": "Branch runs on a dedicated fixture per the Batch 2-5 table in the task file (in a later batch).",
+    "actual": {
+      "not_run_reason": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+      "browser_steps_run": 0
+    },
+    "actual_summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+    "document_ids": {},
+    "artifacts": []
+  },
+  {
+    "case_id": "MC12",
+    "acceptance_ids": [
+      "C04",
+      "T30"
+    ],
+    "status": "NOT RUN",
+    "actor": "—",
+    "inputs": {
+      "note": "Out of scope this batch (MC06 resume only); no suitable fixture in prep007."
+    },
+    "expected": "Branch runs on a dedicated fixture per the Batch 2-5 table in the task file (in a later batch).",
+    "actual": {
+      "not_run_reason": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+      "browser_steps_run": 0
+    },
+    "actual_summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+    "document_ids": {},
+    "artifacts": []
+  },
+  {
+    "case_id": "MC13",
+    "acceptance_ids": [
+      "C04",
+      "T27",
+      "T28"
+    ],
+    "status": "NOT RUN",
+    "actor": "—",
+    "inputs": {
+      "note": "Out of scope this batch (MC06 resume only); no suitable fixture in prep007."
+    },
+    "expected": "Branch runs on a dedicated fixture per the Batch 2-5 table in the task file (in a later batch).",
+    "actual": {
+      "not_run_reason": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+      "browser_steps_run": 0
+    },
+    "actual_summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+    "document_ids": {},
+    "artifacts": []
+  },
+  {
+    "case_id": "MC14",
+    "acceptance_ids": [
+      "C04",
+      "T35"
+    ],
+    "status": "NOT RUN",
+    "actor": "—",
+    "inputs": {
+      "note": "Out of scope this batch (MC06 resume only); no suitable fixture in prep007."
+    },
+    "expected": "Branch runs on a dedicated fixture per the Batch 2-5 table in the task file (in a later batch).",
+    "actual": {
+      "not_run_reason": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+      "browser_steps_run": 0
+    },
+    "actual_summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+    "document_ids": {},
+    "artifacts": []
+  },
+  {
+    "case_id": "MC15",
+    "acceptance_ids": [
+      "C05",
+      "T26",
+      "T43"
+    ],
+    "status": "NOT RUN",
+    "actor": "—",
+    "inputs": {
+      "note": "Out of scope this batch (MC06 resume only); no suitable fixture in prep007."
+    },
+    "expected": "Branch runs on a dedicated fixture per the Batch 2-5 table in the task file (in a later batch).",
+    "actual": {
+      "not_run_reason": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+      "browser_steps_run": 0
+    },
+    "actual_summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+    "document_ids": {},
+    "artifacts": []
+  },
+  {
+    "case_id": "MC16",
+    "acceptance_ids": [
+      "C05",
+      "T42"
+    ],
+    "status": "NOT RUN",
+    "actor": "—",
+    "inputs": {
+      "note": "Out of scope this batch (MC06 resume only); no suitable fixture in prep007."
+    },
+    "expected": "Branch runs on a dedicated fixture per the Batch 2-5 table in the task file (in a later batch).",
+    "actual": {
+      "not_run_reason": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+      "browser_steps_run": 0
+    },
+    "actual_summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+    "document_ids": {},
+    "artifacts": []
+  },
+  {
+    "case_id": "MC17",
+    "acceptance_ids": [
+      "C06",
+      "T38"
+    ],
+    "status": "NOT RUN",
+    "actor": "—",
+    "inputs": {
+      "note": "Out of scope this batch (MC06 resume only); no suitable fixture in prep007."
+    },
+    "expected": "Branch runs on a dedicated fixture per the Batch 2-5 table in the task file (in a later batch).",
+    "actual": {
+      "not_run_reason": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+      "browser_steps_run": 0
+    },
+    "actual_summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+    "document_ids": {},
+    "artifacts": []
+  },
+  {
+    "case_id": "MC18",
+    "acceptance_ids": [
+      "C06",
+      "T36",
+      "T40"
+    ],
+    "status": "NOT RUN",
+    "actor": "—",
+    "inputs": {
+      "note": "Out of scope this batch (MC06 resume only); no suitable fixture in prep007."
+    },
+    "expected": "Branch runs on a dedicated fixture per the Batch 2-5 table in the task file (in a later batch).",
+    "actual": {
+      "not_run_reason": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+      "browser_steps_run": 0
+    },
+    "actual_summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+    "document_ids": {},
+    "artifacts": []
+  },
+  {
+    "case_id": "R04/M19",
+    "acceptance_ids": [
+      "T13",
+      "T42"
+    ],
+    "status": "NOT RUN",
+    "actor": "—",
+    "inputs": {
+      "note": "Network fault / lost-response simulation is fully excluded by the user request."
+    },
+    "expected": "Out of scope; stays NOT RUN, not a blocker.",
+    "actual": {
+      "reason": "User instruction 02/12 and resume spec 03/12: no flaky-network / lost-response / abort / intercept / throttle tests of any kind. An ordinary double-click is not a fault-injection substitute and is never reported as R04/M19 PASS."
+    },
+    "actual_summary": "NOT RUN by design (no network-fault tests)",
+    "document_ids": {},
+    "artifacts": []
+  }
+]

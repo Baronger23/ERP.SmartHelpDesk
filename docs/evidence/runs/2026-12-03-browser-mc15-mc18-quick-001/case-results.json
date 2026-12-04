@@ -1,0 +1,69 @@
+[
+  {
+    "case_id": "MC15",
+    "status": "BLOCKED",
+    "coverage_state": "PARTIAL",
+    "passed": [
+      "PO in scope readable",
+      "Native list limited to PO00007/00008",
+      "Other-site PO00005 denied by controller",
+      "Out-of-scope synthetic private file403"
+    ],
+    "not_run": [
+      "Native export server guard: no export action/persona with native export permission",
+      "Independent warehouse-bound and other-company fixtures"
+    ],
+    "explanation": "Chỉ các nhánh đã chạy đạt; chưa chốt toàn MC15."
+  },
+  {
+    "case_id": "MC16",
+    "status": "BLOCKED",
+    "coverage_state": "PARTIAL",
+    "passed": [
+      "Valid filter loads data",
+      "Invalid link selection clears prior result",
+      "Read-only knowledge view at390x844 after closing sidebar; viewport reset"
+    ],
+    "not_run": [
+      "New write double click and stale write revision require separate intent/fixture",
+      "Active technician visit/consume mobile flow",
+      "After-permission-change cache/session race",
+      "Permitted-empty catalog UI blocked by C-BR-005"
+    ],
+    "explanation": "Không dùng màn đọc mobile để suy các thao tác ghi/màn KTV khác đạt; C-BR-002/003 giữ nguyên."
+  },
+  {
+    "case_id": "MC17",
+    "status": "FAIL",
+    "coverage_state": "FAIL",
+    "passed": [
+      "Reviewer can read revoked lesson history/version/source",
+      "Technician reads current Published sourceA",
+      "Customer B source denied to techA",
+      "Native catalog API techA returns2cnbrn56r9, techB2cpsi06no0 only"
+    ],
+    "failed": [
+      "C-BR-005 catalog route opens native list, not delivery catalog",
+      "C-BR-006 native list/form exposes Draft and Revoked content to technician"
+    ],
+    "not_run": [
+      "Full browser catalog model/status/effectivity filtering blocked by C-BR-005",
+      "Multi-version publication lineage and guest/customer UI branches not covered"
+    ],
+    "explanation": "API catalog đúng không thay browser PASS; chưa sửa lỗi trong lượt test."
+  },
+  {
+    "case_id": "MC18",
+    "status": "BLOCKED",
+    "coverage_state": "PARTIAL",
+    "passed": [
+      "Static other-site lesson ll6jg3ot85 read denied"
+    ],
+    "not_run": [
+      "Read then revoke Knowledge grant with dedicated user/grant",
+      "Knowledge grant retained but source WO rights revoked after read",
+      "Independent wrong-model lesson write fixture"
+    ],
+    "explanation": "Không thu hồi grant hay sửa lesson/WO cũ; R03 publication revoke chỉ tham chiếu lịch sử."
+  }
+]

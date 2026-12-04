@@ -1,0 +1,1152 @@
+[
+  {
+    "case_id": "MC06",
+    "step_id": "01-manager-login",
+    "actor": "inv-manager-51faa76d@example.invalid",
+    "role": "AIS Service Manager + Stock Manager (+ Accounts User)",
+    "route": "/login -> /desk",
+    "purpose": "Đăng nhập bằng tài khoản manager để đóng nguồn đơn mua gốc: cần 5 đã có 4 tốt, hàng lỗi đã trả nên phải đóng phần giao còn lại của đơn mua gốc trước khi mua bù.",
+    "action": "Đăng nhập manager, chụp màn hình sau đăng nhập.",
+    "expected": "Đăng nhập thành công, vào được trang desk.",
+    "actual": "url=http://shd-test.final.localhost:8000/desk",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007"
+    },
+    "screenshot": "screenshots/mc06r-manager-after-login.png",
+    "at": "2026-12-03T18:11:49.528+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "02-demand-before-close",
+    "actor": "inv-manager-51faa76d@example.invalid",
+    "role": "AIS Service Manager + Stock Manager",
+    "route": "/desk/shd-demand/grqlamov4k",
+    "purpose": "Kiểm lại điểm bắt đầu trước khi đóng nguồn: demand vẫn thiếu 1 (đã có 4 tốt), kho Stores 4 / Van 0 / Reject 1, đơn mua gốc vẫn mở.",
+    "action": "Mở trang demand grqlamov4k, đọc Revision/Status/ETA.",
+    "expected": "Demand Partially fulfilled, revision 7 (khớp checkpoint sau sửa B02).",
+    "actual": "revision=7 status=Partially fulfilled eta=2026-12-07",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007"
+    },
+    "screenshot": "screenshots/mc06r-demand-before-close.png",
+    "at": "2026-12-03T18:11:52.770+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "04-close-dialog-check",
+    "actor": "inv-manager-51faa76d@example.invalid",
+    "role": "AIS Service Manager + Stock Manager",
+    "route": "/desk/shd-demand/grqlamov4k -> Kết thúc phần đơn mua còn mở",
+    "purpose": "Kiểm form đóng nguồn sau sửa B02: ô đơn mua là text đã điền sẵn từ demand (không còn Link lookup gây lỗi quyền), không được chọn lại.",
+    "action": "Mở dialog đóng nguồn, đọc các trường demand / phiên bản / đơn mua cần kết thúc / lý do.",
+    "expected": "demand=grqlamov4k, expected_revision=7 (live), purchase_order=PUR-ORD-2026-00007 đã điền sẵn; không có lỗi quyền.",
+    "actual": "fields=[{\"label\":\"Nhu cầu mua\",\"fieldname\":\"demand\",\"type\":\"text\",\"value\":\"grqlamov4k\"},{\"label\":\"Phiên bản đang xem\",\"fieldname\":\"expected_revision\",\"type\":\"text\",\"value\":\"7\"},{\"label\":\"Đơn mua cần kết thúc\",\"fieldname\":\"purchase_order\",\"type\":\"text\",\"value\":\"PUR-ORD-2026-00007\"},{\"label\":\"Lý do / căn cứ\",\"fieldname\":\"reason\",\"type\":\"textarea\",\"value\":\"\"}]",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:11:57.387+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "06-close-filled",
+    "actor": "inv-manager-51faa76d@example.invalid",
+    "role": "AIS Service Manager + Stock Manager",
+    "route": "/desk/shd-demand/grqlamov4k -> Kết thúc phần đơn mua còn mở",
+    "purpose": "Chấm dứt phần giao còn lại của đơn mua gốc: nhà cung cấp không thay hàng lỗi nên phần này sẽ không giao nữa.",
+    "action": "Điền lý do \"NCC không thay hàng nữa\" (ô đơn mua giữ nguyên giá trị điền sẵn, không chọn lại).",
+    "expected": "Form đã điền lý do, nút Ghi nhận dùng được.",
+    "actual": "reason_filled=true",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007"
+    },
+    "screenshot": "screenshots/mc06r-close-filled.png",
+    "at": "2026-12-03T18:12:00.687+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "07-close-submit",
+    "actor": "inv-manager-51faa76d@example.invalid",
+    "role": "AIS Service Manager + Stock Manager",
+    "route": "/desk/shd-demand/grqlamov4k -> Kết thúc phần đơn mua còn mở -> Ghi nhận",
+    "purpose": "Gửi lệnh đóng nguồn đơn mua gốc (không đóng nhu cầu — demand vẫn thiếu 1 và sẽ được mua bù).",
+    "action": "Bấm Ghi nhận một lần.",
+    "expected": "Thông báo xanh \"Đã ghi nhận\" và dialog đóng; nguồn đơn mua gốc được đóng.",
+    "actual": "url=http://shd-test.final.localhost:8000/desk/shd-demand/grqlamov4k | thông báo=Đã ghi nhận: Partially fulfilled || Đã ghi nhận: Partially fulfilled",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007"
+    },
+    "screenshot": "screenshots/mc06r-close-after.png",
+    "at": "2026-12-03T18:12:05.789+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "08-demand-after-close",
+    "actor": "inv-manager-51faa76d@example.invalid",
+    "role": "AIS Service Manager + Stock Manager",
+    "route": "/desk/shd-demand/grqlamov4k",
+    "purpose": "Kiểm lại demand sau khi đóng nguồn: vẫn mở để mua bù, chưa Fulfilled, chưa Closed short.",
+    "action": "Tải lại trang demand, đọc Revision/Status.",
+    "expected": "Demand vẫn Partially fulfilled, revision tăng 1 (7 -> 8).",
+    "actual": "revision=8 status=Partially fulfilled",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007"
+    },
+    "screenshot": "screenshots/mc06r-demand-after-close.png",
+    "at": "2026-12-03T18:12:08.955+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "09-native-after-close",
+    "actor": "Muse (native read-only)",
+    "role": "Kiểm chứng",
+    "layer": "native",
+    "route": "read_browser_inventory.py -> native-after-close-prep007.json",
+    "purpose": "Đối chiếu native sau đóng nguồn: PO gốc đã đóng, không còn phần mua mở, hàng dùng được vẫn 4 (chưa trừ lần hai), kho không đổi, người đóng đúng manager.",
+    "action": "Chạy read_browser_inventory.py, đọc PO/demand/kho/details.",
+    "expected": "PO PUR-ORD-2026-00007 Closed; demand Partially fulfilled, usable 4, thiếu 1; kho 4/0/1; purchase_closed_by = manager.",
+    "actual": "PO={\"name\":\"PUR-ORD-2026-00007\",\"status\":\"Closed\",\"docstatus\":1} demand=Partially fulfilled rev=8 usable=4 shortage=1 bins={\"Stores\":4,\"Van\":0,\"Reject\":1} purchase_closed_by=inv-manager-51faa76d@example.invalid",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:12:16.939+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "11-demand-before-supp",
+    "actor": "inv-purchaser-51faa76d@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-demand/grqlamov4k",
+    "purpose": "Trước khi mua bù: đọc phiên bản mới nhất của demand sau khi đóng nguồn, để đơn mua bù gắn đúng phiên bản.",
+    "action": "Mở trang demand grqlamov4k, đọc Revision/Status.",
+    "expected": "Demand Partially fulfilled, revision 8 (sau bước đóng nguồn).",
+    "actual": "revision=8 status=Partially fulfilled",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007"
+    },
+    "screenshot": "screenshots/mc06r-demand-before-supp.png",
+    "at": "2026-12-03T18:12:53.608+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "13-supp-form",
+    "actor": "inv-purchaser-51faa76d@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-purchasing -> Thao tác nghiệp vụ -> Chuẩn bị mua bù",
+    "purpose": "Mở form mua bù: xem các trường cần điền trước khi gửi.",
+    "action": "Chọn lệnh \"Chuẩn bị mua bù\" trên trang mua hàng.",
+    "expected": "Form mua bù hiện ra với các trường demand, phiên bản, nhà cung cấp, đơn giá, ngày giao, số lượng, lý do.",
+    "actual": "fields=[{\"label\":\"Nhu cầu mua\",\"fieldname\":\"demand\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Phiên bản đang xem\",\"fieldname\":\"expected_revision\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Nhà cung cấp\",\"fieldname\":\"supplier\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Đơn giá\",\"fieldname\":\"rate\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Ngày giao dự kiến\",\"fieldname\":\"delivery_date\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Lý do / căn cứ\",\"fieldname\":\"reason\",\"type\":\"textarea\",\"value\":\"\"}]",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007"
+    },
+    "screenshot": "screenshots/mc06r-supp-form.png",
+    "at": "2026-12-03T18:13:08.031+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "14-supp-filled",
+    "actor": "inv-purchaser-51faa76d@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-purchasing -> Chuẩn bị mua bù",
+    "purpose": "Mua bù đúng 1 cái để thay hàng lỗi đã trả: chỉ mua phần thiếu thật, không mua thêm khi nguồn đã đủ.",
+    "action": "Điền demand grqlamov4k, expected_revision 8, nhà cung cấp ACC Supplier, đơn giá 100, ngày giao 2026-12-07, số lượng 1, lý do mua bù thay hàng lỗi.",
+    "expected": "Form đã điền đủ, sẵn sàng gửi.",
+    "actual": "demand_pick={\"ok\":true,\"method\":\"keyboard\",\"value\":\"grqlamov4k\"} revision={\"filled\":true,\"field\":{\"label\":\"Phiên bản đang xem\",\"fieldname\":\"expected_revision\",\"tag\":\"input\",\"type\":\"text\",\"visibl supplier={\"ok\":true,\"method\":\"keyboard\",\"value\":\"ACC Supplier\"} rate={\"filled\":true,\"field\":{\"label\":\"Đơn giá\",\"fieldname\":\"rate\",\"tag\":\"input\",\"type\":\"text\",\"visible\":true}} delivery={\"filled\":true,\"field\":{\"label\":\"Ngày giao dự kiến\",\"fieldname\":\"delivery_date\",\"tag\":\"input\",\"type\":\"text\",\"visible\":tr qty={\"filled\":false,\"fields\":[{\"label\":\"Nhu cầu mua\",\"fieldname\":\"demand\",\"tag\":\"input\",\"type\":\"text\",\"visible\":true},{\"labe reason={\"filled\":true,\"field\":{\"label\":\"Lý do / căn cứ\",\"fieldname\":\"reason\",\"tag\":\"textarea\",\"type\":\"textarea\",\"visible\":true}",
+    "status": "FAIL",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007"
+    },
+    "screenshot": "screenshots/mc06r-supp-filled.png",
+    "at": "2026-12-03T18:13:28.412+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "11b-demand-before-supp",
+    "actor": "inv-purchaser-51faa76d@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-demand/grqlamov4k",
+    "purpose": "Trước khi mua bù (lần thử 2 — lần 1 dừng vì form không có ô số lượng, đã xác minh là server tự tính): đọc phiên bản mới nhất của demand sau khi đóng nguồn, để đơn mua bù gắn đúng phiên bản.",
+    "action": "Mở trang demand grqlamov4k, đọc Revision/Status.",
+    "expected": "Demand Partially fulfilled, revision 8 (sau bước đóng nguồn).",
+    "actual": "revision=8 status=Partially fulfilled",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007"
+    },
+    "screenshot": "screenshots/mc06r-demand-before-supp.png",
+    "at": "2026-12-03T18:14:44.635+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "13b-supp-form",
+    "actor": "inv-purchaser-51faa76d@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-purchasing -> Thao tác nghiệp vụ -> Chuẩn bị mua bù",
+    "purpose": "Mở form mua bù: xem các trường cần điền trước khi gửi.",
+    "action": "Chọn lệnh \"Chuẩn bị mua bù\" trên trang mua hàng.",
+    "expected": "Form mua bù hiện ra với các trường demand, phiên bản, nhà cung cấp, đơn giá, ngày giao, số lượng, lý do.",
+    "actual": "fields=[{\"label\":\"Nhu cầu mua\",\"fieldname\":\"demand\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Phiên bản đang xem\",\"fieldname\":\"expected_revision\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Nhà cung cấp\",\"fieldname\":\"supplier\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Đơn giá\",\"fieldname\":\"rate\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Ngày giao dự kiến\",\"fieldname\":\"delivery_date\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Lý do / căn cứ\",\"fieldname\":\"reason\",\"type\":\"textarea\",\"value\":\"\"}]",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007"
+    },
+    "screenshot": "screenshots/mc06r-supp-form.png",
+    "at": "2026-12-03T18:14:59.026+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "14b-supp-filled",
+    "actor": "inv-purchaser-51faa76d@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-purchasing -> Chuẩn bị mua bù",
+    "purpose": "Mua bù đúng 1 cái để thay hàng lỗi đã trả: chỉ mua phần thiếu thật, không mua thêm khi nguồn đã đủ.",
+    "action": "Điền demand grqlamov4k, expected_revision 8, nhà cung cấp ACC Supplier, đơn giá 100, ngày giao 2026-12-07, lý do mua bù thay hàng lỗi. (Form không có ô số lượng — server tự tính 1 từ phần thiếu của demand.)",
+    "expected": "Form đã điền đủ, sẵn sàng gửi.",
+    "actual": "demand_pick={\"ok\":true,\"method\":\"keyboard\",\"value\":\"grqlamov4k\"} revision={\"filled\":true,\"field\":{\"label\":\"Phiên bản đang xem\",\"fieldname\":\"expected_revision\",\"tag\":\"input\",\"type\":\"text\",\"visibl supplier={\"ok\":true,\"method\":\"keyboard\",\"value\":\"ACC Supplier\"} rate={\"filled\":true,\"field\":{\"label\":\"Đơn giá\",\"fieldname\":\"rate\",\"tag\":\"input\",\"type\":\"text\",\"visible\":true}} delivery={\"filled\":true,\"field\":{\"label\":\"Ngày giao dự kiến\",\"fieldname\":\"delivery_date\",\"tag\":\"input\",\"type\":\"text\",\"visible\":tr reason={\"filled\":true,\"field\":{\"label\":\"Lý do / căn cứ\",\"fieldname\":\"reason\",\"tag\":\"textarea\",\"type\":\"textarea\",\"visible\":true} | quantity: no field in dialog (server-derived from shortage=1)",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007"
+    },
+    "screenshot": "screenshots/mc06r-supp-filled.png",
+    "at": "2026-12-03T18:15:19.360+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "15b-supp-submit",
+    "actor": "inv-purchaser-51faa76d@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-purchasing -> Chuẩn bị mua bù -> Ghi nhận",
+    "purpose": "Gửi đơn mua bù 1 cái.",
+    "action": "Bấm Ghi nhận một lần.",
+    "expected": "Một Demand Supply mua bù (số lượng 1) được tạo ở trạng thái chờ duyệt; MR/PO bổ sung chưa Submitted cho tới khi manager duyệt.",
+    "actual": "url=http://shd-test.final.localhost:8000/desk/shd-demand-supply/668e8rkj6n | thông báo=Item rates have been updated based on the selected Buying Price List SHD Buying VND\nĐã ghi nhận: Draft || Item rates have been updated based on the selected Buying Price List SHD Buying VND || Đã ghi nhận: Draft | supply=668e8rkj6n",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "screenshots/mc06r-supp-after.png",
+    "at": "2026-12-03T18:15:24.443+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "17b-native-after-supp",
+    "actor": "Muse (native read-only)",
+    "role": "Kiểm chứng",
+    "layer": "native",
+    "route": "read_browser_inventory.py -> native-after-supp-prep007.json",
+    "purpose": "Đối chiếu native sau mua bù: MR/PO bổ sung số lượng 1 đã được tạo, demand gốc giữ nguyên (vẫn thiếu 1, chưa Fulfilled).",
+    "action": "Chạy read_browser_inventory.py, đọc MR/PO/demand.",
+    "expected": "Có đúng 1 MR bổ sung mới (ngoài MAT-MR-2026-00008); demand vẫn Partially fulfilled; PO gốc vẫn PUR-ORD-2026-00007.",
+    "actual": "MRs=[\"MAT-MR-2026-00009\",\"MAT-MR-2026-00008\"] POs=[{\"name\":\"PUR-ORD-2026-00008\",\"status\":\"Draft\",\"docstatus\":0},{\"name\":\"PUR-ORD-2026-00007\",\"status\":\"Closed\",\"docstatus\":1}] demand=Partially fulfilled rev=9 supply=668e8rkj6n",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_supply": "668e8rkj6n",
+      "supplementary_material_request": "MAT-MR-2026-00009"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:15:32.088+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "19-supp-doc",
+    "actor": "inv-manager-51faa76d@example.invalid",
+    "role": "AIS Service Manager + Stock Manager",
+    "route": "/desk/shd-demand-supply/668e8rkj6n",
+    "purpose": "Mở đơn mua bù để duyệt: manager này khác người lập (purchasing), đúng quy tắc maker/checker khác nhau.",
+    "action": "Mở trang Demand Supply 668e8rkj6n với tài khoản manager, đọc revision/binding hash/số lượng.",
+    "expected": "Đơn mua bù hiển thị: demand grqlamov4k, số lượng 1, binding hash MỚI (khác hash gốc 277197cf…), trạng thái chờ duyệt.",
+    "actual": "doc={\"revision\":1,\"binding_hash\":\"8d60860ca5930a867ed9824c39deaaa5bde9f3d13ba08d28eeb180b722bbb623\",\"status\":\"Draft\",\"quantity\":null,\"supplier\":null}",
+    "status": "FAIL",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "screenshots/mc06r-supp-doc-manager.png",
+    "at": "2026-12-03T18:16:02.833+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "20-approve-doc-stop",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "route": "/desk/shd-demand-supply/668e8rkj6n",
+    "purpose": "Dừng vì đơn mua bù không khớp dữ liệu kỳ vọng (số lượng/hash): không duyệt bản lạ.",
+    "action": "Không duyệt; ghi lại nội dung đơn.",
+    "expected": "Supply qty 1 với binding hash mới.",
+    "actual": "doc={\"revision\":1,\"binding_hash\":\"8d60860ca5930a867ed9824c39deaaa5bde9f3d13ba08d28eeb180b722bbb623\",\"status\":\"Draft\",\"quantity\":null,\"supplier\":null}",
+    "status": "BLOCKED",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "screenshots/mc06r-supp-doc-manager.png",
+    "at": "2026-12-03T18:16:02.835+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "19b-supp-doc",
+    "actor": "inv-manager-51faa76d@example.invalid",
+    "role": "AIS Service Manager + Stock Manager",
+    "route": "/desk/shd-demand-supply/668e8rkj6n",
+    "purpose": "Mở đơn mua bù để duyệt (lần thử 2 — lần 1 dừng vì script đòi ô số lượng mà trang đơn không có; đã xác minh số lượng nằm trên dòng MR): manager này khác người lập (purchasing), đúng quy tắc maker/checker khác nhau.",
+    "action": "Mở trang Demand Supply 668e8rkj6n với tài khoản manager, đọc revision/binding hash/số lượng.",
+    "expected": "Đơn mua bù hiển thị: demand grqlamov4k, MR MAT-MR-2026-00009, revision 1, binding hash MỚI (khác hash gốc 277197cf…), trạng thái Draft chờ duyệt. (Trang đơn không có ô số lượng — số lượng 1 nằm trên dòng MR, đã đối chiếu native sau bước mua bù.)",
+    "actual": "doc={\"revision\":1,\"binding_hash\":\"8d60860ca5930a867ed9824c39deaaa5bde9f3d13ba08d28eeb180b722bbb623\",\"status\":\"Draft\",\"demand\":\"grqlamov4k\",\"material_request\":\"MAT-MR-2026-00009\",\"purchase_order\":\"PUR-ORD-2026-00008\"}",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "screenshots/mc06r-supp-doc-manager.png",
+    "at": "2026-12-03T18:17:36.596+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "21b-approve-crosscheck",
+    "actor": "inv-manager-51faa76d@example.invalid",
+    "role": "AIS Service Manager + Stock Manager",
+    "route": "/desk/shd-demand-supply/668e8rkj6n -> Duyệt đơn mua bù",
+    "purpose": "Đối chiếu revision/binding hash trong form duyệt với chính đơn mua bù: phải là hash mới của đơn này, tuyệt đối không dùng hash gốc.",
+    "action": "Mở dialog duyệt, đọc các trường đã điền sẵn và đối chiếu với trang đơn.",
+    "expected": "Dialog khớp đơn: revision 1, binding hash mới (khác 277197cf…), supply 668e8rkj6n.",
+    "actual": "dlgRev=1 dlgHash=8d60860ca5930a86… dlgSupply=668e8rkj6n notes=[]",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "screenshots/mc06r-approve-form.png",
+    "at": "2026-12-03T18:17:41.272+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "23b-approve-filled",
+    "actor": "inv-manager-51faa76d@example.invalid",
+    "role": "AIS Service Manager + Stock Manager",
+    "route": "/desk/shd-demand-supply/668e8rkj6n -> Duyệt đơn mua bù",
+    "purpose": "Duyệt đơn mua bù 1: kiểm đúng Supply revision/binding hash trước khi duyệt.",
+    "action": "Điền lý do duyệt; các trường revision/binding giữ giá trị của đơn (đã đối chiếu khớp).",
+    "expected": "Form duyệt đã điền lý do, nút Ghi nhận dùng được.",
+    "actual": "reason_filled=true dlgRev=1 dlgHash=8d60860ca5930a86…",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "screenshots/mc06r-approve-filled.png",
+    "at": "2026-12-03T18:17:44.550+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "24b-approve-submit",
+    "actor": "inv-manager-51faa76d@example.invalid",
+    "role": "AIS Service Manager + Stock Manager",
+    "route": "/desk/shd-demand-supply/668e8rkj6n -> Duyệt đơn mua bù -> Ghi nhận",
+    "purpose": "Gửi duyệt đơn mua bù: sau duyệt, PO bổ sung phải chuyển Submitted để keeper nhận hàng.",
+    "action": "Bấm Ghi nhận một lần.",
+    "expected": "Đơn mua bù được duyệt; PO bổ sung Submitted; actor maker (purchasing) khác checker (manager).",
+    "actual": "url=http://shd-test.final.localhost:8000/desk/shd-demand-supply/668e8rkj6n | thông báo=Đã ghi nhận: Ordered || Đã ghi nhận: Ordered | supp_PO=null",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_supply": "668e8rkj6n",
+      "supplementary_po": null
+    },
+    "screenshot": "screenshots/mc06r-approve-after.png",
+    "at": "2026-12-03T18:17:49.665+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "25b-supp-doc-after-approve",
+    "actor": "inv-manager-51faa76d@example.invalid",
+    "role": "AIS Service Manager + Stock Manager",
+    "route": "/desk/shd-demand-supply/668e8rkj6n",
+    "purpose": "Kiểm lại đơn mua bù sau duyệt: PO bổ sung phải có và đã Submitted, người lập/duyệt khác nhau.",
+    "action": "Mở lại trang Demand Supply, đọc PO bổ sung và actor.",
+    "expected": "PO bổ sung hiển thị, Submitted; maker = purchasing, checker = manager.",
+    "actual": "supp_PO=PUR-ORD-2026-00008 | status=Ordered | text=Smart Helpdesk | Smart Helpdesk | Search | Ctrl+K | Notification | Home | M01 · Khách hàng & hợp đồng | M02 · Tiếp nhận & SLA | M03 · Điều phối & tác nghiệp | M04 · Thiết bị & bảo trì | M05 · Kho & vật tư | M06 · Mua hàng | M07 · Chi phí & hóa đơn | M08 · Báo cáo & KPI | M09 · Tri thức kỹ thuật | M10 · Quản trị & kiểm soát | Vật tư & giữ chỗ | Nhu cầu & mua hàng | Đối soát & công nợ | Catalog tri thức |  | Qi | QA inventory manager | inv-mana",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_supply": "668e8rkj6n",
+      "supplementary_po": "PUR-ORD-2026-00008"
+    },
+    "screenshot": "screenshots/mc06r-supp-doc-after-approve.png",
+    "at": "2026-12-03T18:17:52.849+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "26b-native-after-approve",
+    "actor": "Muse (native read-only)",
+    "role": "Kiểm chứng",
+    "layer": "native",
+    "route": "read_browser_inventory.py -> native-after-approve-prep007.json",
+    "purpose": "Đối chiếu native sau duyệt: chỉ có đúng 1 PO bổ sung và PO đó đã Submitted; PO gốc vẫn là PUR-ORD-2026-00007.",
+    "action": "Chạy read_browser_inventory.py, đọc PO/demand.",
+    "expected": "Đúng 1 PO mới ngoài PO gốc, docstatus 1 (Submitted).",
+    "actual": "POs=[{\"name\":\"PUR-ORD-2026-00008\",\"status\":\"To Receive and Bill\",\"docstatus\":1},{\"name\":\"PUR-ORD-2026-00007\",\"status\":\"Closed\",\"docstatus\":1}] supp_PO=PUR-ORD-2026-00008 demand=Partially fulfilled rev=10",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_supply": "668e8rkj6n",
+      "supplementary_po": "PUR-ORD-2026-00008"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:18:02.438+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "28-demand-before-receive",
+    "actor": "inv-keeper-51faa76d@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/grqlamov4k",
+    "purpose": "Trước khi nhận bù: demand vẫn thiếu đúng 1 sau khi đã đóng nguồn gốc và duyệt mua bù.",
+    "action": "Mở trang demand grqlamov4k, đọc Revision/Status.",
+    "expected": "Demand Partially fulfilled (vẫn thiếu 1).",
+    "actual": "revision=10 status=Partially fulfilled",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_po": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "screenshots/mc06r-demand-before-receive.png",
+    "at": "2026-12-03T18:18:36.005+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "29-receive-form",
+    "actor": "inv-keeper-51faa76d@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/grqlamov4k -> Thao tác nghiệp vụ -> Nhận và kiểm tra hàng mua",
+    "purpose": "Mở form nhận hàng bù: 1 cái tốt từ đơn mua bù (không phải đơn mua gốc).",
+    "action": "Chọn lệnh \"Nhận và kiểm tra hàng mua\" trên trang demand.",
+    "expected": "Form nhận hàng hiện ra với các trường đơn mua, số lượng đạt/không đạt, lý do.",
+    "actual": "fields=[{\"label\":\"Nhu cầu mua\",\"fieldname\":\"demand\",\"type\":\"text\",\"value\":\"grqlamov4k\"},{\"label\":\"Số lượng đạt\",\"fieldname\":\"accepted_quantity\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Số lượng không đạt\",\"fieldname\":\"rejected_quantity\",\"type\":\"text\",\"value\":\"0\"},{\"label\":\"Kho cách ly\",\"fieldname\":\"rejected_warehouse\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Đơn mua cần nhận\",\"fieldname\":\"purchase_order\",\"type\":\"text\",\"value\":\"PUR-ORD-2026-00007\"}]",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "screenshots/mc06r-receive-form.png",
+    "at": "2026-12-03T18:18:40.674+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "30-receive-po-check",
+    "actor": "inv-keeper-51faa76d@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/grqlamov4k -> Nhận và kiểm tra hàng mua",
+    "purpose": "Chắc chắn nhận đúng từ PO BỔ SUNG (không mặc định lấy PO gốc): đây là cái cuối cùng để đủ 5 dùng được.",
+    "action": "Chọn đơn mua PUR-ORD-2026-00008 trong ô đơn mua, đọc lại giá trị đã chọn.",
+    "expected": "Ô đơn mua = PUR-ORD-2026-00008 (PO bổ sung), không phải PUR-ORD-2026-00007.",
+    "actual": "po_pick={\"ok\":true,\"method\":\"keyboard\",\"value\":\"PUR-ORD-2026-00008\"} po_value=PUR-ORD-2026-00008",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:18:43.750+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "32-receive-filled",
+    "actor": "inv-keeper-51faa76d@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/grqlamov4k -> Nhận và kiểm tra hàng mua",
+    "purpose": "Nhận đúng 1 tốt từ PO BỔ SUNG: đây là cái cuối cùng để đủ 5 dùng được.",
+    "action": "Điền PO bổ sung PUR-ORD-2026-00008, đạt 1, không đạt 0, lý do nhận hàng bù.",
+    "expected": "Form đã điền đủ với đúng PO bổ sung, sẵn sàng gửi.",
+    "actual": "po=PUR-ORD-2026-00008 accepted_filled=true rejected_filled=true reason_filled=false",
+    "status": "FAIL",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "screenshots/mc06r-receive-filled.png",
+    "at": "2026-12-03T18:18:51.523+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "28b-demand-before-receive",
+    "actor": "inv-keeper-51faa76d@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/grqlamov4k",
+    "purpose": "Trước khi nhận bù (lần thử 2 — lần 1 dừng vì script đòi ô lý do mà form nhận hàng không có, đã xác minh bằng ảnh): demand vẫn thiếu đúng 1 sau khi đã đóng nguồn gốc và duyệt mua bù.",
+    "action": "Mở trang demand grqlamov4k, đọc Revision/Status.",
+    "expected": "Demand Partially fulfilled (vẫn thiếu 1).",
+    "actual": "revision=10 status=Partially fulfilled",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_po": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "screenshots/mc06r-demand-before-receive.png",
+    "at": "2026-12-03T18:19:42.288+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "29b-receive-form",
+    "actor": "inv-keeper-51faa76d@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/grqlamov4k -> Thao tác nghiệp vụ -> Nhận và kiểm tra hàng mua",
+    "purpose": "Mở form nhận hàng bù: 1 cái tốt từ đơn mua bù (không phải đơn mua gốc).",
+    "action": "Chọn lệnh \"Nhận và kiểm tra hàng mua\" trên trang demand.",
+    "expected": "Form nhận hàng hiện ra với các trường đơn mua, số lượng đạt/không đạt, lý do.",
+    "actual": "fields=[{\"label\":\"Nhu cầu mua\",\"fieldname\":\"demand\",\"type\":\"text\",\"value\":\"grqlamov4k\"},{\"label\":\"Số lượng đạt\",\"fieldname\":\"accepted_quantity\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Số lượng không đạt\",\"fieldname\":\"rejected_quantity\",\"type\":\"text\",\"value\":\"0\"},{\"label\":\"Kho cách ly\",\"fieldname\":\"rejected_warehouse\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Đơn mua cần nhận\",\"fieldname\":\"purchase_order\",\"type\":\"text\",\"value\":\"PUR-ORD-2026-00007\"}]",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "screenshots/mc06r-receive-form.png",
+    "at": "2026-12-03T18:19:46.992+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "30b-receive-po-check",
+    "actor": "inv-keeper-51faa76d@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/grqlamov4k -> Nhận và kiểm tra hàng mua",
+    "purpose": "Chắc chắn nhận đúng từ PO BỔ SUNG (không mặc định lấy PO gốc): đây là cái cuối cùng để đủ 5 dùng được.",
+    "action": "Chọn đơn mua PUR-ORD-2026-00008 trong ô đơn mua, đọc lại giá trị đã chọn.",
+    "expected": "Ô đơn mua = PUR-ORD-2026-00008 (PO bổ sung), không phải PUR-ORD-2026-00007.",
+    "actual": "po_pick={\"ok\":true,\"method\":\"keyboard\",\"value\":\"PUR-ORD-2026-00008\"} po_value=PUR-ORD-2026-00008",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:19:50.091+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "32b-receive-filled",
+    "actor": "inv-keeper-51faa76d@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/grqlamov4k -> Nhận và kiểm tra hàng mua",
+    "purpose": "Nhận đúng 1 tốt từ PO BỔ SUNG: đây là cái cuối cùng để đủ 5 dùng được.",
+    "action": "Điền PO bổ sung PUR-ORD-2026-00008, đạt 1, không đạt 0. (Form nhận hàng không có ô lý do — đã xác minh bằng ảnh chụp.)",
+    "expected": "Form đã điền đủ với đúng PO bổ sung, sẵn sàng gửi.",
+    "actual": "po=PUR-ORD-2026-00008 accepted_filled=true rejected_filled=true | reason: no field in dialog (verified by screenshot)",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "screenshots/mc06r-receive-filled.png",
+    "at": "2026-12-03T18:19:57.240+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "99b-error-receive",
+    "actor": "inv-keeper-51faa76d@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/grqlamov4k",
+    "purpose": "Ghi lỗi khi nhận hàng bù MC06.",
+    "action": "Thực hiện MC06 nhận bù.",
+    "expected": "Nhận 1 tốt từ PO bổ sung; Fulfilled.",
+    "actual": "Lỗi: TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.modal.show button:has-text(\"Ghi nhận\"):visible').first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"btn btn-primary btn-sm btn-modal-primary\">Ghi nhận</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m    ",
+    "status": "FAIL",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:20:27.254+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "35b-native-final",
+    "actor": "Muse (native read-only)",
+    "role": "Kiểm chứng",
+    "layer": "native",
+    "route": "read_browser_inventory.py -> native-after-receive-prep007.json",
+    "purpose": "Đối chiếu native cuối MC06: đủ 5 dùng được, không thiếu, demand Fulfilled; phiếu trả và phiếu nhận không bị đếm lẫn; mỗi lượng hàng chỉ phân bổ một lần; con trỏ PO gốc không đổi.",
+    "action": "Chạy read_browser_inventory.py, đọc PR/bins/demand/allocations/PO.",
+    "expected": "Stores 5, Van 0, Reject 1; 2 PR nhận Submitted + 1 PR trả Submitted; demand Fulfilled, usable 5, thiếu 0; purchase_order vẫn PUR-ORD-2026-00007; tổng phân bổ 5 từ 3 nguồn khác nhau.",
+    "actual": "PRs=[\"MAT-PRE-2026-00007\",\"MAT-PRE-2026-00006\"] bins={\"Stores\":4,\"Van\":0,\"Reject\":1} demand=Partially fulfilled rev=10 usable=4 po_pointer=PUR-ORD-2026-00007 (orig PUR-ORD-2026-00007) alloc_qty_total=4 alloc_sources=2",
+    "status": "FAIL",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_po": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n",
+      "purchase_receipt": "MAT-PRE-2026-00006",
+      "return_receipt": "MAT-PRE-2026-00007",
+      "supplementary_receipt": null
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:20:35.187+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "28c-demand-before-receive",
+    "actor": "inv-keeper-51faa76d@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/grqlamov4k",
+    "purpose": "Trước khi nhận bù (lần thử 3 — lần 1 dừng vì script đòi ô lý do mà form không có; lần 2 nút Ghi nhận bị kẹt ở bước click của Playwright dù nút hiện và bấm được, chưa gửi gì): demand vẫn thiếu đúng 1 sau khi đã đóng nguồn gốc và duyệt mua bù.",
+    "action": "Mở trang demand grqlamov4k, đọc Revision/Status.",
+    "expected": "Demand Partially fulfilled (vẫn thiếu 1).",
+    "actual": "revision=10 status=Partially fulfilled",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_po": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "screenshots/mc06r-demand-before-receive.png",
+    "at": "2026-12-03T18:21:31.013+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "29c-receive-form",
+    "actor": "inv-keeper-51faa76d@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/grqlamov4k -> Thao tác nghiệp vụ -> Nhận và kiểm tra hàng mua",
+    "purpose": "Mở form nhận hàng bù: 1 cái tốt từ đơn mua bù (không phải đơn mua gốc).",
+    "action": "Chọn lệnh \"Nhận và kiểm tra hàng mua\" trên trang demand.",
+    "expected": "Form nhận hàng hiện ra với các trường đơn mua, số lượng đạt/không đạt, lý do.",
+    "actual": "fields=[{\"label\":\"Nhu cầu mua\",\"fieldname\":\"demand\",\"type\":\"text\",\"value\":\"grqlamov4k\"},{\"label\":\"Số lượng đạt\",\"fieldname\":\"accepted_quantity\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Số lượng không đạt\",\"fieldname\":\"rejected_quantity\",\"type\":\"text\",\"value\":\"0\"},{\"label\":\"Kho cách ly\",\"fieldname\":\"rejected_warehouse\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Đơn mua cần nhận\",\"fieldname\":\"purchase_order\",\"type\":\"text\",\"value\":\"PUR-ORD-2026-00007\"}]",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "screenshots/mc06r-receive-form.png",
+    "at": "2026-12-03T18:21:35.718+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "30c-receive-po-check",
+    "actor": "inv-keeper-51faa76d@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/grqlamov4k -> Nhận và kiểm tra hàng mua",
+    "purpose": "Chắc chắn nhận đúng từ PO BỔ SUNG (không mặc định lấy PO gốc): đây là cái cuối cùng để đủ 5 dùng được.",
+    "action": "Chọn đơn mua PUR-ORD-2026-00008 trong ô đơn mua, đọc lại giá trị đã chọn.",
+    "expected": "Ô đơn mua = PUR-ORD-2026-00008 (PO bổ sung), không phải PUR-ORD-2026-00007.",
+    "actual": "po_pick={\"ok\":true,\"method\":\"keyboard\",\"value\":\"PUR-ORD-2026-00008\"} po_value=PUR-ORD-2026-00008",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:21:38.822+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "32c-receive-filled",
+    "actor": "inv-keeper-51faa76d@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/grqlamov4k -> Nhận và kiểm tra hàng mua",
+    "purpose": "Nhận đúng 1 tốt từ PO BỔ SUNG: đây là cái cuối cùng để đủ 5 dùng được.",
+    "action": "Điền PO bổ sung PUR-ORD-2026-00008, đạt 1, không đạt 0. (Form nhận hàng không có ô lý do — đã xác minh bằng ảnh chụp.)",
+    "expected": "Form đã điền đủ với đúng PO bổ sung, sẵn sàng gửi.",
+    "actual": "po=PUR-ORD-2026-00008 accepted_filled=true rejected_filled=true | reason: no field in dialog (verified by screenshot)",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "screenshots/mc06r-receive-filled.png",
+    "at": "2026-12-03T18:21:45.963+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "33c-receive-submit",
+    "actor": "inv-keeper-51faa76d@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/grqlamov4k -> Nhận và kiểm tra hàng mua -> Ghi nhận",
+    "purpose": "Gửi nhận 1 tốt từ PO bổ sung.",
+    "action": "Bấm Ghi nhận một lần.",
+    "expected": "Một Purchase Receipt mới được tạo (đạt 1 / lỗi 0) từ PO bổ sung; chuyển tới phiếu nhận hoặc thông báo đã ghi nhận.",
+    "actual": "click=js-click-fallback | url=http://shd-test.final.localhost:8000/desk/shd-demand/grqlamov4k | thông báo=Message\nPlease setup default outgoing Email Account from Tools > Email Account || Đã ghi nhận: Fulfilled || Đã ghi nhận: Fulfilled | PR=null",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n",
+      "purchase_receipt": null
+    },
+    "screenshot": "screenshots/mc06r-receive-after.png",
+    "at": "2026-12-03T18:22:01.045+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "34c-purchasing-final",
+    "actor": "inv-purchaser-51faa76d@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-purchasing",
+    "purpose": "Kiểm lại bảng mua hàng sau khi nhận bù: đã đủ 5 dùng được, không còn thiếu, nhu cầu Fulfilled; con trỏ PO gốc không đổi.",
+    "action": "Chọn WO grpigjgt1f, bấm Tải lại, đọc dòng ACC-PART.",
+    "expected": "Dòng ACC-PART: cần 5, usable 5, thiếu 0, trạng thái Fulfilled.",
+    "actual": "rows=[{\"headers\":[\"Vật tư\",\"Trạng thái\",\"Kho\",\"Cần\",\"Đã đặt\",\"Nhận tốt\",\"Nhận lỗi ròng\",\"Đáp ứng có căn cứ\",\"Còn thiếu\",\"ETA mua\",\"Chứng từ\",\"Thao tác\"],\"rows\":[[\"ACC-PART\",\"Fulfilled\",\"Inv 51faa76d Stores - SAC\",\"5.0\",\"5.0\",\"3.0\",\"1.0\",\"5.0\",\"0\",\"2026-12-07\",\"668e8rkj6ngrt1djk1qdPUR-ORD-2026-00008PUR-ORD-2026-00007MAT-PRE-2026-00008MAT-PRE-2026-00007MAT-PRE-2026-00006MAT-MR-2026-00009MAT-MR-2026-00008\",\"MởThao tác\"]]}]",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_po": "PUR-ORD-2026-00008",
+      "purchase_receipt": null
+    },
+    "screenshot": "screenshots/mc06r-purchasing-final.png",
+    "at": "2026-12-03T18:22:16.885+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "35c-native-final",
+    "actor": "Muse (native read-only)",
+    "role": "Kiểm chứng",
+    "layer": "native",
+    "route": "read_browser_inventory.py -> native-after-receive-prep007.json",
+    "purpose": "Đối chiếu native cuối MC06.",
+    "action": "Chạy read_browser_inventory.py.",
+    "expected": "Stores 5, Van 0, Reject 1; Fulfilled; 2 PR nhận + 1 PR trả.",
+    "actual": "Lỗi đọc native: Error: Command failed: wsl -d Ubuntu-24.04 -u shd --cd /home/shd/frappe-bench/sites -- /home/shd/frappe-bench/env/bin/python /mnt/d/PROJECT/ERP.SmartHelpDesk/scripts/tests/read_browser_inventory.py --inputs /mnt/d/PROJECT/ERP.SmartHelpDesk/docs/evidence/runs/2026-12-02-browser-inventory-prep-007/scenario-inputs.json --output /mnt/d/PROJECT/ERP.SmartHelpDesk/docs/evidence/runs/2026-12-03-muse-mc06-",
+    "status": "BLOCKED",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_po": "PUR-ORD-2026-00008"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:22:17.355+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "36-verify-note",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "layer": "native",
+    "route": "—",
+    "purpose": "Ghi rõ vì sao bước đối chiếu cuối chạy riêng: phiếu nhận bù đã gửi thành công trên trình duyệt (toast \"Đã ghi nhận: Fulfilled\", PR mới MAT-PRE-2026-00008 đã hiện trên bảng mua hàng), nhưng lệnh đọc native trong script nhận hàng bị từ chối vì file đích đã tồn tại từ lần thử 2 (trạng thái trước khi nhận).",
+    "action": "Đổi tên file lần thử 2 thành native-after-receive-prep007-attempt2.json để giữ bằng chứng, rồi đọc native mới vào đúng tên native-after-receive-prep007.json. Không gửi lại thao tác nhận hàng.",
+    "expected": "File đích trống để lệnh đọc ghi kết quả cuối.",
+    "actual": "attempt-2 file preserved as native-after-receive-prep007-attempt2.json; canonical output fresh.",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_po": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:23:12.563+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "37-native-final",
+    "actor": "Muse (native read-only)",
+    "role": "Kiểm chứng",
+    "layer": "native",
+    "route": "read_browser_inventory.py -> native-after-receive-prep007.json",
+    "purpose": "Đối chiếu native cuối MC06: đủ 5 dùng được, không thiếu, demand Fulfilled; phiếu trả và phiếu nhận không bị đếm lẫn; mỗi lượng hàng chỉ phân bổ một lần; con trỏ PO gốc không đổi.",
+    "action": "Chạy read_browser_inventory.py, đọc PR/bins/demand/allocations/PO.",
+    "expected": "Stores 5, Van 0, Reject 1; 2 PR nhận Submitted + 1 PR trả Submitted; demand Fulfilled, usable 5, thiếu 0; purchase_order vẫn PUR-ORD-2026-00007; tổng phân bổ 5 từ 3 nguồn khác nhau.",
+    "actual": "PRs=[\"MAT-PRE-2026-00008\",\"MAT-PRE-2026-00007\",\"MAT-PRE-2026-00006\"] bins={\"Stores\":5,\"Van\":0,\"Reject\":1} demand=Fulfilled rev=11 usable=4 po_pointer=PUR-ORD-2026-00007 (orig PUR-ORD-2026-00007) alloc_qty_total=5 alloc_sources=3",
+    "status": "FAIL",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_po": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n",
+      "purchase_receipt": "MAT-PRE-2026-00006",
+      "return_receipt": "MAT-PRE-2026-00007",
+      "supplementary_receipt": "MAT-PRE-2026-00008"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:23:21.526+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "36b-verify-note-r2",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "layer": "native",
+    "route": "—",
+    "purpose": "Ghi rõ vì sao bước đối chiếu cuối chạy lại với cách tính đã sửa: lần đọc 18:23 đã đúng dữ liệu cuối (Fulfilled, kho 5/0/1, đủ PR), chỉ sai ở chỗ script lấy net_quantity (phần nguồn gốc = 4) làm số dùng được. Lần này đọc lại đúng file native cuối đã ghi lúc 18:23 — không có thao tác ghi nào sau đó nên dữ liệu vẫn là trạng thái cuối.",
+    "action": "Đọc lại file native-after-receive-prep007.json (ghi 18:23 sau khi nhận bù), tính số dùng được bằng tổng phân bổ thay vì net_quantity. Không gửi lại thao tác nhận hàng.",
+    "expected": "Số dùng được = tổng phân bổ = 5.",
+    "actual": "Re-read of the 18:23 post-receive native file; no writes since.",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_po": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:24:20.156+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "38-native-final-corrected",
+    "actor": "Muse (native read-only)",
+    "role": "Kiểm chứng",
+    "layer": "native",
+    "route": "read_browser_inventory.py -> native-after-receive-prep007.json",
+    "purpose": "Đối chiếu native cuối MC06 (đã sửa cách tính): đủ 5 dùng được, không thiếu, demand Fulfilled; phiếu trả và phiếu nhận không bị đếm lẫn; mỗi lượng hàng chỉ phân bổ một lần; con trỏ PO gốc không đổi. Lưu ý: net_quantity 4.0 trong details chỉ là phần nguồn gốc (giữ 1 + nhận tốt 3), không tính hàng bù — hàng bù được tính qua allocation của PR bổ sung.",
+    "action": "Chạy read_browser_inventory.py, đọc PR/bins/demand/allocations/PO.",
+    "expected": "Stores 5, Van 0, Reject 1; 2 PR nhận Submitted + 1 PR trả Submitted; demand Fulfilled, usable 5, thiếu 0; purchase_order vẫn PUR-ORD-2026-00007; tổng phân bổ 5 từ 3 nguồn khác nhau.",
+    "actual": "PRs=[\"MAT-PRE-2026-00008\",\"MAT-PRE-2026-00007\",\"MAT-PRE-2026-00006\"] bins={\"Stores\":5,\"Van\":0,\"Reject\":1} demand=Fulfilled rev=11 usable(alloc_total)=5 net_quantity_primary=4 last_receipt=MAT-PRE-2026-00008 last_supply=668e8rkj6n po_pointer=PUR-ORD-2026-00007 (orig PUR-ORD-2026-00007) alloc_qty_total=5 alloc_sources=3",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_po": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n",
+      "purchase_receipt": "MAT-PRE-2026-00006",
+      "return_receipt": "MAT-PRE-2026-00007",
+      "supplementary_receipt": "MAT-PRE-2026-00008"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:24:20.158+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "39-case-record-fix",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "layer": "native",
+    "route": "—",
+    "purpose": "Ghi rõ vì sao hồ sơ ca MC06 được ghi lại riêng: bước đối chiếu đã sửa (38) đã PASS, nhưng script ghi hồ sơ bị lỗi ReferenceError trước khi kịp ghi (hai biến chỉ khai báo trong khối try). Lần này chỉ đọc lại file native cuối 18:23 và ghi hồ sơ ca, không chạy lại thao tác trình duyệt.",
+    "action": "Đọc file native-after-receive-prep007.json + state, ghi lại hồ sơ ca MC06 với giá trị cuối đã sửa.",
+    "expected": "Hồ sơ ca MC06 phản ánh đúng trạng thái cuối: PASS, usable 5, Fulfilled.",
+    "actual": "natOk=true bins={\"Stores\":5,\"Van\":0,\"Reject\":1} demand=Fulfilled usable=5 supp_PR=MAT-PRE-2026-00008",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_po": "PUR-ORD-2026-00008",
+      "supplementary_supply": "668e8rkj6n",
+      "purchase_receipt": "MAT-PRE-2026-00006",
+      "return_receipt": "MAT-PRE-2026-00007",
+      "supplementary_receipt": "MAT-PRE-2026-00008"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:25:03.504+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "36-actor-check",
+    "actor": "Muse (native read-only)",
+    "role": "Kiểm chứng",
+    "layer": "native",
+    "route": "bench frappe context -> native-actor-check-prep007.json",
+    "purpose": "Kiểm quyền và người thực hiện (C-D16): keeper không có quyền Account, manager không được cấp quyền đọc PO (đúng thiết kế sau sửa B02), phiếu nhận ghi hệ thống tạo, lệnh/sự kiện ghi đúng người.",
+    "action": "Chạy mc06r_check_actor.py qua bench, đọc tabDocPerm/has_permission/roles/SHD Command/Event/PR owners.",
+    "expected": "Keeper Account read/select false, không có Accounts User; manager PO read/write false, không có role Purchase User/Manager/Stock User; PR owner là Administrator; SHD Command/Event có actor keeper/manager.",
+    "actual": "keeper Account read/select={\"user\":\"inv-keeper-51faa76d@example.invalid\",\"read\":false,\"select\":false} keeper no Accounts User=true | manager PO read/write={\"user\":\"inv-manager-51faa76d@example.invalid\",\"read\":false,\"select\":false,\"write\":false} manager no PO role=true | PR owners=[{\"name\":\"MAT-PRE-2026-00006\",\"owner\":\"Administrator\",\"modified_by\":\"Administrator\"},{\"name\":\"MAT-PRE-2026-00007\",\"owner\":\"Administrator\",\"modified_by\":\"Administrator\"},{\"name\":\"MAT-PRE-2026-00008\",\"owner\":\"Administrator\",\"modified_by\":\"Administrator\"}] | SHD Command hits=11 Event hits=16 actors=[\"SHD Command:80da4158f8a383f5389d0e3448435d0174e048cc27449ac436a7943502e062f7=keeper\",\"SHD Command:4ada212113d5028a825ce83ce73ce4fb3079db5a8f9255c5bbe0fec2488913d8=manager\",\"SHD Command:f8b81526bc29a82f21eeee29db079128b382ca4601953f9f918dce13f4fa4e72=manager\",\"SHD Command:688f0b60b9cc3537ab3a757caff7cd3390ff450dcc7a0f48e1744a6f4c3d8c0f=keeper\",\"SHD Command:48f8b8833436bcb9d639761ad9fb8bc678350450f8f9cc19582dca36fe575dc7=keeper\",\"SHD Command:c4aa19ad1777a26b416d64f7acb5dd8d5930624d46750db3c440253c71874e9b=manager\",\"SHD Command:07d056531484b01029cf4a8785ecdf34d509363e494798cf1100a6777ecdcc74=keeper\",\"SHD Event:a2pqnq70kl=manager\",\"SHD Event:a2pqnq70kl=keeper\",\"SHD Event:a2p1kqkc3m=keeper\",\"SHD Event:a2p2nd9tbn=keeper\",\"SHD Event:7k6k8902ci=manager\"]",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_po": "PUR-ORD-2026-00008",
+      "supplementary_receipt": "MAT-PRE-2026-00008"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:25:12.089+07:00"
+  },
+  {
+    "case_id": "MC07",
+    "step_id": "01-not-run",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "route": "—",
+    "purpose": "Ghi rõ nhánh này không chạy trong đợt tiếp tục MC06: ngoài phạm vi đợt này, không phải blocker.",
+    "action": "Không tạo fixture ad-hoc, không ghi vào ca cũ, không sửa quyền để ép chạy; ghi lý do.",
+    "expected": "Nhánh chạy được trên fixture riêng phù hợp trong đợt khác.",
+    "actual": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+    "status": "NOT RUN",
+    "document_ids": {
+      "note": "prep007 grqlamov4k prepares only MC06"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:25:19.664+07:00"
+  },
+  {
+    "case_id": "MC08",
+    "step_id": "01-not-run",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "route": "—",
+    "purpose": "Ghi rõ nhánh này không chạy trong đợt tiếp tục MC06: ngoài phạm vi đợt này, không phải blocker.",
+    "action": "Không tạo fixture ad-hoc, không ghi vào ca cũ, không sửa quyền để ép chạy; ghi lý do.",
+    "expected": "Nhánh chạy được trên fixture riêng phù hợp trong đợt khác.",
+    "actual": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+    "status": "NOT RUN",
+    "document_ids": {
+      "note": "prep007 grqlamov4k prepares only MC06"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:25:19.666+07:00"
+  },
+  {
+    "case_id": "MC09",
+    "step_id": "01-not-run",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "route": "—",
+    "purpose": "Ghi rõ nhánh này không chạy trong đợt tiếp tục MC06: ngoài phạm vi đợt này, không phải blocker.",
+    "action": "Không tạo fixture ad-hoc, không ghi vào ca cũ, không sửa quyền để ép chạy; ghi lý do.",
+    "expected": "Nhánh chạy được trên fixture riêng phù hợp trong đợt khác.",
+    "actual": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+    "status": "NOT RUN",
+    "document_ids": {
+      "note": "prep007 grqlamov4k prepares only MC06"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:25:19.668+07:00"
+  },
+  {
+    "case_id": "MC10",
+    "step_id": "01-not-run",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "route": "—",
+    "purpose": "Ghi rõ nhánh này không chạy trong đợt tiếp tục MC06: ngoài phạm vi đợt này, không phải blocker.",
+    "action": "Không tạo fixture ad-hoc, không ghi vào ca cũ, không sửa quyền để ép chạy; ghi lý do.",
+    "expected": "Nhánh chạy được trên fixture riêng phù hợp trong đợt khác.",
+    "actual": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+    "status": "NOT RUN",
+    "document_ids": {
+      "note": "prep007 grqlamov4k prepares only MC06"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:25:19.670+07:00"
+  },
+  {
+    "case_id": "MC11",
+    "step_id": "01-not-run",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "route": "—",
+    "purpose": "Ghi rõ nhánh này không chạy trong đợt tiếp tục MC06: ngoài phạm vi đợt này, không phải blocker.",
+    "action": "Không tạo fixture ad-hoc, không ghi vào ca cũ, không sửa quyền để ép chạy; ghi lý do.",
+    "expected": "Nhánh chạy được trên fixture riêng phù hợp trong đợt khác.",
+    "actual": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+    "status": "NOT RUN",
+    "document_ids": {
+      "note": "prep007 grqlamov4k prepares only MC06"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:25:19.673+07:00"
+  },
+  {
+    "case_id": "MC12",
+    "step_id": "01-not-run",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "route": "—",
+    "purpose": "Ghi rõ nhánh này không chạy trong đợt tiếp tục MC06: ngoài phạm vi đợt này, không phải blocker.",
+    "action": "Không tạo fixture ad-hoc, không ghi vào ca cũ, không sửa quyền để ép chạy; ghi lý do.",
+    "expected": "Nhánh chạy được trên fixture riêng phù hợp trong đợt khác.",
+    "actual": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+    "status": "NOT RUN",
+    "document_ids": {
+      "note": "prep007 grqlamov4k prepares only MC06"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:25:19.675+07:00"
+  },
+  {
+    "case_id": "MC13",
+    "step_id": "01-not-run",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "route": "—",
+    "purpose": "Ghi rõ nhánh này không chạy trong đợt tiếp tục MC06: ngoài phạm vi đợt này, không phải blocker.",
+    "action": "Không tạo fixture ad-hoc, không ghi vào ca cũ, không sửa quyền để ép chạy; ghi lý do.",
+    "expected": "Nhánh chạy được trên fixture riêng phù hợp trong đợt khác.",
+    "actual": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+    "status": "NOT RUN",
+    "document_ids": {
+      "note": "prep007 grqlamov4k prepares only MC06"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:25:19.677+07:00"
+  },
+  {
+    "case_id": "MC14",
+    "step_id": "01-not-run",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "route": "—",
+    "purpose": "Ghi rõ nhánh này không chạy trong đợt tiếp tục MC06: ngoài phạm vi đợt này, không phải blocker.",
+    "action": "Không tạo fixture ad-hoc, không ghi vào ca cũ, không sửa quyền để ép chạy; ghi lý do.",
+    "expected": "Nhánh chạy được trên fixture riêng phù hợp trong đợt khác.",
+    "actual": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+    "status": "NOT RUN",
+    "document_ids": {
+      "note": "prep007 grqlamov4k prepares only MC06"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:25:19.679+07:00"
+  },
+  {
+    "case_id": "MC15",
+    "step_id": "01-not-run",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "route": "—",
+    "purpose": "Ghi rõ nhánh này không chạy trong đợt tiếp tục MC06: ngoài phạm vi đợt này, không phải blocker.",
+    "action": "Không tạo fixture ad-hoc, không ghi vào ca cũ, không sửa quyền để ép chạy; ghi lý do.",
+    "expected": "Nhánh chạy được trên fixture riêng phù hợp trong đợt khác.",
+    "actual": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+    "status": "NOT RUN",
+    "document_ids": {
+      "note": "prep007 grqlamov4k prepares only MC06"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:25:19.682+07:00"
+  },
+  {
+    "case_id": "MC16",
+    "step_id": "01-not-run",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "route": "—",
+    "purpose": "Ghi rõ nhánh này không chạy trong đợt tiếp tục MC06: ngoài phạm vi đợt này, không phải blocker.",
+    "action": "Không tạo fixture ad-hoc, không ghi vào ca cũ, không sửa quyền để ép chạy; ghi lý do.",
+    "expected": "Nhánh chạy được trên fixture riêng phù hợp trong đợt khác.",
+    "actual": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+    "status": "NOT RUN",
+    "document_ids": {
+      "note": "prep007 grqlamov4k prepares only MC06"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:25:19.686+07:00"
+  },
+  {
+    "case_id": "MC17",
+    "step_id": "01-not-run",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "route": "—",
+    "purpose": "Ghi rõ nhánh này không chạy trong đợt tiếp tục MC06: ngoài phạm vi đợt này, không phải blocker.",
+    "action": "Không tạo fixture ad-hoc, không ghi vào ca cũ, không sửa quyền để ép chạy; ghi lý do.",
+    "expected": "Nhánh chạy được trên fixture riêng phù hợp trong đợt khác.",
+    "actual": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+    "status": "NOT RUN",
+    "document_ids": {
+      "note": "prep007 grqlamov4k prepares only MC06"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:25:19.688+07:00"
+  },
+  {
+    "case_id": "MC18",
+    "step_id": "01-not-run",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "route": "—",
+    "purpose": "Ghi rõ nhánh này không chạy trong đợt tiếp tục MC06: ngoài phạm vi đợt này, không phải blocker.",
+    "action": "Không tạo fixture ad-hoc, không ghi vào ca cũ, không sửa quyền để ép chạy; ghi lý do.",
+    "expected": "Nhánh chạy được trên fixture riêng phù hợp trong đợt khác.",
+    "actual": "Out of scope this batch: the resume run continues ONLY the 4 remaining MC06 steps on prep007 after the B02 fix. No dedicated fixture exists in prep007 for this branch and no fixture was prepared; not a blocker for MC06.",
+    "status": "NOT RUN",
+    "document_ids": {
+      "note": "prep007 grqlamov4k prepares only MC06"
+    },
+    "screenshot": "",
+    "at": "2026-12-03T18:25:19.690+07:00"
+  }
+]

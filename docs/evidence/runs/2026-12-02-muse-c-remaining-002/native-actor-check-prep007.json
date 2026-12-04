@@ -1,0 +1,767 @@
+{
+  "demand": "grqlamov4k",
+  "doctypes": [
+    {
+      "name": "Event",
+      "module": "Desk"
+    },
+    {
+      "name": "Event Notifications",
+      "module": "Desk"
+    },
+    {
+      "name": "Event Participants",
+      "module": "Desk"
+    },
+    {
+      "name": "Recorder Event",
+      "module": "Core"
+    },
+    {
+      "name": "Scheduler Event",
+      "module": "Core"
+    },
+    {
+      "name": "SHD Acceptance",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Access Grant",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Agreement",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Charge",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Command",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Compatibility",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Contact Authority",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Demand",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Demand Supply",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Entitlement",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Equipment",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Estimate",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Event",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Finding",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Incident",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Knowledge",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD KPI Snapshot",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Material Plan Line",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Material Return",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Material Use",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD PM Occurrence",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD PM Plan",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Request",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Reservation",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Site",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Stock Review",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Supply Allocation",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Technician",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Time Log",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Visit",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Wait Interval",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Work Order",
+      "module": "Smart Helpdesk"
+    },
+    {
+      "name": "SHD Work Source",
+      "module": "Smart Helpdesk"
+    }
+  ],
+  "account_docperm": [
+    {
+      "role": "Accounts User",
+      "read": 1,
+      "select": 0,
+      "write": 1,
+      "create": 1
+    }
+  ],
+  "account_has_permission": {
+    "keeper": {
+      "user": "inv-keeper-51faa76d@example.invalid",
+      "read": false,
+      "select": false
+    },
+    "manager": {
+      "user": "inv-manager-51faa76d@example.invalid",
+      "read": true,
+      "select": true
+    },
+    "purchaser": {
+      "user": "inv-purchaser-51faa76d@example.invalid",
+      "read": true,
+      "select": true
+    }
+  },
+  "SHD Command": {
+    "found": 20,
+    "matching_demand_or_actor": [
+      {
+        "name": "688f0b60b9cc3537ab3a757caff7cd3390ff450dcc7a0f48e1744a6f4c3d8c0f",
+        "creation": "2026-12-03 17:29:51.434606",
+        "modified": "2026-12-03 17:29:51.577001",
+        "modified_by": "inv-keeper-51faa76d@example.invalid",
+        "owner": "inv-keeper-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "",
+        "customer": null,
+        "site": null,
+        "status": "Applied",
+        "revision": 1,
+        "details": "{\n \"access_checks\": [\n  {\n   \"action\": \"operate\",\n   \"doctype\": \"SHD Demand\",\n   \"name\": \"grqlamov4k\"\n  },\n  {\n   \"action\": \"read\",\n   \"doctype\": \"SHD Work Order\",\n   \"name\": \"grpigjgt1f\"\n  }\n ]\n}",
+        "actor": "inv-keeper-51faa76d@example.invalid",
+        "command_type": "return_rejected_purchase",
+        "binding_hash": "82b610bd8f1b4a25847a5ce851c72c4d6462258c42fc804e72521deeeb04ecdf",
+        "result": "{\n \"doctype\": \"SHD Demand\",\n \"name\": \"grqlamov4k\",\n \"purchase_return\": \"MAT-PRE-2026-00007\",\n \"returned_quantity\": \"1\",\n \"revision\": 7,\n \"status\": \"Partially fulfilled\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "48f8b8833436bcb9d639761ad9fb8bc678350450f8f9cc19582dca36fe575dc7",
+        "creation": "2026-12-03 17:27:28.223222",
+        "modified": "2026-12-03 17:27:28.458615",
+        "modified_by": "inv-keeper-51faa76d@example.invalid",
+        "owner": "inv-keeper-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "",
+        "customer": null,
+        "site": null,
+        "status": "Applied",
+        "revision": 1,
+        "details": "{\n \"access_checks\": [\n  {\n   \"action\": \"operate\",\n   \"doctype\": \"SHD Demand\",\n   \"name\": \"grqlamov4k\"\n  },\n  {\n   \"action\": \"read\",\n   \"doctype\": \"SHD Work Order\",\n   \"name\": \"grpigjgt1f\"\n  },\n  {\n   \"action\": \"operate\",\n   \"doctype\": \"SHD Work Order\",\n   \"name\": \"grpigjgt1f\"\n  },\n  {\n   \"action\": \"read\",\n   \"doctype\": \"SHD Work Source\",\n   \"name\": \"groopct1b8\"\n  },\n  {\n   \"action\": \"read\",\n   \"doctype\": \"SHD Incident\",\n   \"name\": \"gro70iarnm\"\n  },\n  {\n   \"action\": \"read\",\n   \"doctype\": \"SHD Equipment\",\n   \"name\": \"grjusosjbq\"\n  },\n  {\n   \"action\": \"operate\",\n   \"doctype\": \"SHD Reservation\",\n   \"name\": \"a54cibgbk2\"\n  },\n  {\n   \"action\": \"operate\",\n   \"doctype\": \"SHD Supply Allocation\",\n   \"name\": \"a54kjgpshc\"\n  }\n ]\n}",
+        "actor": "inv-keeper-51faa76d@example.invalid",
+        "command_type": "receive_purchase",
+        "binding_hash": "1a9efdab89d0df410721e208e735f1d7895a56f328bab2363ac3d09336ea2bd6",
+        "result": "{\n \"accepted_quantity\": \"3\",\n \"doctype\": \"SHD Demand\",\n \"name\": \"grqlamov4k\",\n \"purchase_receipt\": \"MAT-PRE-2026-00006\",\n \"rejected_quantity\": \"1\",\n \"revision\": 6,\n \"status\": \"Partially fulfilled\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "c4aa19ad1777a26b416d64f7acb5dd8d5930624d46750db3c440253c71874e9b",
+        "creation": "2026-12-02 17:04:22.203159",
+        "modified": "2026-12-02 17:04:22.286149",
+        "modified_by": "inv-manager-51faa76d@example.invalid",
+        "owner": "inv-manager-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "",
+        "customer": null,
+        "site": null,
+        "status": "Applied",
+        "revision": 1,
+        "details": "{\n \"access_checks\": [\n  {\n   \"action\": \"operate\",\n   \"doctype\": \"SHD Demand\",\n   \"name\": \"grqlamov4k\"\n  },\n  {\n   \"action\": \"operate\",\n   \"doctype\": \"SHD Demand Supply\",\n   \"name\": \"grt1djk1qd\"\n  }\n ]\n}",
+        "actor": "inv-manager-51faa76d@example.invalid",
+        "command_type": "approve_purchase_order",
+        "binding_hash": "3dc301fa9516640cd5b1219809bced002d538b02816c8f4afc91eca1b230806e",
+        "result": "{\n \"docstatus\": 1,\n \"doctype\": \"SHD Demand\",\n \"name\": \"grqlamov4k\",\n \"purchase_order\": \"PUR-ORD-2026-00007\",\n \"revision\": 5,\n \"status\": \"Ordered\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "171a3ceda84f1eac59c1c8d8485ea8afee64c1609db0b2c67aaf98be35d41d07",
+        "creation": "2026-12-02 17:04:22.009330",
+        "modified": "2026-12-02 17:04:22.196696",
+        "modified_by": "inv-purchaser-51faa76d@example.invalid",
+        "owner": "inv-purchaser-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "",
+        "customer": null,
+        "site": null,
+        "status": "Applied",
+        "revision": 1,
+        "details": "{\n \"access_checks\": [\n  {\n   \"action\": \"operate\",\n   \"doctype\": \"SHD Demand\",\n   \"name\": \"grqlamov4k\"\n  },\n  {\n   \"action\": \"operate\",\n   \"doctype\": \"SHD Demand Supply\",\n   \"name\": \"grt1djk1qd\"\n  }\n ]\n}",
+        "actor": "inv-purchaser-51faa76d@example.invalid",
+        "command_type": "prepare_purchase_order",
+        "binding_hash": "473713635a52d367d7c4013c26bf31c272bc88c6a586927928b41aa839f6e65a",
+        "result": "{\n \"binding_hash\": \"277197cf92185aade27b856ad0d6793521102b67aff0a94a4da593c0986ac781\",\n \"docstatus\": 0,\n \"doctype\": \"SHD Demand\",\n \"name\": \"grqlamov4k\",\n \"purchase_order\": \"PUR-ORD-2026-00007\",\n \"revision\": 4,\n \"status\": \"Open\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "ffa58c03730767de1926ae57558644aa5c843e6ce1d3bcceac4e94a06d35ebe8",
+        "creation": "2026-12-02 17:04:21.897177",
+        "modified": "2026-12-02 17:04:22.003345",
+        "modified_by": "inv-purchaser-51faa76d@example.invalid",
+        "owner": "inv-purchaser-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "",
+        "customer": null,
+        "site": null,
+        "status": "Applied",
+        "revision": 1,
+        "details": "{\n \"access_checks\": [\n  {\n   \"action\": \"operate\",\n   \"doctype\": \"SHD Demand\",\n   \"name\": \"grqlamov4k\"\n  },\n  {\n   \"action\": \"read\",\n   \"doctype\": \"SHD Work Order\",\n   \"name\": \"grpigjgt1f\"\n  },\n  {\n   \"action\": \"operate\",\n   \"doctype\": \"SHD Reservation\",\n   \"name\": \"grqd0i3l80\"\n  },\n  {\n   \"action\": \"operate\",\n   \"doctype\": \"SHD Supply Allocation\",\n   \"name\": \"grru1b40ru\"\n  }\n ]\n}",
+        "actor": "inv-purchaser-51faa76d@example.invalid",
+        "command_type": "requisition",
+        "binding_hash": "b7ca9340dc4a6e9e0404eafbbb18a3d7cd6b50d75a1ab340c0c3ea5bd5078a99",
+        "result": "{\n \"docstatus\": 0,\n \"doctype\": \"SHD Demand\",\n \"material_request\": \"MAT-MR-2026-00008\",\n \"name\": \"grqlamov4k\",\n \"revision\": 3,\n \"status\": \"Open\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "e2794d6a9a5232a8dec184e6b6b7ca371620a55b859958c2ce33c561a27ebd41",
+        "creation": "2026-12-02 17:04:21.850086",
+        "modified": "2026-12-02 17:04:21.893122",
+        "modified_by": "inv-purchaser-51faa76d@example.invalid",
+        "owner": "inv-purchaser-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "",
+        "customer": null,
+        "site": null,
+        "status": "Applied",
+        "revision": 1,
+        "details": "{\n \"access_checks\": [\n  {\n   \"action\": \"operate\",\n   \"doctype\": \"SHD Work Order\",\n   \"name\": \"grpigjgt1f\"\n  },\n  {\n   \"action\": \"read\",\n   \"doctype\": \"SHD Work Source\",\n   \"name\": \"groopct1b8\"\n  },\n  {\n   \"action\": \"read\",\n   \"doctype\": \"SHD Incident\",\n   \"name\": \"gro70iarnm\"\n  },\n  {\n   \"action\": \"read\",\n   \"doctype\": \"SHD Equipment\",\n   \"name\": \"grjusosjbq\"\n  },\n  {\n   \"action\": \"operate\",\n   \"doctype\": \"SHD Demand\",\n   \"name\": \"grqlamov4k\"\n  }\n ]\n}",
+        "actor": "inv-purchaser-51faa76d@example.invalid",
+        "command_type": "create_demand",
+        "binding_hash": "7c5c573a15f9ec88a4c04fa82486a04a661b90674c0cd1296ca44b57be442f50",
+        "result": "{\n \"doctype\": \"SHD Demand\",\n \"name\": \"grqlamov4k\",\n \"revision\": 1,\n \"status\": \"Open\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "07d056531484b01029cf4a8785ecdf34d509363e494798cf1100a6777ecdcc74",
+        "creation": "2026-12-02 17:04:21.795693",
+        "modified": "2026-12-02 17:04:21.844829",
+        "modified_by": "inv-keeper-51faa76d@example.invalid",
+        "owner": "inv-keeper-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "",
+        "customer": null,
+        "site": null,
+        "status": "Applied",
+        "revision": 1,
+        "details": "{\n \"access_checks\": [\n  {\n   \"action\": \"operate\",\n   \"doctype\": \"SHD Work Order\",\n   \"name\": \"grpigjgt1f\"\n  },\n  {\n   \"action\": \"read\",\n   \"doctype\": \"SHD Work Source\",\n   \"name\": \"groopct1b8\"\n  },\n  {\n   \"action\": \"read\",\n   \"doctype\": \"SHD Incident\",\n   \"name\": \"gro70iarnm\"\n  },\n  {\n   \"action\": \"read\",\n   \"doctype\": \"SHD Equipment\",\n   \"name\": \"grjusosjbq\"\n  },\n  {\n   \"action\": \"operate\",\n   \"doctype\": \"SHD Reservation\",\n   \"name\": \"grqd0i3l80\"\n  }\n ]\n}",
+        "actor": "inv-keeper-51faa76d@example.invalid",
+        "command_type": "reserve",
+        "binding_hash": "26c7be71e2c6a7f14326d651d41ea7b12fc2622bdc8d90cdfa83681ff60b4871",
+        "result": "{\n \"doctype\": \"SHD Reservation\",\n \"name\": \"grqd0i3l80\",\n \"revision\": 1,\n \"status\": \"Held\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      }
+    ]
+  },
+  "SHD Event": {
+    "found": 20,
+    "matching_demand_or_actor": [
+      {
+        "name": "bhr9mcs64i",
+        "creation": "2026-12-03 17:29:51.574447",
+        "modified": "2026-12-03 17:29:51.574447",
+        "modified_by": "inv-keeper-51faa76d@example.invalid",
+        "owner": "inv-keeper-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "SHD Acceptance",
+        "customer": "ACC Customer A",
+        "site": "grhble475t",
+        "status": "Recorded",
+        "revision": 1,
+        "details": null,
+        "event_type": "RejectedPurchaseReturned",
+        "aggregate_type": "SHD Demand",
+        "aggregate_id": "grqlamov4k",
+        "aggregate_version": 7,
+        "occurred_at": "2026-12-03 17:29:51.573875",
+        "recorded_at": "2026-12-03 17:29:51.573878",
+        "actor": "inv-keeper-51faa76d@example.invalid",
+        "command_id": "688f0b60b9cc3537ab3a757caff7cd3390ff450dcc7a0f48e1744a6f4c3d8c0f",
+        "supersedes_event": null,
+        "payload": "{\n \"company\": \"SHD Acceptance\",\n \"creation\": \"2026-12-02 17:04:21.889152\",\n \"customer\": \"ACC Customer A\",\n \"details\": \"{\\n \\\"accepted_total\\\": \\\"3.0\\\",\\n \\\"allocation_initialized\\\": true,\\n \\\"approval_reason\\\": \\\"Synthetic prerequisite: independent approval of 4 missing units\\\",\\n \\\"approved_by\\\": \\\"inv-manager-51faa76d@example.invalid\\\",\\n \\\"approved_hash\\\": \\\"277197cf92185aade27b856ad0d6793521102b67aff0a94a4da593c0986ac781\\\",\\n \\\"last_receipt\\\": \\\"MAT-PRE-2026-00006\\\",\\n \\\"last_rejected_quantity\\\": \\\"1\\\",\\n \\\"last_supplier_return\\\": \\\"MAT-PRE-2026-00007\\\",\\n \\\"net_quantity\\\": \\\"4.0\\\",\\n \\\"purchase_binding_hash\\\": \\\"277197cf92185aade27b856ad0d6793521102b67aff0a94a4da593c0986ac781\\\",\\n \\\"supplier_return_reason\\\": \\\"MUSE-QA MC06 tra 1 hang loi ve NCC (prep007)\\\"\\n}\",\n \"docstatus\": 0,\n \"doctype\": \"SHD Demand\",\n \"eta\": \"2026-12-07\",\n \"idx\": 0,\n \"item\": \"ACC-PART\",\n \"material_request\": \"MAT-MR-2026-00008\",\n \"modified\": \"2026-12-03 17:29:51.568015\",\n \"modified_by\": \"inv-keeper-51faa76d@example.invalid\",\n \"name\": \"grqlamov4k\",\n \"needed_at\": \"2026-12-07\",\n \"owner\": \"inv-purchaser-51faa76d@example.invalid\",\n \"purchase_order\": \"PUR-ORD-2026-00007\",\n \"quantity\": 5.0,\n \"revision\": 7,\n \"site\": \"grhble475t\",\n \"status\": \"Partially fulfilled\",\n \"warehouse\": \"Inv 51faa76d Stores - SAC\",\n \"work_order\": \"grpigjgt1f\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "a54bbqh9jo",
+        "creation": "2026-12-03 17:27:28.457739",
+        "modified": "2026-12-03 17:27:28.457739",
+        "modified_by": "inv-keeper-51faa76d@example.invalid",
+        "owner": "inv-keeper-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "SHD Acceptance",
+        "customer": "ACC Customer A",
+        "site": "grhble475t",
+        "status": "Recorded",
+        "revision": 1,
+        "details": null,
+        "event_type": "SupplyReceived",
+        "aggregate_type": "SHD Demand",
+        "aggregate_id": "grqlamov4k",
+        "aggregate_version": 6,
+        "occurred_at": "2026-12-03 17:27:28.457643",
+        "recorded_at": "2026-12-03 17:27:28.457645",
+        "actor": "inv-keeper-51faa76d@example.invalid",
+        "command_id": "48f8b8833436bcb9d639761ad9fb8bc678350450f8f9cc19582dca36fe575dc7",
+        "supersedes_event": null,
+        "payload": "{\n \"company\": \"SHD Acceptance\",\n \"creation\": \"2026-12-02 17:04:21.889152\",\n \"customer\": \"ACC Customer A\",\n \"details\": \"{\\n \\\"accepted_total\\\": \\\"3.0\\\",\\n \\\"allocation_initialized\\\": true,\\n \\\"approval_reason\\\": \\\"Synthetic prerequisite: independent approval of 4 missing units\\\",\\n \\\"approved_by\\\": \\\"inv-manager-51faa76d@example.invalid\\\",\\n \\\"approved_hash\\\": \\\"277197cf92185aade27b856ad0d6793521102b67aff0a94a4da593c0986ac781\\\",\\n \\\"last_receipt\\\": \\\"MAT-PRE-2026-00006\\\",\\n \\\"last_rejected_quantity\\\": \\\"1\\\",\\n \\\"net_quantity\\\": \\\"4.0\\\",\\n \\\"purchase_binding_hash\\\": \\\"277197cf92185aade27b856ad0d6793521102b67aff0a94a4da593c0986ac781\\\"\\n}\",\n \"docstatus\": 0,\n \"doctype\": \"SHD Demand\",\n \"eta\": \"2026-12-07\",\n \"idx\": 0,\n \"item\": \"ACC-PART\",\n \"material_request\": \"MAT-MR-2026-00008\",\n \"modified\": \"2026-12-03 17:27:28.455084\",\n \"modified_by\": \"inv-keeper-51faa76d@example.invalid\",\n \"name\": \"grqlamov4k\",\n \"needed_at\": \"2026-12-07\",\n \"owner\": \"inv-purchaser-51faa76d@example.invalid\",\n \"purchase_order\": \"PUR-ORD-2026-00007\",\n \"quantity\": 5.0,\n \"revision\": 6,\n \"site\": \"grhble475t\",\n \"status\": \"Partially fulfilled\",\n \"warehouse\": \"Inv 51faa76d Stores - SAC\",\n \"work_order\": \"grpigjgt1f\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "a54ou37v54",
+        "creation": "2026-12-03 17:27:28.452250",
+        "modified": "2026-12-03 17:27:28.452250",
+        "modified_by": "inv-keeper-51faa76d@example.invalid",
+        "owner": "inv-keeper-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "SHD Acceptance",
+        "customer": "ACC Customer A",
+        "site": "grhble475t",
+        "status": "Recorded",
+        "revision": 1,
+        "details": null,
+        "event_type": "Created",
+        "aggregate_type": "SHD Supply Allocation",
+        "aggregate_id": "a54kjgpshc",
+        "aggregate_version": 1,
+        "occurred_at": "2026-12-03 17:27:28.452156",
+        "recorded_at": "2026-12-03 17:27:28.452157",
+        "actor": "inv-keeper-51faa76d@example.invalid",
+        "command_id": "48f8b8833436bcb9d639761ad9fb8bc678350450f8f9cc19582dca36fe575dc7",
+        "supersedes_event": null,
+        "payload": "{\n \"allocated_qty\": 3.0,\n \"company\": \"SHD Acceptance\",\n \"creation\": \"2026-12-03 17:27:28.450656\",\n \"customer\": \"ACC Customer A\",\n \"demand\": \"grqlamov4k\",\n \"details\": null,\n \"docstatus\": 0,\n \"doctype\": \"SHD Supply Allocation\",\n \"idx\": 0,\n \"item\": \"ACC-PART\",\n \"modified\": \"2026-12-03 17:27:28.450656\",\n \"modified_by\": \"inv-keeper-51faa76d@example.invalid\",\n \"name\": \"a54kjgpshc\",\n \"owner\": \"inv-keeper-51faa76d@example.invalid\",\n \"purchase_receipt\": \"MAT-PRE-2026-00006\",\n \"reservation\": \"a54cibgbk2\",\n \"revision\": 1,\n \"site\": \"grhble475t\",\n \"source_row\": \"a524409fa5\",\n \"status\": \"Allocated\",\n \"warehouse\": \"Inv 51faa76d Stores - SAC\",\n \"work_order\": \"grpigjgt1f\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "a54gdoeokj",
+        "creation": "2026-12-03 17:27:28.447223",
+        "modified": "2026-12-03 17:27:28.447223",
+        "modified_by": "inv-keeper-51faa76d@example.invalid",
+        "owner": "inv-keeper-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "SHD Acceptance",
+        "customer": "ACC Customer A",
+        "site": "grhble475t",
+        "status": "Recorded",
+        "revision": 1,
+        "details": null,
+        "event_type": "Created",
+        "aggregate_type": "SHD Reservation",
+        "aggregate_id": "a54cibgbk2",
+        "aggregate_version": 1,
+        "occurred_at": "2026-12-03 17:27:28.447064",
+        "recorded_at": "2026-12-03 17:27:28.447065",
+        "actor": "inv-keeper-51faa76d@example.invalid",
+        "command_id": "48f8b8833436bcb9d639761ad9fb8bc678350450f8f9cc19582dca36fe575dc7",
+        "supersedes_event": null,
+        "payload": "{\n \"company\": \"SHD Acceptance\",\n \"creation\": \"2026-12-03 17:27:28.444438\",\n \"customer\": \"ACC Customer A\",\n \"details\": null,\n \"docstatus\": 0,\n \"doctype\": \"SHD Reservation\",\n \"expires_at\": \"2026-12-08 00:00:00\",\n \"idx\": 0,\n \"item\": \"ACC-PART\",\n \"modified\": \"2026-12-03 17:27:28.444438\",\n \"modified_by\": \"inv-keeper-51faa76d@example.invalid\",\n \"name\": \"a54cibgbk2\",\n \"owner\": \"inv-keeper-51faa76d@example.invalid\",\n \"plan_line\": null,\n \"quantity\": 3.0,\n \"remaining_qty\": 3.0,\n \"revision\": 1,\n \"site\": \"grhble475t\",\n \"source_reservation\": null,\n \"status\": \"Held\",\n \"warehouse\": \"Inv 51faa76d Stores - SAC\",\n \"work_order\": \"grpigjgt1f\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "gruvb0dvsl",
+        "creation": "2026-12-02 17:04:22.284778",
+        "modified": "2026-12-02 17:04:22.284778",
+        "modified_by": "inv-manager-51faa76d@example.invalid",
+        "owner": "inv-manager-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "SHD Acceptance",
+        "customer": "ACC Customer A",
+        "site": "grhble475t",
+        "status": "Recorded",
+        "revision": 1,
+        "details": null,
+        "event_type": "PurchaseOrderApproved",
+        "aggregate_type": "SHD Demand",
+        "aggregate_id": "grqlamov4k",
+        "aggregate_version": 5,
+        "occurred_at": "2026-12-02 17:04:22.284616",
+        "recorded_at": "2026-12-02 17:04:22.284619",
+        "actor": "inv-manager-51faa76d@example.invalid",
+        "command_id": "c4aa19ad1777a26b416d64f7acb5dd8d5930624d46750db3c440253c71874e9b",
+        "supersedes_event": null,
+        "payload": "{\n \"company\": \"SHD Acceptance\",\n \"creation\": \"2026-12-02 17:04:21.889152\",\n \"customer\": \"ACC Customer A\",\n \"details\": \"{\\n \\\"allocation_initialized\\\": true,\\n \\\"approval_reason\\\": \\\"Synthetic prerequisite: independent approval of 4 missing units\\\",\\n \\\"approved_by\\\": \\\"inv-manager-51faa76d@example.invalid\\\",\\n \\\"approved_hash\\\": \\\"277197cf92185aade27b856ad0d6793521102b67aff0a94a4da593c0986ac781\\\",\\n \\\"net_quantity\\\": \\\"4.0\\\",\\n \\\"purchase_binding_hash\\\": \\\"277197cf92185aade27b856ad0d6793521102b67aff0a94a4da593c0986ac781\\\"\\n}\",\n \"docstatus\": 0,\n \"doctype\": \"SHD Demand\",\n \"eta\": \"2026-12-07\",\n \"idx\": 0,\n \"item\": \"ACC-PART\",\n \"material_request\": \"MAT-MR-2026-00008\",\n \"modified\": \"2026-12-02 17:04:22.282146\",\n \"modified_by\": \"inv-manager-51faa76d@example.invalid\",\n \"name\": \"grqlamov4k\",\n \"needed_at\": \"2026-12-07\",\n \"owner\": \"inv-purchaser-51faa76d@example.invalid\",\n \"purchase_order\": \"PUR-ORD-2026-00007\",\n \"quantity\": 5.0,\n \"revision\": 5,\n \"site\": \"grhble475t\",\n \"status\": \"Ordered\",\n \"warehouse\": \"Inv 51faa76d Stores - SAC\",\n \"work_order\": \"grpigjgt1f\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "grud7psg53",
+        "creation": "2026-12-02 17:04:22.280699",
+        "modified": "2026-12-02 17:04:22.280699",
+        "modified_by": "inv-manager-51faa76d@example.invalid",
+        "owner": "inv-manager-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "SHD Acceptance",
+        "customer": "ACC Customer A",
+        "site": "grhble475t",
+        "status": "Recorded",
+        "revision": 1,
+        "details": null,
+        "event_type": "PrimaryPurchaseApproved",
+        "aggregate_type": "SHD Demand Supply",
+        "aggregate_id": "grt1djk1qd",
+        "aggregate_version": 2,
+        "occurred_at": "2026-12-02 17:04:22.280527",
+        "recorded_at": "2026-12-02 17:04:22.280530",
+        "actor": "inv-manager-51faa76d@example.invalid",
+        "command_id": "c4aa19ad1777a26b416d64f7acb5dd8d5930624d46750db3c440253c71874e9b",
+        "supersedes_event": null,
+        "payload": "{\n \"approved_by\": \"inv-manager-51faa76d@example.invalid\",\n \"binding_hash\": \"277197cf92185aade27b856ad0d6793521102b67aff0a94a4da593c0986ac781\",\n \"company\": \"SHD Acceptance\",\n \"creation\": \"2026-12-02 17:04:22.186644\",\n \"customer\": \"ACC Customer A\",\n \"demand\": \"grqlamov4k\",\n \"details\": \"{\\n \\\"native_modified\\\": \\\"2026-12-02 17:04:22.082331\\\"\\n}\",\n \"docstatus\": 0,\n \"doctype\": \"SHD Demand Supply\",\n \"idx\": 0,\n \"item\": \"ACC-PART\",\n \"link_kind\": \"Primary\",\n \"material_request\": \"MAT-MR-2026-00008\",\n \"modified\": \"2026-12-02 17:04:22.275921\",\n \"modified_by\": \"inv-manager-51faa76d@example.invalid\",\n \"name\": \"grt1djk1qd\",\n \"ordered_qty\": 4.0,\n \"owner\": \"inv-purchaser-51faa76d@example.invalid\",\n \"prepared_by\": \"inv-purchaser-51faa76d@example.invalid\",\n \"purchase_order\": \"PUR-ORD-2026-00007\",\n \"revision\": 2,\n \"site\": \"grhble475t\",\n \"status\": \"Ordered\",\n \"warehouse\": \"Inv 51faa76d Stores - SAC\",\n \"work_order\": \"grpigjgt1f\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "grt9dstuld",
+        "creation": "2026-12-02 17:04:22.195552",
+        "modified": "2026-12-02 17:04:22.195552",
+        "modified_by": "inv-purchaser-51faa76d@example.invalid",
+        "owner": "inv-purchaser-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "SHD Acceptance",
+        "customer": "ACC Customer A",
+        "site": "grhble475t",
+        "status": "Recorded",
+        "revision": 1,
+        "details": null,
+        "event_type": "PurchaseOrderPrepared",
+        "aggregate_type": "SHD Demand",
+        "aggregate_id": "grqlamov4k",
+        "aggregate_version": 4,
+        "occurred_at": "2026-12-02 17:04:22.195434",
+        "recorded_at": "2026-12-02 17:04:22.195437",
+        "actor": "inv-purchaser-51faa76d@example.invalid",
+        "command_id": "171a3ceda84f1eac59c1c8d8485ea8afee64c1609db0b2c67aaf98be35d41d07",
+        "supersedes_event": null,
+        "payload": "{\n \"company\": \"SHD Acceptance\",\n \"creation\": \"2026-12-02 17:04:21.889152\",\n \"customer\": \"ACC Customer A\",\n \"details\": \"{\\n \\\"allocation_initialized\\\": true,\\n \\\"net_quantity\\\": \\\"4.0\\\",\\n \\\"purchase_binding_hash\\\": \\\"277197cf92185aade27b856ad0d6793521102b67aff0a94a4da593c0986ac781\\\"\\n}\",\n \"docstatus\": 0,\n \"doctype\": \"SHD Demand\",\n \"eta\": \"2026-12-07\",\n \"idx\": 0,\n \"item\": \"ACC-PART\",\n \"material_request\": \"MAT-MR-2026-00008\",\n \"modified\": \"2026-12-02 17:04:22.192375\",\n \"modified_by\": \"inv-purchaser-51faa76d@example.invalid\",\n \"name\": \"grqlamov4k\",\n \"needed_at\": \"2026-12-07\",\n \"owner\": \"inv-purchaser-51faa76d@example.invalid\",\n \"purchase_order\": \"PUR-ORD-2026-00007\",\n \"quantity\": 5.0,\n \"revision\": 4,\n \"site\": \"grhble475t\",\n \"status\": \"Open\",\n \"warehouse\": \"Inv 51faa76d Stores - SAC\",\n \"work_order\": \"grpigjgt1f\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "grtlj65v1j",
+        "creation": "2026-12-02 17:04:22.190730",
+        "modified": "2026-12-02 17:04:22.190730",
+        "modified_by": "inv-purchaser-51faa76d@example.invalid",
+        "owner": "inv-purchaser-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "SHD Acceptance",
+        "customer": "ACC Customer A",
+        "site": "grhble475t",
+        "status": "Recorded",
+        "revision": 1,
+        "details": null,
+        "event_type": "Created",
+        "aggregate_type": "SHD Demand Supply",
+        "aggregate_id": "grt1djk1qd",
+        "aggregate_version": 1,
+        "occurred_at": "2026-12-02 17:04:22.190548",
+        "recorded_at": "2026-12-02 17:04:22.190549",
+        "actor": "inv-purchaser-51faa76d@example.invalid",
+        "command_id": "171a3ceda84f1eac59c1c8d8485ea8afee64c1609db0b2c67aaf98be35d41d07",
+        "supersedes_event": null,
+        "payload": "{\n \"approved_by\": null,\n \"binding_hash\": \"277197cf92185aade27b856ad0d6793521102b67aff0a94a4da593c0986ac781\",\n \"company\": \"SHD Acceptance\",\n \"creation\": \"2026-12-02 17:04:22.186644\",\n \"customer\": \"ACC Customer A\",\n \"demand\": \"grqlamov4k\",\n \"details\": \"{\\n \\\"native_modified\\\": \\\"2026-12-02 17:04:22.082331\\\"\\n}\",\n \"docstatus\": 0,\n \"doctype\": \"SHD Demand Supply\",\n \"idx\": 0,\n \"item\": \"ACC-PART\",\n \"link_kind\": \"Primary\",\n \"material_request\": \"MAT-MR-2026-00008\",\n \"modified\": \"2026-12-02 17:04:22.186644\",\n \"modified_by\": \"inv-purchaser-51faa76d@example.invalid\",\n \"name\": \"grt1djk1qd\",\n \"ordered_qty\": 4.0,\n \"owner\": \"inv-purchaser-51faa76d@example.invalid\",\n \"prepared_by\": \"inv-purchaser-51faa76d@example.invalid\",\n \"purchase_order\": \"PUR-ORD-2026-00007\",\n \"revision\": 1,\n \"site\": \"grhble475t\",\n \"status\": \"Draft\",\n \"warehouse\": \"Inv 51faa76d Stores - SAC\",\n \"work_order\": \"grpigjgt1f\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "grs1ru8pi9",
+        "creation": "2026-12-02 17:04:22.001935",
+        "modified": "2026-12-02 17:04:22.001935",
+        "modified_by": "inv-purchaser-51faa76d@example.invalid",
+        "owner": "inv-purchaser-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "SHD Acceptance",
+        "customer": "ACC Customer A",
+        "site": "grhble475t",
+        "status": "Recorded",
+        "revision": 1,
+        "details": null,
+        "event_type": "RequisitionPrepared",
+        "aggregate_type": "SHD Demand",
+        "aggregate_id": "grqlamov4k",
+        "aggregate_version": 3,
+        "occurred_at": "2026-12-02 17:04:22.001759",
+        "recorded_at": "2026-12-02 17:04:22.001764",
+        "actor": "inv-purchaser-51faa76d@example.invalid",
+        "command_id": "ffa58c03730767de1926ae57558644aa5c843e6ce1d3bcceac4e94a06d35ebe8",
+        "supersedes_event": null,
+        "payload": "{\n \"company\": \"SHD Acceptance\",\n \"creation\": \"2026-12-02 17:04:21.889152\",\n \"customer\": \"ACC Customer A\",\n \"details\": \"{\\n \\\"allocation_initialized\\\": true,\\n \\\"net_quantity\\\": \\\"4.0\\\"\\n}\",\n \"docstatus\": 0,\n \"doctype\": \"SHD Demand\",\n \"eta\": null,\n \"idx\": 0,\n \"item\": \"ACC-PART\",\n \"material_request\": \"MAT-MR-2026-00008\",\n \"modified\": \"2026-12-02 17:04:21.994814\",\n \"modified_by\": \"inv-purchaser-51faa76d@example.invalid\",\n \"name\": \"grqlamov4k\",\n \"needed_at\": \"2026-12-07\",\n \"owner\": \"inv-purchaser-51faa76d@example.invalid\",\n \"purchase_order\": null,\n \"quantity\": 5.0,\n \"revision\": 3,\n \"site\": \"grhble475t\",\n \"status\": \"Open\",\n \"warehouse\": \"Inv 51faa76d Stores - SAC\",\n \"work_order\": \"grpigjgt1f\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "grrlnh4loh",
+        "creation": "2026-12-02 17:04:21.958075",
+        "modified": "2026-12-02 17:04:21.958075",
+        "modified_by": "inv-purchaser-51faa76d@example.invalid",
+        "owner": "inv-purchaser-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "SHD Acceptance",
+        "customer": "ACC Customer A",
+        "site": "grhble475t",
+        "status": "Recorded",
+        "revision": 1,
+        "details": null,
+        "event_type": "Created",
+        "aggregate_type": "SHD Supply Allocation",
+        "aggregate_id": "grru1b40ru",
+        "aggregate_version": 1,
+        "occurred_at": "2026-12-02 17:04:21.957941",
+        "recorded_at": "2026-12-02 17:04:21.957942",
+        "actor": "inv-purchaser-51faa76d@example.invalid",
+        "command_id": "ffa58c03730767de1926ae57558644aa5c843e6ce1d3bcceac4e94a06d35ebe8",
+        "supersedes_event": null,
+        "payload": "{\n \"allocated_qty\": 1.0,\n \"company\": \"SHD Acceptance\",\n \"creation\": \"2026-12-02 17:04:21.954286\",\n \"customer\": \"ACC Customer A\",\n \"demand\": \"grqlamov4k\",\n \"details\": null,\n \"docstatus\": 0,\n \"doctype\": \"SHD Supply Allocation\",\n \"idx\": 0,\n \"item\": \"ACC-PART\",\n \"modified\": \"2026-12-02 17:04:21.954286\",\n \"modified_by\": \"inv-purchaser-51faa76d@example.invalid\",\n \"name\": \"grru1b40ru\",\n \"owner\": \"inv-purchaser-51faa76d@example.invalid\",\n \"purchase_receipt\": null,\n \"reservation\": \"grqd0i3l80\",\n \"revision\": 1,\n \"site\": \"grhble475t\",\n \"source_row\": null,\n \"status\": \"Allocated\",\n \"warehouse\": \"Inv 51faa76d Stores - SAC\",\n \"work_order\": \"grpigjgt1f\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "grrtsr7s6q",
+        "creation": "2026-12-02 17:04:21.903575",
+        "modified": "2026-12-02 17:04:21.903575",
+        "modified_by": "inv-purchaser-51faa76d@example.invalid",
+        "owner": "inv-purchaser-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "SHD Acceptance",
+        "customer": "ACC Customer A",
+        "site": "grhble475t",
+        "status": "Recorded",
+        "revision": 1,
+        "details": null,
+        "event_type": "DemandAllocationInitialized",
+        "aggregate_type": "SHD Demand",
+        "aggregate_id": "grqlamov4k",
+        "aggregate_version": 2,
+        "occurred_at": "2026-12-02 17:04:21.903384",
+        "recorded_at": "2026-12-02 17:04:21.903386",
+        "actor": "inv-purchaser-51faa76d@example.invalid",
+        "command_id": "ffa58c03730767de1926ae57558644aa5c843e6ce1d3bcceac4e94a06d35ebe8",
+        "supersedes_event": null,
+        "payload": "{\n \"company\": \"SHD Acceptance\",\n \"creation\": \"2026-12-02 17:04:21.889152\",\n \"customer\": \"ACC Customer A\",\n \"details\": \"{\\n \\\"allocation_initialized\\\": true\\n}\",\n \"docstatus\": 0,\n \"doctype\": \"SHD Demand\",\n \"eta\": null,\n \"idx\": 0,\n \"item\": \"ACC-PART\",\n \"material_request\": null,\n \"modified\": \"2026-12-02 17:04:21.899733\",\n \"modified_by\": \"inv-purchaser-51faa76d@example.invalid\",\n \"name\": \"grqlamov4k\",\n \"needed_at\": \"2026-12-07\",\n \"owner\": \"inv-purchaser-51faa76d@example.invalid\",\n \"purchase_order\": null,\n \"quantity\": 5.0,\n \"revision\": 2,\n \"site\": \"grhble475t\",\n \"status\": \"Open\",\n \"warehouse\": \"Inv 51faa76d Stores - SAC\",\n \"work_order\": \"grpigjgt1f\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "grq14cvqsa",
+        "creation": "2026-12-02 17:04:21.891719",
+        "modified": "2026-12-02 17:04:21.891719",
+        "modified_by": "inv-purchaser-51faa76d@example.invalid",
+        "owner": "inv-purchaser-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "SHD Acceptance",
+        "customer": "ACC Customer A",
+        "site": "grhble475t",
+        "status": "Recorded",
+        "revision": 1,
+        "details": null,
+        "event_type": "Created",
+        "aggregate_type": "SHD Demand",
+        "aggregate_id": "grqlamov4k",
+        "aggregate_version": 1,
+        "occurred_at": "2026-12-02 17:04:21.891554",
+        "recorded_at": "2026-12-02 17:04:21.891555",
+        "actor": "inv-purchaser-51faa76d@example.invalid",
+        "command_id": "e2794d6a9a5232a8dec184e6b6b7ca371620a55b859958c2ce33c561a27ebd41",
+        "supersedes_event": null,
+        "payload": "{\n \"company\": \"SHD Acceptance\",\n \"creation\": \"2026-12-02 17:04:21.889152\",\n \"customer\": \"ACC Customer A\",\n \"details\": null,\n \"docstatus\": 0,\n \"doctype\": \"SHD Demand\",\n \"eta\": null,\n \"idx\": 0,\n \"item\": \"ACC-PART\",\n \"material_request\": null,\n \"modified\": \"2026-12-02 17:04:21.889152\",\n \"modified_by\": \"inv-purchaser-51faa76d@example.invalid\",\n \"name\": \"grqlamov4k\",\n \"needed_at\": \"2026-12-07\",\n \"owner\": \"inv-purchaser-51faa76d@example.invalid\",\n \"purchase_order\": null,\n \"quantity\": 5.0,\n \"revision\": 1,\n \"site\": \"grhble475t\",\n \"status\": \"Open\",\n \"warehouse\": \"Inv 51faa76d Stores - SAC\",\n \"work_order\": \"grpigjgt1f\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      },
+      {
+        "name": "grq0ji9m2r",
+        "creation": "2026-12-02 17:04:21.843438",
+        "modified": "2026-12-02 17:04:21.843438",
+        "modified_by": "inv-keeper-51faa76d@example.invalid",
+        "owner": "inv-keeper-51faa76d@example.invalid",
+        "docstatus": 0,
+        "idx": 0,
+        "company": "SHD Acceptance",
+        "customer": "ACC Customer A",
+        "site": "grhble475t",
+        "status": "Recorded",
+        "revision": 1,
+        "details": null,
+        "event_type": "Created",
+        "aggregate_type": "SHD Reservation",
+        "aggregate_id": "grqd0i3l80",
+        "aggregate_version": 1,
+        "occurred_at": "2026-12-02 17:04:21.843282",
+        "recorded_at": "2026-12-02 17:04:21.843283",
+        "actor": "inv-keeper-51faa76d@example.invalid",
+        "command_id": "07d056531484b01029cf4a8785ecdf34d509363e494798cf1100a6777ecdcc74",
+        "supersedes_event": null,
+        "payload": "{\n \"company\": \"SHD Acceptance\",\n \"creation\": \"2026-12-02 17:04:21.841187\",\n \"customer\": \"ACC Customer A\",\n \"details\": null,\n \"docstatus\": 0,\n \"doctype\": \"SHD Reservation\",\n \"expires_at\": \"2026-12-07 17:04:20.050698\",\n \"idx\": 0,\n \"item\": \"ACC-PART\",\n \"modified\": \"2026-12-02 17:04:21.841187\",\n \"modified_by\": \"inv-keeper-51faa76d@example.invalid\",\n \"name\": \"grqd0i3l80\",\n \"owner\": \"inv-keeper-51faa76d@example.invalid\",\n \"plan_line\": null,\n \"quantity\": 1.0,\n \"remaining_qty\": 1.0,\n \"revision\": 1,\n \"site\": \"grhble475t\",\n \"source_reservation\": null,\n \"status\": \"Held\",\n \"warehouse\": \"Inv 51faa76d Stores - SAC\",\n \"work_order\": \"grpigjgt1f\"\n}",
+        "_user_tags": null,
+        "_comments": null,
+        "_assign": null,
+        "_liked_by": null
+      }
+    ]
+  },
+  "purchase_receipts": [
+    {
+      "name": "MAT-PRE-2026-00006",
+      "owner": "Administrator",
+      "modified_by": "Administrator",
+      "docstatus": 1,
+      "is_return": 0,
+      "supplier": "ACC Supplier",
+      "company": "SHD Acceptance",
+      "items": [
+        {
+          "item_code": "ACC-PART",
+          "warehouse": "Inv 51faa76d Stores - SAC",
+          "qty": 3.0,
+          "rejected_qty": 1.0
+        }
+      ]
+    },
+    {
+      "name": "MAT-PRE-2026-00007",
+      "owner": "Administrator",
+      "modified_by": "Administrator",
+      "docstatus": 1,
+      "is_return": 1,
+      "supplier": "ACC Supplier",
+      "company": "SHD Acceptance",
+      "items": [
+        {
+          "item_code": "ACC-PART",
+          "warehouse": "Inv 51faa76d Reject - SAC",
+          "qty": -1.0,
+          "rejected_qty": 0.0
+        }
+      ]
+    }
+  ]
+}

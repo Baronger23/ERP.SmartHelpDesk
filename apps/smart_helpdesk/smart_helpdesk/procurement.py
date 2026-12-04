@@ -254,30 +254,33 @@ def return_rejected_purchase(purchase_receipt, quantity, reason):
     if receipt.docstatus != 1 or receipt.is_return or len(receipt.items) != 1 or not isinstance(reason, str) or not reason.strip():
         frappe.throw("Submitted original one-item receipt and return reason required")
     wo = read("SHD Work Order", doc.work_order)
-    from smart_helpdesk.inventory import bin_balance, warehouse_scope
+    from smart_helpdesk.inventory import _native_purchase_posting, bin_balance, warehouse_scope
     source = receipt.items[0]
+    if receipt.company != doc.company or source.item_code != doc.item or source.warehouse != doc.warehouse:
+        frappe.throw("Receipt must match the demand company, item and warehouse")
     warehouse_scope(wo, source.rejected_warehouse)
     if not source.rejected_qty or not frappe.db.get_value("Warehouse", source.rejected_warehouse, "is_rejected_warehouse"):
         frappe.throw("Receipt has no marked rejected stock to return")
     bin_balance(source.item_code, source.rejected_warehouse, doc.company)
     qty = number(quantity)
     from erpnext.stock.doctype.purchase_receipt.purchase_receipt import make_purchase_return_against_rejected_warehouse
-    returned = make_purchase_return_against_rejected_warehouse(receipt.name)
-    if len(returned.items) != 1:
-        frappe.throw("Return source is no longer available")
-    row = returned.items[0]
-    available = abs(Decimal(str(row.rejected_qty or row.received_qty or row.qty)))
-    if not available or qty > available:
-        frappe.throw("Return exceeds rejected quantity remaining on the receipt")
-    factor = qty / available
-    for field in ("qty", "received_qty", "rejected_qty", "stock_qty"):
-        if row.get(field):
-            row.set(field, float(Decimal(str(row.get(field))) * factor))
-    returned.custom_shd_demand = doc.name
-    returned.remarks = reason
-    returned.insert(ignore_permissions=True)
-    returned.flags.ignore_permissions = True
-    returned.submit()
+    with _native_purchase_posting():
+        returned = make_purchase_return_against_rejected_warehouse(receipt.name)
+        if len(returned.items) != 1:
+            frappe.throw("Return source is no longer available")
+        row = returned.items[0]
+        available = abs(Decimal(str(row.rejected_qty or row.received_qty or row.qty)))
+        if not available or qty > available:
+            frappe.throw("Return exceeds rejected quantity remaining on the receipt")
+        factor = qty / available
+        for field in ("qty", "received_qty", "rejected_qty", "stock_qty"):
+            if row.get(field):
+                row.set(field, float(Decimal(str(row.get(field))) * factor))
+        returned.custom_shd_demand = doc.name
+        returned.remarks = reason
+        returned.insert(ignore_permissions=True)
+        returned.flags.ignore_permissions = True
+        returned.submit()
     change(doc, "RejectedPurchaseReturned", {"details": {**(data(doc.details) or {}),
         "last_supplier_return": returned.name, "supplier_return_reason": reason}})
     return {**result(doc), "purchase_return": returned.name, "returned_quantity": str(qty)}
@@ -322,12 +325,18 @@ def close_purchase_supply(demand, expected_revision, purchase_order, reason):
     doc = locked("SHD Demand", demand)
     check_revision(doc, expected_revision)
     check_open(doc)
-    po = frappe.get_doc("Purchase Order", purchase_order, for_update=True)
-    po.check_permission("write")
-    if po.docstatus != 1 or po.status in ("Closed", "Cancelled") or po.company != doc.company or po.get("custom_shd_demand") != doc.name:
-        frappe.throw("Open submitted purchase for this demand required")
     if not isinstance(reason, str) or not reason.strip():
         frappe.throw("Supplier closure justification required")
+    from smart_helpdesk.inventory import usable_warehouse
+    usable_warehouse(read("SHD Work Order", doc.work_order), doc.warehouse)
+    po = frappe.get_doc("Purchase Order", purchase_order, for_update=True)
+    if po.docstatus != 1 or po.status in ("Closed", "Cancelled") or po.company != doc.company or po.get("custom_shd_demand") != doc.name:
+        frappe.throw("Open submitted purchase for this demand required")
+    if len(po.items) != 1 or po.items[0].item_code != doc.item or po.items[0].warehouse != doc.warehouse:
+        frappe.throw("Purchase order must match the demand item and warehouse")
+    # C-D17: service-manager authority is scoped to this exact service source.
+    # Native PO read/write is deliberately neither required nor granted. Keep
+    # the native status updater and the original actor/transaction for audit.
     po.update_status("Closed")
     name = frappe.db.get_value("SHD Demand Supply", {"purchase_order": po.name})
     if name:

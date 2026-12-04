@@ -1,0 +1,156 @@
+[
+  {
+    "case_id": "R05",
+    "step_id": "01-login",
+    "at": "2026-12-01T18:06:46.595Z",
+    "actor": "Guest",
+    "role": "AIS Service Manager / synthetic fixture",
+    "purpose": "Dùng manager riêng và fixture mới khi kiểm lại lỗi",
+    "action": "Mở đăng nhập sau khi logout phiên cũ",
+    "expected": "Đăng nhập bằng checker mới",
+    "actual": "Form đăng nhập; không tái sử dụng invoice FAIL cũ",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "v8iuph1aso",
+      "invoice": "ACC-SINV-2026-00007",
+      "payment": "ACC-PAY-2026-00007",
+      "charge": "v8n2t8dknm",
+      "total": 120,
+      "outstanding": 70
+    },
+    "screenshot": "screenshots/R05-01-login.jpg",
+    "url": "http://shd-test.final.localhost:8000/login?redirect-to=%2Fdesk"
+  },
+  {
+    "case_id": "R05",
+    "step_id": "02-invoice-before",
+    "at": "2026-12-01T18:06:59.111Z",
+    "actor": "followup-checker-d897b842@example.invalid",
+    "role": "AIS Service Manager / synthetic fixture",
+    "purpose": "Hóa đơn có payment dependency phải được bảo vệ",
+    "action": "Manager mở invoice mới ACC-SINV-2026-00007",
+    "expected": "Partly Paid total120 outstanding70",
+    "actual": "Partly Paid; total120/outstanding70; fixture mới",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "v8iuph1aso",
+      "invoice": "ACC-SINV-2026-00007",
+      "payment": "ACC-PAY-2026-00007",
+      "charge": "v8n2t8dknm",
+      "total": 120,
+      "outstanding": 70
+    },
+    "screenshot": "screenshots/R05-02-invoice-before.jpg",
+    "url": "http://shd-test.final.localhost:8000/desk/sales-invoice/ACC-SINV-2026-00007"
+  },
+  {
+    "case_id": "R05",
+    "step_id": "03-cancel-form",
+    "at": "2026-12-01T18:07:15.475Z",
+    "actor": "followup-checker-d897b842@example.invalid",
+    "role": "AIS Service Manager / synthetic fixture",
+    "purpose": "Lặp lại đúng tình huống đã phát hiện lỗi trên input mới",
+    "action": "Manager gửi hủy invoice có PE50",
+    "expected": "PAYMENT_DEPENDENCY, không đổi invoice/PE/charge",
+    "actual": "Form đúng invoice mới, lý do và dependency",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "v8iuph1aso",
+      "invoice": "ACC-SINV-2026-00007",
+      "payment": "ACC-PAY-2026-00007",
+      "charge": "v8n2t8dknm",
+      "total": 120,
+      "outstanding": 70
+    },
+    "screenshot": "screenshots/R05-03-cancel-form.jpg",
+    "url": "http://shd-test.final.localhost:8000/desk/sales-invoice/ACC-SINV-2026-00007"
+  },
+  {
+    "case_id": "R05",
+    "step_id": "04-payment-dependency-denied",
+    "at": "2026-12-01T18:07:22.071Z",
+    "actor": "followup-checker-d897b842@example.invalid",
+    "role": "AIS Service Manager / synthetic fixture",
+    "purpose": "Guard SHD chặn trước khi native có thể unlink payment",
+    "action": "Gửi cancel khi còn PE Submitted",
+    "expected": "Thông báo PAYMENT_DEPENDENCY",
+    "actual": "PAYMENT_DEPENDENCY: resolve linked payments or journal entries before cancelling the service invoice",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "v8iuph1aso",
+      "invoice": "ACC-SINV-2026-00007",
+      "payment": "ACC-PAY-2026-00007",
+      "charge": "v8n2t8dknm",
+      "total": 120,
+      "outstanding": 70
+    },
+    "screenshot": "screenshots/R05-04-payment-dependency-denied.jpg",
+    "url": "http://shd-test.final.localhost:8000/desk/sales-invoice/ACC-SINV-2026-00007"
+  },
+  {
+    "case_id": "R05",
+    "step_id": "05-invoice-unchanged",
+    "at": "2026-12-01T18:07:43.664Z",
+    "actor": "followup-checker-d897b842@example.invalid",
+    "role": "AIS Service Manager / synthetic fixture",
+    "purpose": "Từ chối phải giữ nguyên công nợ và trạng thái invoice",
+    "action": "Reload sau khi bị chặn",
+    "expected": "Partly Paid, outstanding70",
+    "actual": "Invoice vẫn Partly Paid/outstanding70",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "v8iuph1aso",
+      "invoice": "ACC-SINV-2026-00007",
+      "payment": "ACC-PAY-2026-00007",
+      "charge": "v8n2t8dknm",
+      "total": 120,
+      "outstanding": 70
+    },
+    "screenshot": "screenshots/R05-05-invoice-unchanged.jpg",
+    "url": "http://shd-test.final.localhost:8000/desk/sales-invoice/ACC-SINV-2026-00007"
+  },
+  {
+    "case_id": "R05",
+    "step_id": "06-payment-preserved",
+    "at": "2026-12-01T18:07:55.431Z",
+    "actor": "followup-checker-d897b842@example.invalid",
+    "role": "AIS Service Manager / synthetic fixture",
+    "purpose": "Khoản thu phải còn chứng từ và liên kết invoice gốc",
+    "action": "Mở Payment Entry sau từ chối hủy",
+    "expected": "PE Submitted50, reference invoice còn nguyên",
+    "actual": "PE vẫn Submitted; native references có invoice ACC-SINV-2026-00007",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "v8iuph1aso",
+      "invoice": "ACC-SINV-2026-00007",
+      "payment": "ACC-PAY-2026-00007",
+      "charge": "v8n2t8dknm",
+      "total": 120,
+      "outstanding": 70
+    },
+    "screenshot": "screenshots/R05-06-payment-preserved.jpg",
+    "url": "http://shd-test.final.localhost:8000/desk/payment-entry/ACC-PAY-2026-00007"
+  },
+  {
+    "case_id": "R05",
+    "step_id": "07-payment-reference-full",
+    "at": "2026-12-01T18:07:55.677Z",
+    "actor": "followup-checker-d897b842@example.invalid",
+    "role": "AIS Service Manager",
+    "purpose": "Lưu đầy đủ màn hình payment và dòng reference cho báo cáo",
+    "action": "Chụp toàn trang PE ở trạng thái chỉ đọc",
+    "expected": "Reference invoice/allocated50 giữ nguyên",
+    "actual": "Màn hình PE có reference ACC-SINV-2026-00007 allocated50",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "v8iuph1aso",
+      "invoice": "ACC-SINV-2026-00007",
+      "payment": "ACC-PAY-2026-00007",
+      "charge": "v8n2t8dknm",
+      "total": 120,
+      "outstanding": 70
+    },
+    "screenshot": "screenshots/R05-07-payment-reference-full.jpg",
+    "url": "http://shd-test.final.localhost:8000/desk/payment-entry/ACC-PAY-2026-00007"
+  }
+]

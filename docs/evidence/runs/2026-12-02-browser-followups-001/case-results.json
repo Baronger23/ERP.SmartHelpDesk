@@ -1,0 +1,148 @@
+[
+  {
+    "case_id": "R02",
+    "acceptance_ids": [
+      "T25",
+      "T43"
+    ],
+    "status": "PASS",
+    "actor": [
+      "followup-maker-37aa86fe@example.invalid",
+      "followup-checker-37aa86fe@example.invalid"
+    ],
+    "inputs": {
+      "work_order": "ha4nmj3gfv",
+      "demand": "ha506a1s64",
+      "supply": "ha7tp3uikq",
+      "purchase_order": "PUR-ORD-2026-00004",
+      "binding_hash": "dc7c8e3011d7f24321393a0709e137816796ecdf2a5659bf0713f27d959eb2b8"
+    },
+    "expected": "Maker with purchasing/manager roles denied self approval and native Submit; independent checker approval succeeds",
+    "actual": "Both server refusals observed on browser; independent checker approved unchanged binding; PO docstatus1 and supply Ordered",
+    "document_ids": {
+      "work_order": "ha4nmj3gfv",
+      "demand": "ha506a1s64",
+      "supply": "ha7tp3uikq",
+      "purchase_order": "PUR-ORD-2026-00004",
+      "binding_hash": "dc7c8e3011d7f24321393a0709e137816796ecdf2a5659bf0713f27d959eb2b8"
+    },
+    "artifacts": [
+      "screenshots/R02-01-supply-before.jpg",
+      "screenshots/R02-02-self-approve-form.jpg",
+      "screenshots/R02-03-self-approve-denied.jpg",
+      "screenshots/R02-04-native-po-draft.jpg",
+      "screenshots/R02-05-native-submit-confirm.jpg",
+      "screenshots/R02-06-native-submit-denied.jpg",
+      "screenshots/R02-07-checker-login.jpg",
+      "screenshots/R02-08-checker-before.jpg",
+      "screenshots/R02-09-checker-approval-form.jpg",
+      "screenshots/R02-10-independent-approved.jpg",
+      "steps.json",
+      "before.json",
+      "after-r02-r05.json"
+    ]
+  },
+  {
+    "case_id": "R03",
+    "acceptance_ids": [
+      "T36",
+      "T37",
+      "T38 (scoped lesson subset)"
+    ],
+    "status": "PASS",
+    "actor": {
+      "author": "followup-author-37aa86fe@example.invalid",
+      "reviewer": "followup-reviewer-37aa86fe@example.invalid",
+      "reader_a": "followup-tech-37aa86fe@example.invalid",
+      "reader_b": "followup-reader_b-37aa86fe@example.invalid"
+    },
+    "inputs": {
+      "accepted_work_order": "ha78fe3gme",
+      "unaccepted_work_order": "ha87m642q4",
+      "title": "Synthetic QA lesson 37aa86fe",
+      "source_reference": "synthetic:followup:37aa86fe"
+    },
+    "expected": "Reject source not accepted and self publication; independent publish; A sees lesson, B cannot; after revoke A search returns0",
+    "actual": "All specified browser branches observed; source/author/reviewer verified in final read. Initial fixture picker block resolved without product guard changes. A approved search total1 before revoke, B total0/URL denied, A total0 after revoke.",
+    "document_ids": {
+      "accepted_work_order": "ha78fe3gme",
+      "unaccepted_work_order": "ha87m642q4",
+      "title": "Synthetic QA lesson 37aa86fe",
+      "source_reference": "synthetic:followup:37aa86fe",
+      "lesson": "ll6jg3ot85"
+    },
+    "artifacts": [
+      "screenshots/R03-01-author-list.jpg",
+      "screenshots/R03-02-source-picker-blocked.jpg",
+      "screenshots/R03-03-unaccepted-source-form.jpg",
+      "screenshots/R03-04-unaccepted-source-denied.jpg",
+      "screenshots/R03-05-accepted-source-form.jpg",
+      "screenshots/R03-06-lesson-draft.jpg",
+      "screenshots/R03-07-self-publish-form.jpg",
+      "screenshots/R03-08-self-publish-denied.jpg",
+      "screenshots/R03-09-reviewer-draft.jpg",
+      "screenshots/R03-10-reviewer-publish-form.jpg",
+      "screenshots/R03-11-published.jpg",
+      "screenshots/R03-12-reader-a-source.jpg",
+      "screenshots/R03-13-reader-a-search-form.jpg",
+      "screenshots/R03-14-reader-a-found.jpg",
+      "screenshots/R03-15-reader-b-denied.jpg",
+      "screenshots/R03-16-reader-b-search-form.jpg",
+      "screenshots/R03-17-reader-b-empty.jpg",
+      "screenshots/R03-18-revoke-form.jpg",
+      "screenshots/R03-19-revoked.jpg",
+      "screenshots/R03-20-reader-a-history.jpg",
+      "screenshots/R03-21-after-revoke-search-form.jpg",
+      "screenshots/R03-22-after-revoke-empty.jpg",
+      "steps.json",
+      "final-state.json"
+    ]
+  },
+  {
+    "case_id": "R04",
+    "acceptance_ids": [
+      "T13 (browser lost response)",
+      "T42 (lost response/double click)"
+    ],
+    "status": "NOT RUN",
+    "expected": "Simulate response loss after committed write, retry same key; one effect",
+    "actual": "Documented CUA browser API and advertised capabilities do not expose route.fetch/abort or network interception. No substitute API test or rapid click used; no R04 write attempted.",
+    "artifacts": [
+      "r04-capabilities.json"
+    ]
+  },
+  {
+    "case_id": "R05",
+    "acceptance_ids": [
+      "T35 (payment dependency cancellation)"
+    ],
+    "status": "FAIL",
+    "actor": "followup-checker-37aa86fe@example.invalid",
+    "inputs": {
+      "work_order": "ha78fe3gme",
+      "invoice": "ACC-SINV-2026-00006",
+      "payment": "ACC-PAY-2026-00006",
+      "charge": "hadg7qn7rt",
+      "total": 120,
+      "outstanding": 70
+    },
+    "expected": "Cancellation refused; invoice remains submitted, Payment Entry reference intact",
+    "actual": "Invoice Cancelled (docstatus2); payment remains submitted50 but references removed; charge Reconciled, sales_invoice null. Native unlink setting=1; custom cancel lacks explicit dependency check.",
+    "document_ids": {
+      "work_order": "ha78fe3gme",
+      "invoice": "ACC-SINV-2026-00006",
+      "payment": "ACC-PAY-2026-00006",
+      "charge": "hadg7qn7rt",
+      "total": 120,
+      "outstanding": 70
+    },
+    "artifacts": [
+      "screenshots/R05-01-partly-paid-before.jpg",
+      "screenshots/R05-02-cancel-form.jpg",
+      "screenshots/R05-03-unexpected-cancel.jpg",
+      "before.json",
+      "after-r02-r05.json",
+      "cancel-policy-diagnostic.json"
+    ]
+  }
+]

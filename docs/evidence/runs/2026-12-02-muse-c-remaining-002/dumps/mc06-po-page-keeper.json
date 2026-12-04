@@ -1,0 +1,835 @@
+{
+  "title": "ACC Supplier - PUR-ORD-2026-00007",
+  "url": "http://shd-test.final.localhost:8000/desk/purchase-order/PUR-ORD-2026-00007",
+  "controls": [
+    {
+      "fieldname": "__newname",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "custom_shd_demand",
+      "label": "Custom Shd Demand",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "naming_series",
+      "label": "Series",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "supplier",
+      "label": "Supplier",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "supplier_name",
+      "label": "Supplier Name",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "order_confirmation_no",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "order_confirmation_date",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "transaction_date",
+      "label": "Date",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "transaction_time",
+      "label": "Time",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "schedule_date",
+      "label": "Required By",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "is_subcontracted",
+      "label": "Is Subcontracted\n\nis_subcontracted",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "has_unit_price_items",
+      "label": "has_unit_price_items",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "supplier_warehouse",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "cost_center",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "project",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "currency",
+      "label": "Currency",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "conversion_rate",
+      "label": "Exchange Rate",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "buying_price_list",
+      "label": "Price List",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "price_list_currency",
+      "label": "Price List Currency",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "plc_conversion_rate",
+      "label": "Price List Exchange Rate",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "ignore_pricing_rule",
+      "label": "ignore_pricing_rule",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "scan_barcode",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "last_scanned_warehouse",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "set_from_warehouse",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "set_warehouse",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "items",
+      "label": "Items",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "total_qty",
+      "label": "Total Quantity",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "total_net_weight",
+      "label": "Total Net Weight",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_total",
+      "label": "Total (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_net_total",
+      "label": "Net Total (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "total",
+      "label": "Total (INR)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "net_total",
+      "label": "Net Total (INR)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "pricing_rules",
+      "label": "Purchase Order Pricing Rule",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "set_reserve_warehouse",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "tax_category",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "taxes_and_charges",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "shipping_rule",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "incoterm",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "named_place",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "taxes",
+      "label": "Purchase Taxes and Charges",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_taxes_and_charges_added",
+      "label": "Taxes and Charges Added (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_taxes_and_charges_deducted",
+      "label": "Taxes and Charges Deducted (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_total_taxes_and_charges",
+      "label": "Total Taxes and Charges (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "taxes_and_charges_added",
+      "label": "Taxes and Charges Added (INR)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "taxes_and_charges_deducted",
+      "label": "Taxes and Charges Deducted (INR)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "total_taxes_and_charges",
+      "label": "Total Taxes and Charges (INR)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "grand_total",
+      "label": "Grand Total (INR)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "in_words",
+      "label": "In Words",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "disable_rounded_total",
+      "label": "Disable Rounded Total\n\ndisable_rounded_total",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "rounding_adjustment",
+      "label": "Rounding Adjustment (INR)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "rounded_total",
+      "label": "Rounded Total (INR)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_grand_total",
+      "label": "Grand Total (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_in_words",
+      "label": "In Words",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_rounding_adjustment",
+      "label": "Rounding Adjustment (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_rounded_total",
+      "label": "Rounded Total (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "advance_paid",
+      "label": "Advance Paid (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "apply_discount_on",
+      "label": "Apply Additional Discount On",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "base_discount_amount",
+      "label": "Additional Discount Amount (Company Currency) (VND)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "additional_discount_percentage",
+      "label": "Additional Discount Percentage",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "discount_amount",
+      "label": "Additional Discount Amount (INR)",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "other_charges_calculation",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "item_wise_tax_details",
+      "label": "Item Wise Tax Details",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "supplier_address",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "address_display",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "supplier_group",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "contact_person",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "contact_display",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "contact_mobile",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "contact_email",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "dispatch_address",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "dispatch_address_display",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "shipping_address",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "shipping_address_display",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "billing_address",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "billing_address_display",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "customer",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "customer_name",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "customer_contact_person",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "customer_contact_display",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "customer_contact_mobile",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "customer_contact_email",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "payment_terms_template",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "payment_schedule",
+      "label": "Payment Schedule",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "tc_name",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "terms",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "advance_payment_status",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "per_billed",
+      "label": "% Billed",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "per_received",
+      "label": "% Received",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "letter_head",
+      "label": "Letter Head",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "group_same_items",
+      "label": "Group same items\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tgroup_same_items",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "select_print_heading",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "language",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "from_date",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "to_date",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "auto_repeat",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "update_auto_repeat_reference",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "title",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "party_account_currency",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "represents_company",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "ref_sq",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "amended_from",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "mps",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "is_internal_supplier",
+      "label": "Is Internal Supplier\n\t\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\n\t\tis_internal_supplier",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "inter_company_order_reference",
+      "label": "",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "is_old_subcontracting_flow",
+      "label": "is_old_subcontracting_flow",
+      "type": "none",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "supplied_items",
+      "label": "Supplied Items",
+      "type": "input:checkbox",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "comment",
+      "label": "comment",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    }
+  ],
+  "btns": [
+    "Discard",
+    "Save",
+    "Update Items",
+    "Create",
+    "Actions",
+    "Details",
+    "Address & Contact",
+    "Drop Ship",
+    "Terms",
+    "More Info",
+    "Connections",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Update Auto Repeat Reference",
+    "Delete",
+    "Edit",
+    "Delete all",
+    "Duplicate rows",
+    "Add row",
+    "Add multiple",
+    "Download",
+    "Upload",
+    "Comment"
+  ],
+  "tables": [],
+  "modals": [],
+  "bodyText": "Buying\nERPNext\nSearch\nCtrl+K\nNotification\nHome\nDashboard\nMaterial Request\nRequest for Quotation\nSupplier Quotation\nPurchase Order\nSetup\nReports\nSettings\n\nQi\nQA inventory keeper\ninv-keeper-51faa76d@example.invalid\nBuying\nPurchase Order\nACC Supplier\nTo Receive and Bill\nUpdate Items\nCreate\nDetails\nTerms\nMore Info\nConnections\nCustom Shd Demand\ngrqlamov4k\ncustom_shd_demand\nSupplier\nACC Supplier\nsupplier\nDate\n2026-12-02\ntransaction_date\nRequired By\n2026-12-07\nschedule_date\nCompany\nSHD Acceptance\ncompany\nIs Subcontracted\n\nis_subcontracted\nCurrency and Price List \nCurrency\nINR\ncurrency\nExchange Rate\n281.160000000\n1 INR = [?] VND\nconversion_rate\nPrice List\nSHD Buying VND\nbuying_price_list\nitems\nItems\nNo.\nItem Code\nRequired By\nQuantity\nUOM\nRate (INR)\nAmount (INR)\nTarget Warehouse\n1\nACC-PART\n2026-12-07\n4\nNos\n₹ 100.00\n₹ 400.00\nInv 51faa76d Stores - SAC\nDownload\nTotal Quantity\n4\ntotal_qty\nTotal (Company Currency) (VND)\nVND 112,464\nbase_total\nTotal (INR)\n₹ 400\ntotal\nTotals (INR)\nGrand Total (INR)\n₹ 400\ngrand_total\nIn Words\nINR Four Hundred only.\nin_words\nDisable Rounded Total\n\ndisable_rounded_total\nRounding Adjustment (INR)\n₹ 0\nrounding_adjustment\nRounded Total (INR)\n₹ 400\nrounded_total\nTotals (Company Currency) (VND)\nGrand Total (VND)\nVND 112,464\nbase_grand_total\nIn Words\nVND One Hundred And Twelve Thousand, Four Hundred And Sixty Four only.\nbase_in_words\nRounding Adjustment (VND)\nVND 0\nbase_rounding_adjustment\nRounded Total (VND)\nVND 112,464\nbase_rounded_total\nAdvance Paid (Company Currency) (VND)\nVND 0\nadvance_paid\nAdditional Discount \nComments\nQi\ncomment\n\n\n\n\nActivity\nAdministrator last edited this · 5 minutes ago\nQA inventory manager submitted this document · yesterday\nQA inventory manager changed the value of Status from Draft to To Receive and Bill · yesterday\nQA inventory manager To Receive and Bill · yesterday\nQA inventory purchaser created this · yesterday\nACC Supplier\nPUR-ORD-2026-00007\nAssign\nAttachments\nTags\nShare\nLast Edited By Administrator\n\n5 minutes ago\nCreated By QA inventory purchaser\n\nyesterday"
+}

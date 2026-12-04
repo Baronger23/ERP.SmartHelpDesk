@@ -1,11 +1,19 @@
-# Kiểm thử và bàn giao cho Muse
+# Kiểm thử browser và lưu bằng chứng theo bước
 
-Status: Active | Scope: whole product | Updated: 2026-11-30
+Status: Active | Scope: whole product | Updated: 2026-12-02
 
-Codex giữ triển khai, kiểm tra tự động và xử lý lỗi. Mặc định gom kiểm thử browser
-thành một gói để người dùng giao Muse, thay vì Codex đọc ảnh/DOM sau từng click.
-Muse tự chọn cách thao tác trong phạm vi gói; không cần một kịch bản tọa độ cứng.
-Không coi khả năng SSH/browser người dùng đã xác nhận là kết nối đã được kiểm chứng.
+Theo yêu cầu người dùng ngày02/12/2026, Codex trực tiếp thực hiện kiểm thử browser
+mặc định, cùng với triển khai, kiểm tra tự động và xử lý lỗi. Chỉ giao Muse khi
+người dùng yêu cầu. Xác minh kết nối browser/site thực tế trước khi ghi; khả năng
+công cụ hoặc lời xác nhận từ phiên cũ không thay cho kiểm tra kết nối hiện hành.
+Giải thích mục đích nghiệp vụ trước mỗi bước, dùng lời dễ hiểu cho người mới học.
+
+Mỗi bước kiểm thử phải lưu ảnh màn hình thực tế và mô tả để sau này lập báo cáo
+luồng có ảnh từng screen. Bước gồm mở màn hình, nhập/chọn dữ liệu, xác nhận và
+đối chiếu kết quả; lưu ảnh form đã nhập trước khi gửi và ảnh kết quả sau khi gửi.
+Không yêu cầu một ảnh cho từng phím gõ. Nếu bước bị chặn hoặc thiếu ảnh, ghi rõ
+thay vì tuyên bố đã có bằng chứng đầy đủ. Xem quy ước chi tiết tại
+[evidence](../evidence/README.md). Không chạy lại ca đã hoàn tất để bổ sung ảnh.
 
 ## Một gói giao việc đủ dùng
 
@@ -21,15 +29,16 @@ lại yêu cầu nghiệp vụ. Phiếu phải ghi:
 | Bảng ca thử | Priority, persona, input, bước thực hiện, expected, bằng chứng và phụ thuộc/thứ tự. |
 | Bàn giao | Thư mục nhận, schema kết quả, cách ghi bug/BLOCKED/NOT RUN; tiêu chí Codex review. |
 
-Phiếu hiện hành cho nhóm C: [Muse C01–C06](../delivery/c01-c06/muse.md).
+Phiếu hiện hành cho nhóm C: [Browser C01–C06](../delivery/c01-c06/muse.md).
 Quy tắc này áp dụng cho gói sau; không tạo thêm bản kế hoạch/test report cạnh tranh
 với [tracker](../delivery/README.md) hoặc [evidence convention](../evidence/README.md).
 
 ## Thực thi gọn và có thể đối chiếu
 
-1. Codex đóng một mốc code, chạy kiểm tra phù hợp, tạo/kiểm dataset và bàn giao.
-   Ghi trạng thái **Prepared** cho tới khi thực sự giao; không gọi là Dispatched.
-2. Muse kiểm site/build/persona và quyền browser/SSH thực tế trước khi ghi. Browser
+1. Codex xác định mốc code, chạy kiểm tra phù hợp, tạo/kiểm dataset mới cho ca cần
+   chạy. Nếu được yêu cầu giao Muse, ghi **Prepared** tới khi thực sự giao; không
+   gọi là Dispatched khi chưa có xác nhận nhận việc.
+2. Người thực thi kiểm site/build/persona và quyền browser thực tế trước khi ghi. Browser
    trên máy người dùng dùng localhost của máy đó. Browser máy riêng chỉ dùng khi
    forwarding hiện có đã được xác minh; không tự public app hay mở tunnel mới.
 3. Một bên ghi vào một dataset tại một thời điểm. Không vừa migrate/reset site,
@@ -38,12 +47,12 @@ với [tracker](../delivery/README.md) hoặc [evidence convention](../evidence/
 4. Chạy nhóm ca P0/P1 theo thứ tự phụ thuộc. Lỗi chặn thì dừng nhánh đó, tiếp tục
    nhánh độc lập. Chỉ thử lại một lần sau khi đã kiểm nguyên nhân môi trường; tránh
    lặp click/login hoặc tạo lại giao dịch khi chưa biết request trước có thành công.
-5. Lưu kết quả theo ca; thông báo khi có blocker, bug rõ hoặc hoàn thành batch.
-   Không gửi ảnh/DOM từng click. Mỗi luồng thành công thường chỉ cần một ảnh tổng
-   kết và ID nguồn; lỗi cần ảnh trạng thái cùng bước tái hiện, không cần toàn bộ DOM.
+5. Lưu kết quả và ảnh từng bước theo ca, kèm giải thích nghiệp vụ, expected/actual
+   và ID nguồn. Thông báo tiến độ, blocker, bug rõ và kết quả; không cần gửi toàn
+   bộ DOM hoặc đính mọi ảnh vào chat. Ảnh phải được lưu thành file để làm báo cáo.
 
-Đây là cách giảm lượt tương tác; chưa có đo lường để cam kết số token tiết kiệm.
-Muse không được cấp quyền shell/browser chỉ vì có tool ledger tên Muse. Interface
+Khi người dùng yêu cầu giao Muse, Muse không được cấp quyền shell/browser chỉ vì
+có tool ledger tên Muse. Interface
 ledger hiện được mô tả là metadata/advisory, không phải executor SSH/browser;
 chỉ nói đã dispatch khi interface thực thi và việc nhận task đã được xác nhận.
 
@@ -64,7 +73,8 @@ chỉ nói đã dispatch khi interface thực thi và việc nhận task đã đ
 
 ## Kết quả và review
 
-Muse tạo run mới theo evidence convention, giữ code_ref và dữ liệu đã dùng.
+Codex (hoặc Muse khi được yêu cầu) tạo run mới theo evidence convention, giữ
+code_ref, dữ liệu đã dùng và ảnh/mô tả từng bước.
 Mỗi ca dùng PASS / FAIL / BLOCKED / NOT RUN; ghi expected, actual, actor, document
 IDs và artifact refs. Một bug gồm mức ảnh hưởng, tối đa khoảng năm bước tái hiện,
 expected/actual, trạng thái HTTP nếu có và phạm vi bị ảnh hưởng. Tách quan sát khỏi

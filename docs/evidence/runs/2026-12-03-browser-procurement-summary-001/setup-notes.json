@@ -1,0 +1,10 @@
+{
+  "layer": "browser setup only",
+  "notes": [
+    "Some locator/menu attempts failed during account switching; recovered through documented AX controls and a fresh tab.",
+    "A private WSL path was inaccessible from the browser runtime; authorized test credential was transferred using a short-lived local file, read into memory, deleted before fill, and never printed.",
+    "An AX value attempt did not populate the password model; login showed required-password validation. DOM fill then logged in successfully. No business command was sent.",
+    "Authentication input omitted from screenshots. Temporary credential and temporary clipboard contents cleared; final report stores no password.",
+    "Old ERP tab remained user-owned; final corrected summary tab retained for review."
+  ]
+}

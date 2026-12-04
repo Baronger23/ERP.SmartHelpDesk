@@ -1,0 +1,235 @@
+{
+  "run_id": "2026-12-03-muse-mc06-resume-001",
+  "continuation_of": "2026-12-02-muse-c-remaining-002",
+  "finished_at": "2026-12-03T18:25:19.662+07:00",
+  "overall_status": "PASS",
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_RUN": 0,
+    "NOT RUN": 13
+  },
+  "results": [
+    {
+      "case_id": "MC06",
+      "acceptance_ids": [
+        "T23"
+      ],
+      "status": "PASS",
+      "actor": "inv-keeper-51faa76d@example.invalid -> inv-manager-51faa76d@example.invalid -> inv-purchaser-51faa76d@example.invalid -> inv-manager-51faa76d@example.invalid -> inv-keeper-51faa76d@example.invalid",
+      "summary": "supp_PO=PUR-ORD-2026-00008 supp_PR=MAT-PRE-2026-00008 bins={\"Stores\":5,\"Van\":0,\"Reject\":1} demand=Fulfilled usable=5 po_pointer_ok=true",
+      "document_ids": {
+        "work_order": "grpigjgt1f",
+        "demand": "grqlamov4k",
+        "purchase_order": "PUR-ORD-2026-00007",
+        "supplementary_po": "PUR-ORD-2026-00008",
+        "supplementary_supply": "668e8rkj6n",
+        "purchase_receipt": "MAT-PRE-2026-00006",
+        "return_receipt": "MAT-PRE-2026-00007",
+        "supplementary_receipt": "MAT-PRE-2026-00008"
+      }
+    },
+    {
+      "case_id": "MC07",
+      "acceptance_ids": [
+        "C01",
+        "T15"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC08",
+      "acceptance_ids": [
+        "C02",
+        "T04"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC09",
+      "acceptance_ids": [
+        "C02",
+        "T09",
+        "T10",
+        "T11"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC10",
+      "acceptance_ids": [
+        "C03",
+        "T25"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC11",
+      "acceptance_ids": [
+        "C04",
+        "T29",
+        "T31"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC12",
+      "acceptance_ids": [
+        "C04",
+        "T30"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC13",
+      "acceptance_ids": [
+        "C04",
+        "T27",
+        "T28"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC14",
+      "acceptance_ids": [
+        "C04",
+        "T35"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC15",
+      "acceptance_ids": [
+        "C05",
+        "T26",
+        "T43"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC16",
+      "acceptance_ids": [
+        "C05",
+        "T42"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC17",
+      "acceptance_ids": [
+        "C06",
+        "T38"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC18",
+      "acceptance_ids": [
+        "C06",
+        "T36",
+        "T40"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "R04/M19",
+      "acceptance_ids": [
+        "T13",
+        "T42"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN by design (no network-fault tests)",
+      "document_ids": {}
+    }
+  ],
+  "bugs": [],
+  "b02_status": "FIXED-VERIFIED-IN-BROWSER",
+  "final_native_state": {
+    "prep007": {
+      "demand": "grqlamov4k",
+      "status": "Fulfilled",
+      "revision": 11,
+      "eta": "2026-12-07",
+      "usable": 5,
+      "bins": {
+        "Stores": 5,
+        "Van": 0,
+        "Reject": 1
+      },
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_supply": "668e8rkj6n",
+      "supplementary_po": "PUR-ORD-2026-00008",
+      "supplementary_receipt": "MAT-PRE-2026-00008",
+      "usable_basis": "allocations total (hold 1 + PR MAT-PRE-2026-00006 qty 3 + supp PR MAT-PRE-2026-00008 qty 1); details.net_quantity 4.0 is primary-source net only"
+    }
+  },
+  "remaining": [
+    "MC07-MC18: NOT RUN — out of scope this batch; each needs a Codex-prepared dedicated fixture (see case-results.json).",
+    "R04/M19: NOT RUN by design (no network-fault tests).",
+    "MC01/MC02/MC04: PASS from run 001, not replayed. MC03/MC05: PASS from run 002, not replayed.",
+    "This run does NOT conclude all of C01-C06 is done."
+  ],
+  "files": [
+    "result.json",
+    "case-results.json",
+    "steps.json",
+    "bugs.json",
+    "document-ids.json",
+    "coverage.json",
+    "screens.html",
+    "handoff.json",
+    "probe-mc06r.json",
+    "native-before-prep007.json",
+    "native-before-prep006.json",
+    "native-check-old-fixture-untouched.json",
+    "native-after-close-prep007.json",
+    "native-after-supp-prep007.json",
+    "native-after-approve-prep007.json",
+    "native-after-receive-prep007.json",
+    "native-actor-check-prep007.json",
+    "mc06r_check_actor.py"
+  ],
+  "notes": [
+    "No commit/push/reset, no code/permission/data edits to force PASS. No network-fault tests. No replay of completed cases or inherited legs.",
+    "Old cases (jk1u0g9u5k/PO00005, prep006 gmq1o300od Closed short rev 7, run Muse001, walkthrough lrm5vku72r/q5segem5qj, R01/R02/R03/R05, G01-G04) untouched.",
+    "No passwords/tokens/cookies in shots or logs."
+  ]
+}

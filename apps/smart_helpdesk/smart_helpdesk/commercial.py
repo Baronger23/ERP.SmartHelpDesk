@@ -49,9 +49,9 @@ def estimate_binding(wo, lines, currency, expires_at, profile=None):
 
 def valid_approval(wo, *, operational=False):
     if operational:
-        # Internal gate for two authenticated workflows, never a public read
+        # Internal gate for authenticated technical workflows, never a public read
         # capability or a way to grant technicians access to financial fields.
-        if frappe.flags.shd_command_type not in {"consume", "start_visit"}:
+        if frappe.flags.shd_command_type not in {"consume", "start_visit", "restore"}:
             frappe.throw("Operational approval gate is internal", frappe.PermissionError)
         from smart_helpdesk.core import same_scope
         from smart_helpdesk.security import require
@@ -316,6 +316,20 @@ def cancel_service_invoice(invoice, reason):
     if not doc.get("custom_shd_work_order") or doc.docstatus != 1:
         frappe.throw("Submitted service invoice required")
     read("SHD Work Order", doc.custom_shd_work_order, "operate")
+    # Native invoice cancellation can unlink payments automatically depending
+    # on Accounts Settings. Service cancellation must preserve those links and
+    # refuse first, including draft dependencies, independently of that setting.
+    # The invoice is already locked; current reads also lock linked native rows.
+    payments = frappe.db.sql("""SELECT p.name FROM `tabPayment Entry` p
+        JOIN `tabPayment Entry Reference` r ON r.parent=p.name
+        WHERE r.reference_doctype='Sales Invoice' AND r.reference_name=%s
+        AND p.docstatus<2 ORDER BY p.name FOR UPDATE""", invoice)
+    journals = frappe.db.sql("""SELECT j.name FROM `tabJournal Entry` j
+        JOIN `tabJournal Entry Account` a ON a.parent=j.name
+        WHERE a.reference_type='Sales Invoice' AND a.reference_name=%s
+        AND j.docstatus<2 ORDER BY j.name FOR UPDATE""", invoice)
+    if payments or journals:
+        frappe.throw("PAYMENT_DEPENDENCY: resolve linked payments or journal entries before cancelling the service invoice")
     doc.flags.ignore_permissions = True
     doc.cancel()
     for name in frappe.get_all("SHD Charge", filters={"sales_invoice": invoice}, pluck="name"):

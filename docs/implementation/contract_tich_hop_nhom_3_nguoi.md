@@ -202,6 +202,13 @@ Native SourceRef phải kiểm cả quyền native và quan hệ SHD/scope. Paym
 
 Write dùng `propose_estimate`, `reconcile_charge`, `prepare_invoice`, `cancel_service_invoice` và `abandon_draft_invoice` theo plan C. Invoice DTO thêm `abandoned` boolean; bỏ draft giữ record/audit và reopen đúng charge, không xóa lịch sử. Submit invoice/Payment Entry dùng native permission cùng SHD scope guard. Mức kiểm chứng quyền xem tracker/evidence, không suy tất cả native roles đã được audit. Các DTO C có [schema thực thi](contracts/c-delivery.schema.json).
 
+C-D15/R05: `cancel_service_invoice(invoice, reason)` giữ signature và role/scope;
+trả validation `PAYMENT_DEPENDENCY` trước native cancel nếu PE/JE chưa Cancelled
+còn reference invoice, gồm draft/submitted, bất kể native auto-unlink setting.
+Caller giữ nguyên trạng thái và giải thích cần xử lý dependency theo workflow
+có thẩm quyền; không tự xóa/unlink payment để retry. Không dependency thì native
+reversal/reopen charge và idempotency giữ nguyên. Xem [quyết định](../decisions/c01-c06.md).
+
 ### IC-05 — M09 cấp bằng chứng cho AI-1
 
 **Hiện có** · Cung cấp Bạn giữ API; Thành viên 3 giữ catalog · Dùng Bạn làm A04/A05, task C06.
@@ -318,6 +325,33 @@ Mỗi PR ghi contract ID, version, người cung cấp/tiêu thụ, schema/fixtu
 
 ## Phụ lục — Danh mục command hiện có tại d175103
 
+Cập nhật C03/C05 ngày03/12/2026, C-D18: IC-03/get_supply_status giữ payload và
+contract_version1.0, sửa accepted_qty/rejected_qty (ròng) để rejected-only return
+của PR Submitted cộng qty âm vào rejected net theo is_return và cờ dòng
+return_qty_from_rejected_warehouse. Normal receipt/accepted hoặc mixed return
+giữ phép cộng qty/rejected_qty hiện hành. Không đổi permission/Decimal/UOM/
+allocation/shortage; không rewrite PR, ledger hoặc details lịch sử. Cùng ví dụ
+3tốt+1lỗi, trả1lỗi, nhận bù1tốt phải trả accepted4/rejected0/usable5/shortage0.
+
+Cập nhật C03/C05 ngày03/12/2026, C-D17: `close_purchase_supply(demand,
+expected_revision,purchase_order,reason)` là quyền AIS Service Manager trong scope
+SHD. Không yêu cầu native PO read/write và không cấp role mua hàng thêm. Command
+khóa demand/PO, kiểm revision/state/reason, WO Service read, Inventory operate
+tại kho và exact demand/company/item/warehouse của PO một dòng Submitted còn mở,
+rồi gọi native updater dưới actor manager. Audit domain/command và native update
+chung transaction. UI control PO là Data prefill từ source SHD đã đọc, server
+không tin ID client; các native PO list/form/export/submit và Link khác giữ quyền.
+
+Cập nhật C03/C05 ngày02/12/2026, C-D16: `receive_purchase` (gồm PO bổ sung)
+và `return_rejected_purchase` cho phép keeper có scope Service/Inventory nhận/trả
+chứng từ mua đã duyệt mà không cần Account select/read hoặc Accounts User.
+Signature/payload và transaction/idempotency giữ nguyên. Adapter chỉ posting
+native sau guard exact source/company/item/warehouse/status/quantity/quarantine;
+native owner/modified_by là tác nhân hệ thống, SHD Command/Event giữ business actor.
+Scope và domain event không chạy trong context hệ thống; khôi phục request trong
+finally. PO/PR lệch item/kho/company bị từ chối trước posting. Không mở native
+Account API hay quyền đọc Finance cho kho; browser acceptance vẫn phải đúng persona.
+
 Danh mục dưới đây được trích từ hàm có decorator command trong mã nguồn để đối chiếu tên và tham số. Tất cả được cộng quyền AIS Service Manager theo decorator hiện tại; role và scope vẫn phải cùng hợp lệ. Đây là signature runtime, các kiểu nhập/đầu ra đặc thù tham chiếu mã nghiệp vụ và các contract ở trên. Catalog HTTP chỉ trả subset phù hợp vai trò đăng nhập.
 
 | Signature | Role khai báo, cộng Service Manager | Module |
@@ -362,3 +396,16 @@ Danh mục dưới đây được trích từ hàm có decorator command trong m
 | `prepare_invoice(work_order_id, selling_price_list=None)` | AIS Billing Accountant | `commercial.py` |
 | `cancel_service_invoice(invoice, reason)` | AIS Service Manager | `commercial.py` |
 | `snapshot_kpis(company, period_start, period_end, customer=None, site=None, as_of=None, supersedes=None, auto_revision=False)` | AIS Billing Accountant | `reporting.py` |
+
+### C06/C05 publication và route Catalog — C-D19, 03/12/2026
+
+Read Knowledge native list/form/private-file áp cùng điều kiện Published và
+effective_from <= site now < effective_until như catalog hiện hành. Thiếu ngày
+không cấp read. AIS Knowledge Reviewer/AIS Service Manager giữ history read
+theo grant/scope và quyền WO nguồn, Administrator giữ semantics hệ thống. Không
+thay operate của command, payload/contract_version hay grant người dùng.
+Page catalog mới `shd-knowledge-catalog`, cùng role Page cũ; native DocType URL
+`shd-knowledge` vẫn dùng list/form được guard. Targeted reload hai Page và sync
+Smart Helpdesk Workspace shortcut/Workspace Sidebar item, không migrate site.
+T38 nhánh hai bug đã có unit/native/browser evidence ở tracker; không suy toàn
+bộ MC17/MC18, export hoặc persona Guest/customer đã nghiệm thu.

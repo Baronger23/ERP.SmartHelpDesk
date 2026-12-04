@@ -1,0 +1,115 @@
+{
+  "observed_at": "2026-12-03T12:33:14.544132+00:00",
+  "layer": "native read-only",
+  "site": "shd-test.final.localhost",
+  "checks": [
+    {
+      "id": "native-read-2cnbrn56r9",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "native-read-2cn8mdnim9",
+      "status": "PASS",
+      "actual": false
+    },
+    {
+      "id": "native-read-2co1t6v5rr",
+      "status": "PASS",
+      "actual": false
+    },
+    {
+      "id": "native-read-2cospcpkus",
+      "status": "PASS",
+      "actual": false
+    },
+    {
+      "id": "native-read-2co3vmtjjs",
+      "status": "PASS",
+      "actual": false
+    },
+    {
+      "id": "native-read-2cpsi06no0",
+      "status": "PASS",
+      "actual": false
+    },
+    {
+      "id": "native-list-publication",
+      "status": "PASS",
+      "actual": [
+        "2cov47dp8u",
+        "2cnbrn56r9"
+      ]
+    },
+    {
+      "id": "catalog-API-current-scope",
+      "status": "PASS",
+      "actual": [
+        "2cnbrn56r9"
+      ]
+    },
+    {
+      "id": "expired-source-private-file-denied",
+      "status": "PASS",
+      "actual": false
+    },
+    {
+      "id": "consumer-history-filter-denied",
+      "status": "PASS",
+      "actual": "denied"
+    },
+    {
+      "id": "reviewer-history-2cn8mdnim9",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "reviewer-operate-preserved-2cn8mdnim9",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "reviewer-history-2co1t6v5rr",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "reviewer-operate-preserved-2co1t6v5rr",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "reviewer-history-ll6jg3ot85",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "reviewer-operate-preserved-ll6jg3ot85",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "reviewer-wrong-site-still-denied",
+      "status": "PASS",
+      "actual": false
+    },
+    {
+      "id": "reviewer-own-lesson-history",
+      "status": "PASS",
+      "actual": true
+    }
+  ],
+  "details": {
+    "tech_roles": [
+      "AIS Field Technician",
+      "Stock User",
+      "All",
+      "Guest",
+      "Desk User"
+    ]
+  },
+  "overall_status": "PASS",
+  "limitations": [
+    "Existing fixture only; no insert/update/submit/revoke or replay. Scope is publication access, not all MC15-MC18."
+  ]
+}

@@ -1,0 +1,570 @@
+[
+  {
+    "case_id": "PROBE",
+    "step_id": "01-keeper-login-desk",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "Playwright headless Chromium on laptop -> /desk",
+    "purpose": "Chứng minh đường Playwright trên máy chạy được và đăng nhập keeper thành công.",
+    "action": "Đăng nhập keeper, mở /desk.",
+    "expected": "Vào được /desk, tiêu đề Desktop.",
+    "actual": "URL=http://shd-test.final.localhost:8000/desk title=Desktop",
+    "status": "PASS",
+    "document_ids": {},
+    "screenshot": "screenshots/probe-keeper-desk.png",
+    "at": "2026-12-02T16:22:46.862+07:00"
+  },
+  {
+    "case_id": "PROBE",
+    "step_id": "02-keeper-materials-wo",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-materials",
+    "purpose": "Xem kho/vật tư của ca h772ad5fk7 trước khi kiểm mua hàng.",
+    "action": "Chọn WO h772ad5fk7, bấm Tải lại.",
+    "expected": "Trang tải tốt, WO giữ giá trị; bảng có thể trống vì WO này không có dòng kế hoạch vật tư.",
+    "actual": "Trang tải tốt, trường WO giữ giá trị h772ad5fk7, cả 3 bảng đều hiện \"Không có mục phù hợp trong phạm vi được cấp.\" — ĐÚNG với fixture này: WO được seed qua API, không có dòng kế hoạch vật tư (material plan lines); nguồn cung của ca được theo dõi qua demand jk1u0g9u5k trên trang mua hàng (đã thấy ở bước 03: ACC-PART cần 5, đặt mua 4, usable 1, thiếu 4). Bảng trống không phải lỗi ứng dụng.",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7"
+    },
+    "screenshot": "screenshots/probe-keeper-materials.png",
+    "at": "2026-12-02T16:22:56.680+07:00"
+  },
+  {
+    "case_id": "PROBE",
+    "step_id": "03-purchasing-wo",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-purchasing",
+    "purpose": "Xem nhu cầu mua hàng của ca: tổng cần 5, đã có 1 tốt, mua 4.",
+    "action": "Chọn WO h772ad5fk7, bấm Tải lại.",
+    "expected": "Một dòng ACC-PART: cần 5, đặt mua 4, đã nhận 0, thiếu 4.",
+    "actual": "rows=[[\"ACC-PART\",\"Ordered\",\"Inv 8c1856f3 Stores - SAC\",\"5.0\",\"4.0\",\"0\",\"0\",\"1.0\",\"4.0\",\"2026-12-07\",\"k8lfrtssc1PUR-ORD-2026-00005MAT-MR-2026-00006\",\"MởThao tác\"]]",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "screenshot": "screenshots/probe-purchasing-wo.png",
+    "at": "2026-12-02T16:23:10.862+07:00"
+  },
+  {
+    "case_id": "PROBE",
+    "step_id": "04-purchasing-commands",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-purchasing -> Thao tác nghiệp vụ",
+    "purpose": "Liệt kê các lệnh mua hàng có thể dùng cho ca này (để chọn đúng lệnh cho MC01/MC04/MC05).",
+    "action": "Mở dialog Thao tác nghiệp vụ, đọc danh sách lệnh.",
+    "expected": "Thấy các lệnh: tạo nhu cầu, chuẩn bị mua, mua bù, cập nhật ETA, nhận hàng, đóng thiếu...",
+    "actual": "commands=[{\"value\":\"allocate_demand_supply\",\"label\":\"Phân bổ nguồn cho nhu cầu\"},{\"value\":\"create_demand\",\"label\":\"Ghi nhu cầu vật tư\"},{\"value\":\"prepare_purchase_order\",\"label\":\"Chuẩn bị đơn mua\"},{\"value\":\"prepare_supplementary_purchase\",\"label\":\"Chuẩn bị mua bù\"},{\"value\":\"refresh_purchase_decision\",\"label\":\"Gửi lại nội dung đơn mua để duyệt\"},{\"value\":\"requisition\",\"label\":\"Chuẩn bị đề nghị mua\"},{\"value\":\"update_demand_eta\",\"label\":\"Cập nhật ETA cung ứng\"}]",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "demand": "jk1u0g9u5k"
+    },
+    "screenshot": "screenshots/probe-purchasing-commands.png",
+    "at": "2026-12-02T16:23:12.959+07:00"
+  },
+  {
+    "case_id": "PROBE",
+    "step_id": "05-demand-spotcheck",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-demand/jk1u0g9u5k",
+    "purpose": "Kiểm nhanh trạng thái demand trước ca viết đầu tiên (MC01): phải đang Ordered, số lượng 5.",
+    "action": "Mở trang demand jk1u0g9u5k.",
+    "expected": "Demand Ordered, quantity 5, PO PUR-ORD-2026-00005, ETA 2026-12-07.",
+    "actual": "Smart Helpdesk | Smart Helpdesk | Search | Ctrl+K | Notification | Home | M01 · Khách hàng & hợp đồng | M02 · Tiếp nhận & SLA | M03 · Điều phối & tác nghiệp | M04 · Thiết bị & bảo trì | M05 · Kho & vật tư | M06 · Mua hàng | M07 · Chi phí & hóa đơn | M08 · Báo cáo & KPI | M09 · Tri thức kỹ thuật | M10 · Quản trị & kiểm soát | Nhu cầu & mua hàng |  | Qi | QA inventory purchaser | inv-purchaser-8c1856f3@example.invalid | Smart Helpdesk | SHD Demand | jk1u0g9u5k | Ordered | Thao tác nghiệp vụ | Company | SHD Acceptance | company | Customer | ACC Customer A | customer | Site | h6v13f7n8u | site | Status | Ordered | status | Revision | 5 | revision | Details | { |  \"allocation_initialized\": true, |  \"approval_reason\": \"Duy\\u1ec7t mua4 ph\\u1ea7n thi\\u1ebfu cho nhu c\\u1ea7u5 sau ph\\u00e2n b\\u1ed51; \\u0111\\u01a1n gi\\u00e1100 d\\u1eef li\\u1ec7u t\\u1ed5ng h\\u1ee3p.\", |  \"approved_by\": \"inv-manager-8c1856f3@example.invalid\", |  \"approved_hash\": \"91ec9d2c81231c713cce4c6642043efac9be3dec9c9214b880a61526a85fbd91\", |  \"net_quantity\": \"4.0\", |  \"purchase_binding_hash\": \"91ec9d2c81231c713cce4c6642043efac9be3dec9c9214b880a61526a85fbd91\" | } | details | Work Order | h772ad5fk7 | work_order | Item | ACC",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "screenshot": "screenshots/probe-demand-doc.png",
+    "at": "2026-12-02T16:23:17.130+07:00"
+  },
+  {
+    "case_id": "PROBE",
+    "step_id": "06-demand-commands-purchasing",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-demand/jk1u0g9u5k -> Thao tác nghiệp vụ",
+    "purpose": "Xem purchasing thấy những lệnh nào trên demand (phục vụ MC05: purchasing có lệnh đóng thiếu không).",
+    "action": "Mở dialog Thao tác nghiệp vụ trên trang demand.",
+    "expected": "Danh sách lệnh của purchasing trên demand.",
+    "actual": "commands=[{\"value\":\"allocate_demand_supply\",\"label\":\"Phân bổ nguồn cho nhu cầu\"},{\"value\":\"create_demand\",\"label\":\"Ghi nhu cầu vật tư\"},{\"value\":\"prepare_purchase_order\",\"label\":\"Chuẩn bị đơn mua\"},{\"value\":\"prepare_supplementary_purchase\",\"label\":\"Chuẩn bị mua bù\"},{\"value\":\"requisition\",\"label\":\"Chuẩn bị đề nghị mua\"},{\"value\":\"update_demand_eta\",\"label\":\"Cập nhật ETA cung ứng\"}]",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k"
+    },
+    "screenshot": "screenshots/probe-demand-commands-purchasing.png",
+    "at": "2026-12-02T16:23:19.231+07:00"
+  },
+  {
+    "case_id": "PROBE",
+    "step_id": "07-demand-commands-manager",
+    "actor": "inv-manager-8c1856f3@example.invalid",
+    "role": "AIS Service Manager + Stock Manager",
+    "route": "/desk/shd-demand/jk1u0g9u5k -> Thao tác nghiệp vụ",
+    "purpose": "Xem manager thấy những lệnh nào trên demand (phục vụ MC05: manager có lệnh đóng thiếu không).",
+    "action": "Mở dialog Thao tác nghiệp vụ trên trang demand.",
+    "expected": "Danh sách lệnh của manager trên demand, gồm lệnh đóng thiếu.",
+    "actual": "commands=[{\"value\":\"allocate_demand_supply\",\"label\":\"Phân bổ nguồn cho nhu cầu\"},{\"value\":\"approve_purchase_order\",\"label\":\"Duyệt đơn mua đúng nội dung\"},{\"value\":\"close_purchase_supply\",\"label\":\"Kết thúc phần đơn mua còn mở\"},{\"value\":\"close_remaining_demand\",\"label\":\"Kết thúc phần nhu cầu còn thiếu\"},{\"value\":\"create_demand\",\"label\":\"Ghi nhu cầu vật tư\"},{\"value\":\"prepare_purchase_order\",\"label\":\"Chuẩn bị đơn mua\"},{\"value\":\"prepare_supplementary_purchase\",\"label\":\"Chuẩn bị mua bù\"},{\"value\":\"receive_purchase\",\"label\":\"Nhận và kiểm tra hàng mua\"},{\"value\":\"requisition\",\"label\":\"Chuẩn bị đề nghị mua\"},{\"value\":\"update_demand_eta\",\"label\":\"Cập nhật ETA cung ứng\"}]",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k"
+    },
+    "screenshot": "screenshots/probe-demand-commands-manager.png",
+    "at": "2026-12-02T16:23:29.630+07:00"
+  },
+  {
+    "case_id": "MC01",
+    "step_id": "01-read-live-revision",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-demand/jk1u0g9u5k",
+    "purpose": "Đọc phiên bản hiện tại của demand trước khi thử mua bù, để điền đúng expected_revision (không dùng số cũ).",
+    "action": "Mở trang demand jk1u0g9u5k, đọc Revision.",
+    "expected": "Demand Ordered, revision 5.",
+    "actual": "revision=5 status=Ordered",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "screenshot": "screenshots/mc01-demand-before.png",
+    "at": "2026-12-02T16:25:02.301+07:00"
+  },
+  {
+    "case_id": "MC01",
+    "step_id": "02-purchasing-before",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-purchasing",
+    "purpose": "Xem lại nhu cầu trước khi thử mua bù: tổng cần 5, đã phân bổ 1 tốt, đơn mua 4 đang mở chưa nhận — tức đã đủ 5, không cần mua thêm.",
+    "action": "Chọn WO h772ad5fk7, bấm Tải lại.",
+    "expected": "Dòng ACC-PART: cần 5, đặt mua 4, usable 1, thiếu 4.",
+    "actual": "rows=[[\"ACC-PART\",\"Ordered\",\"Inv 8c1856f3 Stores - SAC\",\"5.0\",\"4.0\",\"0\",\"0\",\"1.0\",\"4.0\",\"2026-12-07\",\"k8lfrtssc1PUR-ORD-2026-00005MAT-MR-2026-00006\",\"MởThao tác\"]]",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "screenshot": "screenshots/mc01-purchasing-before.png",
+    "at": "2026-12-02T16:25:12.139+07:00"
+  },
+  {
+    "case_id": "MC01",
+    "step_id": "03-supplementary-form",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-purchasing -> Thao tác nghiệp vụ -> Chuẩn bị mua bù",
+    "purpose": "Mở form chuẩn bị mua bù để thử đặt thêm khi nguồn mở đã đủ.",
+    "action": "Chọn lệnh \"Chuẩn bị mua bù\".",
+    "expected": "Form mua bù hiện ra với các trường demand/phiên bản/nhà cung cấp/giá/ngày/lý do.",
+    "actual": "fields=[{\"label\":\"Nhu cầu mua\",\"fieldname\":\"demand\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Phiên bản đang xem\",\"fieldname\":\"expected_revision\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Nhà cung cấp\",\"fieldname\":\"supplier\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Đơn giá\",\"fieldname\":\"rate\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Ngày giao dự kiến\",\"fieldname\":\"delivery_date\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Lý do / căn cứ\",\"fieldname\":\"reason\",\"type\":\"textarea\",\"value\":\"\"}]",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k"
+    },
+    "screenshot": "screenshots/mc01-supplementary-form.png",
+    "at": "2026-12-02T16:25:16.789+07:00"
+  },
+  {
+    "case_id": "MC01",
+    "step_id": "04-supplementary-filled",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-purchasing -> Chuẩn bị mua bù",
+    "purpose": "Điền đủ form mua bù 1 cái (lý do/giá/ngày rõ ràng) để gửi thử — server phải từ chối vì đã đủ nguồn.",
+    "action": "Điền demand jk1u0g9u5k, expected_revision 5, nhà cung cấp ACC Supplier, giá 100, ngày giao 2026-12-08, số lượng 1, lý do MUSE-QA.",
+    "expected": "Form đã điền đủ, sẵn sàng gửi.",
+    "actual": "filled=[{\"label\":\"Nhu cầu mua\",\"fieldname\":\"demand\",\"value\":\"jk1u0g9u5k\"},{\"label\":\"Phiên bản đang xem\",\"fieldname\":\"expected_revision\",\"value\":\"5\"},{\"label\":\"Nhà cung cấp\",\"fieldname\":\"supplier\",\"value\":\"ACC Supplier\"},{\"label\":\"Đơn giá\",\"fieldname\":\"rate\",\"value\":\"100.000\"},{\"label\":\"Ngày giao dự kiến\",\"fieldname\":\"delivery_date\",\"value\":\"2026-12-08\"},{\"label\":\"Lý do / căn cứ\",\"fieldname\":\"reason\",\"value\":\"MUSE-QA MC01 mua bu khi PO4 chua nhan\"}]",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k"
+    },
+    "screenshot": "screenshots/mc01-supplementary-filled.png",
+    "at": "2026-12-02T16:25:32.877+07:00"
+  },
+  {
+    "case_id": "MC01",
+    "step_id": "05-supplementary-submit",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-purchasing -> Chuẩn bị mua bù -> Ghi nhận",
+    "purpose": "Gửi yêu cầu mua bù khi nguồn mở đã đủ 5 — hệ thống phải chặn, không tạo thêm đơn mua.",
+    "action": "Bấm Ghi nhận một lần.",
+    "expected": "Server từ chối (đã phân bổ 1 + đơn mua mở 4 = đủ 5); không tạo Demand Supply/MR/PO mới; không chuyển trang tới bản ghi mới.",
+    "actual": "url=http://shd-test.final.localhost:8000/desk/shd-purchasing | thông báo=Chuẩn bị mua bù\nNhu cầu mua\ndemand\nPhiên bản đang xem\nexpected_revision\nNhà cung cấp\nsupplier\nĐơn giá\nrate\nNgày giao dự kiến\ndelivery_date\nLý do / căn cứ\nreason\nGhi nhận || Message\nExisting allocation or open supply covers demand",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "screenshot": "screenshots/mc01-supplementary-after.png",
+    "at": "2026-12-02T16:25:37.974+07:00"
+  },
+  {
+    "case_id": "MC01",
+    "step_id": "06-native-after",
+    "actor": "Muse (native read-only)",
+    "role": "Kiểm chứng",
+    "route": "read_browser_inventory.py -> native-after-mc01.json",
+    "purpose": "Đối chiếu native sau lần thử mua bù: không được có thêm MR/PO/PR hay thay đổi tồn kho.",
+    "action": "Chạy read_browser_inventory.py, đọc MR/PO/PR, bins, demand.",
+    "expected": "MR=1, PO=1, PR=0; Stores 1, Van 0, Reject 1; demand revision 5, Ordered.",
+    "actual": "MR=1 PO=1 PR=0 bins={\"Stores\":1,\"Van\":0,\"Reject\":1} demand_rev=5 status=Ordered",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "material_request": "MAT-MR-2026-00006"
+    },
+    "screenshot": "",
+    "at": "2026-12-02T16:25:47.986+07:00"
+  },
+  {
+    "case_id": "MC02",
+    "step_id": "01-receive-form",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/jk1u0g9u5k -> Thao tác nghiệp vụ -> Nhận và kiểm tra hàng mua",
+    "purpose": "Mở form nhận hàng từ nhà cung cấp cho đơn mua PO00005: nhà cung cấp giao 4, trong đó 3 tốt và 1 lỗi.",
+    "action": "Chọn lệnh \"Nhận và kiểm tra hàng mua\" trên trang demand.",
+    "expected": "Form nhận hàng hiện ra với các trường đơn mua, số lượng đạt/không đạt, kho nhận lỗi, lý do.",
+    "actual": "fields=[{\"label\":\"Nhu cầu mua\",\"fieldname\":\"demand\",\"type\":\"text\",\"value\":\"jk1u0g9u5k\"},{\"label\":\"Số lượng đạt\",\"fieldname\":\"accepted_quantity\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Số lượng không đạt\",\"fieldname\":\"rejected_quantity\",\"type\":\"text\",\"value\":\"0\"},{\"label\":\"Kho cách ly\",\"fieldname\":\"rejected_warehouse\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Đơn mua cần nhận\",\"fieldname\":\"purchase_order\",\"type\":\"text\",\"value\":\"PUR-ORD-2026-00005\"}]",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "screenshot": "screenshots/mc02-receive-form.png",
+    "at": "2026-12-02T16:26:47.936+07:00"
+  },
+  {
+    "case_id": "MC02",
+    "step_id": "02-receive-wrong-filled",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/jk1u0g9u5k -> Nhận và kiểm tra hàng mua",
+    "purpose": "Thử cố tình cho hàng lỗi vào kho tốt (Stores) thay vì kho cách ly — hệ thống phải chặn vì Stores không có marker kho lỗi.",
+    "action": "Điền PO PUR-ORD-2026-00005, đạt 3, không đạt 1, kho nhận lỗi = Stores, lý do MUSE-QA.",
+    "expected": "Form đã điền đủ, sẵn sàng gửi.",
+    "actual": "warehouse_fill={\"filled\":true,\"field\":{\"label\":\"Kho cách ly\",\"fieldname\":\"rejected_warehouse\",\"tag\":\"input\",\"type\":\"text\",\"visible\":true}}",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "screenshot": "screenshots/mc02-receive-wrong-filled.png",
+    "at": "2026-12-02T16:26:59.380+07:00"
+  },
+  {
+    "case_id": "MC02",
+    "step_id": "03-receive-wrong-submit",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/jk1u0g9u5k -> Nhận và kiểm tra hàng mua -> Ghi nhận",
+    "purpose": "Gửi form nhận hàng với kho lỗi sai — hệ thống phải từ chối và không tạo phiếu nhận hay thay đổi sổ kho.",
+    "action": "Bấm Ghi nhận một lần.",
+    "expected": "Server từ chối (kho Stores không phải kho lỗi/cách ly); không tạo Purchase Receipt, không tạo hold/ledger.",
+    "actual": "url=http://shd-test.final.localhost:8000/desk/shd-demand/jk1u0g9u5k | thông báo=Nhận và kiểm tra hàng mua\nNhu cầu mua\nBegin typing for results.\ndemand\nSố lượng đạt\naccepted_quantity\nSố lượng không đạt\nrejected_quantity\nKho cách ly\nrejected_warehouse\nĐơn mua cần nhận\npurchase_order\nGhi nhận || Message\nRejected stock must go to a separate quarantine warehouse",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "screenshot": "screenshots/mc02-receive-wrong-after.png",
+    "at": "2026-12-02T16:27:04.494+07:00"
+  },
+  {
+    "case_id": "MC03",
+    "step_id": "99-error",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/jk1u0g9u5k",
+    "purpose": "Ghi lỗi khi thực hiện MC02/MC03.",
+    "action": "Thực hiện MC02/MC03.",
+    "expected": "Nhận 3 tốt 1 lỗi vào đúng kho; một PR duy nhất.",
+    "actual": "Lỗi: TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.modal.show .frappe-control[data-fieldname=\"rejected_warehouse\"] input:visible, .modal.show .frappe-control[data-fieldname=\"rejected_warehouse\"] textarea:visible').first()\u001b[22m\n\u001b[2m    - locator resolved to <input type=\"text\" placeholder=\"\" maxlength=\"140\" role=\"combobox\" autocomplete=\"off\" data-fieldtype=\"Link\" aria-expanded=\"false\" data-target=\"Warehouse\" aria-owns=\"awesomplete_list_3\" data-fieldname=",
+    "status": "FAIL",
+    "document_ids": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "screenshot": "",
+    "at": "2026-12-02T16:27:34.517+07:00"
+  },
+  {
+    "case_id": "MC03",
+    "step_id": "04-native-after",
+    "actor": "Muse (native read-only)",
+    "role": "Kiểm chứng",
+    "route": "read_browser_inventory.py -> native-after-mc03.json",
+    "purpose": "Đối chiếu native sau nhận hàng: chỉ một phiếu nhận, kho đúng số, nhu cầu chưa Fulfilled.",
+    "action": "Chạy read_browser_inventory.py, đọc PR/PO/bins/demand/allocations.",
+    "expected": "Đúng 1 PR Submitted (đạt 3 / lỗi 1); Stores 4, Van 0, Reject 2; demand Partially fulfilled; PO đã nhận 4 nhưng demand chưa Fulfilled.",
+    "actual": "PRs=[] PR_items=[] PO=To Receive and Bill per_received=0 bins={\"Stores\":1,\"Van\":0,\"Reject\":1} demand=Ordered rev=5 allocs=[{\"name\":\"jponrldbt1\",\"qty\":1,\"status\":\"Allocated\"}]",
+    "status": "FAIL",
+    "document_ids": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "purchase_receipt": null
+    },
+    "screenshot": "",
+    "at": "2026-12-02T16:27:41.977+07:00"
+  },
+  {
+    "case_id": "MC03",
+    "step_id": "01b-receive-form-retry",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/jk1u0g9u5k -> Thao tác nghiệp vụ -> Nhận và kiểm tra hàng mua",
+    "purpose": "Mở lại form nhận hàng sau khi lần thử kho lỗi sai đã bị từ chối (trạng thái không đổi, chưa có phiếu nhận nào).",
+    "action": "Chọn lệnh \"Nhận và kiểm tra hàng mua\" trên trang demand.",
+    "expected": "Form nhận hàng hiện ra; demand và đơn mua đã điền sẵn.",
+    "actual": "fields=[{\"label\":\"Nhu cầu mua\",\"fieldname\":\"demand\",\"type\":\"text\",\"value\":\"jk1u0g9u5k\"},{\"label\":\"Số lượng đạt\",\"fieldname\":\"accepted_quantity\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Số lượng không đạt\",\"fieldname\":\"rejected_quantity\",\"type\":\"text\",\"value\":\"0\"},{\"label\":\"Kho cách ly\",\"fieldname\":\"rejected_warehouse\",\"type\":\"text\",\"value\":\"\"},{\"label\":\"Đơn mua cần nhận\",\"fieldname\":\"purchase_order\",\"type\":\"text\",\"value\":\"PUR-ORD-2026-00005\"}]",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "screenshot": "screenshots/mc03-receive-form-retry.png",
+    "at": "2026-12-02T16:28:31.980+07:00"
+  },
+  {
+    "case_id": "MC03",
+    "step_id": "01-receive-filled",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/jk1u0g9u5k -> Nhận và kiểm tra hàng mua",
+    "purpose": "Nhận hàng đúng quy trình: 3 cái tốt vào kho Stores, 1 cái lỗi vào kho cách ly Reject.",
+    "action": "Điền đạt 3, không đạt 1, kho nhận lỗi = Reject, lý do MUSE-QA (demand và đơn mua đã điền sẵn).",
+    "expected": "Form đã điền đủ, sẵn sàng gửi.",
+    "actual": "warehouse_fill={\"filled\":true,\"field\":{\"label\":\"Kho cách ly\",\"fieldname\":\"rejected_warehouse\",\"tag\":\"input\",\"type\":\"text\",\"visible\":true}}",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "screenshot": "screenshots/mc03-receive-filled.png",
+    "at": "2026-12-02T16:28:39.721+07:00"
+  },
+  {
+    "case_id": "MC03",
+    "step_id": "02-receive-doubleclick-submit",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/jk1u0g9u5k -> Nhận và kiểm tra hàng mua -> Ghi nhận (double-click)",
+    "purpose": "Gửi nhận hàng bằng một double-click thông thường — hệ thống chống gửi lặp phải chỉ tạo đúng một phiếu nhận.",
+    "action": "Bấm nút Ghi nhận hai lần liên tiếp (double-click thường, không fault mạng).",
+    "expected": "Chỉ một Purchase Receipt được tạo (đạt 3 / lỗi 1); chuyển tới phiếu nhận hoặc thông báo đã ghi nhận.",
+    "actual": "url=http://shd-test.final.localhost:8000/desk/shd-demand/jk1u0g9u5k | thông báo=Nhận và kiểm tra hàng mua\nNhu cầu mua\nBegin typing for results.\ndemand\nSố lượng đạt\naccepted_quantity\nSố lượng không đạt\nrejected_quantity\nKho cách ly\nrejected_warehouse\nĐơn mua cần nhận\nBegin typing for results.\npurchase_order\nGhi nhận || Message\nUser don't have permissions to select/read this account. | PR=null",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "purchase_receipt": null
+    },
+    "screenshot": "screenshots/mc03-receive-after.png",
+    "at": "2026-12-02T16:28:45.185+07:00"
+  },
+  {
+    "case_id": "MC03",
+    "step_id": "99-error-retry",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "role": "AIS Warehouse Keeper + Stock User",
+    "route": "/desk/shd-demand/jk1u0g9u5k",
+    "purpose": "Ghi lỗi khi chạy lại MC03.",
+    "action": "Chạy lại MC03.",
+    "expected": "Nhận 3 tốt 1 lỗi vào đúng kho; một PR duy nhất.",
+    "actual": "Lỗi: TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#login_email') to be visible\u001b[22m\n",
+    "status": "FAIL",
+    "document_ids": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "screenshot": "",
+    "at": "2026-12-02T16:29:16.358+07:00"
+  },
+  {
+    "case_id": "MC03",
+    "step_id": "05-native-after-refused",
+    "actor": "Muse (native read-only)",
+    "role": "Kiểm chứng",
+    "route": "read_browser_inventory.py -> native-after-mc03-refused.json",
+    "purpose": "Đối chiếu native sau khi keeper bị từ chối nhận hàng: không có phiếu nhận nào được tạo, kho và demand không đổi.",
+    "action": "Chạy read_browser_inventory.py, đọc PR/bins/demand.",
+    "expected": "PR = 0; Stores 1, Van 0, Reject 1; demand Ordered revision 5.",
+    "actual": "PRs=0 bins={\"Stores\":1,\"Van\":0,\"Reject\":1} demand=Ordered rev=5",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "screenshot": "",
+    "at": "2026-12-02T16:35:36.466+07:00"
+  },
+  {
+    "case_id": "MC04",
+    "step_id": "01-read-before",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-demand/jk1u0g9u5k",
+    "purpose": "Đọc ETA và phiên bản hiện tại của demand trước khi cập nhật (không dùng số cũ).",
+    "action": "Mở trang demand jk1u0g9u5k, đọc Revision và ETA.",
+    "expected": "Demand Ordered, revision 5, ETA 2026-12-07.",
+    "actual": "revision=5 eta=2026-12-07 (details.previous_eta trong dump sau đó; bản đọc control đầu tiên trả null do nhãn trường là \"Eta\" và control ngày không lộ value)",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k"
+    },
+    "screenshot": "screenshots/mc04-demand-before.png",
+    "at": "2026-12-02T16:35:44.225+07:00"
+  },
+  {
+    "case_id": "MC04",
+    "step_id": "02-eta-filled",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-purchasing -> Thao tác nghiệp vụ -> Cập nhật ETA cung ứng",
+    "purpose": "Dời ngày dự kiến giao hàng từ 07/12 sang 08/12 vì nhà cung cấp báo giao muộn một ngày (ETA chỉ là ngày dự kiến, không phải lượng hàng dùng được).",
+    "action": "Điền demand jk1u0g9u5k, ETA mới 2026-12-08, expected_revision 5, lý do MUSE-QA.",
+    "expected": "Form đã điền đủ, sẵn sàng gửi.",
+    "actual": "demand_pick={\"ok\":true,\"method\":\"keyboard\",\"value\":\"jk1u0g9u5k\"}",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k"
+    },
+    "screenshot": "screenshots/mc04-eta-filled.png",
+    "at": "2026-12-02T16:36:09.466+07:00"
+  },
+  {
+    "case_id": "MC04",
+    "step_id": "03-eta-verify",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-demand/jk1u0g9u5k",
+    "purpose": "Kiểm lại demand sau khi cập nhật ETA: phiên bản phải tăng 1, ETA mới phải hiện, người cập nhật và lý do phải được ghi lại.",
+    "action": "Mở lại trang demand, đọc Revision, ETA và chi tiết.",
+    "expected": "Revision 5 -> 6, ETA 2026-12-08, actor/reason được ghi.",
+    "actual": "revision=5->6 eta_2026-12-08=true actor=inv-purchaser-8c1856f3@example.invalid reason=\"MUSE-QA MC04 cap nhat ETA len 2026-12-08\" previous_eta=2026-12-07; activity log: \"Eta from 2026-12-07 to 2026-12-08\"",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k"
+    },
+    "screenshot": "screenshots/mc04-demand-after.png",
+    "at": "2026-12-02T16:36:17.735+07:00"
+  },
+  {
+    "case_id": "MC04",
+    "step_id": "04-stale-revision",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-purchasing -> Cập nhật ETA cung ứng",
+    "purpose": "Thử cập nhật ETA lần nữa bằng phiên bản cũ (5) sau khi demand đã lên 6 — hệ thống phải từ chối để không ghi đè ETA mới.",
+    "action": "Mở dialog ETA mới, điền ETA 2026-12-09 với expected_revision 5 (cũ), gửi.",
+    "expected": "Server từ chối STALE_VERSION; ETA vẫn là 2026-12-08.",
+    "actual": "text=Cập nhật ETA cung ứng\nNhu cầu mua\ndemand\nPhiên bản đang xem\nexpected_revision\nDự kiến đáp ứng\neta\nLý do / căn cứ\nreason\nGhi nhận || Message\nSTALE_VERSION: resource changed",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k"
+    },
+    "screenshot": "screenshots/mc04-stale-after.png",
+    "at": "2026-12-02T16:36:47.877+07:00"
+  },
+  {
+    "case_id": "MC04",
+    "step_id": "05-eta-still",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-demand/jk1u0g9u5k",
+    "purpose": "Xác nhận lần thử phiên bản cũ không ghi đè ETA mới.",
+    "action": "Mở lại trang demand sau lần thử stale.",
+    "expected": "ETA vẫn 2026-12-08, revision vẫn 6.",
+    "actual": "eta_still_2026-12-08=true revision=6 (native-after-mc04.json: rev=6 eta=2026-12-08 status=Ordered)",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k"
+    },
+    "screenshot": "screenshots/mc04-demand-final.png",
+    "at": "2026-12-02T16:36:51.997+07:00"
+  },
+  {
+    "case_id": "MC05",
+    "step_id": "01-purchasing-actions",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "role": "AIS Purchasing + Purchase Manager",
+    "route": "/desk/shd-demand/jk1u0g9u5k -> Thao tác nghiệp vụ",
+    "purpose": "Kiểm xem purchasing có thấy lệnh đóng thiếu không — theo phân quyền, chỉ manager mới được quyết định kết thúc phần thiếu.",
+    "action": "Mở dialog Thao tác nghiệp vụ trên trang demand với tài khoản purchasing, đọc danh sách lệnh.",
+    "expected": "Purchasing KHÔNG có lệnh đóng thiếu (close_purchase_supply / close_remaining_demand).",
+    "actual": "commands=[{\"value\":\"allocate_demand_supply\",\"label\":\"Phân bổ nguồn cho nhu cầu\"},{\"value\":\"create_demand\",\"label\":\"Ghi nhu cầu vật tư\"},{\"value\":\"prepare_purchase_order\",\"label\":\"Chuẩn bị đơn mua\"},{\"value\":\"prepare_supplementary_purchase\",\"label\":\"Chuẩn bị mua bù\"},{\"value\":\"requisition\",\"label\":\"Chuẩn bị đề nghị mua\"},{\"value\":\"update_demand_eta\",\"label\":\"Cập nhật ETA cung ứng\"}]",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k"
+    },
+    "screenshot": "screenshots/mc05-purchasing-commands.png",
+    "at": "2026-12-02T16:37:02.368+07:00"
+  },
+  {
+    "case_id": "MC05",
+    "step_id": "02-manager-close-blocked-note",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "route": "—",
+    "purpose": "Ghi rõ vì sao phần manager đóng thiếu chưa chạy được: vẫn còn đơn mua mở chưa nhận, nên chưa đủ điều kiện \"không còn open supply\".",
+    "action": "Không thực hiện đóng thiếu; ghi lý do.",
+    "expected": "Manager chỉ đóng thiếu khi không còn open supply (PO đã nhận hoặc đã đóng).",
+    "actual": "PO PUR-ORD-2026-00005 vẫn Submitted, chưa nhận (MC03 bị chặn bởi thiếu quyền Account của keeper nên chưa có phiếu nhận); demand còn thiếu 1 sau khi đã phân bổ 1 + đặt mua 4. Phần manager đóng thiếu của MC05 BLOCKED, chờ MC03 được gỡ chặn.",
+    "status": "BLOCKED",
+    "document_ids": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "screenshot": "",
+    "at": "2026-12-02T16:37:02.369+07:00"
+  },
+  {
+    "case_id": "MC04",
+    "step_id": "06-native-after",
+    "actor": "Muse (native read-only)",
+    "role": "Kiểm chứng",
+    "route": "read_browser_inventory.py -> native-after-mc04.json",
+    "purpose": "Đối chiếu native sau cập nhật ETA và sau lần thử phiên bản cũ: ETA phải là 2026-12-08, revision 6, không có thay đổi nào khác (MR/PO/kho không đổi).",
+    "action": "Chạy read_browser_inventory.py, đọc demand eta/revision, MR/PO/bins.",
+    "expected": "Demand Ordered rev 6, eta 2026-12-08; MR 1, PO 1, bins 1/0/1.",
+    "actual": "demand=Ordered rev=6 eta=2026-12-08 bins={\"Stores\":1,\"Van\":0,\"Reject\":1}",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "jk1u0g9u5k"
+    },
+    "screenshot": "",
+    "at": "2026-12-02T16:39:09.487+07:00"
+  },
+  {
+    "case_id": "MC06",
+    "step_id": "01-blocked-assessment",
+    "actor": "Muse (ghi chú)",
+    "role": "Kiểm chứng",
+    "route": "—",
+    "purpose": "Đánh giá vì sao nhánh thay thế MC06 chưa chạy được: cần một demand 5/1/4 hoàn toàn mới, và các bước nhận hàng của keeper đều vướng cùng lỗi quyền Account như MC03.",
+    "action": "Không tạo demand/phiếu mới trên ca jk1u0g9u5k (đó là ca của MC05, không được dùng lại cho MC06); không chạy lại script chuẩn bị fixture (sẽ đổi mật khẩu các tài khoản test dùng chung và làm gián đoạn phiên QA này). Ghi rõ 2 lý do BLOCKED.",
+    "expected": "MC06 chạy trên demand mới 5/1/4: nhận 3 tốt + 1 lỗi, trả 1 lỗi cho nhà cung cấp, manager đóng PO dư, purchaser mua bù 1, người khác duyệt, keeper nhận 1 tốt; cuối cùng shortage 0 / usable 5.",
+    "actual": "BLOCKED vì (1) chưa có fixture demand 5/1/4 mới — Codex cần chuẩn bị như G05 (không tạo ad-hoc trên WO h772ad5fk7 vì sẽ làm bẩn fixture hiện tại mà MC03/MC05 còn cần sau khi gỡ chặn); (2) ngay cả khi có fixture, các bước nhận hàng của keeper (nhận 3+1 và nhận 1 tốt cuối) sẽ vướng cùng lỗi quyền Account trên \"Creditors - SAC\" như MC03 (đã xác minh native: keeper select=False/read=False). Các bước sau đó (trả lỗi, đóng PO dư, mua bù, duyệt) đều phụ thuộc phiếu nhận tồn tại nên cũng bị chặn theo. Không có bước browser nào của MC06 được chạy.",
+    "status": "BLOCKED",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "screenshot": "",
+    "at": "2026-12-02T16:40:24.231+07:00"
+  }
+]

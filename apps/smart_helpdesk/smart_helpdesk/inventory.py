@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 from decimal import Decimal
 
 import frappe
@@ -426,6 +427,51 @@ def protect_purchase_order(doc, method=None):
         frappe.throw("Service purchases require the exact-content service manager approval command")
 
 
+@contextmanager
+def _native_purchase_posting():
+    """Internal posting only, after the command authorizes its exact source.
+
+    ERPNext checks Account read while mapping AND validating stock receipts,
+    independently of ignore_permissions. Keep that accounting work in a bounded
+    system context, never grant Account access to warehouse users. No SHD domain
+    changes/events may run here: their actor must remain the initiating user.
+    Native owner/modified_by identify Administrator as the posting agent;
+    linked SHD command/events identify the business initiator.
+    """
+    keys = ("session", "cache", "form_dict", "jenv_restricted", "jenv_unrestricted",
+            "role_permissions", "new_doc_templates", "user_perms")
+    previous = {key: getattr(frappe.local, key, None) for key in keys}
+    try:
+        # set_user mutates session in place: never mutate the HTTP session object.
+        frappe.local.session = frappe._dict()
+        frappe.set_user("Administrator")
+        yield
+    finally:
+        for key, value in previous.items():
+            setattr(frappe.local, key, value)
+
+
+def _post_checked_purchase_receipt(po, demand, accepted, rejected, rejected_warehouse):
+    from erpnext.buying.doctype.purchase_order.purchase_order import make_purchase_receipt
+
+    with _native_purchase_posting():
+        receipt = make_purchase_receipt(po.name)
+        if len(receipt.items) != 1:
+            frappe.throw("P1 purchase receipt supports one demand/item per purchase order")
+        row = receipt.items[0]
+        if accepted + rejected > Decimal(str(row.qty)):
+            frappe.throw("Cannot receive more than the remaining purchase quantity")
+        row.qty = float(accepted)
+        row.received_qty = float(accepted + rejected)
+        row.rejected_qty = float(rejected)
+        row.rejected_warehouse = rejected_warehouse
+        receipt.custom_shd_demand = demand.name
+        receipt.insert(ignore_permissions=True)
+        receipt.flags.ignore_permissions = True
+        receipt.submit()
+    return receipt
+
+
 @command("AIS Warehouse Keeper")
 def receive_purchase(demand, accepted_quantity, rejected_quantity="0", rejected_warehouse=None, purchase_order=None):
     doc = locked("SHD Demand", demand)
@@ -435,6 +481,8 @@ def receive_purchase(demand, accepted_quantity, rejected_quantity="0", rejected_
     po = frappe.get_doc("Purchase Order", purchase_order or doc.purchase_order, for_update=True)
     if po.docstatus != 1 or po.status in ("Closed", "Cancelled") or po.company != doc.company or po.get("custom_shd_demand") != doc.name:
         frappe.throw("Purchase order is not approved")
+    if len(po.items) != 1 or po.items[0].item_code != doc.item or po.items[0].warehouse != doc.warehouse:
+        frappe.throw("Purchase order must match the demand item and warehouse")
     accepted, rejected = number(accepted_quantity, False), number(rejected_quantity, False)
     if accepted + rejected <= 0:
         frappe.throw("Positive received quantity required")
@@ -445,23 +493,7 @@ def receive_purchase(demand, accepted_quantity, rejected_quantity="0", rejected_
         wh = frappe.get_doc("Warehouse", rejected_warehouse)
         if wh.company != doc.company or wh.is_group or wh.disabled or not wh.get("is_rejected_warehouse"):
             frappe.throw("Rejected stock requires an active, marked quarantine warehouse in the same company")
-    from erpnext.buying.doctype.purchase_order.purchase_order import (
-        make_purchase_receipt,
-    )
-    receipt = make_purchase_receipt(po.name)
-    if len(receipt.items) != 1:
-        frappe.throw("P1 purchase receipt supports one demand/item per purchase order")
-    row = receipt.items[0]
-    if accepted + rejected > Decimal(str(row.qty)):
-        frappe.throw("Cannot receive more than the remaining purchase quantity")
-    row.qty = float(accepted)
-    row.received_qty = float(accepted + rejected)
-    row.rejected_qty = float(rejected)
-    row.rejected_warehouse = rejected_warehouse
-    receipt.custom_shd_demand = doc.name
-    receipt.insert(ignore_permissions=True)
-    receipt.flags.ignore_permissions = True
-    receipt.submit()
+    receipt = _post_checked_purchase_receipt(po, doc, accepted, rejected, rejected_warehouse)
     from smart_helpdesk.procurement import allocation, allocated_quantity
     if accepted and (data(doc.details) or {}).get("allocation_initialized"):
         from datetime import timedelta

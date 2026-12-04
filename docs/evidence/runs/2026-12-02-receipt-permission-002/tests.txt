@@ -1,0 +1,24 @@
+test_mapping_exception_restores_request_and_rolls_back_command (smart_helpdesk.tests.receipt_permissions.ReceiptPermissions.test_mapping_exception_restores_request_and_rolls_back_command) ... ok
+test_minimal_keeper_receipt_replay_and_replacement (smart_helpdesk.tests.receipt_permissions.ReceiptPermissions.test_minimal_keeper_receipt_replay_and_replacement) ... FAIL
+test_role_scope_quarantine_and_po_binding_fail_closed (smart_helpdesk.tests.receipt_permissions.ReceiptPermissions.test_role_scope_quarantine_and_po_binding_fail_closed) ... ok
+
+======================================================================
+FAIL: test_minimal_keeper_receipt_replay_and_replacement (smart_helpdesk.tests.receipt_permissions.ReceiptPermissions.test_minimal_keeper_receipt_replay_and_replacement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/receipt_permissions.py", line 67, in test_minimal_keeper_receipt_replay_and_replacement
+    self.assertEqual((1, self.keeper, "Administrator"), (pr.docstatus, pr.owner, pr.modified_by))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, 'receipt-7cb0a68077@example.invalid', 'Administrator') != (1, 'Administrator', 'Administrator')
+
+First differing element 1:
+'receipt-7cb0a68077@example.invalid'
+'Administrator'
+
+- (1, 'receipt-7cb0a68077@example.invalid', 'Administrator')
++ (1, 'Administrator', 'Administrator')
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.518s
+
+FAILED (failures=1)

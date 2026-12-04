@@ -1,0 +1,135 @@
+[
+  {
+    "case_id": "C-BR-004",
+    "step_id": "01",
+    "at": "2026-12-03T18:49:43.098994+07:00",
+    "timestamp_basis": "screenshot file capture write time",
+    "actor": "anonymous",
+    "role": "login setup",
+    "route": "/login",
+    "purpose": "Chuẩn bị phiên đọc an toàn",
+    "action": "Xem biểu mẫu đăng nhập; chưa gửi, không dùng tài khoản ca học được browser gợi ý.",
+    "expected": "Có thể chọn persona test mà không tác động ca cũ.",
+    "actual": "Màn đăng nhập hiện; chỉ có giá trị gợi ý, chưa xác thực.",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k"
+    },
+    "screenshot": "screenshots/01-login-safe.jpg"
+  },
+  {
+    "case_id": "C-BR-004",
+    "step_id": "02",
+    "at": "2026-12-03T18:49:58.514591+07:00",
+    "timestamp_basis": "screenshot file capture write time",
+    "actor": "anonymous",
+    "role": "login setup",
+    "route": "/login",
+    "purpose": "Chọn người mua hàng đúng phạm vi",
+    "action": "Điền email purchaser của prep007; chưa chụp thao tác nhập mật khẩu.",
+    "expected": "Dùng người mua hàng đúng ca, không Administrator.",
+    "actual": "Email inv-purchaser-51faa76d@example.invalid đã được chọn.",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k"
+    },
+    "screenshot": "screenshots/02-login-user.jpg"
+  },
+  {
+    "case_id": "C-BR-004",
+    "step_id": "03",
+    "at": "2026-12-03T18:51:37.791125+07:00",
+    "timestamp_basis": "screenshot file capture write time",
+    "actor": "inv-purchaser-51faa76d@example.invalid",
+    "role": "AIS Purchasing + native roles from fixture",
+    "route": "/desk",
+    "purpose": "Đăng nhập thành công",
+    "action": "Đăng nhập vào test site; không chụp mật khẩu khi nhập.",
+    "expected": "Vào Desk bằng persona đã cấp.",
+    "actual": "Desk tải thành công; bước kế tiếp xác minh persona tại header và nguồn.",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k"
+    },
+    "screenshot": "screenshots/03-after-login.jpg"
+  },
+  {
+    "case_id": "C-BR-004",
+    "step_id": "04",
+    "at": "2026-12-03T18:51:44.269367+07:00",
+    "timestamp_basis": "screenshot file capture write time",
+    "actor": "inv-purchaser-51faa76d@example.invalid",
+    "role": "AIS Purchasing + native roles from fixture",
+    "route": "/desk/shd-demand/grqlamov4k",
+    "purpose": "Đọc ca đã hoàn tất",
+    "action": "Mở demand grqlamov4k, xem trạng thái/revision và nguồn; không bấm thao tác nghiệp vụ.",
+    "expected": "Fulfilled revision11, đúng WO grpigjgt1f.",
+    "actual": "Trang hiển thị Fulfilled/revision11 và purchaser51faa76d.",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k"
+    },
+    "screenshot": "screenshots/04-demand-fulfilled.jpg"
+  },
+  {
+    "case_id": "C-BR-004",
+    "step_id": "05",
+    "at": "2026-12-03T18:52:04.002203+07:00",
+    "timestamp_basis": "screenshot file capture write time",
+    "actor": "inv-purchaser-51faa76d@example.invalid",
+    "role": "AIS Purchasing + native roles from fixture",
+    "route": "/desk/shd-purchasing",
+    "purpose": "Mở trang tổng hợp nguồn mua",
+    "action": "Mở Nhu cầu và mua hàng; trang yêu cầu chọn gói công việc.",
+    "expected": "Chỉ đọc trong phạm vi, chưa gửi lệnh mua hoặc nhận.",
+    "actual": "Có bộ lọc gói công việc và thông báo chọn nguồn.",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k"
+    },
+    "screenshot": "screenshots/05-summary-filter-empty.jpg"
+  },
+  {
+    "case_id": "C-BR-004",
+    "step_id": "06",
+    "at": "2026-12-03T18:52:11.778952+07:00",
+    "timestamp_basis": "screenshot file capture write time",
+    "actor": "inv-purchaser-51faa76d@example.invalid",
+    "role": "AIS Purchasing + native roles from fixture",
+    "route": "/desk/shd-purchasing",
+    "purpose": "Chọn đúng WO của MC06",
+    "action": "Nhập grpigjgt1f vào bộ lọc và xem lựa chọn khớp.",
+    "expected": "Dòng dữ liệu đúng ca; không tạo nguồn cung mới.",
+    "actual": "Có lựa chọn grpigjgt1f và kết quả đọc phù hợp.",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k"
+    },
+    "screenshot": "screenshots/06-summary-filter-selected.jpg"
+  },
+  {
+    "case_id": "C-BR-004",
+    "step_id": "07",
+    "at": "2026-12-03T18:52:12.676508+07:00",
+    "timestamp_basis": "screenshot file capture write time",
+    "actor": "inv-purchaser-51faa76d@example.invalid",
+    "role": "AIS Purchasing + native roles from fixture",
+    "route": "/desk/shd-purchasing",
+    "purpose": "Đối chiếu số nhận và lỗi ròng",
+    "action": "Chọn WO, đọc bảng số liệu và đối chiếu DOM với native snapshot.",
+    "expected": "Nhận tốt4, lỗi ròng0, đáp ứng5, còn thiếu0.",
+    "actual": "Đúng4/0/5/0; trạng thái Fulfilled, các nguồn MR/PO/PR cũ còn nguyên.",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k"
+    },
+    "screenshot": "screenshots/07-summary-corrected.jpg"
+  }
+]

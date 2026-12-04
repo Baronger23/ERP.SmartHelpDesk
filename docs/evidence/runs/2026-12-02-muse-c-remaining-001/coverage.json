@@ -1,0 +1,167 @@
+{
+  "run_id": "2026-12-02-muse-c-remaining-001",
+  "batch": "Batch 1 (MC01-MC06) of C01-C06 browser QA continuation 2026-12-02",
+  "cases": [
+    {
+      "case_id": "MC01",
+      "acceptance_ids": [
+        "T18",
+        "T22"
+      ],
+      "status": "PASS",
+      "covered_by": "newly run (this run)",
+      "subcases": [
+        {
+          "id": "supplementary refused while PO open",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "case_id": "MC02",
+      "acceptance_ids": [
+        "T22",
+        "T04"
+      ],
+      "status": "PASS",
+      "covered_by": "newly run (this run)",
+      "subcases": [
+        {
+          "id": "wrong reject warehouse (Stores) refused",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "case_id": "MC03",
+      "acceptance_ids": [
+        "T22",
+        "T41",
+        "T42"
+      ],
+      "status": "BLOCKED",
+      "covered_by": "newly run (this run) — blocked by B01",
+      "subcases": [
+        {
+          "id": "receive 3 good + 1 bad into Reject, one PR",
+          "status": "BLOCKED",
+          "reason": "keeper lacks Account select/read on Creditors - SAC"
+        },
+        {
+          "id": "no double PR/hold (idempotency)",
+          "status": "PASS",
+          "note": "native proof: PRs=0 after refusal"
+        }
+      ]
+    },
+    {
+      "case_id": "MC04",
+      "acceptance_ids": [
+        "T21",
+        "T24"
+      ],
+      "status": "PASS",
+      "covered_by": "newly run (this run)",
+      "subcases": [
+        {
+          "id": "ETA update with current revision",
+          "status": "PASS"
+        },
+        {
+          "id": "stale revision refused",
+          "status": "PASS"
+        },
+        {
+          "id": "ETA not overwritten by stale attempt",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "case_id": "MC05",
+      "acceptance_ids": [
+        "T24",
+        "T43"
+      ],
+      "status": "BLOCKED",
+      "covered_by": "newly run (this run) — partially",
+      "subcases": [
+        {
+          "id": "purchasing has no close-short action (UI-only)",
+          "status": "PASS"
+        },
+        {
+          "id": "manager closes short 1 when no open supply remains",
+          "status": "BLOCKED",
+          "reason": "MC03 dependency: PO still open, 4 unreceived"
+        },
+        {
+          "id": "usable still 4 after close-short",
+          "status": "NOT RUN",
+          "reason": "depends on manager close-short"
+        },
+        {
+          "id": "no supplementary purchase on Closed-short demand",
+          "status": "NOT RUN",
+          "reason": "depends on manager close-short"
+        }
+      ]
+    },
+    {
+      "case_id": "MC06",
+      "acceptance_ids": [
+        "T23"
+      ],
+      "status": "BLOCKED",
+      "covered_by": "not run — no fixture + B01",
+      "subcases": [
+        {
+          "id": "new 5/1/4 demand + receive 3+1",
+          "status": "BLOCKED",
+          "reason": "no fixture; keeper receive would hit B01"
+        },
+        {
+          "id": "return 1 defective to supplier",
+          "status": "NOT RUN",
+          "reason": "depends on receipt"
+        },
+        {
+          "id": "manager closes residual PO",
+          "status": "NOT RUN",
+          "reason": "depends on receipt"
+        },
+        {
+          "id": "purchaser buys supplementary 1",
+          "status": "NOT RUN",
+          "reason": "depends on return/close"
+        },
+        {
+          "id": "different person approves",
+          "status": "NOT RUN",
+          "reason": "depends on supplementary"
+        },
+        {
+          "id": "keeper receives 1 good; shortage 0 / usable 5",
+          "status": "NOT RUN",
+          "reason": "depends on approval + B01"
+        }
+      ]
+    }
+  ],
+  "covered_by_old_run_only": [
+    {
+      "case_id": "M09",
+      "note": "full chain receive/return/supplementary proven 2026-11-30 (MAT-PRE-2026-00004 etc.) — referenced only, not replayed"
+    },
+    {
+      "case_id": "M08",
+      "note": "ETA update pattern proven 2026-11-30 — MC04 re-ran the pattern on the new fixture"
+    }
+  ],
+  "not_run_by_design": [
+    {
+      "case_id": "R04/M19",
+      "reason": "no network fault / interception / abort / throttle tests of any kind"
+    }
+  ]
+}

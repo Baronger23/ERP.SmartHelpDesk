@@ -1,0 +1,224 @@
+{
+  "run_id": "2026-12-02-muse-c-remaining-001",
+  "started_at": "2026-12-02T16:22:46+07:00",
+  "finished_at": "2026-12-02T16:40:24.230+07:00",
+  "task_ids": [
+    "MC01",
+    "MC02",
+    "MC03",
+    "MC04",
+    "MC05",
+    "MC06"
+  ],
+  "acceptance_ids": [
+    "T04",
+    "T18",
+    "T21",
+    "T22",
+    "T23",
+    "T24",
+    "T41",
+    "T42",
+    "T43"
+  ],
+  "fixture_key": "8c1856f3",
+  "code_ref": {
+    "base_sha": "71ace0d0ed57daac0280d2d78b25bf667ae5e491",
+    "branch": "codex/c01-c06-delivery",
+    "dirty": true,
+    "status_porcelain": " M AGENTS.md\n M apps/smart_helpdesk/smart_helpdesk/commercial.py\n M apps/smart_helpdesk/smart_helpdesk/operations.py\n M apps/smart_helpdesk/smart_helpdesk/tests/finance_delivery.py\n M docs/decisions/c01-c06.md\n M docs/delivery/README.md\n M docs/delivery/c01-c06/acceptance.md\n M docs/delivery/c01-c06/muse.md\n M docs/delivery/c01-c06/plan.md\n M docs/evidence/README.md\n M docs/governance/testing.md\n M docs/implementation/contract_tich_hop_nhom_3_nguoi.md\n?? docs/evidence/runs/2026-12-01-restore-gate-001/\n?? docs/evidence/runs/2026-12-01-walkthrough-001/\n?? docs/evidence/runs/2026-12-01-walkthrough-prep-001/\n?? docs/evidence/runs/2026-12-02-browser-followups-001/\n?? docs/evidence/runs/2026-12-02-browser-followups-prep-001/\n?? docs/evidence/runs/2026-12-02-browser-inventory-001/\n?? docs/evidence/runs/2026-12-02-browser-inventory-002/\n?? docs/evidence/runs/2026-12-02-browser-inventory-003/\n?? docs/evidence/runs/2026-12-02-browser-inventory-004/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-001/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-002/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-003/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-004/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-005/\n?? docs/evidence/runs/2026-12-02-browser-procurement-001/\n?? docs/evidence/runs/2026-12-02-browser-r01-001/\n?? docs/evidence/runs/2026-12-02-browser-r01-prep-001/\n?? docs/evidence/runs/2026-12-02-browser-r05-retest-001/\n?? docs/evidence/runs/2026-12-02-browser-r05-retest-prep-001/\n?? docs/evidence/runs/2026-12-02-cancel-gate-001/\n?? docs/evidence/runs/2026-12-02-cancel-gate-before-001/\n?? docs/evidence/runs/2026-12-02-muse-c-remaining-001/\n?? scripts/tests/finalize_browser_incomplete.py\n?? scripts/tests/finalize_browser_inventory.py\n?? scripts/tests/finalize_browser_multivisit.py\n?? scripts/tests/finalize_browser_returns.py\n?? scripts/tests/package_browser_steps.py\n?? scripts/tests/prepare_browser_followups.py\n?? scripts/tests/prepare_browser_inventory.py\n?? scripts/tests/prepare_browser_r01.py\n?? scripts/tests/prepare_walkthrough.py\n?? scripts/tests/read_browser_followups.py\n?? scripts/tests/read_browser_inventory.py\n?? scripts/tests/read_browser_r01.py\n?? scripts/tests/run_finance_regression.py\n"
+  },
+  "layer": "browser (Playwright headless Chromium on laptop admin-pc via SSH) + native read-only verification (read_browser_inventory.py, bench frappe context)",
+  "environment": {
+    "site": "shd-test.final.localhost:8000",
+    "company": "SHD Acceptance",
+    "customer": "ACC Customer A",
+    "bench": "Frappe 16.33.1 / ERPNext 16.34.2 / smart_helpdesk 0.1.0",
+    "repo": "D:/PROJECT/ERP.SmartHelpDesk",
+    "branch": "codex/c01-c06-delivery",
+    "browser": "Playwright headless Chromium chromium-1248 (C:\\Users\\Administrator\\AppData\\Local\\ms-playwright\\chromium-1248\\chrome-win64\\chrome.exe)",
+    "viewport": "1440x900",
+    "timezone": "Asia/Ho_Chi_Minh (+07:00)"
+  },
+  "commands": [
+    {
+      "command": "node erp_c_probe.js (laptop C:\\temp\\erp-qa-c-remaining-001)",
+      "purpose": "probe login + demand/PO/MR state before Batch 1",
+      "exit_code": 0
+    },
+    {
+      "command": "node erp_c_mc01.js",
+      "purpose": "MC01 supplementary purchase refusal",
+      "exit_code": 0
+    },
+    {
+      "command": "node erp_c_mc02_mc03.js",
+      "purpose": "MC02 wrong reject warehouse + MC03 receive attempt (first attempt, tooling failure on covered form)",
+      "exit_code": 0
+    },
+    {
+      "command": "node erp_c_mc03_retry.js",
+      "purpose": "MC03 retry with fresh intent (form filled correctly; server refused with Account permission error)",
+      "exit_code": 0
+    },
+    {
+      "command": "node erp_c_mc04_mc05p1.js",
+      "purpose": "MC03 verdict + native read, MC04 ETA update + stale, MC05 purchasing action list",
+      "exit_code": 0
+    },
+    {
+      "command": "node erp_c_mc04_fix.js",
+      "purpose": "MC04 correction after eta control read fix + native confirmation",
+      "exit_code": 0
+    },
+    {
+      "command": "node erp_c_finalise.js",
+      "purpose": "MC06 BLOCKED record + result/bugs/document-ids/coverage/screens/handoff",
+      "exit_code": 0
+    },
+    {
+      "command": "read_browser_inventory.py (native, read-only) -> native-after-mc01.json / native-after-mc03.json / native-after-mc03-refused.json / native-after-mc04.json",
+      "purpose": "native state proof after each write attempt",
+      "exit_code": 0
+    },
+    {
+      "command": "erp_c_perm_check.py (bench frappe context, read-only) -> native-permission-check-mc03.txt",
+      "purpose": "native Account select/read check for keeper/manager/purchaser",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "case_id": "MC01",
+      "acceptance_ids": [
+        "T18",
+        "T22"
+      ],
+      "status": "PASS",
+      "actor": "inv-purchaser-8c1856f3@example.invalid",
+      "summary": "refused=true MR=1 PO=1 PR=0 bins={\"Stores\":1,\"Van\":0,\"Reject\":1} rev=5",
+      "document_ids": {
+        "work_order": "h772ad5fk7",
+        "demand": "jk1u0g9u5k",
+        "purchase_order": "PUR-ORD-2026-00005",
+        "material_request": "MAT-MR-2026-00006"
+      }
+    },
+    {
+      "case_id": "MC02",
+      "acceptance_ids": [
+        "T22",
+        "T04"
+      ],
+      "status": "PASS",
+      "actor": "inv-keeper-8c1856f3@example.invalid",
+      "summary": "refused=true text=Nhận và kiểm tra hàng mua\nNhu cầu mua\nBegin typing for results.\ndemand\nSố lượng đạt\naccepted_quantity\nSố lượng không đạt\nrejected_quantity\nKho cách ly\nrejected_warehouse\nĐơn mua cần nhận\npurchase_orde",
+      "document_ids": {
+        "work_order": "h772ad5fk7",
+        "demand": "jk1u0g9u5k",
+        "purchase_order": "PUR-ORD-2026-00005"
+      }
+    },
+    {
+      "case_id": "MC03",
+      "acceptance_ids": [
+        "T22",
+        "T41",
+        "T42"
+      ],
+      "status": "BLOCKED",
+      "actor": "inv-keeper-8c1856f3@example.invalid",
+      "summary": "BLOCKED: keeper lacks Account select/read on Creditors - SAC; server refuses receive with permission error; no PR created; bins unchanged 1/0/1; demand Ordered rev 5",
+      "document_ids": {
+        "work_order": "h772ad5fk7",
+        "demand": "jk1u0g9u5k",
+        "purchase_order": "PUR-ORD-2026-00005"
+      }
+    },
+    {
+      "case_id": "MC04",
+      "acceptance_ids": [
+        "T21",
+        "T24"
+      ],
+      "status": "PASS",
+      "actor": "inv-purchaser-8c1856f3@example.invalid",
+      "summary": "rev 5->6 eta 2026-12-07->2026-12-08 actor+reason recorded; stale rev 5 refused STALE_VERSION; eta still 2026-12-08 (native confirmed)",
+      "document_ids": {
+        "work_order": "h772ad5fk7",
+        "demand": "jk1u0g9u5k"
+      }
+    },
+    {
+      "case_id": "MC05",
+      "acceptance_ids": [
+        "T24",
+        "T43"
+      ],
+      "status": "BLOCKED",
+      "actor": "inv-purchaser-8c1856f3@example.invalid -> inv-manager-8c1856f3@example.invalid",
+      "summary": "purchasing_no_close_action=true; manager_close BLOCKED (PO still open, MC03 receipt failed)",
+      "document_ids": {
+        "work_order": "h772ad5fk7",
+        "demand": "jk1u0g9u5k",
+        "purchase_order": "PUR-ORD-2026-00005"
+      }
+    },
+    {
+      "case_id": "MC06",
+      "acceptance_ids": [
+        "T23"
+      ],
+      "status": "BLOCKED",
+      "actor": "inv-keeper-8c1856f3@example.invalid / inv-manager-8c1856f3@example.invalid / inv-purchaser-8c1856f3@example.invalid",
+      "summary": "BLOCKED: no new 5/1/4 fixture + keeper receive steps would hit the same Account-permission refusal as MC03",
+      "document_ids": {
+        "work_order": "h772ad5fk7",
+        "demand": "jk1u0g9u5k",
+        "purchase_order": "PUR-ORD-2026-00005"
+      }
+    }
+  ],
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED": 3,
+    "NOT_RUN": 0
+  },
+  "overall_status": "PARTIAL",
+  "overall_note": "Batch 1: 3 PASS (MC01, MC02, MC04), 0 FAIL, 3 BLOCKED (MC03, MC05, MC06) — all three blocked by one root cause: the keeper lacks Account select/read permission on the supplier payable account \"Creditors - SAC\", so receive_purchase is refused by the server before any receipt is created. MC05 purchasing part passed (UI-only, no close action); its manager close-short is blocked by the MC03 dependency (PO still open). MC06 needs a new 5/1/4 fixture plus the same grant fix. No data was edited, no permission changed, no commit/push/reset.",
+  "limitations": [
+    "MC03 receive (3 good + 1 bad into Reject) NOT proven: blocked by keeper Account permission (B01).",
+    "MC05 manager close-short NOT proven: blocked by MC03 dependency (PO PUR-ORD-2026-00005 still Submitted/unreceived, open supply remains).",
+    "MC06 alternative branch NOT run: no new 5/1/4 fixture exists yet, and its keeper receive steps would hit the same B01 refusal.",
+    "R04/M19 (network fault / interception) NOT RUN by design — no fault-injection tests were performed.",
+    "Demand jk1u0g9u5k ETA changed by MC04 (2026-12-07 -> 2026-12-08, revision 5 -> 6); any follow-up run must read the live revision, not assume 5.",
+    "MC04 step 01/03/05 were first recorded FAIL because the browser read of the eta date control returned null (label \"Eta\", value not exposed in dumpStructure); corrected to PASS after the dump bodyText + activity log + native read proved the update (see mc04-demand-after.json and native-after-mc04.json)."
+  ],
+  "bugs_summary": [
+    {
+      "id": "B01",
+      "severity": "high",
+      "title": "Keeper bị từ chối nhận hàng vì thiếu quyền đọc Account của nhà cung cấp",
+      "cases": [
+        "MC03",
+        "MC05",
+        "MC06"
+      ]
+    }
+  ],
+  "final_native_state": {
+    "demand": "jk1u0g9u5k",
+    "status": "Ordered",
+    "revision": 6,
+    "eta": "2026-12-08",
+    "bins": {
+      "Stores": 1,
+      "Van": 0,
+      "Reject": 1
+    },
+    "material_requests": 1,
+    "purchase_orders": 1,
+    "purchase_receipts": 0
+  }
+}

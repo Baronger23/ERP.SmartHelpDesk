@@ -162,6 +162,13 @@
         choose.hide(); const selected=catalog.find(c=>c.command===values.command);
         let key=crypto.randomUUID(), submittedBinding=null, sending=false;
         const fields=selected.arguments.map(arg=>argumentField(arg,current));
+        if(selected.command==='close_purchase_supply') {
+          // Service authority does not grant native PO Link lookup permissions.
+          // Default from the authorized SHD record; server checks the exact PO.
+          const source=fields.find(f=>f.fieldname==='purchase_order');
+          Object.assign(source,{fieldtype:'Data',options:undefined,label:'Đơn mua cần kết thúc',
+            description:'Mã đơn mua của nhu cầu; hệ thống kiểm tra lại trước khi kết thúc.'});
+        }
         if(current && selected.command==='create_work_order') {
           const kinds={'SHD Incident':'INCIDENT','SHD Request':'SERVICE_REQUEST','SHD PM Occurrence':'PM_OCCURRENCE'};
           if(kinds[current.doctype]) {

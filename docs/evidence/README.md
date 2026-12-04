@@ -1,6 +1,6 @@
 # Quy ước bằng chứng
 
-Status: Active | Scope: whole product | Updated: 2026-11-30
+Status: Active | Scope: whole product | Updated: 2026-12-02
 
 Một kết quả cần chỉ rõ kiểm cái gì, phiên bản nào, ở đâu và giới hạn nào. Không
 tạo bằng chứng giả để lấp kết quả đã kể trong chat nhưng chưa có artifact. Report
@@ -30,6 +30,27 @@ Trường bắt buộc:
 Run kiểm docs không cần site/MariaDB. Run offline không được ghi layer native.
 Run chưa thực hiện không có started_at giả; trạng thái NOT RUN nằm trong tracker/
 acceptance cho tới khi có lượt chạy thật.
+
+## Bằng chứng browser từng bước
+
+Từ02/12/2026, mỗi run browser mới lưu ảnh của từng bước kiểm thử vào
+`screenshots/<case-id>-<step>-<screen>.png` và mục lục `steps.json` trong thư mục
+run. Dẫn mục lục từ result.json; không thay schema case-results hiện có.
+Mỗi entry gồm case_id, step_id, thời điểm có offset, actor/role, màn hình/route,
+mục đích nghiệp vụ, thao tác/dữ liệu tổng hợp, expected, actual, status,
+document_ids và đường dẫn ảnh tương đối. Tách bước xem form đã điền trước submit
+và bước xem kết quả sau submit. Ghi riêng lỗi và trạng thái bị từ chối.
+
+Ảnh phải từ màn hình thực tế của bước đó, đủ đọc form/thông báo quan trọng;
+không dùng ảnh dựng hoặc ảnh của run khác. Chỉ chụp vùng ứng dụng liên quan,
+không lưu password/token/cookie hay tab riêng tư. Với bước nhập bí mật, ghi thao
+tác nhưng chỉ chụp trạng thái an toàn trước/sau; nêu rõ phần ảnh đã lược bỏ.
+Nếu công cụ không lưu được ảnh, ghi thiếu bằng chứng và giới hạn, không âm thầm bỏ.
+
+Mục lục giữ đúng thứ tự để ghép báo cáo từng luồng: bối cảnh → vai trò → từng
+screen và giải thích → kết quả/ID nguồn → lỗi hoặc giới hạn. Chỉ tạo báo cáo
+tổng hợp khi được yêu cầu; ảnh và mô tả được lưu ngay trong lần kiểm thử.
+Không tái chạy ca học đã kết thúc hoặc sửa evidence cũ để lấp ảnh thiếu.
 
 ## Cập nhật hiện trạng
 

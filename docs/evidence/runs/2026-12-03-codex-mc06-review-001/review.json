@@ -1,0 +1,58 @@
+{
+  "run_id": "2026-12-03-codex-mc06-review-001",
+  "reviewed_at": "2026-12-03T18:33:19.1901139+07:00",
+  "source_run": "2026-12-03-muse-mc06-resume-001",
+  "overall_status": "PARTIAL",
+  "results": [
+    {
+      "id": "B02",
+      "evidence": "Real form screenshot, native closure actor manager, unchanged native PO permissions false/false",
+      "status": "PASS"
+    },
+    {
+      "id": "MC06-posting",
+      "evidence": "Live Fulfilled revision11, allocated5, open supply0, bins5/0/1, exactly2 non-return PR and1 return PR; distinct supplementary maker and checker",
+      "status": "PASS"
+    },
+    {
+      "id": "C-BR-004",
+      "evidence": "Final purchasing screen and supply_queries.py aggregate accepted_qty3/rejected_qty1; expected accepted4/rejected_net0 after rejected-only return",
+      "status": "FAIL"
+    }
+  ],
+  "counts": {
+    "top_level_screenshots": 19,
+    "missing_referenced_images": 0,
+    "steps": 58,
+    "screenshots_recursive": 21,
+    "files": 53
+  },
+  "live": {
+    "checker": "inv-manager-51faa76d@example.invalid",
+    "allocated": 5,
+    "status": "Fulfilled",
+    "bins": {
+      "Reject": 1,
+      "Van": 0,
+      "Stores": 5
+    },
+    "open_supply": 0,
+    "demand": "grqlamov4k",
+    "manager_PO_read": false,
+    "manager_PO_write": false,
+    "supplementary_po": "PUR-ORD-2026-00008",
+    "supplementary_supply": "668e8rkj6n",
+    "maker": "inv-purchaser-51faa76d@example.invalid",
+    "revision": 11,
+    "supplementary_receipt": "MAT-PRE-2026-00008"
+  },
+  "findings": [
+    "C-BR-004 medium: rejected-only return PR00007 stores qty=-1 and rejected_qty=0; blind summation treats it as accepted return and fails to reduce rejected net. Stock and allocation are correct.",
+    "net_quantity=4 is the initial net procurement quantity (requested5 minus initial allocated1), not current usable; current usable must come from allocations=5.",
+    "Six historical FAIL step entries include tooling and assertion mistakes; preserve them and the corrected attempts. They do not erase the separately observed summary defect."
+  ],
+  "limitations": [
+    "No business writes, role changes, code changes, old case replay or new screenshots in this review.",
+    "MC07-MC18 not run in this batch; network fault remains excluded. Word not updated."
+  ]
+}

@@ -1,12 +1,18 @@
 # Ma trận nghiệm thu C01–C06
 
-Status: Active | Scope: C01–C06 | Updated: 2026-11-30
+Status: Active | Scope: C01–C06 | Updated: 2026-12-02
 
 Bộ tiêu chí v1.0 theo [quyết định Selected](../../decisions/c01-c06.md). **Chưa chạy các ca dưới đây trong phiên soạn tài
 liệu.** Kết quả 14 test giả lập IC-02 ở lượt trước là bằng chứng riêng, không
 đánh dấu các dòng trong bảng này PASS. ID Txx dùng trong kế hoạch triển khai.
 
 ## Điều kiện chung
+
+Điều chỉnh02/12/2026 theo yêu cầu người dùng: không kiểm thử browser mô phỏng
+mạng chập chờn/mất response sau commit trong đợt hiện tại (R04/M19, nhánh mạng
+của T13/T42). Giữ NOT RUN và ghi ngoài phạm vi đợt này, không tính PASS hoặc
+blocker; không bỏ invariant/retry native hoặc các tiêu chí quyền/stale/mobile.
+Không suy việc miễn nhánh mạng thành hoàn thành toàn bộ ma trận này.
 
 Site test riêng `shd-test.*`, dữ liệu tổng hợp; dev site riêng nếu cần giữ phiên
 UI. Ghim Frappe/ERPNext theo profile S00; ghi version Python/Node/DB/Redis thực
@@ -59,6 +65,28 @@ phụ thuộc thiếu ghi BLOCKED cùng nguyên nhân, không dùng PASS* thay c
 | T24 | Manager kết thúc phần thiếu; người không đủ quyền hoặc thiếu lý do thử đóng | Giữ requested_qty và shortage/waived, approver/reason; không dán Fulfilled khi chưa đủ; trái quyền bị chặn | Demand state/history, IC-03/consumer UI. |
 | T25 | Purchasing tự approve PO; dual role maker/checker; sửa PO sau binding | Theo policy C-D14; nội dung stale bị chặn; PO bổ sung vẫn đi approval riêng | Actor IDs, PO hash/tax/qty rows, native submit denial. |
 
+Điều kiện quyền T22/T23/T41 sau B01: keeper chỉ AIS Warehouse Keeper + Stock User,
+Service/Inventory scope, không Accounts User và không đọc/select Account. Native
+posting dùng adapter C-D16; actor nghiệp vụ phải còn đúng trong SHD Command/Event,
+session/sid/form phục hồi cả khi lỗi. Native4/4 ở receipt-permission-004; Muse002
+đạt MC03/MC05 và nhánh nhận/trả của MC06, chưa đạt trọn MC06. Không suy chống
+gửi lặp thành PASS từ lần nhận bị lỗi quyền ở Muse001.
+
+B02/T23/T24/T41 theo C-D17: manager trong scope đóng nguồn PO đã duyệt mà không
+cần native PO read/write; form dựng được, source mặc định đúng, server vẫn chặn
+PO sai company/demand/item/kho, role/scope hết hạn, revision cũ, state không hợp lệ
+và thiếu lý do. Audit đúng manager, rollback đồng thời native/domain khi lỗi,
+retry không lặp. Native5/5 và offline dialog7checks tại
+`2026-12-03-purchase-supply-permission-001`; Muse mc06-resume-001 đã đạt browser
+đóng PO/mua bù/duyệt/nhận bù, Fulfilled rev11. Không replay ca đã xong.
+
+C-BR-004/T22/T23/T41 theo C-D18: rejected-only return native có qty âm và cờ trả
+từ kho lỗi phải giảm rejected net, không accepted; normal/mixed return giữ đúng
+hai đại lượng. Ca MC06 sau mua bù phải hiển thị nhận tốt4/lỗi ròng0/usable5/thiếu0,
+tồn5/0/1. Codex trực tiếp kiểm browser chỉ đọc tại browser-procurement-summary-001:
+6pure tests PASS, API/browser PASS, business SHA/counts trước/sau trùng nhau,
+7ảnh mới; cross-scope vẫn chặn, không sửa chứng từ hay phát sinh giao dịch.
+
 ## Tài chính, invoice và thanh toán
 
 | ID | Ca | Kết quả phải đạt | Bằng chứng chính |
@@ -72,7 +100,7 @@ phụ thuộc thiếu ghi BLOCKED cùng nguyên nhân, không dùng PASS* thay c
 | T32 | Bỏ draft rồi lập nháp mới; retry bỏ cũ; trực tiếp delete/submit nháp đã bỏ | Charge chỉ mở lại đúng một lần; nháp mới không bị reopen bởi replay cũ; nháp cũ không thể submit/xóa lách audit | Abandoned marker/audit, two invoice IDs, charge allocation/replay. |
 | T33 | Bỏ draft cạnh tranh submit, hoặc sửa dòng invoice không khớp charge | Hoặc submit hợp lệ, hoặc abandon hợp lệ; không vừa revenue vừa charge unallocated; nội dung sai bị chặn | Two connections, docstatus/charge/GL/event consistency. |
 | T34 | Invoice demo120.000 submit, Payment Entry50.000 rồi70.000 | Submitted ghi revenue net theo nguồn; outstanding70.000 rồi0; tiền thu không tăng revenue lần nữa; SLE không đổi khi invoice submit | SI/PE references, GL/payment ledger, outstanding, KPI, SLE counts. |
-| T35 | Cancel submitted chưa thanh toán; thử cancel có payment/dependency | Luồng hợp lệ reverse nguồn native và reopen charge sau thành công; ca có dependency xử lý native đúng, không tự bỏ link; snapshot cũ giữ nguyên | SI/PE/dependency, GL, charge, KPI revisions. |
+| T35 | Cancel submitted chưa thanh toán; thử cancel có payment/dependency | Theo C-D15, linked PE/JE chưa Cancelled (draft/submitted) phải bị chặn PAYMENT_DEPENDENCY trước native cancel, bất kể unlink setting; invoice/reference/charge/GL không đổi. Không dependency thì native reversal và reopen charge sau thành công; retry không lặp, snapshot cũ giữ nguyên | SI/PE/JE references, GL/charge trước-sau, native unlink bật/tắt và browser retest. |
 
 ## Catalog, lesson và AI context
 
@@ -110,6 +138,15 @@ PASS không có nghĩa Muse đã chạy. Xem [testing rule](../../governance/tes
 
 ## Ghi kết quả và cổng chuyển lát
 
+Run quick MC15–MC18 ngày03/12/2026 tại `2026-12-03-browser-mc15-mc18-quick-001`
+có22ảnh/bước chỉ đọc, chưa có full-case PASS. T26/T43 đạt các nhánh native PO
+list/form và file ngoài scope; export/company/warehouse độc lập chưa đủ. T42 đạt
+filter clear và mobile đọc nguồn, chưa các nhánh ghi/cache sau đổi quyền. T38
+browser FAIL do C-BR-005 sai route catalog và C-BR-006 KTV đọc native Draft/Revoked
+content, dù API catalog lọc đúng. T36/T40 chỉ có static wrong-site deny, thiếu
+fixture revoke Knowledge/WO-source sau đọc và wrong-model lesson; giữ BLOCKED.
+Không thay việc chưa kiểm bằng số PASS của nhánh khác; ảnh và giới hạn ở tracker.
+
 Mỗi lát cập nhật report riêng có test_run_id/site/version/SHA/results. File máy
 có thể là JSON; ảnh/video không chứa thông tin thật. Không ghi đè bằng chứng
 baseline cũ như thể đó là lần chạy mới. Gói PR liên nhóm ghi contract ID/version,
@@ -128,3 +165,15 @@ cùng key để chứng minh phục hồi. Snapshot đọc không thay cam kết
 Một task có dòng NOT RUN/BLOCKED liên quan tiêu chí bắt buộc thì chưa Done.
 Khi cần giảm phạm vi, sửa quyết định/tiêu chí với người giữ module rồi phản ánh
 trong report; không đổi expected chỉ để biến lỗi thành PASS.
+
+### Kiểm lại T38 theo C-D19 — 03/12/2026
+
+C-BR-006/C-BR-005 đã FIXED/VERIFIED LOCAL trong
+[run mới](../../evidence/runs/2026-12-03-browser-knowledge-fixes-001/result.json):
+8 unit,18 native,22 bước browser/ảnh. KTV native Draft/Revoked/future/expired deny,
+current Published allow, list chỉ2 tài liệu A và file hết hạn403; B deny.
+Quản lý đọc Draft/Revoked/future/expired và nguồn R03 lịch sử; native reviewer sai
+site vẫn deny. Sidebar/search Catalog và model/query/rỗng/phục hồi PASS.
+Đây là nhánh T38 đã kiểm, không thay run FAIL lịch sử hoặc chốt full T38/MC17:
+guest/customer, multi-version lineage và các nhánh MC18 thu hồi quyền sau đọc
+còn thiếu. Snapshot/counts nghiệp vụ và corpus/grants/file không đổi.
