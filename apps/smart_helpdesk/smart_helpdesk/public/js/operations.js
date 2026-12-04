@@ -237,6 +237,8 @@
       frm.disable_save();
       if(frm.is_new()) {frappe.set_route('List',doctype); return;}
       frm.add_custom_button('Thao tác nghiệp vụ',()=>openCommand(frm.doc,()=>frm.reload_doc()));
+      if(doctype==='SHD Work Order')
+        frm.add_custom_button('Tổng quan ca',()=>window.location.assign('/desk/shd-case?work_order_id='+encodeURIComponent(frm.doc.name)));
     }});
     frappe.listview_settings[doctype]={onload(list){
       const current={doctype};

@@ -419,3 +419,12 @@ dùng route shd-knowledge-catalog; triển khai trên site hiện có bằng rel
 hai Page và sync shortcut/sidebar Smart Helpdesk, không whole-site migrate.
 Đối chiếu read-only snapshot bảo vệ ca đã xong. Trạng thái kiểm thực ở tracker;
 không suy phần MC15–MC18 còn thiếu đã hoàn tất từ việc sửa hai bug này.
+
+## 13. UX01 lát đầu — tổng quan ca
+
+Theo C-D20, triển khai Page shd-case đọc WO và visits/holds/demands liên quan,
+chọn bằng Link và đi từ nút trên WO có URL context. Không thêm read endpoint,
+không thay command/approval/native permissions. Native get/get_list giữ guard
+server. Trạng thái lỗi/rỗng và clear/response cũ được phân biệt. Mỗi nhóm chỉ
+hiện20 mới cập nhật và đường xem tiếp, không trình bày thành tổng nghiệp vụ.
+Các bước còn lại của UX01 tại mục11 giữ nguyên; lát đọc không chốt UX01 Done.

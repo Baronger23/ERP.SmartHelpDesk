@@ -409,3 +409,13 @@ Page catalog mới `shd-knowledge-catalog`, cùng role Page cũ; native DocType 
 Smart Helpdesk Workspace shortcut/Workspace Sidebar item, không migrate site.
 T38 nhánh hai bug đã có unit/native/browser evidence ở tracker; không suy toàn
 bộ MC17/MC18, export hoặc persona Guest/customer đã nghiệm thu.
+
+### UX01 tổng quan ca — C-D20, 04/12/2026
+
+UI Page `shd-case?work_order_id=<WO>` dùng native frappe.client.get/get_list theo
+permission hiện hành; không có API version/payload mới hay grant mới. Visits,
+reservations, demands lọc đúng work_order, tối đa20 dòng mới cập nhật mỗi nhóm
+và đường mở list khi còn. Số remaining trên hold là dữ liệu nguồn, không phải
+tồn khả dụng; không tính số tiền/shortage từ bảng này. URL/native Form nguồn giữ
+nguyên. Rollout chỉ reload Page shd_case, sync shortcut/sidebar và clear-cache;
+không migrate site hoặc ghi giao dịch. Browser matrix rộng còn ở acceptance.

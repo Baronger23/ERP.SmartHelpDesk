@@ -177,3 +177,11 @@ site vẫn deny. Sidebar/search Catalog và model/query/rỗng/phục hồi PASS
 Đây là nhánh T38 đã kiểm, không thay run FAIL lịch sử hoặc chốt full T38/MC17:
 guest/customer, multi-version lineage và các nhánh MC18 thu hồi quyền sau đọc
 còn thiếu. Snapshot/counts nghiệp vụ và corpus/grants/file không đổi.
+
+### T42 — UX01 tổng quan chỉ đọc, 04/12/2026
+
+Theo C-D20, [run UX01](../../evidence/runs/2026-12-04-browser-ux01-001/result.json)
+kiểm quản lý đọc MC06 và ca học, nút WO→tổng quan đúng ca, mở Demand native source,
+clear không giữ nội dung cũ. Ảnh/mô tả từng bước, giữ cả2 FAIL trung gian rồi retest.
+Business SHA/counts không đổi. Chưa chứng minh T42 đầy đủ: writes/mobile/mọi persona,
+cache sau revoke và phân trang >20 chưa chạy; không suy thành C01–C06 Done.

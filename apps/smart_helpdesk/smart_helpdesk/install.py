@@ -109,7 +109,8 @@ def sync_delivery_shortcuts():
             changed = True
     existing = {row.link_to for row in workspace.shortcuts if row.type == "Page"}
     for label, route in (("Vật tư & giữ chỗ", "shd-materials"), ("Nhu cầu & mua hàng", "shd-purchasing"),
-                         ("Đối soát & công nợ", "shd-finance"), ("Catalog tri thức", "shd-knowledge-catalog")):
+                         ("Đối soát & công nợ", "shd-finance"), ("Catalog tri thức", "shd-knowledge-catalog"),
+                         ("Tổng quan ca", "shd-case")):
         if route in existing:
             continue
         workspace.append("shortcuts", {"label": label, "type": "Page", "link_to": route, "color": "Blue"})
@@ -122,6 +123,9 @@ def sync_delivery_shortcuts():
     if frappe.db.exists("Workspace Sidebar", "Smart Helpdesk"):
         sidebar = frappe.get_doc("Workspace Sidebar", "Smart Helpdesk")
         sidebar_changed = False
+        if not any(row.link_type == "Page" and row.link_to == "shd-case" for row in sidebar.items):
+            sidebar.append("items", {"type": "Link", "label": "Tổng quan ca", "link_type": "Page", "link_to": "shd-case"})
+            sidebar_changed = True
         for row in sidebar.items:
             if row.link_type == "Page" and row.link_to == "shd-knowledge":
                 row.link_to = "shd-knowledge-catalog"

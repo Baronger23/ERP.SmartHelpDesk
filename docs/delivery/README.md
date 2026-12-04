@@ -30,7 +30,7 @@ ERPNext upstream trước đó là repo khác, không dùng để viết custom 
 | S08 — C06 | Implemented; browser verified một phần, domain QA còn thiếu | [R03 mới](../evidence/runs/2026-12-02-browser-followups-001/result.json) thấy chặn WO chưa accepted và tự publish; lesson từ WO accepted được reviewer khác publish; A tìm1/B tìm0 và URL denied; revoke rồi A tìm0 | R03 PASS cho nhánh lesson/approved search; chưa thay layout catalog độc lập, A05 model evaluation hoặc domain expert review. |
 | S09 — tích hợp/UI/upgrade | Implemented; browser QA PARTIAL | [Migration bản cuối hai lần](../evidence/runs/2026-11-30-upgrade-002/result.json) giữ hash 28 bảng cũ; [restore DB/files](../evidence/runs/2026-11-30-restore-001/result.json), [rollback DB/source cũ](../evidence/runs/2026-11-30-rollback-001/result.json) đạt. Native 011 có14 mục runner PASS, gồm44 unittest cases; Muse báo19 PASS/1 NOT RUN | [Review tiếp nhận](../evidence/runs/2026-11-30-muse-review-001/result.json) giữ PARTIAL; follow-up trong [phiếu Muse](c01-c06/muse.md). Portal A01 và independent review T46 chưa đủ bằng chứng. |
 | Nhóm A/B ngoài giao điểm với C | Not assessed | [Phân công](../implementation/phan_cong_3_nguoi_hoan_thien_du_an.md) và [contract](../implementation/contract_tich_hop_nhom_3_nguoi.md) | Không suy trạng thái từ việc chưa thấy commit hoặc từ kết quả test cũ. |
-| UX01 — thao tác theo ca | Proposed | Thực hành có hướng dẫn01/12 bộc lộ việc nhập ID/JSON, picker User rộng, lỗi khó hiểu và ký hiệu tiền sai; [phạm vi UX](c01-c06/plan.md#11-ux-ghi-nhan-tu-thuc-hanh-co-huong-dan) | Đề xuất trang chi tiết ca có hành động theo vai trò/trạng thái, tự truyền ngữ cảnh. Chưa triển khai hoặc nghiệm thu; giữ các gate nghiệp vụ và evidence cũ. |
+| UX01 — thao tác theo ca | In progress; tổng quan chỉ đọc đã kiểm | Thực hành có hướng dẫn01/12 bộc lộ việc nhập ID/JSON, picker User rộng, lỗi khó hiểu và ký hiệu tiền sai; [phạm vi UX](c01-c06/plan.md#11-ux-ghi-nhan-tu-thuc-hanh-co-huong-dan) | Đã triển khai/kiểm lát tổng quan chỉ đọc theo C-D20; form ghi theo vai trò/trạng thái và tài chính còn tiếp. Giữ các gate nghiệp vụ và evidence cũ. |
 
 Mốc kiểm chứng hiện hành là [native/HTTP 011](../evidence/runs/2026-11-30-delivery-011/result.json)
 và [offline/docs/schema/lint](../evidence/runs/2026-11-30-validation-001/result.json).
@@ -507,3 +507,20 @@ WO-source, guest/customer và lineage chưa đủ bằng chứng vẫn bắt bu�
 kết luận nghiệm thu đầy đủ; chúng không chặn xây UI. Mobile ghi/stale/double-click
 chỉ kiểm với fixture riêng khi được phép, không replay ca đã xong. C-BR-002/003
 là lỗi UI còn mở cần xử lý trong đợt giao diện. R04/M19 mạng ngoài phạm vi.
+
+### UX01 lát đầu đã triển khai và kiểm — 04/12/2026
+
+Phần sửa C01–C06 và evidence đã commit/push thành công `ca93988` lên
+`origin/codex/c01-c06-delivery` theo yêu cầu người dùng. Sau đó triển khai C-D20:
+Desk **Tổng quan ca** (`/desk/shd-case`), shortcut/sidebar và nút từ WO. Chọn ca
+xem bối cảnh, lượt tác nghiệp, vật tư giữ chỗ và nhu cầu mua, mở native source.
+[Run UX01](../evidence/runs/2026-12-04-browser-ux01-001/result.json) và
+[ảnh từng bước](../evidence/runs/2026-12-04-browser-ux01-001/screens.html)
+ghi bản cuối browser PASS cho lát chỉ đọc; giữ2 lần context FAIL trung gian.
+Ca học và MC06/số chứng từ SHA không đổi. Web/realtime bật, không bật scheduler.
+
+UX01 **In progress**: mới có tổng quan đọc, chưa có form ghi mới, finance tổng hợp,
+display names site/KTV hoặc next-action theo trạng thái. C-BR-002/003 chưa đóng;
+các negative security/fixture còn thiếu vẫn giữ cổng nghiệm thu, không bỏ là
+"không quan trọng". Bước UI tiếp: tên dễ đọc, hành động đúng trạng thái/vai trò
+và form vật tư trong ngữ cảnh, rồi finance theo đúng quyền. Không chạy lại ca cũ.
