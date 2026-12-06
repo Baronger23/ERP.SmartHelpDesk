@@ -160,4 +160,3 @@ def work_acceptance_availability(work_order_id):
     if not has_effective_authority(order, "Accept"):
         return {"allowed": False, "reason": "Tài khoản chưa được khách hàng cấp thẩm quyền nghiệm thu cho địa điểm này."}
     return {"allowed": True}
-

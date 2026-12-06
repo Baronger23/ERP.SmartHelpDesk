@@ -326,4 +326,3 @@ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=No
         "timezone": tz_name,
         "summary": summary
     }
-

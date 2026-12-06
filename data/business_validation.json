@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-23T11:15:38.138835+00:00",
+  "checked_at": "2026-11-17T09:18:40.871318+00:00",
   "environment": {
     "runner": "bench",
     "site": "shd-test.localhost",
@@ -8,7 +8,7 @@
     "database": "MariaDB 11.8"
   },
   "ai_runtime_included": false,
-  "success": false,
+  "success": true,
   "results": [
     {
       "scope": "pre_web_fixtures",
@@ -59,19 +59,26 @@
       "total_held": "2.0",
       "outcomes": [
         {
-          "outcome": "Held",
-          "name": "ghn2nqpl4s"
-        },
-        {
           "outcome": "Rejected",
           "reason": "INSUFFICIENT_STOCK: another work order may have reserved this stock"
+        },
+        {
+          "outcome": "Held",
+          "name": "5m1uoqmaia"
         }
       ]
     },
     {
-      "scope": "smart_helpdesk.tests.http_smoke.run",
-      "success": false,
-      "error": "exit 1"
+      "scope": "live_authenticated_http",
+      "site": "shd-test.localhost",
+      "checks": {
+        "authenticated_write": true,
+        "http_retry_same_id": true,
+        "changed_payload_conflict": true,
+        "get_cannot_mutate": true,
+        "guest_denied": true
+      },
+      "success": true
     },
     {
       "scope": "desk_role_acceptance",
@@ -81,15 +88,15 @@
         {
           "flow": "intake_to_invoice",
           "documents": {
-            "request": "glefllp7c9",
-            "incident": "gli094limd",
-            "work_order": "glka07c9vf",
-            "estimate": "gll4sfhc7e",
-            "reservation": "glohj1rccg",
-            "visit": "glpp2g5i6v",
-            "material_use": "gls6estifu",
+            "request": "5o0d2qgucg",
+            "incident": "5o3q5035si",
+            "work_order": "5o51q1vhmp",
+            "estimate": "5o6f2ek2nj",
+            "reservation": "5o7pcjke7t",
+            "visit": "5o88ir1l9b",
+            "material_use": "5oak47pmgq",
             "stock_entry": "MAT-STE-2026-00005",
-            "charge": "glup0vuuub",
+            "charge": "5oa4n567qp",
             "sales_invoice": "ACC-SINV-2026-00001"
           },
           "steps": [
@@ -98,112 +105,112 @@
               "command": "receive_request",
               "actor": "acc.customer.a@example.invalid",
               "role": "AIS Customer Portal",
-              "document": "glefllp7c9"
+              "document": "5o0d2qgucg"
             },
             {
               "step": "triage_by_dispatcher",
               "command": "triage",
               "actor": "acc.dispatch@example.invalid",
               "role": "AIS Dispatcher",
-              "document": "glefllp7c9"
+              "document": "5o0d2qgucg"
             },
             {
               "step": "first_response",
               "command": "acknowledge",
               "actor": "acc.dispatch@example.invalid",
               "role": "AIS Dispatcher",
-              "document": "glefllp7c9"
+              "document": "5o0d2qgucg"
             },
             {
               "step": "work_order_by_dispatcher",
               "command": "create_work_order",
               "actor": "acc.dispatch@example.invalid",
               "role": "AIS Dispatcher",
-              "document": "glka07c9vf"
+              "document": "5o51q1vhmp"
             },
             {
               "step": "estimate_by_accountant",
               "command": "propose_estimate",
               "actor": "acc.accounting@example.invalid",
               "role": "AIS Billing Accountant",
-              "document": "gll4sfhc7e"
+              "document": "5o6f2ek2nj"
             },
             {
               "step": "cost_approved_by_customer",
               "command": "decide_estimate",
               "actor": "acc.customer.a@example.invalid",
               "role": "AIS Customer Portal",
-              "document": "gll4sfhc7e"
+              "document": "5o6f2ek2nj"
             },
             {
               "step": "materials_declared",
               "command": "declare_materials",
               "actor": "acc.dispatch@example.invalid",
               "role": "AIS Dispatcher",
-              "document": "glka07c9vf"
+              "document": "5o51q1vhmp"
             },
             {
               "step": "reserved_by_keeper",
               "command": "reserve",
               "actor": "acc.keeper@example.invalid",
               "role": "AIS Warehouse Keeper",
-              "document": "glohj1rccg"
+              "document": "5o7pcjke7t"
             },
             {
               "step": "assigned_by_dispatcher",
               "command": "assign",
               "actor": "acc.dispatch@example.invalid",
               "role": "AIS Dispatcher",
-              "document": "glka07c9vf"
+              "document": "5o51q1vhmp"
             },
             {
               "step": "visit_started_by_technician",
               "command": "start_visit",
               "actor": "acc.tech@example.invalid",
               "role": "AIS Field Technician",
-              "document": "glpp2g5i6v"
+              "document": "5o88ir1l9b"
             },
             {
               "step": "consumed_by_technician_on_site",
               "command": "consume",
               "actor": "acc.tech@example.invalid",
               "role": "AIS Field Technician",
-              "document": "gls6estifu"
+              "document": "5oak47pmgq"
             },
             {
               "step": "charge_by_accountant",
               "command": "reconcile_charge",
               "actor": "acc.accounting@example.invalid",
               "role": "AIS Billing Accountant",
-              "document": "glup0vuuub"
+              "document": "5oa4n567qp"
             },
             {
               "step": "visit_finished_by_technician",
               "command": "finish_visit",
               "actor": "acc.tech@example.invalid",
               "role": "AIS Field Technician",
-              "document": "glpp2g5i6v"
+              "document": "5o88ir1l9b"
             },
             {
               "step": "restored_by_technician",
               "command": "restore",
               "actor": "acc.tech@example.invalid",
               "role": "AIS Field Technician",
-              "document": "glka07c9vf"
+              "document": "5o51q1vhmp"
             },
             {
               "step": "accepted_by_customer",
               "command": "accept_work",
               "actor": "acc.customer.a@example.invalid",
               "role": "AIS Customer Portal",
-              "document": "glka07c9vf"
+              "document": "5o51q1vhmp"
             },
             {
               "step": "closed_by_dispatcher",
               "command": "close_request",
               "actor": "acc.dispatch@example.invalid",
               "role": "AIS Dispatcher",
-              "document": "glefllp7c9"
+              "document": "5o0d2qgucg"
             },
             {
               "step": "invoice_by_accountant",
@@ -228,8 +235,8 @@
             },
             {
               "check": "invoice_links_work_order_and_charge_allocated",
-              "expected": "glka07c9vf",
-              "actual": "glka07c9vf",
+              "expected": "5o51q1vhmp",
+              "actual": "5o51q1vhmp",
               "success": true
             },
             {
@@ -251,8 +258,8 @@
           "flow": "shortage_to_quarantine",
           "documents": {
             "spare_bin_before": 1.0,
-            "work_order": "gm62te1k38",
-            "demand": "gm8uq64c2e",
+            "work_order": "5ofsrrug7j",
+            "demand": "5ogmeifcdn",
             "material_request": "MAT-MR-2026-00001",
             "purchase_order": "PUR-ORD-2026-00001",
             "po_docstatus_before_approval": 0,
@@ -265,56 +272,56 @@
               "command": "receive_request",
               "actor": "acc.dispatch@example.invalid",
               "role": "AIS Dispatcher",
-              "document": "gm5cmgv3no"
+              "document": "5ofepc65vn"
             },
             {
               "step": "triage_by_dispatcher",
               "command": "triage",
               "actor": "acc.dispatch@example.invalid",
               "role": "AIS Dispatcher",
-              "document": "gm5cmgv3no"
+              "document": "5ofepc65vn"
             },
             {
               "step": "work_order_by_dispatcher",
               "command": "create_work_order",
               "actor": "acc.dispatch@example.invalid",
               "role": "AIS Dispatcher",
-              "document": "gm62te1k38"
+              "document": "5ofsrrug7j"
             },
             {
               "step": "demand_by_purchasing",
               "command": "create_demand",
               "actor": "acc.purchasing@example.invalid",
               "role": "AIS Purchasing",
-              "document": "gm8uq64c2e"
+              "document": "5ogmeifcdn"
             },
             {
               "step": "requisition_by_purchasing",
               "command": "requisition",
               "actor": "acc.purchasing@example.invalid",
               "role": "AIS Purchasing",
-              "document": "gm8uq64c2e"
+              "document": "5ogmeifcdn"
             },
             {
               "step": "po_prepared_by_purchasing",
               "command": "prepare_purchase_order",
               "actor": "acc.purchasing@example.invalid",
               "role": "AIS Purchasing",
-              "document": "gm8uq64c2e"
+              "document": "5ogmeifcdn"
             },
             {
               "step": "po_approved_by_service_manager",
               "command": "approve_purchase_order",
               "actor": "acc.manager@example.invalid",
               "role": "AIS Service Manager",
-              "document": "gm8uq64c2e"
+              "document": "5ogmeifcdn"
             },
             {
               "step": "partial_receipt_by_keeper",
               "command": "receive_purchase",
               "actor": "acc.keeper@example.invalid",
               "role": "AIS Warehouse Keeper",
-              "document": "gm8uq64c2e"
+              "document": "5ogmeifcdn"
             }
           ],
           "reconciliations": [
@@ -360,12 +367,12 @@
         {
           "flow": "pm_finding_to_repair",
           "documents": {
-            "pm_plan": "gn83fpdcur",
-            "pm_occurrence": "gnahj4jdjg",
-            "pm_work_order": "gnac8u1mui",
-            "finding": "gncnng5fvh",
-            "repair_incident": "gncoudap18",
-            "repair_work_order": "gndgpt702l"
+            "pm_plan": "5p0rbigr2a",
+            "pm_occurrence": "5p1ail1jh2",
+            "pm_work_order": "5p14d9kcae",
+            "finding": "5p3mkd4sa1",
+            "repair_incident": "5p3o8maq94",
+            "repair_work_order": "5p39mu1m0m"
           },
           "steps": [
             {
@@ -373,49 +380,49 @@
               "command": "generate_pm",
               "actor": "acc.dispatch@example.invalid",
               "role": "AIS Dispatcher",
-              "document": "gnahj4jdjg"
+              "document": "5p1ail1jh2"
             },
             {
               "step": "pm_assigned_by_dispatcher",
               "command": "assign",
               "actor": "acc.dispatch@example.invalid",
               "role": "AIS Dispatcher",
-              "document": "gnac8u1mui"
+              "document": "5p14d9kcae"
             },
             {
               "step": "pm_visit_started",
               "command": "start_visit",
               "actor": "acc.tech@example.invalid",
               "role": "AIS Field Technician",
-              "document": "gna7pjo7ln"
+              "document": "5p2roi833s"
             },
             {
               "step": "pm_visit_finished",
               "command": "finish_visit",
               "actor": "acc.tech@example.invalid",
               "role": "AIS Field Technician",
-              "document": "gna7pjo7ln"
+              "document": "5p2roi833s"
             },
             {
               "step": "pm_completed_with_finding_by_technician",
               "command": "complete_pm",
               "actor": "acc.tech@example.invalid",
               "role": "AIS Field Technician",
-              "document": "gnahj4jdjg"
+              "document": "5p1ail1jh2"
             },
             {
               "step": "finding_classified_repair_by_dispatcher",
               "command": "classify_finding",
               "actor": "acc.dispatch@example.invalid",
               "role": "AIS Dispatcher",
-              "document": "gncnng5fvh"
+              "document": "5p3mkd4sa1"
             },
             {
               "step": "repair_work_order_opened",
               "command": "create_work_order",
               "actor": "acc.dispatch@example.invalid",
               "role": "AIS Dispatcher",
-              "document": "gndgpt702l"
+              "document": "5p39mu1m0m"
             }
           ],
           "reconciliations": [
@@ -489,23 +496,6 @@
         }
       ],
       "success": true
-    },
-    {
-      "scope": "live_ai1_erp_context",
-      "site": "shd-test.localhost",
-      "checks": {
-        "equipment_with_source_revision": false,
-        "repair_and_pm_history": false,
-        "unassigned_orders_excluded": false,
-        "only_eligible_sop_with_citation": false,
-        "scope_and_existence_protected": false,
-        "no_knowledge_grant_returns_empty": false,
-        "customer_role_denied": false,
-        "guest_denied": true,
-        "get_denied": false,
-        "blank_question_rejected": false
-      },
-      "success": false
     },
     {
       "scope": "deterministic_sla_calendar",

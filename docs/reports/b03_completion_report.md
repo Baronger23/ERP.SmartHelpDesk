@@ -1,8 +1,8 @@
 # Báo cáo hoàn thành Task B03 — Lịch điều phối và cập nhật lịch (M03)
 
-**Ngày báo cáo:** 30/11/2026  
-**Nhánh Git:** `codex/b03-dispatch-schedule`  
-**Phạm vi:** Thành viên 2 — Module M03 (`SHD Work Order`, `SHD Technician`, `assign`)  
+- **Ngày báo cáo:** 30/11/2026
+- **Nhánh Git:** `codex/b03-dispatch-schedule`
+- **Phạm vi:** Thành viên 2 — Module M03 (`SHD Work Order`, `SHD Technician`, `assign`)
 **Phiên bản Contract đối chiếu:** `docs/implementation/contract_tich_hop_nhom_3_nguoi.md` (`0.1`), `docs/design/05_domain_workflow_contracts.md` (`3.0`), `docs/design/modules/m03_dieu_phoi_va_tac_nghiep.md`
 
 ---
