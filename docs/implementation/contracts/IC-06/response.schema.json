@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IC-06 Frappe HTTP 200 response",
+  "type": "object",
+  "required": [
+    "message"
+  ],
+  "properties": {
+    "message": {
+      "type": "object",
+      "required": [
+        "contract_version",
+        "observed_at",
+        "timezone",
+        "data",
+        "page"
+      ],
+      "properties": {
+        "contract_version": {
+          "const": "1.0"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "object",
+          "required": [
+            "items"
+          ],
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/item"
+              }
+            }
+          }
+        },
+        "page": {
+          "type": "object",
+          "required": [
+            "offset",
+            "limit",
+            "has_more"
+          ],
+          "properties": {
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "has_more": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": [
+        "doctype",
+        "name",
+        "revision",
+        "modified"
+      ],
+      "properties": {
+        "doctype": {
+          "enum": [
+            "SHD Request",
+            "SHD PM Occurrence",
+            "SHD Finding",
+            "SHD Wait Interval"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "modified": {
+          "type": "null"
+        }
+      }
+    },
+    "wait": {
+      "type": "object",
+      "required": [
+        "source",
+        "reason",
+        "owner",
+        "eta",
+        "started_at"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eta": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "started_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "source",
+        "kind",
+        "company",
+        "customer",
+        "site",
+        "owner",
+        "status",
+        "due_at",
+        "due_kind",
+        "attention",
+        "waits"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "kind": {
+          "enum": [
+            "REQUEST",
+            "PM",
+            "FINDING"
+          ]
+        },
+        "company": {
+          "type": "string",
+          "minLength": 1
+        },
+        "customer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "site": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "due_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "due_kind": {
+          "enum": [
+            "RESPONSE",
+            "RESTORATION",
+            "PM_ORIGINAL",
+            "FINDING",
+            null
+          ]
+        },
+        "attention": {
+          "enum": [
+            "OVERDUE",
+            "DUE_SOON",
+            "MISSING_DATA",
+            "WAITING"
+          ]
+        },
+        "waits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wait"
+          }
+        }
+      }
+    }
+  }
+}

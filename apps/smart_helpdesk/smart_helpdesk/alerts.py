@@ -1,7 +1,7 @@
 """B07 Alert Engine & IC-07 Notification Dispatcher."""
 import hashlib
 import json
-from datetime import datetime, time, timedelta
+from datetime import UTC, datetime, time, timedelta
 from decimal import Decimal
 from zoneinfo import ZoneInfo
 
@@ -953,6 +953,7 @@ def _emit_candidate(cand, service_identity, now, stats, supply_provider=None):
     # Fast pre-check avoids needless savepoints on already-sent buckets, while DB UNIQUE index guards races.
     if frappe.db.exists("Notification Log", {"custom_shd_dedup_key": dkey}):
         stats["deduplicated"] += 1
+        stats["rule_breakdown"].setdefault(cand["rule"], {"sent": 0, "dedup": 0})["dedup"] += 1
         return
 
     meta_payload = {
@@ -1067,7 +1068,7 @@ def run_alert_cycle(
         frappe.throw("Alert dispatcher requires a named, enabled service user with explicit grants")
 
     run_id = frappe.generate_hash(length=12)
-    started_at = datetime.now().isoformat()
+    started_at = datetime.now(UTC).isoformat()
     tz_name = site_timezone()
     now = get_datetime(now_override) if now_override else now_datetime()
     if now.tzinfo:
@@ -1124,20 +1125,25 @@ def run_alert_cycle(
         ))
 
         total_candidates = len(candidates)
-        batch = candidates[:limit]
-        stats["processed"] = len(batch)
+        stats["processed"] = 0
         stats["total_candidates"] = total_candidates
-        stats["catchup_may_remain"] = total_candidates > limit
+        stats["catchup_may_remain"] = False
 
-        for cand in batch:
+        for cand in candidates:
+            if stats["processed"] >= limit:
+                stats["catchup_may_remain"] = True
+                break
+            deduplicated_before = stats["deduplicated"]
             _emit_candidate(cand, service_identity, now, stats, supply_provider=supply_provider)
+            if stats["deduplicated"] == deduplicated_before:
+                stats["processed"] += 1
 
         err_count = len(stats["errors"])
         stats["errors_count"] = err_count
         stats["retryable_errors"] = sum(1 for e in stats["errors"] if e.get("retryable"))
         stats["manual_errors"] = sum(1 for e in stats["errors"] if not e.get("retryable"))
         stats["status"] = "PARTIAL_ERROR" if err_count else "SUCCESS"
-        stats["finished_at"] = datetime.now().isoformat()
+        stats["finished_at"] = datetime.now(UTC).isoformat()
 
         safe_log = {k: v for k, v in stats.items() if k != "notification_ids"}
         _logger().info(f"SHD B07 alert cycle {run_id}: {json.dumps(safe_log, default=str)}")
@@ -1174,6 +1180,8 @@ def run_alert_cycle(
 
 def fetch_user_notifications(user, filter_read="ALL", rule=None, search=None, offset=0, limit=20):
     """Return paginated Notification Log entries for user with live permission re-check on source docs."""
+    if not user or user == "Guest" or (frappe.session.user != "Administrator" and user != frappe.session.user):
+        frappe.throw("Unauthorized notification access", frappe.PermissionError)
     tz_name = site_timezone()
     parsed_offset = max(0, int(offset or 0))
     parsed_limit = min(100, max(1, int(limit or 20)))
@@ -1184,7 +1192,8 @@ def fetch_user_notifications(user, filter_read="ALL", rule=None, search=None, of
     elif str(filter_read).upper() == "READ":
         flt.append(["read", "=", 1])
 
-    rows = frappe.qb.get_query(
+    # Query scoped strictly to user's own rows, then redact any record whose live source access was revoked.
+    rows = frappe.get_all(
         "Notification Log",
         fields=[
             "name", "type", "title", "description", "document_type", "document_name",
@@ -1193,8 +1202,7 @@ def fetch_user_notifications(user, filter_read="ALL", rule=None, search=None, of
         ],
         filters=flt,
         order_by="creation desc, name desc",
-        ignore_permissions=False,
-    ).run(as_dict=True)
+    )
 
     rule_filter = (rule or "").strip().upper() or None
     q = (search or "").strip().lower() or None
@@ -1253,7 +1261,10 @@ def fetch_user_notifications(user, filter_read="ALL", rule=None, search=None, of
             site = ""
 
         if q and not any(
-            q in s for s in (title_text.lower(), desc_text.lower(), (dn or "").lower(), row_rule.lower(), customer.lower())
+            q in s for s in (
+                title_text.lower(), desc_text.lower(), (dn or "").lower() if accessible else "",
+                row_rule.lower(), customer.lower(),
+            )
         ):
             continue
 
@@ -1293,6 +1304,13 @@ def fetch_user_notifications(user, filter_read="ALL", rule=None, search=None, of
 
 def mark_user_notifications_read(user, notification_id=None, mark_all=False):
     """Mark only Notification Log.read=1 for user; never mutates business documents."""
+    def receipt(marked):
+        unread_count = frappe.db.count("Notification Log", {"for_user": user, "read": 0})
+        frappe.publish_realtime(
+            "shd_notification_read", {"unread_count": unread_count}, user=user, after_commit=True
+        )
+        return {"marked": marked, "unread_count": unread_count}
+
     if mark_all:
         frappe.db.set_value(
             "Notification Log",
@@ -1301,7 +1319,7 @@ def mark_user_notifications_read(user, notification_id=None, mark_all=False):
             1,
             update_modified=False,
         )
-        return {"marked": "ALL"}
+        return receipt("ALL")
     if not notification_id:
         frappe.throw("notification_id is required unless mark_all is true")
     owner_user = frappe.db.get_value("Notification Log", notification_id, "for_user")
@@ -1314,4 +1332,4 @@ def mark_user_notifications_read(user, notification_id=None, mark_all=False):
         1,
         update_modified=False,
     )
-    return {"marked": notification_id}
+    return receipt(notification_id)

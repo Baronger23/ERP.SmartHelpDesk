@@ -65,6 +65,29 @@ def sync():
         frappe.flags.shd_install = False
 
 
+def _sync_module_links(label, previous_target, page):
+    if not frappe.db.exists("Page", page):
+        return
+    # Frappe stores sidebar links separately from workspace shortcuts.
+    for doctype, parenttype, parentfield, kind in (
+        ("Workspace Shortcut", "Workspace", "shortcuts", "type"),
+        ("Workspace Sidebar Item", "Workspace Sidebar", "items", "link_type"),
+    ):
+        link = frappe.db.get_value(doctype, {
+            "parenttype": parenttype, "parent": "Smart Helpdesk", "parentfield": parentfield,
+            "label": label, kind: "DocType", "link_to": previous_target,
+        })
+        if link:
+            frappe.db.set_value(doctype, link, {kind: "Page", "link_to": page})
+
+
+def sync_module_navigation():
+    _sync_module_links("M02 · Tiếp nhận & SLA", "SHD Request", "shd-intake")
+    _sync_module_links("M03 · Điều phối & tác nghiệp", "SHD Work Order", "shd-dispatch")
+    _sync_module_links("M04 · Thiết bị & bảo trì", "SHD PM Occurrence", "shd-maintenance")
+    _sync_module_links("M08 · Báo cáo & KPI", "SHD KPI Snapshot", "shd-kpi")
+
+
 def sync_workspace():
     import json
     shortcuts = [
@@ -75,6 +98,7 @@ def sync_workspace():
         ("M09 · Tri thức kỹ thuật", "SHD Knowledge"), ("M10 · Quản trị & kiểm soát", "SHD Access Grant"),
     ]
     if frappe.db.exists("Workspace", "Smart Helpdesk"):
+        sync_module_navigation()
         return  # Preserve user layout customizations on upgrades.
     content = [{"id": "shd-header", "type": "header", "data": {"text": "Smart Helpdesk · Vận hành dịch vụ", "col": 12}}]
     content += [{"id": "shd-" + str(index), "type": "shortcut", "data": {"shortcut_name": label, "col": 4}}
@@ -84,3 +108,4 @@ def sync_workspace():
         "content": json.dumps(content, ensure_ascii=False),
         "shortcuts": [{"label": label, "type": "DocType", "link_to": target, "color": "Blue"} for label, target in shortcuts],
         "roles": [{"role": role} for role in ROLES if role != "AIS Customer Portal"]}).insert(ignore_permissions=True)
+    sync_module_navigation()

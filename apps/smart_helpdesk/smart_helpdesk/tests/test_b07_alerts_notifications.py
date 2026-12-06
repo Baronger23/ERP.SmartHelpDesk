@@ -344,8 +344,16 @@ def run():
         assert r_no_c03["c03_eta_status"] == "PENDING_INTEGRATION"
         assert r_no_c03["sent"] > 0
 
-        # Clear those test notifications before full 6-rule + concurrency check so counts are exact
+        # With a one-item budget, an already sent alert must not starve the next candidate.
         frappe.db.sql("DELETE FROM `tabNotification Log` WHERE name IN %s", [tuple(r_no_c03["notification_ids"])])
+        frappe.db.commit()
+        first = run_alert_cycle(ctx["notifier"], now_override=now, rules={"SLA_RESPONSE"}, batch_limit=1)
+        second = run_alert_cycle(ctx["notifier"], now_override=now, rules={"SLA_RESPONSE"}, batch_limit=1)
+        assert first["sent"] == second["sent"] == 1 and second["deduplicated"] >= 1, (first, second)
+
+        # Clear those test notifications before full 6-rule + concurrency check so counts are exact
+        frappe.db.sql("DELETE FROM `tabNotification Log` WHERE name IN %s",
+                      [tuple(first["notification_ids"] + second["notification_ids"])])
         frappe.db.commit()
 
         # B. Test eta=None under IC-03 -> MUST NOT alert SUPPLY_ETA
@@ -481,6 +489,7 @@ def run():
             assert len(revoked_view) > 0
             assert all(i["accessible"] is False and i["access_revoked"] is True and i["link"] is None for i in revoked_view)
             assert all("B07 " not in i["description"] for i in revoked_view)
+            assert get_user_notifications(search=req_resp_late)["data"]["items"] == []
             # Also verify direct Notification Log form/doc read is denied by notification_has_permission hook
             sample_nid = revoked_view[0]["notification_id"]
             assert not frappe.has_permission("Notification Log", "read", doc=sample_nid, user=ctx["owner_a1"])
@@ -512,9 +521,18 @@ def run():
         frappe.set_user(ctx["manager"])
         try:
             mon = run_alert_monitor(run_now=False)["data"]
-            assert mon["service_user_configured"] is True and len(mon["recent_runs"]) >= 1
+            assert mon["service_user_configured"] is True and mon["recent_runs"] == []
+            caps = get_user_notifications()["data"]["capabilities"]
+            assert caps["can_monitor"] and not caps["can_view_alert_run_history"] and not caps["can_trigger_alert_cycle"]
+            try:
+                run_alert_monitor(run_now=True)
+            except frappe.PermissionError:
+                pass
+            else:
+                raise AssertionError("A scoped Service Manager cannot trigger the site-wide alert cycle")
         finally:
             frappe.set_user("Administrator")
+        assert run_alert_monitor()["data"]["recent_runs"]
 
         # Verify no OutgoingEmailError was produced by type="Alert"
         email_errs = frappe.db.count("Error Log", {"method": ["like", "%send_notification_email%"], "creation": [">=", now - timedelta(minutes=10)]})

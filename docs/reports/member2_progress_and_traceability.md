@@ -2,6 +2,19 @@
 
 Cập nhật: 30/11/2026 · Nhánh hiện tại: `codex/b07-alerts-notifications`
 
+## Kết quả B08 đang áp dụng
+
+| B01 | B02 | B03 | B04 | B05 | B06 | B07 |
+|---|---|---|---|---|---|---|
+| PARTIAL | PARTIAL | PARTIAL | PARTIAL | PARTIAL | PARTIAL | PENDING_INTEGRATION |
+
+- [Trạng thái bàn giao theo task](../implementation/member_2_final_completion_report.md) ghi điều kiện còn mở cho từng trạng thái.
+- [Ma trận contract](../implementation/member_2_contract_compliance_report.md) có điều khoản, oracle, source, mức tuân thủ và 17 phát hiện của B08.
+- [Dependency report](../implementation/member_2_integration_status.md) đối chiếu bên cung cấp A01–A07 và C01–C04.
+- [Test plan và kết quả chạy](../implementation/member_2_regression_test_report.md) ghi môi trường, lệnh, phạm vi PASS và các ca chưa xác minh.
+
+Các mục 1–3 dưới đây lưu trạng thái báo cáo trước B08 để truy xuất bằng chứng lịch sử của từng task. Khi quyết định ghép nhánh, dùng kết quả B08 ở trên.
+
 ---
 
 ## 1. Progress Tracker (Thành viên 2: M02, M03, M04, M08)

@@ -1,0 +1,88 @@
+{
+  "dataset": "Synthetic IDs for consumer fixtures only",
+  "cases": [
+    {
+      "name": "overdue_first_page",
+      "request": {
+        "kinds": [
+          "REQUEST"
+        ],
+        "limit": 1
+      },
+      "http_status": 200,
+      "response": {
+        "message": {
+          "contract_version": "1.0",
+          "observed_at": "2026-11-30T08:00:00+00:00",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "data": {
+            "items": [
+              {
+                "source": {
+                  "doctype": "SHD Request",
+                  "name": "DEMO-REQUEST-A",
+                  "revision": 2,
+                  "modified": null
+                },
+                "kind": "REQUEST",
+                "company": "DEMO-COMPANY",
+                "customer": "DEMO-CUSTOMER",
+                "site": "DEMO-SITE",
+                "owner": null,
+                "status": "Ready",
+                "due_at": "2026-11-30T14:00:00+07:00",
+                "due_kind": "RESPONSE",
+                "attention": "OVERDUE",
+                "waits": []
+              }
+            ]
+          },
+          "page": {
+            "offset": 0,
+            "limit": 1,
+            "has_more": true
+          }
+        }
+      }
+    },
+    {
+      "name": "empty_scope",
+      "request": {
+        "site": "DEMO-SITE",
+        "limit": 1
+      },
+      "http_status": 200,
+      "response": {
+        "message": {
+          "contract_version": "1.0",
+          "observed_at": "2026-11-30T08:00:00+00:00",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "data": {
+            "items": []
+          },
+          "page": {
+            "offset": 0,
+            "limit": 1,
+            "has_more": false
+          }
+        }
+      }
+    },
+    {
+      "name": "unknown_filter",
+      "request": {
+        "include_closed": true
+      },
+      "http_status": 417
+    },
+    {
+      "name": "guest_forbidden",
+      "request": {},
+      "authenticated": false,
+      "http_status": [
+        401,
+        403
+      ]
+    }
+  ]
+}

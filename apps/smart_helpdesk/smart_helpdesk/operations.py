@@ -369,7 +369,12 @@ def close_request(request, reason):
         frappe.throw("All required work must be restored and accepted")
     if frappe.db.exists("SHD Wait Interval", {"request": request, "status": "Waiting"}):
         frappe.throw("Resolve open waiting intervals first")
-    change(doc, "ServiceRequestClosed", {"status": "Closed", "closed_at": now_datetime()})
+    change(doc, "ServiceRequestClosed", {
+        "status": "Closed",
+        "closed_at": now_datetime(),
+        "details": {**(data(doc.details) or {}), "closure_reason": reason.strip(),
+                    "closed_by": frappe.session.user},
+    })
     return result(doc)
 
 

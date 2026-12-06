@@ -95,6 +95,22 @@ def _setup_b04_fixtures():
     return ctx
 
 
+def _free_tech_slot(tech, start_dt):
+    s = start_dt.replace(minute=0, second=0, microsecond=0)
+    for _ in range(40):
+        e = s + timedelta(hours=2)
+        conflict = frappe.db.sql(
+            """SELECT name FROM `tabSHD Work Order`
+               WHERE technician=%s AND status NOT IN ('Closed','Cancelled')
+               AND scheduled_start < %s AND scheduled_end > %s LIMIT 1""",
+            (tech, e, s),
+        )
+        if not conflict:
+            return s, e
+        s = s - timedelta(hours=3)
+    raise AssertionError("No free technician slot in fixture window")
+
+
 def _make_assigned_wo(ctx, subject, slot_offset_hours=0, reserve_qty=0, with_estimate=False, approve_estimate=True, expired_res=False):
     from smart_helpdesk.tests.acceptance import ACCOUNTING, CUST_A
 
@@ -139,8 +155,7 @@ def _make_assigned_wo(ctx, subject, slot_offset_hours=0, reserve_qty=0, with_est
                 frappe.flags.shd_install = False
 
     # Use past window offset by days+40.. to avoid colliding with future dispatch schedule slots
-    s_start = (ctx["now"] - timedelta(days=5) + timedelta(hours=slot_offset_hours)).replace(minute=0, second=0, microsecond=0)
-    s_end = s_start + timedelta(hours=2)
+    s_start, s_end = _free_tech_slot(ctx["tech1"], ctx["now"] - timedelta(days=5) + timedelta(hours=slot_offset_hours))
     _call(ctx["dispatch"], "assign", work_order_id=wo, technician=ctx["tech1"],
           starts_at=str(s_start), ends_at=str(s_end), required_skill="compressor")
     return {"request": req, "incident": inc, "work_order": wo, "reservation": res_name, "estimate": est_name}

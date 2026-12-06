@@ -2,9 +2,10 @@
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
+from unittest.mock import patch
 
 import frappe
-from frappe.utils import now_datetime
+from frappe.utils import get_datetime, now_datetime
 
 from smart_helpdesk.api import execute
 from smart_helpdesk.service_queries import check_dispatch_candidates, get_dispatch_schedule
@@ -154,9 +155,11 @@ def _setup_b03_fixtures():
 
 
 def _make_wo(ctx, customer, site, equipment, agreement, subject, package="MAIN"):
+    valid_from, valid_until = frappe.db.get_value("SHD Agreement", agreement, ["valid_from", "valid_until"])
+    reported = max(get_datetime(valid_from), min(ctx["past"], get_datetime(valid_until) - timedelta(hours=1)))
     req = _call(ctx["dispatch"], "receive_request",
                 company=ctx["company"], customer=customer, site=site, equipment=equipment,
-                subject=subject, reported_at=str(ctx["past"]), received_at=str(ctx["past"] + timedelta(minutes=5)))["name"]
+                subject=subject, reported_at=str(reported), received_at=str(reported + timedelta(minutes=5)))["name"]
     _call(ctx["dispatch"], "triage", request=req, priority="High", reason="B03 test triage",
           owner=ctx["dispatch"], agreement=agreement)
     inc = frappe.db.get_value("SHD Request", req, "incident")
@@ -199,6 +202,11 @@ def run():
     assert cand_map[ctx["tech1"]]["eligible"] is True
     assert cand_map[ctx["tech_elec"]]["eligible"] is False
     assert cand_map[ctx["tech_elec"]]["has_skill"] is False
+    with patch("smart_helpdesk.service_queries._get_ic02_provider",
+               return_value=lambda **_: {"contract_version": "1.0", "data": {"items": []}}):
+        invalid_read = check_dispatch_candidates(wo1, str(slot1_s), str(slot1_e), "compressor")["data"]
+    assert invalid_read["material_readiness"]["status"] == "RESOURCE_UNAVAILABLE"
+    assert all(not candidate["eligible"] for candidate in invalid_read["candidates"])
 
     # Assign failing: lacking skill
     lacks_skill = False

@@ -1,6 +1,8 @@
 """Automated KPI reconciliation, revision, permission & browser setup tests for Task B06 (M08)."""
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from decimal import Decimal
+from threading import Barrier
 
 import frappe
 from frappe.utils import get_datetime, now_datetime
@@ -24,6 +26,42 @@ def _expect_fail(fn, *args, **kwargs):
     except Exception as exc:  # noqa: BLE001
         return f"{type(exc).__name__}: {exc}"
     raise AssertionError(f"Expected failure calling {fn.__name__} with args={args} kwargs={kwargs}")
+
+
+def _assert_auto_revision_race(ctx, period_start):
+    test_site = frappe.local.site
+    barrier = Barrier(2)
+    payload = {
+        "company": ctx["company"], "customer": ctx["customer_a"], "site": ctx["b06_site"],
+        "period_start": str(period_start), "period_end": str(period_start + timedelta(days=1)),
+        "auto_revision": True,
+    }
+
+    def worker(user):
+        frappe.init(site=test_site, sites_path=".")
+        frappe.connect()
+        try:
+            barrier.wait(timeout=15)
+            key = frappe.generate_hash(length=20)
+            try:
+                receipt = _call(user, "snapshot_kpis", key=key, **payload)
+            except frappe.ValidationError as exc:
+                if "CONCURRENCY_CONFLICT" not in str(exc):
+                    raise
+                frappe.db.rollback()
+                receipt = _call(user, "snapshot_kpis", key=key, **payload)
+            frappe.db.commit()
+            return receipt["name"]
+        finally:
+            frappe.destroy()
+
+    frappe.db.commit()
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        names = list(pool.map(worker, (ctx["accounting"], ctx["manager"])))
+    rows = frappe.get_all("SHD KPI Snapshot", filters={"name": ["in", names]}, fields=["name", "supersedes"])
+    assert len(rows) == 2
+    assert sum(row.supersedes in names for row in rows) == 1, rows
+    return [{"name": row.name, "supersedes": row.supersedes} for row in rows]
 
 
 def _setup_b06_fixtures():
@@ -379,6 +417,17 @@ def run():
     frappe.set_user(ctx["accounting"])
     try:
         dash_v1 = get_kpi_dashboard(snapshot_id=snap_v1)
+        scope_filters = {"company": ctx["company"], "customer": ctx["customer_a"], "site": ctx["b06_site"]}
+        matching = get_kpi_dashboard(
+            **scope_filters, period_start=str(d["win_start"]), period_end=str(d["win_end"]),
+        )["data"]
+        assert matching["selected_snapshot"]["snapshot"] == snap_v1
+        assert matching["window"]["as_of"] == dash_v1["data"]["window"]["as_of"]
+        other_period = get_kpi_dashboard(
+            **scope_filters, period_start=str(d["win_end"]), period_end=str(d["win_end"] + timedelta(days=1)),
+        )["data"]
+        assert other_period["mode"] == "LIVE_OPERATIONAL"
+        assert other_period["selected_snapshot"] is None
     finally:
         frappe.set_user("Administrator")
 
@@ -434,6 +483,10 @@ def run():
     # Also note tl2 had billable_hours=0 so tl2 remains missing? Wait: let's confirm labor cost directly on tl2 OR keep tl2!
     # Actually let's check: R1 is cancelled via cancel_service_invoice AND R1 gets a Callback within 24h!
     _call(ctx["manager"], "cancel_service_invoice", invoice=d["inv1"], reason="Disputed billing correction")
+    _call(ctx["dispatch"], "triage", request=d["r4"], priority="Medium",
+          reason="Coverage confirmed after first snapshot", owner=ctx["dispatch"], agreement=d["ag"])
+    _call(ctx["dispatch"], "classify_finding", finding=d["pm2_finding"],
+          disposition="No fault", reason="Finding reviewed after first snapshot")
 
     # Late callback on R1's incident within R1's 24h window (`reported_at` = R1 restored_at + 4h)
     cb_at = (d["win_start"] + timedelta(hours=1) + timedelta(hours=7))
@@ -463,6 +516,18 @@ def run():
         dash_v2 = get_kpi_dashboard(snapshot_id=snap_v2)
         # Re-read snap_v1 -> MUST remain immutable!
         dash_v1_recheck = get_kpi_dashboard(snapshot_id=snap_v1)
+        fixed_v1 = get_kpi_drilldown(kpi_group="FTFR", bucket="FIXED", snapshot_id=snap_v1)
+        fixed_v2 = get_kpi_drilldown(kpi_group="FTFR", bucket="FIXED", snapshot_id=snap_v2)
+        assert [row["name"] for row in fixed_v1["data"]["items"]] == [d["inc1"]]
+        assert [row["name"] for row in fixed_v2["data"]["items"]] == [d["inc3"]]
+        missing_v1 = get_kpi_drilldown(kpi_group="SLA_RESPONSE", bucket="MISSING", snapshot_id=snap_v1)
+        missing_v2 = get_kpi_drilldown(kpi_group="SLA_RESPONSE", bucket="MISSING", snapshot_id=snap_v2)
+        assert [row["name"] for row in missing_v1["data"]["items"]] == [d["r4"]]
+        assert missing_v2["data"]["items"] == []
+        findings_v1 = get_kpi_drilldown(kpi_group="PM", bucket="OPEN_FINDINGS", snapshot_id=snap_v1)
+        findings_v2 = get_kpi_drilldown(kpi_group="PM", bucket="OPEN_FINDINGS", snapshot_id=snap_v2)
+        assert [row["finding"] for row in findings_v1["data"]["items"]] == [d["pm2_finding"]]
+        assert findings_v2["data"]["items"] == []
     finally:
         frappe.set_user("Administrator")
 
@@ -522,11 +587,13 @@ def run():
             frappe.set_user("Administrator")
 
     frappe.db.commit()
+    revision_race = _assert_auto_revision_race(ctx, d["win_start"] - timedelta(days=100))
     print("=== ALL B06 KPI RECONCILIATION, REVISION & PERMISSION TESTS PASSED SUCCESSFULLY ===")
     return {
         "success": True,
         "snap_v1": snap_v1,
         "snap_v2": snap_v2,
+        "revision_race": revision_race,
         "b06_site": ctx["b06_site"],
         "win_start": str(d["win_start"]),
         "win_end": str(d["win_end"]),

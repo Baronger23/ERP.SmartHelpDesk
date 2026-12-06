@@ -6,7 +6,7 @@ import frappe
 from frappe.utils import get_datetime, now_datetime
 
 from smart_helpdesk.api import command
-from smart_helpdesk.core import create, data, read, result, scope
+from smart_helpdesk.core import create, data, locked, read, result, scope
 
 
 def ratio(numerator, denominator, missing=0):
@@ -118,9 +118,21 @@ def snapshot_kpis(company, period_start, period_end, customer=None, site=None, a
             ["period_start", "=", start],
             ["period_end", "=", end],
         ]
-        previous_rows = frappe.get_list("SHD KPI Snapshot", filters=rev_filters, fields=["name"], order_by="creation desc", limit_page_length=1)
-        supersedes = previous_rows[0].name if previous_rows else None
-    previous = read("SHD KPI Snapshot", supersedes) if supersedes else None
+        # Lock a stable scope row even before the first snapshot for this window exists.
+        scope_type, scope_name = ("SHD Site", site) if site else (
+            ("Customer", customer) if customer else ("Company", company)
+        )
+        if not frappe.db.get_value(scope_type, scope_name, "name", for_update=True):
+            frappe.throw("Reporting scope no longer exists")
+        supersedes = frappe.db.get_value(
+            "SHD KPI Snapshot", rev_filters, "name", order_by="creation desc, name desc", for_update=True,
+        )
+        if supersedes and not frappe.db.exists("SHD KPI Snapshot", supersedes):
+            # InnoDB's consistent read may predate the peer commit. Frappe's
+            # Link validation uses that read view, so retry in a new transaction.
+            frappe.throw("CONCURRENCY_CONFLICT: a newer KPI revision was committed; retry with the same idempotency key")
+    get_previous = locked if auto_revision else read
+    previous = get_previous("SHD KPI Snapshot", supersedes, "read") if supersedes else None
     if previous and (previous.company != company or previous.customer != customer or previous.site != site or
         get_datetime(previous.period_start) != start or get_datetime(previous.period_end) != end):
         frappe.throw("Revision must supersede the same reporting scope and window")

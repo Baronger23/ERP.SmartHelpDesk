@@ -31,8 +31,11 @@ doc_events = {
     "Purchase Order": {"before_submit": "smart_helpdesk.inventory.protect_purchase_order"},
 }
 permission_query_conditions = {
-    name: "smart_helpdesk.security.query_" + name[4:].lower().replace(" ", "_")
-    for name in _SCHEMAS
+    **{
+        name: "smart_helpdesk.security.query_" + name[4:].lower().replace(" ", "_")
+        for name in _SCHEMAS
+    },
+    "Notification Log": "smart_helpdesk.security.query_notification_log",
 }
 has_permission = {name: "smart_helpdesk.security.has_permission" for name in _SCHEMAS}
 has_permission["Notification Log"] = "smart_helpdesk.security.notification_has_permission"

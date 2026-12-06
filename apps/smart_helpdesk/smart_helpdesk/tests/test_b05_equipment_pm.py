@@ -7,6 +7,7 @@ import frappe
 from frappe.utils import getdate, now_datetime
 
 from smart_helpdesk.api import execute
+from smart_helpdesk.tests.test_b04_technician_flow import _free_tech_slot
 from smart_helpdesk.service_queries import (
     get_equipment_directory,
     get_equipment_profile,
@@ -93,22 +94,6 @@ def _setup_b05_fixtures():
     frappe.db.commit()
     ctx["sched_user"] = sched_user
     return ctx
-
-
-def _free_tech_slot(tech, start_dt):
-    s = start_dt.replace(minute=0, second=0, microsecond=0)
-    for _ in range(40):
-        e = s + timedelta(hours=2)
-        conflict = frappe.db.sql(
-            """SELECT name FROM `tabSHD Work Order`
-               WHERE technician=%s AND status NOT IN ('Closed','Cancelled')
-               AND scheduled_start < %s AND scheduled_end > %s LIMIT 1""",
-            (tech, e, s),
-        )
-        if not conflict:
-            return s, e
-        s = s - timedelta(hours=3)
-    return s, s + timedelta(hours=2)
 
 
 def _make_equipment(ctx, customer, site, code_prefix="B05-EQ", model="ACC-R1", criticality="Critical"):

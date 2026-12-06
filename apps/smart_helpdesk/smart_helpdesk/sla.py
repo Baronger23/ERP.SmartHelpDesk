@@ -84,6 +84,17 @@ def due_soon_threshold(due_kind=None):
     return timedelta(minutes=max(1, int(minutes)))
 
 
+def serialize_wait_interval(interval, timezone_name):
+    return {
+        "source": source_ref("SHD Wait Interval", interval.name, interval.revision),
+        "reason": interval.reason or "",
+        "owner": interval.service_owner or "",
+        "eta": iso_timestamp(interval.eta, timezone_name),
+        "eta_display": str(interval.eta) if interval.eta else "",
+        "started_at": iso_timestamp(interval.started_at, timezone_name),
+    }
+
+
 def active_waits_by_request(req_names, tz_name=None):
     """Return all active SHD Wait Intervals per request without merging multiple waits into one fake ETA."""
     import frappe
@@ -100,14 +111,7 @@ def active_waits_by_request(req_names, tz_name=None):
         ignore_permissions=False,
     ).run(as_dict=True)
     for it in intervals:
-        wait_map.setdefault(it.request, []).append({
-            "source": source_ref("SHD Wait Interval", it.name, it.revision),
-            "reason": it.reason or "",
-            "owner": it.service_owner or "",
-            "eta": iso_timestamp(it.eta, tz),
-            "eta_display": str(it.eta) if it.eta else "",
-            "started_at": iso_timestamp(it.started_at, tz),
-        })
+        wait_map.setdefault(it.request, []).append(serialize_wait_interval(it, tz))
     return wait_map
 
 
@@ -147,7 +151,7 @@ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=No
     from smart_helpdesk.security import grants
 
     # Base query: all open requests
-    filters = [["status", "not in", ["Closed", "Rejected", "Cancelled"]]]
+    filters = [["status", "not in", ["Closed", "Rejected", "Cancelled", "Duplicate"]]]
 
     if user != "Administrator":
         active_grants = [
@@ -174,7 +178,7 @@ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=No
         filters.append(["customer", "=", customer])
     if site:
         filters.append(["site", "=", site])
-    if status and status not in ("Closed", "Rejected", "Cancelled"):
+    if status and status not in ("Closed", "Rejected", "Cancelled", "Duplicate"):
         filters.append(["status", "=", status])
     if owner:
         filters.append(["service_owner", "=", owner])
