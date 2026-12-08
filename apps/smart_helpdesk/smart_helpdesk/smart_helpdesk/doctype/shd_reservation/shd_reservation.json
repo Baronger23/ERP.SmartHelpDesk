@@ -17,7 +17,9 @@
   "warehouse",
   "quantity",
   "remaining_qty",
-  "expires_at"
+  "expires_at",
+  "plan_line",
+  "source_reservation"
  ],
  "fields": [
   {
@@ -123,6 +125,24 @@
    "fieldtype": "Datetime",
    "reqd": 1,
    "unique": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "plan_line",
+   "label": "Plan Line",
+   "fieldtype": "Link",
+   "reqd": 0,
+   "unique": 0,
+   "options": "SHD Material Plan Line",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_reservation",
+   "label": "Source Reservation",
+   "fieldtype": "Link",
+   "reqd": 0,
+   "unique": 0,
+   "options": "SHD Reservation",
    "read_only": 1
   }
  ],

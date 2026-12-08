@@ -1,0 +1,279 @@
+{
+  "run_id": "2026-12-02-muse-c-remaining-002",
+  "rerun_of": "2026-12-02-muse-c-remaining-001",
+  "finished_at": "2026-12-03T17:37:30.378+07:00",
+  "overall_status": "PARTIAL",
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED": 13,
+    "NOT_RUN": 0,
+    "NOT RUN": 1
+  },
+  "results": [
+    {
+      "case_id": "MC03",
+      "acceptance_ids": [
+        "T22",
+        "T41",
+        "T42"
+      ],
+      "status": "PASS",
+      "actor": "inv-keeper-85e11808@example.invalid",
+      "summary": "PR=MAT-PRE-2026-00005 demand=Partially fulfilled rev=6 PO_recv=100 refused=false",
+      "document_ids": {
+        "work_order": "gmnc6lq6fs",
+        "demand": "gmq1o300od",
+        "purchase_order": "PUR-ORD-2026-00006",
+        "purchase_receipt": "MAT-PRE-2026-00005"
+      }
+    },
+    {
+      "case_id": "MC05",
+      "acceptance_ids": [
+        "T24",
+        "T43"
+      ],
+      "status": "PASS",
+      "actor": "inv-purchaser-85e11808@example.invalid -> inv-manager-85e11808@example.invalid",
+      "summary": "purchasing_no_close=true close_supply=skipped(openSupply=0) close_demand=true(verified 07b) demand=Closed short rev=7 bins={\"Stores\":4,\"Van\":0,\"Reject\":2} waived=1 (CORRECTED from script FAIL: toast, not modal)",
+      "document_ids": {
+        "work_order": "gmnc6lq6fs",
+        "demand": "gmq1o300od",
+        "purchase_order": "PUR-ORD-2026-00006"
+      }
+    },
+    {
+      "case_id": "MC06",
+      "acceptance_ids": [
+        "T23"
+      ],
+      "status": "BLOCKED",
+      "actor": "inv-keeper-51faa76d@example.invalid",
+      "summary": "BLOCKED by bug B02: manager has no Purchase Order read (close_purchase_supply dialog raises Permission Error; PO field empty; submit covered). Legs done: receive PR MAT-PRE-2026-00006 PASS, return PR MAT-PRE-2026-00007 PASS. Demand Partially fulfilled rev 7, bins 4/0/1, usable 4, shortage 1. Supplementary PO never created.",
+      "document_ids": {
+        "work_order": "grpigjgt1f",
+        "demand": "grqlamov4k",
+        "purchase_order": "PUR-ORD-2026-00007",
+        "purchase_receipt": "MAT-PRE-2026-00006",
+        "return_receipt": "MAT-PRE-2026-00007",
+        "supplementary_supply": null
+      }
+    },
+    {
+      "case_id": "MC07",
+      "acceptance_ids": [
+        "C01",
+        "T15"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: needs a fresh hold/visit per branch (expired hold consume; active visit of a DIFFERENT WO; warehouse of another company; return-unused on Closed/Can",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC08",
+      "acceptance_ids": [
+        "C02",
+        "T04"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: quarantine consume still-short and receipt with wrong rejected warehouse/company need dedicated setup. Native quarantine issue already PASS (G03) an",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC09",
+      "acceptance_ids": [
+        "C02",
+        "T09",
+        "T10",
+        "T11"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: count>=held with maker != checker; an approved draft later edited; native submit/cancel/backdate affecting a hold. Count<hold/release/approve is cov",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC10",
+      "acceptance_ids": [
+        "C03",
+        "T25"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: PO draft changed AFTER binding (manager with old hash must get STALE_APPROVAL) and the create-new-decision/reapprove path. Must NOT use PO00005 (run",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC11",
+      "acceptance_ids": [
+        "C04",
+        "T29",
+        "T31"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: new billable case (use1/return1, actual hours 3 / billable 2) — the visit prerequisite must genuinely hold 3 hours in the synthetic input. No such v",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC12",
+      "acceptance_ids": [
+        "C04",
+        "T30"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: Warranty with correct entitlement, Goodwill with manager + reason, unknown labor cost stays provisional. Missing valid entitlement config = prerequi",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC13",
+      "acceptance_ids": [
+        "C04",
+        "T27",
+        "T28"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: estimate superseded/expired/revoked, approver/grant expired, VND odd quantity/rate totals reconciled against the invoice. No estimate fixture exists",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC14",
+      "acceptance_ids": [
+        "C04",
+        "T35"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: unpaid submitted invoice with NO dependency (manager cancel valid) plus SEPARATE fixtures with a draft PE and with a draft JE (both must hit PAYMENT",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC15",
+      "acceptance_ids": [
+        "C05",
+        "T26",
+        "T43"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: personas with broad native roles but missing SHD scope (wrong warehouse/company/customer across list/form/export/private-file sources). prep006/prep",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC16",
+      "acceptance_ids": [
+        "C05",
+        "T42"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: stale screen, forbidden vs empty, filter change / user switch, and the still-missing mobile tech screen need dedicated conditions. The double-click ",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC17",
+      "acceptance_ids": [
+        "C06",
+        "T38"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: synthetic corpus for the main model AND another model (current Published + draft/future/expired/revoked, versions and history). No knowledge corpus ",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC18",
+      "acceptance_ids": [
+        "C06",
+        "T36",
+        "T40"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: lesson with wrong WO scope/model; revoke a Knowledge grant or lose source-WO access AFTER one successful read — needs a dedicated user/grant for the",
+      "document_ids": {}
+    },
+    {
+      "case_id": "R04/M19",
+      "acceptance_ids": [
+        "T13",
+        "T42"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN by design (no network-fault tests)",
+      "document_ids": {}
+    }
+  ],
+  "bugs": [
+    {
+      "id": "B02",
+      "severity": "high",
+      "title": "Manager cannot run close_purchase_supply: \"Insufficient Permission for Purchase Order\""
+    }
+  ],
+  "final_native_state": {
+    "prep006": {
+      "demand": "gmq1o300od",
+      "status": "Closed short",
+      "revision": 7,
+      "eta": "2026-12-07",
+      "bins": {
+        "Stores": 4,
+        "Van": 0,
+        "Reject": 2
+      }
+    },
+    "prep007": {
+      "demand": "grqlamov4k",
+      "status": "Partially fulfilled",
+      "revision": 7,
+      "eta": "2026-12-07",
+      "bins": {
+        "Stores": 4,
+        "Van": 0,
+        "Reject": 1
+      }
+    }
+  },
+  "remaining": [
+    "B02 (high): manager needs Purchase Order read (fixture grant) or the close_purchase_supply dialog must not require PO read — Codex fix needed before the MC06 supplementary chain can run.",
+    "MC07-MC18: each BLOCKED — no suitable fixture in prep006/prep007; Codex must prepare a dedicated fixture per branch (see case-results.json).",
+    "R04/M19: NOT RUN by design (no network-fault tests).",
+    "MC01/MC02/MC04: PASS from run 001, not replayed."
+  ],
+  "files": [
+    "result.json",
+    "case-results.json",
+    "steps.json",
+    "bugs.json",
+    "document-ids.json",
+    "coverage.json",
+    "screens.html",
+    "handoff.json",
+    "native-before-20261203-prep006.json",
+    "native-before-20261203-prep007.json",
+    "native-after-mc03-prep006.json",
+    "native-after-mc05-prep006.json",
+    "native-after-mc06-receive-prep007.json",
+    "native-after-mc06-return-prep007.json",
+    "native-after-mc06-supp-prep007.json",
+    "native-after-mc06-supp-attempt1-prep007.json",
+    "native-after-mc06-supp-attempt2-prep007.json",
+    "native-po-permission-prep007.json",
+    "native-actor-check-prep006.json",
+    "native-actor-check-prep007.json",
+    "erp_c2_check_actor.py",
+    "erp_c2_check_po_perm.py"
+  ],
+  "notes": [
+    "No commit/push/reset, no code/permission/data edits to force PASS. No network-fault tests. No replay of completed cases.",
+    "Old cases (jk1u0g9u5k/PO00005, run Muse001, walkthrough lrm5vku72r/q5segem5qj, R01/R02/R03/R05, G01-G04) untouched.",
+    "No passwords/tokens/cookies in shots or logs."
+  ]
+}

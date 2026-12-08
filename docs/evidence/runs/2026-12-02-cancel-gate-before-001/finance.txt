@@ -1,0 +1,49 @@
+test_cancel_blocks_linked_draft_payment (smart_helpdesk.tests.finance_delivery.FinanceDelivery.test_cancel_blocks_linked_draft_payment) ... FAIL
+test_cancel_blocks_payment_even_when_native_unlink_enabled (smart_helpdesk.tests.finance_delivery.FinanceDelivery.test_cancel_blocks_payment_even_when_native_unlink_enabled) ... FAIL
+test_cancel_blocks_payment_when_native_unlink_disabled (smart_helpdesk.tests.finance_delivery.FinanceDelivery.test_cancel_blocks_payment_when_native_unlink_disabled) ... FAIL
+test_cancel_without_payment_preserves_native_reversal_and_reopens_charge (smart_helpdesk.tests.finance_delivery.FinanceDelivery.test_cancel_without_payment_preserves_native_reversal_and_reopens_charge) ... ok
+
+======================================================================
+FAIL: test_cancel_blocks_linked_draft_payment (smart_helpdesk.tests.finance_delivery.FinanceDelivery.test_cancel_blocks_linked_draft_payment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/finance_delivery.py", line 192, in test_cancel_blocks_linked_draft_payment
+    self.assert_payment_blocks_cancel(native_unlink=1, submitted=False)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/finance_delivery.py", line 172, in assert_payment_blocks_cancel
+    with self.assertRaisesRegex(frappe.ValidationError, "PAYMENT_DEPENDENCY"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValidationError not raised
+
+======================================================================
+FAIL: test_cancel_blocks_payment_even_when_native_unlink_enabled (smart_helpdesk.tests.finance_delivery.FinanceDelivery.test_cancel_blocks_payment_even_when_native_unlink_enabled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/finance_delivery.py", line 186, in test_cancel_blocks_payment_even_when_native_unlink_enabled
+    self.assert_payment_blocks_cancel(native_unlink=1)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/finance_delivery.py", line 172, in assert_payment_blocks_cancel
+    with self.assertRaisesRegex(frappe.ValidationError, "PAYMENT_DEPENDENCY"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValidationError not raised
+
+======================================================================
+FAIL: test_cancel_blocks_payment_when_native_unlink_disabled (smart_helpdesk.tests.finance_delivery.FinanceDelivery.test_cancel_blocks_payment_when_native_unlink_disabled)
+----------------------------------------------------------------------
+frappe.exceptions.LinkExistsError: Cannot delete or cancel because Sales Invoice <a href="http://shd-test.verify.localhost/desk/sales-invoice/ACC-SINV-2026-00003">ACC-SINV-2026-00003</a> is linked with Payment Entry <a href="http://shd-test.verify.localhost/desk/payment-entry/ACC-PAY-2026-00002">ACC-PAY-2026-00002</a> at Row: 1
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/finance_delivery.py", line 189, in test_cancel_blocks_payment_when_native_unlink_disabled
+    self.assert_payment_blocks_cancel(native_unlink=0)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/finance_delivery.py", line 172, in assert_payment_blocks_cancel
+    with self.assertRaisesRegex(frappe.ValidationError, "PAYMENT_DEPENDENCY"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "PAYMENT_DEPENDENCY" does not match "Cannot delete or cancel because Sales Invoice <a href="http://shd-test.verify.localhost/desk/sales-invoice/ACC-SINV-2026-00003">ACC-SINV-2026-00003</a> is linked with Payment Entry <a href="http://shd-test.verify.localhost/desk/payment-entry/ACC-PAY-2026-00002">ACC-PAY-2026-00002</a> at Row: 1"
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.069s
+
+FAILED (failures=3)

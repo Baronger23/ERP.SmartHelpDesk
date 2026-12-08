@@ -6,6 +6,11 @@ Ngày lập 23/11/2026. Mốc mã nguồn `d175103` trên nhánh `develop`.
 
 Tiến độ phần người 1 ngày 30/11/2026 và các phần còn phụ thuộc hai thành viên được cập nhật trong [bàn giao người 1](owner_tasks_delivery.md).
 
+Task pack C hiện hành đi từ [docs home](../README.md) và
+[delivery tracker](../delivery/README.md). Người dùng đã xác nhận nhận C01–C06;
+các lựa chọn thực hiện được agent ghi trong [sổ quyết định C](../decisions/c01-c06.md).
+Bảng này giữ phạm vi/ownership, không sao chép trạng thái tiến độ từ tracker.
+
 Tài liệu đi kèm là [contract tích hợp nhóm 3 người](contract_tich_hop_nhom_3_nguoi.md), đề xuất ngày 24/11/2026. Các task liên module dùng contract đó để thống nhất input/output, quyền, trạng thái, idempotency và ca nghiệm thu trước khi nối hai đầu. API mới được đánh dấu đề xuất để các thành viên làm mock trong lúc bên cung cấp triển khai.
 
 ## 1. Mục tiêu và cách dùng bảng phân công

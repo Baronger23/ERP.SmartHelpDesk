@@ -1,0 +1,117 @@
+{
+  "run_id": "2026-11-30-docs-001",
+  "started_at": "2026-11-29T17:56:56.181760+00:00",
+  "finished_at": "2026-11-29T17:56:56.533094+00:00",
+  "task_ids": [
+    "DOC-GOV-001"
+  ],
+  "layer": "documentation",
+  "overall_status": "PASS",
+  "code_ref": {
+    "base_sha": "eeecbeb223ace94877b2ff3757c3979185ed1e08",
+    "branch": "codex/c01-material-readiness",
+    "dirty": true,
+    "diff_sha256": "be5a7bc59c604be81add9064b76504b678dcc025630ecfedae325961b5bd5048",
+    "checked_file_sha256": {
+      "AGENTS.md": "56efae8ed5fd54e2d4ef8fe1d5a80a50e8da4c7376d6bce29ff20f027e65cd8b",
+      "DESIGN.md": "b65efbfd680769c23b6cba1bf3289a232a3b596824c1c23d0688aecaa08c46f4",
+      "README.md": "c3a19f4dee62225622bfc194c5b7298c0b5e7abeb2c10d0488a56fc7f63fa521",
+      "docs/README.md": "3c2f685b00f0d41879adbefed3460541e49002066da270d708ebf0dc2f89c005",
+      "docs/archive/2026-11-30/c01-c06-review.md": "e64eff80ce9e5ede04e398347217dd55682368f77853fd7dfd9f63b3336403ac",
+      "docs/decisions/c01-c06.md": "a4bcf3af288be8dd9d9dc712077d161a4f6728d87e8585222c47450537635d7a",
+      "docs/delivery/README.md": "ecd9a15cb9e9fef80a23c6723077748c28ac24292fd17be494feab833e859151",
+      "docs/delivery/c01-c06/acceptance.md": "b8435fb5cebe2dc34232854c04d711b46f4a2c758fc516090afdd9b5bc7c3e4b",
+      "docs/delivery/c01-c06/plan.md": "7e5b25bde3e977bf3583b7b8b58593b2194d7dde64a1e78d428c399ee52ba9d1",
+      "docs/delivery/c01-c06/sources.md": "10ecd08e758fadd08f21d02a19daaa2f3137cbbc5139abb6ad20ceb103611744",
+      "docs/design/02_kien_truc_logic_va_du_lieu.md": "964146bd88fc6025277967266577d885684bf14a6b1b6dae5e8e28fc4dd930f4",
+      "docs/design/05_domain_workflow_contracts.md": "4537102e117244ec17d4751538117c65fde055d258332012b096ac4f8251939d",
+      "docs/design/readme.md": "4e12135140926ffb7f01088030b811147b93369e75406c0a5a01b19f4d0dfe83",
+      "docs/evidence/README.md": "eba12ae00c432e6b92c315aba52375c48d9d6adac218403f81712500b642c85a",
+      "docs/governance/documentation.md": "b5cc72ae36b6dae0cb72300ee73a9bede467f4fe5430cbee98a3afbfe327d9ac",
+      "docs/implementation/ai1_erp_context.md": "18dec8b3031855ca0c8dc4bbbcf8bd1336c196c3f9053cd8c3d2c0a869f20459",
+      "docs/implementation/business_modules.md": "8802565e3ee68e1132678a133891dabc7af1a7178124b56f9ada1d4501307ef4",
+      "docs/implementation/c01_c06/ke_hoach_trien_khai.md": "dfd327a126c19956aa394c8820a6102b16780c57f3314bca427a111be884fdf0",
+      "docs/implementation/c01_c06/nghiem_thu.md": "12a3a1df37f6a7582a23f62216b8a01e42cb80ec35a16c56439f3891ccc1b946",
+      "docs/implementation/c01_c06/nguon_va_hien_trang.md": "a04abd4ff1f1393e6685f116aa22cf4307e96b952692a28d1ddadb9488328534",
+      "docs/implementation/c01_c06/quyet_dinh_can_chot.md": "2bca7a0c1bc9c72201c8ead6e7452bd3c13b3d676432562df2d2ab2610699612",
+      "docs/implementation/contract_tich_hop_nhom_3_nguoi.md": "75799e165edd1bed81e498cc53b9007d9afbe7960da1eaa4e00cf45d2ba3acc5",
+      "docs/implementation/contracts/IC-02/README.md": "047968c7de80ef9f94e004d875fd4e8358f29939d985dcc57f8fe292eb223aac",
+      "docs/implementation/phan_cong_3_nguoi_hoan_thien_du_an.md": "031214013bcc83d58c0555290bcc7d12b349c3bd9e2cd96463e2e9e5b11a1944",
+      "docs/implementation/review_C01_C06_2026-11-30.md": "ec3e96b1a23386b66d3b06a32b222459ca58dd0562e6041ae7e59b39fdfc2c9f",
+      "docs/manifest.json": "a61db9b64ff6ea9464b2c13ae9be7c952d9a0da2a917d3bd9ec6d10da0d45f06",
+      "docs/operations/README.md": "8028c463388d31135b836fa4217ed1bfbcc31eb77801386b7e144ca87117fbed",
+      "docs/product/baseline.md": "334d4c15567133ea1a3695efacba5774f92b564346f3cbd79f666603ae626cfd",
+      "scripts/docs/check_docs.py": "a3158374722650f7dd85ed9c648c4b4e6de42427b775870deada02be2802ab77",
+      "scripts/tests/test_docs.py": "9bd66d75bfe1086376cd80c8baf72e7fc9641f34c5fc65095b20fd67af7dd39d"
+    }
+  },
+  "environment": {
+    "kind": "local Windows",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0"
+  },
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "scripts/docs/check_docs.py"
+      ],
+      "exit_code": 0,
+      "log": "checks.txt"
+    },
+    {
+      "command": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_docs.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "unit-tests.txt"
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "whitespace.txt"
+    }
+  ],
+  "results": [
+    {
+      "id": "docs-structure",
+      "status": "PASS",
+      "expected": "exit code 0",
+      "actual": 0,
+      "artifact": "checks.txt"
+    },
+    {
+      "id": "docs-tool-behavior",
+      "status": "PASS",
+      "expected": "exit code 0",
+      "actual": 0,
+      "artifact": "unit-tests.txt"
+    },
+    {
+      "id": "diff-whitespace",
+      "status": "PASS",
+      "expected": "exit code 0",
+      "actual": 0,
+      "artifact": "whitespace.txt"
+    }
+  ],
+  "limitations": [
+    "Documentation structure and tooling only; product code/runtime not exercised.",
+    "Adopted legacy documents checked for existence; remote URLs and heading anchors not checked.",
+    "Dirty local diff, no commit/push/merge/live deployment performed."
+  ]
+}

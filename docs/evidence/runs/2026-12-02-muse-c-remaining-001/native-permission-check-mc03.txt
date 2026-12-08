@@ -1,0 +1,4 @@
+supplier ACC Supplier payable account = Creditors - SAC
+inv-keeper-8c1856f3@example.invalid | roles = ['Stock User', 'AIS Warehouse Keeper', 'All', 'Guest', 'Desk User'] | only_has_select_perm = 0 | select = False | read = False
+inv-manager-8c1856f3@example.invalid | roles = ['Stock Manager', 'AIS Service Manager', 'Accounts User', 'All', 'Guest', 'Desk User'] | only_has_select_perm = 0 | select = True | read = True
+inv-purchaser-8c1856f3@example.invalid | roles = ['Purchase Manager', 'Stock User', 'AIS Purchasing', 'Accounts User', 'All', 'Guest', 'Desk User'] | only_has_select_perm = 0 | select = True | read = True

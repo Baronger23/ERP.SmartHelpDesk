@@ -95,9 +95,9 @@ def main() -> None:
         (folder / "__init__.py").write_text("", encoding="utf-8")
         doc = build_doctype(name, extra)
         (folder / f"{s}.json").write_text(
-            json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
         cls = name.replace(" ", "").replace("-", "")
-        (folder / f"{s}.py").write_text(CONTROLLER.format(cls=cls), encoding="utf-8")
+        (folder / f"{s}.py").write_text(CONTROLLER.format(cls=cls), encoding="utf-8", newline="\n")
         print(f"{name}: {len(doc['fields'])} fields, {len(doc['permissions'])} perms")
     print(f"TOTAL: {len(SCHEMAS)} doctypes -> {base}")
 

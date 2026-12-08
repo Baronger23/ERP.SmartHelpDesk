@@ -1,0 +1,389 @@
+{
+  "run_id": "2026-12-02-muse-c-remaining-002",
+  "rerun_of": "2026-12-02-muse-c-remaining-001",
+  "started_at": "2026-12-02T17:19:31.743+07:00",
+  "finished_at": "2026-12-03T17:37:30.378+07:00",
+  "task_ids": [
+    "MC03",
+    "MC05",
+    "MC06",
+    "MC07",
+    "MC08",
+    "MC09",
+    "MC10",
+    "MC11",
+    "MC12",
+    "MC13",
+    "MC14",
+    "MC15",
+    "MC16",
+    "MC17",
+    "MC18",
+    "R04/M19"
+  ],
+  "acceptance_ids": [
+    "T04",
+    "T09",
+    "T10",
+    "T11",
+    "T15",
+    "T21",
+    "T22",
+    "T23",
+    "T24",
+    "T25",
+    "T26",
+    "T27",
+    "T28",
+    "T29",
+    "T30",
+    "T31",
+    "T32",
+    "T33",
+    "T34",
+    "T35",
+    "T36",
+    "T37",
+    "T38",
+    "T40",
+    "T41",
+    "T42",
+    "T43"
+  ],
+  "fixture_keys": [
+    "85e11808 (prep006)",
+    "51faa76d (prep007)"
+  ],
+  "code_ref": {
+    "base_sha": "71ace0d0ed57daac0280d2d78b25bf667ae5e491",
+    "branch": "codex/c01-c06-delivery",
+    "dirty": true,
+    "diff_sha256": "ab1d42d422405c18931bccf89847a7a37a998242b0810bc9c7e14c35aac94b25",
+    "status_porcelain": " M AGENTS.md\n M apps/smart_helpdesk/smart_helpdesk/commercial.py\n M apps/smart_helpdesk/smart_helpdesk/inventory.py\n M apps/smart_helpdesk/smart_helpdesk/operations.py\n M apps/smart_helpdesk/smart_helpdesk/procurement.py\n M apps/smart_helpdesk/smart_helpdesk/tests/finance_delivery.py\n M docs/decisions/c01-c06.md\n M docs/delivery/README.md\n M docs/delivery/c01-c06/acceptance.md\n M docs/delivery/c01-c06/muse.md\n M docs/delivery/c01-c06/plan.md\n M docs/evidence/README.md\n M docs/governance/testing.md\n M docs/implementation/contract_tich_hop_nhom_3_nguoi.md\n M docs/manifest.json\n?? apps/smart_helpdesk/smart_helpdesk/tests/receipt_permissions.py\n?? docs/evidence/runs/2026-12-01-restore-gate-001/\n?? docs/evidence/runs/2026-12-01-walkthrough-001/\n?? docs/evidence/runs/2026-12-01-walkthrough-prep-001/\n?? docs/evidence/runs/2026-12-02-browser-followups-001/\n?? docs/evidence/runs/2026-12-02-browser-followups-prep-001/\n?? docs/evidence/runs/2026-12-02-browser-inventory-001/\n?? docs/evidence/runs/2026-12-02-browser-inventory-002/\n?? docs/evidence/runs/2026-12-02-browser-inventory-003/\n?? docs/evidence/runs/2026-12-02-browser-inventory-004/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-001/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-002/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-003/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-004/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-005/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-006/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-007/\n?? docs/evidence/runs/2026-12-02-browser-procurement-001/\n?? docs/evidence/runs/2026-12-02-browser-r01-001/\n?? docs/evidence/runs/2026-12-02-browser-r01-prep-001/\n?? docs/evidence/runs/2026-12-02-browser-r05-retest-001/\n?? docs/evidence/runs/2026-12-02-browser-r05-retest-prep-001/\n?? docs/evidence/runs/2026-12-02-cancel-gate-001/\n?? docs/evidence/runs/2026-12-02-cancel-gate-before-001/\n?? docs/evidence/runs/2026-12-02-muse-c-remaining-001/\n?? docs/evidence/runs/2026-12-02-muse-c-remaining-002/\n?? docs/evidence/runs/2026-12-02-muse-c-review-001/\n?? docs/evidence/runs/2026-12-02-receipt-permission-001/\n?? docs/evidence/runs/2026-12-02-receipt-permission-002/\n?? docs/evidence/runs/2026-12-02-receipt-permission-003/\n?? docs/evidence/runs/2026-12-02-receipt-permission-004/\n?? scripts/tests/finalize_browser_incomplete.py\n?? scripts/tests/finalize_browser_inventory.py\n?? scripts/tests/finalize_browser_multivisit.py\n?? scripts/tests/finalize_browser_returns.py\n?? scripts/tests/package_browser_steps.py\n?? scripts/tests/prepare_browser_followups.py\n?? scripts/tests/prepare_browser_inventory.py\n?? scripts/tests/prepare_browser_r01.py\n?? scripts/tests/prepare_walkthrough.py\n?? scripts/tests/read_browser_followups.py\n?? scripts/tests/read_browser_inventory.py\n?? scripts/tests/read_browser_r01.py\n?? scripts/tests/run_finance_regression.py\n?? scripts/tests/run_receipt_permission_regression.py\n?? scripts/tests/verify_procurement_handoff.py\n"
+  },
+  "layer": "browser (Playwright headless Chromium on laptop admin-pc via SSH) + native read-only verification (read_browser_inventory.py, bench frappe context)",
+  "environment": {
+    "site": "shd-test.final.localhost:8000",
+    "company": "SHD Acceptance",
+    "customer": "ACC Customer A",
+    "bench": "Frappe 16.33.1 / ERPNext 16.34.2 / smart_helpdesk 0.1.0",
+    "repo": "D:/PROJECT/ERP.SmartHelpDesk",
+    "branch": "codex/c01-c06-delivery",
+    "browser": "Playwright 1.63.0 headless Chromium 156.0.8078.4 (chromium-1248, C:\\Users\\Administrator\\AppData\\Local\\ms-playwright\\chromium-1248\\chrome-win64\\chrome.exe)",
+    "viewport": "1440x900",
+    "timezone": "Asia/Ho_Chi_Minh (+07:00)"
+  },
+  "commands": [
+    {
+      "command": "node erp-probe-1203.js (probe agent, before this run)",
+      "purpose": "probe login + demand/PO state for prep006",
+      "exit_code": 0
+    },
+    {
+      "command": "node erp_c2_mc03.js",
+      "purpose": "MC03 receive 3 good + 1 bad on prep006 (double-click idempotency)",
+      "exit_code": 0
+    },
+    {
+      "command": "node erp_c2_actor_check.js prep006 gmq1o300od",
+      "purpose": "C-D16 actor/permission check after MC03",
+      "exit_code": 0
+    },
+    {
+      "command": "node erp_c2_mc05.js",
+      "purpose": "MC05 purchasing menu negative + manager close-supply + close-remaining-demand on prep006",
+      "exit_code": 0
+    },
+    {
+      "command": "node erp_c2_mc06_receive.js",
+      "purpose": "MC06 receive 3 good + 1 bad on prep007",
+      "exit_code": 0
+    },
+    {
+      "command": "node erp_c2_mc06_return.js",
+      "purpose": "MC06 return 1 defective to supplier on prep007",
+      "exit_code": 0
+    },
+    {
+      "command": "node erp_c2_mc06_supp.js",
+      "purpose": "MC06 close original PO source + prepare supplementary 1 + different-manager approval on prep007",
+      "exit_code": 0
+    },
+    {
+      "command": "node erp_c2_mc06_receive_supp.js",
+      "purpose": "MC06 receive 1 good from supplementary PO on prep007",
+      "exit_code": 0
+    },
+    {
+      "command": "node erp_c2_actor_check.js prep007 grqlamov4k",
+      "purpose": "C-D16 actor/permission check after MC06",
+      "exit_code": 0
+    },
+    {
+      "command": "node erp_c2_finalise.js",
+      "purpose": "MC07-MC18 disposition + result/bugs/document-ids/coverage/screens/handoff",
+      "exit_code": 0
+    },
+    {
+      "command": "read_browser_inventory.py (native, read-only) -> native-after-*.json",
+      "purpose": "native state proof after each milestone",
+      "exit_code": 0
+    },
+    {
+      "command": "erp_c2_check_actor.py (bench frappe context, read-only) -> native-actor-check-*.json",
+      "purpose": "C-D16 actor/permission verification",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "case_id": "MC03",
+      "acceptance_ids": [
+        "T22",
+        "T41",
+        "T42"
+      ],
+      "status": "PASS",
+      "actor": "inv-keeper-85e11808@example.invalid",
+      "summary": "PR=MAT-PRE-2026-00005 demand=Partially fulfilled rev=6 PO_recv=100 refused=false",
+      "document_ids": {
+        "work_order": "gmnc6lq6fs",
+        "demand": "gmq1o300od",
+        "purchase_order": "PUR-ORD-2026-00006",
+        "purchase_receipt": "MAT-PRE-2026-00005"
+      }
+    },
+    {
+      "case_id": "MC05",
+      "acceptance_ids": [
+        "T24",
+        "T43"
+      ],
+      "status": "PASS",
+      "actor": "inv-purchaser-85e11808@example.invalid -> inv-manager-85e11808@example.invalid",
+      "summary": "purchasing_no_close=true close_supply=skipped(openSupply=0) close_demand=true(verified 07b) demand=Closed short rev=7 bins={\"Stores\":4,\"Van\":0,\"Reject\":2} waived=1 (CORRECTED from script FAIL: toast, not modal)",
+      "document_ids": {
+        "work_order": "gmnc6lq6fs",
+        "demand": "gmq1o300od",
+        "purchase_order": "PUR-ORD-2026-00006"
+      }
+    },
+    {
+      "case_id": "MC06",
+      "acceptance_ids": [
+        "T23"
+      ],
+      "status": "BLOCKED",
+      "actor": "inv-keeper-51faa76d@example.invalid",
+      "summary": "BLOCKED by bug B02: manager has no Purchase Order read (close_purchase_supply dialog raises Permission Error; PO field empty; submit covered). Legs done: receive PR MAT-PRE-2026-00006 PASS, return PR MAT-PRE-2026-00007 PASS. Demand Partially fulfilled rev 7, bins 4/0/1, usable 4, shortage 1. Supplementary PO never created.",
+      "document_ids": {
+        "work_order": "grpigjgt1f",
+        "demand": "grqlamov4k",
+        "purchase_order": "PUR-ORD-2026-00007",
+        "purchase_receipt": "MAT-PRE-2026-00006",
+        "return_receipt": "MAT-PRE-2026-00007",
+        "supplementary_supply": null
+      }
+    },
+    {
+      "case_id": "MC07",
+      "acceptance_ids": [
+        "C01",
+        "T15"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: needs a fresh hold/visit per branch (expired hold consume; active visit of a DIFFERENT WO; warehouse of another company; return-unused on Closed/Can",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC08",
+      "acceptance_ids": [
+        "C02",
+        "T04"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: quarantine consume still-short and receipt with wrong rejected warehouse/company need dedicated setup. Native quarantine issue already PASS (G03) an",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC09",
+      "acceptance_ids": [
+        "C02",
+        "T09",
+        "T10",
+        "T11"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: count>=held with maker != checker; an approved draft later edited; native submit/cancel/backdate affecting a hold. Count<hold/release/approve is cov",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC10",
+      "acceptance_ids": [
+        "C03",
+        "T25"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: PO draft changed AFTER binding (manager with old hash must get STALE_APPROVAL) and the create-new-decision/reapprove path. Must NOT use PO00005 (run",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC11",
+      "acceptance_ids": [
+        "C04",
+        "T29",
+        "T31"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: new billable case (use1/return1, actual hours 3 / billable 2) — the visit prerequisite must genuinely hold 3 hours in the synthetic input. No such v",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC12",
+      "acceptance_ids": [
+        "C04",
+        "T30"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: Warranty with correct entitlement, Goodwill with manager + reason, unknown labor cost stays provisional. Missing valid entitlement config = prerequi",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC13",
+      "acceptance_ids": [
+        "C04",
+        "T27",
+        "T28"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: estimate superseded/expired/revoked, approver/grant expired, VND odd quantity/rate totals reconciled against the invoice. No estimate fixture exists",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC14",
+      "acceptance_ids": [
+        "C04",
+        "T35"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: unpaid submitted invoice with NO dependency (manager cancel valid) plus SEPARATE fixtures with a draft PE and with a draft JE (both must hit PAYMENT",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC15",
+      "acceptance_ids": [
+        "C05",
+        "T26",
+        "T43"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: personas with broad native roles but missing SHD scope (wrong warehouse/company/customer across list/form/export/private-file sources). prep006/prep",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC16",
+      "acceptance_ids": [
+        "C05",
+        "T42"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: stale screen, forbidden vs empty, filter change / user switch, and the still-missing mobile tech screen need dedicated conditions. The double-click ",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC17",
+      "acceptance_ids": [
+        "C06",
+        "T38"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: synthetic corpus for the main model AND another model (current Published + draft/future/expired/revoked, versions and history). No knowledge corpus ",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC18",
+      "acceptance_ids": [
+        "C06",
+        "T36",
+        "T40"
+      ],
+      "status": "BLOCKED",
+      "actor": "Codex (fixture preparation) -> Muse (browser, when fixture exists)",
+      "summary": "BLOCKED: no suitable fixture — No fixture: lesson with wrong WO scope/model; revoke a Knowledge grant or lose source-WO access AFTER one successful read — needs a dedicated user/grant for the",
+      "document_ids": {}
+    },
+    {
+      "case_id": "R04/M19",
+      "acceptance_ids": [
+        "T13",
+        "T42"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN by design (no network-fault tests)",
+      "document_ids": {}
+    }
+  ],
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED": 13,
+    "NOT_RUN": 0,
+    "NOT RUN": 1
+  },
+  "overall_status": "PARTIAL",
+  "overall_note": "Run 002 (after B01 fix): MC03/MC05/MC06 re-run on two fresh fixtures (prep006 for MC03+MC05, prep007 for MC06). MC03 PASS (receive 3+1, one PR, Partially fulfilled). MC05 PASS (purchasing has no close action; manager closed the shortage, Closed short, waived 1, no supplementary purchase). MC06 PARTIAL: receive + return legs PASS, but the supplementary chain is BLOCKED by bug B02 — the manager has no Purchase Order read, so the close_purchase_supply dialog raises a permission error and cannot be submitted; demand stays Partially fulfilled (usable 4, shortage 1). MC07-MC18 are BLOCKED — no suitable fixture exists in either new input; each needs a Codex-prepared dedicated fixture (see case records). R04/M19 NOT RUN by design (no network-fault tests). MC01/MC02/MC04 stay PASS from run 001 and were not replayed.",
+  "limitations": [
+    "MC06 BLOCKED by bug B02 (manager lacks Purchase Order read; close_purchase_supply unusable in the browser). Codex fix needed before the supplementary chain can run.",
+    "MC05 was corrected from script FAIL to PASS: step 07 misread a silent success (Frappe confirms with a toast \"Đã ghi nhận: Closed short\", not a modal). Verified by step 07b (native + toast screenshot); the original step-07 FAIL entry is preserved in steps.json.",
+    "MC07-MC18 were not run: no fixture/persona/grant exists for them in prep006/prep007; each is recorded BLOCKED with the specific missing fixture.",
+    "R04/M19 (network fault / lost response) NOT RUN by design — no fault-injection tests were performed.",
+    "The MC03/MC06 ordinary double-click second click did not land (dialog closed after the first click); idempotency is proven by the native count of exactly one PR per receive, not by the click pair.",
+    "Old cases (jk1u0g9u5k/PO00005, run Muse001, walkthrough lrm5vku72r/q5segem5qj, R01/R02/R03/R05, G01-G04) were not touched or replayed."
+  ],
+  "bugs_summary": [
+    {
+      "id": "B02",
+      "severity": "high",
+      "title": "Manager cannot run close_purchase_supply: \"Insufficient Permission for Purchase Order\"",
+      "cases": [
+        "B02"
+      ]
+    }
+  ],
+  "final_native_state": {
+    "prep006": {
+      "demand": "gmq1o300od",
+      "status": "Closed short",
+      "revision": 7,
+      "eta": "2026-12-07",
+      "bins": {
+        "Stores": 4,
+        "Van": 0,
+        "Reject": 2
+      }
+    },
+    "prep007": {
+      "demand": "grqlamov4k",
+      "status": "Partially fulfilled",
+      "revision": 7,
+      "eta": "2026-12-07",
+      "bins": {
+        "Stores": 4,
+        "Van": 0,
+        "Reject": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+test_mapping_exception_restores_request_and_rolls_back_command (smart_helpdesk.tests.receipt_permissions.ReceiptPermissions.test_mapping_exception_restores_request_and_rolls_back_command) ... ok
+test_minimal_keeper_receipt_replay_and_replacement (smart_helpdesk.tests.receipt_permissions.ReceiptPermissions.test_minimal_keeper_receipt_replay_and_replacement) ... ERROR
+test_role_scope_quarantine_and_po_binding_fail_closed (smart_helpdesk.tests.receipt_permissions.ReceiptPermissions.test_role_scope_quarantine_and_po_binding_fail_closed) ... ok
+
+======================================================================
+ERROR: test_minimal_keeper_receipt_replay_and_replacement (smart_helpdesk.tests.receipt_permissions.ReceiptPermissions.test_minimal_keeper_receipt_replay_and_replacement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/receipt_permissions.py", line 59, in test_minimal_keeper_receipt_replay_and_replacement
+    received = execute("receive_purchase", self.payload, key)
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/api.py", line 100, in execute
+    value = handler(**normalize_dates(payload))
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/inventory.py", line 488, in receive_purchase
+    receipt.insert(ignore_permissions=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shd/frappe-bench/apps/frappe/frappe/model/document.py", line 486, in insert
+    self.run_before_save_methods()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shd/frappe-bench/apps/frappe/frappe/model/document.py", line 1411, in run_before_save_methods
+    self.run_method("validate")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/shd/frappe-bench/apps/frappe/frappe/model/document.py", line 1260, in run_method
+    out = Document.hook(fn)(self, *args, **kwargs)
+  File "/home/shd/frappe-bench/apps/frappe/frappe/model/document.py", line 1661, in composer
+    return composed(self, method, *args, **kwargs)
+  File "/home/shd/frappe-bench/apps/frappe/frappe/model/document.py", line 1635, in runner
+    add_to_return_value(self, fn(self, *args, **kwargs))
+                              ~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shd/frappe-bench/apps/frappe/frappe/model/document.py", line 1257, in fn
+    return method_object(*args, **kwargs)
+  File "/home/shd/frappe-bench/apps/erpnext/erpnext/stock/doctype/purchase_receipt/purchase_receipt.py", line 256, in validate
+    super().validate()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/shd/frappe-bench/apps/erpnext/erpnext/controllers/buying_controller.py", line 40, in validate
+    super().validate()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/shd/frappe-bench/apps/erpnext/erpnext/controllers/subcontracting_controller.py", line 78, in validate
+    super().validate()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/shd/frappe-bench/apps/erpnext/erpnext/controllers/stock_controller.py", line 107, in validate
+    super().validate()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/shd/frappe-bench/apps/erpnext/erpnext/controllers/accounts_controller.py", line 319, in validate
+    self.validate_currency()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shd/frappe-bench/apps/erpnext/erpnext/controllers/accounts_controller.py", line 2517, in validate_currency
+    party_account_currency = get_party_account_currency(party_type, party, self.company)
+  File "/home/shd/frappe-bench/apps/erpnext/erpnext/accounts/party.py", line 531, in get_party_account_currency
+    return frappe.local_cache("party_account_currency", (party_type, party, company), generator)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/caching.py", line 263, in deprecated_local_cache
+    frappe.local.cache[namespace][key] = generator()
+                                         ~~~~~~~~~^^
+  File "/home/shd/frappe-bench/apps/erpnext/erpnext/accounts/party.py", line 528, in generator
+    party_account = get_party_account(party_type, party, company)
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/home/shd/frappe-bench/apps/erpnext/erpnext/accounts/party.py", line 487, in get_party_account
+    account_perm_check(account)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/shd/frappe-bench/apps/erpnext/erpnext/accounts/party.py", line 438, in account_perm_check
+    frappe.throw(
+    ~~~~~~~~~~~~^
+    	_("User don't have permissions to select/read this account."), exc=frappe.PermissionError
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/messages.py", line 159, in throw
+    msgprint(
+    ~~~~~~~~^
+    	msg,
+     ^^^^
+    ...<7 lines>...
+    	allow_dangerous_html=allow_dangerous_html,
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/messages.py", line 118, in msgprint
+    _raise_exception()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/messages.py", line 59, in _raise_exception
+    raise exc
+frappe.exceptions.PermissionError: User don't have permissions to select/read this account.
+
+----------------------------------------------------------------------
+Ran 3 tests in 8.884s
+
+FAILED (errors=1)

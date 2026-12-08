@@ -1,0 +1,120 @@
+{
+  "title": "Đối soát và công nợ",
+  "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+  "controls": [
+    {
+      "fieldname": "work_order_id",
+      "label": "work_order_id",
+      "type": "input:text",
+      "value": "l8mbe10a5b",
+      "placeholder": "Gói công việc"
+    },
+    {
+      "fieldname": "command",
+      "label": "Thao tác",
+      "type": "select:select-one",
+      "value": "prepare_invoice",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "work_order_id",
+      "label": "Gói công việc",
+      "type": "input:text",
+      "value": "l8mbe10a5b",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "selling_price_list",
+      "label": "Bảng giá bán",
+      "type": "input:text",
+      "value": "ACC Selling VND",
+      "placeholder": ""
+    }
+  ],
+  "btns": [
+    "Discard",
+    "Save",
+    "Thao tác nghiệp vụ",
+    "Actions",
+    "Tải lại",
+    "Mở",
+    "Thao tác",
+    "Mở",
+    "Thao tác",
+    "Tiếp tục",
+    "Ghi nhận",
+    "Confirm"
+  ],
+  "tables": [
+    {
+      "headers": [
+        "Chính sách",
+        "Lượng",
+        "Đơn giá",
+        "Giá vốn",
+        "Trạng thái",
+        "Hóa đơn",
+        "Thao tác"
+      ],
+      "rows": [
+        [
+          "Billable",
+          "1.0",
+          "120.0",
+          "100.0",
+          "Reconciled",
+          "Chưa xác định",
+          "MởThao tác"
+        ]
+      ]
+    },
+    {
+      "headers": [
+        "Trạng thái",
+        "Đã bỏ nháp",
+        "Tiền tệ",
+        "Trước thuế",
+        "Tổng",
+        "Còn phải thu",
+        "Thu tiền",
+        "Thao tác"
+      ],
+      "rows": [
+        [
+          "Nháp",
+          "Có",
+          "VND",
+          "120.0",
+          "120.0",
+          "120.0",
+          "",
+          "MởThao tác"
+        ]
+      ]
+    }
+  ],
+  "modals": [
+    {
+      "title": "Lập hóa đơn từ nguồn đã đối soát",
+      "text": "Lập hóa đơn từ nguồn đã đối soát\nGói công việc\nwork_order_id\nBảng giá bán\nNo results found\nselling_price_list\nGhi nhận",
+      "inputs": [
+        {
+          "name": "work_order_id",
+          "type": "text",
+          "value": "l8mbe10a5b",
+          "placeholder": ""
+        },
+        {
+          "name": "selling_price_list",
+          "type": "text",
+          "value": "ACC Selling VND",
+          "placeholder": ""
+        }
+      ],
+      "buttons": [
+        "Ghi nhận"
+      ]
+    }
+  ],
+  "bodyText": "Smart Helpdesk\nSmart Helpdesk\nSearch\nCtrl+K\nNotification\nHome\nM01 · Khách hàng & hợp đồng\nM02 · Tiếp nhận & SLA\nM03 · Điều phối & tác nghiệp\nM04 · Thiết bị & bảo trì\nM05 · Kho & vật tư\nM06 · Mua hàng\nM07 · Chi phí & hóa đơn\nM08 · Báo cáo & KPI\nM09 · Tri thức kỹ thuật\nM10 · Quản trị & kiểm soát\nĐối soát & công nợ\n\na\naccounting\nacc.accounting@example.invalid\nThao tác nghiệp vụ\nTải lại\nwork_order_id\n\nQuan sát lúc 2026-11-30T12:26:31.342373+00:00 · Asia/Ho_Chi_Minh\n\nKhoản phí đã đối soát\nChính sách\tLượng\tĐơn giá\tGiá vốn\tTrạng thái\tHóa đơn\tThao tác\nBillable\t1.0\t120.0\t100.0\tReconciled\tChưa xác định\tMởThao tác\nHóa đơn và công nợ\nTrạng thái\tĐã bỏ nháp\tTiền tệ\tTrước thuế\tTổng\tCòn phải thu\tThu tiền\tThao tác\nNháp\tCó\tVND\t120.0\t120.0\t120.0\t\tMởThao tác\nLập hóa đơn từ nguồn đã đối soát\nGói công việc\nwork_order_id\nBảng giá bán\nNo results found\nselling_price_list\nGhi nhận"
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "case_id": "R05",
+    "acceptance_ids": [
+      "T35 payment-dependency branch"
+    ],
+    "status": "PASS",
+    "actor": "followup-checker-d897b842@example.invalid",
+    "document_ids": {
+      "work_order": "v8iuph1aso",
+      "invoice": "ACC-SINV-2026-00007",
+      "payment": "ACC-PAY-2026-00007",
+      "charge": "v8n2t8dknm",
+      "total": 120,
+      "outstanding": 70
+    },
+    "expected": "PAYMENT_DEPENDENCY; invoice/PE/charge/GL unchanged",
+    "actual": "Browser refused; native snapshots prove submitted invoice, outstanding70, PE50 reference and charge allocation preserved",
+    "artifacts": [
+      "steps.json",
+      "before.json",
+      "final-state.json"
+    ]
+  }
+]

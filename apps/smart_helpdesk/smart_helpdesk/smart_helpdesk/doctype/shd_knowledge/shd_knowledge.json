@@ -21,7 +21,8 @@
   "source_reference",
   "reviewed_by",
   "lesson_work_order",
-  "facts"
+  "facts",
+  "version_key"
  ],
  "fields": [
   {
@@ -159,6 +160,14 @@
    "fieldtype": "JSON",
    "reqd": 0,
    "unique": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "version_key",
+   "label": "Version Key",
+   "fieldtype": "Data",
+   "reqd": 0,
+   "unique": 1,
    "read_only": 1
   }
  ],

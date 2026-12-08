@@ -1,0 +1,67 @@
+{
+  "observed_at": "2026-11-30T15:59:48.643256+00:00",
+  "site": "shd-test.final.localhost",
+  "checks": [
+    {
+      "id": "return",
+      "success": true,
+      "source": [
+        "8896ikrq62",
+        "MAT-STE-2026-00022"
+      ]
+    },
+    {
+      "id": "count_final",
+      "success": true,
+      "actual": {
+        "review": "Resolved",
+        "docstatus": 1,
+        "held": 0.0,
+        "stock": 1.0
+      }
+    },
+    {
+      "id": "supply_final",
+      "success": true,
+      "actual": {
+        "status": "Fulfilled",
+        "allocated": "5.0",
+        "original_po": "PUR-ORD-2026-00002"
+      }
+    },
+    {
+      "id": "invoice_final",
+      "success": true
+    },
+    {
+      "id": "payment_allocations",
+      "success": true,
+      "actual": [
+        {
+          "name": "ACC-PAY-2026-00002",
+          "allocated": 50.0
+        },
+        {
+          "name": "ACC-PAY-2026-00003",
+          "allocated": 70.0
+        }
+      ]
+    },
+    {
+      "id": "invoice_ledger",
+      "success": true,
+      "actual": {
+        "revenue": "120.0",
+        "stock_ledger_rows": 0
+      }
+    },
+    {
+      "id": "revocation_final",
+      "success": true
+    }
+  ],
+  "success": true,
+  "limitations": [
+    "Final persisted state only. Does not recreate skipped browser rejection, dual-role, lesson or lost-response cases."
+  ]
+}

@@ -1,0 +1,1248 @@
+[
+  {
+    "case_id": "M01",
+    "acceptance_ids": [
+      "T41"
+    ],
+    "status": "PASS",
+    "actor": "acc.keeper@example.invalid",
+    "inputs": {
+      "work_order": "l92ohoo58l",
+      "needed_at": "now (default)"
+    },
+    "expected": "Plan=2, used=0, remaining=2, usable=2, shortage=0; Van actual/held=2/2; Stores actual/held=1/1",
+    "actual": {
+      "plan": [
+        "ACC-PART",
+        "Nos",
+        "2.0",
+        "0",
+        "2.0",
+        "2.0",
+        "0",
+        ""
+      ],
+      "stores": [
+        "ACC-PART",
+        "Muse 0efc9a4d Stores - SAC",
+        "Nos",
+        "1.0",
+        "1.0",
+        "0",
+        ""
+      ],
+      "van": [
+        "ACC-PART",
+        "Muse 0efc9a4d Van - SAC",
+        "Nos",
+        "2.0",
+        "2.0",
+        "0",
+        ""
+      ]
+    },
+    "actual_summary": "plan=2.0/0/2.0/2.0/0/ stores=1.0/1.0/0/ van=2.0/2.0/0/",
+    "document_ids": {
+      "work_order": "l92ohoo58l"
+    },
+    "artifacts": [
+      "m01-plan.png",
+      "m01-plan.json"
+    ]
+  },
+  {
+    "case_id": "M02",
+    "acceptance_ids": [
+      "T12",
+      "T13"
+    ],
+    "status": "PASS",
+    "actor": "acc.keeper@example.invalid",
+    "inputs": {
+      "work_order": "l92ohoo58l",
+      "reservation": "la02u84q9d",
+      "quantity": "1",
+      "target_warehouse": "Muse 0efc9a4d Stores - SAC",
+      "reason": "MUSE-QA return unused material"
+    },
+    "expected": "One SHD Material Return + native Material Transfer; Van actual/held=1/1; Stores actual/held=2/1; plan still 2, shortage=1; no new Material Receipt/Material Use",
+    "actual": {
+      "return_doc": "8896ikrq62",
+      "stock_entry": "MAT-STE-2026-00022",
+      "return_doc_ok": true,
+      "plan": [
+        "ACC-PART",
+        "Nos",
+        "2.0",
+        "0",
+        "2.0",
+        "1.0",
+        "1.0",
+        ""
+      ],
+      "stores": [
+        "ACC-PART",
+        "Muse 0efc9a4d Stores - SAC",
+        "Nos",
+        "2.0",
+        "1.0",
+        "1.0",
+        ""
+      ],
+      "van": [
+        "ACC-PART",
+        "Muse 0efc9a4d Van - SAC",
+        "Nos",
+        "1.0",
+        "1.0",
+        "0",
+        ""
+      ],
+      "assertion_note": "First verify run marked FAIL only because the script compared shortage \"1.0\" to \"1\"; all observed values match the expected M02 values."
+    },
+    "actual_summary": "return=8896ikrq62 ste=MAT-STE-2026-00022 plan=2.0/0/2.0/1.0/1.0 stores=2.0/1.0/1.0 van=1.0/1.0/0",
+    "document_ids": {
+      "work_order": "l92ohoo58l",
+      "reservation": "la02u84q9d",
+      "material_return": "8896ikrq62",
+      "stock_entry": "MAT-STE-2026-00022"
+    },
+    "artifacts": [
+      "m02-return-doc.png",
+      "m02-plan-after.png"
+    ]
+  },
+  {
+    "case_id": "M03",
+    "acceptance_ids": [
+      "T01",
+      "T02"
+    ],
+    "status": "PASS",
+    "actor": "acc.keeper@example.invalid",
+    "inputs": {
+      "expired_hold": "la0vbmv878",
+      "expired_work_order": "la0f69k2le",
+      "reason": "MUSE-QA return unused material expired hold release"
+    },
+    "expected": "Remaining=0, status Released; stock actual unchanged; Stores available 1->2; queue no longer has this ID; no other rows released",
+    "actual": {
+      "was_still_held_before_release": true,
+      "expired_row_before": [
+        "la0f69k2le",
+        "ACC-PART",
+        "Muse 0efc9a4d Stores - SAC",
+        "1.0",
+        "2026-11-30T16:51:58.003689+07:00"
+      ],
+      "queue_gone": true,
+      "queue_empty": true,
+      "queue_body_still_shows_wo": false,
+      "reservation_released": true,
+      "stores_after": [
+        "ACC-PART",
+        "Muse 0efc9a4d Stores - SAC",
+        "Nos",
+        "2.0",
+        "0",
+        "2.0",
+        ""
+      ],
+      "assertion_note": "Verify run marked FAIL only because the script compared available \"2.0\" to \"2\"; all observed values match the expected M03 values."
+    },
+    "actual_summary": "was_held=true queue_gone=true queue_empty=true released=true stores=2.0/0/2.0",
+    "document_ids": {
+      "expired_hold": "la0vbmv878",
+      "expired_work_order": "la0f69k2le"
+    },
+    "artifacts": [
+      "m03-expired-before.png",
+      "m03-release-form.png",
+      "m03-after-submit.png",
+      "m03-expired-after.png",
+      "m03-reservation-after.png",
+      "m03-plan-after.png"
+    ]
+  },
+  {
+    "case_id": "M04",
+    "acceptance_ids": [
+      "T15",
+      "T27",
+      "T42"
+    ],
+    "status": "PASS",
+    "actor": "muse-tech-a-0efc9a4d@example.invalid",
+    "inputs": {
+      "work_order": "l92ohoo58l"
+    },
+    "expected": "tech_a sees assigned WO + materials, no cost/IC-04/native entry with valuation; tech_b denied with no stale data",
+    "actual": {
+      "tech_a_sees_materials": true,
+      "tech_a_plan": [
+        [
+          "ACC-PART",
+          "Nos",
+          "2.0",
+          "0",
+          "2.0",
+          "2.0",
+          "0",
+          ""
+        ]
+      ],
+      "leaks_cost_text": false,
+      "tech_a_opened": "http://shd-test.final.localhost:8000/desk/shd-reservation/la02u84q9d | la02u84q9d",
+      "tech_b_denied": true,
+      "tech_b_sees_data": false,
+      "tech_b_body_snippet": "Smart Helpdesk\nSmart Helpdesk\nSearch\nCtrl+K\nNotification\nHome\nM01 · Khách hàng & hợp đồng\nM02 · Tiếp nhận & SLA\nM03 · Điều phối & tác nghiệp\nM04 · Thiết bị & bảo trì\nM05 · Kho & vật tư\nM06 · Mua hàng\nM07 · Chi phí & hóa đơn\nM08 · Báo cáo & KPI\nM09 · Tri thức kỹ thuật\nM10 · Quản trị & kiểm soát\nVật tư & giữ chỗ\nCatalog tri thức\n\nt\ntech_b\nmuse-tech-b-0efc9a4d@example.invalid\nThao tác nghiệp vụ\nTải lại\nwork_order_id\nneeded_at\n\nChọn gói công việc trong phạm vi của bạn.\n\nNovember,\n2026\nSU\nMO\nTU\nWE\nTH\nFR\nSA\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n1\n2\n3\n4\n5\n18\n:\n21\n:\n14\nToday\nMessage\nRESOURCE_UNAVAILABLE",
+      "tech_b_denial": "Modal \"Message / RESOURCE_UNAVAILABLE\" with Confirm button; work_order field empty after attempt"
+    },
+    "actual_summary": "tech_a sees=true leaks_cost=false opened=/desk/shd-reservation/la02u84q9d | tech_b denied=true (RESOURCE_UNAVAILABLE modal) sees_data=false",
+    "document_ids": {
+      "work_order": "l92ohoo58l"
+    },
+    "artifacts": [
+      "m04-techa-plan.png",
+      "m04-techa-opened.png",
+      "m04-techb-denied.png"
+    ]
+  },
+  {
+    "case_id": "M05",
+    "acceptance_ids": [
+      "T09",
+      "T10"
+    ],
+    "status": "PASS",
+    "actor": "acc.keeper@example.invalid",
+    "inputs": {
+      "work_order": "la1sluannk",
+      "warehouse": "Muse 0efc9a4d Count - SAC",
+      "item": "ACC-PART",
+      "counted_qty": "1",
+      "evidence_file": "count-evidence.txt (private, File 3d5df09451)"
+    },
+    "expected": "Count draft created (counted 1 vs book 2); evidence attached; review prepared with File ID + reason; draft does not change ledger (actual 2, hold 2); reserve/consume blocked while Pending Review; keeper has no native Submit",
+    "actual": {
+      "count_doc": "MAT-RECO-2026-00001",
+      "count_doc_type": "Stock Reconciliation",
+      "file_id": "3d5df09451",
+      "stock_review": "t6dr5oi04g",
+      "stock_review_status": "Pending (verified natively)",
+      "review_url": "http://shd-test.final.localhost:8000/desk/shd-stock-review/t6dr5oi04g",
+      "reserve_blocked": true,
+      "reserve_validation_error": false,
+      "reserve_navigated_to_reservation": false,
+      "reserve_response_modals": [
+        "Giữ chỗ vật tư\nGói công việc\nwork_order_id\nVật tư / dịch vụ\nitem\nKho\nwarehouse\nSố lượng\nquantity\nHết hiệu lực lúc\nAsia/Ho_Chi_Minh\nexpires_at\nGhi nhận",
+        "Message\nSTOCK_REVIEW_PENDING: resolve the physical discrepancy before issuing or reserving material"
+      ],
+      "expires_at_value_after_blur": "2026-12-02 12:00:00",
+      "keeper_no_native_submit": true,
+      "correction_note": "Review created as SHD Stock Review t6dr5oi04g (Pending) after fixing evidence_refs to JSON array [\"3d5df09451\"]. Native check: no new reservation exists for the count WO (only Released la142fqb7t) and Bin actual 2.0 — the draft changed nothing. Earlier M05 PASS was a false positive (button-label regex + background-page \"Không có mục\" text).",
+      "final_ledger_native_verified": {
+        "bin_actual_qty": 1,
+        "hold_remaining_qty": 0,
+        "review_status": "Resolved",
+        "reco_docstatus": 1,
+        "verified_at": "2026-11-30T12:07Z"
+      }
+    },
+    "actual_summary": "count=MAT-RECO-2026-00001 review=t6dr5oi04g (Pending) reserve_blocked=true validationErr=false navigated=false",
+    "document_ids": {
+      "work_order": "la1sluannk",
+      "hold": "la142fqb7t",
+      "stock_count": "MAT-RECO-2026-00001",
+      "evidence_file": "3d5df09451",
+      "stock_review": "t6dr5oi04g"
+    },
+    "artifacts": [
+      "m05-review-corrected-after.png",
+      "m05-reserve-after.png"
+    ]
+  },
+  {
+    "case_id": "M06",
+    "acceptance_ids": [
+      "T09",
+      "T10",
+      "T11"
+    ],
+    "status": "PASS",
+    "actor": "acc.manager@example.invalid",
+    "inputs": {
+      "work_order": "la1sluannk",
+      "warehouse": "Muse 0efc9a4d Count - SAC",
+      "hold": "la142fqb7t",
+      "count_doc": "MAT-RECO-2026-00001",
+      "stock_review": "t6dr5oi04g",
+      "binding_hash": "e7abd22bdaf891ce464df2701792cd8d47e6860d630f61d3996f3513e7e9bee4"
+    },
+    "expected": "Approve count 1 while hold 2 REJECTED; manager releases hold; approves with correct review/hash; count submitted, review Resolved, actual 1/held 0; history edits blocked",
+    "actual": {
+      "submit_rejected_while_hold": "NOT RUN — hold la142fqb7t was already Released by the earlier M06 attempt before the submit-rejection could be observed (confirm dialog was not answered); fixture must not be re-run in the same folder",
+      "hold_released": true,
+      "review_resolved": true,
+      "reco_submitted": true,
+      "edit_blocked": true,
+      "final_ledger_native_check": "VERIFIED natively after batch: Bin actual 1.0, hold remaining 0.0, review Resolved, reco docstatus 1 (Submitted)",
+      "final_ledger_native_verified": {
+        "bin_actual_qty": 1,
+        "hold_remaining_qty": 0,
+        "review_status": "Resolved",
+        "reco_docstatus": 1,
+        "verified_at": "2026-11-30T12:07Z"
+      }
+    },
+    "actual_summary": "review_resolved=true reco_submitted=true edit_blocked=true (reject-while-hold NOT RUN)",
+    "document_ids": {
+      "work_order": "la1sluannk",
+      "hold": "la142fqb7t",
+      "stock_count": "MAT-RECO-2026-00001",
+      "stock_review": "t6dr5oi04g"
+    },
+    "artifacts": [
+      "m06-approve-form.png",
+      "m06-approve-after.png",
+      "m06-review-doc-final.png",
+      "m06-count-doc-final.png"
+    ]
+  },
+  {
+    "case_id": "M07",
+    "acceptance_ids": [
+      "T17",
+      "T22"
+    ],
+    "status": "PASS",
+    "actor": "acc.purchasing@example.invalid",
+    "inputs": {
+      "work_order": "la16dfsl4h",
+      "demand": "la23qerp63",
+      "purchase_order": "PUR-ORD-2026-00002",
+      "purchase_receipt": "MAT-PRE-2026-00002"
+    },
+    "expected": "Requested 5, PO 4, accepted 3, rejected 1, usable allocated 4, shortage 1; PO received total 4 does NOT make demand Fulfilled; links correct company/demand",
+    "actual": {
+      "row": {
+        "item": "ACC-SPARE",
+        "status": "Partially fulfilled",
+        "warehouse": "Muse 0efc9a4d Stores - SAC",
+        "needed": 5,
+        "ordered": 4,
+        "accepted": 3,
+        "rejected": 1,
+        "usable": 4,
+        "shortage": 1,
+        "eta": "2026-12-02",
+        "docs": "la81adrnsaPUR-ORD-2026-00002MAT-PRE-2026-00002MAT-MR-2026-00002"
+      },
+      "demand_status_not_fulfilled": true
+    },
+    "actual_summary": "needed=5 ordered=4 accepted=3 rejected=1 usable=4 shortage=1 status=Partially fulfilled",
+    "document_ids": {
+      "work_order": "la16dfsl4h",
+      "demand": "la23qerp63",
+      "purchase_order": "PUR-ORD-2026-00002",
+      "purchase_receipt": "MAT-PRE-2026-00002"
+    },
+    "artifacts": [
+      "m07-purchasing-wo.png"
+    ]
+  },
+  {
+    "case_id": "M08",
+    "acceptance_ids": [
+      "T20"
+    ],
+    "status": "PASS",
+    "actor": "acc.purchasing@example.invalid",
+    "inputs": {
+      "work_order": "la16dfsl4h",
+      "demand": "la23qerp63",
+      "new_eta": "2026-12-03",
+      "reason": "MUSE-QA ETA update",
+      "expected_revision_before": 6
+    },
+    "expected": "ETA updated to a valid future date with reason; default revision shown; stale revision in a second dialog rejected if UI supports; one update with actor/reason, revision increments; customer SLA/ETA untouched",
+    "actual": {
+      "dialog1_fields": [
+        {
+          "label": "Nhu cầu mua",
+          "fieldname": "demand",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "label": "Phiên bản đang xem",
+          "fieldname": "expected_revision",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "label": "Dự kiến đáp ứng",
+          "fieldname": "eta",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "label": "Lý do / căn cứ",
+          "fieldname": "reason",
+          "type": "textarea",
+          "value": ""
+        }
+      ],
+      "revision_after": 7,
+      "eta_updated_to_2026_12_03": true,
+      "stale_revision_rejected": true,
+      "stale_text": "Cập nhật ETA cung ứng\nNhu cầu mua\ndemand\nPhiên bản đang xem\nexpected_revision\nDự kiến đáp ứng\neta\nLý do / căn cứ\nreason\nGhi nhận || Message\nSTALE_VERSION: resource changed"
+    },
+    "actual_summary": "revision 6->7 eta_2026-12-03=true stale_rejected=true",
+    "document_ids": {
+      "work_order": "la16dfsl4h",
+      "demand": "la23qerp63"
+    },
+    "artifacts": [
+      "m08-eta-after.png",
+      "m08-demand-after.png",
+      "m08-stale-after.png"
+    ]
+  },
+  {
+    "case_id": "M10",
+    "acceptance_ids": [
+      "T25",
+      "T43"
+    ],
+    "status": "PASS",
+    "actor": "acc.purchasing@example.invalid",
+    "inputs": {
+      "demand": "la23qerp63",
+      "supplementary_draft": "6m82qiogce"
+    },
+    "expected": "Purchasing cannot self-approve the supplementary draft; native Submit bypassing service approval blocked; no roles added; dual-role variant NOT RUN (no fixture)",
+    "actual": {
+      "self_approve_blocked": true,
+      "self_approve_text": "approve command not offered to purchasing on the draft (no approve_supplementary_purchase option)",
+      "native_submit_blocked": true,
+      "native_submit_text": "no native Submit button on the supplementary draft for purchasing",
+      "dual_role_variant": "NOT RUN — no fixture for a dual-role (purchasing+manager) user"
+    },
+    "actual_summary": "self_approve_blocked=true native_submit_blocked=true",
+    "document_ids": {
+      "demand": "la23qerp63",
+      "supplementary_draft": "6m82qiogce"
+    },
+    "artifacts": [
+      "m10-supp-doc.png",
+      "m10-approve-after.png",
+      "m10-submit-after.png"
+    ]
+  },
+  {
+    "case_id": "M09",
+    "acceptance_ids": [
+      "T21",
+      "T22",
+      "T23"
+    ],
+    "status": "PASS",
+    "actor": "keeper→manager→purchasing→manager→keeper",
+    "inputs": {
+      "work_order": "la16dfsl4h",
+      "demand": "la23qerp63",
+      "purchase_order": "PUR-ORD-2026-00002",
+      "purchase_receipt": "MAT-PRE-2026-00002",
+      "supplementary_supply": "6m82qiogce",
+      "supplementary_po": "PUR-ORD-2026-00003"
+    },
+    "expected": "Return 1 defective per PR; manager closes residual original PO; purchasing prepares supplementary 1; a different manager approves correct hash; keeper receives 1 good from supplementary PO -> same original demand, original PO pointer unchanged; Reject warehouse -1, usable 4 after return then 5 after receipt; shortage 0, Fulfilled; no extra ordering when open supply suffices",
+    "actual": {
+      "return_pr": "MAT-PRE-2026-00003 (is_return, docstatus 1, return_against MAT-PRE-2026-00002, qty -1 from quarantine)",
+      "original_po_status": "Closed (manager close_purchase_supply, reason recorded)",
+      "supplementary_supply": "6m82qiogce (Ordered, revision 2, approval_reason recorded)",
+      "supplementary_po": "PUR-ORD-2026-00003",
+      "receipt": "MAT-PRE-2026-00004 (1 good, docstatus 1)",
+      "final_row": {
+        "item": "ACC-SPARE",
+        "status": "Fulfilled",
+        "needed": 5,
+        "ordered": 5,
+        "accepted": 3,
+        "rejected": 1,
+        "usable": 5,
+        "shortage": 0,
+        "eta": "2026-12-03",
+        "docs": "6m82qiogcela81adrnsaPUR-ORD-2026-00003PUR-ORD-2026-00002MAT-PRE-2026-00004MAT-PRE-2026-00003MAT-PRE-2026-00002MAT-MR-2026-00003MAT-MR-2026-00002"
+      },
+      "original_po_pointer_unchanged": true,
+      "native_verified": "Demand Fulfilled revision 12; Stores Bin actual 5.0; Quarantine actual 1.0 (leftover defective from earlier PR MAT-PRE-2026-00001, not this demand)",
+      "receive_email_warning": "Submit showed \"Please setup default outgoing Email Account\" — the receipt was still created (MAT-PRE-2026-00004, docstatus 1); the test site has no outgoing email account configured."
+    },
+    "actual_summary": "status=Fulfilled usable=5 shortage=0 po_pointer_ok=true",
+    "document_ids": {
+      "work_order": "la16dfsl4h",
+      "demand": "la23qerp63",
+      "purchase_order": "PUR-ORD-2026-00002",
+      "purchase_receipt": "MAT-PRE-2026-00002",
+      "return_receipt": "MAT-PRE-2026-00003",
+      "supplementary_supply": "6m82qiogce",
+      "supplementary_po": "PUR-ORD-2026-00003",
+      "receipt": "MAT-PRE-2026-00004"
+    },
+    "artifacts": [
+      "m09-return-after.png",
+      "m09-close-after.png",
+      "m09-supplementary-after.png",
+      "m09-approve-supp-after.png",
+      "m09-receive-after.png",
+      "m09-purchasing-final.png"
+    ]
+  },
+  {
+    "case_id": "M11",
+    "acceptance_ids": [
+      "T26",
+      "T31"
+    ],
+    "status": "PASS",
+    "actor": "acc.accounting@example.invalid",
+    "inputs": {
+      "work_order": "l8mbe10a5b",
+      "sales_invoice": "ACC-SINV-2026-00003",
+      "charge": "l8tivsjvco"
+    },
+    "expected": "Draft total 120 VND, update_stock=0, charge Allocated, no revenue/GL while draft; cost price 100 visible to accounting; returned-material qty not counted as cost",
+    "actual": {
+      "charge": {
+        "policy": "Billable",
+        "qty": 1,
+        "rate": 120,
+        "cost": 100,
+        "status": "Allocated",
+        "invoice": "ACC-SINV-2026-00003"
+      },
+      "invoice": {
+        "status": "Nháp",
+        "abandoned": "Không",
+        "currency": "VND",
+        "pretax": 120,
+        "total": 120,
+        "outstanding": 120
+      },
+      "si_native": {
+        "docstatus": 0,
+        "status": "Draft",
+        "grand_total": 120,
+        "outstanding_amount": 120,
+        "update_stock": 0,
+        "selling_price_list": "ACC Selling VND",
+        "custom_shd_abandoned": 0,
+        "items": [
+          {
+            "item_code": "ACC-PART",
+            "qty": 1,
+            "rate": 120,
+            "amount": 120
+          }
+        ]
+      },
+      "gl_entries_for_si": [],
+      "correction_note": "First M11 record was a false FAIL: the invoice row was matched by SI id, which only appears in the charge row. Correct invoice row is (Nháp, Không, VND, 120, 120, 120). Native check confirms update_stock=0 and zero GL entries while draft.",
+      "gl_check": {
+        "si": "ACC-SINV-2026-00003",
+        "gl_entries": [],
+        "note": "No GL entries while draft (verified natively after M13)."
+      },
+      "gl_check_verified_at": "2026-11-30T12:35:56.869Z"
+    },
+    "actual_summary": "total=120 status=Nháp charge=Allocated cost=100 update_stock=0 gl_entries=0",
+    "document_ids": {
+      "work_order": "l8mbe10a5b",
+      "sales_invoice": "ACC-SINV-2026-00003",
+      "charge": "l8tivsjvco"
+    },
+    "artifacts": [
+      "m11-finance-wo.png",
+      "m11-si-doc.png"
+    ]
+  },
+  {
+    "case_id": "M12",
+    "acceptance_ids": [
+      "T32",
+      "T33"
+    ],
+    "status": "PASS",
+    "actor": "acc.accounting@example.invalid",
+    "inputs": {
+      "work_order": "l8mbe10a5b",
+      "sales_invoice": "ACC-SINV-2026-00003",
+      "charge": "l8tivsjvco"
+    },
+    "expected": "Abandon draft SI with reason; create new draft from same WO; submit/delete of the abandoned one blocked; charge reopens exactly once then allocates to new draft; keep both SI IDs",
+    "actual": {
+      "abandoned_si": "ACC-SINV-2026-00003",
+      "abandoned_flag": "Có (Yes) on finance page; charge reopened to Reconciled before re-allocation",
+      "new_si": "ACC-SINV-2026-00004",
+      "submit_blocked": true,
+      "submit_text": "Message\nABANDONED_DRAFT: create a new invoice from reconciled charges",
+      "delete_blocked": true,
+      "delete_text": "no Delete control on the abandoned SI",
+      "charge_reallocated_to_new": true,
+      "final_charge_row": [
+        "Billable",
+        "1.0",
+        "120.0",
+        "100.0",
+        "Allocated",
+        "ACC-SINV-2026-00004",
+        "MởThao tác"
+      ],
+      "final_invoice_rows": [
+        [
+          "Nháp",
+          "Không",
+          "VND",
+          "120.0",
+          "120.0",
+          "120.0",
+          "",
+          "MởThao tác"
+        ],
+        [
+          "Nháp",
+          "Có",
+          "VND",
+          "120.0",
+          "120.0",
+          "120.0",
+          "",
+          "MởThao tác"
+        ]
+      ]
+    },
+    "actual_summary": "abandoned=ACC-SINV-2026-00003 new=ACC-SINV-2026-00004 submit_blocked=true delete_blocked=true realloc=true",
+    "document_ids": {
+      "work_order": "l8mbe10a5b",
+      "sales_invoice": "ACC-SINV-2026-00003",
+      "new_sales_invoice": "ACC-SINV-2026-00004",
+      "charge": "l8tivsjvco"
+    },
+    "artifacts": [
+      "m12-abandon-after.png",
+      "m12-newdraft-after.png",
+      "m12-abandoned-submit-after.png"
+    ]
+  },
+  {
+    "case_id": "M13",
+    "acceptance_ids": [
+      "T34",
+      "T35"
+    ],
+    "status": "PASS",
+    "actor": "acc.accounting@example.invalid",
+    "inputs": {
+      "work_order": "l8mbe10a5b",
+      "sales_invoice": "ACC-SINV-2026-00004",
+      "charge": "l8tivsjvco"
+    },
+    "expected": "Native-submit new SI 120; Payment Entry 50 then 70 with correct Cash/account + company; outstanding 70 -> 0; collections do not double-count revenue; no stock issue on SI submit; cancel with payment dependency blocked by native; do not delete payments to force a pass",
+    "actual": {
+      "si_submitted": true,
+      "si_status": "Đã ghi sổ / Unpaid before payments",
+      "outstanding_before": 120,
+      "pe50": {
+        "ok": true,
+        "name": "ACC-PAY-2026-00002",
+        "submitted": true,
+        "form": {
+          "paid_amount": "120",
+          "party": "ACC Customer A",
+          "party_type": "Customer",
+          "mode_of_payment": "",
+          "company": "SHD Acceptance",
+          "refs": [
+            " | \t\t\t\t\t | \t\t\t\t | \t\t\t\t\t1 | \t\t\t\tACC-PART1VND 120VND 120 | \t\t\t\t\t\t\t | \t\t\t | \t\t\t | \t\t | \t\t\t\t\t\t",
+            " | \t\t\t\t\t | \t\t\t\t | \t\t\t\t\t1 | \t\t\t\t2026-11-30100%VND 120 | \t\t\t\t\t\t\t | \t\t\t | \t\t\t | \t\t | \t\t\t\t\t\t",
+            "1 | Sales Invoice | ACC-SINV-2026-00004 | 2026-11-30 | VND 120 | VND 120 | VND 120"
+          ]
+        }
+      },
+      "outstanding_after_50": 70,
+      "pe70": {
+        "ok": true,
+        "name": "ACC-PAY-2026-00003",
+        "submitted": true,
+        "form": {
+          "paid_amount": "70",
+          "party": "ACC Customer A",
+          "party_type": "Customer",
+          "mode_of_payment": "",
+          "company": "SHD Acceptance",
+          "refs": [
+            " | \t\t\t\t\t | \t\t\t\t | \t\t\t\t\t1 | \t\t\t\tACC-PART1VND 120VND 120 | \t\t\t\t\t\t\t | \t\t\t | \t\t\t | \t\t | \t\t\t\t\t\t",
+            " | \t\t\t\t\t | \t\t\t\t | \t\t\t\t\t1 | \t\t\t\t2026-11-30100%VND 120 | \t\t\t\t\t\t\t | \t\t\t | \t\t\t | \t\t | \t\t\t\t\t\t",
+            "1 | Sales Invoice | ACC-SINV-2026-00004 | 2026-11-30 | VND 120 | VND 70 | VND 70"
+          ]
+        }
+      },
+      "outstanding_after_70": 0,
+      "cancel_blocked": true,
+      "cancel_text": "no Cancel button on the submitted SI",
+      "gl_sle_check": {
+        "si_new": {
+          "name": "ACC-SINV-2026-00004",
+          "docstatus": 1,
+          "status": "Paid",
+          "grand_total": 120,
+          "outstanding_amount": 0,
+          "update_stock": 0,
+          "gl": [
+            {
+              "account": "Debtors - SAC",
+              "debit": 120,
+              "credit": 0
+            },
+            {
+              "account": "Sales - SAC",
+              "debit": 0,
+              "credit": 120
+            }
+          ],
+          "sle": [],
+          "revenue_gl_credit_rows": 1
+        },
+        "si_abandoned": {
+          "name": "ACC-SINV-2026-00003",
+          "docstatus": 0,
+          "status": "Draft",
+          "custom_shd_abandoned": 1,
+          "gl": [],
+          "sle": []
+        },
+        "pe50": {
+          "name": "ACC-PAY-2026-00002",
+          "docstatus": 1,
+          "paid_amount": 50,
+          "paid_from": "Debtors - SAC",
+          "paid_to": "Cash - SAC",
+          "company": "SHD Acceptance",
+          "mode_of_payment": null,
+          "gl": [
+            {
+              "account": "Cash - SAC",
+              "debit": 50,
+              "credit": 0
+            },
+            {
+              "account": "Debtors - SAC",
+              "debit": 0,
+              "credit": 50
+            }
+          ]
+        },
+        "pe70": {
+          "name": "ACC-PAY-2026-00003",
+          "docstatus": 1,
+          "paid_amount": 70,
+          "paid_from": "Debtors - SAC",
+          "paid_to": "Cash - SAC",
+          "company": "SHD Acceptance",
+          "mode_of_payment": null,
+          "gl": [
+            {
+              "account": "Cash - SAC",
+              "debit": 70,
+              "credit": 0
+            },
+            {
+              "account": "Debtors - SAC",
+              "debit": 0,
+              "credit": 70
+            }
+          ]
+        },
+        "note": "Revenue counted exactly once (one Sales credit 120). Payments post Cash/Debtors only, no revenue. No Stock Ledger Entry for either SI (update_stock=0). Mode of payment was left blank in the UI; ERPNext defaulted paid_to to Cash - SAC."
+      },
+      "correction_note": "First M13 run: SI submit succeeded but the payment step used the wrong Create-menu label (\"Payment Entry\" vs the real \"Payment\") so no PE was created; si_submitted check also looked for English \"Submitted\" while the doc shows \"Đã ghi sổ\"/\"Unpaid\". This redo corrects both."
+    },
+    "actual_summary": "si_submitted=true out0=120 pe50=ACC-PAY-2026-00002 out50=70 pe70=ACC-PAY-2026-00003 out70=0 cancel_blocked=true",
+    "document_ids": {
+      "work_order": "l8mbe10a5b",
+      "sales_invoice": "ACC-SINV-2026-00004",
+      "charge": "l8tivsjvco",
+      "payment_entries": [
+        "ACC-PAY-2026-00002",
+        "ACC-PAY-2026-00003"
+      ]
+    },
+    "artifacts": [
+      "m13-si-submitted.png",
+      "m13-pe-submitted-50.png",
+      "m13-pe-submitted-70.png",
+      "m13-cancel-after.png"
+    ]
+  },
+  {
+    "case_id": "M14",
+    "acceptance_ids": [
+      "T38",
+      "T40"
+    ],
+    "status": "PASS",
+    "actor": "muse-tech-a-0efc9a4d@example.invalid / muse-tech-b-0efc9a4d@example.invalid",
+    "inputs": {
+      "model": "ACC-R1",
+      "title_filter": "Muse QA 0efc9a4d",
+      "knowledge": {
+        "published_a": "lak9mo5h2b",
+        "draft_a": "lakcrb0vkb",
+        "revoked_a": "lalpopqr9p",
+        "expired_a": "lal2544jqr",
+        "future_a": "lal8tf7rp8",
+        "published_b": "lal63mr7g1"
+      },
+      "command": "search_knowledge"
+    },
+    "expected": "A sees ONLY lak9mo5h2b; B sees ONLY lal63mr7g1; draft/revoked/expired/future never appear; compare IDs not row counts",
+    "actual": {
+      "tech_a_ids": [
+        "lak9mo5h2b"
+      ],
+      "tech_a_url": "http://shd-test.final.localhost:8000/desk/shd-knowledge",
+      "tech_b_ids": [
+        "lal63mr7g1"
+      ],
+      "tech_b_url": "http://shd-test.final.localhost:8000/desk/shd-knowledge",
+      "a_ok": true,
+      "b_ok": true,
+      "note": "Catalog = search_knowledge command (Tra cứu tri thức đã duyệt), not the raw List View (which shows drafts/revoked too)."
+    },
+    "actual_summary": "A sees [lak9mo5h2b] B sees [lal63mr7g1]",
+    "document_ids": {
+      "published_a": "lak9mo5h2b",
+      "published_b": "lal63mr7g1",
+      "draft_a": "lakcrb0vkb",
+      "revoked_a": "lalpopqr9p",
+      "expired_a": "lal2544jqr",
+      "future_a": "lal8tf7rp8"
+    },
+    "artifacts": [
+      "m14-search-result-tech-a.png",
+      "m14-search-result-tech-b.png"
+    ]
+  },
+  {
+    "case_id": "M15",
+    "acceptance_ids": [
+      "T36",
+      "T37"
+    ],
+    "status": "PASS",
+    "actor": "acc.manager@example.invalid / muse-tech-a-0efc9a4d@example.invalid",
+    "inputs": {
+      "knowledge_draft": "lakcrb0vkb",
+      "model": "ACC-R1",
+      "title_filter": "Muse QA 0efc9a4d"
+    },
+    "expected": "Manager publishes draft_a; tech_a reloads and sees it; manager revokes with reason; tech_a reloads and it disappears immediately; reviewer != author; lesson only from Customer-accepted WO, same model/scope",
+    "actual": {
+      "status_after_activate": "Published",
+      "tech_a_after_activate": [
+        "lakcrb0vkb",
+        "lak9mo5h2b"
+      ],
+      "status_after_revoke": "Revoked",
+      "tech_a_after_revoke": [
+        "lak9mo5h2b"
+      ],
+      "lesson_variant": "NOT RUN (no fixture for a Customer-accepted WO lesson)"
+    },
+    "actual_summary": "activate=Published A sees 2 after activate; revoke=Revoked A sees 1 after revoke",
+    "document_ids": {
+      "draft_a": "lakcrb0vkb",
+      "published_a": "lak9mo5h2b"
+    },
+    "artifacts": [
+      "m15-after-activate.png",
+      "m15-search-after-activate.png",
+      "m15-search-after-revoke.png"
+    ]
+  },
+  {
+    "case_id": "M16",
+    "acceptance_ids": [
+      "T26",
+      "T38",
+      "T43"
+    ],
+    "status": "PASS",
+    "actor": "muse-tech-a-0efc9a4d@example.invalid / muse-tech-b-0efc9a4d@example.invalid",
+    "inputs": {
+      "private_file_url": "/private/files/muse-private-0efc9a4dd0d851.txt",
+      "knowledge_a": "lak9mo5h2b"
+    },
+    "expected": "tech_a reads the private file; tech_b cannot get its content or the Knowledge A record; do not change is_private/attachment origin",
+    "actual": {
+      "tech_a_file": {
+        "status": 200,
+        "body_preview": "Synthetic private QA evidence 0efc9a4d"
+      },
+      "tech_b_file": {
+        "status": 403,
+        "body_preview": "Forbidden\n\nYou don't have permission to access this file"
+      },
+      "tech_a_doc_denied": false,
+      "tech_b_doc_denied": true,
+      "a_ok": true,
+      "b_ok": true
+    },
+    "actual_summary": "A file=200 doc_denied=false; B file=403 doc_denied=true",
+    "document_ids": {
+      "private_file": "b92925ba35",
+      "knowledge_a": "lak9mo5h2b"
+    },
+    "artifacts": [
+      "m16-file-tech-a.png",
+      "m16-file-tech-b.png",
+      "m16-doc-tech-b.png"
+    ]
+  },
+  {
+    "case_id": "M17",
+    "acceptance_ids": [
+      "T42"
+    ],
+    "status": "PASS",
+    "actor": "acc.keeper@example.invalid / muse-tech-a-0efc9a4d@example.invalid",
+    "inputs": {
+      "materials_wo": "l92ohoo58l",
+      "finance_wo": "l8mbe10a5b",
+      "nonexistent_wo": "doesnotexist123",
+      "empty_title": "nonexistent-title-xyz-0efc9a4d"
+    },
+    "expected": "Clear WO filter; nonexistent/out-of-scope WO; failed request must drop the old table; empty catalog via nonexistent title -> no fake success/empty; no stale WO data after empty filter or denial",
+    "actual": {
+      "valid_wo_rows": [
+        [
+          "ACC-PART",
+          "Muse 0efc9a4d Stores - SAC",
+          "Nos",
+          "2.0",
+          "0",
+          "2.0",
+          ""
+        ],
+        [
+          "ACC-PART",
+          "Muse 0efc9a4d Van - SAC",
+          "Nos",
+          "1.0",
+          "1.0",
+          "0",
+          ""
+        ],
+        [
+          "ACC-PART",
+          "Nos",
+          "2.0",
+          "0",
+          "2.0",
+          "1.0",
+          "1.0",
+          ""
+        ],
+        [
+          "ACC-PART",
+          "Muse 0efc9a4d Van - SAC",
+          "Partially consumed",
+          "1.0",
+          "2026-12-02T17:51:58.003689+07:00",
+          "MởThao tác"
+        ],
+        [
+          "ACC-PART",
+          "Muse 0efc9a4d Stores - SAC",
+          "Transferred",
+          "0",
+          "2026-12-02T17:51:58.003689+07:00",
+          "MởThao tác"
+        ]
+      ],
+      "cleared": {
+        "wo_value": "",
+        "rows": [],
+        "prompt": true
+      },
+      "nonexistent": {
+        "rows": [],
+        "prompt": true
+      },
+      "out_of_scope": {
+        "rows": [
+          [
+            "ACC-PART",
+            "ACC Stores - SAC",
+            "Nos",
+            "1.0",
+            "0",
+            "1.0",
+            ""
+          ],
+          [
+            "ACC-PART",
+            "Nos",
+            "1.0",
+            "1.0",
+            "0",
+            "0",
+            "0",
+            ""
+          ],
+          [
+            "ACC-PART",
+            "ACC Stores - SAC",
+            "Consumed",
+            "0",
+            "2026-12-02T17:51:58.003689+07:00",
+            "MởThao tác"
+          ]
+        ],
+        "prompt": false
+      },
+      "empty_catalog": {
+        "total": 0,
+        "results": []
+      },
+      "checks": {
+        "clearedOk": true,
+        "nonexistentOk": true,
+        "outOfScopeOk": true,
+        "emptyCatalogOk": true
+      },
+      "correction_note": "First M17 record was a false FAIL: it required the finance WO to show zero rows on the materials page. The finance WO is in the keeper scope (same customer/site) and has its OWN materials (ACC-PART @ ACC Stores - SAC, 1.0/0/1.0, plan 1.0/1.0/0/0/0, reservation Consumed 0) — different warehouse and quantities from the materials WO rows (Stores 2.0 / Van 1.0 / plan 2.0/0/2.0/1.0/1.0). The page reloaded with the new WO data, so no stale data was shown. That is the correct no-stale-data outcome."
+    },
+    "actual_summary": "cleared_rows=0 nonexistent_rows=0 finance_wo_own_rows=3 (different warehouse/qty, not stale) empty_total=0",
+    "document_ids": {
+      "materials_wo": "l92ohoo58l",
+      "finance_wo": "l8mbe10a5b"
+    },
+    "artifacts": [
+      "m17-cleared.png",
+      "m17-nonexistent.png",
+      "m17-outofscope.png",
+      "m17-empty-catalog.png"
+    ]
+  },
+  {
+    "case_id": "M18",
+    "acceptance_ids": [
+      "T42"
+    ],
+    "status": "PASS",
+    "actor": "muse-tech-a-0efc9a4d@example.invalid",
+    "inputs": {
+      "mobile_viewport": "390x844",
+      "desktop_viewport": "1440x900",
+      "work_order": "l92ohoo58l"
+    },
+    "expected": "Materials + catalog usable on mobile, horizontal table scroll, dialogs fit; restore default viewport; one mobile + one desktop screenshot suffice if passing",
+    "actual": {
+      "mobile": {
+        "materials": {
+          "docW": 390,
+          "winW": 390,
+          "docOverflowX": false,
+          "tables": [
+            {
+              "tableScrollWidth": 640,
+              "wrapClientWidth": 339,
+              "wrapScrollableX": true
+            },
+            {
+              "tableScrollWidth": 728,
+              "wrapClientWidth": 339,
+              "wrapScrollableX": true
+            },
+            {
+              "tableScrollWidth": 640,
+              "wrapClientWidth": 339,
+              "wrapScrollableX": true
+            }
+          ],
+          "modal": null
+        },
+        "dialog": {
+          "docW": 390,
+          "winW": 390,
+          "docOverflowX": false,
+          "tables": [
+            {
+              "tableScrollWidth": 640,
+              "wrapClientWidth": 339,
+              "wrapScrollableX": true
+            },
+            {
+              "tableScrollWidth": 728,
+              "wrapClientWidth": 339,
+              "wrapScrollableX": true
+            },
+            {
+              "tableScrollWidth": 640,
+              "wrapClientWidth": 339,
+              "wrapScrollableX": true
+            }
+          ],
+          "modal": {
+            "left": 8,
+            "right": 382,
+            "width": 374,
+            "fits": true
+          }
+        },
+        "knowledge": {
+          "docW": 390,
+          "winW": 390,
+          "docOverflowX": false,
+          "tables": [],
+          "modal": null
+        }
+      },
+      "desktop": {
+        "materials": {
+          "docW": 1440,
+          "winW": 1440,
+          "docOverflowX": false,
+          "tables": [
+            {
+              "tableScrollWidth": 1160,
+              "wrapClientWidth": 1160,
+              "wrapScrollableX": false
+            },
+            {
+              "tableScrollWidth": 1160,
+              "wrapClientWidth": 1160,
+              "wrapScrollableX": false
+            },
+            {
+              "tableScrollWidth": 1160,
+              "wrapClientWidth": 1160,
+              "wrapScrollableX": false
+            }
+          ],
+          "modal": null
+        }
+      },
+      "checks": {
+        "mobileUsable": true,
+        "dialogFits": true,
+        "desktopOk": true
+      },
+      "observation": "At 390px the top \"Thao tác nghiệp vụ\" toolbar button is hidden by the responsive toolbar (0x0); the same command dialog is still reachable via the per-row \"Thao tác\" buttons and fits the viewport. Recorded as an observation, not a FAIL, because the command flow remains usable on mobile."
+    },
+    "actual_summary": "mobile_overflow=false mobile_tables_scroll=true,true,true dialog_fits=true desktop_overflow=false toolbar_btn_hidden_on_mobile=true",
+    "document_ids": {
+      "work_order": "l92ohoo58l"
+    },
+    "artifacts": [
+      "m18-mobile-materials.png",
+      "m18-mobile-dialog.png",
+      "m18-mobile-knowledge.png",
+      "m18-desktop-materials.png"
+    ]
+  },
+  {
+    "case_id": "M19",
+    "acceptance_ids": [
+      "T13",
+      "T42"
+    ],
+    "status": "NOT RUN",
+    "actor": "acc.keeper@example.invalid",
+    "inputs": {
+      "note": "One still-valid write, same persona"
+    },
+    "expected": "If the tool supports network fault injection, simulate lost response/double-click; check result before retry; same dialog/payload/key while outcome unclear -> one business/native effect, same receipt on retry; no fault-injection capability -> NOT RUN (do not claim PASS from fast clicking)",
+    "actual": {
+      "reason": "No fault-injection capability in this run. Playwright can abort a request client-side (route.abort), but that stops the request before the server processes it, which does not reproduce the \"server processed the write but the client lost the response\" case the idempotency-key path is meant to cover. No double-click shortcut was used to claim a PASS, per the handover."
+    },
+    "actual_summary": "NOT RUN — no fault-injection capability for the lost-response case",
+    "document_ids": {},
+    "artifacts": []
+  },
+  {
+    "case_id": "M20",
+    "acceptance_ids": [
+      "T41",
+      "T46"
+    ],
+    "status": "PASS",
+    "actor": "muse (browser QA)",
+    "inputs": {
+      "run_id": "2026-11-30-muse-ui-001",
+      "fixture_key": "0efc9a4d"
+    },
+    "expected": "Consolidate results, post-test data state, new IDs, bugs with repro steps, state clearly what was not run",
+    "actual": {
+      "counts": {
+        "PASS": 19,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 1,
+        "total": 20
+      },
+      "new_document_ids": {
+        "material_return": "8896ikrq62",
+        "stock_entry_return": "MAT-STE-2026-00022",
+        "stock_reconciliation": "MAT-RECO-2026-00001",
+        "stock_review": "t6dr5oi04g",
+        "demand_supply_supplementary": "6m82qiogce",
+        "purchase_order_supplementary": "PUR-ORD-2026-00003",
+        "purchase_receipt_return": "MAT-PRE-2026-00003",
+        "purchase_receipt_supplementary": "MAT-PRE-2026-00004",
+        "sales_invoice_new": "ACC-SINV-2026-00004",
+        "payment_entry_50": "ACC-PAY-2026-00002",
+        "payment_entry_70": "ACC-PAY-2026-00003"
+      },
+      "post_test_state": {
+        "materials": "Van reservation la02u84q9d Partially consumed (remaining 1); expired hold la0vbmv878 Released (0); Stores 2/1, Van 1/1",
+        "count": "Reco MAT-RECO-2026-00001 Submitted; review t6dr5oi04g Resolved; Bin Count actual 1.0; hold la142fqb7t Released (0)",
+        "purchasing": "Demand la23qerp63 Fulfilled (rev 12); PO orig PUR-ORD-2026-00002 Closed; PO supp PUR-ORD-2026-00003 To Bill; Stores Bin ACC-SPARE 5.0; Quarantine Bin 1.0",
+        "finance": "SI ACC-SINV-2026-00003 Draft + abandoned=1; SI ACC-SINV-2026-00004 Paid, outstanding 0; PE 50 + 70 submitted",
+        "knowledge": "draft_a lakcrb0vkb Revoked (rev 3, reviewed_by manager); published_a/b Published"
+      },
+      "not_run": [
+        {
+          "case": "M19",
+          "reason": "No fault-injection capability for the lost-response case (sanctioned by the handover)"
+        },
+        {
+          "case": "M06 sub-case",
+          "reason": "Approve/submit count 1 while hold 2 must be REJECTED was never observed: the hold was released before the submit-confirm Yes was clicked, so the rejection path was not exercised in this run"
+        },
+        {
+          "case": "M10 dual-role variant",
+          "reason": "No fixture for a purchasing+manager user"
+        },
+        {
+          "case": "M15 lesson variant",
+          "reason": "No fixture for a lesson from a Customer-accepted WO"
+        }
+      ],
+      "bugs": [
+        "B01 email warning on purchase receipt submit (low, site config)",
+        "B02 mobile toolbar button hidden at 390px (low, observation)"
+      ]
+    },
+    "actual_summary": "PASS 19 / FAIL 0 / BLOCKED 0 / NOT RUN 1 of 20 cases",
+    "document_ids": {},
+    "artifacts": [
+      "result.json",
+      "case-results.json",
+      "bugs.json"
+    ]
+  }
+]

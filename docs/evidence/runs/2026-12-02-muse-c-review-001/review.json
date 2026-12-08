@@ -1,0 +1,43 @@
+{
+  "reviewed_at": "2026-12-02T16:55:27+07:00",
+  "source_run": "2026-12-02-muse-c-remaining-001",
+  "verdict": "Execution substantiated; PARTIAL, not full acceptance",
+  "observed": {
+    "steps_with_screenshot": 24,
+    "missing_referenced_screenshots": 0,
+    "app_source_matches_before": true,
+    "files": 61,
+    "screenshots": 25,
+    "steps": 32
+  },
+  "cases": {
+    "MC04": "PASS supported",
+    "MC01": "PASS supported",
+    "MC03": "Valid receipt attempted, permission failure confirmed; successful receipt and idempotency not verified",
+    "MC06": "Not executed: missing fresh fixture",
+    "MC05": "Purchasing menu checked; manager close not executed",
+    "MC02": "PASS supported"
+  },
+  "native": {
+    "hold_remaining": 1,
+    "eta": "2026-12-08",
+    "bins": {
+      "Stores": 1,
+      "Van": 0,
+      "Reject": 1
+    },
+    "status": "Ordered",
+    "purchase_receipts": 0,
+    "revision": 6,
+    "demand": "jk1u0g9u5k"
+  },
+  "permission_check": "Re-executed inspected read-only Muse erp_c_perm_check.py: keeper Account read/select false, manager and purchaser true for Creditors - SAC",
+  "caveats": [
+    "Muse aggregate 0 FAIL does not mean no defect: B01 blocks a valid business flow.",
+    "steps.json MC03 submit step marked PASS although receipt was refused; exclude from accepted receipt/idempotency coverage.",
+    "61 files observed, not claimed 63; 32 step records are not 32 screenshots.",
+    "Cannot conclude fixture-only or rule out permission integration defect from unchanged code.",
+    "Local scripts/artifacts and live state support execution; SSH transport history itself not independently audited."
+  ],
+  "changes": "Read-only native queries; added review artifacts and updated canonical tracker; no business writes, code changes, role grants, commit, push, reset or old case replay"
+}

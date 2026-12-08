@@ -1,0 +1,100 @@
+{
+  "purchase_order": "PUR-ORD-2026-00007",
+  "tabDocPerm_PurchaseOrder": [
+    {
+      "role": "Purchase Manager",
+      "read": 1,
+      "select": 0,
+      "write": 1,
+      "create": 0,
+      "submit": 0,
+      "cancel": 0
+    },
+    {
+      "role": "Purchase Manager",
+      "read": 1,
+      "select": 0,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "Purchase User",
+      "read": 1,
+      "select": 0,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "Stock User",
+      "read": 1,
+      "select": 0,
+      "write": 0,
+      "create": 0,
+      "submit": 0,
+      "cancel": 0
+    }
+  ],
+  "users": {
+    "keeper": {
+      "user": "inv-keeper-51faa76d@example.invalid",
+      "roles": [
+        "AIS Warehouse Keeper",
+        "Stock User",
+        "All",
+        "Guest",
+        "Desk User"
+      ],
+      "purchase_order_permission": {
+        "read": true,
+        "select": true,
+        "write": false
+      }
+    },
+    "manager": {
+      "user": "inv-manager-51faa76d@example.invalid",
+      "roles": [
+        "Accounts User",
+        "AIS Service Manager",
+        "Stock Manager",
+        "All",
+        "Guest",
+        "Desk User"
+      ],
+      "purchase_order_permission": {
+        "read": false,
+        "select": false,
+        "write": false
+      }
+    },
+    "purchaser": {
+      "user": "inv-purchaser-51faa76d@example.invalid",
+      "roles": [
+        "AIS Purchasing",
+        "Stock User",
+        "Purchase Manager",
+        "Accounts User",
+        "All",
+        "Guest",
+        "Desk User"
+      ],
+      "purchase_order_permission": {
+        "read": true,
+        "select": true,
+        "write": true
+      }
+    }
+  },
+  "po_doc": {
+    "name": "PUR-ORD-2026-00007",
+    "owner": "inv-purchaser-51faa76d@example.invalid",
+    "modified_by": "Administrator",
+    "docstatus": 1,
+    "status": "To Receive and Bill",
+    "supplier": "ACC Supplier",
+    "company": "SHD Acceptance"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "run_id": "2026-12-02-muse-c-remaining-002",
+  "rerun_of": "2026-12-02-muse-c-remaining-001",
+  "batch": "Run 002 after B01 fix: MC03 + MC05 on prep006, MC06 on prep007, MC07-MC18 dispositioned",
+  "cases": [
+    {
+      "case_id": "MC03",
+      "acceptance_ids": [
+        "T22",
+        "T41",
+        "T42"
+      ],
+      "status": "PASS",
+      "covered_by": "newly run (this run)",
+      "summary": "PR=MAT-PRE-2026-00005 demand=Partially fulfilled rev=6 PO_recv=100 refused=false"
+    },
+    {
+      "case_id": "MC05",
+      "acceptance_ids": [
+        "T24",
+        "T43"
+      ],
+      "status": "PASS",
+      "covered_by": "newly run (this run)",
+      "summary": "purchasing_no_close=true close_supply=skipped(openSupply=0) close_demand=true(verified 07b) demand=Closed short rev=7 bins={\"Stores\":4,\"Van\":0,\"Reject\":2} waived=1 (CORRECTED from script FAIL: toast, not modal)"
+    },
+    {
+      "case_id": "MC06",
+      "acceptance_ids": [
+        "T23"
+      ],
+      "status": "BLOCKED",
+      "covered_by": "newly run (this run)",
+      "summary": "BLOCKED by bug B02: manager has no Purchase Order read (close_purchase_supply dialog raises Permission Error; PO field empty; submit covered). Legs done: receive PR MAT-PRE-2026-00006 PASS, return PR MAT-PRE-2026-00007 PASS. Demand Partially fulfilled rev 7, bins 4/0/1, usable 4, shortage 1. Supplementary PO never created."
+    },
+    {
+      "case_id": "MC07",
+      "acceptance_ids": [
+        "C01",
+        "T15"
+      ],
+      "status": "BLOCKED",
+      "covered_by": "not run — no fixture",
+      "summary": "BLOCKED: no suitable fixture — No fixture: needs a fresh hold/visit per branch (expired hold consume; active visit of a DIFFERENT WO; warehouse of another company; return-unused on Closed/Can"
+    },
+    {
+      "case_id": "MC08",
+      "acceptance_ids": [
+        "C02",
+        "T04"
+      ],
+      "status": "BLOCKED",
+      "covered_by": "not run — no fixture",
+      "summary": "BLOCKED: no suitable fixture — No fixture: quarantine consume still-short and receipt with wrong rejected warehouse/company need dedicated setup. Native quarantine issue already PASS (G03) an"
+    },
+    {
+      "case_id": "MC09",
+      "acceptance_ids": [
+        "C02",
+        "T09",
+        "T10",
+        "T11"
+      ],
+      "status": "BLOCKED",
+      "covered_by": "not run — no fixture",
+      "summary": "BLOCKED: no suitable fixture — No fixture: count>=held with maker != checker; an approved draft later edited; native submit/cancel/backdate affecting a hold. Count<hold/release/approve is cov"
+    },
+    {
+      "case_id": "MC10",
+      "acceptance_ids": [
+        "C03",
+        "T25"
+      ],
+      "status": "BLOCKED",
+      "covered_by": "not run — no fixture",
+      "summary": "BLOCKED: no suitable fixture — No fixture: PO draft changed AFTER binding (manager with old hash must get STALE_APPROVAL) and the create-new-decision/reapprove path. Must NOT use PO00005 (run"
+    },
+    {
+      "case_id": "MC11",
+      "acceptance_ids": [
+        "C04",
+        "T29",
+        "T31"
+      ],
+      "status": "BLOCKED",
+      "covered_by": "not run — no fixture",
+      "summary": "BLOCKED: no suitable fixture — No fixture: new billable case (use1/return1, actual hours 3 / billable 2) — the visit prerequisite must genuinely hold 3 hours in the synthetic input. No such v"
+    },
+    {
+      "case_id": "MC12",
+      "acceptance_ids": [
+        "C04",
+        "T30"
+      ],
+      "status": "BLOCKED",
+      "covered_by": "not run — no fixture",
+      "summary": "BLOCKED: no suitable fixture — No fixture: Warranty with correct entitlement, Goodwill with manager + reason, unknown labor cost stays provisional. Missing valid entitlement config = prerequi"
+    },
+    {
+      "case_id": "MC13",
+      "acceptance_ids": [
+        "C04",
+        "T27",
+        "T28"
+      ],
+      "status": "BLOCKED",
+      "covered_by": "not run — no fixture",
+      "summary": "BLOCKED: no suitable fixture — No fixture: estimate superseded/expired/revoked, approver/grant expired, VND odd quantity/rate totals reconciled against the invoice. No estimate fixture exists"
+    },
+    {
+      "case_id": "MC14",
+      "acceptance_ids": [
+        "C04",
+        "T35"
+      ],
+      "status": "BLOCKED",
+      "covered_by": "not run — no fixture",
+      "summary": "BLOCKED: no suitable fixture — No fixture: unpaid submitted invoice with NO dependency (manager cancel valid) plus SEPARATE fixtures with a draft PE and with a draft JE (both must hit PAYMENT"
+    },
+    {
+      "case_id": "MC15",
+      "acceptance_ids": [
+        "C05",
+        "T26",
+        "T43"
+      ],
+      "status": "BLOCKED",
+      "covered_by": "not run — no fixture",
+      "summary": "BLOCKED: no suitable fixture — No fixture: personas with broad native roles but missing SHD scope (wrong warehouse/company/customer across list/form/export/private-file sources). prep006/prep"
+    },
+    {
+      "case_id": "MC16",
+      "acceptance_ids": [
+        "C05",
+        "T42"
+      ],
+      "status": "BLOCKED",
+      "covered_by": "not run — no fixture",
+      "summary": "BLOCKED: no suitable fixture — No fixture: stale screen, forbidden vs empty, filter change / user switch, and the still-missing mobile tech screen need dedicated conditions. The double-click "
+    },
+    {
+      "case_id": "MC17",
+      "acceptance_ids": [
+        "C06",
+        "T38"
+      ],
+      "status": "BLOCKED",
+      "covered_by": "not run — no fixture",
+      "summary": "BLOCKED: no suitable fixture — No fixture: synthetic corpus for the main model AND another model (current Published + draft/future/expired/revoked, versions and history). No knowledge corpus "
+    },
+    {
+      "case_id": "MC18",
+      "acceptance_ids": [
+        "C06",
+        "T36",
+        "T40"
+      ],
+      "status": "BLOCKED",
+      "covered_by": "not run — no fixture",
+      "summary": "BLOCKED: no suitable fixture — No fixture: lesson with wrong WO scope/model; revoke a Knowledge grant or lose source-WO access AFTER one successful read — needs a dedicated user/grant for the"
+    },
+    {
+      "case_id": "R04/M19",
+      "acceptance_ids": [
+        "T13",
+        "T42"
+      ],
+      "status": "NOT RUN",
+      "covered_by": "not run by design",
+      "summary": "NOT RUN by design (no network-fault tests)"
+    }
+  ],
+  "covered_by_old_run_only": [
+    {
+      "case_id": "MC01",
+      "note": "PASS in run 001 (supplementary refused while PO open) — referenced only, not replayed"
+    },
+    {
+      "case_id": "MC02",
+      "note": "PASS in run 001 (wrong reject warehouse refused) — referenced only, not replayed"
+    },
+    {
+      "case_id": "MC04",
+      "note": "PASS in run 001 (ETA update + stale refused) — referenced only, not replayed"
+    },
+    {
+      "case_id": "M09",
+      "note": "full chain receive/return/supplementary proven 2026-11-30 — referenced only, not replayed"
+    },
+    {
+      "case_id": "R01/R02/R03/R05",
+      "note": "PASS by Codex — referenced only, not replayed"
+    },
+    {
+      "case_id": "G01/G03",
+      "note": "PASS in recorded scope — referenced only, not replayed"
+    }
+  ],
+  "not_run_by_design": [
+    {
+      "case_id": "R04/M19",
+      "reason": "no network fault / interception / abort / throttle tests of any kind"
+    }
+  ]
+}

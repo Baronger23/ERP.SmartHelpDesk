@@ -1,0 +1,23 @@
+{
+  "all_screenshots_exist": true,
+  "documentation_check": {
+    "managed_documents": 20,
+    "status": "PASS",
+    "command": "python scripts/docs/check_docs.py"
+  },
+  "knowledge_roles_grants_files_unchanged": true,
+  "business_unchanged": true,
+  "new_app_files": [
+    "smart_helpdesk/tests/knowledge_publication.py",
+    "smart_helpdesk/smart_helpdesk/page/shd_knowledge_catalog/__init__.py",
+    "smart_helpdesk/smart_helpdesk/page/shd_knowledge_catalog/shd_knowledge_catalog.json",
+    "smart_helpdesk/smart_helpdesk/page/shd_knowledge_catalog/shd_knowledge_catalog.js"
+  ],
+  "existing_app_files_changed": [
+    "smart_helpdesk/install.py",
+    "smart_helpdesk/security.py",
+    "smart_helpdesk/smart_helpdesk/page/shd_knowledge/shd_knowledge.json"
+  ],
+  "business_counts_unchanged": true,
+  "browser_steps": 22
+}

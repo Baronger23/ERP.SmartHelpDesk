@@ -1,0 +1,279 @@
+{
+  "checked_at": "2026-11-30T10:23:22.374838+00:00",
+  "environment": {
+    "runner": "bench",
+    "site": "shd-test.final.localhost",
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "database": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+    "python": "3.14.10",
+    "node": "v24.22.3",
+    "app_path": "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/__init__.py"
+  },
+  "ai_runtime_included": false,
+  "success": false,
+  "results": [
+    {
+      "scope": "pre_web_fixtures",
+      "site": "shd-test.final.localhost",
+      "created": [],
+      "buying_price": {
+        "item": "SHD-TEST-PART",
+        "price_list": "SHD Buying VND",
+        "rate": 100,
+        "currency": "VND"
+      },
+      "success": true
+    },
+    {
+      "scope": "pre_web_http_token",
+      "site": "shd-test.final.localhost",
+      "ready": true,
+      "success": true
+    },
+    {
+      "scope": "smart_helpdesk.tests.native_access.run",
+      "success": false,
+      "error": "exit 1"
+    },
+    {
+      "scope": "inventory_delivery",
+      "tests": 7,
+      "success": true,
+      "failures": 0,
+      "errors": 0,
+      "contract_examples": {
+        "supply": {
+          "contract_version": "1.0",
+          "observed_at": "2026-11-30T10:23:15.013872+00:00",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "data": {
+            "work_order": {
+              "doctype": "SHD Work Order",
+              "name": "4dje51cf2g",
+              "revision": 1,
+              "modified": "2026-11-30T17:23:13.923163+07:00"
+            },
+            "demands": [
+              {
+                "source": {
+                  "doctype": "SHD Demand",
+                  "name": "4djpuac16g",
+                  "revision": 11,
+                  "modified": "2026-11-30T17:23:14.944666+07:00"
+                },
+                "status": "Fulfilled",
+                "item": "SHD-TEST-PART",
+                "warehouse": "Stores - SHT",
+                "uom": "Nos",
+                "requested_qty": "5.0",
+                "ordered_qty": "5.0",
+                "accepted_qty": "3.0",
+                "rejected_qty": "1.0",
+                "usable_allocated_qty": "5.0",
+                "remaining_to_fulfil_qty": "0",
+                "eta": "2026-12-01",
+                "documents": [
+                  {
+                    "doctype": "SHD Demand Supply",
+                    "name": "4drfg2ejug",
+                    "revision": 2,
+                    "modified": "2026-11-30T17:23:14.819111+07:00"
+                  },
+                  {
+                    "doctype": "SHD Demand Supply",
+                    "name": "4dnqoscht5",
+                    "revision": 3,
+                    "modified": "2026-11-30T17:23:14.660763+07:00"
+                  },
+                  {
+                    "doctype": "Purchase Order",
+                    "name": "PUR-ORD-2026-00003",
+                    "revision": null,
+                    "modified": "2026-11-30T17:23:14.882927+07:00"
+                  },
+                  {
+                    "doctype": "Purchase Order",
+                    "name": "PUR-ORD-2026-00002",
+                    "revision": null,
+                    "modified": "2026-11-30T17:23:14.655396+07:00"
+                  },
+                  {
+                    "doctype": "Purchase Receipt",
+                    "name": "MAT-PRE-2026-00004",
+                    "revision": null,
+                    "modified": "2026-11-30T17:23:14.862312+07:00"
+                  },
+                  {
+                    "doctype": "Purchase Receipt",
+                    "name": "MAT-PRE-2026-00003",
+                    "revision": null,
+                    "modified": "2026-11-30T17:23:14.594111+07:00"
+                  },
+                  {
+                    "doctype": "Purchase Receipt",
+                    "name": "MAT-PRE-2026-00002",
+                    "revision": null,
+                    "modified": "2026-11-30T17:23:14.448119+07:00"
+                  },
+                  {
+                    "doctype": "Material Request",
+                    "name": "MAT-MR-2026-00003",
+                    "revision": null,
+                    "modified": "2026-11-30T17:23:14.886132+07:00"
+                  },
+                  {
+                    "doctype": "Material Request",
+                    "name": "MAT-MR-2026-00002",
+                    "revision": null,
+                    "modified": "2026-11-30T17:23:14.618831+07:00"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "scope": "finance_delivery",
+      "tests": 6,
+      "success": true,
+      "failures": 0,
+      "errors": 0,
+      "contract_examples": {
+        "finance": {
+          "contract_version": "1.0",
+          "observed_at": "2026-11-30T10:23:18.532291+00:00",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "data": {
+            "work_order": {
+              "doctype": "SHD Work Order",
+              "name": "4erniep0bb",
+              "revision": 6,
+              "modified": "2026-11-30T17:23:18.118714+07:00"
+            },
+            "currency": "VND",
+            "charges": [
+              {
+                "source": {
+                  "doctype": "SHD Charge",
+                  "name": "4espqvv2i4",
+                  "revision": 2,
+                  "modified": "2026-11-30T17:23:18.193665+07:00"
+                },
+                "status": "Allocated",
+                "source_type": "Material",
+                "source_name": "4es9fjv3lc",
+                "billing_policy": "Billable",
+                "quantity": "1.0",
+                "rate": "120.0",
+                "cost": "100.0",
+                "invoice": {
+                  "doctype": "Sales Invoice",
+                  "name": "ACC-SINV-2026-00003",
+                  "revision": null,
+                  "modified": "2026-11-30T17:23:18.475222+07:00"
+                }
+              }
+            ],
+            "invoices": [
+              {
+                "source": {
+                  "doctype": "Sales Invoice",
+                  "name": "ACC-SINV-2026-00003",
+                  "revision": null,
+                  "modified": "2026-11-30T17:23:18.475222+07:00"
+                },
+                "docstatus": 1,
+                "currency": "VND",
+                "net_total": "120.0",
+                "grand_total": "120.0",
+                "outstanding_amount": "0",
+                "abandoned": false,
+                "payment_sources": [
+                  {
+                    "doctype": "Payment Entry",
+                    "name": "ACC-PAY-2026-00002",
+                    "revision": null,
+                    "modified": "2026-11-30T17:23:18.439157+07:00"
+                  },
+                  {
+                    "doctype": "Payment Entry",
+                    "name": "ACC-PAY-2026-00001",
+                    "revision": null,
+                    "modified": "2026-11-30T17:23:18.335648+07:00"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "scope": "review_delivery",
+      "tests": 5,
+      "success": true,
+      "failures": 0,
+      "errors": 0,
+      "contract_examples": {
+        "catalog": {
+          "contract_version": "1.0",
+          "observed_at": "2026-11-30T10:23:20.404499+00:00",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "data": {
+            "items": [
+              {
+                "source": {
+                  "doctype": "SHD Knowledge",
+                  "name": "4fjtjjrp04",
+                  "revision": 2,
+                  "modified": "2026-11-30T17:23:20.332242+07:00"
+                },
+                "title": "Synthetic overflow 3",
+                "model": "TEST-R1",
+                "document_version": "1",
+                "status": "Published",
+                "effective_from": "2026-11-30T17:23:20.068573+07:00",
+                "effective_until": "2026-12-01T17:23:20.068573+07:00",
+                "source_reference": "synthetic:overflow:3",
+                "reviewed_by": "Administrator",
+                "author": "Administrator",
+                "lesson_work_order": null
+              },
+              {
+                "source": {
+                  "doctype": "SHD Knowledge",
+                  "name": "4fjnvurf3f",
+                  "revision": 2,
+                  "modified": "2026-11-30T17:23:20.387346+07:00"
+                },
+                "title": "Synthetic overflow 5",
+                "model": "TEST-R1",
+                "document_version": "1",
+                "status": "Published",
+                "effective_from": "2026-11-30T17:23:20.068573+07:00",
+                "effective_until": "2026-12-01T17:23:20.068573+07:00",
+                "source_reference": "synthetic:overflow:5",
+                "reviewed_by": "Administrator",
+                "author": "Administrator",
+                "lesson_work_order": null
+              }
+            ]
+          },
+          "page": {
+            "offset": 0,
+            "limit": 2,
+            "has_more": true
+          }
+        }
+      }
+    },
+    {
+      "scope": "deterministic_sla_calendar",
+      "tests": 5,
+      "success": true
+    }
+  ]
+}

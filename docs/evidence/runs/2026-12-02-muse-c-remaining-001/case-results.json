@@ -1,0 +1,274 @@
+[
+  {
+    "case_id": "MC01",
+    "acceptance_ids": [
+      "T18",
+      "T22"
+    ],
+    "status": "PASS",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "inputs": {
+      "work_order": "h772ad5fk7",
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "expected_revision": 5,
+      "supplier": "ACC Supplier",
+      "rate": 100,
+      "delivery_date": "2026-12-08",
+      "quantity": 1,
+      "reason": "MUSE-QA MC01 mua bu khi PO4 chua nhan"
+    },
+    "expected": "Server từ chối mua bù vì allocated 1 + open supply 4 đã đủ 5; không tạo MR/PO/Demand Supply mới; tồn/hold không đổi; không gọi prepare_primary lại.",
+    "actual": {
+      "refused": true,
+      "refusal_text": "Chuẩn bị mua bù\nNhu cầu mua\ndemand\nPhiên bản đang xem\nexpected_revision\nNhà cung cấp\nsupplier\nĐơn giá\nrate\nNgày giao dự kiến\ndelivery_date\nLý do / căn cứ\nreason\nGhi nhận || Message\nExisting allocation or open supply covers demand",
+      "after_url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+      "native": {
+        "material_requests": 1,
+        "purchase_orders": 1,
+        "purchase_receipts": 0,
+        "bins": {
+          "Stores": 1,
+          "Van": 0,
+          "Reject": 1
+        },
+        "demand_revision": 5,
+        "demand_status": "Ordered"
+      }
+    },
+    "actual_summary": "refused=true MR=1 PO=1 PR=0 bins={\"Stores\":1,\"Van\":0,\"Reject\":1} rev=5",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "material_request": "MAT-MR-2026-00006"
+    },
+    "artifacts": [
+      "screenshots/mc01-supplementary-filled.png",
+      "screenshots/mc01-supplementary-after.png",
+      "native-after-mc01.json"
+    ]
+  },
+  {
+    "case_id": "MC02",
+    "acceptance_ids": [
+      "T22",
+      "T04"
+    ],
+    "status": "PASS",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "inputs": {
+      "work_order": "h772ad5fk7",
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "accepted_quantity": 3,
+      "rejected_quantity": 1,
+      "rejected_warehouse": "Inv 8c1856f3 Stores - SAC",
+      "reason": "MUSE-QA MC02 kho loi sai Stores"
+    },
+    "expected": "Kho nhận lỗi phải đúng quarantine; lần từ chối không tạo PR/hold/ledger.",
+    "actual": {
+      "refused": true,
+      "refusal_text": "Nhận và kiểm tra hàng mua\nNhu cầu mua\nBegin typing for results.\ndemand\nSố lượng đạt\naccepted_quantity\nSố lượng không đạt\nrejected_quantity\nKho cách ly\nrejected_warehouse\nĐơn mua cần nhận\npurchase_order\nGhi nhận || Message\nRejected stock must go to a separate quarantine warehouse"
+    },
+    "actual_summary": "refused=true text=Nhận và kiểm tra hàng mua\nNhu cầu mua\nBegin typing for results.\ndemand\nSố lượng đạt\naccepted_quantity\nSố lượng không đạt\nrejected_quantity\nKho cách ly\nrejected_warehouse\nĐơn mua cần nhận\npurchase_orde",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "artifacts": [
+      "screenshots/mc02-receive-wrong-filled.png",
+      "screenshots/mc02-receive-wrong-after.png",
+      "native-after-mc03.json"
+    ]
+  },
+  {
+    "case_id": "MC03",
+    "acceptance_ids": [
+      "T22",
+      "T41",
+      "T42"
+    ],
+    "status": "BLOCKED",
+    "actor": "inv-keeper-8c1856f3@example.invalid",
+    "inputs": {
+      "work_order": "h772ad5fk7",
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "accepted_quantity": 3,
+      "rejected_quantity": 1,
+      "rejected_warehouse": "Inv 8c1856f3 Reject - SAC",
+      "reason": "MUSE-QA MC03 nhan 3 tot 1 loi vao kho cach ly",
+      "double_click": "one ordinary double-click on submit"
+    },
+    "expected": "Một PR Submitted duy nhất, đạt 3 / lỗi 1; Stores 4, Van 0, Reject 2; usable 4, shortage 1, demand Partially fulfilled; PO có thể received đủ 4 nhưng demand chưa Fulfilled; không double PR/hold.",
+    "actual": {
+      "blocked_reason": "Keeper bị server từ chối nhận hàng với lỗi \"User don't have permissions to select/read this account.\" — không phải lỗi nghiệp vụ (kho/số lượng) mà là thiếu quyền đọc Account. Nguyên nhân đã xác minh: ERPNext get_party_account (erpnext/accounts/party.py, account_perm_check) kiểm tra quyền Account trên tài khoản phải trả của nhà cung cấp \"Creditors - SAC\" khi make_purchase_receipt chạy, trước khi code SHD đặt ignore_permissions. Keeper chỉ có role [AIS Warehouse Keeper, Stock User] nên select=False/read=False (xác minh native, file native-permission-check-mc03.txt); manager và purchaser có Accounts User nên select/read=True. Code receive_purchase không đổi từ 30/11 (commit 71ace0d) mà keeper ở run cũ đã nhận thành công (MAT-PRE-2026-00004), nên đây là thiếu grant ở fixture mới, không phải regression của code.",
+      "server_message": "User don't have permissions to select/read this account.",
+      "form_filled_correctly": "demand jk1u0g9u5k, accepted 3, rejected 1, rejected_warehouse Inv 8c1856f3 Reject - SAC, PO PUR-ORD-2026-00005 (xem mc03-receive-filled.png)",
+      "post_refusal_native": {
+        "purchase_receipts": 0,
+        "bins": {
+          "Stores": 1,
+          "Van": 0,
+          "Reject": 1
+        },
+        "demand_status": "Ordered",
+        "demand_revision": 5
+      },
+      "fix_direction": "Codex cấp cho keeper quyền select/read Account (ví dụ thêm role Accounts User cho inv-keeper-8c1856f3@example.invalid, hoặc grant đọc trên Creditors - SAC), hoặc sửa receive_purchase để chạy make_purchase_receipt với ignore_permissions. Không tự sửa role/grant."
+    },
+    "actual_summary": "BLOCKED: keeper lacks Account select/read on Creditors - SAC; server refuses receive with permission error; no PR created; bins unchanged 1/0/1; demand Ordered rev 5",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "artifacts": [
+      "screenshots/mc03-receive-filled.png",
+      "screenshots/mc03-receive-after.png",
+      "native-permission-check-mc03.txt",
+      "native-after-mc03-refused.json"
+    ]
+  },
+  {
+    "case_id": "MC04",
+    "acceptance_ids": [
+      "T21",
+      "T24"
+    ],
+    "status": "PASS",
+    "actor": "inv-purchaser-8c1856f3@example.invalid",
+    "inputs": {
+      "work_order": "h772ad5fk7",
+      "demand": "jk1u0g9u5k",
+      "new_eta": "2026-12-08",
+      "reason": "MUSE-QA MC04 cap nhat ETA len 2026-12-08",
+      "expected_revision_before": 5,
+      "stale_eta": "2026-12-09",
+      "stale_revision": 5
+    },
+    "expected": "Hiện ETA/actor/reason đúng; stale bị từ chối, không ghi đè ETA mới. Không nhầm ETA là usable supply. Không dùng thời điểm/modified cũ làm phiên bản mới.",
+    "actual": {
+      "revision_before": 5,
+      "revision_after": 6,
+      "eta_before": "2026-12-07",
+      "eta_after": "2026-12-08",
+      "eta_actor": "inv-purchaser-8c1856f3@example.invalid",
+      "eta_reason": "MUSE-QA MC04 cap nhat ETA len 2026-12-08",
+      "previous_eta_in_details": "2026-12-07",
+      "activity_log": "You changed the value of Revision from 5 to 6, Details from {...} to {...}, Eta from 2026-12-07 to 2026-12-08",
+      "stale_revision_rejected": true,
+      "stale_server_message": "STALE_VERSION: resource changed",
+      "eta_still_2026_12_08_after_stale": true,
+      "final_revision": 6,
+      "native_after_mc04": {
+        "status": "Ordered",
+        "revision": 6,
+        "eta": "2026-12-08",
+        "bins": {
+          "Stores": 1,
+          "Van": 0,
+          "Reject": 1
+        }
+      }
+    },
+    "actual_summary": "rev 5->6 eta 2026-12-07->2026-12-08 actor+reason recorded; stale rev 5 refused STALE_VERSION; eta still 2026-12-08 (native confirmed)",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "demand": "jk1u0g9u5k"
+    },
+    "artifacts": [
+      "screenshots/mc04-eta-filled.png",
+      "screenshots/mc04-eta-after.png",
+      "screenshots/mc04-demand-after.png",
+      "screenshots/mc04-stale-after.png",
+      "native-after-mc04.json"
+    ]
+  },
+  {
+    "case_id": "MC05",
+    "acceptance_ids": [
+      "T24",
+      "T43"
+    ],
+    "status": "BLOCKED",
+    "actor": "inv-purchaser-8c1856f3@example.invalid -> inv-manager-8c1856f3@example.invalid",
+    "inputs": {
+      "work_order": "h772ad5fk7",
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "short_quantity": 1
+    },
+    "expected": "Purchasing không có action đóng thiếu (chỉ kết luận UI nếu chưa có server negative); manager đóng đúng 1 khi không còn open supply, state Closed short, closure actor/reason/qty trong audit; usable vẫn 4 (không giả 5), không tăng tồn; không tạo đơn mua bù trên demand đã Closed short.",
+    "actual": {
+      "purchasing_has_close_action": false,
+      "purchasing_commands": [
+        {
+          "value": "allocate_demand_supply",
+          "label": "Phân bổ nguồn cho nhu cầu"
+        },
+        {
+          "value": "create_demand",
+          "label": "Ghi nhu cầu vật tư"
+        },
+        {
+          "value": "prepare_purchase_order",
+          "label": "Chuẩn bị đơn mua"
+        },
+        {
+          "value": "prepare_supplementary_purchase",
+          "label": "Chuẩn bị mua bù"
+        },
+        {
+          "value": "requisition",
+          "label": "Chuẩn bị đề nghị mua"
+        },
+        {
+          "value": "update_demand_eta",
+          "label": "Cập nhật ETA cung ứng"
+        }
+      ],
+      "manager_close_short": "BLOCKED — dependency: MC03 receipt failed (keeper lacks Account select/read on Creditors - SAC), PO PUR-ORD-2026-00005 still Submitted/unreceived, so open supply remains (4). Manager close-short requires no open supply; Codex already observed the guard refusing close-short while PO is open (\"Resolve or close pending purchase supply before closing demand short\")."
+    },
+    "actual_summary": "purchasing_no_close_action=true; manager_close BLOCKED (PO still open, MC03 receipt failed)",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "artifacts": [
+      "screenshots/mc05-purchasing-commands.png",
+      "native-after-mc03-refused.json"
+    ]
+  },
+  {
+    "case_id": "MC06",
+    "acceptance_ids": [
+      "T23"
+    ],
+    "status": "BLOCKED",
+    "actor": "inv-keeper-8c1856f3@example.invalid / inv-manager-8c1856f3@example.invalid / inv-purchaser-8c1856f3@example.invalid",
+    "inputs": {
+      "note": "independent alternative branch on a NEW 5/1/4 demand — do NOT reuse MC05 Closed-short demand",
+      "work_order_reference": "h772ad5fk7",
+      "original_demand": "jk1u0g9u5k"
+    },
+    "expected": "Trả 1 lỗi không trừ usable 2 lần; mua bù đúng 1; sau khi nhận hàng tốt shortage 0 / usable 5; một nguồn phân bổ cho mỗi lượng cung ứng; giữ link demand/MR/PO/PR/return/supplement.",
+    "actual": {
+      "blocked_reason_1": "No new 5/1/4 fixture: Codex must prepare a fresh input (same pattern as G05) — not created ad-hoc on WO h772ad5fk7 (would pollute the current fixture that MC03/MC05 still need after the grant fix) and the prep script was not re-run (it rotates shared test-account passwords and would disrupt this QA session).",
+      "blocked_reason_2": "Even with a fixture, the keeper receive steps (3 good + 1 bad, and the final 1 good) would hit the same Account-permission refusal as MC03: keeper lacks Account select/read on \"Creditors - SAC\" (native-verified, native-permission-check-mc03.txt). The return / close-residual-PO / supplementary / approve steps all depend on a receipt existing, so they are blocked by dependency too.",
+      "browser_steps_run": 0
+    },
+    "actual_summary": "BLOCKED: no new 5/1/4 fixture + keeper receive steps would hit the same Account-permission refusal as MC03",
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "artifacts": [
+      "native-permission-check-mc03.txt"
+    ]
+  }
+]

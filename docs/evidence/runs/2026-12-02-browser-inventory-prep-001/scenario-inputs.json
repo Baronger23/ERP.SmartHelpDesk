@@ -1,0 +1,53 @@
+{
+  "site": "shd-test.final.localhost",
+  "key": "d9036602",
+  "prepared_at": "2026-12-01T18:42:41.569337+00:00",
+  "scope": {
+    "company": "SHD Acceptance",
+    "customer": "ACC Customer A",
+    "site": "kq4l440rgb"
+  },
+  "model": "INV-QA-D9036602",
+  "users": {
+    "keeper": "inv-keeper-d9036602@example.invalid",
+    "tech": "inv-tech-d9036602@example.invalid",
+    "manager": "inv-manager-d9036602@example.invalid",
+    "customer": "inv-customer-d9036602@example.invalid"
+  },
+  "roles": {
+    "keeper": [
+      "AIS Warehouse Keeper",
+      "Stock User"
+    ],
+    "tech": [
+      "AIS Field Technician",
+      "Stock User"
+    ],
+    "manager": [
+      "AIS Service Manager",
+      "Stock Manager",
+      "Accounts User"
+    ],
+    "customer": [
+      "AIS Customer Portal"
+    ]
+  },
+  "password_file": "/home/shd/.shd-inventory-d9036602-password",
+  "past": "2026-12-01 21:42:39.609112",
+  "now": "2026-12-02 01:42:39.609112",
+  "future": "2026-12-07 01:42:39.609112",
+  "warehouses": {
+    "Stores": "Inv d9036602 Stores - SAC",
+    "Van": "Inv d9036602 Van - SAC",
+    "Reject": "Inv d9036602 Reject - SAC"
+  },
+  "G01": {
+    "work_order": "kqebck2v9d",
+    "item": "ACC-PART",
+    "opening_entry": "MAT-STE-2026-00030"
+  },
+  "limitations": [
+    "Only prerequisites seeded via API/native. Declare/reserve/transfer/consume/return must run through browser.",
+    "New scoped users and warehouses only; historical cases/users/passwords unchanged."
+  ]
+}

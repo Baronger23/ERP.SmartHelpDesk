@@ -1,0 +1,56 @@
+{
+  "run_id": "2026-12-02-muse-c-remaining-001",
+  "fixture_key": "8c1856f3",
+  "company": "SHD Acceptance",
+  "customer": "ACC Customer A",
+  "site": "h6v13f7n8u",
+  "work_order": "h772ad5fk7",
+  "item": "ACC-PART",
+  "demand": "jk1u0g9u5k",
+  "material_request": "MAT-MR-2026-00006",
+  "purchase_order": "PUR-ORD-2026-00005",
+  "purchase_receipt": null,
+  "hold": "ih16th206j",
+  "supplier": "ACC Supplier",
+  "supplier_payable_account": "Creditors - SAC",
+  "warehouses": {
+    "stores": "Inv 8c1856f3 Stores - SAC",
+    "van": "Inv 8c1856f3 Van - SAC",
+    "reject": "Inv 8c1856f3 Reject - SAC"
+  },
+  "users": {
+    "keeper": "inv-keeper-8c1856f3@example.invalid",
+    "tech": "inv-tech-8c1856f3@example.invalid",
+    "manager": "inv-manager-8c1856f3@example.invalid",
+    "customer": "inv-customer-8c1856f3@example.invalid",
+    "purchaser": "inv-purchaser-8c1856f3@example.invalid"
+  },
+  "cases": {
+    "MC01": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "material_request": "MAT-MR-2026-00006"
+    },
+    "MC02": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "MC03": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "purchase_receipt": null
+    },
+    "MC04": {
+      "demand": "jk1u0g9u5k"
+    },
+    "MC05": {
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005"
+    },
+    "MC06": {
+      "demand": null,
+      "purchase_order": null,
+      "note": "no new fixture created"
+    }
+  }
+}

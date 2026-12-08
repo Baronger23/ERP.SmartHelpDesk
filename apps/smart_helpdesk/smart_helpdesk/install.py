@@ -45,12 +45,26 @@ def sync():
                 (origin_kind='PM_OCCURRENCE' AND pm_occurrence IS NOT NULL AND pm_occurrence<>'' AND COALESCE(incident,'')='' AND COALESCE(request,'')=''))""")
         from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
         create_custom_fields({
-            "Stock Entry": [dict(field("custom_shd_work_order", "Link", "SHD Work Order"), read_only=1)],
+            "Stock Entry": [dict(field("custom_shd_work_order", "Link", "SHD Work Order"), read_only=1),
+                            dict(field("custom_shd_reason", "Small Text"), read_only=1),
+                            dict(field("custom_shd_reservation", "Link", "SHD Reservation"), read_only=1)],
             "Material Request": [dict(field("custom_shd_demand", "Link", "SHD Demand"), read_only=1)],
             "Purchase Order": [dict(field("custom_shd_demand", "Link", "SHD Demand"), read_only=1)],
             "Purchase Receipt": [dict(field("custom_shd_demand", "Link", "SHD Demand"), read_only=1)],
-            "Sales Invoice": [dict(field("custom_shd_work_order", "Link", "SHD Work Order"), read_only=1)],
+            "Stock Reconciliation": [dict(field("custom_shd_work_order", "Link", "SHD Work Order"), read_only=1)],
+            "Sales Invoice": [dict(field("custom_shd_work_order", "Link", "SHD Work Order"), read_only=1),
+                              dict(field("custom_shd_abandoned", "Check"), read_only=1),
+                              dict(field("custom_shd_abandon_reason", "Small Text"), read_only=1),
+                              dict(field("custom_shd_invoice_binding"), read_only=1)],
         })
+        # A keeper prepares a scoped draft; native Stock Manager submit authority
+        # remains separate and the review hook enforces the exact approval.
+        from frappe.permissions import add_permission
+        if not frappe.db.exists("Custom DocPerm", {"parent": "Stock Reconciliation", "role": "AIS Warehouse Keeper", "permlevel": 0}):
+            name = add_permission("Stock Reconciliation", "AIS Warehouse Keeper")
+            permission = frappe.get_doc("Custom DocPerm", name)
+            permission.update({"read": 1, "write": 1, "create": 1, "submit": 0, "cancel": 0, "delete": 0})
+            permission.save(ignore_permissions=True)
         # Client Scripts are no longer created here: the SHD DocTypes are now
         # standard (non-custom) DocTypes, so the doctype_js / doctype_list_js
         # hooks in hooks.py load public/js/operations.js directly. (The old
@@ -73,6 +87,7 @@ def sync_workspace():
         ("M09 · Tri thức kỹ thuật", "SHD Knowledge"), ("M10 · Quản trị & kiểm soát", "SHD Access Grant"),
     ]
     if frappe.db.exists("Workspace", "Smart Helpdesk"):
+        sync_delivery_shortcuts()
         return  # Preserve user layout customizations on upgrades.
     content = [{"id": "shd-header", "type": "header", "data": {"text": "Smart Helpdesk · Vận hành dịch vụ", "col": 12}}]
     content += [{"id": "shd-" + str(index), "type": "shortcut", "data": {"shortcut_name": label, "col": 4}}
@@ -82,3 +97,41 @@ def sync_workspace():
         "content": json.dumps(content, ensure_ascii=False),
         "shortcuts": [{"label": label, "type": "DocType", "link_to": target, "color": "Blue"} for label, target in shortcuts],
         "roles": [{"role": role} for role in ROLES if role != "AIS Customer Portal"]}).insert(ignore_permissions=True)
+    sync_delivery_shortcuts()
+
+
+def sync_delivery_shortcuts():
+    import json
+    workspace = frappe.get_doc("Workspace", "Smart Helpdesk")
+    content = json.loads(workspace.content or "[]")
+    changed = False
+    # Avoid the native SHD Knowledge list route while preserving workspace layout.
+    for row in workspace.shortcuts:
+        if row.type == "Page" and row.link_to == "shd-knowledge":
+            row.link_to = "shd-knowledge-catalog"
+            changed = True
+    existing = {row.link_to for row in workspace.shortcuts if row.type == "Page"}
+    for label, route in (("Vật tư & giữ chỗ", "shd-materials"), ("Nhu cầu & mua hàng", "shd-purchasing"),
+                         ("Đối soát & công nợ", "shd-finance"), ("Catalog tri thức", "shd-knowledge-catalog"),
+                         ("Tổng quan ca", "shd-case")):
+        if route in existing:
+            continue
+        workspace.append("shortcuts", {"label": label, "type": "Page", "link_to": route, "color": "Blue"})
+        content.append({"id": route, "type": "shortcut", "data": {"shortcut_name": label, "col": 3}})
+        changed = True
+    if changed:
+        workspace.content = json.dumps(content, ensure_ascii=False)
+        workspace.save(ignore_permissions=True)
+    # Frappe 16 stores the Desk navigation separately from workspace shortcuts.
+    if frappe.db.exists("Workspace Sidebar", "Smart Helpdesk"):
+        sidebar = frappe.get_doc("Workspace Sidebar", "Smart Helpdesk")
+        sidebar_changed = False
+        if not any(row.link_type == "Page" and row.link_to == "shd-case" for row in sidebar.items):
+            sidebar.append("items", {"type": "Link", "label": "Tổng quan ca", "link_type": "Page", "link_to": "shd-case"})
+            sidebar_changed = True
+        for row in sidebar.items:
+            if row.link_type == "Page" and row.link_to == "shd-knowledge":
+                row.link_to = "shd-knowledge-catalog"
+                sidebar_changed = True
+        if sidebar_changed:
+            sidebar.save(ignore_permissions=True)

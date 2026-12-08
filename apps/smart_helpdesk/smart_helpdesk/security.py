@@ -5,6 +5,21 @@ from frappe.utils import get_datetime, now_datetime
 from smart_helpdesk.schema import AGENT_RECORDS, INTERNAL, KNOWLEDGE_INDEX_RECORDS, SCHEMAS, SENSITIVE
 
 
+KNOWLEDGE_HISTORY_ROLES = {"AIS Knowledge Reviewer", "AIS Service Manager"}
+
+
+def _knowledge_read_allowed(doc, user_roles):
+    """Publication is a read boundary, including native forms and attachments."""
+    if user_roles & KNOWLEDGE_HISTORY_ROLES:
+        return True  # Scope and source-WO checks still apply in permits/query_conditions.
+    if doc.get("status") != "Published" or not doc.get("effective_from") or not doc.get("effective_until"):
+        return False
+    try:
+        return get_datetime(doc.effective_from) <= now_datetime() < get_datetime(doc.effective_until)
+    except (TypeError, ValueError):
+        return False
+
+
 def roles(user=None):
     return set(frappe.get_roles(user or frappe.session.user))
 
@@ -20,7 +35,9 @@ def resource_type(doctype):
         return "Knowledge"
     if doctype in INTERNAL:
         return "Administration" if doctype != "SHD Technician" else "Service"
-    if doctype in ("SHD Reservation", "SHD Material Use", "SHD Demand", "SHD Compatibility"):
+    if doctype in ("SHD Reservation", "SHD Material Use", "SHD Demand", "SHD Compatibility",
+                   "SHD Material Plan Line", "SHD Material Return", "SHD Stock Review",
+                   "SHD Supply Allocation", "SHD Demand Supply"):
         return "Inventory"
     if doctype in ("SHD Charge", "SHD Estimate", "SHD KPI Snapshot"):
         return "Finance"
@@ -38,7 +55,9 @@ def permits(doc, action="read", user=None):
     if not frappe.db.get_value("User", user, "enabled"):
         return False
     user_roles = roles(user)
-    if doc.doctype=="SHD Knowledge" and doc.status=="Draft" and not user_roles & {"AIS Service Manager","AIS Knowledge Reviewer"}:
+    if doc.doctype == "SHD Knowledge" and action == "read" and not _knowledge_read_allowed(doc, user_roles):
+        return False
+    if doc.doctype == "SHD Knowledge" and action != "read" and doc.status == "Draft" and not user_roles & KNOWLEDGE_HISTORY_ROLES:
         if doc.owner!=user and not (not doc.name and frappe.flags.shd_command_type=="register"):
             return False
     if doc.doctype in AGENT_RECORDS:
@@ -85,6 +104,10 @@ def permits(doc, action="read", user=None):
             wo = doc.name if doc.doctype == "SHD Work Order" else doc.get("work_order")
             if wo and frappe.db.get_value("SHD Work Order", wo, "technician") != user:
                 continue
+        if doc.doctype == "SHD Knowledge" and doc.get("lesson_work_order"):
+            source = frappe.get_doc("SHD Work Order", doc.lesson_work_order)
+            if not permits(source, "read", user) or any(source.get(k) != doc.get(k) for k in ("company", "customer", "site")):
+                continue
         return True
     return False
 
@@ -100,7 +123,8 @@ def require(doc, action="read"):
                 checks.append(entry)
 
 
-def has_permission(doc, user=None, permission_type=None, **kwargs):
+def has_permission(doc, user=None, permission_type=None, ptype=None, **kwargs):
+    permission_type = permission_type or ptype
     if permission_type not in (None, "read", "select"):
         return False
     return permits(doc, user=user)
@@ -163,30 +187,51 @@ def query_conditions(doctype, user=None):
             condition += " AND " + table + ".technician=" + frappe.db.escape(user)
         elif meta.has_field("work_order"):
             condition += " AND " + table + ".work_order IN (SELECT name FROM `tabSHD Work Order` WHERE technician=" + frappe.db.escape(user) + ")"
+    if doctype == "SHD Knowledge":
+        if not user_roles & KNOWLEDGE_HISTORY_ROLES:
+            at = frappe.db.escape(str(now_datetime()))
+            condition += " AND " + table + ".status='Published' AND " + table + ".effective_from<=" + at + " AND " + table + ".effective_until>" + at
+        source_condition = query_conditions("SHD Work Order", user)
+        same_scope = " AND ".join("COALESCE(`tabSHD Work Order`." + key + ",'')=COALESCE(" + table + "." + key + ",'')" for key in ("company", "customer", "site"))
+        condition += " AND (COALESCE(" + table + ".lesson_work_order,'')='' OR " + table + ".lesson_work_order IN (SELECT name FROM `tabSHD Work Order` WHERE (" + (source_condition or "1=1") + ") AND " + same_scope + "))"
     return condition + actor_condition
 
 
 def protect_file(doc, method=None):
+    previous = doc.get_doc_before_save()
+    if previous and (previous.attached_to_doctype, previous.attached_to_name) != (doc.attached_to_doctype, doc.attached_to_name):
+        protected = previous.attached_to_doctype in SCHEMAS
+        if not protected and previous.attached_to_doctype in {
+            "Sales Invoice", "Stock Entry", "Payment Entry", "Material Request", "Purchase Order", "Purchase Receipt", "Stock Reconciliation"
+        } and previous.attached_to_name:
+            from smart_helpdesk.native_security import is_service_document
+            parent = frappe.get_doc(previous.attached_to_doctype, previous.attached_to_name)
+            protected = is_service_document(parent)
+        if protected:
+            frappe.throw("Service evidence cannot be detached or reassigned; retain its private source history")
     if doc.attached_to_doctype in SCHEMAS:
         parent = frappe.get_doc(doc.attached_to_doctype, doc.attached_to_name)
         require(parent, "read")
         if not doc.is_private:
             frappe.throw("Service files must be private and attached to an authorized record")
-    from smart_helpdesk.native_permissions import ORIGINS
-    if doc.attached_to_doctype in ORIGINS or doc.attached_to_doctype == "Payment Entry":
-        parent = frappe.get_doc(doc.attached_to_doctype, doc.attached_to_name)
-        service_payment = parent.doctype == "Payment Entry" and any(
-            row.reference_doctype == "Sales Invoice" and frappe.db.get_value("Sales Invoice", row.reference_name, "custom_shd_work_order")
-            for row in parent.references)
-        origin_field = ORIGINS[parent.doctype][0] if parent.doctype in ORIGINS else None
-        if service_payment or (origin_field and parent.get(origin_field)):
-            parent.check_permission("read")
-            if not doc.is_private:
-                frappe.throw("Service files must be private")
+    else:
+        from smart_helpdesk.native_security import NATIVE, has_permission as native_permission, is_service_document
+        if doc.attached_to_doctype in NATIVE and doc.attached_to_name:
+            parent = frappe.get_doc(doc.attached_to_doctype, doc.attached_to_name)
+            if is_service_document(parent):
+                if native_permission(parent, permission_type="read") is False or not parent.has_permission("read"):
+                    frappe.throw("Resource unavailable", frappe.PermissionError)
+                if not doc.is_private:
+                    frappe.throw("Files attached to service documents must be private")
 
 
 def guard_write(doc, method=None):
     if doc.doctype not in SCHEMAS:
+        previous = doc.get_doc_before_save()
+        if previous:
+            for field in ("custom_shd_work_order", "custom_shd_demand"):
+                if previous.get(field) and previous.get(field) != doc.get(field):
+                    frappe.throw("Service document origin cannot be removed or changed")
         return
     if not (frappe.flags.shd_command or frappe.flags.shd_install):
         frappe.throw("Use Smart Helpdesk business commands; direct writes bypass workflow", frappe.PermissionError)

@@ -105,7 +105,11 @@ def setup_dataset(now, past, future):
     _ensure("Warehouse", WAREHOUSE, {"doctype": "Warehouse", "warehouse_name": "ACC Stores",
             "company": COMPANY})
     _ensure("Warehouse", QUARANTINE, {"doctype": "Warehouse", "warehouse_name": "ACC Quarantine",
-            "company": COMPANY})
+            "company": COMPANY, "is_rejected_warehouse": 1})
+    if not frappe.db.get_value("Warehouse", QUARANTINE, "is_rejected_warehouse"):
+        # Synthetic fixture only; existing deployed warehouses are never
+        # classified by their names during app install/migration.
+        frappe.db.set_value("Warehouse", QUARANTINE, "is_rejected_warehouse", 1)
     _ensure("Price List", SELLING, {"doctype": "Price List", "price_list_name": SELLING,
             "enabled": 1, "selling": 1, "currency": "VND"})
     year = now.year

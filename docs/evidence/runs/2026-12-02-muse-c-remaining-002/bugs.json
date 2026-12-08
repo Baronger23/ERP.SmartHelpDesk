@@ -1,0 +1,67 @@
+[
+  {
+    "id": "B02",
+    "severity": "high",
+    "title": "Manager cannot run close_purchase_supply: \"Insufficient Permission for Purchase Order\"",
+    "impact": "MC06 cannot proceed past the return leg: the original PO source cannot be closed, so no supplementary purchase can be prepared, approved, or received. Demand grqlamov4k stays Partially fulfilled (usable 4, shortage 1) with bins 4/0/1.",
+    "root_cause": "The close_purchase_supply dialog embeds a Purchase Order link field. The manager persona (inv-manager-51faa76d; roles Accounts User, AIS Service Manager, Stock Manager) has NO role granting read on the Purchase Order doctype (tabDocPerm grants read only to Purchase Manager / Purchase User / Stock User), so opening the dialog raises \"Insufficient Permission for Purchase Order\", the PO field stays empty, and the error modal covers the form so Ghi nhận cannot be clicked. Keeper (Stock User) and purchaser (Purchase Manager) can read POs. Same family as B01 (keeper missing Account read): a fixture role-grant gap for the assigned persona, not a code regression in the command itself.",
+    "repro_steps": [
+      "1. Login as manager inv-manager-51faa76d@example.invalid.",
+      "2. Open demand grqlamov4k, Thao tác nghiệp vụ -> close_purchase_supply (\"Kết thúc phần đơn mua còn mở\").",
+      "3. Dialog shows \"Permission Error — Insufficient Permission for Purchase Order\"; the Purchase Order field stays empty; the error modal covers Ghi nhận so submit cannot be clicked.",
+      "See steps.json MC06/18-close-source-blocked-bug and screenshots/mc06-close-source-filled.png."
+    ],
+    "expected": "Manager (assigned to run close_purchase_supply) can read Purchase Order so the dialog shows the PO and the command can be submitted.",
+    "actual": {
+      "blocked_by_bug": {
+        "id": "B02",
+        "severity": "high",
+        "title": "Manager cannot run close_purchase_supply: \"Insufficient Permission for Purchase Order\"",
+        "root_cause": "The close_purchase_supply dialog embeds a Purchase Order link field. The manager persona (inv-manager-51faa76d; roles Accounts User, AIS Service Manager, Stock Manager) has NO role granting read on the Purchase Order doctype (tabDocPerm grants read only to Purchase Manager / Purchase User / Stock User), so opening the dialog raises \"Insufficient Permission for Purchase Order\", the PO field stays empty, and the error modal covers the form so Ghi nhận cannot be clicked. Keeper (Stock User) and purchaser (Purchase Manager) can read POs. Same family as B01 (keeper missing Account read): a fixture role-grant gap for the assigned persona, not a code regression in the command itself.",
+        "evidence": [
+          "screenshots/mc06-close-source-filled.png (Permission Error modal + empty PO field + filled reason)",
+          "native-po-permission-prep007.json (tabDocPerm + has_permission per persona)",
+          "dumps/mc06-po-page-manager.json (manager: \"Not permitted — No permission for Page\")",
+          "dumps/mc06-po-page-keeper.json (keeper opens the PO normally)",
+          "steps.json MC06/18-close-source-blocked-bug (3 failed close attempts)",
+          "native-after-mc06-supp-attempt1/2-prep007.json (state unchanged after each attempt)"
+        ],
+        "impact": "MC06 cannot proceed past the return leg: the original PO source cannot be closed, so no supplementary purchase can be prepared, approved, or received. Demand grqlamov4k stays Partially fulfilled (usable 4, shortage 1) with bins 4/0/1.",
+        "fix_direction": "Codex: either grant the manager persona a Purchase Order read role in the fixture (e.g. Purchase User, read-only), or make the close_purchase_supply dialog/command not require PO read to render and submit (pre-fill the PO id without a permission-checked link fetch, or run the doc fetch with ignore_permissions after the same guards used for the B01 adapter fix). Do NOT grant by hand in this run; no permissions were changed.",
+        "legs_completed_before_block": "receive 3+1 (PR MAT-PRE-2026-00006, PASS) and return 1 defective (PR MAT-PRE-2026-00007, PASS) are done and verified native; only close-source + supplementary + receive-supp are blocked."
+      },
+      "case_actual": {
+        "blocked_reason": "Supplementary PO id not determined after approval (approve_supp_done=false); cannot receive the supplementary good. Earlier legs: receive=PASS, return=PASS, close_source=false, prepare_supp=false.",
+        "original_purchase_receipt": "MAT-PRE-2026-00006",
+        "return_purchase_receipt": "MAT-PRE-2026-00007",
+        "supplementary_supply": null
+      }
+    },
+    "evidence": [
+      "screenshots/mc06-close-source-filled.png (Permission Error modal + empty PO field + filled reason)",
+      "native-po-permission-prep007.json (tabDocPerm + has_permission per persona)",
+      "dumps/mc06-po-page-manager.json (manager: \"Not permitted — No permission for Page\")",
+      "dumps/mc06-po-page-keeper.json (keeper opens the PO normally)",
+      "steps.json MC06/18-close-source-blocked-bug (3 failed close attempts)",
+      "native-after-mc06-supp-attempt1/2-prep007.json (state unchanged after each attempt)"
+    ],
+    "fix_direction": "Codex: either grant the manager persona a Purchase Order read role in the fixture (e.g. Purchase User, read-only), or make the close_purchase_supply dialog/command not require PO read to render and submit (pre-fill the PO id without a permission-checked link fetch, or run the doc fetch with ignore_permissions after the same guards used for the B01 adapter fix). Do NOT grant by hand in this run; no permissions were changed.",
+    "document_ids": {
+      "work_order": "grpigjgt1f",
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "purchase_receipt": "MAT-PRE-2026-00006",
+      "return_receipt": "MAT-PRE-2026-00007",
+      "supplementary_supply": null
+    },
+    "screenshots": [
+      "screenshots/mc06-close-source-filled.png",
+      "screenshots/mc06-po-page-manager.png"
+    ],
+    "artifacts": [
+      "native-po-permission-prep007.json",
+      "native-after-mc06-supp-attempt1-prep007.json",
+      "native-after-mc06-supp-attempt2-prep007.json"
+    ]
+  }
+]

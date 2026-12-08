@@ -6,6 +6,12 @@ Phiên bản đề xuất `0.1` · 24/11/2026 · Đối chiếu mã nguồn tạ
 
 Cập nhật triển khai ngày 30/11/2026 trong [bàn giao người 1](owner_tasks_delivery.md). IC-01 đã có API với các trường bổ sung tương thích `estimates[]`, `can_decide` và `can_accept`; các interface còn lại giữ trạng thái ghi ở phần tương ứng cho tới PR của người phụ trách.
 
+Điểm vào hiện hành: [docs home](../README.md). Các lựa chọn cho phần C đã được
+agent chọn theo ủy quyền người dùng trong [sổ quyết định C](../decisions/c01-c06.md),
+gồm D01/D02/D03/D06 và readiness v2. Đây là baseline triển khai C, chưa là
+tuyên bố team đã review/merge. Giữ interface v1 cho caller cũ; interface mới chỉ
+được coi đã chạy khi [tracker](../delivery/README.md) có bằng chứng tương ứng.
+
 ## 1. Phạm vi áp dụng
 
 Tài liệu này chốt điểm giao giữa các task trong [bảng phân công](phan_cong_3_nguoi_hoan_thien_du_an.md). Người 1 là **Bạn**, người 2 là **Thành viên 2**, người 3 là **Thành viên 3**. Mỗi người có thể xây giao diện và test bằng dữ liệu mẫu trước khi đầu cung cấp API hoàn thành.
@@ -163,6 +169,17 @@ Endpoint `POST smart_helpdesk.supply_queries.get_material_readiness`. Input gồ
 
 Write dùng `declare_materials`, `reserve`, `transfer_reserved`, `consume`, `release_reservation`. Ví dụ `required=2`, `actual=3`, `held=2`, `available=1`, WO đang giữ hợp lệ 1 thì thiếu 1. Test thêm hold hết hạn còn held, kho ngoài scope, chuyển reservation sang xe, hai người tranh tồn và consume cạnh tranh với release.
 
+IC-02 bổ sung tương thích: `POST smart_helpdesk.supply_queries.get_material_readiness_v2`
+giữ input v1 nhưng trả `contract_version=2.0`. Mỗi item có `plan_line` SourceRef
+nullable cho lịch sử, `item`, `uom`, các decimal string `planned_qty`,
+`consumed_qty`, `remaining_required_qty`, `usable_reserved_qty`, `shortage_qty`
+và `reservations` (source, warehouse, status, remaining_qty, expires_at).
+`data.locations` tách riêng actual/held/available theo item/kho; không cộng lượng
+kế hoạch lặp qua các kho nhận custody. `ready` tính theo lượng còn cần cho các
+lượt tiếp theo; WO đã Technically complete/Customer accepted/terminal không còn
+nhu cầu tiêu hao. Hold quá hạn và kho cách ly/đang chờ kiểm kê không usable.
+V1 giữ nguyên semantics cũ để consumer chuyển phiên bản có chủ đích.
+
 ### IC-03 — M06 cấp cung ứng và ETA cho M02/M03
 
 **Đề xuất** · Cung cấp Thành viên 3 · Dùng Thành viên 2, task C03/B02/B07.
@@ -187,7 +204,14 @@ Endpoint `POST smart_helpdesk.finance_queries.get_work_order_finance`. Input `wo
 
 Native SourceRef phải kiểm cả quyền native và quan hệ SHD/scope. Payment Sources chỉ trả allocation liên quan invoice này. Giữ riêng từng invoice, không cộng khác currency. Snapshot KPI tiếp tục tính theo reporting.py; B06 hiển thị kết quả snapshot, dùng read mới để drill-down và đối chiếu.
 
-Write dùng `propose_estimate`, `reconcile_charge`, `prepare_invoice`, `cancel_service_invoice` hiện có. Submit invoice và Payment Entry theo entry point native đã được A02/C04 nghiệm thu quyền. Luồng bỏ draft cần C04 chốt cách giải phóng charge trước khi công bố UI xóa/hủy draft. Test draft không ghi revenue, submit có revenue, trả một phần còn công nợ, cancel điều chỉnh snapshot mới và invoice giữ update_stock=0.
+Write dùng `propose_estimate`, `reconcile_charge`, `prepare_invoice`, `cancel_service_invoice` và `abandon_draft_invoice` theo plan C. Invoice DTO thêm `abandoned` boolean; bỏ draft giữ record/audit và reopen đúng charge, không xóa lịch sử. Submit invoice/Payment Entry dùng native permission cùng SHD scope guard. Mức kiểm chứng quyền xem tracker/evidence, không suy tất cả native roles đã được audit. Các DTO C có [schema thực thi](contracts/c-delivery.schema.json).
+
+C-D15/R05: `cancel_service_invoice(invoice, reason)` giữ signature và role/scope;
+trả validation `PAYMENT_DEPENDENCY` trước native cancel nếu PE/JE chưa Cancelled
+còn reference invoice, gồm draft/submitted, bất kể native auto-unlink setting.
+Caller giữ nguyên trạng thái và giải thích cần xử lý dependency theo workflow
+có thẩm quyền; không tự xóa/unlink payment để retry. Không dependency thì native
+reversal/reopen charge và idempotency giữ nguyên. Xem [quyết định](../decisions/c01-c06.md).
 
 ### IC-05 — M09 cấp bằng chứng cho AI-1
 
@@ -305,6 +329,33 @@ Mỗi PR ghi contract ID, version, người cung cấp/tiêu thụ, schema/fixtu
 
 ## Phụ lục — Danh mục command hiện có tại d175103
 
+Cập nhật C03/C05 ngày03/12/2026, C-D18: IC-03/get_supply_status giữ payload và
+contract_version1.0, sửa accepted_qty/rejected_qty (ròng) để rejected-only return
+của PR Submitted cộng qty âm vào rejected net theo is_return và cờ dòng
+return_qty_from_rejected_warehouse. Normal receipt/accepted hoặc mixed return
+giữ phép cộng qty/rejected_qty hiện hành. Không đổi permission/Decimal/UOM/
+allocation/shortage; không rewrite PR, ledger hoặc details lịch sử. Cùng ví dụ
+3tốt+1lỗi, trả1lỗi, nhận bù1tốt phải trả accepted4/rejected0/usable5/shortage0.
+
+Cập nhật C03/C05 ngày03/12/2026, C-D17: `close_purchase_supply(demand,
+expected_revision,purchase_order,reason)` là quyền AIS Service Manager trong scope
+SHD. Không yêu cầu native PO read/write và không cấp role mua hàng thêm. Command
+khóa demand/PO, kiểm revision/state/reason, WO Service read, Inventory operate
+tại kho và exact demand/company/item/warehouse của PO một dòng Submitted còn mở,
+rồi gọi native updater dưới actor manager. Audit domain/command và native update
+chung transaction. UI control PO là Data prefill từ source SHD đã đọc, server
+không tin ID client; các native PO list/form/export/submit và Link khác giữ quyền.
+
+Cập nhật C03/C05 ngày02/12/2026, C-D16: `receive_purchase` (gồm PO bổ sung)
+và `return_rejected_purchase` cho phép keeper có scope Service/Inventory nhận/trả
+chứng từ mua đã duyệt mà không cần Account select/read hoặc Accounts User.
+Signature/payload và transaction/idempotency giữ nguyên. Adapter chỉ posting
+native sau guard exact source/company/item/warehouse/status/quantity/quarantine;
+native owner/modified_by là tác nhân hệ thống, SHD Command/Event giữ business actor.
+Scope và domain event không chạy trong context hệ thống; khôi phục request trong
+finally. PO/PR lệch item/kho/company bị từ chối trước posting. Không mở native
+Account API hay quyền đọc Finance cho kho; browser acceptance vẫn phải đúng persona.
+
 Danh mục dưới đây được trích từ hàm có decorator command trong mã nguồn để đối chiếu tên và tham số. Tất cả được cộng quyền AIS Service Manager theo decorator hiện tại; role và scope vẫn phải cùng hợp lệ. Đây là signature runtime, các kiểu nhập/đầu ra đặc thù tham chiếu mã nghiệp vụ và các contract ở trên. Catalog HTTP chỉ trả subset phù hợp vai trò đăng nhập.
 
 | Signature | Role khai báo, cộng Service Manager | Module |
@@ -349,3 +400,26 @@ Danh mục dưới đây được trích từ hàm có decorator command trong m
 | `prepare_invoice(work_order_id, selling_price_list=None)` | AIS Billing Accountant | `commercial.py` |
 | `cancel_service_invoice(invoice, reason)` | AIS Service Manager | `commercial.py` |
 | `snapshot_kpis(company, period_start, period_end, customer=None, site=None, as_of=None, supersedes=None, auto_revision=False)` | AIS Billing Accountant | `reporting.py` |
+
+### C06/C05 publication và route Catalog — C-D19, 03/12/2026
+
+Read Knowledge native list/form/private-file áp cùng điều kiện Published và
+effective_from <= site now < effective_until như catalog hiện hành. Thiếu ngày
+không cấp read. AIS Knowledge Reviewer/AIS Service Manager giữ history read
+theo grant/scope và quyền WO nguồn, Administrator giữ semantics hệ thống. Không
+thay operate của command, payload/contract_version hay grant người dùng.
+Page catalog mới `shd-knowledge-catalog`, cùng role Page cũ; native DocType URL
+`shd-knowledge` vẫn dùng list/form được guard. Targeted reload hai Page và sync
+Smart Helpdesk Workspace shortcut/Workspace Sidebar item, không migrate site.
+T38 nhánh hai bug đã có unit/native/browser evidence ở tracker; không suy toàn
+bộ MC17/MC18, export hoặc persona Guest/customer đã nghiệm thu.
+
+### UX01 tổng quan ca — C-D20, 04/12/2026
+
+UI Page `shd-case?work_order_id=<WO>` dùng native frappe.client.get/get_list theo
+permission hiện hành; không có API version/payload mới hay grant mới. Visits,
+reservations, demands lọc đúng work_order, tối đa20 dòng mới cập nhật mỗi nhóm
+và đường mở list khi còn. Số remaining trên hold là dữ liệu nguồn, không phải
+tồn khả dụng; không tính số tiền/shortage từ bảng này. URL/native Form nguồn giữ
+nguyên. Rollout chỉ reload Page shd_case, sync shortcut/sidebar và clear-cache;
+không migrate site hoặc ghi giao dịch. Browser matrix rộng còn ở acceptance.

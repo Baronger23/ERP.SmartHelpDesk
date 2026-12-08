@@ -1,0 +1,22 @@
+{
+  "observed_at": "2026-12-01T17:53:43.860Z",
+  "browser": [
+    {
+      "id": "viewport",
+      "description": "Controls an explicit browser viewport override for responsive or device-size testing. Use it when a task calls for specific dimensions or breakpoint validation; otherwise leave it unset so the browser uses its normal viewport. Reset temporary overrides before finishing unless the user asked to keep them."
+    },
+    {
+      "id": "management",
+      "description": "Organize windows, tabs, tab groups, and bookmarks. Use only for user-requested browser organization."
+    }
+  ],
+  "tab": [
+    {
+      "id": "pageAssets",
+      "description": "List assets already observed in the current page state and bundle selected assets into a temporary local artifact."
+    }
+  ],
+  "supported_playwright_surface": "domSnapshot/evaluate(read-only)/locators/waitForEvent(download,filechooser); no route/fetch/abort/CDP network interception",
+  "status": "NOT RUN",
+  "reason": "Cannot simulate response loss after server commit through the documented browser APIs. No browser write attempted for R04."
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "B01",
+    "severity": "high",
+    "title": "Keeper bị từ chối nhận hàng vì thiếu quyền đọc Account của nhà cung cấp",
+    "impact": "Chuỗi C03 bị chặn hoàn toàn ở bước nhận hàng: keeper không thể nhận 3 tốt + 1 lỗi, nên không có phiếu nhận, không có hàng lỗi ở kho cách ly, manager không thể đóng thiếu (PO vẫn mở), và nhánh thay thế MC06 cũng không chạy được. Mọi bước sau nhận hàng đều phụ thuộc phiếu nhận.",
+    "repro_steps": [
+      "1. Đăng nhập bằng tài khoản keeper inv-keeper-8c1856f3@example.invalid (role AIS Warehouse Keeper + Stock User).",
+      "2. Mở demand jk1u0g9u5k (Ordered, revision 5) -> Thao tác nghiệp vụ -> Nhận hàng mua (receive_purchase).",
+      "3. Điền: demand jk1u0g9u5k, PO PUR-ORD-2026-00005, số lượng đạt 3, số lượng lỗi 1, kho lỗi \"Inv 8c1856f3 Reject - SAC\".",
+      "4. Bấm Ghi nhận.",
+      "5. Quan sát thông báo lỗi của server."
+    ],
+    "expected": "Tạo đúng một Purchase Receipt Submitted: đạt 3 / lỗi 1; Stores 4, Van 0, Reject 2; usable 4, shortage 1, demand Partially fulfilled.",
+    "actual": "Server từ chối: \"Message — User don't have permissions to select/read this account.\" Không tạo phiếu nhận; bins giữ nguyên Stores 1 / Van 0 / Reject 1; demand vẫn Ordered revision 5 (xác minh native native-after-mc03-refused.json).",
+    "root_cause_evidence": "ERPNext get_party_account (erpnext/accounts/party.py, account_perm_check) kiểm tra quyền Account trên tài khoản phải trả của nhà cung cấp \"Creditors - SAC\" khi make_purchase_receipt chạy, trước khi code SHD đặt ignore_permissions. Kiểm tra native (native-permission-check-mc03.txt): keeper select=False/read=False; manager và purchaser (có role Accounts User) select/read=True. Code receive_purchase không đổi từ 30/11 (commit 71ace0d) mà keeper ở run 30/11 đã nhận thành công (MAT-PRE-2026-00004), nên đây là thiếu grant ở fixture mới, không phải regression của code.",
+    "fix_direction": "Codex quyết định: cấp cho keeper quyền select/read Account (ví dụ thêm role Accounts User cho inv-keeper-8c1856f3@example.invalid, hoặc grant đọc trên Creditors - SAC), hoặc sửa receive_purchase để chạy make_purchase_receipt với ignore_permissions. Không tự sửa role/grant.",
+    "cases_affected": [
+      "MC03",
+      "MC05 (phần manager đóng thiếu)",
+      "MC06"
+    ],
+    "document_ids": {
+      "work_order": "h772ad5fk7",
+      "demand": "jk1u0g9u5k",
+      "purchase_order": "PUR-ORD-2026-00005",
+      "material_request": "MAT-MR-2026-00006"
+    },
+    "screenshots": [
+      "screenshots/mc03-receive-filled.png",
+      "screenshots/mc03-receive-after.png"
+    ],
+    "artifacts": [
+      "native-permission-check-mc03.txt",
+      "native-after-mc03-refused.json"
+    ]
+  }
+]

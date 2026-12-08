@@ -37,7 +37,7 @@ def register(record_type, values):
     if frappe.session.user != "Administrator" and not (roles() & (MASTER_ROLES[record_type] | {"AIS Service Manager"})):
         frappe.throw("Master data requires designated authority", frappe.PermissionError)
     values = data(values)
-    allowed = {f["fieldname"] for f in SCHEMAS[record_type]} | {"company", "customer", "site"}
+    allowed = ({f["fieldname"] for f in SCHEMAS[record_type]} | {"company", "customer", "site"}) - {"version_key"}
     if not isinstance(values, dict) or set(values) - allowed:
         frappe.throw("Unknown or protected master fields")
     if record_type not in ("SHD Access Grant", "SHD Technician") and not values.get("customer"):
@@ -45,7 +45,7 @@ def register(record_type, values):
     if record_type in ("SHD Equipment", "SHD Agreement", "SHD Contact Authority", "SHD PM Plan") and not values.get("site"):
         frappe.throw("This operational master requires a specific customer site")
     if values.get("site"):
-        site = read("SHD Site", values["site"], "operate")
+        site = read("SHD Site", values["site"], "read" if record_type == "SHD Knowledge" else "operate")
         if (site.company, site.customer) != (values.get("company"), values.get("customer")):
             frappe.throw("Site does not belong to customer/company")
     if values.get("equipment"):
@@ -69,6 +69,22 @@ def register(record_type, values):
         frappe.throw("Invalid availability window")
     if record_type == "SHD Knowledge" and get_datetime(values["effective_until"]) <= get_datetime(values["effective_from"]):
         frappe.throw("Invalid knowledge effective dates")
+    if record_type == "SHD Knowledge":
+        for key in ("model", "document_version", "source_reference"):
+            if not isinstance(values.get(key), str) or not values[key].strip():
+                frappe.throw("Knowledge model, document version and source reference required")
+            values[key] = values[key].strip()
+        for key in ("customer", "site"):
+            values[key] = values.get(key) or None
+        from smart_helpdesk.knowledge import validate_lesson
+        validate_lesson(values)
+        from smart_helpdesk.core import digest
+        from smart_helpdesk.security import require
+        require(frappe._dict(doctype="SHD Knowledge", **values), "operate")
+        identity = {k: values.get(k) for k in ("company", "customer", "site", "model", "document_version", "source_reference")}
+        if frappe.db.exists("SHD Knowledge", identity):
+            frappe.throw("Knowledge source/version already exists; create a new document version")
+        values["version_key"] = digest(identity)
     status = "Draft" if record_type in ("SHD Agreement", "SHD PM Plan", "SHD Knowledge") else "Active"
     return result(create(record_type, values, status))
 
@@ -84,6 +100,10 @@ def activate(record_type, name):
         frappe.throw("Published versions are immutable; create a new version")
     values = {"status": "Published" if record_type == "SHD Knowledge" else "Active"}
     if record_type == "SHD Knowledge":
+        if frappe.session.user != "Administrator" and doc.owner == frappe.session.user:
+            frappe.throw("Knowledge authors cannot publish their own material", frappe.PermissionError)
+        from smart_helpdesk.knowledge import validate_lesson
+        validate_lesson(doc)
         values["reviewed_by"] = frappe.session.user
     change(doc, "Published", values)
     return result(doc)
@@ -245,7 +265,7 @@ def start_visit(work_order_id, occurred_at):
         frappe.throw("A visit is already in progress")
     if wo.estimate:
         from smart_helpdesk.commercial import valid_approval
-        valid_approval(wo)
+        valid_approval(wo, operational=True)
     from smart_helpdesk.inventory import check_material_readiness
     check_material_readiness(wo, now_datetime())
     at = timestamp(occurred_at)
@@ -298,7 +318,7 @@ def restore(work_order_id, criteria, measurements, occurred_at):
         frappe.throw("Restoration cannot precede visit completion")
     if wo.estimate:
         from smart_helpdesk.commercial import valid_approval
-        valid_approval(wo)
+        valid_approval(wo, operational=True)
     change(wo, "WorkOrderRestored", {"restored_at": at, "status": "Technically complete",
         "restoration_evidence": {"criteria": criteria, "measurements": data(measurements)}}, at)
     source = read("SHD Work Source", wo.source)

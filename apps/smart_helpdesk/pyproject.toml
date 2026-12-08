@@ -13,4 +13,4 @@ dependencies = ["boto3>=1.44.15,<2", "jsonschema>=4.23,<5", "pypdf>=5,<7"]
 where = ["."]
 
 [tool.setuptools.package-data]
-smart_helpdesk = ["modules.txt", "patches.txt", "public/**/*", "www/**/*", "agent_contracts/**/*", "smart_helpdesk/doctype/**/*", "smart_helpdesk/workspace/**/*"]
+smart_helpdesk = ["modules.txt", "patches.txt", "public/**/*", "www/**/*", "agent_contracts/**/*", "smart_helpdesk/doctype/**/*", "smart_helpdesk/workspace/**/*", "smart_helpdesk/page/**/*", "tests/*.json"]

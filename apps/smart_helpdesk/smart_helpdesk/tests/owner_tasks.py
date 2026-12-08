@@ -104,7 +104,7 @@ def run():
             "customer": acc.CUSTOMER_A, "site": wo.site, "user": acc.TECH,
             "resource_type": resource, "actions": "read,operate"}}, frappe.generate_hash(length=20))
     frappe.set_user(acc.TECH)
-    checks["technician_approval_gate_without_finance"] = bool(valid_approval(wo)) and not permits(frappe.get_doc("SHD Estimate", wo.estimate))
+    checks["technician_approval_gate_without_finance"] = _technician_approval_gate(wo, valid_approval, permits)
     frappe.set_user("Administrator")
     acc.SITE_A = wo.site
     acc.EQUIPMENT_A = frappe.db.get_value("SHD Equipment", {"equipment_code": "ACC-EQ-001"})
@@ -162,3 +162,12 @@ def run():
     if not report["success"]:
         raise RuntimeError("Owner task regression failed")
     return report
+
+
+def _technician_approval_gate(wo, valid_approval, permits):
+    previous = frappe.flags.shd_command_type
+    frappe.flags.shd_command_type = "start_visit"
+    try:
+        return bool(valid_approval(wo, operational=True)) and not permits(frappe.get_doc("SHD Estimate", wo.estimate))
+    finally:
+        frappe.flags.shd_command_type = previous

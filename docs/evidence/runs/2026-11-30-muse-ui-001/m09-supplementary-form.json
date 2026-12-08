@@ -1,0 +1,160 @@
+{
+  "title": "Nhu cầu và mua hàng",
+  "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+  "controls": [
+    {
+      "fieldname": "work_order_id",
+      "label": "work_order_id",
+      "type": "input:text",
+      "value": "la16dfsl4h",
+      "placeholder": "Gói công việc"
+    },
+    {
+      "fieldname": "command",
+      "label": "Thao tác",
+      "type": "select:select-one",
+      "value": "prepare_supplementary_purchase",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "demand",
+      "label": "Nhu cầu mua",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "expected_revision",
+      "label": "Phiên bản đang xem",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "supplier",
+      "label": "Nhà cung cấp",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "rate",
+      "label": "Đơn giá",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "delivery_date",
+      "label": "Ngày giao dự kiến",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "reason",
+      "label": "Lý do / căn cứ",
+      "type": "textarea:textarea",
+      "value": "",
+      "placeholder": ""
+    }
+  ],
+  "btns": [
+    "Discard",
+    "Save",
+    "Thao tác nghiệp vụ",
+    "Actions",
+    "Tải lại",
+    "la81adrnsa",
+    "PUR-ORD-2026-00002",
+    "MAT-PRE-2026-00003",
+    "MAT-PRE-2026-00002",
+    "MAT-MR-2026-00002",
+    "Mở",
+    "Thao tác",
+    "Tiếp tục",
+    "Ghi nhận"
+  ],
+  "tables": [
+    {
+      "headers": [
+        "Vật tư",
+        "Trạng thái",
+        "Kho",
+        "Cần",
+        "Đã đặt",
+        "Nhận tốt",
+        "Nhận lỗi ròng",
+        "Đáp ứng có căn cứ",
+        "Còn thiếu",
+        "ETA mua",
+        "Chứng từ",
+        "Thao tác"
+      ],
+      "rows": [
+        [
+          "ACC-SPARE",
+          "Partially fulfilled",
+          "Muse 0efc9a4d Stores - SAC",
+          "5.0",
+          "4.0",
+          "2.0",
+          "1.0",
+          "4.0",
+          "1.0",
+          "2026-12-03",
+          "la81adrnsaPUR-ORD-2026-00002MAT-PRE-2026-00003MAT-PRE-2026-00002MAT-MR-2026-00002",
+          "MởThao tác"
+        ]
+      ]
+    }
+  ],
+  "modals": [
+    {
+      "title": "Chuẩn bị mua bù",
+      "text": "Chuẩn bị mua bù\nNhu cầu mua\n\n297ek03ltl\n\nla23qerp63\n\n Advanced Search\n\n3 results found\ndemand\nPhiên bản đang xem\nexpected_revision\nNhà cung cấp\nBegin typing for results.\nsupplier\nĐơn giá\nrate\nNgày giao dự kiến\ndelivery_date\nLý do / căn cứ\nreason\nGhi nhận",
+      "inputs": [
+        {
+          "name": "demand",
+          "type": "text",
+          "value": "",
+          "placeholder": ""
+        },
+        {
+          "name": "expected_revision",
+          "type": "text",
+          "value": "",
+          "placeholder": ""
+        },
+        {
+          "name": "supplier",
+          "type": "text",
+          "value": "",
+          "placeholder": ""
+        },
+        {
+          "name": "rate",
+          "type": "text",
+          "value": "",
+          "placeholder": ""
+        },
+        {
+          "name": "delivery_date",
+          "type": "text",
+          "value": "",
+          "placeholder": ""
+        },
+        {
+          "name": "reason",
+          "type": "textarea",
+          "value": "",
+          "placeholder": ""
+        }
+      ],
+      "buttons": [
+        "Ghi nhận"
+      ]
+    }
+  ],
+  "bodyText": "Smart Helpdesk\nSmart Helpdesk\nSearch\nCtrl+K\nNotification\nHome\nM01 · Khách hàng & hợp đồng\nM02 · Tiếp nhận & SLA\nM03 · Điều phối & tác nghiệp\nM04 · Thiết bị & bảo trì\nM05 · Kho & vật tư\nM06 · Mua hàng\nM07 · Chi phí & hóa đơn\nM08 · Báo cáo & KPI\nM09 · Tri thức kỹ thuật\nM10 · Quản trị & kiểm soát\nNhu cầu & mua hàng\n\np\npurchasing\nacc.purchasing@example.invalid\nThao tác nghiệp vụ\nTải lại\nwork_order_id\n\nQuan sát lúc 2026-11-30T12:14:54.982398+00:00 · Asia/Ho_Chi_Minh\n\nNhu cầu và nguồn mua\nVật tư\tTrạng thái\tKho\tCần\tĐã đặt\tNhận tốt\tNhận lỗi ròng\tĐáp ứng có căn cứ\tCòn thiếu\tETA mua\tChứng từ\tThao tác\nACC-SPARE\tPartially fulfilled\tMuse 0efc9a4d Stores - SAC\t5.0\t4.0\t2.0\t1.0\t4.0\t1.0\t2026-12-03\tla81adrnsaPUR-ORD-2026-00002MAT-PRE-2026-00003MAT-PRE-2026-00002MAT-MR-2026-00002\tMởThao tác\nNovember,\n2026\nSU\nMO\nTU\nWE\nTH\nFR\nSA\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n1\n2\n3\n4\n5\nToday\nChuẩn bị mua bù\nNhu cầu mua\n\n297ek03ltl\n\nla23qerp63\n\n Advanced Search\n\n3 results found\ndemand\nPhiên bản đang xem\nexpected_revision\nNhà cung cấp\nBegin typing for results.\nsupplier\nĐơn giá\nrate\nNgày giao dự kiến\ndelivery_date\nLý do / căn cứ\nreason\nGhi nhận"
+}

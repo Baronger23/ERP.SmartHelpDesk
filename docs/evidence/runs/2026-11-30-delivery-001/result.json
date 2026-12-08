@@ -1,0 +1,175 @@
+{
+  "run_id": "2026-11-30-delivery-001",
+  "started_at": "2026-11-29T19:01:51.157689+00:00",
+  "finished_at": "2026-11-29T19:04:11.775720+00:00",
+  "task_ids": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06"
+  ],
+  "code_ref": {
+    "base_sha": null,
+    "branch": null,
+    "dirty": false,
+    "app_source_sha256": "8381f236e04a0cab27055c7172b9236c86a6f26e0586c879f974df94b957d59a",
+    "app_path": "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk"
+  },
+  "layer": "native",
+  "environment": {
+    "site": "shd-test.delivery.localhost",
+    "port": 8000,
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "database": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+    "python": "3.14.10",
+    "node": "v24.22.3",
+    "app_path": "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/__init__.py"
+  },
+  "commands": [
+    {
+      "command": "/home/shd/frappe-bench/env/bin/python -c import smart_helpdesk; print(smart_helpdesk.__file__)",
+      "exit_code": 0
+    },
+    {
+      "command": "/home/shd/.local/bin/bench drop-site shd-test.delivery.localhost --force --no-backup --db-root-username shd_bench --db-root-password ********",
+      "exit_code": 1
+    },
+    {
+      "command": "/home/shd/.local/bin/bench new-site shd-test.delivery.localhost --db-root-username shd_bench --db-root-password ******** --admin-password admin --install-app erpnext",
+      "exit_code": 0
+    },
+    {
+      "command": "/home/shd/.local/bin/bench --site shd-test.delivery.localhost install-app smart_helpdesk",
+      "exit_code": 0
+    },
+    {
+      "command": "/home/shd/.local/bin/bench --site shd-test.delivery.localhost migrate",
+      "exit_code": 0
+    },
+    {
+      "command": "/home/shd/.local/bin/bench --site shd-test.delivery.localhost set-config allow_tests true",
+      "exit_code": 0
+    },
+    {
+      "command": "/home/shd/.local/bin/bench --site shd-test.delivery.localhost execute smart_helpdesk.tests.fixtures.seed",
+      "exit_code": 0
+    },
+    {
+      "command": "/home/shd/.local/bin/bench --site shd-test.delivery.localhost execute smart_helpdesk.tests.fixtures.prepare_http_token",
+      "exit_code": 0
+    },
+    {
+      "command": "/home/shd/.local/bin/bench --site shd-test.delivery.localhost execute smart_helpdesk.tests.integration.run",
+      "exit_code": 0
+    },
+    {
+      "command": "/home/shd/.local/bin/bench --site shd-test.delivery.localhost execute smart_helpdesk.tests.integration.run_concurrency",
+      "exit_code": 0
+    },
+    {
+      "command": "/home/shd/.local/bin/bench --site shd-test.delivery.localhost execute smart_helpdesk.tests.http_smoke.run",
+      "exit_code": 0
+    },
+    {
+      "command": "/home/shd/.local/bin/bench --site shd-test.delivery.localhost execute smart_helpdesk.tests.acceptance.run",
+      "exit_code": 1
+    },
+    {
+      "command": "/home/shd/.local/bin/bench --site shd-test.delivery.localhost execute smart_helpdesk.tests.ai_context.run",
+      "exit_code": 0
+    },
+    {
+      "command": "/home/shd/.local/bin/bench --site shd-test.delivery.localhost execute smart_helpdesk.tests.supply_queries.run",
+      "exit_code": 0
+    },
+    {
+      "command": "/home/shd/.local/bin/bench --site shd-test.delivery.localhost execute smart_helpdesk.tests.inventory_delivery.run",
+      "exit_code": 1
+    },
+    {
+      "command": "/home/shd/.local/bin/bench --site shd-test.delivery.localhost execute smart_helpdesk.tests.finance_delivery.run",
+      "exit_code": 1
+    },
+    {
+      "command": "/home/shd/.local/bin/bench --site shd-test.delivery.localhost execute smart_helpdesk.tests.review_delivery.run",
+      "exit_code": 1
+    },
+    {
+      "command": "/home/shd/frappe-bench/env/bin/python -m unittest smart_helpdesk.tests.test_calendar -v",
+      "exit_code": 0
+    },
+    {
+      "command": "/home/shd/frappe-bench/env/bin/python -c import frappe,erpnext,json,sys,subprocess,smart_helpdesk;frappe.init(site='shd-test.delivery.localhost',sites_path='.');frappe.connect();print(json.dumps({'frappe':frappe.__version__,'erpnext':erpnext.__version__,'database':frappe.db.sql('SELECT VERSION()')[0][0],'python':sys.version.split()[0],'node':subprocess.check_output(['node','--version'],text=True).strip(),'app_path':smart_helpdesk.__file__}));frappe.destroy()",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "pre_web_fixtures",
+      "status": "PASS",
+      "artifact": "business_validation.json"
+    },
+    {
+      "test_id": "pre_web_http_token",
+      "status": "PASS",
+      "artifact": "business_validation.json"
+    },
+    {
+      "test_id": "live_erpnext_mariadb_integration",
+      "status": "PASS",
+      "artifact": "business_validation.json"
+    },
+    {
+      "test_id": "live_mariadb_concurrency",
+      "status": "PASS",
+      "artifact": "business_validation.json"
+    },
+    {
+      "test_id": "live_authenticated_http",
+      "status": "PASS",
+      "artifact": "business_validation.json"
+    },
+    {
+      "test_id": "smart_helpdesk.tests.acceptance.run",
+      "status": "FAIL",
+      "artifact": "business_validation.json"
+    },
+    {
+      "test_id": "live_ai1_erp_context",
+      "status": "PASS",
+      "artifact": "business_validation.json"
+    },
+    {
+      "test_id": "live_ic02_material_readiness",
+      "status": "PASS",
+      "artifact": "business_validation.json"
+    },
+    {
+      "test_id": "smart_helpdesk.tests.inventory_delivery.run",
+      "status": "FAIL",
+      "artifact": "business_validation.json"
+    },
+    {
+      "test_id": "smart_helpdesk.tests.finance_delivery.run",
+      "status": "FAIL",
+      "artifact": "business_validation.json"
+    },
+    {
+      "test_id": "smart_helpdesk.tests.review_delivery.run",
+      "status": "FAIL",
+      "artifact": "business_validation.json"
+    },
+    {
+      "test_id": "deterministic_sla_calendar",
+      "status": "PASS",
+      "artifact": "business_validation.json"
+    }
+  ],
+  "limitations": [
+    "Synthetic dataset; does not prove browser acceptance, migration/restore or human domain review."
+  ],
+  "overall_status": "FAIL"
+}

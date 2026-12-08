@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-12-01T17:54:32.624308+00:00",
+  "settings": {
+    "unlink_payment_on_cancellation_of_invoice": 1,
+    "delete_linked_ledger_entries": 0
+  },
+  "runtime_source": [
+    {
+      "path": "/home/shd/frappe-bench/apps/erpnext/erpnext/controllers/accounts_controller.py",
+      "line": 2068,
+      "context": "\t\t\tcancel_exchange_gain_loss_journal(self)\n\t\t\tcancel_common_party_journal(self)\n\n\t\t\tif frappe.get_single_value(\"Accounts Settings\", \"unlink_payment_on_cancellation_of_invoice\"):\n\t\t\t\tunlink_ref_doc_from_payment_entries(self)\n\n\t\telif self.doctype in [\"Sales Order\", \"Purchase Order\"]:\n\t\t\tif frappe.get_single_value(\"Accounts Settings\", \"unlink_advance_payment_on_cancelation_of_order\"):\n\t\t\t\tunlink_ref_doc_from_payment_entries(self)\n\n\t\t\tif self.doctype == \"Sales Order\":\n\t\t\t\tself.unlink_ref_doc_from_po()\n\n\tdef unlink_ref_doc_from_po(self):\n\t\tso_items = []\n\t\tfor item in self.items:\n\t\t\tso_items.append(item.name)\n"
+    }
+  ],
+  "interpretation": "Observed native unlink behavior conflicts with R05 expectation. Custom cancel_service_invoice calls doc.cancel without explicit payment-dependency precheck. No settings/code/data changed by this diagnostic."
+}

@@ -105,6 +105,8 @@ def classify_finding(finding, disposition, reason):
 
 @command("AIS Knowledge Reviewer", "AIS Field Technician", "AIS Dispatcher")
 def search_knowledge(company, model, query, customer=None, site=None):
+    if not isinstance(query, str) or len(query) > 200 or not isinstance(model, str) or not model.strip():
+        frappe.throw("Model and a query of at most 200 characters required")
     now = now_datetime()
     matches = []
     # Permission-aware list first; all pages, bounded response. No embeddings or AI calls.

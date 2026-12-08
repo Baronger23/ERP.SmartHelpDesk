@@ -1,0 +1,22 @@
+[
+  {
+    "test_id": "UX01-overview",
+    "status": "PASS",
+    "expected": "Read existing case and related visits/reservations/demands without business writes.",
+    "actual": "Browser manager sees MC06 and learner case; opens source demand; source WO button transfers context; clearing selection removes old content.",
+    "artifacts": [
+      "steps.json",
+      "screens.html"
+    ]
+  },
+  {
+    "test_id": "PRESERVE-COMPLETED",
+    "status": "PASS",
+    "expected": "Business SHA and document counts unchanged.",
+    "actual": "native-after matches native-before; MC06 4 good/0 rejected-net/5 allocated/0 short.",
+    "artifacts": [
+      "native-before.json",
+      "native-after.json"
+    ]
+  }
+]

@@ -1,0 +1,113 @@
+- generic: Smart Helpdesk
+- generic: Smart Helpdesk
+- button:
+- generic "Search":
+  - generic: Search
+  - generic: Ctrl+K
+- generic "Notification":
+  - generic: Notification
+- generic "Home":
+  - link "Home":
+    - /url: /desk/smart-helpdesk
+    - generic: Home
+- generic "M01 · Khách hàng & hợp đồng":
+  - link "M01 · Khách hàng & hợp đồng":
+    - /url: /desk/shd-agreement
+    - generic: M01 · Khách hàng & hợp đồng
+- generic "M02 · Tiếp nhận & SLA":
+  - link "M02 · Tiếp nhận & SLA":
+    - /url: /desk/shd-request
+    - generic: M02 · Tiếp nhận & SLA
+- generic "M03 · Điều phối & tác nghiệp":
+  - link "M03 · Điều phối & tác nghiệp":
+    - /url: /desk/shd-work-order
+    - generic: M03 · Điều phối & tác nghiệp
+- generic "M04 · Thiết bị & bảo trì":
+  - link "M04 · Thiết bị & bảo trì":
+    - /url: /desk/shd-pm-occurrence
+    - generic: M04 · Thiết bị & bảo trì
+- generic "M05 · Kho & vật tư":
+  - link "M05 · Kho & vật tư":
+    - /url: /desk/shd-reservation
+    - generic: M05 · Kho & vật tư
+- generic "M06 · Mua hàng":
+  - link "M06 · Mua hàng":
+    - /url: /desk/shd-demand
+    - generic: M06 · Mua hàng
+- generic "M07 · Chi phí & hóa đơn":
+  - link "M07 · Chi phí & hóa đơn":
+    - /url: /desk/shd-charge
+    - generic: M07 · Chi phí & hóa đơn
+- generic "M08 · Báo cáo & KPI":
+  - link "M08 · Báo cáo & KPI":
+    - /url: /desk/shd-kpi-snapshot
+    - generic: M08 · Báo cáo & KPI
+- generic "M09 · Tri thức kỹ thuật":
+  - link "M09 · Tri thức kỹ thuật":
+    - /url: /desk/shd-knowledge
+    - generic: M09 · Tri thức kỹ thuật
+- generic "M10 · Quản trị & kiểm soát":
+  - link "M10 · Quản trị & kiểm soát":
+    - /url: /desk/shd-access-grant
+    - generic: M10 · Quản trị & kiểm soát
+- generic "Nhu cầu & mua hàng":
+  - link "Nhu cầu & mua hàng":
+    - /url: /desk/shd-purchasing
+    - generic: Nhu cầu & mua hàng
+- paragraph
+- generic "User Menu":
+  - generic "QA inventory purchaser":
+    - generic "QA inventory purchaser": Qi
+  - generic: QA inventory purchaser
+  - generic: inv-purchaser-51faa76d@example.invalid
+- banner
+- text: / * * * * * Type a reply / comment ×
+- list
+- button "Thao tác nghiệp vụ"
+- button "Tải lại":
+  - generic: Tải lại
+- combobox "Gói công việc" [active]: grpigjgt1f 
+- generic: work_order_id
+- paragraph: Quan sát lúc 2026-12-03T11:52:12.825503+00:00 · Asia/Ho_Chi_Minh
+- heading "Nhu cầu và nguồn mua" [level=3]
+- table:
+  - rowgroup:
+    - row "Vật tư Trạng thái Kho Cần Đã đặt Nhận tốt Nhận lỗi ròng Đáp ứng có căn cứ Còn thiếu ETA mua Chứng từ Thao tác":
+      - columnheader "Vật tư"
+      - columnheader "Trạng thái"
+      - columnheader "Kho"
+      - columnheader "Cần"
+      - columnheader "Đã đặt"
+      - columnheader "Nhận tốt"
+      - columnheader "Nhận lỗi ròng"
+      - columnheader "Đáp ứng có căn cứ"
+      - columnheader "Còn thiếu"
+      - columnheader "ETA mua"
+      - columnheader "Chứng từ"
+      - columnheader "Thao tác"
+  - rowgroup:
+    - row "ACC-PART Fulfilled Inv 51faa76d Stores - SAC 5.0 5.0 4.0 0 5.0 0 2026-12-07 668e8rkj6n grt1djk1qd PUR-ORD-2026-00008 PUR-ORD-2026-00007 MAT-PRE-2026-00008 MAT-PRE-2026-00007 MAT-PRE-2026-00006 MAT-MR-2026-00009 MAT-MR-2026-00008 Mở Thao tác":
+      - cell "ACC-PART"
+      - cell "Fulfilled"
+      - cell "Inv 51faa76d Stores - SAC"
+      - cell "5.0"
+      - cell "5.0"
+      - cell "4.0"
+      - cell "0"
+      - cell "5.0"
+      - cell "0"
+      - cell "2026-12-07"
+      - cell "668e8rkj6n grt1djk1qd PUR-ORD-2026-00008 PUR-ORD-2026-00007 MAT-PRE-2026-00008 MAT-PRE-2026-00007 MAT-PRE-2026-00006 MAT-MR-2026-00009 MAT-MR-2026-00008":
+        - button "668e8rkj6n"
+        - button "grt1djk1qd"
+        - button "PUR-ORD-2026-00008"
+        - button "PUR-ORD-2026-00007"
+        - button "MAT-PRE-2026-00008"
+        - button "MAT-PRE-2026-00007"
+        - button "MAT-PRE-2026-00006"
+        - button "MAT-MR-2026-00009"
+        - button "MAT-MR-2026-00008"
+      - cell "Mở Thao tác":
+        - button "Mở"
+        - button "Thao tác"
+- contentinfo

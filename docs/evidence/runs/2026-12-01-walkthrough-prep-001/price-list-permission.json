@@ -1,0 +1,20 @@
+{
+  "observed_at": "2026-12-01T14:26:19.304052+00:00",
+  "scope": "synthetic accounting identity and native Price List read/select only",
+  "role": "SHD Training Price List Reader",
+  "user": "learn-accounting-c9dc1b@example.invalid",
+  "checks": {
+    "accounting_read": true,
+    "accounting_select": true,
+    "accounting_write": false,
+    "customer_select": false
+  },
+  "price_list": {
+    "name": "ACC Selling VND",
+    "currency": "VND",
+    "enabled": 1,
+    "selling": 1
+  },
+  "invoices_for_work_order": [],
+  "invoice_created_by_fix": false
+}

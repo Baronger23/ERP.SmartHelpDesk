@@ -36,11 +36,16 @@ def run():
         "company": "SHD Integration", "customer": "SHD Test Customer", "title": "HTTP boundary smoke"}}}
     status, first = request("POST", path, payload)
     retry_status, second = request("POST", path, payload)
+    encoded_status, encoded = request("POST", path, {**payload, "payload": json.dumps(payload["payload"])})
+    malformed_status, _ = request("POST", path, {**payload, "payload": "{not-json"})
+    scalar_status, _ = request("POST", path, {**payload, "payload": "[]"})
     payload["payload"]["values"]["title"] = "Changed binding"
     conflict, _ = request("POST", path, payload)
     forbidden_method, _ = request("GET", path)
     guest, _ = request("GET", "/api/method/smart_helpdesk.api.catalog", authenticated=False)
     checks = {"authenticated_write": status == 200, "http_retry_same_id": retry_status == 200 and first.get("message") == second.get("message"),
+              "desk_json_string_replays_same_intent": encoded_status == 200 and encoded.get("message") == first.get("message"),
+              "malformed_json_denied": malformed_status == 417, "array_payload_denied": scalar_status == 417,
               "changed_payload_conflict": conflict == 417, "get_cannot_mutate": forbidden_method in (403, 405),
               "guest_denied": guest in (401, 403)}
     report = {"scope": "live_authenticated_http", "site": frappe.local.site, "checks": checks, "success": all(checks.values())}

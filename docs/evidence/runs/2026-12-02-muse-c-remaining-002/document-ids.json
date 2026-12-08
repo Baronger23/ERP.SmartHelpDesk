@@ -1,0 +1,120 @@
+{
+  "run_id": "2026-12-02-muse-c-remaining-002",
+  "rerun_of": "2026-12-02-muse-c-remaining-001",
+  "prep006": {
+    "fixture_key": "85e11808",
+    "company": "SHD Acceptance",
+    "customer": "ACC Customer A",
+    "site": "gmch1ut3r6",
+    "work_order": "gmnc6lq6fs",
+    "item": "ACC-PART",
+    "demand": "gmq1o300od",
+    "hold": "gmqkn063g3",
+    "material_request": "MAT-MR-2026-00007",
+    "purchase_order": "PUR-ORD-2026-00006",
+    "purchase_receipt": "MAT-PRE-2026-00005",
+    "binding_hash": "3ead211cf903a18bc094cf93c8e40d5f438f116535332ffd95554e9b0e533f8d",
+    "supplier": "ACC Supplier",
+    "supplier_payable_account": "Creditors - SAC",
+    "warehouses": {
+      "Stores": "Inv 85e11808 Stores - SAC",
+      "Van": "Inv 85e11808 Van - SAC",
+      "Reject": "Inv 85e11808 Reject - SAC"
+    },
+    "users": {
+      "keeper": "inv-keeper-85e11808@example.invalid",
+      "tech": "inv-tech-85e11808@example.invalid",
+      "manager": "inv-manager-85e11808@example.invalid",
+      "customer": "inv-customer-85e11808@example.invalid",
+      "purchaser": "inv-purchaser-85e11808@example.invalid"
+    }
+  },
+  "prep007": {
+    "fixture_key": "51faa76d",
+    "company": "SHD Acceptance",
+    "customer": "ACC Customer A",
+    "site": "grhble475t",
+    "work_order": "grpigjgt1f",
+    "item": "ACC-PART",
+    "demand": "grqlamov4k",
+    "hold": "grqd0i3l80",
+    "material_request": "MAT-MR-2026-00008",
+    "purchase_order": "PUR-ORD-2026-00007",
+    "purchase_receipt": "MAT-PRE-2026-00006",
+    "return_receipt": "MAT-PRE-2026-00007",
+    "supplementary_supply": null,
+    "supplementary_po": null,
+    "supplementary_receipt": null,
+    "binding_hash": "277197cf92185aade27b856ad0d6793521102b67aff0a94a4da593c0986ac781",
+    "supplier": "ACC Supplier",
+    "supplier_payable_account": "Creditors - SAC",
+    "warehouses": {
+      "Stores": "Inv 51faa76d Stores - SAC",
+      "Van": "Inv 51faa76d Van - SAC",
+      "Reject": "Inv 51faa76d Reject - SAC"
+    },
+    "users": {
+      "keeper": "inv-keeper-51faa76d@example.invalid",
+      "tech": "inv-tech-51faa76d@example.invalid",
+      "manager": "inv-manager-51faa76d@example.invalid",
+      "customer": "inv-customer-51faa76d@example.invalid",
+      "purchaser": "inv-purchaser-51faa76d@example.invalid"
+    }
+  },
+  "cases": {
+    "MC03": {
+      "demand": "gmq1o300od",
+      "purchase_order": "PUR-ORD-2026-00006",
+      "purchase_receipt": "MAT-PRE-2026-00005"
+    },
+    "MC05": {
+      "demand": "gmq1o300od",
+      "purchase_order": "PUR-ORD-2026-00006"
+    },
+    "MC06": {
+      "demand": "grqlamov4k",
+      "purchase_order": "PUR-ORD-2026-00007",
+      "purchase_receipt": "MAT-PRE-2026-00006",
+      "return_receipt": "MAT-PRE-2026-00007",
+      "supplementary_supply": null,
+      "supplementary_po": null,
+      "supplementary_receipt": null
+    },
+    "MC07": {
+      "note": "no fixture — BLOCKED"
+    },
+    "MC08": {
+      "note": "no fixture — BLOCKED"
+    },
+    "MC09": {
+      "note": "no fixture — BLOCKED"
+    },
+    "MC10": {
+      "note": "no fixture — BLOCKED"
+    },
+    "MC11": {
+      "note": "no fixture — BLOCKED"
+    },
+    "MC12": {
+      "note": "no fixture — BLOCKED"
+    },
+    "MC13": {
+      "note": "no fixture — BLOCKED"
+    },
+    "MC14": {
+      "note": "no fixture — BLOCKED"
+    },
+    "MC15": {
+      "note": "no fixture — BLOCKED"
+    },
+    "MC16": {
+      "note": "no fixture — BLOCKED (double-click sub-branch covered by MC03/MC06)"
+    },
+    "MC17": {
+      "note": "no fixture — BLOCKED"
+    },
+    "MC18": {
+      "note": "no fixture — BLOCKED"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "site": "shd-test.final.localhost",
+  "key": "85e11808",
+  "prepared_at": "2026-12-02T10:04:06.354060+00:00",
+  "scope": {
+    "company": "SHD Acceptance",
+    "customer": "ACC Customer A",
+    "site": "gmch1ut3r6"
+  },
+  "model": "INV-QA-85E11808",
+  "users": {
+    "keeper": "inv-keeper-85e11808@example.invalid",
+    "tech": "inv-tech-85e11808@example.invalid",
+    "manager": "inv-manager-85e11808@example.invalid",
+    "customer": "inv-customer-85e11808@example.invalid",
+    "purchaser": "inv-purchaser-85e11808@example.invalid"
+  },
+  "roles": {
+    "keeper": [
+      "AIS Warehouse Keeper",
+      "Stock User"
+    ],
+    "tech": [
+      "AIS Field Technician",
+      "Stock User"
+    ],
+    "manager": [
+      "AIS Service Manager",
+      "Stock Manager",
+      "Accounts User"
+    ],
+    "customer": [
+      "AIS Customer Portal"
+    ],
+    "purchaser": [
+      "AIS Purchasing",
+      "Purchase Manager",
+      "Stock User",
+      "Accounts User"
+    ]
+  },
+  "password_file": "/home/shd/.shd-inventory-85e11808-password",
+  "past": "2026-12-02 13:04:03.353085",
+  "now": "2026-12-02 17:04:03.353085",
+  "future": "2026-12-07 17:04:03.353085",
+  "warehouses": {
+    "Stores": "Inv 85e11808 Stores - SAC",
+    "Van": "Inv 85e11808 Van - SAC",
+    "Reject": "Inv 85e11808 Reject - SAC"
+  },
+  "G01": {
+    "work_order": "gmnc6lq6fs",
+    "item": "ACC-PART",
+    "opening_entry": "MAT-STE-2026-00047"
+  },
+  "scenario": "procurement",
+  "G02": {},
+  "procurement": {
+    "demand": "gmq1o300od",
+    "reservation": "gmqkn063g3",
+    "material_request": "MAT-MR-2026-00007",
+    "purchase_order": "PUR-ORD-2026-00006",
+    "binding_hash": "3ead211cf903a18bc094cf93c8e40d5f438f116535332ffd95554e9b0e533f8d",
+    "revision": 5,
+    "supplier": "ACC Supplier",
+    "rate": "100",
+    "allocated": "1",
+    "open_supply": "4",
+    "browser_start": "Receive 3 good + 1 rejected; no receipt seeded"
+  },
+  "limitations": [
+    "Only prerequisites seeded via API/native. Declare/reserve/transfer/consume/return must run through browser.",
+    "New scoped users and warehouses only; historical cases/users/passwords unchanged."
+  ]
+}

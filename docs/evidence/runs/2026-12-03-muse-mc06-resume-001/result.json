@@ -1,0 +1,327 @@
+{
+  "run_id": "2026-12-03-muse-mc06-resume-001",
+  "continuation_of": "2026-12-02-muse-c-remaining-002",
+  "started_at": "2026-12-03T18:04:04.491+07:00",
+  "finished_at": "2026-12-03T18:25:19.662+07:00",
+  "task_ids": [
+    "MC06",
+    "MC07",
+    "MC08",
+    "MC09",
+    "MC10",
+    "MC11",
+    "MC12",
+    "MC13",
+    "MC14",
+    "MC15",
+    "MC16",
+    "MC17",
+    "MC18",
+    "R04/M19"
+  ],
+  "acceptance_ids": [
+    "T23",
+    "C01",
+    "T15",
+    "C02",
+    "T04",
+    "T09",
+    "T10",
+    "T11",
+    "C03",
+    "T25",
+    "C04",
+    "T29",
+    "T31",
+    "T30",
+    "T27",
+    "T28",
+    "T35",
+    "C05",
+    "T26",
+    "T43",
+    "T42",
+    "C06",
+    "T38",
+    "T36",
+    "T40",
+    "T13"
+  ],
+  "fixture_keys": [
+    "51faa76d (prep007)"
+  ],
+  "code_ref": {
+    "base_sha": "71ace0d0ed57daac0280d2d78b25bf667ae5e491",
+    "branch": "codex/c01-c06-delivery",
+    "dirty": true,
+    "diff_sha256": "dc2f1fc55a9312c315551b788e6baa5cf0190fbcccf43e21ed8fd82df111c774",
+    "status_porcelain": " M AGENTS.md\n M apps/smart_helpdesk/smart_helpdesk/commercial.py\n M apps/smart_helpdesk/smart_helpdesk/inventory.py\n M apps/smart_helpdesk/smart_helpdesk/operations.py\n M apps/smart_helpdesk/smart_helpdesk/procurement.py\n M apps/smart_helpdesk/smart_helpdesk/public/js/operations.js\n M apps/smart_helpdesk/smart_helpdesk/tests/finance_delivery.py\n M docs/decisions/c01-c06.md\n M docs/delivery/README.md\n M docs/delivery/c01-c06/acceptance.md\n M docs/delivery/c01-c06/muse.md\n M docs/delivery/c01-c06/plan.md\n M docs/evidence/README.md\n M docs/governance/testing.md\n M docs/implementation/contract_tich_hop_nhom_3_nguoi.md\n M docs/manifest.json\n?? apps/smart_helpdesk/smart_helpdesk/tests/purchase_supply_permissions.py\n?? apps/smart_helpdesk/smart_helpdesk/tests/receipt_permissions.py\n?? docs/evidence/runs/2026-12-01-restore-gate-001/\n?? docs/evidence/runs/2026-12-01-walkthrough-001/\n?? docs/evidence/runs/2026-12-01-walkthrough-prep-001/\n?? docs/evidence/runs/2026-12-02-browser-followups-001/\n?? docs/evidence/runs/2026-12-02-browser-followups-prep-001/\n?? docs/evidence/runs/2026-12-02-browser-inventory-001/\n?? docs/evidence/runs/2026-12-02-browser-inventory-002/\n?? docs/evidence/runs/2026-12-02-browser-inventory-003/\n?? docs/evidence/runs/2026-12-02-browser-inventory-004/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-001/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-002/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-003/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-004/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-005/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-006/\n?? docs/evidence/runs/2026-12-02-browser-inventory-prep-007/\n?? docs/evidence/runs/2026-12-02-browser-procurement-001/\n?? docs/evidence/runs/2026-12-02-browser-r01-001/\n?? docs/evidence/runs/2026-12-02-browser-r01-prep-001/\n?? docs/evidence/runs/2026-12-02-browser-r05-retest-001/\n?? docs/evidence/runs/2026-12-02-browser-r05-retest-prep-001/\n?? docs/evidence/runs/2026-12-02-cancel-gate-001/\n?? docs/evidence/runs/2026-12-02-cancel-gate-before-001/\n?? docs/evidence/runs/2026-12-02-muse-c-remaining-001/\n?? docs/evidence/runs/2026-12-02-muse-c-remaining-002/\n?? docs/evidence/runs/2026-12-02-muse-c-review-001/\n?? docs/evidence/runs/2026-12-02-receipt-permission-001/\n?? docs/evidence/runs/2026-12-02-receipt-permission-002/\n?? docs/evidence/runs/2026-12-02-receipt-permission-003/\n?? docs/evidence/runs/2026-12-02-receipt-permission-004/\n?? docs/evidence/runs/2026-12-03-muse-mc06-resume-001/\n?? docs/evidence/runs/2026-12-03-purchase-supply-permission-001/\n?? scripts/tests/check_purchase_supply_dialog.cjs\n?? scripts/tests/finalize_browser_incomplete.py\n?? scripts/tests/finalize_browser_inventory.py\n?? scripts/tests/finalize_browser_multivisit.py\n?? scripts/tests/finalize_browser_returns.py\n?? scripts/tests/package_browser_steps.py\n?? scripts/tests/prepare_browser_followups.py\n?? scripts/tests/prepare_browser_inventory.py\n?? scripts/tests/prepare_browser_r01.py\n?? scripts/tests/prepare_walkthrough.py\n?? scripts/tests/read_browser_followups.py\n?? scripts/tests/read_browser_inventory.py\n?? scripts/tests/read_browser_r01.py\n?? scripts/tests/run_finance_regression.py\n?? scripts/tests/run_purchase_supply_regression.py\n?? scripts/tests/run_receipt_permission_regression.py\n?? scripts/tests/verify_mc06_resume.py\n?? scripts/tests/verify_procurement_handoff.py\n",
+    "b02_fix_reference": {
+      "run_id": "2026-12-03-purchase-supply-permission-001",
+      "overall_status": "PASS",
+      "app_source_sha256": "232bd5defdbf584e4b43c1b1479449883d82d7cf7b9bd62b1cd4e872bda0ef54",
+      "procurement_py_sha256": "765104d4abe4eeeb119ca7b1f1db25e29e6fe27b5b47577818e4a013a145d8f7",
+      "operations_js_sha256": "ac47f4c632546c72d7fee470242e50ff4ad01e3de89f78b75af9a50e65406937"
+    }
+  },
+  "layer": "browser (Playwright headless Chromium on laptop admin-pc via SSH) + native read-only verification (read_browser_inventory.py, bench frappe context)",
+  "environment": {
+    "site": "shd-test.final.localhost:8000",
+    "company": "SHD Acceptance",
+    "customer": "ACC Customer A",
+    "bench": "Frappe 16.33.1 / ERPNext 16.34.2 / smart_helpdesk 0.1.0",
+    "repo": "D:/PROJECT/ERP.SmartHelpDesk",
+    "branch": "codex/c01-c06-delivery",
+    "browser": "Playwright 1.63.0 headless Chromium 156.0.8078.4 (chromium-1248, C:\\Users\\Administrator\\AppData\\Local\\ms-playwright\\chromium-1248\\chrome-win64\\chrome.exe)",
+    "viewport": "1440x900",
+    "timezone": "Asia/Ho_Chi_Minh (+07:00)"
+  },
+  "commands": [
+    {
+      "command": "node mc06r_close.js",
+      "purpose": "MC06 step 1: manager close_purchase_supply on prep007 (after B02 fix)",
+      "exit_code": 0
+    },
+    {
+      "command": "node mc06r_supp.js",
+      "purpose": "MC06 step 2: purchaser prepare_supplementary_purchase qty 1",
+      "exit_code": 0
+    },
+    {
+      "command": "node mc06r_approve.js",
+      "purpose": "MC06 step 3: manager approve_supplementary_purchase (different from maker)",
+      "exit_code": 0
+    },
+    {
+      "command": "node mc06r_receive.js",
+      "purpose": "MC06 step 4: keeper receive_purchase 1 good from supplementary PO + final native verification + MC06 case record",
+      "exit_code": 0
+    },
+    {
+      "command": "node mc06r_actor_check.js",
+      "purpose": "C-D16 actor/permission check after MC06 (keeper Account, manager PO, PR owners, SHD actors)",
+      "exit_code": 0
+    },
+    {
+      "command": "node mc06r_finalise.js",
+      "purpose": "MC07-MC18/R04/M19 disposition + result/bugs/document-ids/coverage/screens/handoff",
+      "exit_code": 0
+    },
+    {
+      "command": "read_browser_inventory.py (native, read-only) -> native-after-*.json",
+      "purpose": "native state proof after each of the 4 steps",
+      "exit_code": 0
+    },
+    {
+      "command": "mc06r_check_actor.py (bench frappe context, read-only) -> native-actor-check-prep007.json",
+      "purpose": "C-D16 actor/permission verification",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "case_id": "MC06",
+      "acceptance_ids": [
+        "T23"
+      ],
+      "status": "PASS",
+      "actor": "inv-keeper-51faa76d@example.invalid -> inv-manager-51faa76d@example.invalid -> inv-purchaser-51faa76d@example.invalid -> inv-manager-51faa76d@example.invalid -> inv-keeper-51faa76d@example.invalid",
+      "summary": "supp_PO=PUR-ORD-2026-00008 supp_PR=MAT-PRE-2026-00008 bins={\"Stores\":5,\"Van\":0,\"Reject\":1} demand=Fulfilled usable=5 po_pointer_ok=true",
+      "document_ids": {
+        "work_order": "grpigjgt1f",
+        "demand": "grqlamov4k",
+        "purchase_order": "PUR-ORD-2026-00007",
+        "supplementary_po": "PUR-ORD-2026-00008",
+        "supplementary_supply": "668e8rkj6n",
+        "purchase_receipt": "MAT-PRE-2026-00006",
+        "return_receipt": "MAT-PRE-2026-00007",
+        "supplementary_receipt": "MAT-PRE-2026-00008"
+      }
+    },
+    {
+      "case_id": "MC07",
+      "acceptance_ids": [
+        "C01",
+        "T15"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC08",
+      "acceptance_ids": [
+        "C02",
+        "T04"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC09",
+      "acceptance_ids": [
+        "C02",
+        "T09",
+        "T10",
+        "T11"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC10",
+      "acceptance_ids": [
+        "C03",
+        "T25"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC11",
+      "acceptance_ids": [
+        "C04",
+        "T29",
+        "T31"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC12",
+      "acceptance_ids": [
+        "C04",
+        "T30"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC13",
+      "acceptance_ids": [
+        "C04",
+        "T27",
+        "T28"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC14",
+      "acceptance_ids": [
+        "C04",
+        "T35"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC15",
+      "acceptance_ids": [
+        "C05",
+        "T26",
+        "T43"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC16",
+      "acceptance_ids": [
+        "C05",
+        "T42"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC17",
+      "acceptance_ids": [
+        "C06",
+        "T38"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "MC18",
+      "acceptance_ids": [
+        "C06",
+        "T36",
+        "T40"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN — out of scope this batch (MC06 resume only)",
+      "document_ids": {}
+    },
+    {
+      "case_id": "R04/M19",
+      "acceptance_ids": [
+        "T13",
+        "T42"
+      ],
+      "status": "NOT RUN",
+      "actor": "—",
+      "summary": "NOT RUN by design (no network-fault tests)",
+      "document_ids": {}
+    }
+  ],
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_RUN": 0,
+    "NOT RUN": 13
+  },
+  "overall_status": "PASS",
+  "overall_note": "MC06 resume after the B02 fix (run 2026-12-03-purchase-supply-permission-001, native 5/5 PASS, resume-ready 43/43 checks PASS). Inherited legs from run 002 (NOT re-run): receive PR MAT-PRE-2026-00006 (3 good + 1 defective) + return PR MAT-PRE-2026-00007 (1 defective). New browser steps this run: manager close_purchase_supply on PO PUR-ORD-2026-00007, purchaser prepare_supplementary_purchase qty 1, manager approve_supplementary_purchase, keeper receive_purchase 1 good from the supplementary PO. MC06 PASS: supp_PO=PUR-ORD-2026-00008 supp_PR=MAT-PRE-2026-00008 bins={\"Stores\":5,\"Van\":0,\"Reject\":1} demand=Fulfilled usable=5 po_pointer_ok=true MC07-MC18 + R04/M19 NOT RUN (out of scope this batch, not blockers). MC03/MC05 stay PASS from run 002, not replayed. This run does NOT conclude all of C01-C06 is done.",
+  "limitations": [
+    "MC07-MC18 were not run: out of scope this batch (MC06 resume only); no dedicated fixture exists in prep007 for them.",
+    "R04/M19 (network fault / lost response) NOT RUN by design — no fault-injection tests were performed.",
+    "B02 status: FIXED-VERIFIED-IN-BROWSER — manager closed the PO source in the browser with the new Data-prefilled dialog; manager still cannot open the native PO page, by design, not a bug.",
+    "Old cases (jk1u0g9u5k/PO00005, prep006 gmq1o300od Closed short rev 7, run Muse001, walkthrough lrm5vku72r/q5segem5qj, R01/R02/R03/R05, G01-G04) were not touched or replayed."
+  ],
+  "bugs_summary": [],
+  "b02_status": "FIXED-VERIFIED-IN-BROWSER",
+  "final_native_state": {
+    "prep007": {
+      "demand": "grqlamov4k",
+      "status": "Fulfilled",
+      "revision": 11,
+      "eta": "2026-12-07",
+      "usable": 5,
+      "bins": {
+        "Stores": 5,
+        "Van": 0,
+        "Reject": 1
+      },
+      "purchase_order": "PUR-ORD-2026-00007",
+      "supplementary_supply": "668e8rkj6n",
+      "supplementary_po": "PUR-ORD-2026-00008",
+      "supplementary_receipt": "MAT-PRE-2026-00008",
+      "usable_basis": "allocations total (hold 1 + PR MAT-PRE-2026-00006 qty 3 + supp PR MAT-PRE-2026-00008 qty 1); details.net_quantity 4.0 is primary-source net only (hold 1 + primary accepted 3)"
+    }
+  }
+}

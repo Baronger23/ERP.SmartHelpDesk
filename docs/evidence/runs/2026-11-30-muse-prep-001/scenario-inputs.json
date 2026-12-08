@@ -1,0 +1,79 @@
+{
+  "site": "shd-test.final.localhost",
+  "fixture_key": "0efc9a4d",
+  "created_at": "2026-11-30 17:51:58.003689",
+  "valid_until": "2026-12-02 17:51:58.003689",
+  "users": {
+    "keeper": "acc.keeper@example.invalid",
+    "purchasing": "acc.purchasing@example.invalid",
+    "accounting": "acc.accounting@example.invalid",
+    "manager": "acc.manager@example.invalid",
+    "dispatcher": "acc.dispatch@example.invalid",
+    "tech_a": "muse-tech-a-0efc9a4d@example.invalid",
+    "tech_b": "muse-tech-b-0efc9a4d@example.invalid"
+  },
+  "password_file": "/home/shd/.shd-browser-password",
+  "company": "SHD Acceptance",
+  "scope_a": {
+    "company": "SHD Acceptance",
+    "customer": "ACC Customer A",
+    "site": "28puhbll8g"
+  },
+  "model": "ACC-R1",
+  "catalog_title_filter": "Muse QA 0efc9a4d",
+  "materials": {
+    "work_order": "l92ohoo58l",
+    "item": "ACC-PART",
+    "stores": "Muse 0efc9a4d Stores - SAC",
+    "van": "Muse 0efc9a4d Van - SAC",
+    "reservation_on_van": "la02u84q9d",
+    "expired_hold": "la0vbmv878",
+    "expired_work_order": "la0f69k2le"
+  },
+  "count": {
+    "work_order": "la1sluannk",
+    "warehouse": "Muse 0efc9a4d Count - SAC",
+    "item": "ACC-PART",
+    "actual_qty": 2,
+    "hold": "la142fqb7t"
+  },
+  "purchasing": {
+    "work_order": "la16dfsl4h",
+    "demand": "la23qerp63",
+    "purchase_order": "PUR-ORD-2026-00002",
+    "purchase_receipt": "MAT-PRE-2026-00002",
+    "item": "ACC-SPARE",
+    "warehouse": "Muse 0efc9a4d Stores - SAC",
+    "supplier": "ACC Supplier",
+    "rejected_warehouse": "ACC Quarantine - SAC",
+    "expected_allocated_qty": 4,
+    "expected_shortage_qty": 1
+  },
+  "finance": {
+    "request": "l8k6l0ilni",
+    "incident": "l8lpa4p09m",
+    "work_order": "l8mbe10a5b",
+    "estimate": "l8nti19f5l",
+    "reservation": "l8olk0rh45",
+    "visit": "l8pflpudj5",
+    "material_use": "l8tr6rj0lr",
+    "stock_entry": "MAT-STE-2026-00017",
+    "charge": "l8tivsjvco",
+    "sales_invoice": "ACC-SINV-2026-00003"
+  },
+  "knowledge": {
+    "published_a": "lak9mo5h2b",
+    "draft_a": "lakcrb0vkb",
+    "revoked_a": "lalpopqr9p",
+    "expired_a": "lal2544jqr",
+    "future_a": "lal8tf7rp8",
+    "published_b": "lal63mr7g1"
+  },
+  "private_file": {
+    "name": "b92925ba35",
+    "url": "/private/files/muse-private-0efc9a4dd0d851.txt"
+  },
+  "limitations": [
+    "Customer approval and acceptance in finance fixture were seeded through the API; portal browser acceptance is separate."
+  ]
+}

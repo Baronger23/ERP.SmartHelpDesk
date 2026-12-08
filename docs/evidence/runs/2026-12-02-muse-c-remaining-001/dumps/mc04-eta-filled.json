@@ -1,0 +1,132 @@
+{
+  "title": "Nhu cầu và mua hàng",
+  "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+  "controls": [
+    {
+      "fieldname": "work_order_id",
+      "label": "work_order_id",
+      "type": "input:text",
+      "value": "h772ad5fk7",
+      "placeholder": "Gói công việc"
+    },
+    {
+      "fieldname": "command",
+      "label": "Thao tác",
+      "type": "select:select-one",
+      "value": "update_demand_eta",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "demand",
+      "label": "Nhu cầu mua",
+      "type": "input:text",
+      "value": "jk1u0g9u5k",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "expected_revision",
+      "label": "Phiên bản đang xem",
+      "type": "input:text",
+      "value": "5",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "eta",
+      "label": "Dự kiến đáp ứng",
+      "type": "input:text",
+      "value": "2026-12-08",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "reason",
+      "label": "Lý do / căn cứ",
+      "type": "textarea:textarea",
+      "value": "MUSE-QA MC04 cap nhat ETA len 2026-12-08",
+      "placeholder": ""
+    }
+  ],
+  "btns": [
+    "Discard",
+    "Save",
+    "Thao tác nghiệp vụ",
+    "Actions",
+    "Tải lại",
+    "k8lfrtssc1",
+    "PUR-ORD-2026-00005",
+    "MAT-MR-2026-00006",
+    "Mở",
+    "Thao tác",
+    "Tiếp tục",
+    "Ghi nhận"
+  ],
+  "tables": [
+    {
+      "headers": [
+        "Vật tư",
+        "Trạng thái",
+        "Kho",
+        "Cần",
+        "Đã đặt",
+        "Nhận tốt",
+        "Nhận lỗi ròng",
+        "Đáp ứng có căn cứ",
+        "Còn thiếu",
+        "ETA mua",
+        "Chứng từ",
+        "Thao tác"
+      ],
+      "rows": [
+        [
+          "ACC-PART",
+          "Ordered",
+          "Inv 8c1856f3 Stores - SAC",
+          "5.0",
+          "4.0",
+          "0",
+          "0",
+          "1.0",
+          "4.0",
+          "2026-12-07",
+          "k8lfrtssc1PUR-ORD-2026-00005MAT-MR-2026-00006",
+          "MởThao tác"
+        ]
+      ]
+    }
+  ],
+  "modals": [
+    {
+      "title": "Cập nhật ETA cung ứng",
+      "text": "Cập nhật ETA cung ứng\nNhu cầu mua\ndemand\nPhiên bản đang xem\nexpected_revision\nDự kiến đáp ứng\neta\nLý do / căn cứ\nreason\nGhi nhận",
+      "inputs": [
+        {
+          "name": "demand",
+          "type": "text",
+          "value": "jk1u0g9u5k",
+          "placeholder": ""
+        },
+        {
+          "name": "expected_revision",
+          "type": "text",
+          "value": "5",
+          "placeholder": ""
+        },
+        {
+          "name": "eta",
+          "type": "text",
+          "value": "2026-12-08",
+          "placeholder": ""
+        },
+        {
+          "name": "reason",
+          "type": "textarea",
+          "value": "MUSE-QA MC04 cap nhat ETA len 2026-12-08",
+          "placeholder": ""
+        }
+      ],
+      "buttons": [
+        "Ghi nhận"
+      ]
+    }
+  ],
+  "bodyText": "Smart Helpdesk\nSmart Helpdesk\nSearch\nCtrl+K\nNotification\nHome\nM01 · Khách hàng & hợp đồng\nM02 · Tiếp nhận & SLA\nM03 · Điều phối & tác nghiệp\nM04 · Thiết bị & bảo trì\nM05 · Kho & vật tư\nM06 · Mua hàng\nM07 · Chi phí & hóa đơn\nM08 · Báo cáo & KPI\nM09 · Tri thức kỹ thuật\nM10 · Quản trị & kiểm soát\nNhu cầu & mua hàng\n\nQi\nQA inventory purchaser\ninv-purchaser-8c1856f3@example.invalid\nThao tác nghiệp vụ\nTải lại\nwork_order_id\n\nQuan sát lúc 2026-12-02T09:35:50.136701+00:00 · Asia/Ho_Chi_Minh\n\nNhu cầu và nguồn mua\nVật tư\tTrạng thái\tKho\tCần\tĐã đặt\tNhận tốt\tNhận lỗi ròng\tĐáp ứng có căn cứ\tCòn thiếu\tETA mua\tChứng từ\tThao tác\nACC-PART\tOrdered\tInv 8c1856f3 Stores - SAC\t5.0\t4.0\t0\t0\t1.0\t4.0\t2026-12-07\tk8lfrtssc1PUR-ORD-2026-00005MAT-MR-2026-00006\tMởThao tác\nCập nhật ETA cung ứng\nNhu cầu mua\ndemand\nPhiên bản đang xem\nexpected_revision\nDự kiến đáp ứng\neta\nLý do / căn cứ\nreason\nGhi nhận"
+}

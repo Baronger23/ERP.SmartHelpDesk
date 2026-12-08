@@ -1,0 +1,31 @@
+[
+  {
+    "case_id": "R01",
+    "acceptance_ids": [
+      "T09",
+      "T10",
+      "T11 (partial)"
+    ],
+    "status": "PASS",
+    "actor": {
+      "keeper": "r01-keeper-387027fc@example.invalid",
+      "manager": "r01-manager-387027fc@example.invalid",
+      "dispatch": "r01-dispatch-387027fc@example.invalid"
+    },
+    "expected": "Block approval with count1/hold2; release hold with reason; independently approve original count; actual1/hold0",
+    "actual": "Browser refusal observed; native read proved unchanged draft/stock/hold; after manager release, approval submitted reconciliation and resolved review",
+    "document_ids": {
+      "work_order": "906s2k26kd",
+      "reservation": "90csd1tect",
+      "reconciliation": "MAT-RECO-2026-00002",
+      "review": "cm92ch5o61",
+      "evidence": "7895e30b0d"
+    },
+    "artifacts": [
+      "steps.json",
+      "after-denial.json",
+      "final-state.json"
+    ],
+    "steps": 21
+  }
+]

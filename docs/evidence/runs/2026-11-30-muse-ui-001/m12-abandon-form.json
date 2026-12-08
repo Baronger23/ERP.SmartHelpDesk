@@ -1,0 +1,133 @@
+{
+  "title": "Đối soát và công nợ",
+  "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+  "controls": [
+    {
+      "fieldname": "work_order_id",
+      "label": "work_order_id",
+      "type": "input:text",
+      "value": "l8mbe10a5b",
+      "placeholder": "Gói công việc"
+    },
+    {
+      "fieldname": "command",
+      "label": "Thao tác",
+      "type": "select:select-one",
+      "value": "abandon_draft_invoice",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "invoice",
+      "label": "Hóa đơn dịch vụ",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "expected_modified",
+      "label": "Thời điểm sửa đang xem",
+      "type": "input:text",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "fieldname": "reason",
+      "label": "Lý do / căn cứ",
+      "type": "textarea:textarea",
+      "value": "",
+      "placeholder": ""
+    }
+  ],
+  "btns": [
+    "Discard",
+    "Save",
+    "Thao tác nghiệp vụ",
+    "Actions",
+    "Tải lại",
+    "ACC-SINV-2026-00003",
+    "Mở",
+    "Thao tác",
+    "Mở",
+    "Thao tác",
+    "Tiếp tục",
+    "Ghi nhận"
+  ],
+  "tables": [
+    {
+      "headers": [
+        "Chính sách",
+        "Lượng",
+        "Đơn giá",
+        "Giá vốn",
+        "Trạng thái",
+        "Hóa đơn",
+        "Thao tác"
+      ],
+      "rows": [
+        [
+          "Billable",
+          "1.0",
+          "120.0",
+          "100.0",
+          "Allocated",
+          "ACC-SINV-2026-00003",
+          "MởThao tác"
+        ]
+      ]
+    },
+    {
+      "headers": [
+        "Trạng thái",
+        "Đã bỏ nháp",
+        "Tiền tệ",
+        "Trước thuế",
+        "Tổng",
+        "Còn phải thu",
+        "Thu tiền",
+        "Thao tác"
+      ],
+      "rows": [
+        [
+          "Nháp",
+          "Không",
+          "VND",
+          "120.0",
+          "120.0",
+          "120.0",
+          "",
+          "MởThao tác"
+        ]
+      ]
+    }
+  ],
+  "modals": [
+    {
+      "title": "Bỏ hóa đơn nháp",
+      "text": "Bỏ hóa đơn nháp\nHóa đơn dịch vụ\n\nACC-SINV-2026-00001\nACC Customer A, 2026-11-30, 120.0, 70.0\n\nACC-SINV-2026-00003\nACC Customer A, 2026-11-30, 120.0\n\n Create a new Sales Invoice\n\n Advanced Search\n\n4 results found\ninvoice\nThời điểm sửa đang xem\nexpected_modified\nLý do / căn cứ\nreason\nGhi nhận",
+      "inputs": [
+        {
+          "name": "invoice",
+          "type": "text",
+          "value": "",
+          "placeholder": ""
+        },
+        {
+          "name": "expected_modified",
+          "type": "text",
+          "value": "",
+          "placeholder": ""
+        },
+        {
+          "name": "reason",
+          "type": "textarea",
+          "value": "",
+          "placeholder": ""
+        }
+      ],
+      "buttons": [
+        "Ghi nhận"
+      ]
+    }
+  ],
+  "bodyText": "Smart Helpdesk\nSmart Helpdesk\nSearch\nCtrl+K\nNotification\nHome\nM01 · Khách hàng & hợp đồng\nM02 · Tiếp nhận & SLA\nM03 · Điều phối & tác nghiệp\nM04 · Thiết bị & bảo trì\nM05 · Kho & vật tư\nM06 · Mua hàng\nM07 · Chi phí & hóa đơn\nM08 · Báo cáo & KPI\nM09 · Tri thức kỹ thuật\nM10 · Quản trị & kiểm soát\nĐối soát & công nợ\n\na\naccounting\nacc.accounting@example.invalid\nThao tác nghiệp vụ\nTải lại\nwork_order_id\n\nQuan sát lúc 2026-11-30T12:22:38.163603+00:00 · Asia/Ho_Chi_Minh\n\nKhoản phí đã đối soát\nChính sách\tLượng\tĐơn giá\tGiá vốn\tTrạng thái\tHóa đơn\tThao tác\nBillable\t1.0\t120.0\t100.0\tAllocated\tACC-SINV-2026-00003\tMởThao tác\nHóa đơn và công nợ\nTrạng thái\tĐã bỏ nháp\tTiền tệ\tTrước thuế\tTổng\tCòn phải thu\tThu tiền\tThao tác\nNháp\tKhông\tVND\t120.0\t120.0\t120.0\t\tMởThao tác\nBỏ hóa đơn nháp\nHóa đơn dịch vụ\n\nACC-SINV-2026-00001\nACC Customer A, 2026-11-30, 120.0, 70.0\n\nACC-SINV-2026-00003\nACC Customer A, 2026-11-30, 120.0\n\n Create a new Sales Invoice\n\n Advanced Search\n\n4 results found\ninvoice\nThời điểm sửa đang xem\nexpected_modified\nLý do / căn cứ\nreason\nGhi nhận"
+}

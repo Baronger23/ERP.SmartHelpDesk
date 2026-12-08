@@ -1,0 +1,135 @@
+{
+  "at": "2026-12-03T18:04:04.491+07:00",
+  "playwright": "1.63.0",
+  "viewport": "1440x900",
+  "headless": true,
+  "persona": "manager",
+  "login": "OK",
+  "demand": {
+    "revision": 7,
+    "eta": "2026-12-07",
+    "status": "Partially fulfilled"
+  },
+  "commands": [
+    {
+      "value": "allocate_demand_supply",
+      "label": "Phân bổ nguồn cho nhu cầu"
+    },
+    {
+      "value": "approve_purchase_order",
+      "label": "Duyệt đơn mua đúng nội dung"
+    },
+    {
+      "value": "close_purchase_supply",
+      "label": "Kết thúc phần đơn mua còn mở"
+    },
+    {
+      "value": "close_remaining_demand",
+      "label": "Kết thúc phần nhu cầu còn thiếu"
+    },
+    {
+      "value": "create_demand",
+      "label": "Ghi nhu cầu vật tư"
+    },
+    {
+      "value": "prepare_purchase_order",
+      "label": "Chuẩn bị đơn mua"
+    },
+    {
+      "value": "prepare_supplementary_purchase",
+      "label": "Chuẩn bị mua bù"
+    },
+    {
+      "value": "receive_purchase",
+      "label": "Nhận và kiểm tra hàng mua"
+    },
+    {
+      "value": "requisition",
+      "label": "Chuẩn bị đề nghị mua"
+    },
+    {
+      "value": "update_demand_eta",
+      "label": "Cập nhật ETA cung ứng"
+    }
+  ],
+  "close_command": {
+    "value": "close_purchase_supply",
+    "label": "Kết thúc phần đơn mua còn mở"
+  },
+  "dialog": {
+    "open": true,
+    "title": "Kết thúc phần đơn mua còn mở",
+    "text": "Kết thúc phần đơn mua còn mở\nNhu cầu mua\nBegin typing for results.\ndemand\nPhiên bản đang xem\nexpected_revision\nĐơn mua cần kết thúc\nMã đơn mua của nhu cầu; hệ thống kiểm tra lại trước khi kết thúc.\npurchase_order\nLý do / căn cứ\nreason\nGhi nhận",
+    "ctrls": [
+      {
+        "label": "Nhu cầu mua",
+        "fieldname": "demand",
+        "tag": "input",
+        "type": "text",
+        "value": "grqlamov4k",
+        "readonly": false,
+        "visible": true
+      },
+      {
+        "label": "Phiên bản đang xem",
+        "fieldname": "expected_revision",
+        "tag": "input",
+        "type": "text",
+        "value": "7",
+        "readonly": false,
+        "visible": true
+      },
+      {
+        "label": "Đơn mua cần kết thúc",
+        "fieldname": "purchase_order",
+        "tag": "input",
+        "type": "text",
+        "value": "PUR-ORD-2026-00007",
+        "readonly": false,
+        "visible": true
+      },
+      {
+        "label": "Lý do / căn cứ",
+        "fieldname": "reason",
+        "tag": "textarea",
+        "type": "textarea",
+        "value": "",
+        "readonly": false,
+        "visible": true
+      }
+    ],
+    "btns": [
+      {
+        "text": "",
+        "disabled": false,
+        "visible": false
+      },
+      {
+        "text": "",
+        "disabled": false,
+        "visible": true
+      },
+      {
+        "text": "",
+        "disabled": false,
+        "visible": false
+      },
+      {
+        "text": "Ghi nhận",
+        "disabled": false,
+        "visible": true
+      }
+    ]
+  },
+  "permission_error_visible": false,
+  "po_field": {
+    "label": "Đơn mua cần kết thúc",
+    "fieldname": "purchase_order",
+    "tag": "input",
+    "type": "text",
+    "value": "PUR-ORD-2026-00007",
+    "readonly": false,
+    "visible": true
+  },
+  "result": "PASS"
+}

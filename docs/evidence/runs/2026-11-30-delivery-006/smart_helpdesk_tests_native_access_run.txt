@@ -1,0 +1,32 @@
+{"scope": "native_scope_http", "checks": [{"case": "Sales Invoice_form_and_list", "allowed_status": 200, "denied_status": 403, "success": true}, {"case": "Stock Entry_form_and_list", "allowed_status": 200, "denied_status": 403, "success": true}, {"case": "Material Request_form_and_list", "allowed_status": 200, "denied_status": 403, "success": true}, {"case": "Purchase Order_form_and_list", "allowed_status": 200, "denied_status": 403, "success": true}, {"case": "Purchase Receipt_form_and_list", "allowed_status": 200, "denied_status": 403, "success": true}, {"case": "native_export_scoped", "allowed_status": 403, "denied_status": 403, "success": false}, {"case": "private_native_file", "allowed_status": 200, "denied_status": 403, "success": true}, {"case": "cannot_remove_origin_or_publish_file", "public_status": 417, "origin_status": 417, "success": true}], "success": false}
+Traceback (most recent call last):
+  File "/home/shd/frappe-bench/apps/frappe/frappe/commands/utils.py", line 297, in execute
+    ret = frappe.get_attr(method)(*fn_args, **fn_kwargs)
+  File "/mnt/d/PROJECT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/native_access.py", line 92, in run
+    raise RuntimeError("Native list/form/export/file scope regression")
+RuntimeError: Native list/form/export/file scope regression
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/shd/frappe-bench/apps/frappe/frappe/utils/bench_helper.py", line 48, in invoke
+    return super().invoke(ctx)
+           ~~~~~~~~~~~~~~^^^^^
+  File "/home/shd/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 1970, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/shd/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 1353, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shd/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 907, in invoke
+    return callback(*args, **kwargs)
+  File "/home/shd/frappe-bench/env/lib/python3.14/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/home/shd/frappe-bench/apps/frappe/frappe/commands/__init__.py", line 28, in _func
+    ret = f(ctx.obj, *args, **kwargs)
+  File "/home/shd/frappe-bench/apps/frappe/frappe/commands/utils.py", line 301, in execute
+    ret = eval(code, globals(), locals())  # nosemgrep
+  File "<bench execute>", line 1, in <module>
+NameError: name 'smart_helpdesk' is not defined
+
+name 'smart_helpdesk' is not defined

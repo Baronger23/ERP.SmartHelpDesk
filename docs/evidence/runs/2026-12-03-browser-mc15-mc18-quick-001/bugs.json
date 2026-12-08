@@ -1,0 +1,42 @@
+[
+  {
+    "id": "C-BR-005",
+    "severity": "medium",
+    "status": "OPEN",
+    "title": "Catalog tri thức routes to native SHD Knowledge list",
+    "expected": "Delivery catalog with Model/query/status/effective filters",
+    "actual": "Both /desk/shd-knowledge and Desk search Open Catalog tri thức render page-List/SHD Knowledge/List",
+    "repro": [
+      "Login acc.manager or KTV fixture",
+      "Open Catalog tri thức or search it in Desk",
+      "Observe native list instead of delivery catalog"
+    ],
+    "evidence": [
+      "screenshots/09-catalog-route-collision.jpg",
+      "screenshots/11-tech-a-unfiltered-native-list.jpg"
+    ],
+    "cause_assessment": "Route collision is suspected from identical Page/DocType slug; observed routing failure is confirmed. No code changed."
+  },
+  {
+    "id": "C-BR-006",
+    "severity": "high",
+    "status": "OPEN",
+    "title": "Technician can read Draft and Revoked Knowledge through native form",
+    "expected": "Only Published effective sources granted to technician; reviewer history remains privileged",
+    "actual": "muse-tech-a opens Draft2cn8mdnim9 and Revoked2co1t6v5rr; Content and Source Reference visible. Native catalog API correctly excludes them.",
+    "repro": [
+      "Login muse-tech-a-0efc9a4d@example.invalid",
+      "Open /desk/shd-knowledge/2cn8mdnim9 or /2co1t6v5rr",
+      "Scroll to Content and Source Reference"
+    ],
+    "evidence": [
+      "screenshots/21-draft-content-visible.jpg",
+      "screenshots/22-revoked-content-visible.jpg",
+      "draft-dom.txt",
+      "revoked-dom.txt",
+      "fixture-final.json"
+    ],
+    "scope": "Publication boundary within allowed customer/site; not a demonstrated cross-customer leak. Wrong customer remained denied.",
+    "recommendation": "Fix native list/form/publication access as well as navigation; routing alone does not protect a known native URL."
+  }
+]

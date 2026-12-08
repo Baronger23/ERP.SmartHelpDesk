@@ -13,12 +13,25 @@
     classify_finding: 'Phân loại bất thường', search_knowledge: 'Tra cứu tri thức đã duyệt',
     available_stock: 'Kiểm tra tồn khả dụng', reserve: 'Giữ chỗ vật tư', release_reservation: 'Giải phóng vật tư',
     consume: 'Ghi tiêu hao vật tư', transfer_reserved: 'Bàn giao vật tư sang kho khác',
+    return_unused_material: 'Trả vật tư chưa dùng', prepare_stock_review: 'Gửi kiểm kê để duyệt',
+    review_stock_reconciliation: 'Duyệt nội dung kiểm kê', abandon_draft_invoice: 'Bỏ hóa đơn nháp',
+    revise_stock_review: 'Ghi kết quả đếm lại', refresh_purchase_decision: 'Gửi lại nội dung đơn mua để duyệt',
+    close_purchase_supply: 'Kết thúc phần đơn mua còn mở',
+    create_stock_count: 'Lập nháp kiểm kê vật tư',
+    allocate_demand_supply: 'Phân bổ nguồn cho nhu cầu', update_demand_eta: 'Cập nhật ETA cung ứng',
+    prepare_supplementary_purchase: 'Chuẩn bị mua bù', approve_supplementary_purchase: 'Duyệt đơn mua bù',
+    close_remaining_demand: 'Kết thúc phần nhu cầu còn thiếu', return_rejected_purchase: 'Trả hàng lỗi cho nhà cung cấp',
     create_demand: 'Ghi nhu cầu vật tư', requisition: 'Chuẩn bị đề nghị mua', prepare_purchase_order: 'Chuẩn bị đơn mua',
     approve_purchase_order: 'Duyệt đơn mua đúng nội dung', receive_purchase: 'Nhận và kiểm tra hàng mua',
     propose_estimate: 'Lập dự toán phát sinh', decide_estimate: 'Khách quyết định dự toán',
     reconcile_charge: 'Đối soát khoản phí', prepare_invoice: 'Lập hóa đơn từ nguồn đã đối soát', snapshot_kpis: 'Lập báo cáo theo kỳ'
   };
   const fieldLabels = {
+    expected_revision:'Phiên bản đang xem', expected_modified:'Thời điểm sửa đang xem',
+    review:'Hồ sơ duyệt kiểm kê', quantities:'Số lượng đếm lại theo dòng',
+    counts:'Số lượng kiểm kê thực tế',
+    reconciliation:'Phiếu kiểm kê', evidence_refs:'ID các file bằng chứng riêng tư', supply:'Nguồn mua bổ sung',
+    purchase_order:'Đơn mua cần nhận', purchase_receipt:'Phiếu nhận hàng nguồn',
     requirements: 'Vật tư cần chuẩn bị', invoice: 'Hóa đơn dịch vụ', selling_price_list: 'Bảng giá bán', auto_revision: 'Tự nối với bản báo cáo trước',
     work_order_id: 'Gói công việc', request: 'Yêu cầu', origin_kind: 'Loại nguồn việc', origin: 'Nguồn việc',
     scope_text: 'Phạm vi công việc', required_for_restoration: 'Bắt buộc để khôi phục', package_key: 'Mã gói việc',
@@ -47,17 +60,23 @@
     work_order_id:'SHD Work Order', visit:'SHD Visit', interval:'SHD Wait Interval', source_event:'SHD Event', plan:'SHD PM Plan',
     occurrence:'SHD PM Occurrence', finding:'SHD Finding', item:'Item', warehouse:'Warehouse', target_warehouse:'Warehouse',
     reservation:'SHD Reservation', demand:'SHD Demand', supplier:'Supplier', rejected_warehouse:'Warehouse',
-    currency:'Currency', estimate:'SHD Estimate', supersedes:'SHD KPI Snapshot', invoice:'Sales Invoice' };
+    currency:'Currency', estimate:'SHD Estimate', supersedes:'SHD KPI Snapshot', invoice:'Sales Invoice',
+    supply:'SHD Demand Supply', review:'SHD Stock Review', reconciliation:'Stock Reconciliation', purchase_order:'Purchase Order', purchase_receipt:'Purchase Receipt' };
   const actionsByType = {
     'SHD Request':['receive_request','triage','acknowledge','create_work_order','wait','close_request'],
     'SHD Incident':['create_work_order','classify_callback'], 'SHD Work Source':['create_work_order'],
-    'SHD Work Order':['declare_materials','reserve','assign','start_visit','propose_estimate','restore','accept_work','create_demand','prepare_invoice','correct_restoration'],
+    'SHD Work Order':['declare_materials','reserve','assign','start_visit','propose_estimate','restore','accept_work','create_demand','prepare_invoice','correct_restoration','create_stock_count'],
     'SHD Visit':['start_visit','finish_visit','log_time','consume'], 'SHD Time Log':['reconcile_charge'],
     'SHD Material Use':['reconcile_charge'], 'SHD Wait Interval':['end_wait'],
     'SHD Agreement':['activate','revoke'], 'SHD PM Plan':['activate','generate_pm','revoke'],
     'SHD PM Occurrence':['generate_pm','complete_pm','postpone_pm'], 'SHD Finding':['classify_finding'],
-    'SHD Reservation':['available_stock','reserve','transfer_reserved','consume','release_reservation'],
-    'SHD Demand':['create_demand','requisition','prepare_purchase_order','approve_purchase_order','receive_purchase'],
+    'SHD Reservation':['available_stock','reserve','transfer_reserved','consume','release_reservation','return_unused_material'],
+    'SHD Demand':['create_demand','requisition','prepare_purchase_order','approve_purchase_order','receive_purchase',
+      'allocate_demand_supply','update_demand_eta','prepare_supplementary_purchase','close_remaining_demand','close_purchase_supply'],
+    'SHD Demand Supply':['approve_supplementary_purchase','refresh_purchase_decision'],
+    'SHD Stock Review':['review_stock_reconciliation','revise_stock_review'],
+    'Sales Invoice':['abandon_draft_invoice','cancel_service_invoice'],
+    'Purchase Receipt':['return_rejected_purchase'], 'Stock Reconciliation':['prepare_stock_review'],
     'SHD Estimate':['propose_estimate','decide_estimate'], 'SHD Charge':['reconcile_charge','prepare_invoice','cancel_service_invoice'],
     'SHD Knowledge':['activate','search_knowledge','revoke'], 'SHD KPI Snapshot':['snapshot_kpis'],
     'SHD Access Grant':['revoke'], 'SHD Contact Authority':['revoke'], 'SHD Technician':['revoke'],
@@ -67,6 +86,11 @@
     priority:['Low','Medium','High','Urgent'], classification:['Callback','Related','New'], disposition:['Monitor','Repair','No fault'],
     work_kind:['Labor','Travel','Waiting'], source_type:['Material','Time'], billing_policy:['Warranty','Billable','Goodwill'] };
   const tables = {
+    counts: [{fieldname:'item',fieldtype:'Link',options:'Item',label:'Vật tư',reqd:1,in_list_view:1},
+      {fieldname:'warehouse',fieldtype:'Link',options:'Warehouse',label:'Kho kiểm kê',reqd:1,in_list_view:1},
+      {fieldname:'quantity',fieldtype:'Float',label:'Lượng thực tế',reqd:1,in_list_view:1}],
+    quantities: [{fieldname:'row',fieldtype:'Data',label:'ID dòng kiểm kê',reqd:1,in_list_view:1},
+      {fieldname:'quantity',fieldtype:'Float',label:'Lượng đếm thật',reqd:1,in_list_view:1}],
     requirements: [{fieldname:'item',fieldtype:'Link',options:'Item',label:'Vật tư',reqd:1,in_list_view:1},
       {fieldname:'warehouse',fieldtype:'Link',options:'Warehouse',label:'Kho',reqd:1,in_list_view:1},
       {fieldname:'quantity',fieldtype:'Float',label:'Số lượng',reqd:1,in_list_view:1}],
@@ -116,6 +140,8 @@
     else if (selects[name]) Object.assign(field,{fieldtype:'Select',options:selects[name]});
     else if (tables[name]) Object.assign(field,{fieldtype:'Table',fields:tables[name],in_place_edit:true,data:[]});
     else if (['approve','completed','required_for_restoration','auto_revision'].includes(name)) Object.assign(field,{fieldtype:'Check',reqd:0});
+    else if (name==='expected_revision') field.fieldtype='Int';
+    else if (name==='evidence_refs') Object.assign(field,{fieldtype:'Code',options:'JSON'});
     else if (name.endsWith('_at') || ['as_of','starts_at','ends_at','period_start','period_end'].includes(name)) field.fieldtype='Datetime';
     else if (['delivery_date','new_due'].includes(name)) field.fieldtype='Date';
     else if (['hours','billable_hours','rate','labor_cost_rate'].includes(name)) field.fieldtype='Float';
@@ -128,6 +154,18 @@
     }
     if (current && (links[name]===current.doctype)) field.default=current.name;
     else if (current && current[name] != null && typeof current[name] !== 'object') field.default=current[name];
+    if(current && name==='expected_revision') field.default=current.revision;
+    if(current && name==='expected_modified') field.default=current.modified;
+    if(current && name==='work_order_id' && current.work_order) field.default=current.work_order;
+    if(current && name==='work_order_id' && current.custom_shd_work_order) field.default=current.custom_shd_work_order;
+    if(['SHD Stock Review','SHD Demand Supply'].includes(current?.doctype) && name==='expected_modified') {
+      const details=typeof current.details==='string'?JSON.parse(current.details):current.details;
+      field.default=details?.native_modified;
+    }
+    if(current && name==='binding_hash' && !field.default && current.details) {
+      const details=typeof current.details==='string'?JSON.parse(current.details):current.details;
+      field.default=details.purchase_binding_hash;
+    }
     return field;
   }
   async function openCommand(current, refresh) {
@@ -137,8 +175,16 @@
     const choose = new frappe.ui.Dialog({title:'Thao tác nghiệp vụ',fields:[{fieldname:'command',label:'Thao tác',fieldtype:'Select',
       options:relevant.map(c=>({value:c.command,label:labels[c.command]||c.command})),reqd:1}],
       primary_action_label:'Tiếp tục',primary_action(values){
-        choose.hide(); const selected=catalog.find(c=>c.command===values.command); const key=crypto.randomUUID();
+        choose.hide(); const selected=catalog.find(c=>c.command===values.command);
+        let key=crypto.randomUUID(), submittedBinding=null, sending=false;
         const fields=selected.arguments.map(arg=>argumentField(arg,current));
+        if(selected.command==='close_purchase_supply') {
+          // Service authority does not grant native PO Link lookup permissions.
+          // Default from the authorized SHD record; server checks the exact PO.
+          const source=fields.find(f=>f.fieldname==='purchase_order');
+          Object.assign(source,{fieldtype:'Data',options:undefined,label:'Đơn mua cần kết thúc',
+            description:'Mã đơn mua của nhu cầu; hệ thống kiểm tra lại trước khi kết thúc.'});
+        }
         if(current && selected.command==='create_work_order') {
           const kinds={'SHD Incident':'INCIDENT','SHD Request':'SERVICE_REQUEST','SHD PM Occurrence':'PM_OCCURRENCE'};
           if(kinds[current.doctype]) {
@@ -152,17 +198,33 @@
         }
         const dialog=new frappe.ui.Dialog({title:labels[selected.command]||selected.command,fields,size:'large',
           primary_action_label:'Ghi nhận',async primary_action(payload){
+            if(sending) return;
             for(const name of Object.keys(tables)) if(payload[name]) payload[name]=cleanRows(payload[name],tables[name]);
             for(const name of ['approve','completed','required_for_restoration','auto_revision']) if(name in payload) payload[name]=Boolean(payload[name]);
             if(selected.command==='finish_visit') payload.evidence={note:payload.evidence};
-            await submit(selected.command,payload,key,dialog,refresh);
+            if(payload.evidence_refs) payload.evidence_refs=JSON.parse(payload.evidence_refs);
+            const binding=JSON.stringify(payload);
+            if(submittedBinding!==null && submittedBinding!==binding) {
+              frappe.msgprint('Nội dung đã đổi sau lần gửi. Hãy đối soát kết quả cũ trước khi tạo ý định mới.'); return;
+            }
+            submittedBinding=binding; sending=true;
+            try { await submit(selected.command,payload,key,dialog,refresh); }
+            catch(error) {
+              if(error?.status===417 && !JSON.stringify(error.responseJSON||{}).includes('IDEMPOTENCY_CONFLICT')) {
+                // A confirmed validation rollback permits a corrected new intent.
+                // An uncertain transport failure keeps the original key/binding.
+                submittedBinding=null; key=crypto.randomUUID();
+              }
+              throw error;
+            }
+            finally { sending=false; }
           }});dialog.show();
       }});choose.show();
   }
-  async function openMaster(refresh) {
+  async function openMaster(refresh, onlyType) {
     const {message:catalog}=await frappe.call('smart_helpdesk.api.master_catalog');
     const choose=new frappe.ui.Dialog({title:'Tạo hồ sơ nghiệp vụ',fields:[{fieldname:'type',fieldtype:'Select',label:'Loại hồ sơ',
-      options:Object.keys(catalog),reqd:1}],primary_action_label:'Tiếp tục',primary_action(values){
+      options:Object.keys(catalog).filter(type=>!onlyType || type===onlyType),default:onlyType,reqd:1}],primary_action_label:'Tiếp tục',primary_action(values){
       choose.hide(); const recordType=values.type; const key=crypto.randomUUID();
       const fields=catalog[recordType].map(f=>({...f,fieldtype:f.fieldtype==='JSON'?'Code':f.fieldtype,
         options:f.fieldtype==='JSON'?'JSON':f.options}));
@@ -175,15 +237,24 @@
     }});choose.show();
   }
   window.shd_operations={openCommand,openMaster};
+  for(const doctype of ['Stock Reconciliation','Purchase Receipt','Sales Invoice']) {
+    frappe.ui.form.on(doctype,{refresh(frm){
+      if(!frm.is_new() && (frm.doc.custom_shd_work_order || frm.doc.custom_shd_demand))
+        frm.add_custom_button('Thao tác dịch vụ',()=>openCommand(frm.doc,()=>frm.reload_doc()));
+    }});
+  }
   const names=['Site','Access Grant','Contact Authority','Equipment','Agreement','Entitlement','Request','Incident','Work Source',
     'Work Order','Technician','Visit','Time Log','Acceptance','Wait Interval','PM Plan','PM Occurrence','Finding','Reservation',
-    'Material Use','Compatibility','Demand','Estimate','Charge','Knowledge','KPI Snapshot','Event','Command'];
+    'Material Use','Compatibility','Demand','Estimate','Charge','Knowledge','KPI Snapshot','Event','Command',
+    'Material Plan Line','Material Return','Stock Review','Supply Allocation','Demand Supply'];
   for(const shortName of names){
     const doctype='SHD '+shortName;
     frappe.ui.form.on(doctype,{refresh(frm){
       frm.disable_save();
       if(frm.is_new()) {frappe.set_route('List',doctype); return;}
-      frm.add_custom_button('Thao tác nghiệp vụ',()=>openCommand(frm.doc));
+      frm.add_custom_button('Thao tác nghiệp vụ',()=>openCommand(frm.doc,()=>frm.reload_doc()));
+      if(doctype==='SHD Work Order')
+        frm.add_custom_button('Tổng quan ca',()=>window.location.assign('/desk/shd-case?work_order_id='+encodeURIComponent(frm.doc.name)));
     }});
     frappe.listview_settings[doctype]={onload(list){
       const current={doctype};
