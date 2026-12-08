@@ -171,14 +171,14 @@ Write dùng `declare_materials`, `reserve`, `transfer_reserved`, `consume`, `rel
 
 IC-02 bổ sung tương thích: `POST smart_helpdesk.supply_queries.get_material_readiness_v2`
 giữ input v1 nhưng trả `contract_version=2.0`. Mỗi item có `plan_line` SourceRef
-nullable cho lịch sử, `item`, `uom`, các decimal string `planned_qty`,
+nullable cho lịch sử, `item`, `warehouse` là kho trong dòng kế hoạch, `uom`, các decimal string `planned_qty`,
 `consumed_qty`, `remaining_required_qty`, `usable_reserved_qty`, `shortage_qty`
-và `reservations` (source, warehouse, status, remaining_qty, expires_at).
+cùng `expired_before_needed_at_qty` và `reservations` (source, warehouse, status, remaining_qty, expires_at).
 `data.locations` tách riêng actual/held/available theo item/kho; không cộng lượng
 kế hoạch lặp qua các kho nhận custody. `ready` tính theo lượng còn cần cho các
 lượt tiếp theo; WO đã Technically complete/Customer accepted/terminal không còn
 nhu cầu tiêu hao. Hold quá hạn và kho cách ly/đang chờ kiểm kê không usable.
-V1 giữ nguyên semantics cũ để consumer chuyển phiên bản có chủ đích.
+V1 giữ semantics cũ. Trên nhánh tích hợp, M03 đọc v2 ở server cho lịch và màn hình KTV, bao gồm lượt tiếp theo sau khi đã dùng một phần vật tư.
 
 ### IC-03 — M06 cấp cung ứng và ETA cho M02/M03
 
@@ -192,7 +192,9 @@ Baseline chưa có allocation đầy đủ để suy `usable_allocated_qty` cho 
 
 Write **đề xuất** `update_demand_eta(demand, expected_revision, eta, reason)` qua `api.execute`, role AIS Purchasing hoặc AIS Service Manager, Inventory operate đúng scope. `expected_revision` là số nguyên dương, `eta` là Date, `reason` bắt buộc. Lock demand, kiểm revision và trạng thái chưa kết thúc, ghi ETA + actor/reason/audit, tăng revision, trả core.result. Revision sai từ chối STALE_VERSION, payload cũ cùng key replay receipt theo giao thức chung.
 
-M02 chỉ hiển thị ETA mua như một nguồn cung ứng. Cập nhật ETA xử lý khách dùng thao tác wait/end_wait của M02 hoặc command mới được thiết kế riêng. Test mua trễ, đổi ETA hai người cạnh tranh, PO nhận đủ tổng nhưng còn thiếu hàng dùng được và việc mua bù không nhân demand.
+B07 đọc trạng thái cung ứng IC-03 từ server theo quyền của tài khoản chạy lịch. Hệ thống chỉ cảnh báo nhu cầu còn mở có ETA trễ. Chạy lại cùng nguồn, người nhận và mốc ETA sử dụng khóa chống trùng của Notification Log.
+
+M02 hiển thị ETA mua như một nguồn cung ứng. Cập nhật ETA xử lý khách dùng thao tác wait/end_wait của M02 hoặc command mới được thiết kế riêng. Test mua trễ, đổi ETA hai người cạnh tranh, PO nhận đủ tổng nhưng còn thiếu hàng dùng được và việc mua bù không nhân demand.
 
 ### IC-04 — M07 cấp tài chính cho KPI, portal kế toán
 
@@ -202,7 +204,7 @@ Endpoint `POST smart_helpdesk.finance_queries.get_work_order_finance`. Input `wo
 
 `data` gồm `work_order` SourceRef, `currency`, `charges`, `invoices`. Charge gồm `source` SourceRef, `status`, `source_type`, `source_name`, `billing_policy`, `quantity`, `rate`, `cost` nullable, `invoice` SourceRef nullable. Invoice gồm `source` SourceRef, `docstatus` 0/1/2, `currency`, `net_total`, `grand_total`, `outstanding_amount`, `payment_sources` SourceRef[].
 
-Native SourceRef phải kiểm cả quyền native và quan hệ SHD/scope. Payment Sources chỉ trả allocation liên quan invoice này. Giữ riêng từng invoice, không cộng khác currency. Snapshot KPI tiếp tục tính theo reporting.py; B06 hiển thị kết quả snapshot, dùng read mới để drill-down và đối chiếu.
+Native SourceRef phải kiểm cả quyền native và quan hệ SHD/scope. Payment Sources chỉ trả allocation liên quan invoice này. Giữ riêng từng invoice, không cộng khác currency. `paid_amount` là tổng phân bổ của phiếu thu đã ghi sổ cho hóa đơn này. B06 lấy công nợ hiện hành từ Sales Invoice và khoản đã phân bổ từ Payment Entry theo quyền native. Doanh thu vẫn bám sự kiện hóa đơn đã ghi sổ tại mốc snapshot. Màn hình báo số đã phân bổ hiện hành cạnh số còn nợ và báo thiếu quyền nếu chi tiết phiếu thu bị giới hạn.
 
 Write dùng `propose_estimate`, `reconcile_charge`, `prepare_invoice`, `cancel_service_invoice` và `abandon_draft_invoice` theo plan C. Invoice DTO thêm `abandoned` boolean; bỏ draft giữ record/audit và reopen đúng charge, không xóa lịch sử. Submit invoice/Payment Entry dùng native permission cùng SHD scope guard. Mức kiểm chứng quyền xem tracker/evidence, không suy tất cả native roles đã được audit. Các DTO C có [schema thực thi](contracts/c-delivery.schema.json).
 

@@ -1,0 +1,63 @@
+{
+ "draft": {
+  "docstatus": 0,
+  "doctype": "SHD Agent Draft",
+  "document_id": "1927atk114",
+  "effect_count": 1
+ },
+ "material_uses_created_for_draft": 0,
+ "read_artifacts": {
+  "embedding_model": "amazon.titan-embed-text-v2:0",
+  "knowledge_generation_count": 2,
+  "opened_knowledge": "s1odrtguhv",
+  "opened_page": 1
+ },
+ "reservations_created_for_draft": 0,
+ "runs": [
+  {
+   "counters": {
+    "active_ms": 5234,
+    "embedding_tokens": 52,
+    "model_turns": 1,
+    "steps": 11,
+    "tokens": 2332,
+    "tool_attempts": 10
+   },
+   "error_code": null,
+   "intent": "US-44",
+   "model": "amazon.nova-lite-v1:0",
+   "name": "0gtfghq4t2",
+   "status": "PARTIAL"
+  },
+  {
+   "counters": {
+    "active_ms": 5651,
+    "embedding_tokens": 50,
+    "model_turns": 1,
+    "steps": 4,
+    "tokens": 1886,
+    "tool_attempts": 3
+   },
+   "error_code": null,
+   "intent": "US-42",
+   "model": "amazon.nova-lite-v1:0",
+   "name": "va0ntbjtun",
+   "status": "PARTIAL"
+  },
+  {
+   "counters": {
+    "active_ms": 1953,
+    "embedding_tokens": 46,
+    "model_turns": 0,
+    "steps": 3,
+    "tokens": 46,
+    "tool_attempts": 3
+   },
+   "error_code": "SOURCES_CHANGED",
+   "intent": "US-42",
+   "model": "amazon.nova-lite-v1:0",
+   "name": "uja72ge94a",
+   "status": "BLOCKED"
+  }
+ ]
+}

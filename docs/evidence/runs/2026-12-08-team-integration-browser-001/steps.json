@@ -1,0 +1,112 @@
+[
+  {
+    "case_id": "KTV",
+    "step_id": "observed-final-state",
+    "at": "2026-12-08T15:36:36.445986+07:00",
+    "actor": "AIS Field Technician",
+    "route": "/desk/shd-work-order/s1iblk0u13",
+    "purpose": "Hai lượt dùng chung hai vật tư đã giữ",
+    "action": "Bắt đầu, xuất dùng một lọc, kết thúc lượt với Cần quay lại. Bắt đầu lượt mới, thử xuất hai lọc rồi sửa còn một lọc, kết thúc và xác nhận khôi phục.",
+    "expected": "Lượt hai dùng phần vật tư còn lại của kế hoạch, thao tác vượt lượng giữ bị từ chối.",
+    "actual": "Lượt 1 Incomplete, lượt 2 Completed. Có hai phiếu xuất kho đã ghi sổ, mỗi phiếu một lọc. Tồn 18 → 16, phiếu giữ còn 0. M03 hiển thị đúng hai lượt.",
+    "status": "PASS",
+    "document_ids": [
+      "s1iblk0u13",
+      "su9id7dpk3",
+      "tlspp0erj8",
+      "MAT-STE-2026-00022",
+      "MAT-STE-2026-00023"
+    ],
+    "screenshot": "screenshots/ktv-final.jpg"
+  },
+  {
+    "case_id": "ETA",
+    "step_id": "observed-final-state",
+    "at": "2026-12-08T15:36:36.445986+07:00",
+    "actor": "AIS Purchasing / AIS Dispatcher",
+    "route": "/desk/notification-log/tfcvvr9hgb",
+    "purpose": "Cảnh báo thiếu vật tư đến điều phối viên",
+    "action": "Đổi ETA từ 11/12 sang 13/12 bằng lệnh giao diện, chạy job Bench hai lần và mở Notification Log bằng tài khoản điều phối.",
+    "expected": "Nguồn IC-03 giữ ngày ETA mới. Điều phối viên nhận một cảnh báo, chạy lại không tạo trùng.",
+    "actual": "Job gửi 1 ở lượt đầu và 0 ở lượt sau, deduplicated 1. Mở cảnh báo thấy còn thiếu 1 và ETA vượt ngày cần 11/12.",
+    "status": "PASS",
+    "document_ids": [
+      "s10311cjud",
+      "tfcvvr9hgb"
+    ],
+    "screenshot": "screenshots/eta-dispatch.jpg"
+  },
+  {
+    "case_id": "FINANCE",
+    "step_id": "observed-final-state",
+    "at": "2026-12-08T15:36:36.445986+07:00",
+    "actor": "AIS Billing Accountant / Accounts User",
+    "route": "/desk/shd-kpi",
+    "purpose": "Đối chiếu số thực thu và công nợ theo kỳ dịch vụ",
+    "action": "Từ hóa đơn đã ghi sổ, chọn Create → Payment, nhập 200.000 VND, Save, Submit. Mở lại KPI.",
+    "expected": "Khoản phân bổ 200.000 VND, còn nợ 400.000 VND và doanh thu ghi sổ 600.000 VND.",
+    "actual": "ERPNext lưu phiếu thu docstatus 1, IC-04 trả allocation đúng và KPI hiện cả ba số.",
+    "status": "PASS",
+    "document_ids": [
+      "ACC-SINV-2026-00006",
+      "ACC-PAY-2026-00002",
+      "s2fsoslcs8"
+    ],
+    "screenshot": "screenshots/payment-kpi.jpg"
+  },
+  {
+    "case_id": "PORTAL",
+    "step_id": "observed-final-state",
+    "at": "2026-12-08T15:36:36.445986+07:00",
+    "actor": "AIS Customer Portal A / B",
+    "route": "/shd_portal",
+    "purpose": "Khách làm được các bước trong phạm vi của mình",
+    "action": "Khách A gửi yêu cầu, duyệt dự toán của ca KTV và nghiệm thu sau khi khôi phục. Khách B mở Portal và thử đọc mã yêu cầu A.",
+    "expected": "Quyết định đúng quyền được ghi nhận. Khách B chỉ thấy phạm vi B và bị từ chối Request A.",
+    "actual": "Khách A tạo Request, duyệt 300.000 VND và nghiệm thu WO. Khách B nhận HTTP 403.",
+    "status": "PASS",
+    "document_ids": [
+      "ts1c1nfe2q",
+      "s1iiknsb8r",
+      "s1iblk0u13"
+    ],
+    "screenshot": "screenshots/portal-accepted.jpg"
+  },
+  {
+    "case_id": "AI-READ",
+    "step_id": "observed-final-state",
+    "at": "2026-12-08T15:36:36.445986+07:00",
+    "actor": "AIS Field Technician",
+    "route": "/shd_agent?run=va0ntbjtun",
+    "purpose": "Kiểm nguồn trước khi dùng câu trả lời",
+    "action": "Gửi câu hỏi US-42 trên máy DEMO-AIR-001, mở link SOP ở trang 1. Gửi một yêu cầu vượt phân quyền.",
+    "expected": "Có dẫn nguồn đọc được và ghi thông tin còn thiếu. Yêu cầu vượt quyền bị từ chối trước khi tạo run.",
+    "actual": "Nova Lite và Titan chạy thật. Kết quả PARTIAL có SOP trang 1 và Finding 7,2 mm/s. Run đồng thời với thay đổi hồ sơ bị chặn SOURCES_CHANGED. Prompt vượt quyền bị chặn.",
+    "status": "PASS",
+    "document_ids": [
+      "va0ntbjtun",
+      "uja72ge94a",
+      "s1odrtguhv",
+      "s1lamtqehr"
+    ],
+    "screenshot": null
+  },
+  {
+    "case_id": "AI-DRAFT",
+    "step_id": "observed-final-state",
+    "at": "2026-12-08T15:36:36.445986+07:00",
+    "actor": "AIS Field Technician / AIS Service Manager",
+    "route": "/shd_agent?run=0gtfghq4t2",
+    "purpose": "Quản lý duyệt nội dung trước khi tạo nháp vật tư",
+    "action": "KTV gửi US-44 cho một lọc trong kho chính. Quản lý xem và duyệt đề nghị bằng phiên đăng nhập riêng.",
+    "expected": "Chờ duyệt trước khi ghi, sau duyệt chỉ có một nháp docstatus 0.",
+    "actual": "Run đi qua WAITING_APPROVAL và lưu một SHD Agent Draft. Đối chiếu không phát sinh giữ chỗ hay xuất dùng cho WO AI.",
+    "status": "PASS",
+    "document_ids": [
+      "s22efc9uel",
+      "0gtfghq4t2",
+      "1927atk114"
+    ],
+    "screenshot": "screenshots/ai-approved-draft.jpg"
+  }
+]

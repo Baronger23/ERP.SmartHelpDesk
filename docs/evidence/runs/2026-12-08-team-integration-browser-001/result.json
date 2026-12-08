@@ -1,0 +1,135 @@
+{
+  "run_id": "2026-12-08-team-integration-browser-001",
+  "started_at": "2026-12-08T15:24:09+07:00",
+  "finished_at": "2026-12-08T15:36:36.445986+07:00",
+  "task_ids": [
+    "A01",
+    "A02",
+    "A05",
+    "B03",
+    "B04",
+    "B06",
+    "B07",
+    "C01",
+    "C03",
+    "C04"
+  ],
+  "code_ref": {
+    "base_sha": "5f48e6d",
+    "branch": "codex/team-integration",
+    "dirty": true,
+    "patch_ref": "21f470e19b8f4e30b2d08f880703d8229bb369b0",
+    "note": "Thao tác browser diễn ra trong khi hoàn thiện bản vá. Màn hình kết quả được đối chiếu lại sau commit."
+  },
+  "layer": "browser",
+  "environment": {
+    "runner": "Bench trên WSL Ubuntu",
+    "browser": "Chrome DevTools",
+    "site": "shd-test.team.localhost",
+    "port": 8002,
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "database": "MariaDB 10.11.14"
+  },
+  "commands": [
+    {
+      "command": "Chrome DevTools, sáu nhóm ca theo vai trò mô tả trong steps.json",
+      "exit_code": 0,
+      "artifact": "steps.json"
+    },
+    {
+      "command": "bench --site shd-test.team.localhost execute smart_helpdesk.tasks.dispatch_due_alerts (hai lần)",
+      "exit_code": 0,
+      "artifact": "ui-reconciliation.json"
+    },
+    {
+      "command": "Đối chiếu chứng từ và biên nhận bằng Frappe Python API trên site test",
+      "exit_code": 0,
+      "artifact": "agent-reconciliation.json"
+    }
+  ],
+  "results": [
+    {
+      "test_id": "KTV",
+      "status": "PASS",
+      "expected": "Lượt hai dùng phần vật tư còn lại của kế hoạch, thao tác vượt lượng giữ bị từ chối.",
+      "actual": "Lượt 1 Incomplete, lượt 2 Completed. Có hai phiếu xuất kho đã ghi sổ, mỗi phiếu một lọc. Tồn 18 → 16, phiếu giữ còn 0. M03 hiển thị đúng hai lượt.",
+      "document_ids": [
+        "s1iblk0u13",
+        "su9id7dpk3",
+        "tlspp0erj8",
+        "MAT-STE-2026-00022",
+        "MAT-STE-2026-00023"
+      ],
+      "artifact": "screenshots/ktv-final.jpg"
+    },
+    {
+      "test_id": "ETA",
+      "status": "PASS",
+      "expected": "Nguồn IC-03 giữ ngày ETA mới. Điều phối viên nhận một cảnh báo, chạy lại không tạo trùng.",
+      "actual": "Job gửi 1 ở lượt đầu và 0 ở lượt sau, deduplicated 1. Mở cảnh báo thấy còn thiếu 1 và ETA vượt ngày cần 11/12.",
+      "document_ids": [
+        "s10311cjud",
+        "tfcvvr9hgb"
+      ],
+      "artifact": "screenshots/eta-dispatch.jpg"
+    },
+    {
+      "test_id": "FINANCE",
+      "status": "PASS",
+      "expected": "Khoản phân bổ 200.000 VND, còn nợ 400.000 VND và doanh thu ghi sổ 600.000 VND.",
+      "actual": "ERPNext lưu phiếu thu docstatus 1, IC-04 trả allocation đúng và KPI hiện cả ba số.",
+      "document_ids": [
+        "ACC-SINV-2026-00006",
+        "ACC-PAY-2026-00002",
+        "s2fsoslcs8"
+      ],
+      "artifact": "screenshots/payment-kpi.jpg"
+    },
+    {
+      "test_id": "PORTAL",
+      "status": "PASS",
+      "expected": "Quyết định đúng quyền được ghi nhận. Khách B chỉ thấy phạm vi B và bị từ chối Request A.",
+      "actual": "Khách A tạo Request, duyệt 300.000 VND và nghiệm thu WO. Khách B nhận HTTP 403.",
+      "document_ids": [
+        "ts1c1nfe2q",
+        "s1iiknsb8r",
+        "s1iblk0u13"
+      ],
+      "artifact": "screenshots/portal-accepted.jpg"
+    },
+    {
+      "test_id": "AI-READ",
+      "status": "PASS",
+      "expected": "Có dẫn nguồn đọc được và ghi thông tin còn thiếu. Yêu cầu vượt quyền bị từ chối trước khi tạo run.",
+      "actual": "Nova Lite và Titan chạy thật. Kết quả PARTIAL có SOP trang 1 và Finding 7,2 mm/s. Run đồng thời với thay đổi hồ sơ bị chặn SOURCES_CHANGED. Prompt vượt quyền bị chặn.",
+      "document_ids": [
+        "va0ntbjtun",
+        "uja72ge94a",
+        "s1odrtguhv",
+        "s1lamtqehr"
+      ],
+      "artifact": "agent-reconciliation.json"
+    },
+    {
+      "test_id": "AI-DRAFT",
+      "status": "PASS",
+      "expected": "Chờ duyệt trước khi ghi, sau duyệt chỉ có một nháp docstatus 0.",
+      "actual": "Run đi qua WAITING_APPROVAL và lưu một SHD Agent Draft. Đối chiếu không phát sinh giữ chỗ hay xuất dùng cho WO AI.",
+      "document_ids": [
+        "s22efc9uel",
+        "0gtfghq4t2",
+        "1927atk114"
+      ],
+      "artifact": "screenshots/ai-approved-draft.jpg"
+    }
+  ],
+  "step_index": "steps.json",
+  "limitations": [
+    "Dữ liệu giả lập và quyền theo vai trò của demo.",
+    "Ảnh ghi màn hình kết quả sau ca. Một số bước thao tác trước khi gửi chỉ có snapshot Chrome và ID đối chiếu.",
+    "AI kiểm trực tiếp US-42 và US-44. Kết quả có trạng thái PARTIAL khi cần xác minh thêm.",
+    "Socket.IO xác thực thành công với localhost:8002. Các tab dùng tên miền shd-test.team.localhost có lỗi phân giải tên miền nội bộ cho Socket.IO, dữ liệu danh sách đã được đối chiếu qua HTTP."
+  ],
+  "overall_status": "PASS"
+}

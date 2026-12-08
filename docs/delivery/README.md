@@ -1,6 +1,6 @@
 # Delivery tracker
 
-Status: Active | Scope: whole product | Updated: 2026-12-02
+Status: Active | Scope: whole product | Updated: 2026-12-08
 
 Đây là nơi duy nhất duy trì trạng thái hiện tại và bước tiếp. Plan giữ thiết
 kế/thứ tự, decision giữ lý do, evidence giữ kết quả từng lần chạy. Cập nhật bảng
@@ -14,6 +14,16 @@ bằng chứng kiểm thử; dùng Git/remote để lấy SHA và trạng thái 
 Chưa ghi nhận merge hoặc triển khai live. Agent phải kiểm Git/runtime
 lại trước thao tác tiếp theo. Code nằm ở `D:\PROJECT\ERP.SmartHelpDesk`; workspace
 ERPNext upstream trước đó là repo khác, không dùng để viết custom app này.
+
+## Nhánh tích hợp nhóm — 08/12/2026
+
+`codex/team-integration` chứa Portal và AI tại `4b9135b`, nhánh B tại
+`6787490` và nhánh C tại `582e3fd`. Bản vá tích hợp `21f470e` nối bộ
+tính sẵn sàng vật tư theo lượng còn cần với M03, IC-03 với lịch cảnh báo và
+Payment Entry với KPI tài chính. Hồi quy sử dụng các site `shd-test.*` độc lập
+trên Bench. [Kết quả Bench](../evidence/runs/2026-12-08-team-integration-bench-001/result.json)
+và [kết quả Chrome](../evidence/runs/2026-12-08-team-integration-browser-001/result.json)
+ghi phạm vi đã chạy và chứng từ mẫu.
 
 ## Tình trạng công việc
 

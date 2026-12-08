@@ -1,0 +1,73 @@
+{
+ "eta": "2026-12-13",
+ "hold": "Consumed",
+ "invoice": {
+  "abandoned": false,
+  "currency": "VND",
+  "docstatus": 1,
+  "grand_total": "600000.0",
+  "net_total": "600000.0",
+  "outstanding_amount": "400000.0",
+  "paid_amount": "200000.0",
+  "payment_sources": [
+   {
+    "doctype": "Payment Entry",
+    "modified": "2026-12-08T15:26:49.420323+07:00",
+    "name": "ACC-PAY-2026-00002",
+    "revision": null
+   }
+  ],
+  "source": {
+   "doctype": "Sales Invoice",
+   "modified": "2026-12-08T15:26:49.570244+07:00",
+   "name": "ACC-SINV-2026-00006",
+   "revision": null
+  }
+ },
+ "material_uses": [
+  {
+   "name": "t2878dc9bp",
+   "quantity": 1.0,
+   "stock_entry": "MAT-STE-2026-00022",
+   "visit": "su9id7dpk3"
+  },
+  {
+   "name": "u9k0j5d3j3",
+   "quantity": 1.0,
+   "stock_entry": "MAT-STE-2026-00023",
+   "visit": "tlspp0erj8"
+  }
+ ],
+ "notification": {
+  "for_user": "team.dispatch@example.invalid",
+  "name": "tfcvvr9hgb",
+  "subject": "[ETA v\u1eadt t\u01b0 v\u01b0\u1ee3t h\u1eb9n] s10311cjud"
+ },
+ "portal": {
+  "accepted_work_order": "s1iblk0u13",
+  "approved_estimate": "s1iiknsb8r",
+  "created_request": "ts1c1nfe2q"
+ },
+ "readiness_v2": {
+  "consumed_qty": "2.0",
+  "planned_qty": "2.0",
+  "ready": true,
+  "remaining_required_qty": "0",
+  "shortage_qty": "0"
+ },
+ "snapshot": "s2fsoslcs8",
+ "stock_after": 16.0,
+ "stock_before": 18.0,
+ "visits": [
+  {
+   "name": "su9id7dpk3",
+   "status": "Incomplete",
+   "technician": "team.tech@example.invalid"
+  },
+  {
+   "name": "tlspp0erj8",
+   "status": "Completed",
+   "technician": "team.tech@example.invalid"
+  }
+ ]
+}
