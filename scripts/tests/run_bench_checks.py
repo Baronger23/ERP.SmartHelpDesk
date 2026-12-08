@@ -92,7 +92,9 @@ def bench_execute(bench, bench_dir, site, method, evidence_dir=None):
                 "error": f"exit {process.returncode}"}
     for line in reversed(process.stdout.splitlines()):
         if line.startswith("{"):
-            return json.loads(line)
+            report = json.loads(line)
+            report.setdefault("scope", method)
+            return report
     return {"scope": method, "success": False, "error": "no JSON report"}
 
 
@@ -217,6 +219,7 @@ def main():
     if tcp_open(args.port):
         fail(f"Web port {args.port} is already in use; stop the test web process or select another port")
     os.environ["SHD_TEST_PORT"] = str(args.port)
+    os.environ["SHD_TEST_HTTP_PORT"] = str(args.port)
 
     # 1b. The bench Redis instances must answer before any site work:
     #     the ERPNext install writes through the cache layer and dies

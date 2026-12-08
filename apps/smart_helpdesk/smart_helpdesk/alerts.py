@@ -42,8 +42,8 @@ def _get_ic03_provider(override=None):
     if override is not None:
         return override
     try:
-        from smart_helpdesk.supply_queries import get_supply_status
-        return get_supply_status
+        from smart_helpdesk.supply_queries import supply_status
+        return supply_status
     except ImportError:
         return None
 
@@ -676,7 +676,7 @@ def _collect_supply_eta_candidates(now, tz_name, policy, stats, supply_provider=
             "name", "revision", "company", "customer", "site", "work_order",
             "item", "warehouse", "needed_at", "eta", "status",
         ],
-        filters=[["status", "not in", ["Fulfilled", "Cancelled"]]],
+        filters=[["status", "not in", ["Fulfilled", "Cancelled", "Closed short"]]],
         order_by="needed_at asc, name asc",
         ignore_permissions=False,
     ).run(as_dict=True)
@@ -913,7 +913,7 @@ def _is_candidate_still_valid(cand, now, supply_provider=None):
             ["name", "company", "customer", "site", "work_order", "status"],
             as_dict=True,
         )
-        if not row or row.status in ("Fulfilled", "Cancelled"):
+        if not row or row.status in ("Fulfilled", "Cancelled", "Closed short"):
             return False, "demand_closed"
         if not permits(frappe._dict({"doctype": "SHD Demand", **row}), "read", user=recipient):
             return False, "recipient_scope_revoked"

@@ -1,6 +1,7 @@
 """Automated unit, contract, race-condition, security & browser setup tests for Task B07 (Alerts & Notifications)."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
+from unittest.mock import patch
 
 import frappe
 from frappe.utils import get_datetime, now_datetime
@@ -339,8 +340,9 @@ def run():
                 },
             }
 
-        # A. Verify C03 PENDING_INTEGRATION when no supply_provider passed
-        r_no_c03 = run_alert_cycle(ctx["notifier"], now_override=now, rules={"SLA_RESPONSE", "SUPPLY_ETA"})
+        # A. Verify fallback when the C03 provider is unavailable.
+        with patch("smart_helpdesk.alerts._get_ic03_provider", return_value=None):
+            r_no_c03 = run_alert_cycle(ctx["notifier"], now_override=now, rules={"SLA_RESPONSE", "SUPPLY_ETA"})
         assert r_no_c03["c03_eta_status"] == "PENDING_INTEGRATION"
         assert r_no_c03["sent"] > 0
 

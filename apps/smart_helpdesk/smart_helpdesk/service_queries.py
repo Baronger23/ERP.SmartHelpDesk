@@ -346,8 +346,8 @@ def _parse_schedule_window(start_date, end_date, tz_name):
 
 def _get_ic02_provider():
     try:
-        from smart_helpdesk.supply_queries import get_material_readiness
-        return get_material_readiness
+        from smart_helpdesk.supply_queries import material_readiness_v2
+        return material_readiness_v2
     except ImportError:
         return None
 
@@ -366,7 +366,8 @@ def _batch_material_readiness(work_orders, needed_at_by_wo, tz_name):
                 res = ic02_provider(work_order_id=wo.name, needed_at=iso_timestamp(needed_at, tz_name))
             except Exception:
                 res = None
-            payload = res.get("data") if isinstance(res, dict) and res.get("contract_version") == "1.0" else None
+            version = res.get("contract_version") if isinstance(res, dict) else None
+            payload = res.get("data") if version in {"1.0", "2.0"} else None
             if not isinstance(payload, dict) or not isinstance(payload.get("ready"), bool) or not isinstance(payload.get("items"), list):
                 out[wo.name] = {
                     "ready": None,
@@ -375,11 +376,15 @@ def _batch_material_readiness(work_orders, needed_at_by_wo, tz_name):
                     "items": [],
                 }
                 continue
+            items = payload["items"]
+            if version == "2.0":
+                items = [{**item, "required_qty": item["remaining_required_qty"],
+                          "reserved_for_work_order_qty": item["usable_reserved_qty"]} for item in items]
             out[wo.name] = {
                 "ready": payload["ready"],
                 "status": "READY" if payload["ready"] else "SHORTAGE",
                 "source": "ic02_supply_queries",
-                "items": payload["items"],
+                "items": items,
             }
         return out
 
@@ -2323,8 +2328,8 @@ def _has_finance_snapshot_access(user, user_roles, company=None, customer=None, 
 
 def _get_ic04_provider():
     try:
-        from smart_helpdesk.finance_queries import get_work_order_finance
-        return get_work_order_finance
+        from smart_helpdesk.finance_queries import payment_allocations
+        return payment_allocations
     except ImportError:
         return None
 
@@ -2692,6 +2697,7 @@ def _snapshot_finance_summary(snap_doc, metrics, tz_name):
         "submitted": {"count": 0, "net_total": "0", "grand_total": "0", "outstanding_amount": "0"},
         "cancelled": {"count": 0, "net_total": "0", "grand_total": "0"},
     }
+    payment_summary = {"native_payment_restricted": False, "count": 0, "allocated_amount": "0"} if ic04 else None
     estimate_summary = {"approved_count": 0, "approved_amount": "0", "awaiting_count": 0, "awaiting_amount": "0"}
     charge_summary = {"reconciled_count": 0, "allocated_count": 0}
 
@@ -2699,7 +2705,7 @@ def _snapshot_finance_summary(snap_doc, metrics, tz_name):
         try:
             inv_rows = frappe.qb.get_query(
                 "Sales Invoice",
-                fields=["name", "docstatus", "currency", "net_total", "grand_total", "outstanding_amount", "modified"],
+                fields=["name", "company", "customer", "docstatus", "currency", "net_total", "grand_total", "outstanding_amount", "modified"],
                 filters=[["custom_shd_work_order", "in", wo_names]],
                 ignore_permissions=False,
             ).run(as_dict=True)
@@ -2715,6 +2721,16 @@ def _snapshot_finance_summary(snap_doc, metrics, tz_name):
                     b["net"] += Decimal(str(inv.net_total or 0))
                     b["grand"] += Decimal(str(inv.grand_total or 0))
                     b["out"] += Decimal(str(inv.outstanding_amount or 0))
+            if ic04:
+                allocations, restricted = ic04([inv for inv in inv_rows if inv.docstatus == 1])
+                if restricted:
+                    payment_summary = {"native_payment_restricted": True, "count": None, "allocated_amount": None}
+                else:
+                    entries = [entry for per_invoice in allocations.values() for entry in per_invoice]
+                    payment_summary.update(
+                        count=len({payment.name for payment, _ in entries}),
+                        allocated_amount=str(sum((Decimal(str(amount or 0)) for _, amount in entries), Decimal(0))),
+                    )
             invoice_breakdown["draft"] = {"count": buckets[0]["count"], "net_total": str(buckets[0]["net"]), "grand_total": str(buckets[0]["grand"])}
             invoice_breakdown["submitted"] = {
                 "count": buckets[1]["count"],
@@ -2725,6 +2741,7 @@ def _snapshot_finance_summary(snap_doc, metrics, tz_name):
             invoice_breakdown["cancelled"] = {"count": buckets[2]["count"], "net_total": str(buckets[2]["net"]), "grand_total": str(buckets[2]["grand"])}
         except frappe.PermissionError:
             invoice_breakdown["native_invoice_restricted"] = True
+            payment_summary = None
 
         for est in frappe.qb.get_query(
             "SHD Estimate",
@@ -2756,6 +2773,7 @@ def _snapshot_finance_summary(snap_doc, metrics, tz_name):
         "cohort_finance": fin,
         "invoice_breakdown": invoice_breakdown,
         "estimate_summary": estimate_summary,
+        "payment_summary": payment_summary,
         "charge_summary": charge_summary,
     }
 

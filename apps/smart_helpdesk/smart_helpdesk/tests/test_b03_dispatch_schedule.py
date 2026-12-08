@@ -35,7 +35,6 @@ def _setup_b03_fixtures():
         KEEPER,
         MANAGER,
         PART,
-        TECH,
         WAREHOUSE,
         setup_dataset,
     )
@@ -47,10 +46,12 @@ def _setup_b03_fixtures():
 
     frappe.set_user("Administrator")
 
-    # Add a second active technician (different skill & secondary user) and a scoped Customer-A-only dispatcher
+    tech1 = "b03.tech1@example.invalid"
     tech2 = "b03.tech2@example.invalid"
+    tech_elec = "b03.tech.elec@example.invalid"
     disp_a = "b03.dispatch.a@example.invalid"
-    for email, role in ((tech2, "AIS Field Technician"), (disp_a, "AIS Dispatcher")):
+    for email, role in ((tech1, "AIS Field Technician"), (tech2, "AIS Field Technician"),
+                        (tech_elec, "AIS Field Technician"), (disp_a, "AIS Dispatcher")):
         if not frappe.db.exists("User", email):
             frappe.get_doc({
                 "doctype": "User",
@@ -60,33 +61,14 @@ def _setup_b03_fixtures():
                 "roles": [{"role": role}],
             }).insert(ignore_permissions=True)
 
-    # Ensure tech2 has active SHD Technician profile with skill ["electrical"]
-    if not frappe.db.exists("SHD Technician", {"user": tech2}):
-        _call("Administrator", "register", record_type="SHD Technician", values={
-            "company": COMPANY,
-            "user": tech2,
-            "skills": ["electrical", "compressor"],
-            "available_from": past - timedelta(days=30),
-            "available_until": future + timedelta(days=30),
-        })
-    # Ensure a third technician who ONLY has "electrical" (lacks "compressor")
-    tech_elec = "b03.tech.elec@example.invalid"
-    if not frappe.db.exists("User", tech_elec):
-        frappe.get_doc({
-            "doctype": "User",
-            "email": tech_elec,
-            "first_name": "elec",
-            "send_welcome_email": 0,
-            "roles": [{"role": "AIS Field Technician"}],
-        }).insert(ignore_permissions=True)
-    if not frappe.db.exists("SHD Technician", {"user": tech_elec}):
-        _call("Administrator", "register", record_type="SHD Technician", values={
-            "company": COMPANY,
-            "user": tech_elec,
-            "skills": ["electrical"],
-            "available_from": past - timedelta(days=30),
-            "available_until": future + timedelta(days=30),
-        })
+    for email, skills in ((tech1, ["compressor"]), (tech2, ["electrical", "compressor"]),
+                          (tech_elec, ["electrical"])):
+        if not frappe.db.exists("SHD Technician", {"user": email}):
+            _call("Administrator", "register", record_type="SHD Technician", values={
+                "company": COMPANY, "user": email, "skills": skills,
+                "available_from": past - timedelta(days=30),
+                "available_until": future + timedelta(days=30),
+            })
 
     site_a = frappe.db.get_value("SHD Site", {"customer": CUSTOMER_A, "title": "ACC Factory A"}) or frappe.db.get_value("SHD Site", {"customer": CUSTOMER_A})
     site_b = frappe.db.get_value("SHD Site", {"customer": CUSTOMER_B, "title": "ACC Factory B"}) or frappe.db.get_value("SHD Site", {"customer": CUSTOMER_B})
@@ -100,6 +82,7 @@ def _setup_b03_fixtures():
 
     # Ensure active grants for tech2, tech_elec, and Customer-A-only dispatcher (Service only, NO Inventory)
     for u, res_type, cust, st in (
+        (tech1, "All", None, None),
         (tech2, "All", None, None),
         (tech_elec, "All", None, None),
         (disp_a, "Service", CUSTOMER_A, site_a),
@@ -133,9 +116,9 @@ def _setup_b03_fixtures():
     ag_a = ensure_agreement(CUSTOMER_A, site_a, "ACC Agreement A")
     ag_b = ensure_agreement(CUSTOMER_B, site_b, "ACC Agreement B")
 
-    # Find a non-overlapping future window after any existing bookings on TECH / tech2
+    # Find a non-overlapping future window after any existing bookings for these test technicians
     max_end = frappe.db.sql("""SELECT MAX(scheduled_end) FROM `tabSHD Work Order`
-        WHERE technician IN (%s, %s, %s) AND status NOT IN ('Closed','Cancelled')""", (TECH, tech2, tech_elec))[0][0]
+        WHERE technician IN (%s, %s, %s) AND status NOT IN ('Closed','Cancelled')""", (tech1, tech2, tech_elec))[0][0]
     base_slot = max(now + timedelta(days=2), (frappe.utils.get_datetime(max_end) + timedelta(hours=2)) if max_end else now + timedelta(days=2))
     base_slot = base_slot.replace(minute=0, second=0, microsecond=0)
     # Keep slots safely inside TECH availability (future = now + 30d)
@@ -148,7 +131,7 @@ def _setup_b03_fixtures():
         "company": COMPANY, "customer_a": CUSTOMER_A, "customer_b": CUSTOMER_B,
         "site_a": site_a, "site_b": site_b, "eq_a": eq_a, "eq_b": eq_b,
         "ag_a": ag_a, "ag_b": ag_b, "warehouse": WAREHOUSE, "part": PART,
-        "dispatch": DISPATCH, "manager": MANAGER, "tech1": TECH, "tech2": tech2,
+        "dispatch": DISPATCH, "manager": MANAGER, "tech1": tech1, "tech2": tech2,
         "tech_elec": tech_elec, "disp_a": disp_a, "cust_a": CUST_A, "cust_b": CUST_B,
         "keeper": KEEPER, "now": now, "past": past, "future": future, "slot_base": base_slot,
     }

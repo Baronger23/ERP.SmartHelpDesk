@@ -38,6 +38,12 @@ USERS = {
 }
 
 
+def _is_demo_site():
+    return frappe.local.site == "shd.localhost" or (
+        frappe.local.site.startswith("shd-test.") and frappe.conf.get("allow_tests")
+    )
+
+
 def user(role):
     return f"demo.{role}@example.invalid"
 
@@ -87,7 +93,7 @@ def _native_masters(now):
         _native("Customer", customer, customer_name=customer, customer_type="Company",
                 customer_group="Commercial", territory="All Territories")
     for name, title in ((STORE, "DEMO Kho chính"), (QUARANTINE, "DEMO Kho cách ly")):
-        _native("Warehouse", name, warehouse_name=title, company=COMPANY)
+        _native("Warehouse", name, warehouse_name=title, company=COMPANY, is_rejected_warehouse=int(name == QUARANTINE))
     for name, kind in ((SELLING, "selling"), (BUYING, "buying")):
         _native("Price List", name, price_list_name=name, enabled=1, currency="VND", **{kind: 1})
     _native("Fiscal Year", str(now.year), year=str(now.year),
@@ -305,7 +311,7 @@ def _flows(now, sites, equipment, agreements):
         name = _master(f"knowledge-{i}", "SHD Knowledge", {**scope, "title": title, "model": "DEMO-AIR-15",
             "document_version": "DEMO-v1", "effective_from": now - timedelta(days=30),
             "effective_until": now + timedelta(days=365), "content": content,
-            "source_reference": "SHD demo v1 - tài liệu giả lập", "lesson_work_order": completed["work_order"]})
+            "source_reference": f"SHD demo v1 - tài liệu giả lập {i + 1}", "lesson_work_order": completed["work_order"]})
         _activate(f"knowledge-publish-{i}", "SHD Knowledge", name)
         knowledge.append(name)
     cases["knowledge"] = knowledge
@@ -318,8 +324,8 @@ def _flows(now, sites, equipment, agreements):
 
 def seed():
     """Seed only the explicitly designated local demo site, as Administrator."""
-    if frappe.local.site != "shd.localhost" or frappe.session.user != "Administrator":
-        frappe.throw("Run as Administrator on shd.localhost only; this is not a production fixture")
+    if not _is_demo_site() or frappe.session.user != "Administrator":
+        frappe.throw("Run as Administrator on shd.localhost or an enabled shd-test.* site")
     # Freeze dates for resume/re-run. The initial receipt is part of the same transaction.
     receipt = digest({"actor": "Administrator", "command": "register", "key": "shd-local-demo-v1:site-0"})
     anchor = frappe.db.get_value("SHD Command", receipt, "creation")
@@ -354,8 +360,8 @@ def seed():
 
 def validate():
     """Read-only reconciliation of the initial demo, before manual presentation."""
-    if frappe.local.site != "shd.localhost" or frappe.session.user != "Administrator":
-        frappe.throw("Validate as Administrator on shd.localhost only")
+    if not _is_demo_site() or frappe.session.user != "Administrator":
+        frappe.throw("Validate as Administrator on an allowed demo site")
     report = json.loads(Path(frappe.get_site_path("private", "files", "shd_demo_v1.json")).read_text(encoding="utf-8"))
     cases = report["cases"]
     done = cases["completed_to_draft_invoice"]
@@ -396,7 +402,7 @@ def validate():
 
 def prepare_agent_demo(reset_passwords=False):
     """Explicit local UI provisioning; never changes Administrator or AWS keys."""
-    if frappe.local.site!="shd.localhost" or frappe.session.user!="Administrator":
+    if not _is_demo_site() or frappe.session.user!="Administrator":
         frappe.throw("Local Administrator provisioning required")
     import secrets
     from frappe.utils.password import update_password
@@ -410,7 +416,7 @@ def prepare_agent_demo(reset_passwords=False):
             accounts.append({"role":role,"label":title,"username":user(role),"password":password})
         credentials_path.write_text(json.dumps({"site":frappe.local.site,"accounts":accounts},ensure_ascii=False,indent=2),encoding="utf-8")
         credentials_path.chmod(0o600)
-        lines=["# Đăng nhập demo local", "", "Site: http://shd.localhost:8000", "", "Tài khoản Administrator không thay đổi.", "", "| Vai trò | Tên đăng nhập | Mật khẩu |", "| --- | --- | --- |"]
+        lines=["# Đăng nhập demo local", "", f"Site: {frappe.utils.get_url()}", "", "Tài khoản Administrator không thay đổi.", "", "| Vai trò | Tên đăng nhập | Mật khẩu |", "| --- | --- | --- |"]
         lines += [f"| {a['label']} | {a['username']} | {a['password']} |" for a in accounts]
         (folder/"demo_logins.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
         (folder/"demo_logins.md").chmod(0o600)

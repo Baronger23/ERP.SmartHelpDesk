@@ -10,9 +10,10 @@
     <label>Thao tác<select name="command"><option value="start_visit">Bắt đầu lượt tác nghiệp</option><option value="finish_visit">Kết thúc lượt tác nghiệp</option><option value="log_time">Ghi giờ công</option><option value="consume">Ghi tiêu hao vật tư</option><option value="restore">Xác nhận khôi phục</option></select></label>
     <label data-work-field="visit">Lượt tác nghiệp<select name="visit"></select></label>
     <label data-work-field="reservation">Phiếu giữ chỗ<select name="reservation"></select></label>
-    <label data-work-field="quantity">Số lượng tiêu hao<input name="quantity" type="number" min="1" step="1" value="1"></label>
+    <label data-work-field="quantity">Số lượng tiêu hao<input name="quantity" type="number" min="0.001" step="any" value="1"></label>
     <label data-work-field="occurred_at">Thời điểm thực tế<input name="occurred_at" type="datetime-local"></label>
     <label data-work-field="outcome">Kết quả / tiêu chí thử máy<textarea name="outcome"></textarea></label>
+    <label data-work-field="completed">Kết quả lượt<select name="completed"><option value="true">Hoàn thành công việc</option><option value="false">Cần quay lại</option></select></label>
     <label data-work-field="evidence">Bằng chứng / ghi nhận<textarea name="evidence"></textarea></label>
     <div class="shd-fields"><label data-work-field="hours">Giờ thực tế<input name="hours" type="number" min="0.01" step="0.01"></label><label data-work-field="billable_hours">Giờ tính phí<input name="billable_hours" type="number" min="0" step="0.01"></label></div>
     <div class="shd-fields"><label data-work-field="metric">Tên thông số đo<input name="metric" placeholder="Ví dụ: pressure_bar"></label><label data-work-field="value">Giá trị đo<input name="value" type="number" step="any"></label></div>
@@ -21,4 +22,4 @@
 </main>
 {% endblock %}
 {% block style %}<link rel="stylesheet" href="/assets/smart_helpdesk/css/customer.css?v=3.1"><link rel="stylesheet" href="/assets/smart_helpdesk/css/staff.css?v=3.1">{% endblock %}
-{% block script %}<script src="/assets/smart_helpdesk/js/staff_common.js?v=3.1"></script><script src="/assets/smart_helpdesk/js/work.js?v=3.1"></script>{% endblock %}
+{% block script %}<script src="/assets/smart_helpdesk/js/staff_common.js?v=3.1"></script><script src="/assets/smart_helpdesk/js/work.js?v=3.2"></script>{% endblock %}

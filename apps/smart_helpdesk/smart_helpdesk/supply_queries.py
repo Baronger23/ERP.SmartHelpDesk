@@ -61,6 +61,11 @@ def read_arguments(method, unexpected, allowed):
 
 @frappe.whitelist(methods=["POST"])
 def get_material_readiness(work_order_id=None, needed_at=None, **unexpected):
+    read_arguments(METHOD, unexpected, {"work_order_id", "needed_at"})
+    return _material_readiness(work_order_id, needed_at)
+
+
+def _material_readiness(work_order_id, needed_at):
     """Observe stock and holds without creating Bin rows or command receipts.
 
     Ordinary reads share the request transaction's snapshot. The returned result
@@ -70,11 +75,6 @@ def get_material_readiness(work_order_id=None, needed_at=None, **unexpected):
         frappe.session.user != "Administrator" and not READ_ROLES.intersection(roles())
     ):
         _unavailable()
-    # Frappe's legacy method dispatcher includes its transport command in kwargs.
-    cmd = unexpected.pop("cmd", METHOD)
-    submitted = getattr(frappe.local, "form_dict", None) or {}
-    if unexpected or cmd != METHOD or set(submitted) - {"cmd", "work_order_id", "needed_at"}:
-        frappe.throw("Unexpected material readiness arguments")
     if not isinstance(work_order_id, str) or not 1 <= len(work_order_id.strip()) <= 140:
         frappe.throw("work_order_id must contain 1–140 characters")
     try:
@@ -191,14 +191,13 @@ def get_expired_reservations(offset=0, limit=20, **unexpected):
 
 @frappe.whitelist(methods=["POST"])
 def get_material_readiness_v2(work_order_id=None, needed_at=None, **unexpected):
-    """Custody-aware remaining requirements, without changing the v1 contract."""
-    method = "smart_helpdesk.supply_queries.get_material_readiness_v2"
-    cmd = unexpected.pop("cmd", method)
-    if unexpected or cmd != method:
-        frappe.throw("Unexpected material readiness arguments")
-    # Reuse the v1 validator and all-warehouse authorization, but not its
-    # readiness arithmetic. Do not pass the v2 transport cmd to v1.
-    legacy = get_material_readiness(work_order_id, needed_at)
+    read_arguments("smart_helpdesk.supply_queries.get_material_readiness_v2", unexpected, {"work_order_id", "needed_at"})
+    return material_readiness_v2(work_order_id, needed_at)
+
+
+def material_readiness_v2(work_order_id, needed_at):
+    """Custody-aware remaining requirements for HTTP and server callers."""
+    legacy = _material_readiness(work_order_id, needed_at)
     wo = frappe.get_doc("SHD Work Order", work_order_id.strip())
     from smart_helpdesk.materials import state
     rows = state(wo, datetime.fromisoformat(needed_at).astimezone(ZoneInfo(legacy["timezone"])).replace(tzinfo=None))
@@ -215,11 +214,15 @@ def get_material_readiness_v2(work_order_id=None, needed_at=None, **unexpected):
         holds = [{"source": _source(frappe._dict(doctype="SHD Reservation", **h), zone),
                   "warehouse": h.warehouse, "status": h.status, "remaining_qty": _decimal(h.remaining_qty),
                   "expires_at": _timestamp(h.expires_at, zone).isoformat()} for h in row["holds"]]
+        expired = sum((Decimal(str(hold.remaining_qty or 0)) for hold in row["holds"]
+                       if hold.status in OPEN_HOLDS and _timestamp(hold.expires_at, zone) <= datetime.fromisoformat(needed_at)),
+                      Decimal(0))
         items.append({"plan_line": _source(frappe._dict(doctype="SHD Material Plan Line", **row["line"]), zone)
-                      if row["line"].name else None, "item": row["line"].item,
+                      if row["line"].name else None, "item": row["line"].item, "warehouse": row["line"].warehouse,
                       "uom": frappe.db.get_value("Item", row["line"].item, "stock_uom"),
                       **{key: _decimal(row[key]) for key in ("planned_qty", "consumed_qty", "remaining_required_qty",
                                                             "usable_reserved_qty", "shortage_qty")},
+                      "expired_before_needed_at_qty": _decimal(expired),
                       "reservations": holds})
     location_rows = []
     for item, warehouse in sorted(location_keys):
@@ -251,6 +254,10 @@ def _received_totals(receipts, rows):
 @frappe.whitelist(methods=["POST"])
 def get_supply_status(work_order_id=None, **unexpected):
     read_arguments("smart_helpdesk.supply_queries.get_supply_status", unexpected, {"work_order_id"})
+    return supply_status(work_order_id)
+
+
+def supply_status(work_order_id):
     wo = scoped_order(work_order_id, READ_ROLES | {"AIS Purchasing"})
     from smart_helpdesk.procurement import allocated_quantity
     timezone = get_system_timezone()

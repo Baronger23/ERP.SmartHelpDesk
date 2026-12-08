@@ -493,6 +493,7 @@ def run():
     frappe.set_user("Administrator")
     print("PASS: IC-06 list_attention_items verified.")
     print("=== ALL B02 ACCEPTANCE TESTS PASSED SUCCESSFULLY ===")
+    return {"scope": "sla_queue", "success": True}
 
 
 if __name__ == "__main__":

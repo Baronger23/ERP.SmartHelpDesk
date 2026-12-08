@@ -34,7 +34,6 @@
     purchase_order:'Đơn mua cần nhận', purchase_receipt:'Phiếu nhận hàng nguồn',
     requirements: 'Vật tư cần chuẩn bị', invoice: 'Hóa đơn dịch vụ', selling_price_list: 'Bảng giá bán', auto_revision: 'Tự nối với bản báo cáo trước',
     work_order_id: 'Gói công việc', request: 'Yêu cầu', response: 'Nội dung phản hồi', origin_kind: 'Loại nguồn việc', origin: 'Nguồn việc',
-    expected_revision: 'Phiên bản hiện tại (tùy chọn)',
     scope_text: 'Phạm vi công việc', required_for_restoration: 'Bắt buộc để khôi phục', package_key: 'Mã gói việc',
     company: 'Công ty', customer: 'Khách hàng', site: 'Địa điểm', equipment: 'Thiết bị', subject: 'Nội dung yêu cầu',
     reported_at: 'Thời điểm khách báo', received_at: 'Thời điểm AIS nhận', occurred_at: 'Thời điểm thực tế',
@@ -437,7 +436,7 @@
     if (name === 'selling_price_list') field.description = 'Nhập tên bảng giá bán hoặc để trống để dùng bảng giá mặc định.';
     if (name === 'expected_revision') {
       field.fieldtype = 'Int';
-      if (current && current.doctype === 'SHD Work Order' && current.revision != null) field.default = current.revision;
+      if (current?.revision != null) field.default = current.revision;
     }
 
     // Sensible defaults for timestamps and operational fields
@@ -4003,6 +4002,10 @@
       const snapObj = dashData && dashData.selected_snapshot;
       const liveHint = (snapObj && !snapObj.is_latest) ? ' (hiện hành live)' : '';
       const ch = finWrap.charge_summary || {};
+      const payments = finWrap.payment_summary;
+      const paymentText = !payments || payments.native_payment_restricted
+        ? 'Chi tiết thanh toán chưa khả dụng với quyền hiện tại'
+        : `Đã phân bổ thanh toán: ${frappe.utils.escape_html(payments.allocated_amount)} ${frappe.utils.escape_html(ccy)} · ${payments.count} phiếu thu`;
       const contribText = (f.provisional_contribution !== null && f.provisional_contribution !== undefined)
         ? `${f.provisional_contribution} ${ccy}`
         : `Chưa đủ căn cứ (thiếu đơn giá vốn cho ${f.missing_labor_valuations || 0} bản ghi giờ công)`;
@@ -4019,6 +4022,7 @@
               <div style="font-size: 11px; color: #065F46;">Doanh thu đã ghi sổ đến mốc báo cáo</div>
               <div style="font-size: 16px; font-weight: 700; color: #047857; font-family: 'JetBrains Mono', monospace;">${frappe.utils.escape_html(String(f.submitted_net_revenue || '0'))} ${frappe.utils.escape_html(ccy)}</div>
               <div style="font-size: 11px; color: #047857;">${(inv.submitted && inv.submitted.count) || 0} hóa đơn đã ghi sổ${liveHint} · Còn nợ: ${frappe.utils.escape_html((inv.submitted && inv.submitted.outstanding_amount) || '0')} ${frappe.utils.escape_html(ccy)}</div>
+              <div class="shd-kpi-payment" style="font-size: 11px; color: #047857;">${paymentText}</div>
             </div>
             <div style="padding: 8px; border: 1px solid #E2E8F0; background: #F8FAFC; border-radius: 6px; font-size: 12px;">
               <div style="font-size: 11px; color: #475569;">Chi phí trực tiếp đã ghi nhận</div>
