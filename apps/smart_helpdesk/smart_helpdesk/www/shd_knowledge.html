@@ -1,0 +1,20 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<main class="shd-app shd-wide">
+  <nav class="shd-nav" aria-label="Điều hướng nghiệp vụ"><a href="/shd_work">Công việc của tôi</a><a href="/shd_agent">Trợ lý nghiệp vụ</a><a href="/shd_knowledge" aria-current="page">Tri thức</a><a href="/desk/smart-helpdesk">Desk</a><button type="button" data-logout>Đăng xuất</button></nav>
+  <header><p class="shd-eyebrow">SMART HELPDESK · NGUỒN CÓ KIỂM DUYỆT</p><h1>Tri thức kỹ thuật</h1><p>Quản lý phiên bản nguồn và đọc lại đúng đoạn, đúng trang được sử dụng trong câu trả lời.</p></header>
+  <p id="knowledge-message" role="status" aria-live="polite"></p>
+  {% if can_index %}<section class="shd-panel"><h2>Chuẩn bị tài liệu mới</h2><p>Tạo bản nháp, tải nguồn PDF/TXT/MD, kiểm tra kết quả trích xuất rồi công bố phiên bản.</p><form id="knowledge-form">
+    <label>Địa điểm khách hàng<select name="site" required></select></label><div class="shd-fields">
+    <label>Tên tài liệu<input name="title" required maxlength="140"></label><label>Model thiết bị<input name="model" value="DEMO-AIR-15" required></label>
+    <label>Phiên bản<input name="document_version" value="v1" required></label><label>Tham chiếu nguồn<input name="source_reference" required placeholder="Tên manual, đơn vị phát hành"></label>
+    <label>Hiệu lực từ<input name="effective_from" type="datetime-local" required></label><label>Hiệu lực đến<input name="effective_until" type="datetime-local" required></label></div>
+    <label>Mô tả / nội dung<textarea name="content" required></textarea></label><label>Tệp nguồn PDF/TXT/MD (tùy chọn)<input name="source_file" type="file" accept=".pdf,.txt,.md"></label>
+    <button type="submit">Tạo bản nháp và xử lý nguồn</button>
+  </form></section>{% endif %}
+  <section id="knowledge-reader" class="shd-panel" hidden></section>
+  <section class="shd-panel"><h2>Danh mục tài liệu</h2><button id="knowledge-refresh" type="button" class="shd-secondary">Tải lại trạng thái</button><div id="knowledge-list" class="shd-list"></div></section>
+</main>
+{% endblock %}
+{% block style %}<link rel="stylesheet" href="/assets/smart_helpdesk/css/customer.css?v=3.2"><link rel="stylesheet" href="/assets/smart_helpdesk/css/staff.css?v=3.2">{% endblock %}
+{% block script %}<script src="/assets/smart_helpdesk/js/staff_common.js?v=3.2"></script><script src="/assets/smart_helpdesk/js/knowledge.js?v=3.2"></script>{% endblock %}

@@ -27,6 +27,9 @@ def sync():
             ("SHD PM Occurrence", ["plan", "plan_version", "equipment", "period_key"]),
             ("SHD Compatibility", ["company", "customer", "site", "model", "item"]),
             ("SHD Demand", ["work_order", "item", "warehouse"]),
+            ("SHD Agent Step", ["run", "step_id"]),
+            ("SHD Agent Checkpoint", ["run", "state_version"]),
+            ("SHD Knowledge Generation", ["knowledge", "source_hash", "embedding_model"]),
         ]:
             frappe.db.add_unique(name, fields)
         old_indexes = frappe.db.sql("SHOW INDEX FROM `tabSHD Compatibility` WHERE Key_name='unique_company_model_item'")

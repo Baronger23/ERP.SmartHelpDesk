@@ -1,0 +1,343 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-10-15 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "customer",
+  "site",
+  "status",
+  "revision",
+  "details",
+  "actor",
+  "intent",
+  "objective",
+  "context",
+  "plan",
+  "observations",
+  "sources",
+  "versions",
+  "answer",
+  "counters",
+  "state_version",
+  "next_step",
+  "lease_token",
+  "lease_until",
+  "registry_version",
+  "model",
+  "started_at",
+  "ended_at",
+  "error_code",
+  "request_key",
+  "proposal_id",
+  "resumes"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "unique": 0,
+   "options": "Company",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "customer",
+   "label": "Customer",
+   "fieldtype": "Link",
+   "reqd": 0,
+   "unique": 0,
+   "options": "Customer",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "site",
+   "label": "Site",
+   "fieldtype": "Link",
+   "reqd": 0,
+   "unique": 0,
+   "options": "SHD Site",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Data",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "revision",
+   "label": "Revision",
+   "fieldtype": "Int",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "details",
+   "label": "Details",
+   "fieldtype": "JSON",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1,
+   "permlevel": 2
+  },
+  {
+   "fieldname": "actor",
+   "label": "Actor",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "unique": 0,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "intent",
+   "label": "Intent",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "objective",
+   "label": "Objective",
+   "fieldtype": "Small Text",
+   "reqd": 1,
+   "unique": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "context",
+   "label": "Context",
+   "fieldtype": "JSON",
+   "reqd": 1,
+   "unique": 0,
+   "read_only": 1,
+   "permlevel": 2
+  },
+  {
+   "fieldname": "plan",
+   "label": "Plan",
+   "fieldtype": "JSON",
+   "reqd": 1,
+   "unique": 0,
+   "read_only": 1,
+   "permlevel": 2
+  },
+  {
+   "fieldname": "observations",
+   "label": "Observations",
+   "fieldtype": "JSON",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1,
+   "permlevel": 2
+  },
+  {
+   "fieldname": "sources",
+   "label": "Sources",
+   "fieldtype": "JSON",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1,
+   "permlevel": 2
+  },
+  {
+   "fieldname": "versions",
+   "label": "Versions",
+   "fieldtype": "JSON",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1,
+   "permlevel": 2
+  },
+  {
+   "fieldname": "answer",
+   "label": "Answer",
+   "fieldtype": "JSON",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1,
+   "permlevel": 2
+  },
+  {
+   "fieldname": "counters",
+   "label": "Counters",
+   "fieldtype": "JSON",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1,
+   "permlevel": 2
+  },
+  {
+   "fieldname": "state_version",
+   "label": "State Version",
+   "fieldtype": "Int",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "next_step",
+   "label": "Next Step",
+   "fieldtype": "Int",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "lease_token",
+   "label": "Lease Token",
+   "fieldtype": "Data",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1,
+   "permlevel": 2
+  },
+  {
+   "fieldname": "lease_until",
+   "label": "Lease Until",
+   "fieldtype": "Datetime",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "registry_version",
+   "label": "Registry Version",
+   "fieldtype": "Data",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "model",
+   "label": "Model",
+   "fieldtype": "Data",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "started_at",
+   "label": "Started At",
+   "fieldtype": "Datetime",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "ended_at",
+   "label": "Ended At",
+   "fieldtype": "Datetime",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "error_code",
+   "label": "Error Code",
+   "fieldtype": "Data",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "request_key",
+   "label": "Request Key",
+   "fieldtype": "Data",
+   "reqd": 0,
+   "unique": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "proposal_id",
+   "label": "Proposal Id",
+   "fieldtype": "Data",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "resumes",
+   "label": "Resumes",
+   "fieldtype": "Int",
+   "reqd": 0,
+   "unique": 0,
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-10-15 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Smart Helpdesk",
+ "name": "SHD Agent Run",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "AIS Service Manager",
+   "read": 1,
+   "export": 0,
+   "print": 0
+  },
+  {
+   "role": "AIS Dispatcher",
+   "read": 1,
+   "export": 0,
+   "print": 0
+  },
+  {
+   "role": "AIS Field Technician",
+   "read": 1,
+   "export": 0,
+   "print": 0
+  },
+  {
+   "role": "AIS Warehouse Keeper",
+   "read": 1,
+   "export": 0,
+   "print": 0
+  },
+  {
+   "role": "AIS Purchasing",
+   "read": 1,
+   "export": 0,
+   "print": 0
+  },
+  {
+   "role": "AIS Billing Accountant",
+   "read": 1,
+   "export": 0,
+   "print": 0
+  },
+  {
+   "role": "AIS Customer Portal",
+   "read": 1,
+   "export": 0,
+   "print": 0
+  },
+  {
+   "role": "AIS Knowledge Reviewer",
+   "read": 1,
+   "export": 0,
+   "print": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

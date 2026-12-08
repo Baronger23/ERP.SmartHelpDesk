@@ -47,7 +47,7 @@
     work_order_id:'SHD Work Order', visit:'SHD Visit', interval:'SHD Wait Interval', source_event:'SHD Event', plan:'SHD PM Plan',
     occurrence:'SHD PM Occurrence', finding:'SHD Finding', item:'Item', warehouse:'Warehouse', target_warehouse:'Warehouse',
     reservation:'SHD Reservation', demand:'SHD Demand', supplier:'Supplier', rejected_warehouse:'Warehouse',
-    currency:'Currency', estimate:'SHD Estimate', supersedes:'SHD KPI Snapshot', selling_price_list:'Price List', invoice:'Sales Invoice' };
+    currency:'Currency', estimate:'SHD Estimate', supersedes:'SHD KPI Snapshot', invoice:'Sales Invoice' };
   const actionsByType = {
     'SHD Request':['receive_request','triage','acknowledge','create_work_order','wait','close_request'],
     'SHD Incident':['create_work_order','classify_callback'], 'SHD Work Source':['create_work_order'],
@@ -88,12 +88,23 @@
     const response = await frappe.call({method:'smart_helpdesk.api.execute',type:'POST',
       args:{command,payload:JSON.stringify(payload),idempotency_key:key},freeze:true,freeze_message:'Đang ghi nhận nghiệp vụ…'});
     dialog.hide();
-    if (refresh) refresh();
     const record = response.message;
     if (record.doctype && record.name) {
       frappe.show_alert({message:'Đã ghi nhận: ' + (record.status || record.name),indicator:'green'});
-      frappe.set_route('Form',record.doctype,record.name);
+      const [view, doctype, name] = frappe.get_route();
+      if (view === 'Form' && doctype === record.doctype && name === record.name) {
+        // Refresh without briefly removing the active document from Desk's cache.
+        await frappe.call({
+          method:'frappe.desk.form.load.getdoc',type:'GET',
+          args:{doctype,name}
+        });
+        cur_frm.refresh();
+      } else {
+        // A new page boots with breadcrumbs for the destination DocType.
+        window.location.assign('/desk/' + frappe.router.slug(record.doctype) + '/' + encodeURIComponent(record.name));
+      }
     } else {
+      if (refresh) await refresh();
       // Structured read results are reviewable, with escaped values.
       frappe.msgprint({title:'Kết quả',message:'<pre style="white-space:pre-wrap">'+frappe.utils.escape_html(JSON.stringify(record,null,2))+'</pre>'});
     }
@@ -110,6 +121,11 @@
     else if (['hours','billable_hours','rate','labor_cost_rate'].includes(name)) field.fieldtype='Float';
     else field.fieldtype=['reason','evidence','criteria','outcome','scope_text','response','subject'].includes(name)?'Small Text':'Data';
     if (name==='needed_at') field.fieldtype='Date';
+    // Accounts User can bill through this command. The server validates the
+    // entered list against the invoice currency and enabled selling lists.
+    if (name==='selling_price_list') {
+      field.description='Nhập tên bảng giá bán hoặc để trống để dùng bảng giá mặc định.';
+    }
     if (current && (links[name]===current.doctype)) field.default=current.name;
     else if (current && current[name] != null && typeof current[name] !== 'object') field.default=current[name];
     return field;
@@ -167,7 +183,7 @@
     frappe.ui.form.on(doctype,{refresh(frm){
       frm.disable_save();
       if(frm.is_new()) {frappe.set_route('List',doctype); return;}
-      frm.add_custom_button('Thao tác nghiệp vụ',()=>openCommand(frm.doc,()=>frm.reload_doc()));
+      frm.add_custom_button('Thao tác nghiệp vụ',()=>openCommand(frm.doc));
     }});
     frappe.listview_settings[doctype]={onload(list){
       const current={doctype};

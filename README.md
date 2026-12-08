@@ -1,6 +1,8 @@
 # Smart HelpDesk & Maintenance
 
-Hệ thống dịch vụ bảo trì công nghiệp B2B trên ERPNext/Frappe. Custom app `apps/smart_helpdesk` hiện thực lõi nghiệp vụ theo bộ thiết kế v3 và cung cấp [API đọc ngữ cảnh ERP cho AI-1](docs/implementation/ai1_erp_context.md). Agent Harness, LLM và hybrid RAG vẫn ở giai đoạn thiết kế.
+Hệ thống dịch vụ bảo trì công nghiệp B2B trên ERPNext/Frappe. Custom app `apps/smart_helpdesk` hiện thực lõi nghiệp vụ theo bộ thiết kế v3, [API đọc ngữ cảnh ERP](docs/implementation/ai1_erp_context.md) và trợ lý KTV gọi model có dẫn nguồn. AI v3 hiện có tám workflow US-41–48, Hybrid RAG với Titan embedding, checkpoint/resume và tạo nháp sau phê duyệt; xem [cách chạy và demo UI](docs/implementation/huong_dan_chay_va_demo_ai_v3.md) cùng [bằng chứng và giới hạn](docs/implementation/ai_v3_progress.md).
+
+Bản `0.2.0` thêm portal khách `/shd_portal`, trợ lý KTV `/shd_assistant` dùng Amazon Bedrock Converse, cấu hình staging, bảo vệ scope chứng từ native và kiểm thử phục hồi. [Hướng dẫn bàn giao phần người 1](docs/implementation/owner_tasks_delivery.md) ghi cách cấu hình AWS credentials, region, model, quyền, CI và phạm vi đã kiểm chứng.
 
 ## Vận hành local (bench — đường chính)
 
@@ -32,7 +34,15 @@ bench start
 
 Mở [workspace Smart Helpdesk](http://shd.localhost:8000/desk/smart-helpdesk),
 đăng nhập `Administrator` / `admin`, dùng **Tạo hồ sơ** và **Thao tác nghiệp vụ**.
-Cài đặt xong, bench có đủ 28 DocType SHD, workspace Smart Helpdesk và 8 vai trò AIS.
+Cài đặt xong, bench có đủ 38 DocType SHD gồm Agent Run/Step/Checkpoint/Proposal/Approval/Receipt/Draft và Knowledge Generation/Chunk, workspace Smart Helpdesk và 8 vai trò AIS.
+
+Để có dữ liệu trình diễn trên site local, khi MariaDB/Redis đang chạy:
+
+```bash
+bench --site shd.localhost execute smart_helpdesk.demo.seed
+```
+
+Bộ demo gồm hai khách hàng, hợp đồng, ca sửa chữa đến hóa đơn nháp, ca chờ vật tư, PM, KPI và tri thức. Lệnh chạy lại không tạo trùng nghiệp vụ. Xem [dữ liệu demo và kịch bản trình diễn](docs/implementation/demo_local.md) để sao lưu, chuẩn bị site và đối chiếu số liệu.
 
 [Hướng dẫn triển khai và vận hành](docs/implementation/business_modules.md) mô tả cấu hình scope/authority, policy SLA, chuỗi nghiệp vụ, API, giới hạn và phần chưa triển khai. Cần cấu hình khách/site/máy, hợp đồng, người duyệt và quyền trước vận hành; dữ liệu demo không tự thành chính sách đã duyệt.
 

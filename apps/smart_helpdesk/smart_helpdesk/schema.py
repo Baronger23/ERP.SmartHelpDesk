@@ -17,6 +17,10 @@ COMMON = [link("company", "Company", True), link("customer", "Customer"),
           field("details", "JSON")]
 
 SCHEMAS = {
+    "SHD AI Run": [link("actor", "User", True), link("equipment", "SHD Equipment", True),
+                   field("model", required=True), field("prompt_version", required=True),
+                   field("question_hash", required=True), field("duration_ms", "Int"),
+                   field("token_count", "Int"), field("error_code"), field("source_refs", "JSON")],
     "SHD Site": [field("title", required=True), field("address", "Small Text")],
     "SHD Access Grant": [link("user", "User", True), link("warehouse", "Warehouse"),
                          field("resource_type", "Select", "Service\nInventory\nFinance\nKnowledge\nAdministration\nAll", True),
@@ -105,7 +109,7 @@ SCHEMAS = {
     "SHD Knowledge": [field("title", required=True), field("model", required=True), field("document_version", required=True),
                       field("effective_from", "Datetime", required=True), field("effective_until", "Datetime", required=True),
                       field("content", "Text Editor", required=True), field("source_reference", "Small Text", required=True),
-                      link("reviewed_by", "User"), link("lesson_work_order", "SHD Work Order")],
+                      link("reviewed_by", "User"), link("lesson_work_order", "SHD Work Order"), field("facts", "JSON")],
     "SHD KPI Snapshot": [field("period_start", "Datetime", required=True), field("period_end", "Datetime", required=True),
                          field("as_of", "Datetime", required=True), field("formula_version", required=True),
                          field("watermark", "Datetime"), field("metrics", "JSON", required=True),
@@ -124,3 +128,50 @@ ROLES = ["AIS Service Manager", "AIS Dispatcher", "AIS Field Technician", "AIS W
 
 SENSITIVE = {"SHD Charge", "SHD KPI Snapshot"}
 INTERNAL = {"SHD Access Grant", "SHD Event", "SHD Command", "SHD Contact Authority", "SHD Technician"}
+
+# Runtime records are separate from source-of-truth business documents.
+SCHEMAS.update({
+    "SHD Agent Run": [link("actor", "User", True), field("intent", required=True),
+        field("objective", "Small Text", required=True), field("context", "JSON", required=True),
+        field("plan", "JSON", required=True), field("observations", "JSON"), field("sources", "JSON"),
+        field("versions", "JSON"), field("answer", "JSON"), field("counters", "JSON"),
+        field("state_version", "Int"), field("next_step", "Int"), field("lease_token"),
+        field("lease_until", "Datetime"), field("registry_version"), field("model"),
+        field("started_at", "Datetime"), field("ended_at", "Datetime"), field("error_code"),
+        field("request_key", unique=True), field("proposal_id"), field("resumes", "Int")],
+    "SHD Agent Step": [link("run", "SHD Agent Run", True), link("actor", "User", True),
+        field("step_id", required=True), field("tool", required=True), field("arguments", "JSON"),
+        field("observation", "JSON"), field("attempts", "Int"), field("duration_ms", "Int"), field("error_code")],
+    "SHD Agent Checkpoint": [link("run", "SHD Agent Run", True), link("actor", "User", True),
+        field("state_version", "Int"), field("snapshot", "JSON", required=True), field("reason")],
+    "SHD Agent Proposal": [link("run", "SHD Agent Run", True), link("actor", "User", True),
+        field("command_type", required=True), field("target_domain", required=True),
+        field("payload", "JSON", required=True), field("binding_hash", required=True),
+        field("expected_versions", "JSON", required=True), field("evidence_refs", "JSON"),
+        field("expires_at", "Datetime", required=True)],
+    "SHD Agent Approval": [link("proposal", "SHD Agent Proposal", True, True),
+        link("run", "SHD Agent Run", True), link("actor", "User", True), link("approver", "User"),
+        field("binding_hash", required=True), field("decided_at", "Datetime"), field("expires_at", "Datetime"),
+        field("reason", "Small Text"), field("consumed", "Check")],
+    "SHD Agent Receipt": [link("run", "SHD Agent Run", True), link("actor", "User", True),
+        link("proposal", "SHD Agent Proposal", True, True), field("command_key", unique=True, required=True),
+        field("binding_hash", required=True), field("result", "JSON", required=True)],
+    "SHD Agent Draft": [link("actor", "User", True), link("run", "SHD Agent Run", True),
+        link("proposal", "SHD Agent Proposal", True, True), field("title", required=True),
+        field("command_type", required=True), field("target_domain", required=True),
+        link("work_order", "SHD Work Order"), link("work_source", "SHD Work Source"),
+        link("item", "Item"), link("warehouse", "Warehouse"), field("quantity", "Float"),
+        field("payload", "JSON", required=True), field("binding_hash", required=True)],
+    "SHD Knowledge Generation": [link("knowledge", "SHD Knowledge", True),
+        link("actor", "User", True), field("source_revision", "Int"), field("source_hash", required=True),
+        link("source_file", "File"), field("embedding_model", required=True), field("dimensions", "Int"),
+        field("parser_version", required=True), field("chunk_count", "Int"), field("error_code"),
+        link("published_by", "User"), field("activated_at", "Datetime")],
+    "SHD Knowledge Chunk": [link("knowledge", "SHD Knowledge", True),
+        link("generation", "SHD Knowledge Generation", True), field("chunk_key", unique=True, required=True),
+        field("page", "Int"), field("section"), field("text", "Long Text", required=True),
+        field("text_hash", required=True), field("embedding", "JSON", required=True)],
+})
+
+AGENT_RECORDS = {name for name in SCHEMAS if name.startswith("SHD Agent ")}
+KNOWLEDGE_INDEX_RECORDS = {"SHD Knowledge Generation", "SHD Knowledge Chunk"}

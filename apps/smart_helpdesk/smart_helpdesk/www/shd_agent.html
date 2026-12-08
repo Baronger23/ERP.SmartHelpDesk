@@ -1,0 +1,32 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<main class="shd-app shd-wide" data-agent-enabled="{{ 1 if named_staff else 0 }}">
+  <nav class="shd-nav" aria-label="Điều hướng nghiệp vụ"><a href="/shd_work">Công việc của tôi</a><a href="/shd_agent" aria-current="page">Trợ lý nghiệp vụ</a><a href="/shd_knowledge">Tri thức</a><a href="/desk/smart-helpdesk">Desk</a><button type="button" data-logout>Đăng xuất</button></nav>
+  <header><p class="shd-eyebrow">SMART HELPDESK · HỖ TRỢ QUYẾT ĐỊNH</p><h1>Trợ lý nghiệp vụ</h1><p>Kiểm tra bằng chứng, chuẩn bị đề nghị và theo dõi phê duyệt trong phạm vi công việc của bạn.</p></header>
+  {% if not named_staff %}<section class="shd-panel"><h2>Đăng nhập bằng tài khoản nhân viên</h2><p>Dùng tài khoản kỹ thuật viên, điều phối, mua hàng, kế toán hoặc quản lý tương ứng trong hướng dẫn bàn giao. Tài khoản Administrator dùng để quản trị hệ thống.</p><button type="button" data-logout>Đăng xuất để đổi vai trò</button></section>{% else %}
+  <div class="shd-layout"><section class="shd-panel"><h2>Yêu cầu hỗ trợ</h2><form id="agent-form">
+    <label for="agent-intent">Công việc cần hỗ trợ<select id="agent-intent" name="intent" required></select></label>
+    <label for="agent-objective">Bạn cần kiểm tra hoặc chuẩn bị gì?<textarea id="agent-objective" name="objective" maxlength="1000" required placeholder="Ví dụ: Kiểm tra phụ tùng tương thích và tồn khả dụng cho công việc này."></textarea></label>
+    <div class="shd-fields">
+      <label data-field="equipment_code">Thiết bị<select name="equipment_code"></select></label>
+      <label data-field="request_id">Yêu cầu dịch vụ<select name="request_id"></select></label>
+      <label data-field="work_order_id">Công việc<select name="work_order_id"></select></label>
+      <label data-field="pm_occurrence_id">Kỳ bảo trì<select name="pm_occurrence_id"></select></label>
+      <label data-field="snapshot_id">Kỳ báo cáo<select name="snapshot_id"></select></label>
+      <label data-field="item_code">Vật tư<select name="item_code"></select></label>
+      <label data-field="warehouse_id">Kho<select name="warehouse_id"></select></label>
+      <label data-field="quantity">Số lượng cần<input name="quantity" type="number" min="0.001" step="0.001" value="1"></label>
+      <label data-field="starts_at">Lịch bắt đầu<input name="starts_at" type="datetime-local"></label>
+      <label data-field="ends_at">Lịch kết thúc<input name="ends_at" type="datetime-local"></label>
+      <label data-field="required_skill">Kỹ năng yêu cầu<input name="required_skill" value="compressor" maxlength="100"></label>
+    </div>
+    <label class="shd-check" id="proposal-option"><input name="create_proposal" type="checkbox">Chuẩn bị đề nghị để người có quyền duyệt trước khi lưu nháp</label>
+    <div class="shd-actions"><button type="submit">Phân tích</button><button type="button" id="plan-only" class="shd-secondary">Tạo kế hoạch để chạy từng bước</button></div>
+  </form><p id="agent-message" role="status" aria-live="polite"></p></section>
+  <aside class="shd-panel"><h2>Các lượt xử lý</h2><button id="refresh-runs" type="button" class="shd-secondary">Tải lại danh sách</button><div id="agent-history" class="shd-list"></div></aside></div>
+  <section id="agent-result" class="shd-panel" hidden aria-live="polite"></section>
+  {% endif %}
+</main>
+{% endblock %}
+{% block style %}<link rel="stylesheet" href="/assets/smart_helpdesk/css/customer.css?v=3.2"><link rel="stylesheet" href="/assets/smart_helpdesk/css/staff.css?v=3.2">{% endblock %}
+{% block script %}<script src="/assets/smart_helpdesk/js/staff_common.js?v=3.2"></script><script src="/assets/smart_helpdesk/js/agent.js?v=3.2"></script>{% endblock %}

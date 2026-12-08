@@ -1,0 +1,241 @@
+{
+  "company": "SHD Staging Demo",
+  "abbr": "SSD",
+  "country": "Vietnam",
+  "currency": "VND",
+  "valid_from": "2026-01-01 00:00:00",
+  "valid_until": "2027-12-31 23:59:59",
+  "policy": {
+    "anchor": "received_at",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "calendar": "24x7",
+    "response_minutes": 30,
+    "restoration_minutes": 120,
+    "pause_policy": "No pause",
+    "callback_window_hours": 24
+  },
+  "customers": [
+    {
+      "name": "SHD Demo Customer A",
+      "site": "SHD Demo Factory A",
+      "equipment_code": "SHD-DEMO-A",
+      "model": "SHD-DEMO-R1",
+      "serial": "DEMO-A-001",
+      "agreement": "SHD Demo Agreement A v1"
+    },
+    {
+      "name": "SHD Demo Customer B",
+      "site": "SHD Demo Factory B",
+      "equipment_code": "SHD-DEMO-B",
+      "model": "SHD-DEMO-R1",
+      "serial": "DEMO-B-001",
+      "agreement": "SHD Demo Agreement B v1"
+    }
+  ],
+  "users": [
+    {
+      "email": "demo.customer.a@example.invalid",
+      "first_name": "Demo customer A",
+      "user_type": "Website User",
+      "roles": [
+        "AIS Customer Portal"
+      ],
+      "grants": [
+        {
+          "customer": "SHD Demo Customer A",
+          "resource_type": "Service",
+          "actions": "read,operate"
+        },
+        {
+          "customer": "SHD Demo Customer A",
+          "resource_type": "Finance",
+          "actions": "read,operate"
+        }
+      ],
+      "authorities": [
+        {
+          "customer": "SHD Demo Customer A",
+          "authority": "Accept",
+          "amount_limit": 1000000
+        },
+        {
+          "customer": "SHD Demo Customer A",
+          "authority": "Approve Cost",
+          "amount_limit": 1000000
+        }
+      ]
+    },
+    {
+      "email": "demo.customer.b@example.invalid",
+      "first_name": "Demo customer B",
+      "user_type": "Website User",
+      "roles": [
+        "AIS Customer Portal"
+      ],
+      "grants": [
+        {
+          "customer": "SHD Demo Customer B",
+          "resource_type": "Service",
+          "actions": "read,operate"
+        },
+        {
+          "customer": "SHD Demo Customer B",
+          "resource_type": "Finance",
+          "actions": "read,operate"
+        }
+      ],
+      "authorities": [
+        {
+          "customer": "SHD Demo Customer B",
+          "authority": "Accept",
+          "amount_limit": 1000000
+        },
+        {
+          "customer": "SHD Demo Customer B",
+          "authority": "Approve Cost",
+          "amount_limit": 1000000
+        }
+      ]
+    },
+    {
+      "email": "demo.tech@example.invalid",
+      "first_name": "Demo tech",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "grants": [
+        {
+          "customer": "SHD Demo Customer A",
+          "resource_type": "Service",
+          "actions": "read,operate"
+        },
+        {
+          "customer": "SHD Demo Customer A",
+          "resource_type": "Inventory",
+          "actions": "read,operate"
+        },
+        {
+          "customer": "SHD Demo Customer A",
+          "resource_type": "Knowledge",
+          "actions": "read"
+        },
+        {
+          "customer": "SHD Demo Customer B",
+          "resource_type": "Service",
+          "actions": "read,operate"
+        },
+        {
+          "customer": "SHD Demo Customer B",
+          "resource_type": "Inventory",
+          "actions": "read,operate"
+        },
+        {
+          "customer": "SHD Demo Customer B",
+          "resource_type": "Knowledge",
+          "actions": "read"
+        }
+      ]
+    },
+    {
+      "email": "demo.pm@example.invalid",
+      "first_name": "Demo pm",
+      "roles": [
+        "AIS Dispatcher"
+      ],
+      "grants": [
+        {
+          "customer": "SHD Demo Customer A",
+          "resource_type": "Service",
+          "actions": "read,operate"
+        },
+        {
+          "customer": "SHD Demo Customer B",
+          "resource_type": "Service",
+          "actions": "read,operate"
+        }
+      ]
+    },
+    {
+      "email": "demo.report@example.invalid",
+      "first_name": "Demo report",
+      "roles": [
+        "AIS Billing Accountant"
+      ],
+      "grants": [
+        {
+          "customer": "SHD Demo Customer A",
+          "resource_type": "Service",
+          "actions": "read"
+        },
+        {
+          "customer": "SHD Demo Customer A",
+          "resource_type": "Finance",
+          "actions": "read,operate"
+        },
+        {
+          "customer": "SHD Demo Customer B",
+          "resource_type": "Service",
+          "actions": "read"
+        },
+        {
+          "customer": "SHD Demo Customer B",
+          "resource_type": "Finance",
+          "actions": "read,operate"
+        }
+      ]
+    }
+  ],
+  "masters": {
+    "warehouses": [
+      "Demo Central",
+      "Demo Quarantine"
+    ],
+    "items": [
+      {
+        "code": "SHD-DEMO-PART",
+        "name": "Synthetic demonstration part",
+        "uom": "Nos"
+      }
+    ],
+    "suppliers": [
+      "SHD Demo Supplier"
+    ],
+    "price_lists": [
+      {
+        "name": "SHD Demo Buying VND",
+        "buying": 1,
+        "selling": 0,
+        "items": [
+          {
+            "item": "SHD-DEMO-PART",
+            "rate": 100
+          }
+        ]
+      },
+      {
+        "name": "SHD Demo Selling VND",
+        "buying": 0,
+        "selling": 1,
+        "items": [
+          {
+            "item": "SHD-DEMO-PART",
+            "rate": 120
+          }
+        ]
+      }
+    ]
+  },
+  "technicians": [
+    {
+      "user": "demo.tech@example.invalid",
+      "skills": [
+        "compressor"
+      ]
+    }
+  ],
+  "services": {
+    "shd_scheduler_user": "demo.pm@example.invalid",
+    "shd_report_user": "demo.report@example.invalid",
+    "shd_report_lookback_days": 7
+  }
+}

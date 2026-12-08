@@ -21,17 +21,16 @@ Usage:
         [--site shd-test.localhost] [--keep-site]
 """
 import argparse
-from datetime import datetime, timezone
 import json
 import os
-from pathlib import Path
 import shutil
 import socket
 import subprocess
-import sys
 import time
-from urllib.parse import urlparse
+from datetime import UTC, datetime
+from pathlib import Path
 from urllib.error import URLError
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -40,7 +39,9 @@ SUITES = ("smart_helpdesk.tests.integration.run",
           "smart_helpdesk.tests.integration.run_concurrency",
           "smart_helpdesk.tests.http_smoke.run",
           "smart_helpdesk.tests.acceptance.run",
-          "smart_helpdesk.tests.ai_context.run")
+          "smart_helpdesk.tests.ai_context.run",
+          "smart_helpdesk.tests.owner_tasks.run",
+          "smart_helpdesk.tests.agent_protocol.run")
 
 
 def fail(message, process=None):
@@ -53,10 +54,10 @@ def fail(message, process=None):
 def run(arguments, cwd, check=True, env=None):
     shown = [str(a) for a in arguments]
     for index, value in enumerate(shown[:-1]):
-        if value == "--db-root-password":
+        if value in ("--db-root-password", "--admin-password"):
             shown[index + 1] = "********"
     print("+", " ".join(shown), flush=True)
-    process = subprocess.run([str(a) for a in arguments], cwd=cwd, env=env,
+    process = subprocess.run([str(a) for a in arguments], check=False, cwd=cwd, env=env,
                              stdin=subprocess.DEVNULL,
                              capture_output=True, text=True, encoding="utf-8",
                              errors="replace")
@@ -106,8 +107,8 @@ def ensure_redis(bench_dir):
             fail(f"port {port} ({key}) is closed and redis-server is not on PATH")
         print(f"Starting redis-server on :{port} ({key})")
         spawned.append(subprocess.Popen(
-            ["redis-server", "--port", str(port), "--save", "",
-             "--appendonly", "no", "--protected-mode", "no"],
+            ["redis-server", "--bind", "127.0.0.1", "--port", str(port), "--save", "",
+             "--appendonly", "no"],
             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL))
         for _ in range(25):
@@ -126,9 +127,7 @@ def wait_for_web(site, port, timeout=120):
             with urlopen(request, timeout=5) as response:
                 if response.status in (200, 302):
                     return True
-        except URLError:
-            pass
-        except Exception:
+        except (URLError, TimeoutError):
             pass
         time.sleep(2)
     return False
@@ -172,8 +171,7 @@ def main():
         run([bench_dir / "env" / "bin" / "pip", "install", "-e", "apps/smart_helpdesk"],
             cwd=bench_dir)
     elif Path(os.path.realpath(bench_app)) != Path(os.path.realpath(APP_DIR)):
-        print(f"WARNING: bench app is {os.path.realpath(bench_app)}, "
-              f"not this repo's {APP_DIR}; testing the bench copy.")
+        fail(f"Bench app points to {os.path.realpath(bench_app)}. Link it to {APP_DIR} before verification.")
     apps_txt = bench_dir / "sites" / "apps.txt"
     names = apps_txt.read_text(encoding="utf-8").split() if apps_txt.exists() else []
     if "smart_helpdesk" not in names:
@@ -181,8 +179,13 @@ def main():
                             encoding="utf-8")
 
     site = args.site
-    if not site.startswith("shd-test."):
+    if not site.startswith("shd-test.") or "/" in site or "\\" in site or ".." in site:
         fail("test site name must start with shd-test. (suite guard)")
+    if (bench_dir / "sites" / site).resolve().parent != (bench_dir / "sites").resolve():
+        fail("Test site must stay directly inside this Bench's sites directory")
+    if tcp_open(args.port):
+        fail(f"Web port {args.port} is already in use; stop the test web process or select another port")
+    os.environ["SHD_TEST_PORT"] = str(args.port)
 
     # 1b. The bench Redis instances must answer before any site work:
     #     the ERPNext install writes through the cache layer and dies
@@ -197,10 +200,10 @@ def main():
 
 def _run_all(args, bench, bench_dir, site, password, redis_procs):
     # 2. Blank test site: drop any previous one, create fresh, install apps.
-    if not args.keep_site:
+    if not args.keep_site and (bench_dir / "sites" / site).exists():
         run([bench, "drop-site", site, "--force", "--no-backup",
              "--db-root-username", "root", "--db-root-password", password],
-            cwd=bench_dir, check=False)
+            cwd=bench_dir)
     if not (bench_dir / "sites" / site).exists():
         # --db-root-username must be explicit: without it frappe prompts
         # "Enter mysql super user [root]:" and blocks forever on a TTY.
@@ -208,9 +211,9 @@ def _run_all(args, bench, bench_dir, site, password, redis_procs):
              "--db-root-password", password,
              "--admin-password", args.admin_password, "--install-app", "erpnext"],
             cwd=bench_dir)
-    run([bench, "--site", site, "install-app", "smart_helpdesk"], cwd=bench_dir,
-        check=False)
+    run([bench, "--site", site, "install-app", "smart_helpdesk"], cwd=bench_dir)
     run([bench, "--site", site, "migrate"], cwd=bench_dir)
+    run([bench, "build", "--app", "smart_helpdesk"], cwd=bench_dir)
     run([bench, "--site", site, "set-config", "allow_tests", "true"], cwd=bench_dir)
 
     checks = []
@@ -251,14 +254,20 @@ def _run_all(args, bench, bench_dir, site, password, redis_procs):
     print(calendar.stderr)
     checks.append({"scope": "deterministic_sla_calendar", "tests": 5,
                    "success": calendar.returncode == 0})
+    bedrock = run([bench_dir / "env" / "bin" / "python", "-m", "unittest",
+                   "smart_helpdesk.tests.test_bedrock", "-v"], cwd=bench_dir, check=False)
+    print(bedrock.stderr)
+    checks.append({"scope": "bedrock_converse_adapter", "tests": 15,
+                   "live_aws": False, "success": bedrock.returncode == 0})
 
     success = all(c.get("success") for c in checks)
     output = ROOT / "data" / "business_validation.json"
+    versions = bench_execute(bench, bench_dir, site, "smart_helpdesk.runtime_versions.get_versions")
     output.write_text(json.dumps({
-        "checked_at": datetime.now(timezone.utc).isoformat(),
-        "environment": {"runner": "bench", "site": site, "frappe": "16.33.1",
-                        "erpnext": "16.34.2", "database": "MariaDB 11.8"},
-        "ai_runtime_included": False, "success": success, "results": checks},
+        "checked_at": datetime.now(UTC).isoformat(),
+        "environment": {"runner": "bench", "site": site, **versions},
+        "ai_runtime_included": True, "live_model_included": False,
+        "success": success, "results": checks},
         indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for check in checks:
         print(("PASS " if check.get("success") else "FAIL "), check.get("scope"))

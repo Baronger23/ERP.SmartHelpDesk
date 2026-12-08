@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 140
+    }
+  },
+  "required": [
+    "request"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

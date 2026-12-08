@@ -51,13 +51,16 @@ def normalize_dates(value):
 
 
 @frappe.whitelist(methods=["POST"])
-def execute(command: str, payload: dict, idempotency_key: str):
+def execute(command: str, payload: dict | str, idempotency_key: str):
     handler = handlers().get(command)
     if not handler:
         frappe.throw("Unknown business command")
     if frappe.session.user != "Administrator" and not handler.allowed_roles.intersection(frappe.get_roles()):
         frappe.throw("Role does not permit this command", frappe.PermissionError)
-    payload = data(payload)
+    try:
+        payload = data(payload)
+    except ValueError:
+        frappe.throw("Invalid JSON command payload")
     if not isinstance(payload, dict) or not isinstance(idempotency_key, str) or not 8 <= len(idempotency_key) <= 160:
         frappe.throw("Object payload and stable idempotency key (8–160 characters) required")
     try:

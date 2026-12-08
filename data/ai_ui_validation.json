@@ -1,0 +1,160 @@
+{
+  "scope": "real_browser_real_aws_demo",
+  "checks": [
+    {
+      "check": "named technician real Nova/Titan grounded answer in browser",
+      "pass": true
+    },
+    {
+      "check": "standard Desk API hides runtime evidence and lease fields",
+      "pass": true
+    },
+    {
+      "check": "US-44 approval then draft through UI; both login sessions preserved",
+      "pass": true
+    },
+    {
+      "check": "existing procurement request prevents duplicate MR",
+      "pass": true
+    },
+    {
+      "check": "US-41 real browser workflow",
+      "pass": true
+    },
+    {
+      "check": "US-43 real browser workflow",
+      "pass": true
+    },
+    {
+      "check": "US-46 real browser workflow",
+      "pass": true
+    },
+    {
+      "check": "US-47 real browser workflow",
+      "pass": true
+    },
+    {
+      "check": "technician cannot read finance AI run over HTTP",
+      "pass": true
+    },
+    {
+      "check": "US-48 real browser workflow",
+      "pass": true
+    },
+    {
+      "check": "technician assigned work visible on own page",
+      "pass": true
+    },
+    {
+      "check": "qa-text.pdf upload, real Titan index, page preview, publish, technician read, live revoke",
+      "pass": true,
+      "pages": 2
+    },
+    {
+      "check": "qa-scan.pdf upload, real Titan index, page preview, publish, technician read, live revoke",
+      "pass": true,
+      "pages": 1
+    },
+    {
+      "check": "mobile 390px no horizontal overflow",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "runs": [
+    {
+      "intent": "US-42",
+      "run_id": "24bmrg6ntd",
+      "status": "PARTIAL"
+    },
+    {
+      "intent": "US-44",
+      "run_id": "28aurbi0oj",
+      "status": "PARTIAL",
+      "initial_status": "WAITING_APPROVAL",
+      "verified_receipt": {
+        "binding_hash": "259e980bdf98508bd673f326d394a525aef73a024a6064623bd20f65659cf4f9",
+        "command_id": "2ap8i4h93k",
+        "command_state": "APPLIED",
+        "docstatus": 0,
+        "document_id": "2c856tn7b4",
+        "effect_count": 1,
+        "idempotency_key": "agent:28aurbi0oj:draft"
+      }
+    },
+    {
+      "intent": "US-45",
+      "run_id": "2dat145ml1",
+      "status": "BLOCKED"
+    },
+    {
+      "intent": "US-41",
+      "run_id": "2hhddarcub",
+      "status": "PARTIAL"
+    },
+    {
+      "intent": "US-43",
+      "run_id": "2k8nkllem7",
+      "status": "PARTIAL"
+    },
+    {
+      "intent": "US-46",
+      "run_id": "2n0370cub9",
+      "status": "PARTIAL"
+    },
+    {
+      "intent": "US-47",
+      "run_id": "2qhs24r1ld",
+      "status": "PARTIAL"
+    },
+    {
+      "intent": "US-48",
+      "run_id": "2taejunrr0",
+      "status": "PARTIAL"
+    }
+  ],
+  "last_requests": [
+    {
+      "url": "http://shd.localhost:8000/api/method/login",
+      "status": 200
+    },
+    {
+      "url": "http://shd.localhost:8000/api/method/login",
+      "status": 200
+    },
+    {
+      "url": "http://shd.localhost:8000/api/method/login",
+      "status": 200
+    },
+    {
+      "url": "http://shd.localhost:8000/api/method/login",
+      "status": 200
+    },
+    {
+      "url": "http://shd.localhost:8000/api/method/login",
+      "status": 200
+    },
+    {
+      "url": "http://shd.localhost:8000/api/method/login",
+      "status": 200
+    },
+    {
+      "url": "http://shd.localhost:8000/api/method/smart_helpdesk.agent_api.upload_source",
+      "status": 200
+    },
+    {
+      "url": "http://shd.localhost:8000/api/method/smart_helpdesk.agent_api.upload_source",
+      "status": 200
+    }
+  ],
+  "success": true,
+  "checked_at": "2026-12-01T15:29:57.327983+00:00",
+  "environment": {
+    "site": "shd.localhost",
+    "browser": "Microsoft Edge via Playwright",
+    "model": "amazon.nova-lite-v1:0",
+    "embedding_model": "amazon.titan-embed-text-v2:0",
+    "region": "us-east-1",
+    "live_aws": true
+  }
+}

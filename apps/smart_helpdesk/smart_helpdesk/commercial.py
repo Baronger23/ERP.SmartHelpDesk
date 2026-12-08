@@ -25,7 +25,12 @@ def estimate_binding(wo, lines, currency, expires_at):
 
 
 def valid_approval(wo):
-    estimate = locked("SHD Estimate", wo.estimate)
+    # The assigned technician needs the approval gate to perform authorized
+    # work. Approval metadata stays inside this function, outside their read API.
+    if frappe.session.user == wo.technician and "AIS Field Technician" in roles():
+        estimate = frappe.get_doc("SHD Estimate", wo.estimate, for_update=True)
+    else:
+        estimate = locked("SHD Estimate", wo.estimate)
     binding = estimate_binding(wo, data(estimate.lines), estimate.currency, estimate.expires_at)
     if estimate.status != "Approved" or estimate.binding_hash != digest(binding) or get_datetime(estimate.expires_at) <= now_datetime():
         frappe.throw("STALE_APPROVAL: approve the current exact scope, prices and quantities")

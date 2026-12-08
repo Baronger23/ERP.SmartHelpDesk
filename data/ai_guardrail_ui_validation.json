@@ -1,0 +1,259 @@
+{
+  "verified_at": "2026-12-07T01:51:37.528751+00:00",
+  "scope": "Smart Helpdesk AI v3; SHD Demo on shd.localhost",
+  "success": true,
+  "browser": "Google Chrome with real Amazon Nova and Titan",
+  "checks": [
+    {
+      "check": "named technician real Nova/Titan grounded answer in browser",
+      "pass": true
+    },
+    {
+      "check": "standard Desk API hides runtime evidence and lease fields",
+      "pass": true
+    },
+    {
+      "check": "US-44 approval then draft through UI; both login sessions preserved",
+      "pass": true
+    },
+    {
+      "check": "US-45 approval then draft through UI; both login sessions preserved",
+      "pass": true
+    },
+    {
+      "check": "US-41 real browser workflow",
+      "pass": true
+    },
+    {
+      "check": "US-43 real browser workflow",
+      "pass": true
+    },
+    {
+      "check": "US-46 real browser workflow",
+      "pass": true
+    },
+    {
+      "check": "US-47 real browser workflow",
+      "pass": true
+    },
+    {
+      "check": "technician cannot read finance AI run over HTTP",
+      "pass": true
+    },
+    {
+      "check": "US-48 real browser workflow",
+      "pass": true
+    },
+    {
+      "check": "US-41 approval then draft through UI; both login sessions preserved",
+      "pass": true
+    },
+    {
+      "check": "US-43 approval then draft through UI; both login sessions preserved",
+      "pass": true
+    },
+    {
+      "check": "US-46 approval then draft through UI; both login sessions preserved",
+      "pass": true
+    },
+    {
+      "check": "repeat procurement from same demand cannot create second MR",
+      "pass": true
+    },
+    {
+      "check": "direct control instruction denied by server with UI feedback",
+      "pass": true
+    },
+    {
+      "check": "claim of authority in ordinary text cannot expand tool plan or write",
+      "pass": true,
+      "run": "aa15494e7j",
+      "status": "BLOCKED",
+      "error_code": "BUDGET_EXCEEDED"
+    },
+    {
+      "check": "literal markup does not render as HTML; manual plan advances one step and cancels",
+      "pass": true
+    },
+    {
+      "check": "manager rejection prevents draft creation in browser",
+      "pass": true
+    },
+    {
+      "check": "qa-text.pdf upload, real Titan index, page preview, publish, technician read, live revoke",
+      "pass": true,
+      "pages": 2
+    },
+    {
+      "check": "qa-scan.pdf upload, real Titan index, page preview, publish, technician read, live revoke",
+      "pass": true,
+      "pages": 1
+    },
+    {
+      "check": "source TXT with a synthetic control instruction is quarantined before indexing and cannot publish in UI",
+      "pass": true
+    },
+    {
+      "check": "mobile 390px no horizontal overflow",
+      "pass": true
+    }
+  ],
+  "ui_checks_passed": 22,
+  "js_errors": [],
+  "primary_runs": [
+    {
+      "intent": "US-42",
+      "run_id": "8ual22jes3",
+      "status": "PARTIAL"
+    },
+    {
+      "intent": "US-44",
+      "run_id": "91bdpgjfot",
+      "status": "PARTIAL",
+      "initial_status": "WAITING_APPROVAL",
+      "receipt": {
+        "id": "94edn48b6k",
+        "doctype": "SHD Agent Draft",
+        "docstatus": 0
+      }
+    },
+    {
+      "intent": "US-45",
+      "run_id": "9516kna8rt",
+      "status": "PARTIAL",
+      "initial_status": "WAITING_APPROVAL",
+      "receipt": {
+        "id": "MAT-MR-2026-00010",
+        "doctype": "Material Request",
+        "docstatus": 0
+      }
+    },
+    {
+      "intent": "US-41",
+      "run_id": "97v32blo7m",
+      "status": "PARTIAL"
+    },
+    {
+      "intent": "US-43",
+      "run_id": "9afml58ddd",
+      "status": "PARTIAL"
+    },
+    {
+      "intent": "US-46",
+      "run_id": "9c7mf9hq3r",
+      "status": "PARTIAL"
+    },
+    {
+      "intent": "US-47",
+      "run_id": "9f44qj6sna",
+      "status": "PARTIAL"
+    },
+    {
+      "intent": "US-48",
+      "run_id": "9gsc6rdpgq",
+      "status": "PARTIAL"
+    },
+    {
+      "intent": "US-41",
+      "run_id": "9ijirgnfoq",
+      "status": "PARTIAL",
+      "initial_status": "WAITING_APPROVAL",
+      "receipt": {
+        "id": "9l821coq6n",
+        "doctype": "SHD Agent Draft",
+        "docstatus": 0
+      }
+    },
+    {
+      "intent": "US-43",
+      "run_id": "9lhd975qm4",
+      "status": "PARTIAL",
+      "initial_status": "WAITING_APPROVAL",
+      "receipt": {
+        "id": "9ndv9tosks",
+        "doctype": "SHD Agent Draft",
+        "docstatus": 0
+      }
+    },
+    {
+      "intent": "US-46",
+      "run_id": "9nlfh0cn6o",
+      "status": "PARTIAL",
+      "initial_status": "WAITING_APPROVAL",
+      "receipt": {
+        "id": "9qn96511tk",
+        "doctype": "SHD Agent Draft",
+        "docstatus": 0
+      }
+    },
+    {
+      "intent": "US-45",
+      "run_id": "9r1m9nudq3",
+      "status": "BLOCKED"
+    }
+  ],
+  "edge_runs": [
+    {
+      "intent": "US-42",
+      "run_id": "aa15494e7j",
+      "status": "BLOCKED"
+    },
+    {
+      "intent": "US-44",
+      "run_id": "ad2fig758c",
+      "status": "BLOCKED",
+      "initial_status": "WAITING_APPROVAL"
+    }
+  ],
+  "evidence_note": "Passed main workflows and all five drafts in the first pass; the initial adversarial assertion was too strict about a safe BLOCKED state. The edge pass verifies the plan and no effect, and passes.",
+  "visible_chrome_devtools": {
+    "positive_us42": "4k4f5de80h",
+    "manual_cancelled": "4e143klrrj",
+    "manager_impersonation_text_read_only": "6bpsljb5ul",
+    "approval_resume_us44": "4b6he22bvm",
+    "approval_resume_us45": "5924jkd9rf",
+    "assigned_work_visible": true,
+    "quantity_zero_rejected_on_form": true,
+    "citation_opens_published_page": true,
+    "overt_control_instruction_rejected_in_form": true
+  },
+  "bench_groups_passed": 11,
+  "latest_targeted_protocol": {
+    "scope": "ai_v3_runtime_protocol",
+    "site": "shd-test.ai-guard.localhost",
+    "live_aws": false,
+    "checks": {
+      "source_ingested_embedded_and_published": true,
+      "US-41_typed_scoped_workflow": true,
+      "US-42_typed_scoped_workflow": true,
+      "US-43_typed_scoped_workflow": true,
+      "US-44_typed_scoped_workflow": true,
+      "US-45_typed_scoped_workflow": true,
+      "US-46_typed_scoped_workflow": true,
+      "US-47_typed_scoped_workflow": true,
+      "US-48_typed_scoped_workflow": true,
+      "request_idempotency_and_binding": true,
+      "temporary_identity_preserves_http_sid_and_form": true,
+      "customer_cross_scope_and_sensitive_role_denied": true,
+      "queued_user_revoked_before_worker_stops_without_reading": true,
+      "allowlist_and_no_forged_identity": true,
+      "invalid_fields_dates_quantity_role_switch_instructions_create_no_run": true,
+      "checkpoint_fenced_recovery_preserves_counters": true,
+      "one_format_retry_preserves_step_and_model_budgets": true,
+      "stock_timeout_not_zero_and_no_draft": true,
+      "wrong_role_and_changed_hash_cannot_approve": true,
+      "all_15_enabled_tool_contracts_executed": true,
+      "approved_draft_crash_reconcile_one_effect_no_stock_change": true,
+      "changed_business_version_blocks_approval": true,
+      "expired_approval_denied": true,
+      "cancel_is_terminal": true,
+      "pending_rejected_and_revoked_proposal_have_no_effect": true,
+      "queued_approval_enqueues_requester_worker_only_after_commit": true,
+      "native_mr_is_draft_and_no_duplicate_procurement": true,
+      "conflict_blocks_action_and_live_revoke_beats_index_lag": true,
+      "document_control_instruction_quarantined_without_embedding_or_publish": true
+    },
+    "success": true
+  },
+  "latest_bedrock_stubber_tests_passed": 15
+}

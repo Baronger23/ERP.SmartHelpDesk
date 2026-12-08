@@ -1,0 +1,378 @@
+{
+  "type": "object",
+  "properties": {
+    "message": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "1.0"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "equipment": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/source"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "response_due": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "restoration_due": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "restored_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "accepted_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "source",
+                "status",
+                "subject",
+                "equipment",
+                "response_due",
+                "restoration_due",
+                "restored_at",
+                "accepted_at"
+              ],
+              "additionalProperties": false
+            },
+            "work_orders": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "$ref": "#/$defs/source"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "scope": {
+                    "type": "string"
+                  },
+                  "can_accept": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "source",
+                  "status",
+                  "scope",
+                  "can_accept"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "active_waits": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "$ref": "#/$defs/source"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "owner": {
+                    "type": "string"
+                  },
+                  "eta": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "started_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "source",
+                  "reason",
+                  "owner",
+                  "eta",
+                  "started_at"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "estimate": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "$ref": "#/$defs/source"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "work_order": {
+                      "type": "string"
+                    },
+                    "binding_hash": {
+                      "type": "string"
+                    },
+                    "expires_at": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "string"
+                    },
+                    "lines": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "item": {
+                            "type": "string"
+                          },
+                          "quantity": {
+                            "type": "string",
+                            "pattern": "^\\d+(\\.\\d+)?$"
+                          },
+                          "rate": {
+                            "type": "string",
+                            "pattern": "^\\d+(\\.\\d+)?$"
+                          }
+                        },
+                        "required": [
+                          "item",
+                          "quantity",
+                          "rate"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "can_decide": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "status",
+                    "work_order",
+                    "binding_hash",
+                    "expires_at",
+                    "currency",
+                    "amount",
+                    "lines",
+                    "can_decide"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "estimates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "$ref": "#/$defs/source"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "work_order": {
+                    "type": "string"
+                  },
+                  "binding_hash": {
+                    "type": "string"
+                  },
+                  "expires_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time"
+                  },
+                  "currency": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "string"
+                  },
+                  "lines": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "item": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "type": "string",
+                          "pattern": "^\\d+(\\.\\d+)?$"
+                        },
+                        "rate": {
+                          "type": "string",
+                          "pattern": "^\\d+(\\.\\d+)?$"
+                        }
+                      },
+                      "required": [
+                        "item",
+                        "quantity",
+                        "rate"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "can_decide": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "source",
+                  "status",
+                  "work_order",
+                  "binding_hash",
+                  "expires_at",
+                  "currency",
+                  "amount",
+                  "lines",
+                  "can_decide"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "actions": {
+              "type": "object",
+              "properties": {
+                "approve_estimate": {
+                  "type": "boolean"
+                },
+                "reject_estimate": {
+                  "type": "boolean"
+                },
+                "accept_work": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "approve_estimate",
+                "reject_estimate",
+                "accept_work"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "request",
+            "work_orders",
+            "active_waits",
+            "estimate",
+            "estimates",
+            "actions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "observed_at",
+        "timezone",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "message"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "source": {
+      "type": "object",
+      "properties": {
+        "doctype": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "revision": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "modified": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "doctype",
+        "name",
+        "revision",
+        "modified"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

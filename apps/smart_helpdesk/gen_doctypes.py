@@ -36,6 +36,13 @@ def build_doctype(name: str, extra: list) -> dict:
         f["read_only"] = 1
         if f["fieldname"] in ("cost_rate", "unit_cost"):
             f["permlevel"] = 1
+        if name.startswith("SHD Agent ") and f["fieldname"] in {
+            "context", "plan", "observations", "sources", "versions", "answer", "counters", "arguments",
+            "lease_token", "observation", "snapshot", "payload", "expected_versions", "evidence_refs", "result", "details",
+        }:
+            # Evidence/trace bodies are exposed only by the live-authorized agent
+            # API, never through arbitrary Desk get_list/getdoc field requests.
+            f["permlevel"] = 2
         if f["fieldname"] in ("status", "customer", "company", "title", "subject"):
             f["in_list_view"] = 1
     permissions = [{"role": role, "read": 1, "export": 0, "print": 0} for role in ROLES]

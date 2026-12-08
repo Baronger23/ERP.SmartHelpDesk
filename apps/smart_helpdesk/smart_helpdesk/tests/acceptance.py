@@ -471,7 +471,7 @@ def flow_three(now, past, future):
                            "due_at": str(future)}],
                 occurred_at=str(now - timedelta(minutes=30)))
     docs["finding"] = done["findings"][0]
-    classified = step(DISPATCH, "classify_finding", "finding_classified_repair_by_dispatcher",
+    step(DISPATCH, "classify_finding", "finding_classified_repair_by_dispatcher",
                       finding=docs["finding"], disposition="Repair",
                       reason="Bearing wear confirmed; open repair case")
     docs["repair_incident"] = frappe.db.get_value("SHD Finding", docs["finding"], "incident")

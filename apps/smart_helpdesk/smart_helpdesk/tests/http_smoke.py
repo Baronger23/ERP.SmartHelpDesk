@@ -1,5 +1,6 @@
 """Exercise Gunicorn's authenticated HTTP boundary on the dedicated test site."""
 import json
+import os
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -22,7 +23,7 @@ def run():
         request_headers = dict(headers)
         if not authenticated:
             request_headers.pop("Authorization")
-        req = Request("http://127.0.0.1:8000" + path, method=method, headers=request_headers,
+        req = Request("http://127.0.0.1:" + os.environ.get("SHD_TEST_PORT", "8000") + path, method=method, headers=request_headers,
                       data=json.dumps(payload).encode() if payload is not None else None)
         try:
             with urlopen(req, timeout=30) as response:

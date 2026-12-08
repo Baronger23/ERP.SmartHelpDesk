@@ -1,5 +1,9 @@
 # Triển khai nghiệp vụ trên ERPNext
 
+Ngày 01/12/2026: bổ sung AI v3, Hybrid RAG/Titan, US-41–48, checkpoint/resume và đề nghị/duyệt/nháp. Xem [cách chạy và demo UI](huong_dan_chay_va_demo_ai_v3.md) và [bằng chứng](ai_v3_progress.md). Nội dung này cập nhật phạm vi AI/M09 cũ bên dưới; giao dịch M01–M10 vẫn qua API lệnh.
+
+Cập nhật runtime `0.2.0` ngày 30/11/2026 được mô tả trong [bàn giao người 1](owner_tasks_delivery.md), gồm portal, trợ lý Amazon Bedrock Converse có kiểm nguồn, scope chứng từ native và restore drill. Các phần bên dưới mô tả lõi nghiệp vụ nền.
+
 Ngày cập nhật: 15/10/2026. Nguồn yêu cầu: `docs/design` v3 và hợp đồng domain/workflow. Mã thực thi: `apps/smart_helpdesk`, chạy trong Frappe; không phải backend ERP riêng.
 
 ## Ánh xạ module
@@ -14,7 +18,7 @@ Ngày cập nhật: 15/10/2026. Nguồn yêu cầu: `docs/design` v3 và hợp �
 | M06 | Demand nguồn WO, chống mua trùng, MR draft, PO theo MR, duyệt đúng hash, nhận một phần và cách ly hàng reject | SHD Demand; MR/PO/Purchase Receipt native |
 | M07 | Estimate version/hash/expiry, khách đúng quyền duyệt, thay estimate vô hiệu bản cũ, charge theo nguồn, giá vốn khác giá bán, invoice không xuất kho lại, hủy có manager review | SHD Estimate/Charge; Sales Invoice native |
 | M08 | Snapshot bất biến/as_of/watermark/source IDs, revision, SLA có tử/mẫu/thiếu dữ liệu, FTFR đủ cửa sổ, PM hạn gốc, tài chính cohort và queue cần hành động | SHD KPI Snapshot, Event; sự kiện submit/cancel invoice |
-| M09 | Catalog SOP/lesson theo model/version/reviewer/hiệu lực, publish/revoke, keyword search theo quyền | SHD Knowledge; không dùng LLM/vector DB |
+| M09 | Catalog theo model/version/reviewer/hiệu lực; PDF/OCR; chunk theo trang; Titan embedding + BM25/vector/RRF; generation công bố/thu hồi theo quyền | SHD Knowledge, Knowledge Generation/Chunk; vector lưu MariaDB có giới hạn |
 | M10 | Role + grant theo company/customer/site/resource/warehouse, authority có hiệu lực/hạn mức, chặn ghi trực tiếp, private files, journal/receipt chống trùng, installer có backup | SHD Access Grant, Contact Authority, Event, Command; User/Role/File native |
 
 ## Cài đặt local
@@ -91,7 +95,7 @@ Tests chỉ chấp nhận `shd-test.*`, dùng dữ liệu synthetic. Từng ca r
 
 ## Phần ngoài đợt triển khai
 
-- [API đọc ngữ cảnh ERP cho AI-1](ai1_erp_context.md) cung cấp hồ sơ máy, lịch sử và SOP theo quyền. Agent Harness, LLM, hybrid RAG/ingestion, checkpoint/resume và HITL vẫn ở giai đoạn thiết kế.
+- [API đọc ngữ cảnh ERP cho AI-1](ai1_erp_context.md) cung cấp hồ sơ máy, lịch sử và SOP theo quyền. [Trợ lý KTV](owner_tasks_delivery.md) đã có workflow gọi model một lượt và kiểm nguồn. Hybrid RAG/ingestion, durable checkpoint/resume và HITL ghi draft thuộc phần nâng cấp.
 - Nhiều mức duyệt/delegation, SLA pause, tích hợp hotline/Zalo, tối ưu lịch/tuyến, mobile/offline, IoT: chưa triển khai.
 - Scope generation mới, sửa phạm vi đã thực hiện/nghiệm thu, chuyển site equipment, serial/batch/core recovery, credit-note/charge chia nhiều invoice: cần workflow bổ sung. P1 chặn các trường hợp chưa hỗ trợ.
 - Scheduler daily có sinh kỳ PM và tạo/revise báo cáo theo scope tài khoản dịch vụ được cấu hình. Chưa tự chốt kỳ hoặc gửi escalation/notification.

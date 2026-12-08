@@ -1,6 +1,10 @@
 # Phân công hoàn thiện Smart HelpDesk & Maintenance cho nhóm 3 người
 
+Cập nhật 01/12/2026: baseline các nâng cấp AI/RAG/durable draft trong kế hoạch đã có runtime và UI, xem [bàn giao AI v3](huong_dan_chay_va_demo_ai_v3.md), [kiểm chứng](ai_v3_progress.md). Các việc corpus chuyên gia, đo chất lượng, triển khai quy mô lớn và cải thiện màn hình nghiệp vụ theo vai trò vẫn cần nhóm nghiệm thu; không coi toàn bộ kế hoạch dưới đây là đã xong.
+
 Ngày lập 23/11/2026. Mốc mã nguồn `d175103` trên nhánh `develop`.
+
+Tiến độ phần người 1 ngày 30/11/2026 và các phần còn phụ thuộc hai thành viên được cập nhật trong [bàn giao người 1](owner_tasks_delivery.md).
 
 Tài liệu đi kèm là [contract tích hợp nhóm 3 người](contract_tich_hop_nhom_3_nguoi.md), đề xuất ngày 24/11/2026. Các task liên module dùng contract đó để thống nhất input/output, quyền, trạng thái, idempotency và ca nghiệm thu trước khi nối hai đầu. API mới được đánh dấu đề xuất để các thành viên làm mock trong lúc bên cung cấp triển khai.
 

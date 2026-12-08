@@ -1,5 +1,6 @@
 """Exercise the US-42 HTTP contract on the role-acceptance dataset."""
 import json
+import os
 from datetime import timedelta
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -85,7 +86,7 @@ def _request(payload, token=None, method="POST"):
     headers = {"Host": frappe.local.site, "Content-Type": "application/json"}
     if token:
         headers["Authorization"] = token
-    request = Request("http://127.0.0.1:8000" + METHOD, headers=headers, method=method,
+    request = Request("http://127.0.0.1:" + os.environ.get("SHD_TEST_PORT", "8000") + METHOD, headers=headers, method=method,
                       data=json.dumps(payload).encode() if method == "POST" else None)
     try:
         with urlopen(request, timeout=30) as response:

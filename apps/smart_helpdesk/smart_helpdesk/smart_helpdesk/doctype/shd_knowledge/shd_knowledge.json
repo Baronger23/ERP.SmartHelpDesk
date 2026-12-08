@@ -20,7 +20,8 @@
   "content",
   "source_reference",
   "reviewed_by",
-  "lesson_work_order"
+  "lesson_work_order",
+  "facts"
  ],
  "fields": [
   {
@@ -150,6 +151,14 @@
    "reqd": 0,
    "unique": 0,
    "options": "SHD Work Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "facts",
+   "label": "Facts",
+   "fieldtype": "JSON",
+   "reqd": 0,
+   "unique": 0,
    "read_only": 1
   }
  ],

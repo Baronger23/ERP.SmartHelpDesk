@@ -1,0 +1,38 @@
+{
+  "request": {
+    "request": "DEMO-REQUEST-A"
+  },
+  "response": {
+    "message": {
+      "contract_version": "1.0",
+      "observed_at": "2026-11-30T04:00:00+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "request": {
+          "source": {
+            "doctype": "SHD Request",
+            "name": "DEMO-REQUEST-A",
+            "revision": 1,
+            "modified": null
+          },
+          "status": "Received",
+          "subject": "Máy rung cao",
+          "equipment": null,
+          "response_due": null,
+          "restoration_due": null,
+          "restored_at": null,
+          "accepted_at": null
+        },
+        "work_orders": [],
+        "active_waits": [],
+        "estimate": null,
+        "estimates": [],
+        "actions": {
+          "approve_estimate": false,
+          "reject_estimate": false,
+          "accept_work": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<main class="shd-app">
+  <header><h1>Dịch vụ bảo trì</h1><p>Gửi yêu cầu và theo dõi công việc tại thiết bị của bạn.</p></header>
+  <div role="status" id="shd-status" aria-live="polite"></div>
+  <section class="shd-panel">
+    <h2>Gửi yêu cầu</h2>
+    <form id="intake">
+      <label>Địa điểm<select name="site" required></select></label>
+      <label>Thiết bị<select name="equipment" required></select></label>
+      <label>Nội dung<textarea name="subject" maxlength="1000" required></textarea></label>
+      <button type="submit">Gửi yêu cầu</button>
+    </form>
+  </section>
+  <section class="shd-panel"><h2>Yêu cầu của bạn</h2><div id="requests"></div><button id="more" hidden>Xem thêm</button></section>
+  <section class="shd-panel" id="detail" hidden aria-live="polite"></section>
+</main>
+{% endblock %}
+{% block style %}<link rel="stylesheet" href="/assets/smart_helpdesk/css/customer.css?v={{ asset_version }}">{% endblock %}
+{% block script %}<script src="/assets/smart_helpdesk/js/customer_portal.js?v={{ asset_version }}"></script>{% endblock %}

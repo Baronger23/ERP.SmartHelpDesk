@@ -89,8 +89,10 @@ def activate(record_type, name):
     return result(doc)
 
 
-@command()
+@command("AIS Knowledge Reviewer")
 def revoke(record_type, name, reason):
+    if record_type!="SHD Knowledge" and frappe.session.user!="Administrator" and "AIS Service Manager" not in roles():
+        frappe.throw("Service manager required",frappe.PermissionError)
     if record_type not in MASTER_ROLES or not reason.strip():
         frappe.throw("Master record and reason required")
     doc = locked(record_type, name)

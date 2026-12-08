@@ -1,6 +1,10 @@
 # Contract tích hợp cho nhóm 3 người
 
+Cập nhật 01/12/2026: giữ API AI-1 cũ để tương thích; bổ sung API `agent_runtime`, `agent_api`, `agent_proposals`, `rag` cho baseline v3. Schema tool được đóng gói trong app, nguồn là `docs/design/ai_architecture/contracts`. Xem [bàn giao và giới hạn](ai_v3_progress.md), [luồng UI](huong_dan_chay_va_demo_ai_v3.md). Các runtime record là control plane, không thay command/receipt giao dịch nghiệp vụ.
+
 Phiên bản đề xuất `0.1` · 24/11/2026 · Đối chiếu mã nguồn tại `d175103`.
+
+Cập nhật triển khai ngày 30/11/2026 trong [bàn giao người 1](owner_tasks_delivery.md). IC-01 đã có API với các trường bổ sung tương thích `estimates[]`, `can_decide` và `can_accept`; các interface còn lại giữ trạng thái ghi ở phần tương ứng cho tới PR của người phụ trách.
 
 ## 1. Phạm vi áp dụng
 

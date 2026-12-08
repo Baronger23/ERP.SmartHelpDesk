@@ -5,6 +5,8 @@ app_description = "Industrial service operations, design v3"
 app_email = "maintainers@example.invalid"
 app_license = "MIT"
 required_apps = ["erpnext"]
+role_home_page = {"AIS Customer Portal": "shd_portal", "AIS Field Technician": "shd_work"}
+get_website_user_home_page = "smart_helpdesk.staff_home.home"
 after_install = "smart_helpdesk.install.sync"
 after_migrate = "smart_helpdesk.install.sync"
 
@@ -35,6 +37,14 @@ permission_query_conditions = {
     for name in _SCHEMAS
 }
 has_permission = {name: "smart_helpdesk.security.has_permission" for name in _SCHEMAS}
+from smart_helpdesk.native_permissions import ORIGINS as _NATIVE_ORIGINS
+
+for _name in _NATIVE_ORIGINS:
+    permission_query_conditions[_name] = "smart_helpdesk.native_permissions.query_" + _name.lower().replace(" ", "_")
+    has_permission[_name] = "smart_helpdesk.native_permissions.has_permission"
+permission_query_conditions["Payment Entry"] = "smart_helpdesk.native_permissions.query_payment_entry"
+has_permission["Payment Entry"] = "smart_helpdesk.native_permissions.payment_has_permission"
 doctype_js = {name: "public/js/operations.js" for name in _SCHEMAS}
 doctype_list_js = {name: "public/js/operations.js" for name in _SCHEMAS}
-scheduler_events = {"daily": ["smart_helpdesk.tasks.generate_due_pm", "smart_helpdesk.tasks.build_daily_reports"]}
+scheduler_events = {"daily": ["smart_helpdesk.tasks.generate_due_pm", "smart_helpdesk.tasks.build_daily_reports"],
+                    "cron": {"* * * * *": ["smart_helpdesk.agent_runtime.recover_runs"]}}

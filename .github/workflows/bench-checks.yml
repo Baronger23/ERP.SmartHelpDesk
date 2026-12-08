@@ -1,0 +1,40 @@
+name: Bench verification
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop]
+permissions:
+  contents: read
+concurrency:
+  group: shared-shd-bench
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: [self-hosted, Linux, shd-bench]
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Link checkout on the dedicated CI Bench
+        env:
+          BENCH_DIR: ${{ vars.SHD_BENCH_DIR }}
+        run: |
+          task_bench="${BENCH_DIR:-$HOME/frappe-bench}"
+          test -d "$task_bench/sites"
+          if test -e "$task_bench/apps/smart_helpdesk" && ! test -L "$task_bench/apps/smart_helpdesk"; then
+            echo "CI Bench app must be a symlink to the current checkout"
+            exit 1
+          fi
+          ln -sfn "$GITHUB_WORKSPACE/apps/smart_helpdesk" "$task_bench/apps/smart_helpdesk"
+          "$task_bench/env/bin/pip" install -e "$GITHUB_WORKSPACE/apps/smart_helpdesk"
+      - name: Verify on an isolated Bench site
+        env:
+          SHD_DB_ROOT_PASSWORD: ${{ secrets.SHD_DB_ROOT_PASSWORD }}
+          BENCH_DIR: ${{ vars.SHD_BENCH_DIR }}
+        run: python3 scripts/tests/run_bench_checks.py --site shd-test.ci.localhost
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-evidence
+          path: data/business_validation.json
