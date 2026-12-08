@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Smart Helpdesk · Vận hành dịch vụ</title>
+    <link rel="stylesheet" href="preview.css" />
+    <script defer src="preview.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Đến nội dung chính</a>
+    <div class="shell">
+      <aside class="nav">
+        <div class="brand">
+          <span class="brandmark" aria-hidden="true">S</span>
+          <div>Smart Helpdesk<small>Alpha Industrial Services</small></div>
+        </div>
+        <nav aria-label="Các module" id="navigation"></nav>
+        <div class="preview-note">
+          <span class="dot"></span> Bản xem trước<small
+            >Dữ liệu mẫu trong tab này</small
+          ><button id="reset">Đặt lại dữ liệu</button>
+        </div>
+      </aside>
+      <div class="workspace">
+        <header class="bar">
+          <span>Không gian vận hành <b>/</b> <strong id="crumb"></strong></span
+          ><label
+            >Vai trò
+            <select id="role">
+              <option value="dispatch">Điều phối</option>
+              <option value="tech">Kỹ thuật viên</option>
+              <option value="finance">Kế toán</option>
+            </select></label
+          >
+        </header>
+        <main id="content" tabindex="-1"></main>
+      </div>
+    </div>
+    <dialog id="editor" aria-labelledby="dialog-title">
+      <form id="form">
+        <div class="dialog-head">
+          <div>
+            <small id="dialog-context"></small>
+            <h2 id="dialog-title"></h2>
+          </div>
+          <button type="button" data-close aria-label="Đóng" class="close">
+            ×
+          </button>
+        </div>
+        <div id="fields"></div>
+        <p id="form-error" role="alert"></p>
+        <footer>
+          <button type="button" data-close>Hủy</button
+          ><button class="primary" type="submit" id="submit"></button>
+        </footer>
+      </form>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

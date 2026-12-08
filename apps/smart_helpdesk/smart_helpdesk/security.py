@@ -1,4 +1,6 @@
 """Fail-closed scope checks shared by commands, lists, forms and file attachments."""
+import json
+
 import frappe
 from frappe.utils import get_datetime, now_datetime
 
@@ -130,6 +132,78 @@ def has_permission(doc, user=None, permission_type=None, ptype=None, **kwargs):
     return permits(doc, user=user)
 
 
+def notification_has_permission(doc, user=None, permission_type=None, **kwargs):
+    user = user or frappe.session.user
+    if user == "Administrator":
+        return None
+    if doc.get("app") != "smart_helpdesk":
+        return None
+    if user == "Guest" or doc.get("for_user") != user:
+        return False
+    dt, dn = doc.get("document_type"), doc.get("document_name")
+    if dt in SCHEMAS and dn and frappe.db.exists(dt, dn):
+        return permits(frappe.get_doc(dt, dn), "read", user=user)
+    return None
+
+
+def query_notification_log(user=None):
+    """Filter native Notification Log queries so revoked SHD alerts cannot leak via Desk bell or get_list."""
+    user = user or frappe.session.user
+    if user == "Administrator":
+        return ""
+    if user == "Guest":
+        return "1=0"
+    user_esc = frappe.db.escape(user)
+    rows = frappe.get_all(
+        "Notification Log",
+        filters={"for_user": user, "app": "smart_helpdesk"},
+        fields=["name", "document_type", "document_name", "custom_shd_alert_meta"],
+    )
+    allowed_names = []
+    perm_cache = {}
+    for row in rows:
+        dt, dn = row.get("document_type"), row.get("document_name")
+        if dt in SCHEMAS and dn:
+            key = (dt, dn)
+            if key not in perm_cache:
+                if not frappe.db.exists(dt, dn):
+                    perm_cache[key] = False
+                else:
+                    perm_cache[key] = permits(frappe.get_doc(dt, dn), "read", user=user)
+            if perm_cache[key]:
+                allowed_names.append(row["name"])
+        else:
+            raw_meta = row.get("custom_shd_alert_meta")
+            meta = {}
+            if isinstance(raw_meta, str) and raw_meta:
+                try:
+                    meta = json.loads(raw_meta)
+                except ValueError:
+                    meta = {}
+            elif isinstance(raw_meta, dict):
+                meta = raw_meta
+            if isinstance(meta, dict) and meta.get("company"):
+                proxy = frappe._dict(
+                    doctype="SHD Request",
+                    company=meta.get("company"),
+                    customer=meta.get("customer"),
+                    site=meta.get("site"),
+                )
+                if not permits(proxy, "read", user=user):
+                    continue
+            allowed_names.append(row["name"])
+
+    if allowed_names:
+        in_sql = ", ".join(frappe.db.escape(name) for name in allowed_names)
+        shd_cond = f"`tabNotification Log`.name IN ({in_sql})"
+    else:
+        shd_cond = "1=0"
+    return (
+        f"(`tabNotification Log`.for_user={user_esc} AND ("
+        f"IFNULL(`tabNotification Log`.app, '') != 'smart_helpdesk' OR ({shd_cond})))"
+    )
+
+
 def query_conditions(doctype, user=None):
     user = user or frappe.session.user
     if user == "Administrator":
@@ -245,15 +319,18 @@ def guard_delete(doc, method=None):
         frappe.throw("Operational history cannot be deleted", frappe.PermissionError)
 
 
-def authority(doc, kind, amount=0):
-    if frappe.session.user == "Administrator":
-        # Bootstrap/admin still requires a configured named customer authority.
-        pass
-    rows = frappe.db.sql("""SELECT * FROM `tabSHD Contact Authority` WHERE user=%s AND company=%s AND customer=%s
-        AND site=%s AND authority=%s AND status='Active' FOR UPDATE""",
+def has_effective_authority(doc, kind, amount=0, for_update=False):
+    lock = " FOR UPDATE" if for_update else ""
+    rows = frappe.db.sql("""SELECT valid_from, valid_until, amount_limit FROM `tabSHD Contact Authority`
+        WHERE user=%s AND company=%s AND customer=%s AND site=%s AND authority=%s AND status='Active'""" + lock,
         (frappe.session.user, doc.company, doc.customer, doc.site, kind), as_dict=True)
-    if not any(get_datetime(r.valid_from) <= now_datetime() < get_datetime(r.valid_until) and
-               (kind != "Approve Cost" or float(r.amount_limit or 0) >= float(amount)) for r in rows):
+    now = now_datetime()
+    return any(get_datetime(r.valid_from) <= now < get_datetime(r.valid_until) and
+               (kind != "Approve Cost" or float(r.amount_limit or 0) >= float(amount)) for r in rows)
+
+
+def authority(doc, kind, amount=0):
+    if not has_effective_authority(doc, kind, amount, for_update=True):
         frappe.throw("No effective customer authority for this decision", frappe.PermissionError)
 
 

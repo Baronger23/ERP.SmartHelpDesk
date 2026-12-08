@@ -41,15 +41,23 @@ doc_events = {
     "Purchase Order": {"before_submit": "smart_helpdesk.inventory.protect_purchase_order"},
 }
 permission_query_conditions = {
-    name: "smart_helpdesk.security.query_" + name[4:].lower().replace(" ", "_")
-    for name in _SCHEMAS
+    **{
+        name: "smart_helpdesk.security.query_" + name[4:].lower().replace(" ", "_")
+        for name in _SCHEMAS
+    },
+    "Notification Log": "smart_helpdesk.security.query_notification_log",
 }
 has_permission = {name: "smart_helpdesk.security.has_permission" for name in _SCHEMAS}
 for _native in ("Sales Invoice", "Stock Entry", "Payment Entry", "Material Request", "Purchase Order", "Purchase Receipt", "Stock Reconciliation"):
     has_permission[_native] = "smart_helpdesk.native_security.has_permission"
     permission_query_conditions[_native] = "smart_helpdesk.native_security.query_" + _native.lower().replace(" ", "_")
+has_permission["Notification Log"] = "smart_helpdesk.security.notification_has_permission"
 doctype_js = {name: "public/js/operations.js" for name in _SCHEMAS}
 doctype_js.update({name: "public/js/operations.js" for name in ("Stock Reconciliation", "Purchase Receipt", "Sales Invoice")})
 doctype_list_js = {name: "public/js/operations.js" for name in _SCHEMAS}
-scheduler_events = {"daily": ["smart_helpdesk.tasks.generate_due_pm", "smart_helpdesk.tasks.build_daily_reports"],
-                    "cron": {"* * * * *": ["smart_helpdesk.agent_runtime.recover_runs"]}}
+doctype_list_js["Notification Log"] = "public/js/operations.js"
+scheduler_events = {
+    "cron": {"* * * * *": ["smart_helpdesk.agent_runtime.recover_runs"]},
+    "hourly": ["smart_helpdesk.tasks.dispatch_due_alerts"],
+    "daily": ["smart_helpdesk.tasks.generate_due_pm", "smart_helpdesk.tasks.build_daily_reports"],
+}

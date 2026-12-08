@@ -39,7 +39,7 @@ Installer kiểm tra Origin browser khớp public Host tại Nginx, rồi dùng 
 
 Khi tái tạo container phải dùng `docker/compose.business.yml` cùng compose gốc, với `SHD_APP_PATH` là đường dẫn tuyệt đối đến app. `docker start` giữ mount hiện có. Đây là deployment development; production phải đóng app vào image bất biến theo tài liệu deployment.
 
-Mở [Smart Helpdesk local](http://localhost:8080/desk/smart-helpdesk). Có 10 lối vào module. Danh sách có **Tạo hồ sơ** và **Thao tác nghiệp vụ**; form là bản xem read-only, chuyển trạng thái qua lệnh server. Phía khách hiện có API kiểm quyền; portal chuyên biệt và notification chưa nằm trong đợt này.
+Mở [Smart Helpdesk local](http://localhost:8080/desk/smart-helpdesk). Có 10 lối vào module. Danh sách có **Tạo hồ sơ** và **Thao tác nghiệp vụ**. Form là bản xem read-only và chuyển trạng thái qua lệnh server. Desk có **Cảnh báo & Thông báo** trong app. Portal khách chuyên biệt theo IC-01 còn chờ A03.
 
 ## Cấu hình dữ liệu và quyền
 
@@ -98,6 +98,6 @@ Tests chỉ chấp nhận `shd-test.*`, dùng dữ liệu synthetic. Từng ca r
 - [API đọc ngữ cảnh ERP cho AI-1](ai1_erp_context.md) cung cấp hồ sơ máy, lịch sử và SOP theo quyền. [Trợ lý KTV](owner_tasks_delivery.md) đã có workflow gọi model một lượt và kiểm nguồn. Hybrid RAG/ingestion, durable checkpoint/resume và HITL ghi draft thuộc phần nâng cấp.
 - Nhiều mức duyệt/delegation, SLA pause, tích hợp hotline/Zalo, tối ưu lịch/tuyến, mobile/offline, IoT: chưa triển khai.
 - Scope generation mới, sửa phạm vi đã thực hiện/nghiệm thu, chuyển site equipment, serial/batch/core recovery, credit-note/charge chia nhiều invoice: cần workflow bổ sung. P1 chặn các trường hợp chưa hỗ trợ.
-- Scheduler daily có sinh kỳ PM và tạo/revise báo cáo theo scope tài khoản dịch vụ được cấu hình. Chưa tự chốt kỳ hoặc gửi escalation/notification.
+- Scheduler daily sinh kỳ PM và tạo revision báo cáo theo scope đã cấu hình. Tạo cảnh báo trong app được đăng ký hourly và cần `shd_notification_user` có grant đọc nguồn. Chạy thủ công toàn site và lịch sử job dành cho Administrator. ETA cung ứng chờ IC-03, tự chốt kỳ và kênh email cần cấu hình hoặc policy riêng.
 - Mua chưa net/allocation nhiều demand vào một PO; ngoại tệ invoice cần chính sách FX. Kho cách ly phải được quản trị như kho không dùng cấp vật tư.
 - Các Issue/Asset/demo cũ và quyền native không gắn SHD còn cần audit/migration riêng; custom app không chứng minh toàn bộ bộ quyền cũ đã được sửa.

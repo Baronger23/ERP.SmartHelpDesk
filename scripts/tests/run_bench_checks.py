@@ -51,6 +51,10 @@ DELIVERY_SUITES = ("smart_helpdesk.tests.supply_queries.run",
                    "smart_helpdesk.tests.review_delivery.run")
 DELIVERY_SUITES += ("smart_helpdesk.tests.concurrency_delivery.run",)
 DELIVERY_SUITES += ("smart_helpdesk.tests.native_access.run",)
+SERVICE_SUITES = tuple(f"smart_helpdesk.tests.test_{suite}.run" for suite in (
+    "b02_sla_queue", "b03_dispatch_schedule", "b04_technician_flow",
+    "b05_equipment_pm", "b06_kpi_dashboard", "b07_alerts_notifications",
+))
 
 
 def fail(message, process=None):
@@ -161,7 +165,7 @@ def main():
     parser.add_argument("--db-root-password-file", type=Path, default=None)
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--delivery", action="store_true", help="include C01–C06 delivery suites")
-    parser.add_argument("--suite", action="append", choices=SUITES + DELIVERY_SUITES,
+    parser.add_argument("--suite", action="append", choices=SUITES + DELIVERY_SUITES + SERVICE_SUITES,
                         help="run selected suites; repeat for targeted reruns on a disposable site")
     parser.add_argument("--keep-site", action="store_true",
                         help="do not drop an existing test site first (still rebuilds nothing)")
@@ -271,7 +275,7 @@ def _run_all(args, bench, bench_dir, site, password, redis_procs):
         if not wait_for_web(site, args.port):
             fail(f"web server did not answer on port {args.port}; see {log_path}")
         print(f"Web serving {site} on :{args.port}")
-        for method in args.suite or SUITES + (DELIVERY_SUITES if args.delivery else ()):
+        for method in args.suite or SUITES + (DELIVERY_SUITES + SERVICE_SUITES if args.delivery else ()):
             checks.append(bench_execute(bench, bench_dir, site, method, output.parent))
     finally:
         if web is not None:

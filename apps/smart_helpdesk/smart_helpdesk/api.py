@@ -138,3 +138,28 @@ def master_catalog():
         if frappe.session.user == "Administrator" or user_roles & (permitted_roles | {"AIS Service Manager"}):
             result[name] = [f for f in COMMON[:3] + SCHEMAS[name] if not (name == "SHD Site" and f["fieldname"] == "site")]
     return result
+
+
+@frappe.whitelist(methods=["POST"])
+def sla_queue(status=None, customer=None, site=None, owner=None, priority=None,
+              sla_status=None, search=None, page=1, page_length=20):
+    from smart_helpdesk.sla import get_sla_queue
+    return get_sla_queue(status=status, customer=customer, site=site, owner=owner,
+                         priority=priority, sla_status=sla_status, search=search,
+                         page=page, page_length=page_length)
+
+
+@frappe.whitelist(methods=["POST"])
+def work_acceptance_availability(work_order_id):
+    from smart_helpdesk.core import read
+    from smart_helpdesk.operations import accept_work
+    from smart_helpdesk.security import has_effective_authority, permits
+
+    order = read("SHD Work Order", work_order_id)
+    if order.status != "Technically complete":
+        return {"allowed": False, "reason": "Gói phải hoàn tất kỹ thuật trước khi nghiệm thu."}
+    if (frappe.session.user != "Administrator" and not accept_work.allowed_roles.intersection(frappe.get_roles())) or not permits(order, "operate"):
+        return {"allowed": False, "reason": "Tài khoản chỉ có quyền xem gói này."}
+    if not has_effective_authority(order, "Accept"):
+        return {"allowed": False, "reason": "Tài khoản chưa được khách hàng cấp thẩm quyền nghiệm thu cho địa điểm này."}
+    return {"allowed": True}

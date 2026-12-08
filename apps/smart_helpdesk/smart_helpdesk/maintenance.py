@@ -1,4 +1,5 @@
 from datetime import timedelta
+from decimal import Decimal, InvalidOperation
 
 import frappe
 from frappe.utils import getdate, now_datetime
@@ -43,7 +44,7 @@ def generate_pm(plan, period_key):
 @command("AIS Dispatcher")
 def postpone_pm(occurrence, new_due, reason):
     doc = locked("SHD PM Occurrence", occurrence)
-    if doc.status == "Completed" or not reason.strip() or getdate(new_due) < getdate(doc.due_original):
+    if doc.status != "Scheduled" or not reason.strip() or getdate(new_due) < getdate(doc.due_original):
         frappe.throw("Open occurrence, valid postponement date and reason required")
     change(doc, "PMPostponed", {"due_adjusted": getdate(new_due), "details": {"postponement_reason": reason,
         "approved_by": frappe.session.user}})
@@ -65,20 +66,40 @@ def complete_pm(occurrence, observations, findings, occurred_at):
     if not isinstance(observed, list) or not isinstance(template, list):
         frappe.throw("Checklist and observations must be arrays")
     expected = {step["key"]: step for step in template}
-    if len(expected) != len(template) or len(observed) != len(expected) or {o["key"] for o in observed} != set(expected):
+    if len(expected) != len(template) or len(observed) != len(expected) or {o.get("key") for o in observed} != set(expected):
         frappe.throw("Every checklist step must be represented exactly once")
     for observation in observed:
         step = expected[observation["key"]]
         if observation.get("result") not in ("Passed", "Abnormal", "Not applicable", "Not performed"):
             frappe.throw("Invalid checklist result")
-        if observation["result"] in ("Not applicable", "Not performed") and not observation.get("reason"):
+        if observation["result"] in ("Not applicable", "Not performed") and not str(observation.get("reason") or "").strip():
             frappe.throw("Skipped checks require a reason")
-        if step.get("unit") and observation["result"] in ("Passed", "Abnormal") and (observation.get("value") is None or observation.get("unit") != step["unit"]):
-            frappe.throw("Measured value and matching unit required; zero is a valid measurement")
+        if step.get("unit") and observation["result"] in ("Passed", "Abnormal"):
+            raw_val = observation.get("value")
+            if raw_val is None or isinstance(raw_val, bool) or str(raw_val).strip() == "":
+                frappe.throw("Measured value and matching unit required; zero is a valid measurement")
+            try:
+                num_val = Decimal(str(raw_val))
+            except (InvalidOperation, ValueError):
+                frappe.throw("Measured value must be a finite number")
+            if not num_val.is_finite() or observation.get("unit") != step["unit"]:
+                frappe.throw("Measured value and matching unit required; zero is a valid measurement")
+            if observation["result"] == "Passed":
+                if step.get("min") is not None and num_val < Decimal(str(step["min"])):
+                    frappe.throw("Measurement outside template range must be recorded as Abnormal")
+                if step.get("max") is not None and num_val > Decimal(str(step["max"])):
+                    frappe.throw("Measurement outside template range must be recorded as Abnormal")
     finding_ids = []
-    for finding in data(findings):
+    for finding in data(findings) or []:
         if set(finding) - {"description", "severity", "service_owner", "due_at"}:
             frappe.throw("Unexpected finding fields")
+        if not str(finding.get("description") or "").strip() or not str(finding.get("severity") or "").strip():
+            frappe.throw("Finding description and severity are required")
+        owner = finding.get("service_owner")
+        if not owner or not frappe.db.exists("User", {"name": owner, "enabled": 1}):
+            frappe.throw("Finding requires an enabled service owner")
+        if not finding.get("due_at"):
+            frappe.throw("Finding requires a due date")
         item = create("SHD Finding", {**scope(doc), **finding, "pm_occurrence": doc.name, "equipment": doc.equipment}, "Open")
         finding_ids.append(item.name)
     if any(o["result"] == "Abnormal" for o in observed) and not finding_ids:

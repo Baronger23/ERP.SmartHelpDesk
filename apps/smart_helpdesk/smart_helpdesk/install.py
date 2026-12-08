@@ -56,7 +56,12 @@ def sync():
                               dict(field("custom_shd_abandoned", "Check"), read_only=1),
                               dict(field("custom_shd_abandon_reason", "Small Text"), read_only=1),
                               dict(field("custom_shd_invoice_binding"), read_only=1)],
+            "Notification Log": [
+                {**field("custom_shd_dedup_key", "Data"), "length": 140, "read_only": 1, "hidden": 1},
+                {**field("custom_shd_alert_meta", "Code", "JSON"), "read_only": 1, "hidden": 1},
+            ],
         })
+        frappe.db.add_unique("Notification Log", ["custom_shd_dedup_key"], "shd_notification_dedup_unique")
         # A keeper prepares a scoped draft; native Stock Manager submit authority
         # remains separate and the review hook enforces the exact approval.
         from frappe.permissions import add_permission
@@ -77,6 +82,29 @@ def sync():
         frappe.flags.shd_install = False
 
 
+def _sync_module_links(label, previous_target, page):
+    if not frappe.db.exists("Page", page):
+        return
+    # Frappe stores sidebar links separately from workspace shortcuts.
+    for doctype, parenttype, parentfield, kind in (
+        ("Workspace Shortcut", "Workspace", "shortcuts", "type"),
+        ("Workspace Sidebar Item", "Workspace Sidebar", "items", "link_type"),
+    ):
+        link = frappe.db.get_value(doctype, {
+            "parenttype": parenttype, "parent": "Smart Helpdesk", "parentfield": parentfield,
+            "label": label, kind: "DocType", "link_to": previous_target,
+        })
+        if link:
+            frappe.db.set_value(doctype, link, {kind: "Page", "link_to": page})
+
+
+def sync_module_navigation():
+    _sync_module_links("M02 · Tiếp nhận & SLA", "SHD Request", "shd-intake")
+    _sync_module_links("M03 · Điều phối & tác nghiệp", "SHD Work Order", "shd-dispatch")
+    _sync_module_links("M04 · Thiết bị & bảo trì", "SHD PM Occurrence", "shd-maintenance")
+    _sync_module_links("M08 · Báo cáo & KPI", "SHD KPI Snapshot", "shd-kpi")
+
+
 def sync_workspace():
     import json
     shortcuts = [
@@ -88,6 +116,7 @@ def sync_workspace():
     ]
     if frappe.db.exists("Workspace", "Smart Helpdesk"):
         sync_delivery_shortcuts()
+        sync_module_navigation()
         return  # Preserve user layout customizations on upgrades.
     content = [{"id": "shd-header", "type": "header", "data": {"text": "Smart Helpdesk · Vận hành dịch vụ", "col": 12}}]
     content += [{"id": "shd-" + str(index), "type": "shortcut", "data": {"shortcut_name": label, "col": 4}}
@@ -98,6 +127,7 @@ def sync_workspace():
         "shortcuts": [{"label": label, "type": "DocType", "link_to": target, "color": "Blue"} for label, target in shortcuts],
         "roles": [{"role": role} for role in ROLES if role != "AIS Customer Portal"]}).insert(ignore_permissions=True)
     sync_delivery_shortcuts()
+    sync_module_navigation()
 
 
 def sync_delivery_shortcuts():
