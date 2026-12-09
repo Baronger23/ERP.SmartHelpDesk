@@ -13,7 +13,7 @@ from unittest.mock import patch
 import frappe
 import redis
 
-from pool import REPO, owned, write
+from pool import REPO, owned, write, ports
 from verify import check, connect, login
 
 
@@ -92,15 +92,15 @@ def main(run_id, evidence):
                 "python": subprocess.check_output([root / "env/bin/python", "--version"], text=True).strip(),
                 "node": subprocess.check_output(["node", "--version"], text=True).strip(),
                 "mariadb_server": frappe.db.sql("select version()")[0][0],
-                "redis_server": redis.Redis(port=11411).info("server")["redis_version"],
+                "redis_server": redis.Redis(port=ports(root)["cache"]).info("server")["redis_version"],
                 "nginx": subprocess.run(["nginx", "-v"], capture_output=True, text=True).stderr.strip()}
     timing = []
     for site in meta["sites"]:
-        client = login("https://" + site + ":8443", meta["password"], root / "tls/ca.crt")
+        client = login("https://" + site + f":{ports(root)['tls']}", meta["password"], root / "tls/ca.crt")
         samples = []
         for i in range(35):
             at = time.perf_counter()
-            response = client.post("https://" + site + ":8443/api/method/smart_helpdesk.portal_queries.get_request",
+            response = client.post("https://" + site + f":{ports(root)['tls']}/api/method/smart_helpdesk.portal_queries.get_request",
                                    json={"request": "P1-SHARED-REQUEST"})
             assert response.status_code == 200
             if i >= 5:
@@ -108,13 +108,13 @@ def main(run_id, evidence):
         timing.append({"site": site, "query": "portal_queries.get_request", "warmup": 5, "n": 30,
                        "concurrency": 1, "milliseconds": samples, "median_ms": statistics.median(samples),
                        "p95_ms": sorted(samples)[28]})
-        staff = login("https://" + site + ":8443", meta["password"], root / "tls/ca.crt",
+        staff = login("https://" + site + f":{ports(root)['tls']}", meta["password"], root / "tls/ca.crt",
                       "manager@p1.example.invalid")
         fixture = json.loads((root / (("AIS" if site == meta["sites"][0] else "BMS") + "-fixture.json")).read_text())
         samples = []
         for i in range(35):
             at = time.perf_counter()
-            response = staff.post("https://" + site + ":8443/api/method/smart_helpdesk.service_queries.get_kpi_dashboard",
+            response = staff.post("https://" + site + f":{ports(root)['tls']}/api/method/smart_helpdesk.service_queries.get_kpi_dashboard",
                                   json={**fixture["scope"], "live_only": True})
             assert response.status_code == 200
             if i >= 5:

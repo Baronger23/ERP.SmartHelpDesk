@@ -38,7 +38,8 @@ def check_worker_idle(root, meta, results):
     connect(root, meta["sites"][0], "service@p1.example.invalid")
     first = wait(frappe.enqueue(worker_probe, tag="before-idle"))
     connection = get_queue("default").connection
-    worker_key = "rq:worker:shd-p1-owned-worker"
+    identity = json.loads((root / "worker-state.json").read_text())
+    worker_key = "rq:worker:" + identity["name"]
     heartbeat_before = connection.hget(worker_key, "last_heartbeat")
     started = time.monotonic()
     time.sleep(50)

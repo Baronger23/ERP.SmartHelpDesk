@@ -1,0 +1,65 @@
+{
+  "doctype": "DocType",
+  "name": "Platform Membership",
+  "module": "SHD Platform",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "track_changes": 0,
+  "allow_rename": 0,
+  "field_order": [
+    "tenant",
+    "principal",
+    "membership_role",
+    "status"
+  ],
+  "fields": [
+    {
+      "fieldname": "tenant",
+      "label": "Tenant",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "in_list_view": 1,
+      "read_only": 1,
+      "options": "Platform Tenant"
+    },
+    {
+      "fieldname": "principal",
+      "label": "Principal",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "options": "User"
+    },
+    {
+      "fieldname": "membership_role",
+      "label": "Membership Role",
+      "fieldtype": "Select",
+      "reqd": 1,
+      "options": "Owner"
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "reqd": 1,
+      "options": "Active\nRevoked"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "SHD Platform Admin",
+      "read": 1,
+      "report": 0,
+      "export": 0,
+      "print": 0
+    },
+    {
+      "role": "SHD Tenant Owner",
+      "read": 1,
+      "report": 0,
+      "export": 0,
+      "print": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

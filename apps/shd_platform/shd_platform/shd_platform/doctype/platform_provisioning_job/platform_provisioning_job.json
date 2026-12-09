@@ -1,0 +1,123 @@
+{
+  "doctype": "DocType",
+  "name": "Platform Provisioning Job",
+  "module": "SHD Platform",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "track_changes": 0,
+  "allow_rename": 0,
+  "field_order": [
+    "tenant",
+    "kind",
+    "status",
+    "step",
+    "desired_hash",
+    "payload",
+    "generation",
+    "fence",
+    "lease_until",
+    "attempts",
+    "next_retry_at",
+    "error_code",
+    "receipts"
+  ],
+  "fields": [
+    {
+      "fieldname": "tenant",
+      "label": "Tenant",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "in_list_view": 1,
+      "read_only": 1,
+      "options": "Platform Tenant"
+    },
+    {
+      "fieldname": "kind",
+      "label": "Kind",
+      "fieldtype": "Select",
+      "reqd": 1,
+      "options": "provision\nactivate\nsuspend\nresume\nrenew\nexpire\ninspect\nadopt\ndecommission"
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "reqd": 1,
+      "in_list_view": 1,
+      "options": "Queued\nRunning\nSucceeded\nFailed\nManualReview"
+    },
+    {
+      "fieldname": "step",
+      "label": "Step",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "desired_hash",
+      "label": "Desired Hash",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "payload",
+      "label": "Payload",
+      "fieldtype": "JSON",
+      "reqd": 1
+    },
+    {
+      "fieldname": "generation",
+      "label": "Generation",
+      "fieldtype": "Int",
+      "reqd": 1
+    },
+    {
+      "fieldname": "fence",
+      "label": "Fence",
+      "fieldtype": "Int",
+      "default": 0
+    },
+    {
+      "fieldname": "lease_until",
+      "label": "Lease Until",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "attempts",
+      "label": "Attempts",
+      "fieldtype": "Int",
+      "default": 0
+    },
+    {
+      "fieldname": "next_retry_at",
+      "label": "Next Retry At",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "error_code",
+      "label": "Error Code",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "receipts",
+      "label": "Receipts",
+      "fieldtype": "JSON"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "SHD Platform Admin",
+      "read": 1,
+      "report": 0,
+      "export": 0,
+      "print": 0
+    },
+    {
+      "role": "SHD Tenant Owner",
+      "read": 1,
+      "report": 0,
+      "export": 0,
+      "print": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

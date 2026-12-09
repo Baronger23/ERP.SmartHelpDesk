@@ -1,0 +1,85 @@
+{
+  "run_id": "2026-12-09-p2-scheduler-002",
+  "task_ids": [
+    "P2-T4"
+  ],
+  "finished_at": "2026-12-09T15:06:43.935878+00:00",
+  "layer": "native-scheduler/https",
+  "environment": {
+    "control_site": "platform.p2-dec09a.localhost"
+  },
+  "commands": [
+    {
+      "command": "platform_scheduler.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P2-scheduler-active-fixtures",
+      "status": "PASS",
+      "actual": [
+        "hung-phat-ui-9e507f.p2-dec09a.localhost",
+        "minh-an-2b794ec.p2-dec09a.localhost"
+      ]
+    },
+    {
+      "test_id": "P2-scheduler-native-lock-running",
+      "status": "PASS",
+      "actual": {
+        "native_running": true,
+        "age_seconds": 13.015681
+      }
+    },
+    {
+      "test_id": "P2-scheduler-denies-suspended-only",
+      "status": "PASS",
+      "actual": {
+        "at": "2026-12-09T15:06:28.471731+00:00",
+        "registry_generation": 27,
+        "sites": [
+          {
+            "site": "hung-phat-ui-9e507f.p2-dec09a.localhost",
+            "admitted": false
+          },
+          {
+            "site": "minh-an-2b794ec.p2-dec09a.localhost",
+            "admitted": true
+          }
+        ],
+        "native_running": true
+      }
+    },
+    {
+      "test_id": "P2-scheduler-restored-after-resume",
+      "status": "PASS",
+      "actual": {
+        "at": "2026-12-09T15:06:43.494368+00:00",
+        "registry_generation": 28,
+        "sites": [
+          {
+            "site": "hung-phat-ui-9e507f.p2-dec09a.localhost",
+            "admitted": true
+          },
+          {
+            "site": "minh-an-2b794ec.p2-dec09a.localhost",
+            "admitted": true
+          }
+        ],
+        "native_running": true
+      }
+    },
+    {
+      "test_id": "P2-scheduler-pending-sites-not-admitted",
+      "status": "PASS",
+      "actual": {
+        "pending_count": 7,
+        "admitted_count": 2
+      }
+    }
+  ],
+  "limitations": [
+    "Native health lock proves live scheduler process, not HA or a production queue-lag SLO."
+  ],
+  "overall_status": "PASS"
+}

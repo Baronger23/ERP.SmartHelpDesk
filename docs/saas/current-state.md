@@ -4,7 +4,7 @@ Status: Active | Scope: bằng chứng hiện trạng SaaS readiness | Updated: 
 
 ## Phạm vi và bằng chứng
 
-Bản rà soát dưới đây là snapshot trước implementation P1. Các finding đã xử lý và kết quả mới được duy trì tại [pack P0/P1](p1-multi-tenancy/README.md), kèm source/evidence của bản vá.
+Bản rà soát dưới đây là snapshot trước implementation P1. Các finding đã xử lý và kết quả mới được duy trì tại [pack P0/P1](p1-multi-tenancy/README.md) và [pack P2](p2-control-plane/README.md), kèm source/evidence của bản vá. Nội dung snapshot, kể cả các phương án multi-plan trước quyết định P2, không phải mô tả code đang triển khai; authority hiện hành là decisions/control-plane/roadmap.
 
 - Baseline `2bbbc4add8deafebc63fed6a97c3a553b5b404b5`, nhánh `codex/develop-local-ui-ci`. Working tree lúc khảo sát đã có diff của người dùng ở workflow Bench, `operations.js`, checker dialog và các tài liệu C/deployment, cùng evidence chưa track. Nhận định CI dưới đây ghi rõ phần thuộc working tree. Khảo sát dùng cây hiện tại, kiểm Git và giữ các thay đổi sẵn có.
 - Duyệt danh mục tracked toàn repo, quét bề mặt app, schema/DocType JSON, frontend và test, script cài/seed/recovery, Docker, cấu hình mẫu và CI theo nhóm Company/AIS, host, config, session, cache/queue, storage, AI và migration. Đọc các entry point, các helper/hook liên quan và thiết kế domain/C. Phạm vi là audit kiến trúc, tập trung vào bề mặt tenant và đường gọi tái sử dụng. 260 file tracked ở `apps/`, gồm 43 DocType JSON. Tài liệu thiết kế và evidence cũ được đối chiếu khi liên quan, ảnh/video/ZIP và dữ liệu thực nằm ngoài phạm vi kiểm mã.

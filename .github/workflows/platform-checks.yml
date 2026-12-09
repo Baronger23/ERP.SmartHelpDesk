@@ -1,0 +1,37 @@
+name: Platform source and Console checks
+on:
+  pull_request:
+    paths:
+      - 'apps/shd_platform/**'
+      - 'apps/smart_helpdesk/smart_helpdesk/platform_bridge/**'
+      - 'apps/smart_helpdesk/smart_helpdesk/tenant_boundary.py'
+      - 'frontends/**'
+      - 'packages/**'
+      - 'package*.json'
+      - 'infra/provisioning-executor/**'
+      - 'infra/deploy/platform_local.py'
+      - 'scripts/tests/saas/platform_*.py'
+      - 'docs/saas/**'
+      - '.github/workflows/platform-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-and-console:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm install --global npm@10.9.2
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm audit --audit-level=high
+      - name: Compile platform Python sources without importing Frappe
+        run: python -m compileall -q apps/shd_platform apps/smart_helpdesk/smart_helpdesk/platform_bridge infra/provisioning-executor scripts/tests/saas
+      - run: python scripts/docs/check_docs.py
+      # Native MariaDB/RQ/TLS/browser gates require the owned isolated runtime.
+      # A green source job does not replace their published acceptance evidence.

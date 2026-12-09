@@ -467,6 +467,10 @@
         field.default = details?.native_modified;
       }
     }
+    // Frappe's Datetime control validates second precision for dialog defaults.
+    if (field.fieldtype === 'Datetime' && typeof field.default === 'string') {
+      field.default = field.default.replace(/^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\.\d{1,6}$/, '$1');
+    }
     return field;
   }
 

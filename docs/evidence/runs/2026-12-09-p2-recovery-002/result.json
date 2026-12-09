@@ -1,0 +1,54 @@
+{
+  "run_id": "2026-12-09-p2-recovery-002",
+  "finished_at": "2026-12-09T12:38:45.561805+00:00",
+  "task_ids": [
+    "P2"
+  ],
+  "layer": "http/native/recovery",
+  "environment": {
+    "control_site": "platform.p2-dec09a.localhost"
+  },
+  "commands": [
+    {
+      "command": "platform_recovery.py",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P2-recovery-same-operation",
+      "status": "PASS",
+      "actual": {
+        "http": 202,
+        "operation_id": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+        "error": null
+      }
+    },
+    {
+      "test_id": "P2-recovery-provision",
+      "status": "FAIL",
+      "actual": {
+        "operation_id": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+        "tenant_id": "b7ed020b-ff03-4ebf-ac02-603bd20b8c17",
+        "kind": "provision",
+        "status": "Failed",
+        "step": "install",
+        "attempts": 8,
+        "error_code": "ACTION_FAILED",
+        "next_retry_at": null,
+        "completed_steps": [
+          "allocate"
+        ]
+      }
+    },
+    {
+      "test_id": "runner",
+      "status": "FAIL",
+      "actual": "AssertionError: P2-recovery-provision"
+    }
+  ],
+  "limitations": [
+    "API recovery; browser and OS privilege acceptance are separate."
+  ],
+  "overall_status": "FAIL"
+}

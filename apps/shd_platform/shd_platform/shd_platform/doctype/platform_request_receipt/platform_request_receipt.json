@@ -1,0 +1,72 @@
+{
+  "doctype": "DocType",
+  "name": "Platform Request Receipt",
+  "module": "SHD Platform",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "track_changes": 0,
+  "allow_rename": 0,
+  "field_order": [
+    "principal",
+    "method",
+    "idempotency_key",
+    "body_hash",
+    "response",
+    "http_status"
+  ],
+  "fields": [
+    {
+      "fieldname": "principal",
+      "label": "Principal",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "options": "User"
+    },
+    {
+      "fieldname": "method",
+      "label": "Method",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "idempotency_key",
+      "label": "Idempotency Key",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "body_hash",
+      "label": "Body Hash",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "response",
+      "label": "Response",
+      "fieldtype": "JSON"
+    },
+    {
+      "fieldname": "http_status",
+      "label": "Http Status",
+      "fieldtype": "Int"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "SHD Platform Admin",
+      "read": 1,
+      "report": 0,
+      "export": 0,
+      "print": 0
+    },
+    {
+      "role": "SHD Tenant Owner",
+      "read": 1,
+      "report": 0,
+      "export": 0,
+      "print": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

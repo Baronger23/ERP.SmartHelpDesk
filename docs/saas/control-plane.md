@@ -1,132 +1,140 @@
 # Control Plane và provisioning
 
-Status: Active | Scope: thiết kế đề xuất shd_platform | Updated: 2026-12-09
+Status: Active | Scope: P2 local synthetic implementation và ranh giới P5/P7 | Updated: 2026-12-09
 
-Frappe custom app `shd_platform` chạy trên site riêng. Data Plane nhận cấu hình phiên bản và có adapter nhỏ theo site cho outbox và feature gates. Ứng dụng platform giữ trạng thái mong muốn và receipt thực thi. Executor trong pool thực thi thao tác system qua giao diện nội bộ hẹp. Người dùng console giao tiếp qua whitelisted methods có phân quyền. Các tên DocType và contract bên dưới là đề xuất.
+`shd_platform` chạy trên Frappe site/database riêng; site này không cài ERPNext hoặc `smart_helpdesk`. Một doanh nghiệp tương ứng một Data Plane site, database, DB principal và thư mục files riêng. Customer, SHD Site, Equipment, Agreement, Access Grant và Contact Authority vẫn là dữ liệu bên trong doanh nghiệp. [Kiến trúc](target-architecture.md), [quyết định D12/D13](decisions.md), [bàn giao P2](p2-control-plane/README.md).
 
-## Mô hình dữ liệu
+P2 cung cấp **một sản phẩm Smart HelpDesk, đầy đủ M01–M10**. Không có model Plan/Price Revision, tier, upgrade/downgrade hoặc entitlement theo gói. `license_state`, thời hạn được xác nhận và technical admission vẫn áp dụng. Currency VND trong onboarding profile là tiền tệ ERP được kiểm thử, không phải quyết định tiền tệ thương mại SaaS. Giá, trial, chu kỳ và hình thức mua chưa được chọn. P2 chỉ có xác nhận thủ công, không tạo payment giả hoặc invoice SaaS. Lịch sử xác nhận nằm ở License Event; đối soát thanh toán thật thuộc P5, tách M07.
 
-| DocType | Trường/khóa thiết yếu | Bất biến/quyền |
+## Model đã triển khai
+
+Nguồn schema duy nhất: [schema.py](../../apps/shd_platform/shd_platform/schema.py); JSON/controller chuẩn được sinh bằng [gen_doctypes.py](../../apps/shd_platform/gen_doctypes.py). UUID là `name` trong Frappe. Unique indexes được sync tại [install.py](../../apps/shd_platform/shd_platform/install.py).
+
+| DocType | Trường/khóa quan trọng | Vai trò |
 |---|---|---|
-| Platform Tenant | `tenant_uuid` PK, slug, company display, owner ref, region, state, version | Slug unique/reserved khi chờ xác minh. UUID bất biến. Platform Ops cập nhật qua commands. |
-| Platform Membership | unique(tenant, principal), role, status, invited/accepted_at | Principal thuộc Control Plane. Account owner quản trị thuê bao của chính tenant. |
-| Platform Pool / Site Binding | Pool ID, release cohort, capacity state. Binding gồm tenant, site key, DB ref, pool, generation, installed release, status | Unique site key và DB identity theo pool. Một active binding được đảm bảo bằng con trỏ active trên hàng Tenant có lock/CAS. Giữ lịch sử generation. Chỉ lưu opaque ref đến secret. |
-| Platform Domain | unique canonical host, tenant, proof state, cert state, route generation | Chỉ sở hữu domain đã xác nhận mới publish được. Tombstone và cooldown sau retire để bảo vệ URL cũ. |
-| Platform Plan Revision / Price Revision | unique(code, revision), feature set, metric, caps, effective interval, currency và integer minor units | Revision đã bán bất biến, thêm revision mới. Theo dõi provider price mapping. |
-| Platform Subscription | tenant, plan/price revision, provider refs, status, period UTC, version, effective_at | Unique(provider account, environment, subscription ref). Một subscription hiệu lực được giữ bằng con trỏ trên tenant. Receipt và event ordering riêng. |
-| Platform Policy Snapshot | unique(tenant, policy_version), generation, features, quotas, issued/not-before/expiry, signature/key ID, revoke status | Chỉ nhận snapshot xác thực và tăng version. Override có actor/reason/hạn và audit. Scope SaaS feature riêng với Agreement. |
-| Platform Provisioning Operation / Step | Operation ID, tenant, generation, kind, desired hash, release digest, current step, state, retries, lease/fence, timestamps. Step unique(operation, code) và result fingerprint | Operation row claim bằng CAS/lock. Operation active theo tenant. Receipt được ghi khi kiểm xong postcondition. Immutable attempts lưu theo số phiên chạy. |
-| Platform Request Receipt / Outbox / Inbox | unique(principal, method, key), body hash; outbox event ID và attempts; inbox unique(producer, event_id) | Idempotency receipt + intent/outbox trong cùng commit. Inbox và hiệu ứng trong một commit ở receiver. |
-| Platform Usage Event / Rollup | unique(tenant, producer, event_id), metric/version, quantity, event time, recorded time, period, watermark | Source event append-only, correction qua event tham chiếu. Rollup có revision và reconcile. Stream key gồm tenant và producer generation. |
-| Platform SaaS Invoice / Billing Event | invoice/period, price revision, currency, quantity, totals, provider refs, adjustment refs; inbox event metadata & hash | Unique tenant/subscription/kỳ/loại phát hành và unique provider invoice reference. Invoice đã phát được điều chỉnh bằng adjustment có audit. |
-| Platform Audit / Backup Catalog | actor/workload, op, tenant, generation, correlation, result code, timestamp; manifest refs, checksum, checkpoint/version | Ghi audit append-only kèm xuất log sang storage giới hạn quyền sửa. Backup catalog lưu metadata, dữ liệu và khóa ở kho riêng. |
+| Platform Pool | region, capacity, Enabled/Quarantined, release_digest | Pool local có cap kỹ thuật 20 registrations chưa Archived; không phải quota thương mại. |
+| Platform Tenant | slug unique, canonical_host unique, principal, region/profile, lifecycle, provisioning_state, license_state, valid_until, version/generation, binding, last_operation | Identity doanh nghiệp và desired state. Version thay đổi khi command/operation hoàn tất; generation định danh binding. |
+| Platform Membership | unique(tenant, principal), Owner, Active/Revoked | Scope của principal trong Control Plane, không cấp quyền ERP. |
+| Platform Onboarding Request | tenant unique, principal, Requested/Verified/Rejected, request_hash, confirmed_by/at | Chứng cứ xác nhận đăng ký. Principal được operator chuẩn bị/xác minh trong profile P2. |
+| Platform Site Binding | site_key unique, unique(tenant, generation), pool, opaque resource_ref, db_identity, release_digest, Allocated/Ready/Published/Retired | Liên kết deployment; không lưu DB/Admin password. |
+| Platform Provisioning Job | kind, status/step, desired_hash/payload, generation, fence, lease_until, attempts, next_retry_at, error_code, receipts | Durable queue trong MariaDB; không phụ thuộc Redis để giữ intent. |
+| Platform Operation Attempt | unique(operation, attempt), fence, Running/Succeeded/Failed/LeaseLost, UTC timestamps | Giữ các lần thử, không ghi đè kết quả cũ bằng một nhãn PASS. |
+| Platform Request Receipt | unique(principal, method, idempotency_key), body_hash, response, http_status | Serialize replay; receipt, intent và audit commit cùng transaction HTTP. |
+| Platform Audit Log | principal, tenant/operation, action/outcome/reason, correlation_id, recorded_at, details | Lịch sử quản trị; native CRUD bị chặn. External immutable archive thuộc P7. |
+| Platform Usage Event | unique(tenant, producer, event_id), site_count/provisioning_attempt, quantity, timestamps/hash | Operational usage được worker ghi, chưa phải invoice hay AI metering. |
+| Platform License Event | tenant, action, before/after_state, effective_at, valid_until, reference, reason, confirmed_by | Kích hoạt, ngưng, tiếp tục, gia hạn, hết hạn; không tự suy ra đã thanh toán. |
+| Platform Registry Publication | unique(pool, generation), Prepared/Published/RolledBack/Failed, hash, manifest, details | Ledger công bố ingress, độc lập binding generation. |
 
 ~~~mermaid
 erDiagram
-    TENANT ||--o{ MEMBERSHIP : authorizes
-    TENANT ||--o{ SITE_BINDING : deploys
     POOL ||--o{ SITE_BINDING : hosts
-    TENANT ||--o{ DOMAIN : verifies
-    TENANT ||--o{ SUBSCRIPTION : owns
-    PLAN_REVISION ||--o{ PRICE_REVISION : offers
-    PRICE_REVISION ||--o{ SUBSCRIPTION : prices
-    SUBSCRIPTION ||--o{ SAAS_INVOICE : bills
-    TENANT ||--o{ POLICY_SNAPSHOT : receives
+    TENANT ||--o{ SITE_BINDING : deploys
+    TENANT ||--o{ MEMBERSHIP : authorizes
+    TENANT ||--|| ONBOARDING_REQUEST : requests
+    TENANT ||--o{ LICENSE_EVENT : records
     TENANT ||--o{ USAGE_EVENT : meters
-    TENANT ||--o{ OPERATION : requests
-    OPERATION ||--o{ STEP_ATTEMPT : records
-    TENANT ||--o{ BACKUP_MANIFEST : protects
+    TENANT ||--o{ PROVISIONING_JOB : operates
+    PROVISIONING_JOB ||--o{ OPERATION_ATTEMPT : attempts
+    POOL ||--o{ REGISTRY_PUBLICATION : publishes
 ~~~
 
-Binding là identity của một deployment. `generation` là epoch của binding phục vụ route, fencing và restore. Giữ cùng binding khi suspend/resume, tăng version của policy/route publication. Tăng generation và cấp binding mới khi chuyển pool/restore thay writer. Với provision đang thất bại mà thay manifest, cấp epoch mới sau drain và reconcile tài nguyên, lưu lịch sử. Tham chiếu giữa DocTypes platform dùng UUID hay Link local. Giá trị trỏ tài nguyên tenant đi qua opaque binding, tránh foreign key xuyên database.
+Model Domain/custom-domain verification, billing provider inbox, invoices, external usage ingestion và backup catalog chưa triển khai trong P2. Host local được sinh từ slug và suffix cố định, không nhận domain/path tùy ý. Chưa có pool migration, restore writer mới hoặc purge API.
 
-## Lifecycle và routing
+## Lifecycle và quyền sử dụng
 
 ~~~mermaid
 stateDiagram-v2
     [*] --> Requested
-    Requested --> Verified
-    Verified --> Provisioning
-    Provisioning --> Active
-    Provisioning --> Failed
-    Failed --> Provisioning: same desired hash and generation
-    Active --> Suspended
-    Suspended --> Active: reinstate and health check
-    Active --> Offboarding
-    Suspended --> Offboarding
-    Failed --> Offboarding
-    Offboarding --> Archived
-    Archived --> Purged: retention and approved purge
+    Requested --> Verified: Admin confirm
+    Verified --> Provisioning: worker claim
+    Provisioning --> Ready: install + bootstrap + verify
+    Provisioning --> Failed: exhausted or ManualReview
+    Failed --> Provisioning: audited retry, same operation
+    Failed --> Ready: inspect + reviewed adopt
+    Ready --> Active: manual license + verified activation
+    Active --> Suspended: suspend or license expiry
+    Suspended --> Active: resume with valid license
+    Active --> Decommissioning
+    Suspended --> Decommissioning
+    Ready --> Decommissioning
+    Failed --> Decommissioning
+    Decommissioning --> Archived: disable + unpublish, retain data
 ~~~
 
-| State | Điều kiện và hiệu ứng |
+- `lifecycle`, `provisioning_state` và `license_state` là ba trục riêng. Ready/Pending chưa có route sử dụng; thành công provisioning không tự cấp license.
+- Admin phải gửi `expected_version`, reason và idempotency key. Owner chỉ đăng ký, đọc scope và theo dõi. Admin Control Plane không được tạo user đọc ERP toàn cục.
+- Activate/resume/renew yêu cầu provisioning Ready; thời hạn nếu có phải là RFC3339 có UTC offset và lớn hơn DB UTC clock. Không mặc định trial, tháng/năm hoặc ngày hết hạn thương mại. `site_url` chỉ trả khi lifecycle/activation/time đều hợp lệ.
+- Suspend cập nhật policy site trước, tắt scheduler admission và xóa session native; sau đó công bố route 403. HTTP/job admission đọc config mới; queued jobs bị từ chối giữ failure để requeue có kiểm sau resume. Transaction/job đã được admission được hoàn tất/rollback theo workflow native; không kill worker nghiệp vụ để ngắt transaction.
+- Guard UTC ở Data Plane chặn request/job hết hạn kể cả Control Plane tạm ngừng. Reconciler ghi Expired/License Event và job `expire` để đồng bộ trạng thái Suspended. Admin có thể resume với thời hạn mới được xác nhận.
+- Decommission chỉ freeze/unpublish và Archived; không DROP database, xóa files hoặc purge. Retention/export/purge production phải có policy và operation riêng ở P7.
+
+Điều kiện thực thi nằm tại [service.py](../../apps/shd_platform/shd_platform/service.py), [jobs.py](../../apps/shd_platform/shd_platform/jobs.py) và [tenant_boundary.py](../../apps/smart_helpdesk/smart_helpdesk/tenant_boundary.py).
+
+## Durable worker và broker
+
+HTTP không chạy provisioning shell. Command ghi job trong cùng DB transaction với receipt/audit rồi trả 202. Worker UID riêng claim bằng `FOR UPDATE SKIP LOCKED`, DB UTC, fence tăng và lease 900 giây; native action timeout 850 giây. Mỗi bước commit receipt/postcondition riêng. Transport qua Unix socket, HMAC, audience, expiry 120 giây và nonce ràng buộc response. Replay chỉ được hòa giải theo job/step/generation/fence còn hiệu lực; nonce không thay thế idempotency.
+
+| Operation | Allowlisted steps |
 |---|---|
-| Requested / Verified | Xác minh account owner, slug/domain, profile/region. Activation cần quota pool và bootstrap manifest duyệt. Chưa mở route. |
-| Provisioning / Failed | Quản trị chỉ thấy bước, nguyên nhân đã lọc và operation ID. Retry cùng desired hash. Nếu thay desired state, drain operation, tăng generation và re-verify. |
-| Active | DB/apps/files/config đã kiểm, tenant owner claim mời theo Frappe, route certificate và health đã xác minh. Enable scheduler có kiểm identity và policy. |
-| Suspended | Có reason `payment`, `operator` hoặc `security`. Payment delinquency đi qua grace period trước khi suspend. Suspend đưa route về trang trạng thái và dừng admission của tenant jobs/AI, cho transaction đã admission hoàn tất hoặc rollback theo giới hạn, ghi trạng thái drain. Resume yêu cầu qua health và bảo đảm event version mới. |
-| Offboarding / Archived | Freeze và thu hồi route, job dispatch, service credentials, upload/export mới. Kênh export riêng có quyền, archive snapshot đúng tenant, retention theo hợp đồng và pháp luật được xác nhận, tombstone domain. |
-| Purged | Operation hủy riêng có hai người duyệt, hết hạn lưu trữ, legal hold đã giải quyết, receipt qua DB/file/index/backups theo retention policy. Không đưa purge vào retry đền bù tự động. |
+| provision | allocate → install → bootstrap → verify |
+| activate/resume | verify → publish → enable |
+| renew | verify → enable |
+| suspend/expire | disable → publish |
+| inspect/adopt | inspect / verify_adoption |
+| decommission | disable → unpublish |
 
-Subscription state `trialing → active → past_due → canceled` (có thể quay lại Active khi reconcile Payment). Subscription đặt *desired change*, operation mới có quyền cập nhật tenant state và route. Một webhook đến trễ không tự đổi route của tenant đang bị khóa bảo mật. Suspend chỉ báo hoàn tất khi ingress, scheduler/worker dispatch và site policy đã xác nhận cùng version. Nếu một replica mất kết nối, loại khỏi route/service trước khi xác nhận hoàn tất.
+Executor xác minh operation đang Running, lease/fence, desired hash, binding, owner enabled, pool và generation; lock theo binding trước side effect. Sau chờ lock phải bỏ RR snapshot cũ và kiểm lại. Worker ghi receipt bằng current row read có lock; stale caller không được ghi receipt/failure đè attempt mới. Registry compile lại desired entries sau khi giữ pool publication lock. Lỗi tạm retry exponential+jitter, tối đa năm automatic attempts; manual retry có reason giữ operation ID và thêm attempt. Lease crash quá ngân sách dừng Failed để operator quyết định. Ownership/manifest/release mismatch, partial import và dữ liệu bootstrap bất ngờ chuyển ManualReview; không compensation bằng xóa dữ liệu.
 
-## Worker, lease, retry và recovery
+Runtime tách UID web Control / worker / executor / Data. Worker không đọc được Data DB credential, DB broker credential, signing key hoặc operator login. Config/policy site do executor sở hữu, backend chỉ đọc; logs/files/locks được cấp quyền ghi riêng. Redis Control và Data có credential riêng. [Security](security.md) mô tả trust boundary và giới hạn shared Data process.
 
-1. Control Plane kiểm membership/role, policy và expected version, khóa tenant row để reserve domain/pool và ghi operation/receipt/outbox. Trả operation ID sau commit. Delivery ít nhất một lần, reconciler quét operation chưa có dispatch và lease hết hạn.
-2. Claim theo DB clock và cấp monotonic fencing token. Payload theo allowlist gồm operation ID, site key do registry cấp, generation, pool, artifact/profile digest, step và thời hạn. Worker chạy identity riêng trên queue provisioning. Executor xác minh chữ ký/workload, generation, pool, fence, domain binding và state. Mỗi resource write dưới lock riêng hoặc CAS/generation precondition ở hệ thống đích. Khi backend thiếu CAS, serialize đường ghi, giữ ownership đến khi thao tác kết thúc và reconcile kết quả không rõ trước khi cho attempt mới.
-3. Executor chỉ có các động từ `allocate_site`, `install_release`, `apply_bootstrap`, `verify_site`, `publish_route`, `set_dispatch`, `archive_site`. Cấu hình dựa trên enum/manifest schema và server-generated paths. Mỗi call kiểm postcondition của bước trước và receipt theo operation/step/desired hash. Routing/DNS broker chỉ cấp quyền cho zone/record đã reserve. DB broker tạo DB và DB user chỉ có scope một tenant, nhận short-lived quyền quản trị trong sandbox phù hợp. Quyền Administrator cần bởi hook/Bench chỉ cấp bên trong action bootstrap có giám sát, chạy trên **site đích**, không lộ credential cho web/Control Plane worker.
-4. Chạy theo thứ tự **allocate** (site dir + DB identity + per-site secret) → **install** (release đã ký + `new-site`/ERPNext/SHD, scheduler tắt) → **bootstrap** (validate → apply → reconcile DB/config, owner invite một lần) → **verify** (DB identity, app versions, profile, ACL, keys, file/route và scheduler config) → **publish** (versioned route vào tenant maintenance state) → **activate** (mở ingress/dispatch bằng authorization version và xác nhận). Adopt site có workflow riêng với read-only validation và approval cho existing data. [Gap bootstrap](current-state.md#các-file-trọng-tâm)
-5. Sau timeout/worker crash, mới lấy lease sau khi kiểm system-of-record theo step. Ví dụ DB đã tồn tại thì kiểm ownership marker và user grants, cài app đã xong thì kiểm manifest/app version, route đã publish thì so generation và receipt từ ingress. DB commit rồi ghi file thất bại thì dùng manifest hash kiểm record hiện hữu và ghi lại config nguyên tử. Không tạo site thứ hai khi thư mục/DB đã tồn tại mà ownership chưa rõ. Thay đổi bất ngờ chuyển ManualReview với site cách ly.
-6. Retry lỗi tạm theo exponential backoff có jitter, cap thời lượng/lần (đề xuất 5 attempts tự động trong 30 phút, kiểm ở P2). Lỗi validation, conflicting ownership và sai release giữ trạng thái Failed/ManualReview. Manual retry có reason, audit và cùng desired fingerprint. Compensation tự động chỉ thu hồi route/invitation chưa dùng, stop dispatch và cách ly tài nguyên đã xác nhận thuộc operation. Cleanup destructive theo lifecycle. Worker cũ đã mất lease không được viết receipt, đổi route hay tiếp tục step. Giữ correlation xuyên từng attempt và audit kết quả sanitized. Recovery từ mất Redis dùng operation/outbox DB.
+DB allocator được operator tạo bằng [broker_setup.py](../../infra/provisioning-executor/broker_setup.py). Broker login chỉ có EXECUTE trên một stored procedure `SQL SECURITY DEFINER` cố định của pool; không có global CREATE USER/GRANT OPTION hoặc quyền đọc DB tenant. Procedure nhận binding UUID, tenant UUID và generated password; tự tính database/principal theo prefix/hash, kiểm ledger/ownership và chỉ CREATE/GRANT trên tài nguyên đó. Không nhận SQL/database/user/host từ HTTP. Allocator ledger là một adjunct database phải backup cùng Control Plane. Root password chỉ được operator bootstrap truyền qua stdin; không cấp cho web, worker hoặc executor.
 
-## Hợp đồng mới Platform API v1
+[site_action.py](../../infra/provisioning-executor/site_action.py) tái sử dụng installer native và chạy migrate; [bootstrap.py](../../apps/smart_helpdesk/smart_helpdesk/platform_bridge/bootstrap.py) tái sử dụng `_native` và command `register` để tạo Company VND, fiscal year, defaults, roles, grants, service identities và Tenant Admin. Không gọi demo/seed customer, equipment, agreement hoặc chứng từ. Synthetic password chỉ ở `.localhost` có ownership flag; delivery invitation production chưa có trong profile này.
 
-Triển khai trên `/api/method/shd_platform.api.v1.<method>` của Control Plane, trừ đường webhook riêng. Frappe RPC success bọc `message`. Success payload chứa `api_version: 1`, `request_id`, `data`; lỗi app được chuẩn hóa tại adapter thành `error.code`, `retryable` và `request_id` với HTTP status tương ứng. HTTP 202 trả về sau commit của operation dài, sử dụng `get_operation` polling có backoff. Adapter/hook auth errors của Frappe vẫn được kiểm trong contract P2. Pagination theo opaque cursor ràng buộc scope/sort; UUID và UTC RFC3339. `idempotency_key` là trường ngoài payload cho RPC mutation của console. Digest canonical của intent, actor và method được ghi cùng receipt. Mutation đổi trạng thái yêu cầu `expected_version`. Key cũ và hash trùng trả cùng resource ID sau re-auth, khác hash trả 409; xung đột version trả 409.
+### Recovery và adopt
 
-| Method | Contract đề xuất | Principal |
+Allocation có private resource anchor và secret riêng trước install. Existing site/config/DB phải khớp binding; native install được resume, framework fixtures và installed apps được kiểm. Chỉ import framework vào database rỗng; partial import không rõ trạng thái cần review. Fresh install đánh dấu historical patches như chính `_new_site`, không dùng quy tắc đó để nâng cấp site có business data.
+
+Nếu site đã có business data trong lúc onboarding: cách ly → Admin `inspect` chỉ đọc → nhận snapshot hash/counts → Admin `adopt` với đúng hash và reason. Worker tính lại snapshot trước khi Ready; thay đổi dữ liệu sau inspect bị từ chối. Không nhận arbitrary path hoặc attach AIS/BMS đang phục vụ demo. Sau adopt vẫn Pending, cần kích hoạt thủ công riêng. [Evidence adoption](../evidence/runs/2026-12-09-p2-adoption-001/result.json).
+
+## Registry và ingress
+
+[ingress.py](../../infra/provisioning-executor/ingress.py) giữ file lock theo pool, generation tăng và manifest HMAC. Một immutable generation directory chứa routes, origins và manifest; atomic symlink `active` chọn cả bộ. Chạy `nginx -t` trên candidate trước đổi pointer, reload master có kiểm PID/cwd ownership rồi health check CP và từng host. Validation thất bại giữ generation trước; health thất bại trả pointer cũ, reload và ghi RolledBack. Same operation/entries được reconcile về publication đã có.
+
+Filesystem generation thấp hơn ledger Published bị từ chối; signed effect cao hơn ledger sau crash được reconcile/audit trước khi tiếp tục. Unsigned bootstrap chỉ hợp lệ generation 0 rỗng. Mọi entry phải đúng suffix/slug và matching site tenant/generation. Không chỉ kiểm chữ ký rồi tin một path tùy ý. Secret ingress chỉ nằm trong executor-owned config, không có trong DTO.
+
+Data Plane dùng native web/RQ/realtime và scheduler có registry projection chỉ đọc. Profile local dùng DNS shim chỉ trong Node realtime process để resolve các host đã đăng ký sang loopback; không sửa hosts toàn máy cho mỗi signup và không tắt TLS validation. Production dùng DNS/service networking của P7. Unknown host 421, site chưa công bố không được truy cập; suspended host 403. Trusted ingress và session/CSRF giữ contract P1.
+
+## Platform RPC v1
+
+Base: `/api/method/shd_platform.api.v1.<method>` trên Control Plane. Frappe bọc response trong `message`; application envelope `{api_version:1, request_id, data}` hoặc `{api_version:1, request_id, error:{code,retryable}}`. Mutations POST dùng Frappe session và CSRF, không dùng bearer/localStorage auth. Lỗi framework ở RPC được sanitize và no-store. Native ERP API không đổi.
+
+| Method | Input và output | Quyền |
 |---|---|---|
-| POST `request_tenant` | `slug, display_name, region, profile_id, idempotency_key` → 201 tenant/version/state Requested. Identity lấy từ session. | Verified signup principal. |
-| GET `get_tenant`, `list_tenants` | `tenant_id` hoặc `cursor, limit` → state, domain, plan, ops summary, version. Filter quyền ở query. | Platform Ops hoặc owner có membership. |
-| POST `request_operation` | `tenant_id, kind, expected_version, reason, idempotency_key` → 202 `operation_id, state`. Actions enable/suspend/resume/retry/archive giới hạn theo state và actor. Purge có approval flow riêng. | Ops có role phù hợp, self-service chỉ hành động đã grant. |
-| GET `get_operation` | `operation_id` → tenant, state, step, attempts, retry_at, safe error. | Ops hoặc owner cùng tenant với DTO giới hạn. |
-| POST `change_subscription` | `tenant_id, plan_revision, expected_version, idempotency_key` → pending change và checkout ref nếu cần. | SaaS Account Owner/Billing. |
-| GET `get_billing_summary` | `tenant_id, period` → subscription state, usage watermark, invoice/checkout refs được phép. | Billing hoặc owner cùng tenant. |
-| GET internal `get_policy` | Auth bằng workload/site credential, `If-None-Match` → snapshot/304. Binding server-side từ caller đến tenant và generation; không tin tenant field caller. | Site workload. |
-| POST internal `ingest_usage` | Bounded list `event_id, metric, metric_version, quantity, occurred_at, producer_version`, trả ack/duplicate theo ID; sai fingerprint conflict. Tenant lấy từ binding, mismatch reject batch. | Site workload có usage scope. |
-| POST provider webhook | Kênh dedicated, xác minh signature trên raw body và timestamp bằng secret của provider account/env. Ghi inbox unique trước ack, reconcile canonical state provider. | Payment provider. |
+| GET bootstrap | user/role capabilities, CSRF, product, single_product, supported region/profile | Guest chỉ nhận bootstrap công khai; không có danh sách tenant. |
+| POST request_tenant | `{payload:{slug,display_name,region,profile}, idempotency_key}` → 201 tenant | Enabled Owner/Admin, identity lấy từ session. |
+| GET list_tenants | limit 1–100, optional signed cursor → scoped items/next_cursor | Owner chỉ membership Active, Admin registry. Cursor buộc actor/role/sort và hết hạn 15 phút. |
+| GET get_tenant | tenant_id → states/version/modules/actions/site_url | Scope ngoài quyền trả 404. |
+| POST request_operation | `{payload:{tenant_id,kind,expected_version,reason,valid_until?,reference?,adoption_hash?}, idempotency_key}` → 202 operation ID | Admin; inspect/adopt cần review riêng. |
+| GET get_operation | operation_id → state/step/attempts/error/completed_steps | Owner cùng tenant hoặc Admin. Inspection hash/counts chỉ Admin. |
+| GET get_usage | tenant_id → site_count/provisioning_attempt totals, manual_activation, price:null | Scoped; không giả định số tiền đã thu. |
 
-Các lỗi mới gồm 400 schema, 401 chưa xác thực, 403 thiếu quyền hành động, 404 ID ngoài scope hoặc không tồn tại, 409 conflict, 429 giới hạn lưu lượng, 503 dependency tạm gián đoạn. Response/log bỏ stack trace, secret, đường nội bộ và dữ liệu ERP. Webhook receipt và job receipt dùng identity riêng với idempotency của console. Platform workers dùng service auth có audience, tenant/pool scope, expiry và chống replay; protocol thực thi là internal.
+Không có HTTP shell, arbitrary site config, multi-plan, payment webhook, provider checkout hoặc external usage ingest trong P2. Registration và lifecycle có giới hạn kỹ thuật 120 POST/phút/principal, Redis atomic counter theo Control DB; capacity pool là một giới hạn khác.
 
-Ví dụ request từ Platform Ops có session, CSRF và quyền suspend. Cả việc request và retry sau mất response đều trả cùng operation ID khi actor, key và payload khớp. HTTP 202 chứng tỏ operation đã được chấp nhận.
-
-```http
-POST /api/method/shd_platform.api.v1.request_operation
-Content-Type: application/json
-
+```json
 {
-  "tenant_id": "11111111-1111-4111-8111-111111111111",
-  "kind": "suspend",
-  "expected_version": 12,
-  "reason": "Operator-requested maintenance",
+  "payload": {
+    "tenant_id": "11111111-1111-4111-8111-111111111111",
+    "kind": "suspend",
+    "expected_version": 12,
+    "reason": "Operator-confirmed maintenance"
+  },
   "idempotency_key": "4701fd17-34e6-4a35-9b12-6ecfe46b4ad6"
 }
 ```
 
-```json
-{
-  "message": {
-    "api_version": 1,
-    "request_id": "rq-000041",
-    "data": {
-      "operation_id": "22222222-2222-4222-8222-222222222222",
-      "state": "Queued"
-    }
-  }
-}
-```
+Receipt unique theo actor/method/key. PK upsert và current locking reads serialize duplicate requests dưới MariaDB REPEATABLE READ; cùng body trả đúng resource/HTTP status sau re-authorization. Body khác 409; expected_version sai 409. Các lỗi khác: schema 400, auth 401/403, scope 404, rate/capacity 429, dependency 503. Cần phân biệt 202 với operation Succeeded; Console không được hiển thị thành công provisioning khi mới enqueue.
 
-## Subscription, entitlement và usage
+## Phạm vi đã kiểm và phần còn lại
 
-- **Policy snapshot**. Control Plane ký các feature/cap cho tenant+generation với version, effective date và TTL. Site/edge nhận qua private channel, xác minh issuer/audience/version và cập nhật nguyên tử. Pilot P2 dùng snapshot mặc định. P5 thêm policy từ plan/override. Core ERP tiếp tục theo route active đã xác thực trong cửa sổ continuity có cấu hình, kể cả khi entitlement service lỗi. Feature tính phí có admission mới như model/embedding giữ last-good đến hết TTL rồi từ chối; billing/provision commands chờ Control Plane. Explicit revoke version thắng snapshot cache. Thời gian hội tụ và TTL là thông số nghiệm thu P5/P7.
-- **Metering**. Chọn đơn vị rõ (active seats tại kỳ, AI input/output tokens thực, bytes lưu trữ theo snapshot), có version và event time UTC. Bắt đầu metering ở chế độ đối chiếu. Mỗi producer ghi transactional outbox cho facts DB hoặc durable intent/receipt cho external call. Bảo toàn provider request ID, actual usage và trạng thái Unknown sau timeout. Reconcile manual/provider trước khi tính charge từ outcome chưa chắc chắn. Reservation quota AI nguyên tử theo tenant+metric+period, reconcile actuals và giải phóng reservation có TTL/receipt. Tách guard quota khỏi billing ledger, metric delivery ít nhất một lần.
-- **Billing**. Sum theo tenant/metric/kỳ và price revision, dùng integer minor units, reference hóa đơn/charge tại provider, webhook duplicate/out-of-order chỉ cập nhật theo canonical reconciliation. Close kỳ tại watermark, late events vào revision/adjustment có audit. Refund, proration, thuế, hóa đơn hợp lệ và retention phải qua provider/policy review theo thị trường trước charge thật. Tenant M07 giữ logic giá/dịch vụ và ledger riêng. Bật tính phí sau khi shadow rollup khớp canonical invoice theo test.
+Các run ở [acceptance P2](p2-control-plane/README.md) phân biệt HTTP/native/OS/process/browser. Source có code không tự tạo PASS. P1 raw evidence giữ nguyên; fresh wrapper trong P2 là một lần kiểm riêng. P7 còn HA, signed image/promotion, managed DNS/TLS, external immutable audit/vault, resource supervision, tested production restore và onboarding invitation delivery. P5 còn quyết định thương mại và payment reconciliation cho **một sản phẩm**.

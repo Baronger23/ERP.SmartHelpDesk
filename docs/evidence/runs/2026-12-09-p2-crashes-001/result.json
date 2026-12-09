@@ -1,0 +1,65 @@
+{
+  "run_id": "2026-12-09-p2-crashes-001",
+  "finished_at": "2026-12-09T13:16:28.935540+00:00",
+  "task_ids": [
+    "P2-T2",
+    "P2-T3",
+    "P2-T4"
+  ],
+  "layer": "native-process-crash/https/recovery",
+  "environment": {
+    "control_site": "platform.p2-dec09a.localhost",
+    "mode": "crashes"
+  },
+  "commands": [
+    {
+      "command": "platform_faults.py --mode crashes",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P2-owned-pending-fixture",
+      "status": "PASS",
+      "actual": {
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "slug": "dong-tam-8a17337",
+        "display_name": "Dong Tam Synthetic 17337",
+        "owner": "owner@p2.example.invalid",
+        "lifecycle": "Requested",
+        "provisioning_state": "Pending",
+        "license_state": "Pending",
+        "valid_until": null,
+        "version": 1,
+        "generation": 1,
+        "product": "Smart HelpDesk",
+        "modules": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M10"
+        ],
+        "actions": [
+          "confirm"
+        ],
+        "operation_id": null,
+        "site_url": null
+      }
+    },
+    {
+      "test_id": "runner",
+      "status": "FAIL",
+      "actual": "RuntimeError: SYNTHETIC_OPERATOR_ACTION_FAILED:fault"
+    }
+  ],
+  "limitations": [
+    "Synthetic lease shortening is audited; the worker process really exits between the effect and its Control DB receipt."
+  ],
+  "overall_status": "FAIL"
+}

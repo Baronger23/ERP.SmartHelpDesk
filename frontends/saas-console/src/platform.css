@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@source "../../../packages/ui/src";
+
+/* Orbit semantic palette, with readable status colors in both themes. */
+html:not(.dark) { --text-subtle: #64748b; }
+.text-slate-500, .text-slate-600 { color: var(--text-muted); }
+html:not(.dark) .text-emerald-400 { color: #047857; }
+html:not(.dark) .text-amber-400 { color: #92400e; }
+html:not(.dark) .text-red-400 { color: #b91c1c; }
+html:not(.dark) .text-violet-400 { color: #6d28d9; }
+button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--color-orbit-primary-light); outline-offset: 3px; }
+.platform-page { width: 100%; max-width: 1320px; margin: 0 auto; padding: 28px; }
+.platform-heading { font-size: 26px; font-weight: 650; letter-spacing: -.025em; color: var(--text-primary); }
+.platform-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.platform-table th, .platform-table td { text-align: left; border-bottom: 1px solid var(--border); padding: 16px 20px; }
+.platform-table th { color: var(--text-muted); font-size: 12px; font-weight: 600; }
+.platform-table tbody tr:last-child td { border-bottom: 0; }
+.platform-table tbody tr:hover { background: var(--hover-bg); }
+.platform-label { color: var(--text-muted); font-size: 12px; display: block; margin-bottom: 6px; }
+.platform-value { color: var(--text-primary); font-size: 14px; overflow-wrap: anywhere; }
+.platform-textarea { width: 100%; min-height: 92px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); color: var(--text-primary); }
+@media (max-width: 640px) { .platform-page { padding: 20px 16px; } .platform-heading { font-size: 23px; } }

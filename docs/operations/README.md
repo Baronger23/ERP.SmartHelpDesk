@@ -31,7 +31,19 @@ static middleware của phiên bản ghim trả 500 cho đường `/files` khôn
 test kiểm cả HTTP không trả nội dung và file public không tồn tại trên đĩa.
 Không dùng hành vi này để mô tả 404 của Nginx production.
 
+Ngày09/12/2026, [drill develop local](../evidence/runs/2026-12-09-develop-restore-002/result.json)
+trên `shd-test.develop-1209.localhost` khôi phục DB/public/private files sau sửa
+sentinel và đạt so hash. Cần shell có executable `bench` trong PATH khi dùng
+script drill. `shd.localhost` đã có backup trước migrate lên app0.2.0;
+[metadata đồng bộ](../evidence/runs/2026-12-09-develop-ui-001/local-sync.json)
+ghi các fingerprint và đường dẫn backup riêng.
+
 Khi thực hiện S00 hoặc bổ sung restore: cập nhật runbook tương ứng hoặc thêm
 file vận hành khi thực sự có quy trình mới, đăng ký manifest và dẫn link từ đây.
 Phần topology production trong thiết kế là mục tiêu kiến trúc; không gọi đó là
 hệ thống đã được deploy/backup/restore thành công.
+
+
+## P2 SaaS local pool
+
+[Operations P2](../saas/p2-control-plane/operations.md) là runbook chuẩn cho Console, owned pool dec09a, start/stop/harden/credential export, durable recovery và registry rollback. Credentials nằm ngoài Git. Không dùng lệnh setup hoặc site-recreating Bench runner để reset site đang demo. Production DR/HA còn là thiết kế ở P7.

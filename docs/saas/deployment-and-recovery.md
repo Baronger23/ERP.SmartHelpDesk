@@ -2,6 +2,8 @@
 
 Status: Active | Scope: runbook thiết kế SaaS | Updated: 2026-12-09
 
+P2 local đã có CP/Data process/Redis/UID boundaries, signed registry, rollback và durable recovery. Lệnh thật và giới hạn ở [operations P2](p2-control-plane/operations.md). Các images/HA/production DR/SLO dưới đây vẫn là thiết kế P7. CI source/Console được thêm tại `platform-checks.yml`, chưa chạy GitHub Actions; không thay native acceptance. Backup CP phải thêm **allocator ownership ledger/procedure** cùng keys, binding/jobs/audit và registry; Redis không thay nguồn dữ liệu MariaDB.
+
 ## Topology theo môi trường
 
 | Môi trường | Kiến trúc đề xuất | Dữ liệu và promotion |

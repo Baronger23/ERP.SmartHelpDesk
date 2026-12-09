@@ -11,7 +11,7 @@ import frappe
 import requests
 from saas_runtime import worker_probe
 
-from pool import REPO, owned, start, write
+from pool import REPO, owned, start, write, ports
 
 
 def check(results, name, condition, expected, actual):
@@ -43,7 +43,7 @@ def main(run_id, evidence):
     meta = json.loads((root / "owner.json").read_text())
     ca = root / "tls/ca.crt"
     fixtures = [json.loads((root / f"{label}-fixture.json").read_text()) for label in ("AIS", "BMS")]
-    bases = ["https://" + s + ":8443" for s in meta["sites"]]
+    bases = ["https://" + s + f":{ports(root)['tls']}" for s in meta["sites"]]
     results = []
     started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     clients = [login(b, meta["password"], ca) for b in bases]
@@ -85,7 +85,7 @@ def main(run_id, evidence):
         response = requests.get(base + "/login", verify=str(ca), headers={"Host": "unknown.localhost"})
         check(results, f"P1-T1-{label}-unknown", response.status_code == 421, "421", response.status_code)
         response = client.get(base + "/api/method/frappe.auth.get_logged_user",
-                              headers={"Host": foreign["site"] + ":8443"})
+                              headers={"Host": foreign["site"] + f":{ports(root)['tls']}"})
         check(results, f"P1-T1-{label}-sni-host", response.status_code == 421, "421 on SNI/Host mismatch", response.status_code)
         guest = requests.Session()
         guest.verify = str(ca)

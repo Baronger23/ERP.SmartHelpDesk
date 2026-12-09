@@ -1,0 +1,11 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import { MotionConfig } from 'framer-motion'
+import '@shd/ui/orbit.css'
+import './platform.css'
+import App from './App'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode><MotionConfig reducedMotion="user"><BrowserRouter basename="/console"><App /></BrowserRouter></MotionConfig></StrictMode>,
+)

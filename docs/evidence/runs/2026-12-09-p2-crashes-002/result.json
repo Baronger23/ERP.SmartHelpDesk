@@ -1,0 +1,397 @@
+{
+  "run_id": "2026-12-09-p2-crashes-002",
+  "finished_at": "2026-12-09T13:20:40.857197+00:00",
+  "task_ids": [
+    "P2-T2",
+    "P2-T3",
+    "P2-T4"
+  ],
+  "layer": "native-process-crash/https/recovery",
+  "environment": {
+    "control_site": "platform.p2-dec09a.localhost",
+    "mode": "crashes"
+  },
+  "commands": [
+    {
+      "command": "platform_faults.py --mode crashes",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P2-owned-pending-fixture",
+      "status": "PASS",
+      "actual": {
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "slug": "dong-tam-8a17337",
+        "display_name": "Dong Tam Synthetic 17337",
+        "owner": "owner@p2.example.invalid",
+        "lifecycle": "Requested",
+        "provisioning_state": "Pending",
+        "license_state": "Pending",
+        "valid_until": null,
+        "version": 1,
+        "generation": 1,
+        "product": "Smart HelpDesk",
+        "modules": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M10"
+        ],
+        "actions": [
+          "confirm"
+        ],
+        "operation_id": null,
+        "site_url": null
+      }
+    },
+    {
+      "test_id": "P2-accepted-confirm-1",
+      "status": "PASS",
+      "actual": {
+        "http": 202,
+        "error": null
+      }
+    },
+    {
+      "test_id": "P2-crash-before-receipt-7799f420-allocate",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "7799f420-cdb3-4fe0-88a5-083ba3ac7770",
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "kind": "provision",
+        "status": "Running",
+        "step": "allocate",
+        "attempts": 1,
+        "error_code": null,
+        "next_retry_at": null,
+        "completed_steps": []
+      }
+    },
+    {
+      "test_id": "P2-crash-before-receipt-7799f420-install",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "7799f420-cdb3-4fe0-88a5-083ba3ac7770",
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "kind": "provision",
+        "status": "Running",
+        "step": "install",
+        "attempts": 2,
+        "error_code": null,
+        "next_retry_at": null,
+        "completed_steps": [
+          "allocate"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-crash-before-receipt-7799f420-bootstrap",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "7799f420-cdb3-4fe0-88a5-083ba3ac7770",
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "kind": "provision",
+        "status": "Running",
+        "step": "bootstrap",
+        "attempts": 3,
+        "error_code": null,
+        "next_retry_at": null,
+        "completed_steps": [
+          "allocate",
+          "install"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-crash-before-receipt-7799f420-verify",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "7799f420-cdb3-4fe0-88a5-083ba3ac7770",
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "kind": "provision",
+        "status": "Running",
+        "step": "verify",
+        "attempts": 4,
+        "error_code": null,
+        "next_retry_at": null,
+        "completed_steps": [
+          "allocate",
+          "install",
+          "bootstrap"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-all-provision-crashes-recovered",
+      "status": "PASS",
+      "actual": {
+        "operation": {
+          "operation_id": "7799f420-cdb3-4fe0-88a5-083ba3ac7770",
+          "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+          "kind": "provision",
+          "status": "Succeeded",
+          "step": "complete",
+          "attempts": 5,
+          "error_code": null,
+          "next_retry_at": null,
+          "completed_steps": [
+            "allocate",
+            "install",
+            "bootstrap",
+            "verify"
+          ]
+        },
+        "crashes": [
+          {
+            "operation_id": "7799f420-cdb3-4fe0-88a5-083ba3ac7770",
+            "step": "allocate",
+            "attempt": 1
+          },
+          {
+            "operation_id": "7799f420-cdb3-4fe0-88a5-083ba3ac7770",
+            "step": "install",
+            "attempt": 2
+          },
+          {
+            "operation_id": "7799f420-cdb3-4fe0-88a5-083ba3ac7770",
+            "step": "bootstrap",
+            "attempt": 3
+          },
+          {
+            "operation_id": "7799f420-cdb3-4fe0-88a5-083ba3ac7770",
+            "step": "verify",
+            "attempt": 4
+          },
+          {
+            "operation_id": "a46ebc0e-41ea-4140-87b1-6d7c6b182a5a",
+            "step": "publish",
+            "attempt": 1
+          },
+          {
+            "operation_id": "a46ebc0e-41ea-4140-87b1-6d7c6b182a5a",
+            "step": "enable",
+            "attempt": 2
+          },
+          {
+            "operation_id": "61b8e1b8-77e1-4cf6-8aa9-d9a123f17d2f",
+            "step": "disable",
+            "attempt": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "P2-recovered-site-still-pending-license",
+      "status": "PASS",
+      "actual": {
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "slug": "dong-tam-8a17337",
+        "display_name": "Dong Tam Synthetic 17337",
+        "owner": "owner@p2.example.invalid",
+        "lifecycle": "Ready",
+        "provisioning_state": "Ready",
+        "license_state": "Pending",
+        "valid_until": null,
+        "version": 3,
+        "generation": 1,
+        "product": "Smart HelpDesk",
+        "modules": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M10"
+        ],
+        "actions": [
+          "activate",
+          "decommission"
+        ],
+        "operation_id": "7799f420-cdb3-4fe0-88a5-083ba3ac7770",
+        "site_url": null
+      }
+    },
+    {
+      "test_id": "P2-accepted-activate-8",
+      "status": "PASS",
+      "actual": {
+        "http": 202,
+        "error": null
+      }
+    },
+    {
+      "test_id": "P2-crash-before-receipt-a46ebc0e-publish",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "a46ebc0e-41ea-4140-87b1-6d7c6b182a5a",
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "kind": "activate",
+        "status": "Running",
+        "step": "publish",
+        "attempts": 1,
+        "error_code": null,
+        "next_retry_at": null,
+        "completed_steps": [
+          "verify"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-crash-before-receipt-a46ebc0e-enable",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "a46ebc0e-41ea-4140-87b1-6d7c6b182a5a",
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "kind": "activate",
+        "status": "Running",
+        "step": "enable",
+        "attempts": 2,
+        "error_code": null,
+        "next_retry_at": null,
+        "completed_steps": [
+          "verify",
+          "publish"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-activation-crashes-recovered",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "a46ebc0e-41ea-4140-87b1-6d7c6b182a5a",
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "kind": "activate",
+        "status": "Succeeded",
+        "step": "complete",
+        "attempts": 3,
+        "error_code": null,
+        "next_retry_at": null,
+        "completed_steps": [
+          "verify",
+          "publish",
+          "enable"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-accepted-suspend-12",
+      "status": "PASS",
+      "actual": {
+        "http": 202,
+        "error": null
+      }
+    },
+    {
+      "test_id": "P2-crash-before-receipt-61b8e1b8-disable",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "61b8e1b8-77e1-4cf6-8aa9-d9a123f17d2f",
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "kind": "suspend",
+        "status": "Running",
+        "step": "disable",
+        "attempts": 1,
+        "error_code": null,
+        "next_retry_at": null,
+        "completed_steps": []
+      }
+    },
+    {
+      "test_id": "P2-suspend-crash-recovered",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "61b8e1b8-77e1-4cf6-8aa9-d9a123f17d2f",
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "kind": "suspend",
+        "status": "Succeeded",
+        "step": "complete",
+        "attempts": 2,
+        "error_code": null,
+        "next_retry_at": null,
+        "completed_steps": [
+          "disable",
+          "publish"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-accepted-resume-15",
+      "status": "PASS",
+      "actual": {
+        "http": 202,
+        "error": null
+      }
+    },
+    {
+      "test_id": "P2-transient-retry-resume",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "67ef5c2e-24c1-4dfe-ac71-3fbd2da51c74",
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "kind": "resume",
+        "status": "Succeeded",
+        "step": "complete",
+        "attempts": 2,
+        "error_code": null,
+        "next_retry_at": null,
+        "completed_steps": [
+          "verify",
+          "publish",
+          "enable"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-active-after-recovery",
+      "status": "PASS",
+      "actual": {
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "slug": "dong-tam-8a17337",
+        "display_name": "Dong Tam Synthetic 17337",
+        "owner": "owner@p2.example.invalid",
+        "lifecycle": "Active",
+        "provisioning_state": "Ready",
+        "license_state": "Active",
+        "valid_until": null,
+        "version": 9,
+        "generation": 1,
+        "product": "Smart HelpDesk",
+        "modules": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M10"
+        ],
+        "actions": [
+          "suspend",
+          "decommission",
+          "renew"
+        ],
+        "operation_id": "67ef5c2e-24c1-4dfe-ac71-3fbd2da51c74",
+        "site_url": "https://dong-tam-8a17337.p2-dec09a.localhost:8445"
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic lease shortening is audited; the worker process really exits between the effect and its Control DB receipt."
+  ],
+  "overall_status": "PASS"
+}

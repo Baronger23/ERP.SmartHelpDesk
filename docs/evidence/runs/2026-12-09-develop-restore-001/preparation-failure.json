@@ -1,0 +1,11 @@
+{
+  "recorded_at": "2026-12-09T06:16:53.747296+00:00",
+  "site": "shd-test.develop-1209.localhost",
+  "stage": "backup_preparation",
+  "status": "FAIL",
+  "actual": "Non-login shell omitted bench from PATH; shutil.which returned None. Sentinel files and before.json were created before the CLI launch failed.",
+  "recovery": "Retried with login shell in 2026-12-09-develop-restore-002, backup and restore PASS",
+  "limitations": [
+    "Restore not executed in this failed preparation attempt. Exact process start time was not captured."
+  ]
+}

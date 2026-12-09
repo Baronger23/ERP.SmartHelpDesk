@@ -58,7 +58,7 @@ trì trong domain/contract và plan có liên quan, không sao chép toàn bộ 
 
 ## Phân biệt thiết kế và hiện trạng
 
-Người dùng mở rộng phạm vi sang triển khai P0/P1 SaaS ngày09/12/2026, với site/database riêng và shared application pool trên hai tenant synthetic. [Pack P0/P1](../saas/p1-multi-tenancy/README.md) giữ topology, evidence và giới hạn, [SaaS roadmap](../saas/implementation-roadmap.md) giữ acceptance đã thiết kế. P2 Control Plane, React, billing và live AI thuộc phase sau.
+Người dùng mở rộng phạm vi sang triển khai P0/P1 SaaS ngày09/12/2026, với site/database riêng và shared application pool trên hai tenant synthetic. [Pack P0/P1](../saas/p1-multi-tenancy/README.md) giữ topology/evidence lịch sử. Yêu cầu tiếp theo trong cùng ngày mở rộng sang **P2 Control Plane và React SaaS Console Orbit**, một sản phẩm M01–M10, manual activation có audit; [pack P2](../saas/p2-control-plane/README.md) ghi implementation/gate hiện hành. Profile ERP Vietnam/VND không quyết định giá hoặc tiền tệ bán SaaS. React nghiệp vụ P3/P4, commercial billing P5, live AI P6 và production P7 tiếp tục ở phase sau. [SaaS roadmap](../saas/implementation-roadmap.md) giữ acceptance; không thay business workflow/contract/RBAC hiện hữu.
 
 [Tracker](../delivery/README.md) là nơi duy nhất duy trì trạng thái công việc,
 phần đã kiểm và bước tiếp. [Evidence](../evidence/README.md) định nghĩa bằng chứng.

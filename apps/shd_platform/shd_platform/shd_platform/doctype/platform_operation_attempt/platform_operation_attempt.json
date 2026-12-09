@@ -1,0 +1,96 @@
+{
+  "doctype": "DocType",
+  "name": "Platform Operation Attempt",
+  "module": "SHD Platform",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "track_changes": 0,
+  "allow_rename": 0,
+  "field_order": [
+    "tenant",
+    "operation",
+    "attempt",
+    "fence",
+    "status",
+    "started_at",
+    "finished_at",
+    "error_code",
+    "details"
+  ],
+  "fields": [
+    {
+      "fieldname": "tenant",
+      "label": "Tenant",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "in_list_view": 1,
+      "read_only": 1,
+      "options": "Platform Tenant"
+    },
+    {
+      "fieldname": "operation",
+      "label": "Operation",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "options": "Platform Provisioning Job"
+    },
+    {
+      "fieldname": "attempt",
+      "label": "Attempt",
+      "fieldtype": "Int",
+      "reqd": 1
+    },
+    {
+      "fieldname": "fence",
+      "label": "Fence",
+      "fieldtype": "Int",
+      "reqd": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "reqd": 1,
+      "options": "Running\nSucceeded\nFailed\nLeaseLost"
+    },
+    {
+      "fieldname": "started_at",
+      "label": "Started At",
+      "fieldtype": "Datetime",
+      "reqd": 1
+    },
+    {
+      "fieldname": "finished_at",
+      "label": "Finished At",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "error_code",
+      "label": "Error Code",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "details",
+      "label": "Details",
+      "fieldtype": "JSON"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "SHD Platform Admin",
+      "read": 1,
+      "report": 0,
+      "export": 0,
+      "print": 0
+    },
+    {
+      "role": "SHD Tenant Owner",
+      "read": 1,
+      "report": 0,
+      "export": 0,
+      "print": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

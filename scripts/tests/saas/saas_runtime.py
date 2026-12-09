@@ -17,7 +17,7 @@ def require_owned():
         raise RuntimeError("Owned synthetic P1 site required")
 
 
-def seed(label, password):
+def seed(label, password, tls_port=8443):
     require_owned()
     from smart_helpdesk.tests.fixtures import seed as baseline_seed
     baseline_seed()
@@ -102,7 +102,7 @@ def seed(label, password):
     data = json.loads(config.read_text())
     data.update(shd_scheduler_user="service@p1.example.invalid", shd_report_user="service@p1.example.invalid",
                 shd_notification_user="service@p1.example.invalid", shd_report_lookback_days=1,
-                host_name=f"https://{frappe.local.site}:8443")
+                host_name=f"https://{frappe.local.site}:{tls_port}")
     config.write_text(json.dumps(data, indent=2))
     return {"label": label, "company": company, "site": frappe.local.site, "scope": base,
             "request": request, "replay_payload": payload, "file_url": attachment.file_url,

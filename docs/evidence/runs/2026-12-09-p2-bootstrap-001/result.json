@@ -1,0 +1,156 @@
+{
+  "run_id": "2026-12-09-p2-bootstrap-001",
+  "finished_at": "2026-12-09T15:02:38.901145+00:00",
+  "task_ids": [
+    "P2-T2"
+  ],
+  "layer": "native-fresh-provisioning",
+  "environment": {
+    "control_site": "platform.p2-dec09a.localhost"
+  },
+  "commands": [
+    {
+      "command": "platform_bootstrap.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P2-bootstrap-owned-requested",
+      "status": "PASS",
+      "actual": {
+        "tenant_id": "89fcd2bc-02ba-4872-a3e3-6961f3458b70",
+        "slug": "dong-tam-5d51215",
+        "display_name": "Dong Tam Synthetic 51215",
+        "owner": "owner@p2.example.invalid",
+        "lifecycle": "Requested",
+        "provisioning_state": "Pending",
+        "license_state": "Pending",
+        "valid_until": null,
+        "version": 1,
+        "generation": 1,
+        "product": "Smart HelpDesk",
+        "modules": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M10"
+        ],
+        "actions": [
+          "confirm"
+        ],
+        "operation_id": null,
+        "site_url": null
+      }
+    },
+    {
+      "test_id": "P2-bootstrap-confirm-real",
+      "status": "PASS",
+      "actual": {
+        "http": 202,
+        "error": null
+      }
+    },
+    {
+      "test_id": "P2-bootstrap-fresh-native-verify",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "2018a182-c4b7-4441-a80b-ac1ec84dbf86",
+        "tenant_id": "89fcd2bc-02ba-4872-a3e3-6961f3458b70",
+        "kind": "provision",
+        "status": "Succeeded",
+        "step": "complete",
+        "attempts": 1,
+        "error_code": null,
+        "next_retry_at": null,
+        "completed_steps": [
+          "allocate",
+          "install",
+          "bootstrap",
+          "verify"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-bootstrap-ready-remains-unpublished",
+      "status": "PASS",
+      "actual": {
+        "tenant_id": "89fcd2bc-02ba-4872-a3e3-6961f3458b70",
+        "slug": "dong-tam-5d51215",
+        "display_name": "Dong Tam Synthetic 51215",
+        "owner": "owner@p2.example.invalid",
+        "lifecycle": "Ready",
+        "provisioning_state": "Ready",
+        "license_state": "Pending",
+        "valid_until": null,
+        "version": 3,
+        "generation": 1,
+        "product": "Smart HelpDesk",
+        "modules": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M10"
+        ],
+        "actions": [
+          "activate",
+          "decommission"
+        ],
+        "operation_id": "2018a182-c4b7-4441-a80b-ac1ec84dbf86",
+        "site_url": null
+      }
+    },
+    {
+      "test_id": "P2-bootstrap-native-home-complete",
+      "status": "PASS",
+      "actual": {
+        "site": "dong-tam-5d51215.p2-dec09a.localhost",
+        "paused": true,
+        "license": "Pending",
+        "sessions": 0,
+        "customer_count": 0,
+        "db_exists": true,
+        "home": "workspace",
+        "setup_complete": true,
+        "company_exists": true,
+        "owner_enabled": true,
+        "bootstrap": true,
+        "ai_disabled": true
+      }
+    },
+    {
+      "test_id": "P2-bootstrap-no-customers-seeded",
+      "status": "PASS",
+      "actual": {
+        "site": "dong-tam-5d51215.p2-dec09a.localhost",
+        "paused": true,
+        "license": "Pending",
+        "sessions": 0,
+        "customer_count": 0,
+        "db_exists": true,
+        "home": "workspace",
+        "setup_complete": true,
+        "company_exists": true,
+        "owner_enabled": true,
+        "bootstrap": true,
+        "ai_disabled": true
+      }
+    }
+  ],
+  "limitations": [
+    "Existing owned Requested row is confirmed into a new native site; intentionally remains Pending activation."
+  ],
+  "overall_status": "PASS"
+}

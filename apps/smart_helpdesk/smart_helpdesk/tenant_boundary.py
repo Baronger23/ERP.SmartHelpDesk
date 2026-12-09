@@ -1,7 +1,24 @@
 """Opt-in ingress and dispatch boundary for site-per-database deployments."""
 import hmac
+from datetime import datetime, timezone
 
 import frappe
+
+
+def require_platform_license(policy):
+    if not policy.get("shd_platform_tenant"):
+        return  # Existing ERP/P1 sites retain their current admission contract.
+    if policy.get("shd_platform_license_state") != "Active" or not policy.get("shd_platform_policy_version"):
+        frappe.throw("Product activation required", frappe.PermissionError)
+    until = policy.get("shd_platform_valid_until")
+    if until:
+        try:
+            expires = datetime.fromisoformat(str(until).replace("Z", "+00:00"))
+            valid = expires.tzinfo is not None and datetime.now(timezone.utc) < expires
+        except (TypeError, ValueError):
+            valid = False
+        if not valid:
+            frappe.throw("Product activation expired", frappe.PermissionError)
 
 
 def before_request():
@@ -15,6 +32,7 @@ def before_request():
         frappe.throw("Trusted ingress required", frappe.PermissionError)
     if policy.get("shd_tenant_paused"):
         frappe.throw("Tenant is paused", frappe.PermissionError)
+    require_platform_license(policy)
 
 
 def before_job(**kwargs):
@@ -22,8 +40,10 @@ def before_job(**kwargs):
         return
     from frappe.config import get_site_config
     try:
-        if get_site_config(cached=False).get("shd_tenant_paused"):
+        policy = get_site_config(cached=False)
+        if policy.get("shd_tenant_paused"):
             raise frappe.PermissionError("Tenant is paused; resume and requeue explicitly")
+        require_platform_license(policy)
     except Exception:
         # Frappe v16 invokes before_job outside execute_job's try/finally.
         # Release the site connection even when admission rejects the job.

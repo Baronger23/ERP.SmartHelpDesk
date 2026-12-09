@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shd_platform"
+version = "0.1.0"
+description = "Smart HelpDesk single-product SaaS control plane"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.setuptools.package-data]
+shd_platform = ["modules.txt", "patches.txt", "public/**/*", "www/**/*", "shd_platform/doctype/**/*"]

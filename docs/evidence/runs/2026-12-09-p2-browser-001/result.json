@@ -1,0 +1,769 @@
+{
+  "run_id": "2026-12-09-p2-browser-001",
+  "task_ids": [
+    "P2"
+  ],
+  "layer": "visible-edge/chrome-devtools-mcp",
+  "environment": {
+    "runtime": "\\\\wsl.localhost\\Ubuntu\\home\\viettrung1404\\.local\\share\\shd-platform\\dec09a",
+    "browser": "Existing Microsoft Edge, task targets scoped"
+  },
+  "commands": [
+    {
+      "command": "BrowserEvidence via chrome-devtools MCP",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "ui-01-console-login",
+      "status": "PASS",
+      "explanation": "Mở Console thực trên host Control Plane; hiển thị form đăng nhập Frappe và branding Smart HelpDesk.",
+      "expected": [
+        "Smart HelpDesk",
+        "Đăng nhập",
+        "Email",
+        "Mật khẩu"
+      ],
+      "actual": {
+        "snapshot": "ui-01-console-login.txt",
+        "screenshot": "ui-01-console-login.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-02-owner-tenants",
+      "status": "FAIL",
+      "explanation": "Tenant Owner đăng nhập bằng session Frappe và xem danh sách doanh nghiệp trong phạm vi của mình.",
+      "expected": [
+        "Doanh nghiệp của tôi",
+        "Tenant Owner",
+        "Đăng ký doanh nghiệp"
+      ],
+      "actual": {
+        "snapshot": "ui-02-owner-tenants.txt",
+        "screenshot": "ui-02-owner-tenants.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-03-owner-session-ready",
+      "status": "PASS",
+      "explanation": "Chờ đăng nhập được backend xác nhận; trên desktop hiển thị vai trò Tenant Owner và danh sách scoped.",
+      "expected": [
+        "Doanh nghiệp của tôi",
+        "Tenant Owner",
+        "Đăng ký doanh nghiệp"
+      ],
+      "actual": {
+        "snapshot": "ui-03-owner-session-ready.txt",
+        "screenshot": "ui-03-owner-session-ready.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-04-registration-form",
+      "status": "PASS",
+      "explanation": "Mở form đăng ký doanh nghiệp; chỉ có tên/mã và một sản phẩm M01–M10.",
+      "expected": [
+        "Tên doanh nghiệp",
+        "Mã doanh nghiệp",
+        "Smart HelpDesk",
+        "M01–M10",
+        "Gửi đăng ký"
+      ],
+      "actual": {
+        "snapshot": "ui-04-registration-form.txt",
+        "screenshot": "ui-04-registration-form.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-05-registration-intent",
+      "status": "PASS",
+      "explanation": "Điền tên/mã doanh nghiệp tổng hợp, không có giá hoặc lựa chọn tier.",
+      "expected": [
+        "Hung Phat Maintenance Synthetic",
+        "hung-phat-ui-9e507f",
+        "M01–M10"
+      ],
+      "actual": {
+        "snapshot": "ui-05-registration-intent.txt",
+        "screenshot": "ui-05-registration-intent.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-06-request-accepted",
+      "status": "PASS",
+      "explanation": "Backend xác nhận yêu cầu ở trạng thái chờ; Owner chưa có quyền kích hoạt hoặc đường dẫn ERP.",
+      "expected": [
+        "Hung Phat Maintenance Synthetic",
+        "Chờ xác nhận",
+        "Đang chờ quản trị nền tảng xác nhận đăng ký."
+      ],
+      "actual": {
+        "snapshot": "ui-06-request-accepted.txt",
+        "screenshot": "ui-06-request-accepted.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-07-admin-separate-login",
+      "status": "PASS",
+      "explanation": "Mở phiên trình duyệt riêng trong chính Edge cho Platform Admin, đồng thời giữ phiên Owner.",
+      "expected": [
+        "Smart HelpDesk",
+        "Đăng nhập"
+      ],
+      "actual": {
+        "snapshot": "ui-07-admin-separate-login.txt",
+        "screenshot": "ui-07-admin-separate-login.png",
+        "page_id": 2
+      }
+    },
+    {
+      "test_id": "ui-08-admin-session",
+      "status": "PASS",
+      "explanation": "Platform Admin đăng nhập trong phiên riêng, có màn hình quản trị; Owner vẫn đăng nhập trên tab 1.",
+      "expected": [
+        "Quản lý doanh nghiệp",
+        "Platform Admin",
+        "Hung Phat Maintenance Synthetic"
+      ],
+      "actual": {
+        "snapshot": "ui-08-admin-session.txt",
+        "screenshot": "ui-08-admin-session.png",
+        "page_id": 2
+      }
+    },
+    {
+      "test_id": "ui-09-admin-review",
+      "status": "PASS",
+      "explanation": "Platform Admin xem doanh nghiệp do Owner đăng ký và được backend cấp action xác nhận khởi tạo.",
+      "expected": [
+        "Hung Phat Maintenance Synthetic",
+        "Xác nhận & khởi tạo",
+        "Platform Admin"
+      ],
+      "actual": {
+        "snapshot": "ui-09-admin-review.txt",
+        "screenshot": "ui-09-admin-review.png",
+        "page_id": 2
+      }
+    },
+    {
+      "test_id": "ui-10-admin-deep-refresh",
+      "status": "PASS",
+      "explanation": "Refresh trực tiếp đường dẫn chi tiết sau build mới; session và SPA fallback hoạt động.",
+      "expected": [
+        "Hung Phat Maintenance Synthetic",
+        "Platform Admin",
+        "Xác nhận & khởi tạo"
+      ],
+      "actual": {
+        "snapshot": "ui-10-admin-deep-refresh.txt",
+        "screenshot": "ui-10-admin-deep-refresh.png",
+        "page_id": 2
+      }
+    },
+    {
+      "test_id": "ui-11-admin-confirmation-form",
+      "status": "PASS",
+      "explanation": "Admin phải nhập lý do trước khi xác nhận provisioning; action chưa chạy khi mới mở form.",
+      "expected": [
+        "Lý do xác nhận",
+        "Xác nhận thao tác"
+      ],
+      "actual": {
+        "snapshot": "ui-11-admin-confirmation-form.txt",
+        "screenshot": "ui-11-admin-confirmation-form.png",
+        "page_id": 2
+      }
+    },
+    {
+      "test_id": "ui-12-admin-reason",
+      "status": "PASS",
+      "explanation": "Ghi lý do xác nhận có audit trước khi gửi yêu cầu khởi tạo.",
+      "expected": [
+        "Xác nhận onboarding tổng hợp trong kiểm thử P2",
+        "Xác nhận thao tác"
+      ],
+      "actual": {
+        "snapshot": "ui-12-admin-reason.txt",
+        "screenshot": "ui-12-admin-reason.png",
+        "page_id": 2
+      }
+    },
+    {
+      "test_id": "ui-13-provisioning-accepted",
+      "status": "FAIL",
+      "explanation": "API xác nhận tiếp nhận; Console báo đang xử lý và tự poll thay vì báo đã Active.",
+      "expected": [
+        "Backend đã tiếp nhận thao tác.",
+        "Quá trình khởi tạo",
+        "Đang khởi tạo"
+      ],
+      "actual": {
+        "snapshot": "ui-13-provisioning-accepted.txt",
+        "screenshot": "ui-13-provisioning-accepted.png",
+        "page_id": 2
+      }
+    },
+    {
+      "test_id": "ui-14-owner-ready-pending",
+      "status": "PASS",
+      "explanation": "Owner quan sát cập nhật tự động: provisioning hoàn tất, vẫn Pending và chưa có link ERP.",
+      "expected": [
+        "Hung Phat Maintenance Synthetic",
+        "Chờ kích hoạt",
+        "Chờ xác nhận",
+        "Đã cài đặt ứng dụng",
+        "Đã cấu hình doanh nghiệp",
+        "Đã kiểm tra điều kiện"
+      ],
+      "actual": {
+        "snapshot": "ui-14-owner-ready-pending.txt",
+        "screenshot": "ui-14-owner-ready-pending.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-15-admin-ready-pending",
+      "status": "PASS",
+      "explanation": "Admin thấy site Ready và action kích hoạt riêng sau provisioning; không tự cấp quyền sử dụng.",
+      "expected": [
+        "Chờ kích hoạt",
+        "Xác nhận kích hoạt",
+        "Hoàn tất"
+      ],
+      "actual": {
+        "snapshot": "ui-15-admin-ready-pending.txt",
+        "screenshot": "ui-15-admin-ready-pending.png",
+        "page_id": 2
+      }
+    },
+    {
+      "test_id": "ui-16-license-review",
+      "status": "PASS",
+      "explanation": "Mở xác nhận kích hoạt riêng; thời hạn/tham chiếu là tùy chọn chưa có mặc định thương mại.",
+      "expected": [
+        "Lý do xác nhận",
+        "Thời hạn được xác nhận (nếu có)",
+        "Tham chiếu xác nhận (nếu có)"
+      ],
+      "actual": {
+        "snapshot": "ui-16-license-review.txt",
+        "screenshot": "ui-16-license-review.png",
+        "page_id": 2
+      }
+    },
+    {
+      "test_id": "ui-17-license-intent",
+      "status": "PASS",
+      "explanation": "Ghi xác nhận phi thương mại cho ca tổng hợp; không tạo price, trial hoặc payment giả.",
+      "expected": [
+        "Kích hoạt phục vụ nghiệm thu synthetic P2",
+        "Chưa ấn định thời hạn"
+      ],
+      "actual": {
+        "snapshot": "ui-17-license-intent.txt",
+        "screenshot": "ui-17-license-intent.png",
+        "page_id": 2
+      }
+    },
+    {
+      "test_id": "ui-18-admin-active",
+      "status": "PASS",
+      "explanation": "Chỉ khi operation activation được backend hoàn tất mới hiện link ERP và trạng thái Active.",
+      "expected": [
+        "Đang hoạt động",
+        "Mở không gian làm việc",
+        "Tạm ngưng"
+      ],
+      "actual": {
+        "snapshot": "ui-18-admin-active.txt",
+        "screenshot": "ui-18-admin-active.png",
+        "page_id": 2
+      }
+    },
+    {
+      "test_id": "ui-19-owner-active",
+      "status": "PASS",
+      "explanation": "Owner ở phiên độc lập tự thấy activation và link ERP, không có controls quản trị platform.",
+      "expected": [
+        "Đang hoạt động",
+        "Mở không gian làm việc",
+        "Theo dõi yêu cầu"
+      ],
+      "actual": {
+        "snapshot": "ui-19-owner-active.txt",
+        "screenshot": "ui-19-owner-active.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-20-tenant-native-login",
+      "status": "PASS",
+      "explanation": "Tenant Owner mở workspace đã Active; ERP yêu cầu đăng nhập riêng.",
+      "expected": [
+        "Login",
+        "Email",
+        "Password"
+      ],
+      "actual": {
+        "snapshot": "ui-20-tenant-native-login.txt",
+        "screenshot": "ui-20-tenant-native-login.png",
+        "page_id": 3
+      }
+    },
+    {
+      "test_id": "ui-21-tenant-native-desk",
+      "status": "FAIL",
+      "explanation": "Tenant Admin đăng nhập bằng credential riêng của site mới và mở ERPNext Desk.",
+      "expected": [
+        "Hung Phat",
+        "desk"
+      ],
+      "actual": {
+        "snapshot": "ui-21-tenant-native-desk.txt",
+        "screenshot": "ui-21-tenant-native-desk.png",
+        "page_id": 3
+      }
+    },
+    {
+      "test_id": "ui-22-native-desk-ready",
+      "status": "PASS",
+      "explanation": "Sau native setup completion, Tenant Admin thấy Desktop, Smart Helpdesk và các workspace ERP.",
+      "expected": [
+        "Desktop",
+        "Smart Helpdesk",
+        "Organization",
+        "Stock"
+      ],
+      "actual": {
+        "snapshot": "ui-22-native-desk-ready.txt",
+        "screenshot": "ui-22-native-desk-ready.png",
+        "page_id": 3
+      }
+    },
+    {
+      "test_id": "ui-23-native-company-isolation",
+      "status": "PASS",
+      "explanation": "Danh sách Company trong tenant mới chỉ có doanh nghiệp đã đăng ký.",
+      "expected": [
+        "Hung Phat Maintenance Synthetic",
+        "Company"
+      ],
+      "actual": {
+        "snapshot": "ui-23-native-company-isolation.txt",
+        "screenshot": "ui-23-native-company-isolation.png",
+        "page_id": 3
+      }
+    },
+    {
+      "test_id": "ui-24-suspend-review",
+      "status": "PASS",
+      "explanation": "Platform Admin mở xác nhận tạm ngưng và cần ghi lý do.",
+      "expected": [
+        "Lý do",
+        "Xác nhận"
+      ],
+      "actual": {
+        "snapshot": "ui-24-suspend-review.txt",
+        "screenshot": "ui-24-suspend-review.png",
+        "page_id": 2
+      }
+    },
+    {
+      "test_id": "ui-25-suspend-intent",
+      "status": "PASS",
+      "explanation": "Admin ghi lý do tạm ngưng trước khi gửi.",
+      "expected": [
+        "Tạm ngưng synthetic P2"
+      ],
+      "actual": {
+        "snapshot": "ui-25-suspend-intent.txt",
+        "screenshot": "ui-25-suspend-intent.png",
+        "page_id": 2
+      }
+    },
+    {
+      "test_id": "ui-26-admin-suspended",
+      "status": "PASS",
+      "explanation": "Tạm ngưng đã hoàn tất; backend cho phép Tiếp tục cung cấp.",
+      "expected": [
+        "Tạm ngưng",
+        "Tiếp tục cung cấp"
+      ],
+      "actual": {
+        "snapshot": "ui-26-admin-suspended.txt",
+        "screenshot": "ui-26-admin-suspended.png",
+        "page_id": 2
+      }
+    },
+    {
+      "test_id": "ui-27-owner-suspended",
+      "status": "PASS",
+      "explanation": "Owner thấy tạm ngưng; workspace URL được rút.",
+      "expected": [
+        "Tạm ngưng",
+        "Hung Phat"
+      ],
+      "actual": {
+        "snapshot": "ui-27-owner-suspended.txt",
+        "screenshot": "ui-27-owner-suspended.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-28-erp-denied-when-suspended",
+      "status": "PASS",
+      "explanation": "Phiên ERP cũ bị chặn sau suspend.",
+      "expected": [
+        "403"
+      ],
+      "actual": {
+        "snapshot": "ui-28-erp-denied-when-suspended.txt",
+        "screenshot": "ui-28-erp-denied-when-suspended.png",
+        "page_id": 3
+      }
+    },
+    {
+      "test_id": "ui-29-resume-review",
+      "status": "PASS",
+      "explanation": "Admin mở form tiếp tục cung cấp sau kiểm tra.",
+      "expected": [
+        "Lý do xác nhận",
+        "Tiếp tục cung cấp"
+      ],
+      "actual": {
+        "snapshot": "ui-29-resume-review.txt",
+        "screenshot": "ui-29-resume-review.png",
+        "page_id": 2
+      }
+    },
+    {
+      "test_id": "ui-30-resume-intent",
+      "status": "PASS",
+      "explanation": "Admin ghi lý do phục hồi trước khi gửi, không xác lập giá hoặc kỳ hạn.",
+      "expected": [
+        "Tiếp tục phục vụ sau kiểm thử"
+      ],
+      "actual": {
+        "snapshot": "ui-30-resume-intent.txt",
+        "screenshot": "ui-30-resume-intent.png",
+        "page_id": 2
+      }
+    },
+    {
+      "test_id": "ui-31-admin-resumed",
+      "status": "PASS",
+      "explanation": "Backend đã xác nhận resume và workspace URL được cấp lại.",
+      "expected": [
+        "Mở không gian làm việc",
+        "Tạm ngưng"
+      ],
+      "actual": {
+        "snapshot": "ui-31-admin-resumed.txt",
+        "screenshot": "ui-31-admin-resumed.png",
+        "page_id": 2
+      }
+    },
+    {
+      "test_id": "ui-32-owner-resumed",
+      "status": "PASS",
+      "explanation": "Owner nhận trạng thái Active tự động và URL đúng tenant.",
+      "expected": [
+        "Mở không gian làm việc",
+        "Đang hoạt động"
+      ],
+      "actual": {
+        "snapshot": "ui-32-owner-resumed.txt",
+        "screenshot": "ui-32-owner-resumed.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-33-erp-session-revoked",
+      "status": "PASS",
+      "explanation": "Sau resume, phiên ERP trước suspend phải đăng nhập lại.",
+      "expected": [
+        "Sign In",
+        "Email"
+      ],
+      "actual": {
+        "snapshot": "ui-33-erp-session-revoked.txt",
+        "screenshot": "ui-33-erp-session-revoked.png",
+        "page_id": 3
+      }
+    },
+    {
+      "test_id": "ui-34-owner-mobile-dark",
+      "status": "PASS",
+      "explanation": "Owner đọc trạng thái và mở workspace trên màn hình 390px.",
+      "expected": [
+        "Hung Phat",
+        "Mở không gian làm việc"
+      ],
+      "actual": {
+        "snapshot": "ui-34-owner-mobile-dark.txt",
+        "screenshot": "ui-34-owner-mobile-dark.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-35-mobile-navigation",
+      "status": "PASS",
+      "explanation": "Drawer mobile mở và điều hướng Owner trong đúng role.",
+      "expected": [
+        "Điều hướng nền tảng",
+        "Đăng ký doanh nghiệp"
+      ],
+      "actual": {
+        "snapshot": "ui-35-mobile-navigation.txt",
+        "screenshot": "ui-35-mobile-navigation.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-36-keyboard-escape",
+      "status": "FAIL",
+      "explanation": "Escape đóng drawer và trả focus về nút điều hướng.",
+      "expected": [
+        "button \"Ẩn hoặc mở điều hướng\" focusable focused"
+      ],
+      "actual": {
+        "snapshot": "ui-36-keyboard-escape.txt",
+        "screenshot": "ui-36-keyboard-escape.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-37-mobile-light",
+      "status": "PASS",
+      "explanation": "Chuyển theme sáng giữ nguyên dữ liệu thực.",
+      "expected": [
+        "Chuyển sang giao diện tối",
+        "Hung Phat"
+      ],
+      "actual": {
+        "snapshot": "ui-37-mobile-light.txt",
+        "screenshot": "ui-37-mobile-light.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-38-emulated-390-light",
+      "status": "FAIL",
+      "explanation": "Emulation viewport thật 390px, sau khi phát hiện cửa sổ Edge có minimum width 494px.",
+      "expected": [
+        "Hung Phat",
+        "Mở không gian làm việc"
+      ],
+      "actual": {
+        "snapshot": "ui-38-emulated-390-light.txt",
+        "screenshot": "ui-38-emulated-390-light.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-39-real-network-loading",
+      "status": "PASS",
+      "explanation": "Chuyển tới danh sách với mạng Slow 3G để quan sát loading thật, không dùng mock.",
+      "expected": [
+        "Đang tải"
+      ],
+      "actual": {
+        "snapshot": "ui-39-real-network-loading.txt",
+        "screenshot": "ui-39-real-network-loading.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-40-owner-mobile-list",
+      "status": "PASS",
+      "explanation": "Sau response thật, Owner thấy danh sách theo membership.",
+      "expected": [
+        "Doanh nghiệp của tôi",
+        "Hung Phat"
+      ],
+      "actual": {
+        "snapshot": "ui-40-owner-mobile-list.txt",
+        "screenshot": "ui-40-owner-mobile-list.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-41-network-error",
+      "status": "PASS",
+      "explanation": "Mất mạng thật trên tab: hiển thị lỗi, không báo thao tác thành công.",
+      "expected": [
+        "Chưa xác nhận được kết quả"
+      ],
+      "actual": {
+        "snapshot": "ui-41-network-error.txt",
+        "screenshot": "ui-41-network-error.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-42-network-recovered",
+      "status": "PASS",
+      "explanation": "Mạng phục hồi, danh sách được tải lại từ backend.",
+      "expected": [
+        "Hung Phat Maintenance Synthetic"
+      ],
+      "actual": {
+        "snapshot": "ui-42-network-recovered.txt",
+        "screenshot": "ui-42-network-recovered.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-43-owner-logout",
+      "status": "PASS",
+      "explanation": "CP logout quay về login, không còn dữ liệu tenant.",
+      "expected": [
+        "Đăng nhập"
+      ],
+      "absent": [
+        "Hung Phat Maintenance Synthetic"
+      ],
+      "actual": {
+        "snapshot": "ui-43-owner-logout.txt",
+        "screenshot": "ui-43-owner-logout.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-44-back-after-logout",
+      "status": "PASS",
+      "explanation": "Back không mở lại dữ liệu trước logout.",
+      "expected": [
+        "Đăng nhập"
+      ],
+      "absent": [
+        "Hung Phat Maintenance Synthetic"
+      ],
+      "actual": {
+        "snapshot": "ui-44-back-after-logout.txt",
+        "screenshot": "ui-44-back-after-logout.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-45-empty-owner",
+      "status": "PASS",
+      "explanation": "Owner chưa có membership nhìn thấy empty state thật và CTA đăng ký.",
+      "expected": [
+        "Chưa có doanh nghiệp"
+      ],
+      "absent": [
+        "Hung Phat Maintenance Synthetic"
+      ],
+      "actual": {
+        "snapshot": "ui-45-empty-owner.txt",
+        "screenshot": "ui-45-empty-owner.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-46-owner-scope-denial",
+      "status": "PASS",
+      "explanation": "Owner không có membership không đọc được tenant bằng URL sâu.",
+      "expected": [
+        "Không tìm thấy doanh nghiệp trong phạm vi của bạn."
+      ],
+      "absent": [
+        "Hung Phat Maintenance Synthetic",
+        "Mở không gian làm việc"
+      ],
+      "actual": {
+        "snapshot": "ui-46-owner-scope-denial.txt",
+        "screenshot": "ui-46-owner-scope-denial.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-47-empty-owner-logout",
+      "status": "PASS",
+      "explanation": "Kết thúc account empty trước khi kiểm tài khoản không có quyền Console.",
+      "expected": [
+        "Đăng nhập"
+      ],
+      "absent": [],
+      "actual": {
+        "snapshot": "ui-47-empty-owner-logout.txt",
+        "screenshot": "ui-47-empty-owner-logout.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-48-worker-console-denied",
+      "status": "PASS",
+      "explanation": "Service worker account không có Admin/Owner capability bị chặn cả UI.",
+      "expected": [
+        "Tài khoản chưa được cấp quyền truy cập Console."
+      ],
+      "absent": [
+        "Hung Phat Maintenance Synthetic",
+        "Tenant Owner"
+      ],
+      "actual": {
+        "snapshot": "ui-48-worker-console-denied.txt",
+        "screenshot": "ui-48-worker-console-denied.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-49-worker-logout",
+      "status": "PASS",
+      "explanation": "Tài khoản bị chặn vẫn có thể đăng xuất an toàn.",
+      "expected": [
+        "Đăng nhập"
+      ],
+      "absent": [],
+      "actual": {
+        "snapshot": "ui-49-worker-logout.txt",
+        "screenshot": "ui-49-worker-logout.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-50-owner-restored-desktop",
+      "status": "PASS",
+      "explanation": "Trở lại Owner thật ở desktop sau các ca negative; dữ liệu tải từ backend.",
+      "expected": [
+        "Doanh nghiệp của tôi",
+        "Hung Phat Maintenance Synthetic"
+      ],
+      "absent": [],
+      "actual": {
+        "snapshot": "ui-50-owner-restored-desktop.txt",
+        "screenshot": "ui-50-owner-restored-desktop.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-51-native-relogin-after-resume",
+      "status": "PASS",
+      "explanation": "Tenant Admin đăng nhập lại sau revoke và thấy Company đúng site.",
+      "expected": [
+        "Hung Phat Maintenance Synthetic",
+        "Company"
+      ],
+      "absent": [],
+      "actual": {
+        "snapshot": "ui-51-native-relogin-after-resume.txt",
+        "screenshot": "ui-51-native-relogin-after-resume.png",
+        "page_id": 3
+      }
+    }
+  ],
+  "limitations": [
+    "Each row proves the captured UI step; overall P2 gates are maintained in the acceptance matrix."
+  ],
+  "finished_at": "2026-12-09T15:07:35.953038+00:00",
+  "overall_status": "FAIL"
+}

@@ -1,0 +1,159 @@
+{
+  "run_id": "2026-12-09-p2-api-002",
+  "started_at": "2026-12-09T12:23:24.298214+00:00",
+  "finished_at": "2026-12-09T12:24:04.893220+00:00",
+  "task_ids": [
+    "P2"
+  ],
+  "layer": "http/native/provisioning",
+  "environment": {
+    "control_site": "platform.p2-dec09a.localhost",
+    "runtime": "\\\\wsl.localhost\\Ubuntu\\home\\viettrung1404\\.local\\share\\shd-platform\\dec09a"
+  },
+  "commands": [
+    {
+      "command": "platform_checks.py",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P2-auth-guest",
+      "status": "PASS",
+      "expected": "Guest cannot read tenant registry",
+      "actual": 403
+    },
+    {
+      "test_id": "P2-register",
+      "status": "PASS",
+      "expected": "Real registration creates a pending tenant",
+      "actual": {
+        "http": 201,
+        "response": {
+          "tenant_id": "b7ed020b-ff03-4ebf-ac02-603bd20b8c17",
+          "tenant": {
+            "tenant_id": "b7ed020b-ff03-4ebf-ac02-603bd20b8c17",
+            "slug": "minh-an-2b794ec",
+            "display_name": "Minh An Maintenance Synthetic",
+            "owner": "owner@p2.example.invalid",
+            "lifecycle": "Requested",
+            "provisioning_state": "Pending",
+            "license_state": "Pending",
+            "valid_until": null,
+            "version": 1,
+            "generation": 1,
+            "product": "Smart HelpDesk",
+            "modules": [
+              "M01",
+              "M02",
+              "M03",
+              "M04",
+              "M05",
+              "M06",
+              "M07",
+              "M08",
+              "M09",
+              "M10"
+            ],
+            "actions": [],
+            "operation_id": null,
+            "site_url": null
+          }
+        }
+      }
+    },
+    {
+      "test_id": "P2-duplicate",
+      "status": "PASS",
+      "expected": "Same key/body returns the same tenant",
+      "actual": 201
+    },
+    {
+      "test_id": "P2-key-conflict",
+      "status": "PASS",
+      "expected": "Changed body is rejected",
+      "actual": {
+        "http": 409,
+        "error": {
+          "code": "IDEMPOTENCY_CONFLICT",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-owner-scope",
+      "status": "PASS",
+      "expected": "Other owner cannot read this tenant",
+      "actual": 404
+    },
+    {
+      "test_id": "P2-owner-admin-deny",
+      "status": "PASS",
+      "expected": "Owner cannot confirm provisioning",
+      "actual": 403
+    },
+    {
+      "test_id": "P2-admin-confirm",
+      "status": "PASS",
+      "expected": "Admin confirmation queues a durable job",
+      "actual": {
+        "tenant_id": "b7ed020b-ff03-4ebf-ac02-603bd20b8c17",
+        "operation_id": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+        "tenant": {
+          "tenant_id": "b7ed020b-ff03-4ebf-ac02-603bd20b8c17",
+          "slug": "minh-an-2b794ec",
+          "display_name": "Minh An Maintenance Synthetic",
+          "owner": "owner@p2.example.invalid",
+          "lifecycle": "Verified",
+          "provisioning_state": "Queued",
+          "license_state": "Pending",
+          "valid_until": null,
+          "version": 2,
+          "generation": 1,
+          "product": "Smart HelpDesk",
+          "modules": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07",
+            "M08",
+            "M09",
+            "M10"
+          ],
+          "actions": [],
+          "operation_id": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+          "site_url": null
+        }
+      }
+    },
+    {
+      "test_id": "P2-provision",
+      "status": "FAIL",
+      "expected": "New site installs and passes postconditions",
+      "actual": {
+        "operation_id": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+        "tenant_id": "b7ed020b-ff03-4ebf-ac02-603bd20b8c17",
+        "kind": "provision",
+        "status": "Failed",
+        "step": "allocate",
+        "attempts": 5,
+        "error_code": "EXECUTOR_FAILED",
+        "next_retry_at": null,
+        "completed_steps": []
+      }
+    },
+    {
+      "test_id": "runner",
+      "status": "FAIL",
+      "expected": "All steps execute",
+      "actual": "AssertionError"
+    }
+  ],
+  "limitations": [
+    "Synthetic API smoke; does not establish browser, failure recovery or privilege acceptance."
+  ],
+  "overall_status": "FAIL"
+}

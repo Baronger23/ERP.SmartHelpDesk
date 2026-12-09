@@ -31,16 +31,28 @@ def command(args, cwd, log):
     return proc.stdout
 
 
-def setup(run_id):
+def ports(root):
+    path = root / "owner.json"
+    return json.loads(path.read_text()).get("ports", {"tls": 8443, "cache": 11411, "queue": 11412, "regression": 8151})
+
+
+def setup(run_id, port_offset=0):
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,23}", run_id):
         raise ValueError("Invalid run ID")
     import smart_helpdesk
     if Path(smart_helpdesk.__file__).resolve().parent.parent != REPO / "apps/smart_helpdesk":
         raise RuntimeError("Bench environment imports another app checkout")
+    if not 0 <= port_offset <= 1000:
+        raise ValueError("Invalid port offset")
     root = RUN_ROOT / run_id
+    selected_ports = {"tls": 8443 + port_offset, "cache": 11411 + port_offset,
+                      "queue": 11412 + port_offset, "regression": 8151 + port_offset}
     if root.exists():
         owned(run_id)
-    for port in (() if root.exists() else (8443, 11411, 11412)):
+        if port_offset and ports(root) != selected_ports:
+            raise ValueError("Existing pool ports differ")
+        selected_ports = ports(root)
+    for port in (() if root.exists() else selected_ports.values()):
         with socket.socket() as s:
             if s.connect_ex(("127.0.0.1", port)) == 0:
                 raise RuntimeError(f"Port {port} occupied")
@@ -57,8 +69,8 @@ def setup(run_id):
     if not (root / "sites/assets").exists():
         shutil.copytree(SOURCE / "sites/assets", root / "sites/assets", symlinks=True)
     config = {"bench_id": "shd-p1-" + run_id,
-              "redis_cache": "redis://127.0.0.1:11411", "redis_queue": "redis://127.0.0.1:11412",
-              "redis_socketio": "redis://127.0.0.1:11412", "socketio_uds": str(root / "realtime.sock"),
+              "redis_cache": f"redis://127.0.0.1:{selected_ports['cache']}", "redis_queue": f"redis://127.0.0.1:{selected_ports['queue']}",
+              "redis_socketio": f"redis://127.0.0.1:{selected_ports['queue']}", "socketio_uds": str(root / "realtime.sock"),
               "dns_multitenant": True, "developer_mode": 0}
     write(root / "sites/common_site_config.json", config)
     password = secrets.token_urlsafe(24)
@@ -66,7 +78,7 @@ def setup(run_id):
     meta = {"run_id": run_id, "root": str(root), "owner_uid": os.getuid(),
             "base_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
             "sites": [f"shd-test.p1-{run_id}-ais.localhost", f"shd-test.p1-{run_id}-bms.localhost"],
-            "password": password, "ingress_secret": ingress_secret}
+            "password": password, "ingress_secret": ingress_secret, "ports": selected_ports}
     if (root / "owner.json").exists():
         meta = json.loads((root / "owner.json").read_text())
         password, ingress_secret = meta["password"], meta["ingress_secret"]
@@ -92,7 +104,7 @@ def setup(run_id):
             continue
         env = {**os.environ, "PYTHONPATH": str(Path(__file__).parent)}
         code = ("import frappe,json,saas_runtime;frappe.init(site=" + repr(site) +
-                ");frappe.connect();r=saas_runtime.seed(" + repr(label) + "," + repr(password) +
+                ");frappe.connect();r=saas_runtime.seed(" + repr(label) + "," + repr(password) + "," + repr(selected_ports["tls"]) +
                 ");print(json.dumps(r,default=str));frappe.destroy()")
         proc = subprocess.run([root / "env/bin/python", "-c", code], cwd=root / "sites",
                               env=env, capture_output=True, text=True)
@@ -112,6 +124,12 @@ def setup(run_id):
 
 def spawn(root, name, args, cwd=None, env=None):
     pid_file = root / (name + ".pid")
+    if pid_file.exists() and not pid_file.read_text().strip() and name == "nginx":
+        # nginx -t creates an empty PID file on a fresh configuration.
+        with socket.socket() as probe:
+            if probe.connect_ex(("127.0.0.1", ports(root)["tls"])) == 0:
+                raise RuntimeError("Unregistered live ingress listener")
+        pid_file.unlink()
     if pid_file.exists():
         try:
             pid = int(pid_file.read_text())
@@ -139,7 +157,8 @@ def spawn(root, name, args, cwd=None, env=None):
 
 
 def start_redis(root):
-    for name, port in (("cache", 11411), ("queue", 11412)):
+    selected = ports(root)
+    for name, port in (("cache", selected["cache"]), ("queue", selected["queue"])):
         spawn(root, name, ["redis-server", "--bind", "127.0.0.1", "--port", port,
                            "--dir", root, "--dbfilename", name + ".rdb", "--appendonly", "no"])
     time.sleep(1)
@@ -159,12 +178,13 @@ def create_ingress(root, meta):
     command(["openssl", "x509", "-req", "-in", cert / "site.csr", "-CA", cert / "ca.crt",
              "-CAkey", cert / "ca.key", "-CAcreateserial", "-days", "30", "-extfile", cert / "ext.cnf",
              "-out", cert / "site.crt"], root, root / "logs/cert.txt")
-    template = (REPO / "infra/ingress/p1-nginx.conf.template").read_text()
+    tls_port = ports(root)["tls"]
+    template = (REPO / "infra/ingress/p1-nginx.conf.template").read_text().replace(":8443", f":{tls_port}")
     servers = []
     for site in meta["sites"]:
         servers.append(template.replace("@ROOT@", str(root)).replace("@SITE@", site)
                        .replace("@TOKEN@", meta["ingress_secret"]).replace("@ASSETS@", str(root / "sites/assets")))
-    origin_entries = "\n".join(f'"{s}|" 0; "{s}|https://{s}:8443" 0;' for s in meta["sites"])
+    origin_entries = "\n".join(f'"{s}|" 0; "{s}|https://{s}:{tls_port}" 0;' for s in meta["sites"])
     conf = f"""pid {root}/nginx.pid;
 error_log {root}/logs/nginx-error.txt;
 events {{ worker_connections 256; }}
@@ -174,7 +194,7 @@ include /etc/nginx/mime.types;
 access_log off;
 map $http_upgrade $connection_upgrade {{ default upgrade; '' close; }}
 map "$host|$http_origin" $shd_bad_socket_origin {{ default 1; {origin_entries} }}
-server {{ listen 127.0.0.1:8443 ssl default_server; server_name _;
+server {{ listen 127.0.0.1:{tls_port} ssl default_server; server_name _;
 ssl_certificate {cert}/site.crt; ssl_certificate_key {cert}/site.key; return 421; }}
 """ + "\n".join(servers) + "\n}\n"
     (root / "nginx.conf").write_text(conf)
@@ -225,9 +245,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("action", choices=("setup", "start", "stop"))
     parser.add_argument("--run-id", required=True)
+    parser.add_argument("--port-offset", type=int, default=0)
     args = parser.parse_args()
     if args.action == "setup":
-        setup(args.run_id)
+        setup(args.run_id, args.port_offset)
     else:
         root = owned(args.run_id)
         (start if args.action == "start" else stop)(root)

@@ -1,0 +1,90 @@
+{
+  "doctype": "DocType",
+  "name": "Platform Site Binding",
+  "module": "SHD Platform",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "track_changes": 0,
+  "allow_rename": 0,
+  "field_order": [
+    "tenant",
+    "pool",
+    "generation",
+    "site_key",
+    "resource_ref",
+    "db_identity",
+    "release_digest",
+    "status"
+  ],
+  "fields": [
+    {
+      "fieldname": "tenant",
+      "label": "Tenant",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "in_list_view": 1,
+      "read_only": 1,
+      "options": "Platform Tenant"
+    },
+    {
+      "fieldname": "pool",
+      "label": "Pool",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "generation",
+      "label": "Generation",
+      "fieldtype": "Int",
+      "reqd": 1
+    },
+    {
+      "fieldname": "site_key",
+      "label": "Site Key",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "resource_ref",
+      "label": "Resource Ref",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "db_identity",
+      "label": "Db Identity",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "release_digest",
+      "label": "Release Digest",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "reqd": 1,
+      "options": "Allocated\nReady\nPublished\nRetired"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "SHD Platform Admin",
+      "read": 1,
+      "report": 0,
+      "export": 0,
+      "print": 0
+    },
+    {
+      "role": "SHD Tenant Owner",
+      "read": 1,
+      "report": 0,
+      "export": 0,
+      "print": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

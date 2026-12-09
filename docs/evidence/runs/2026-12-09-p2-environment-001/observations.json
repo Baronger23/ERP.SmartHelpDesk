@@ -1,0 +1,22 @@
+{
+  "run_id": "2026-12-09-p2-environment-001",
+  "layer": "environment",
+  "observations": [
+    {
+      "wsl_uptime_before_seconds": 17472.63,
+      "wsl_uptime_later_seconds": 1667.31,
+      "old_p1_demo_pids_alive": false,
+      "agent_restart_command_issued": false
+    },
+    {
+      "redis_worker_key": "rq:worker:shd-p1-owned-worker",
+      "ttl": -1,
+      "fields_present": [
+        "last_heartbeat"
+      ],
+      "pid_present": false,
+      "effect": "RQ register_birth rejects the old fixed name"
+    }
+  ],
+  "remediation": "Use a unique process worker name, persist its descriptor for heartbeat probes, and restart only owned P1 pools. Do not delete queue jobs or unrelated Redis keys."
+}

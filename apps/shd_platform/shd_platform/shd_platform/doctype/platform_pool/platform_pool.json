@@ -1,0 +1,60 @@
+{
+  "doctype": "DocType",
+  "name": "Platform Pool",
+  "module": "SHD Platform",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "track_changes": 0,
+  "allow_rename": 0,
+  "field_order": [
+    "region",
+    "capacity",
+    "status",
+    "release_digest"
+  ],
+  "fields": [
+    {
+      "fieldname": "region",
+      "label": "Region",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "capacity",
+      "label": "Capacity",
+      "fieldtype": "Int",
+      "reqd": 1,
+      "default": 20
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "reqd": 1,
+      "options": "Enabled\nQuarantined"
+    },
+    {
+      "fieldname": "release_digest",
+      "label": "Release Digest",
+      "fieldtype": "Data"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "SHD Platform Admin",
+      "read": 1,
+      "report": 0,
+      "export": 0,
+      "print": 0
+    },
+    {
+      "role": "SHD Tenant Owner",
+      "read": 1,
+      "report": 0,
+      "export": 0,
+      "print": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

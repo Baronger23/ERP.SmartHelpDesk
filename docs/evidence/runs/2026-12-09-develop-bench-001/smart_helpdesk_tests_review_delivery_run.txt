@@ -1,0 +1,51 @@
+{"scope": "review_delivery", "tests": 5, "success": false, "failures": 1, "errors": 0, "contract_examples": {}}
+Traceback (most recent call last):
+  File "/home/viettrung1404/frappe-bench/apps/frappe/frappe/commands/utils.py", line 297, in execute
+    ret = frappe.get_attr(method)(*fn_args, **fn_kwargs)
+  File "/mnt/d/VS_Code/problems.Python/CSHTTT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/review_delivery.py", line 191, in run
+    raise RuntimeError("Review delivery tests failed")
+RuntimeError: Review delivery tests failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/viettrung1404/frappe-bench/apps/frappe/frappe/utils/bench_helper.py", line 48, in invoke
+    return super().invoke(ctx)
+           ~~~~~~~~~~~~~~^^^^^
+  File "/home/viettrung1404/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 1970, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/viettrung1404/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 1353, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/viettrung1404/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 907, in invoke
+    return callback(*args, **kwargs)
+  File "/home/viettrung1404/frappe-bench/env/lib/python3.14/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/home/viettrung1404/frappe-bench/apps/frappe/frappe/commands/__init__.py", line 28, in _func
+    ret = f(ctx.obj, *args, **kwargs)
+  File "/home/viettrung1404/frappe-bench/apps/frappe/frappe/commands/utils.py", line 301, in execute
+    ret = eval(code, globals(), locals())  # nosemgrep
+  File "<bench execute>", line 1, in <module>
+NameError: name 'smart_helpdesk' is not defined
+
+name 'smart_helpdesk' is not defined
+test_gold_corpus_filters_revocation_and_truncation (smart_helpdesk.tests.review_delivery.ReviewDelivery.test_gold_corpus_filters_revocation_and_truncation) ... FAIL
+test_keeper_prepares_native_count_without_manager_role_and_different_manager_submits (smart_helpdesk.tests.review_delivery.ReviewDelivery.test_keeper_prepares_native_count_without_manager_role_and_different_manager_submits) ... ok
+test_lesson_rechecks_source_permission_and_author_cannot_publish (smart_helpdesk.tests.review_delivery.ReviewDelivery.test_lesson_rechecks_source_permission_and_author_cannot_publish) ... ok
+test_lesson_requires_accepted_matching_source_and_revocation_is_immediate (smart_helpdesk.tests.review_delivery.ReviewDelivery.test_lesson_requires_accepted_matching_source_and_revocation_is_immediate) ... ok
+test_stock_count_freezes_material_until_review_and_supports_recount (smart_helpdesk.tests.review_delivery.ReviewDelivery.test_stock_count_freezes_material_until_review_and_supports_recount) ... ok
+
+======================================================================
+FAIL: test_gold_corpus_filters_revocation_and_truncation (smart_helpdesk.tests.review_delivery.ReviewDelivery.test_gold_corpus_filters_revocation_and_truncation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/d/VS_Code/problems.Python/CSHTTT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/review_delivery.py", line 143, in test_gold_corpus_filters_revocation_and_truncation
+    self.assertTrue(result["has_more"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.076s
+
+FAILED (failures=1)

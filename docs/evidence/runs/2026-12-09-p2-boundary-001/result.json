@@ -1,0 +1,102 @@
+{
+  "run_id": "2026-12-09-p2-boundary-001",
+  "task_ids": [
+    "P2-T3",
+    "P2-T4"
+  ],
+  "finished_at": "2026-12-09T14:57:52.103149+00:00",
+  "layer": "https/native-file/ingress",
+  "environment": {
+    "control_site": "platform.p2-dec09a.localhost"
+  },
+  "commands": [
+    {
+      "command": "platform_boundary.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P2-native-company-positive",
+      "status": "PASS",
+      "actual": {
+        "http": 200,
+        "company_count": 1
+      }
+    },
+    {
+      "test_id": "P2-forged-routing-headers-stay-canonical",
+      "status": "PASS",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "P2-cross-control-session-denied",
+      "status": "PASS",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "P2-cross-other-tenant-session-denied",
+      "status": "PASS",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "P2-unknown-host-denied",
+      "status": "PASS",
+      "actual": {
+        "http": 421
+      }
+    },
+    {
+      "test_id": "P2-sni-host-mismatch-denied",
+      "status": "PASS",
+      "actual": {
+        "http": 421
+      }
+    },
+    {
+      "test_id": "P2-native-private-file-positive",
+      "status": "PASS",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "P2-native-private-file-guest-denied",
+      "status": "PASS",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "P2-private-file-other-site-no-data",
+      "status": "PASS",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "P2-protected-location-internal-only",
+      "status": "PASS",
+      "actual": {
+        "http": 404
+      }
+    },
+    {
+      "test_id": "P2-direct-backend-without-trust-denied",
+      "status": "PASS",
+      "actual": {
+        "http": "403"
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic Company attachment uses native File permission; no service workflow fixtures are created."
+  ],
+  "overall_status": "PASS"
+}

@@ -1,0 +1,124 @@
+{
+  "run_id": "2026-12-09-p2-fencing-001",
+  "task_ids": [
+    "P2-T2",
+    "P2-T3"
+  ],
+  "layer": "native-mariadb-rr/internal-unix-rpc",
+  "environment": {
+    "control_site": "platform.p2-dec09a.localhost"
+  },
+  "operation_id": "b67aafd8-16f5-4093-91f1-5d20d2accf19",
+  "commands": [
+    {
+      "command": "platform_fencing.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P2-fence-initial-real-claim",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "b67aafd8-16f5-4093-91f1-5d20d2accf19",
+        "fence": 1
+      }
+    },
+    {
+      "test_id": "P2-fence-real-rr-stale-view",
+      "status": "PASS",
+      "actual": {
+        "old_snapshot": 1,
+        "successor": 2
+      }
+    },
+    {
+      "test_id": "P2-stale-receipt-rejected",
+      "status": "PASS",
+      "actual": {
+        "rejected": true
+      }
+    },
+    {
+      "test_id": "P2-stale-complete-rejected",
+      "status": "PASS",
+      "actual": {
+        "rejected": true
+      }
+    },
+    {
+      "test_id": "P2-stale-failure-rejected",
+      "status": "PASS",
+      "actual": {
+        "rejected": true
+      }
+    },
+    {
+      "test_id": "P2-current-executor-binding-positive",
+      "status": "PASS",
+      "actual": {
+        "fence": 2
+      }
+    },
+    {
+      "test_id": "P2-mismatched-pool-rejected",
+      "status": "PASS",
+      "actual": {
+        "rejected": true,
+        "mutation_rolled_back": true
+      }
+    },
+    {
+      "test_id": "P2-mismatched-generation-rejected",
+      "status": "PASS",
+      "actual": {
+        "rejected": true,
+        "mutation_rolled_back": true
+      }
+    },
+    {
+      "test_id": "P2-executor-wire-signature",
+      "status": "PASS",
+      "actual": {
+        "error_code": "INVALID_EXECUTOR_REQUEST",
+        "response_signature_verified": true
+      }
+    },
+    {
+      "test_id": "P2-executor-wire-stale-fence",
+      "status": "PASS",
+      "actual": {
+        "error_code": "STALE_FENCE",
+        "response_signature_verified": true
+      }
+    },
+    {
+      "test_id": "P2-executor-wire-expired",
+      "status": "PASS",
+      "actual": {
+        "error_code": "INVALID_EXECUTOR_REQUEST",
+        "response_signature_verified": true
+      }
+    },
+    {
+      "test_id": "P2-executor-wire-audience",
+      "status": "PASS",
+      "actual": {
+        "error_code": "INVALID_EXECUTOR_REQUEST",
+        "response_signature_verified": true
+      }
+    },
+    {
+      "test_id": "P2-executor-wire-arbitrary-command",
+      "status": "PASS",
+      "actual": {
+        "error_code": "INVALID_EXECUTOR_REQUEST",
+        "response_signature_verified": true
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic audited lease shortening; real separate DB connection and real executor wire."
+  ],
+  "overall_status": "PASS"
+}

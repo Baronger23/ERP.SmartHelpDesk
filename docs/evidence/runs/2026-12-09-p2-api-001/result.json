@@ -1,0 +1,82 @@
+{
+  "run_id": "2026-12-09-p2-api-001",
+  "started_at": "2026-12-09T12:20:01.378096+00:00",
+  "finished_at": "2026-12-09T12:20:03.193554+00:00",
+  "task_ids": [
+    "P2"
+  ],
+  "layer": "http/native/provisioning",
+  "environment": {
+    "control_site": "platform.p2-dec09a.localhost",
+    "runtime": "\\\\wsl.localhost\\Ubuntu\\home\\viettrung1404\\.local\\share\\shd-platform\\dec09a"
+  },
+  "commands": [
+    {
+      "command": "platform_checks.py",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P2-auth-guest",
+      "status": "PASS",
+      "expected": "Guest cannot read tenant registry",
+      "actual": 403
+    },
+    {
+      "test_id": "P2-register",
+      "status": "PASS",
+      "expected": "Real registration creates a pending tenant",
+      "actual": {
+        "http": 201,
+        "response": {
+          "tenant_id": "481d9f0f-6ccd-476f-b9aa-f153019e740e",
+          "tenant": {
+            "tenant_id": "481d9f0f-6ccd-476f-b9aa-f153019e740e",
+            "slug": "minh-an-8cb7283",
+            "display_name": "Minh An Maintenance Synthetic",
+            "owner": "owner@p2.example.invalid",
+            "lifecycle": "Requested",
+            "provisioning_state": "Pending",
+            "license_state": "Pending",
+            "valid_until": null,
+            "version": 1,
+            "generation": 1,
+            "product": "Smart HelpDesk",
+            "modules": [
+              "M01",
+              "M02",
+              "M03",
+              "M04",
+              "M05",
+              "M06",
+              "M07",
+              "M08",
+              "M09",
+              "M10"
+            ],
+            "actions": [],
+            "operation_id": null,
+            "site_url": null
+          }
+        }
+      }
+    },
+    {
+      "test_id": "P2-duplicate",
+      "status": "FAIL",
+      "expected": "Same key/body returns the same tenant",
+      "actual": 417
+    },
+    {
+      "test_id": "runner",
+      "status": "FAIL",
+      "expected": "All steps execute",
+      "actual": "AssertionError"
+    }
+  ],
+  "limitations": [
+    "Synthetic API smoke; does not establish browser, failure recovery or privilege acceptance."
+  ],
+  "overall_status": "FAIL"
+}

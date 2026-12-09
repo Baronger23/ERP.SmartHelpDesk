@@ -1,0 +1,83 @@
+{
+  "at": "2026-12-09T15:21:42.486030+00:00",
+  "commands": [
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "artifact": "validation-0.txt"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "audit",
+        "--json"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "artifact": "validation-1.txt"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "compileall",
+        "-q",
+        "apps/shd_platform",
+        "apps/smart_helpdesk/smart_helpdesk/platform_bridge",
+        "infra/provisioning-executor",
+        "scripts/tests/saas"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "artifact": "validation-2.txt"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/tests/check_purchase_supply_dialog.cjs"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "artifact": "validation-3.txt"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/docs/check_docs.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "artifact": "validation-4.txt"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_docs.py"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "artifact": "validation-5.txt"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "PASS",
+      "artifact": "validation-6.txt"
+    }
+  ]
+}

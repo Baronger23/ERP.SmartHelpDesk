@@ -428,3 +428,16 @@ không thay command/approval/native permissions. Native get/get_list giữ guard
 server. Trạng thái lỗi/rỗng và clear/response cũ được phân biệt. Mỗi nhóm chỉ
 hiện20 mới cập nhật và đường xem tiếp, không trình bày thành tổng nghiệp vụ.
 Các bước còn lại của UX01 tại mục11 giữ nguyên; lát đọc không chốt UX01 Done.
+
+## 14. Kiểm lại develop và form ngày — 09/12/2026
+
+C-D21 xử lý Datetime mặc định có microsecond tại adapter form lệnh. T42 kiểm
+reserve từ hồ sơ đã lưu, mở form và gửi thành công với ngày mặc định, đối chiếu
+ngày nguồn và reservation mới. C-BR-002 kiểm qua lệnh start/consume/finish từ
+form native trong cùng phiên Desk, với hai lượt khác nhau và hai chứng từ xuất.
+Ảnh trước gửi, kết quả và native reads theo từng bước nằm ở run mới trong tracker.
+
+CI chạy runner với `--delivery` và lưu thư mục evidence của chính lượt chạy.
+Đồng bộ site local gồm backup DB/files, cập nhật editable app, migrate, build
+và clear cache. Kiểm đầy đủ bằng site trắng riêng. Phần dữ liệu thật, tải và
+khôi phục production cần môi trường đích và dữ liệu được phép sử dụng.

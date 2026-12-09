@@ -1,0 +1,163 @@
+{
+  "run_id": "2026-12-09-p2-recovery-007",
+  "finished_at": "2026-12-09T12:49:22.659221+00:00",
+  "task_ids": [
+    "P2"
+  ],
+  "layer": "http/native/recovery",
+  "environment": {
+    "control_site": "platform.p2-dec09a.localhost"
+  },
+  "commands": [
+    {
+      "command": "platform_recovery.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P2-recovery-same-operation",
+      "status": "PASS",
+      "actual": {
+        "http": 202,
+        "operation_id": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+        "error": null
+      }
+    },
+    {
+      "test_id": "P2-recovery-provision",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+        "tenant_id": "b7ed020b-ff03-4ebf-ac02-603bd20b8c17",
+        "kind": "provision",
+        "status": "Succeeded",
+        "step": "complete",
+        "attempts": 13,
+        "error_code": null,
+        "next_retry_at": null,
+        "completed_steps": [
+          "allocate",
+          "install",
+          "bootstrap",
+          "verify"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-ready-pending",
+      "status": "PASS",
+      "actual": {
+        "tenant_id": "b7ed020b-ff03-4ebf-ac02-603bd20b8c17",
+        "slug": "minh-an-2b794ec",
+        "display_name": "Minh An Maintenance Synthetic",
+        "owner": "owner@p2.example.invalid",
+        "lifecycle": "Ready",
+        "provisioning_state": "Ready",
+        "license_state": "Pending",
+        "valid_until": null,
+        "version": 19,
+        "generation": 1,
+        "product": "Smart HelpDesk",
+        "modules": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M10"
+        ],
+        "actions": [
+          "activate",
+          "decommission"
+        ],
+        "operation_id": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+        "site_url": null
+      }
+    },
+    {
+      "test_id": "P2-unpublished-site",
+      "status": "PASS",
+      "actual": "Ingress denies unactivated host"
+    },
+    {
+      "test_id": "P2-activate-accepted",
+      "status": "PASS",
+      "actual": {
+        "http": 202,
+        "error": null
+      }
+    },
+    {
+      "test_id": "P2-activation-complete",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "4ee16eef-6adf-4e46-9d8b-2cefd6525dd7",
+        "tenant_id": "b7ed020b-ff03-4ebf-ac02-603bd20b8c17",
+        "kind": "activate",
+        "status": "Succeeded",
+        "step": "complete",
+        "attempts": 1,
+        "error_code": null,
+        "next_retry_at": null,
+        "completed_steps": [
+          "verify",
+          "publish",
+          "enable"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-native-tenant-admin-desk",
+      "status": "PASS",
+      "actual": {
+        "http": 200,
+        "title_present": true
+      }
+    },
+    {
+      "test_id": "P2-active-url",
+      "status": "PASS",
+      "actual": {
+        "tenant_id": "b7ed020b-ff03-4ebf-ac02-603bd20b8c17",
+        "slug": "minh-an-2b794ec",
+        "display_name": "Minh An Maintenance Synthetic",
+        "owner": "owner@p2.example.invalid",
+        "lifecycle": "Active",
+        "provisioning_state": "Ready",
+        "license_state": "Active",
+        "valid_until": null,
+        "version": 21,
+        "generation": 1,
+        "product": "Smart HelpDesk",
+        "modules": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M10"
+        ],
+        "actions": [
+          "suspend",
+          "decommission",
+          "renew"
+        ],
+        "operation_id": "4ee16eef-6adf-4e46-9d8b-2cefd6525dd7",
+        "site_url": "https://minh-an-2b794ec.p2-dec09a.localhost:8445"
+      }
+    }
+  ],
+  "limitations": [
+    "API recovery; browser and OS privilege acceptance are separate."
+  ],
+  "overall_status": "PASS"
+}

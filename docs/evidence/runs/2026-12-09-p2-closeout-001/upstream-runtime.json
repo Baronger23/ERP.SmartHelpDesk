@@ -1,0 +1,38 @@
+{
+  "python": "3.14.10",
+  "versions": {
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "smart_helpdesk": "0.2.0",
+    "shd_platform": "0.1.0"
+  },
+  "upstream": {
+    "frappe": {
+      "dirty": false,
+      "critical_source_sha256": {
+        "frappe/app.py": "1e910e76bcbf596dc708dbd4d8f682f6a6e37368971afcca5f4512efeaa845f9",
+        "frappe/auth.py": "69e0a665d37a7ffe7b014db3d85de5443179491eea1a8e8262c8b8d6e818695b",
+        "frappe/sessions.py": "6bf965d99cd9dd03d9bd212d38e9f48724d6f649c4ce1d6ad491144c8ca2c894",
+        "frappe/utils/redis_wrapper.py": "50a73decba8661386c63acb418b8d02dc17136e964b9ab4c44363e54afa9a88c",
+        "frappe/utils/background_jobs.py": "45d721dbb4efb0b609831f2e578c219aba4d1010faa35a9672d41e4e978568bc",
+        "frappe/utils/scheduler.py": "f109d9030c3a990a688d2af4b6c510352b2675745f4d1e20b97c041790f124a3",
+        "frappe/installer.py": "bbad10910705899c927aa89b0316b6c9f73513177ca4f4de3808597b9c9a2322",
+        "frappe/migrate.py": "88c2f029493f0e01ae8213c1c01fb7e65ffa6057b20c231b9f47b0448defa89d",
+        "frappe/utils/password.py": "083942571bcfa0ae9642b182146f8384eaa73a0b687061fd3a26af60332c2b1b",
+        "frappe/boot.py": "9b09f3302db93e3d57d05e875b3de4b52c02021ec1d41b1a21b40191da93e892",
+        "frappe/desk/page/setup_wizard/setup_wizard.py": "d16e42e75233ebd7c8ef043997de583d3c4eca8e4fb134c92d294a0c90d5d08c"
+      }
+    },
+    "erpnext": {
+      "dirty": false,
+      "critical_source_sha256": {
+        "erpnext/hooks.py": "9fad9522838a7e99f114ad03e7fa30a5d99b9804c5ede8222aba46f8264f0f8b",
+        "erpnext/setup/doctype/company/company.py": "c89e1208b5b30775503927b51b7ec1867fe627aa3340286678c02a609e8d5540",
+        "erpnext/stock/doctype/stock_entry/stock_entry.py": "5e96eeb5d620faead2a8baedbe3583f89ef648207d7d907e3817520a7925951f",
+        "erpnext/accounts/doctype/sales_invoice/sales_invoice.py": "2ed51dbffe1853dad84e0369c6149d836e9fac8a65a0a99fcb6cbee9ac5b210f"
+      }
+    }
+  },
+  "node": "v24.22.2",
+  "shared_ingress_sha256": "390fb26a779c2e7901cd5a2eabe72bc80a0b6b1ad077b2f73dc74df302c8d50d"
+}

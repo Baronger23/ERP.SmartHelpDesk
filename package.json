@@ -1,0 +1,12 @@
+{
+  "name": "smart-helpdesk-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "npm@10.9.2",
+  "engines": {"node": ">=22.14 <25", "npm": ">=10 <12"},
+  "workspaces": ["frontends/*", "packages/*"],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspace @shd/saas-console",
+    "build": "npm run build --workspace @shd/saas-console"
+  }
+}

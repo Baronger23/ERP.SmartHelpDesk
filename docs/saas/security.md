@@ -1,8 +1,18 @@
 # Bảo mật và cách ly tenant
 
-Status: Active | Scope: mô hình bảo mật đề xuất | Updated: 2026-12-09
+Status: Active | Scope: P1/P2 đã triển khai và hardening P7 đề xuất | Updated: 2026-12-09
 
-Tenant được chọn tại ingress trước authentication. Frappe session/auth xác định actor trong database đã chọn, sau đó ERPNext permissions và M10 quyết định action và scope. Platform feature gate chỉ cấp khả năng dùng tính năng SaaS. Ví dụ AI được bật theo plan và actor vẫn phải được phép đọc equipment, evidence và scope tool hiện tại. [Hiện trạng F03–F09](current-state.md#danh-mục-phát-hiện-và-điều-kiện-giải-quyết)
+Tenant được chọn tại ingress trước authentication. Frappe session/auth xác định actor trong database đã chọn, sau đó ERPNext permissions và M10 quyết định action và scope. Một sản phẩm cung cấp đầy đủ M01–M10; license và technical limits không cấp quyền ERP. AI cần policy vận hành hợp lệ và actor vẫn phải được phép đọc equipment, evidence và scope tool hiện tại. P2 tắt mọi provider AI. [Hiện trạng F03–F09](current-state.md#danh-mục-phát-hiện-và-điều-kiện-giải-quyết)
+
+## Boundary P2 đã triển khai
+
+Control site/DB/session và Redis tách Data Plane. Admin chỉ có quyền metadata, Owner chỉ tenant có membership Active; native CRUD của các DocType platform bị chặn ngoài command handlers. Idempotent replay kiểm lại quyền trong current locking read, không dùng snapshot RR cũ. Các mutation có CSRF, key/hash, expected version, reason và audit. Không có credential database/root/ingress trong DTO.
+
+Worker UID chỉ đọc Control realm và capability executor; không đọc Data config/broker/signing/operator credentials. Executor UID độc lập nhận HMAC envelope với audience/TTL/nonce, kiểm DB lease/fence/last operation/generation/owner/binding và allowlisted step. Broker DB chỉ USAGE + EXECUTE trên procedure `SQL SECURITY DEFINER` cố định: tên database/principal được suy ra từ binding, ledger ownership và secret hash; không nhận arbitrary SQL, không DROP. Native installer chạy trong subprocess riêng, khác các web workers.
+
+Ingress chỉ công bố site đã verify. Registry HMAC/generation, pool lock, `nginx -t`, atomic symlink, reload/health và last-good rollback; policy config thuộc executor, backend không ghi được. Data HTTP và native `before_job` đọc policy tươi; scheduler chỉ đọc projection được xuất. `/files/` và internal `/protected/` qua `auth_request` để tránh alias tĩnh bỏ qua expiry; permission parent/native File tiếp tục có hiệu lực. Job đã admission được hoàn tất; queued job kiểm lại policy ở lúc bắt đầu. Disable policy thu hồi native sessions.
+
+**Giới hạn local**: các UID/file/DB denials chứng minh quyền được kiểm trong run, không chứng minh containment trước RCE hoặc malicious application code. Cùng WSL kernel, Windows source mount, interop, PID/process metadata và shared Data runtime vẫn thuộc trusted pool. P7 cần container/VM PID+mount isolation, code read-only, mạng/vault, hạn chế metadata và kiểm argv của native installer. Local HMAC keys dài hạn, operator accounts và synthetic credentials không thay workload identity/MFA/invite production. Audit append-only ở API boundary, chưa WORM trước root. Không tuyên bố production hardening từ test local. [Control Plane](control-plane.md) · [Bằng chứng P2](p2-control-plane/README.md)
 
 ## Authentication flow
 
@@ -24,7 +34,7 @@ sequenceDiagram
 ~~~
 
 - Frappe login riêng theo host, role landing và redirect tương đối đã kiểm. Bootstrap shell từ Frappe cấp CSRF token đúng session cho frontend. Cookie `sid` host-only, `Secure`, `HttpOnly`, `SameSite=Lax` theo kiểm sau TLS proxy. Không chia cookie theo parent domain. Giữ CSRF check và origin chặt, bao gồm các POST đọc. Vite dev chỉ proxy đến synthetic site được chọn, có kiểm Host. [Frappe auth v16.33.1](https://github.com/frappe/frappe/blob/v16.33.1/frappe/auth.py)
-- SaaS Console có origin và session riêng cho platform. Account owner là membership của Control Plane, tenant admin là User tại Data Plane. Invite tenant owner dùng cơ chế Frappe cơ bản, one-time/hạn ngắn, với audit và xác minh đích. Console chỉ liên kết đến host hợp lệ, người dùng qua login của site. OIDC liên Tenant có thể bổ sung sau bằng auth code + PKCE và mapping theo issuer, subject, tenant membership. Token, state, nonce, redirect allowlist và session vẫn scope site. Xác nhận MCP/tài khoản browser không thuộc lượt thiết kế.
+- SaaS Console có origin và session riêng cho platform. Account owner là membership của Control Plane, tenant admin là User tại Data Plane. P2 accounts được operator chuẩn bị; chưa public signup/invite delivery. Production invite cần one-time/hạn ngắn, audit và xác minh đích ở P7. Console chỉ liên kết đến host hợp lệ, người dùng qua login của site. OIDC có thể bổ sung sau bằng auth code + PKCE và mapping issuer/subject/membership; chưa triển khai SSO.
 - Service auth dùng identity short-lived và scope nhỏ theo từng plane, tenant/pool, audience và environment. Webhook provider có verify riêng. Người quản trị platform mặc định truy cập metadata vận hành và billing. Khi cần hỗ trợ data plane, workflow cấp named access tạm thời theo tenant, có phê duyệt, hết hạn và audit. Break-glass riêng với MFA ở layer quản trị và có ghi nhận lý do.
 
 ## Ranh giới và kiểm soát

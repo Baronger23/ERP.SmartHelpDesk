@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <title>Smart HelpDesk Platform</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/shd_platform/platform-icon.svg">
+  {% for file in css %}<link rel="stylesheet" href="{{ file }}">{% endfor %}
+</head>
+<body>
+  {% if script %}<div id="root"></div><script type="module" src="{{ script }}"></script>
+  {% else %}<main><h1>Smart HelpDesk Platform</h1><p>Giao diện chưa sẵn sàng. Vui lòng liên hệ quản trị nền tảng.</p></main>{% endif %}
+</body>
+</html>

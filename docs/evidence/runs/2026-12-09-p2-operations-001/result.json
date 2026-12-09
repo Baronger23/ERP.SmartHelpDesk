@@ -1,0 +1,108 @@
+{
+  "run_id": "2026-12-09-p2-operations-001",
+  "task_ids": [
+    "P2-T2",
+    "P2-T3",
+    "P2-T4"
+  ],
+  "finished_at": "2026-12-09T14:41:15.294693+00:00",
+  "layer": "native-https/outage/ingress/RQ",
+  "environment": {
+    "control_site": "platform.p2-dec09a.localhost",
+    "target": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+    "continuity": "b7ed020b-ff03-4ebf-ac02-603bd20b8c17"
+  },
+  "commands": [
+    {
+      "command": "platform_operations.py",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P2-operations-owned-active-fixtures",
+      "status": "PASS",
+      "actual": [
+        "dong-tam-8a17337",
+        "minh-an-2b794ec"
+      ]
+    },
+    {
+      "test_id": "P2-active-static-file-admission",
+      "status": "PASS",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "P2-ingress-validation-keeps-generation",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "5dbe65ed-ff35-4400-ae44-f1dc1daefa8c",
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "kind": "suspend",
+        "status": "Queued",
+        "step": "publish",
+        "attempts": 1,
+        "error_code": "INGRESS_VALIDATION_FAILED",
+        "next_retry_at": "2026-12-09 14:38:04.415185",
+        "completed_steps": [
+          "disable"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-failed-suspend-fails-closed-only-target",
+      "status": "PASS",
+      "actual": {}
+    },
+    {
+      "test_id": "P2-ingress-health-restores-last-good",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "c86395d7-f116-4e77-ba69-aaef0712bfdb",
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "kind": "resume",
+        "status": "Queued",
+        "step": "publish",
+        "attempts": 1,
+        "error_code": "INGRESS_HEALTH_FAILED",
+        "next_retry_at": "2026-12-09 14:38:28.849667",
+        "completed_steps": [
+          "verify"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-rollback-other-tenant-continuity",
+      "status": "PASS",
+      "actual": {}
+    },
+    {
+      "test_id": "P2-registry-reject-stale",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "804b095c-80d4-41ed-b1fb-3a2a730ca43b",
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "kind": "suspend",
+        "status": "Queued",
+        "step": "publish",
+        "attempts": 1,
+        "error_code": "STALE_REGISTRY",
+        "next_retry_at": "2026-12-09 14:38:45.793254",
+        "completed_steps": [
+          "disable"
+        ]
+      }
+    },
+    {
+      "test_id": "runner",
+      "status": "FAIL",
+      "actual": "RuntimeError: EXPECTED_FAULT_NOT_OBSERVED:MANIFEST_MISMATCH"
+    }
+  ],
+  "limitations": [
+    "Synthetic single-machine pool; no production HA or RTO claim. Control Redis loss is real FLUSHDB on the owned CP instances only."
+  ],
+  "overall_status": "FAIL"
+}

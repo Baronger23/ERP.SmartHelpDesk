@@ -1,0 +1,207 @@
+{
+  "run_id": "2026-12-09-p2-operations-005",
+  "task_ids": [
+    "P2-T2",
+    "P2-T3",
+    "P2-T4"
+  ],
+  "finished_at": "2026-12-09T14:52:20.632488+00:00",
+  "layer": "native-https/outage/ingress/RQ",
+  "environment": {
+    "control_site": "platform.p2-dec09a.localhost",
+    "target": "d171f69f-d3ce-4650-8b01-be78427b2d43",
+    "continuity": "b7ed020b-ff03-4ebf-ac02-603bd20b8c17",
+    "mode": "admission"
+  },
+  "commands": [
+    {
+      "command": "platform_operations.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P2-operations-owned-active-fixtures",
+      "status": "PASS",
+      "actual": [
+        "dong-tam-9499ce7",
+        "minh-an-2b794ec"
+      ]
+    },
+    {
+      "test_id": "P2-active-static-file-admission",
+      "status": "PASS",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "P2-native-job-admitted-before-suspend",
+      "status": "PASS",
+      "actual": {
+        "status": "started",
+        "stage": "started",
+        "site": "dong-tam-9499ce7.p2-dec09a.localhost",
+        "result": null
+      }
+    },
+    {
+      "test_id": "P2-running-job-finishes-after-pause",
+      "status": "PASS",
+      "actual": {
+        "status": "finished",
+        "stage": "finished",
+        "site": "dong-tam-9499ce7.p2-dec09a.localhost",
+        "result": {
+          "site": "dong-tam-9499ce7.p2-dec09a.localhost",
+          "key": "p2-probe-c1b5621f3d85158f"
+        }
+      }
+    },
+    {
+      "test_id": "P2-queued-job-denied-on-paused-site",
+      "status": "PASS",
+      "actual": {
+        "status": "failed",
+        "stage": null,
+        "site": "dong-tam-9499ce7.p2-dec09a.localhost",
+        "result": null
+      }
+    },
+    {
+      "test_id": "P2-other-site-job-after-denial",
+      "status": "PASS",
+      "actual": {
+        "status": "finished",
+        "stage": "finished",
+        "site": "minh-an-2b794ec.p2-dec09a.localhost",
+        "result": {
+          "site": "minh-an-2b794ec.p2-dec09a.localhost",
+          "key": "p2-probe-e61c5670936047e5"
+        }
+      }
+    },
+    {
+      "test_id": "P2-paused-file-denied",
+      "status": "PASS",
+      "actual": {}
+    },
+    {
+      "test_id": "P2-control-plane-outage-data-plane-continuity",
+      "status": "PASS",
+      "actual": {}
+    },
+    {
+      "test_id": "P2-control-outage-static-file-continuity",
+      "status": "PASS",
+      "actual": {}
+    },
+    {
+      "test_id": "P2-durable-job-survives-control-redis-loss",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "bb32e844-585a-4da3-8ef8-6bf2e17f3e1a",
+        "tenant_id": "d171f69f-d3ce-4650-8b01-be78427b2d43",
+        "kind": "suspend",
+        "status": "Succeeded",
+        "step": "complete",
+        "attempts": 1,
+        "error_code": null,
+        "next_retry_at": null,
+        "completed_steps": [
+          "disable",
+          "publish"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-recovered-suspend-policy",
+      "status": "PASS",
+      "actual": {}
+    },
+    {
+      "test_id": "P2-license-before-expiry",
+      "status": "PASS",
+      "actual": {
+        "until": "2026-12-09T14:52:05.074825+00:00"
+      }
+    },
+    {
+      "test_id": "P2-expired-http-with-control-down",
+      "status": "PASS",
+      "actual": {}
+    },
+    {
+      "test_id": "P2-expired-static-file-with-control-down",
+      "status": "PASS",
+      "actual": {}
+    },
+    {
+      "test_id": "P2-expiry-other-site-continuity",
+      "status": "PASS",
+      "actual": {}
+    },
+    {
+      "test_id": "P2-expiry-reconciled-after-recovery",
+      "status": "PASS",
+      "actual": {
+        "tenant_id": "d171f69f-d3ce-4650-8b01-be78427b2d43",
+        "slug": "dong-tam-9499ce7",
+        "display_name": "Dong Tam Synthetic 99ce7",
+        "owner": "owner@p2.example.invalid",
+        "lifecycle": "Suspended",
+        "provisioning_state": "Ready",
+        "license_state": "Expired",
+        "valid_until": "2026-12-09 14:52:05.074825",
+        "version": 25,
+        "generation": 1,
+        "product": "Smart HelpDesk",
+        "modules": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M10"
+        ],
+        "actions": [
+          "resume",
+          "decommission"
+        ],
+        "operation_id": "f1fc8a45-8f75-4b0c-9855-ef225e87604a",
+        "site_url": null
+      }
+    },
+    {
+      "test_id": "P2-decommission-retains-database",
+      "status": "PASS",
+      "actual": {
+        "site": "dong-tam-9499ce7.p2-dec09a.localhost",
+        "paused": true,
+        "license": "Revoked",
+        "sessions": 0,
+        "customer_count": 2,
+        "db_exists": true,
+        "home": "workspace",
+        "setup_complete": true,
+        "company_exists": true,
+        "owner_enabled": true,
+        "bootstrap": true,
+        "ai_disabled": true
+      }
+    },
+    {
+      "test_id": "P2-decommission-unpublishes-route",
+      "status": "PASS",
+      "actual": {}
+    }
+  ],
+  "limitations": [
+    "Synthetic single-machine pool; no production HA or RTO claim. Control Redis loss is real FLUSHDB on the owned CP instances only."
+  ],
+  "overall_status": "PASS"
+}

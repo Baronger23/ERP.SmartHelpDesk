@@ -185,3 +185,16 @@ kiểm quản lý đọc MC06 và ca học, nút WO→tổng quan đúng ca, m�
 clear không giữ nội dung cũ. Ảnh/mô tả từng bước, giữ cả2 FAIL trung gian rồi retest.
 Business SHA/counts không đổi. Chưa chứng minh T42 đầy đủ: writes/mobile/mọi persona,
 cache sau revoke và phân trang >20 chưa chạy; không suy thành C01–C06 Done.
+
+### T42 — Kiểm lại C-BR-002 và C-BR-003, 09/12/2026
+
+[Run develop UI](../../evidence/runs/2026-12-09-develop-ui-001/result.json) lưu
+hai lượt KTV trong cùng phiên Desk. Lượt đầu Incomplete, lượt hai Started;
+route/form có đúng ID mới sau start và hai lần consume. Hai use trỏ đúng hai
+visit, mỗi use một đơn vị. C-BR-002 đạt trong ca kiểm lại này, nguyên nhân của
+lỗi lịch sử chưa xác định.
+
+C-BR-003 tái hiện trước sửa, sau C-D21 mở reserve từ expiry có microsecond chỉ
+có một dialog. Giữ ngày mặc định khi gửi tạo reservation Held một đơn vị;
+native reads xác nhận expiry nguồn giữ phần lẻ và expiry mới đến giây.
+Giữ ảnh FAIL trước sửa cùng kết quả PASS sau sửa. Phạm vi này bổ sung T42.

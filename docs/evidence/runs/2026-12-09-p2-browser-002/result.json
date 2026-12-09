@@ -1,0 +1,135 @@
+{
+  "run_id": "2026-12-09-p2-browser-002",
+  "task_ids": [
+    "P2"
+  ],
+  "layer": "visible-edge/chrome-devtools-mcp",
+  "environment": {
+    "runtime": "\\\\wsl.localhost\\Ubuntu\\home\\viettrung1404\\.local\\share\\shd-platform\\dec09a",
+    "browser": "Existing Microsoft Edge, task targets scoped"
+  },
+  "commands": [
+    {
+      "command": "BrowserEvidence via chrome-devtools MCP",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "ui-01-mobile-390-ready",
+      "status": "PASS",
+      "explanation": "390px sau data loaded; aria đóng đúng và không có auth localStorage.",
+      "expected": [
+        "Hung Phat",
+        "Mở không gian làm việc"
+      ],
+      "absent": [],
+      "checks": {
+        "viewport390": true,
+        "no_overflow": true,
+        "theme_only": true,
+        "closed_aria": true
+      },
+      "actual": {
+        "snapshot": "ui-01-mobile-390-ready.txt",
+        "screenshot": "ui-01-mobile-390-ready.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-02-drawer-open",
+      "status": "PASS",
+      "explanation": "Drawer mở, focus ở navigation và nội dung nền inert.",
+      "expected": [
+        "Điều hướng nền tảng"
+      ],
+      "absent": [],
+      "checks": {
+        "open": true,
+        "backgroundInert": true,
+        "focusInNav": true
+      },
+      "actual": {
+        "snapshot": "ui-02-drawer-open.txt",
+        "screenshot": "ui-02-drawer-open.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-03-keyboard-wrap",
+      "status": "PASS",
+      "explanation": "Shift+Tab từ link đầu quay về link cuối trong drawer.",
+      "expected": [
+        "Đăng ký doanh nghiệp"
+      ],
+      "absent": [],
+      "checks": {
+        "lastLinkFocused": true
+      },
+      "actual": {
+        "snapshot": "ui-03-keyboard-wrap.txt",
+        "screenshot": "ui-03-keyboard-wrap.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-04-escape-focus-restored",
+      "status": "PASS",
+      "explanation": "Tab vòng về đầu, Escape đóng drawer và focus trả về toggle sau commit.",
+      "expected": [
+        "Hung Phat"
+      ],
+      "absent": [],
+      "checks": {
+        "firstLinkFocused": true,
+        "toggleFocused": true,
+        "closedAria": true,
+        "backgroundEnabled": true,
+        "sidebarInert": true
+      },
+      "actual": {
+        "snapshot": "ui-04-escape-focus-restored.txt",
+        "screenshot": "ui-04-escape-focus-restored.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-05-mobile-dark",
+      "status": "PASS",
+      "explanation": "Theme tối trên viewport390 giữ dữ liệu backend thật.",
+      "expected": [
+        "Chuyển sang giao diện sáng",
+        "Hung Phat"
+      ],
+      "absent": [],
+      "checks": {},
+      "actual": {
+        "snapshot": "ui-05-mobile-dark.txt",
+        "screenshot": "ui-05-mobile-dark.png",
+        "page_id": 1
+      }
+    },
+    {
+      "test_id": "ui-06-desktop-ready",
+      "status": "PASS",
+      "explanation": "Trở về desktop trên bundle cuối sau sửa accessibility.",
+      "expected": [
+        "Tenant Owner",
+        "Hung Phat",
+        "Mở không gian làm việc"
+      ],
+      "absent": [],
+      "checks": {},
+      "actual": {
+        "snapshot": "ui-06-desktop-ready.txt",
+        "screenshot": "ui-06-desktop-ready.png",
+        "page_id": 1
+      }
+    }
+  ],
+  "limitations": [
+    "Each row proves the captured UI step; overall P2 gates are maintained in the acceptance matrix."
+  ],
+  "finished_at": "2026-12-09T15:16:08.225154+00:00",
+  "overall_status": "PASS"
+}

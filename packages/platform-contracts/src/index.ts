@@ -1,0 +1,25 @@
+export interface Bootstrap {
+  user: string | null
+  is_admin: boolean
+  can_register: boolean
+  csrf_token: string
+  product: 'Smart HelpDesk'
+  profile: 'vn-vnd-1'
+  region: 'local'
+  single_product: true
+}
+export type Action = 'confirm' | 'activate' | 'suspend' | 'resume' | 'retry' | 'renew' | 'decommission' | 'inspect' | 'adopt'
+export interface Tenant {
+  tenant_id: string; slug: string; display_name: string; owner: string
+  lifecycle: string; provisioning_state: string; license_state: string
+  valid_until: string | null; version: number; generation: number
+  product: 'Smart HelpDesk'; modules: string[]; actions: Action[]
+  operation_id: string | null; site_url: string | null
+}
+export interface Operation {
+  operation_id: string; tenant_id: string; kind: string; status: string; step: string
+  inspection?: {snapshot_hash:string;business_counts:Record<string,number>}
+  attempts: number; error_code: string | null; next_retry_at: string | null; completed_steps: string[]
+}
+export interface TenantList { items: Tenant[]; next_cursor: string | null }
+export interface MutationResult { tenant_id: string; operation_id?: string | null; tenant: Tenant }

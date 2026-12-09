@@ -28,7 +28,35 @@ async function main() {
   assert.equal(fields.find(f=>f.fieldname==='demand').default,'authorized-demand');
   assert.equal(fields.find(f=>f.fieldname==='expected_revision').default,7);
   assert.deepEqual(calls,['smart_helpdesk.api.catalog']);
-  console.log(JSON.stringify({status:'PASS',layer:'offline JS dialog',checks:7,
+  const expiryValues = [
+    '2026-12-14 13:03:22.608368',
+    '2026-12-14 13:03:22.6',
+    '2026-12-14 13:03:22'
+  ];
+  for (const value of expiryValues) {
+    await context.window.shd_operations.openCommand(
+      {doctype:'SHD Reservation',name:'hold',expires_at:value},
+      undefined,
+      {
+        command:'reserve',
+        catalog:[{command:'reserve',arguments:[{name:'expires_at',required:true}]}]
+      }
+    );
+    const expiry = dialogs.at(-1).options.fields[0];
+    assert.equal(expiry.fieldtype,'Datetime');
+    assert.equal(expiry.default,'2026-12-14 13:03:22');
+  }
+  const modified = '2026-12-09 13:03:22.608368';
+  await context.window.shd_operations.openCommand(
+    {doctype:'SHD Demand',name:'demand',expected_modified:modified},
+    undefined,
+    {
+      command:'close_purchase_supply',
+      catalog:[{command:'close_purchase_supply',arguments:args.concat({name:'expected_modified'})}]
+    }
+  );
+  assert.equal(dialogs.at(-1).options.fields.find(f=>f.fieldname==='expected_modified').default,modified);
+  console.log(JSON.stringify({status:'PASS',layer:'offline JS dialog',checks:14,
     limitation:'Dialog schema/default/lookup regression only; no real browser acceptance.'}));
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

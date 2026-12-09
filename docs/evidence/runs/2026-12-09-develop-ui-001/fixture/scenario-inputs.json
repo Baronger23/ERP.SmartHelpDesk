@@ -1,0 +1,59 @@
+{
+  "site": "shd-test.develop-1209.localhost",
+  "key": "67ec2fda",
+  "prepared_at": "2026-12-09T06:03:26.374310+00:00",
+  "scope": {
+    "company": "SHD Acceptance",
+    "customer": "ACC Customer A",
+    "site": "ltotpbm1v3"
+  },
+  "model": "INV-QA-67EC2FDA",
+  "users": {
+    "keeper": "inv-keeper-67ec2fda@example.invalid",
+    "tech": "inv-tech-67ec2fda@example.invalid",
+    "manager": "inv-manager-67ec2fda@example.invalid",
+    "customer": "inv-customer-67ec2fda@example.invalid"
+  },
+  "roles": {
+    "keeper": [
+      "AIS Warehouse Keeper",
+      "Stock User"
+    ],
+    "tech": [
+      "AIS Field Technician",
+      "Stock User"
+    ],
+    "manager": [
+      "AIS Service Manager",
+      "Stock Manager",
+      "Accounts User"
+    ],
+    "customer": [
+      "AIS Customer Portal"
+    ]
+  },
+  "password_file": "/home/viettrung1404/.shd-inventory-67ec2fda-password",
+  "past": "2026-12-09 09:03:22.608368",
+  "now": "2026-12-09 13:03:22.608368",
+  "future": "2026-12-14 13:03:22.608368",
+  "warehouses": {
+    "Stores": "Inv 67ec2fda Stores - SAC",
+    "Van": "Inv 67ec2fda Van - SAC",
+    "Reject": "Inv 67ec2fda Reject - SAC"
+  },
+  "G01": {
+    "work_order": "luck57leks",
+    "item": "ACC-PART",
+    "opening_entry": "MAT-STE-2026-00021"
+  },
+  "scenario": "multi-visit",
+  "G02": {
+    "root_reservation": "lufk9ii93e",
+    "scheduled_end": "2026-12-09 17:03:22.608368"
+  },
+  "procurement": {},
+  "limitations": [
+    "Only prerequisites seeded via API/native. Declare/reserve/transfer/consume/return must run through browser.",
+    "New scoped users and warehouses only; historical cases/users/passwords unchanged."
+  ]
+}

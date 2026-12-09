@@ -8,7 +8,7 @@ from pathlib import Path
 
 import frappe
 
-from pool import owned, write
+from pool import owned, write, ports
 from verify import check, connect, login
 
 
@@ -20,7 +20,7 @@ def main(run_id, evidence):
     started = datetime.now(timezone.utc).isoformat()
     clients = []
     for site in meta["sites"]:
-        base = "https://" + site + ":8443"
+        base = "https://" + site + f":{ports(root)['tls']}"
         client = login(base, meta["password"], root / "tls/ca.crt", "manager@p1.example.invalid")
         clients.append((client, base))
         connect(root, site)

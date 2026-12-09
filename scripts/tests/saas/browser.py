@@ -138,7 +138,7 @@ def main(runtime, port_file, evidence, finish_existing=False, portal_only=False)
     for role in (("customer",) if portal_only else ("manager", "customer")):
         context = browser.call("Target.createBrowserContext")["browserContextId"]
         for label, site in zip(("AIS", "BMS"), meta["sites"]):
-            base = "https://" + site + ":8443"
+            base = "https://" + site + f":{meta.get('ports', {}).get('tls', 8443)}"
             client = page(context, base + "/login")
             client.wait("document.querySelector('#login_email')")
             capture(client, label + "-" + role + "-login-form", "Mở trang đăng nhập đúng doanh nghiệp",

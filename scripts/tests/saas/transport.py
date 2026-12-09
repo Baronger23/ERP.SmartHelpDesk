@@ -10,7 +10,7 @@ from pathlib import Path
 
 import frappe
 
-from pool import owned, write
+from pool import owned, write, ports
 from saas_runtime import worker_probe
 from verify import check, connect, login
 
@@ -23,7 +23,7 @@ def main(run_id, evidence):
     started = datetime.now(timezone.utc).isoformat()
     results, inputs = [], []
     for label, site in zip(("AIS", "BMS"), meta["sites"]):
-        base = "https://" + site + ":8443"
+        base = "https://" + site + f":{ports(root)['tls']}"
         client = login(base, meta["password"], root / "tls/ca.crt", "manager@p1.example.invalid")
         boot = client.get(base + "/desk")
         match = re.search(r'frappe\.csrf_token\s*=\s*["\x27]([^"\x27]+)', boot.text)

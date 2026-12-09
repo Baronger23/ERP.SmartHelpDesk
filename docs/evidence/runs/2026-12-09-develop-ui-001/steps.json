@@ -1,0 +1,296 @@
+[
+  {
+    "case_id": "LOCAL",
+    "step_id": "00",
+    "at": "2026-12-09T06:00:20.548Z",
+    "actor": "Guest",
+    "screen": "http://shd.localhost:8000/login",
+    "purpose": "Xác nhận web local sau migrate và build",
+    "action": "Mở trang đăng nhập",
+    "expected": "Trang tải đủ stylesheet",
+    "actual": "HTTP thành công và ba stylesheet có CSS rules",
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/00-local-login.jpg"
+  },
+  {
+    "case_id": "C-BR-002",
+    "step_id": "01-wo",
+    "actor": "inv-tech-67ec2fda@example.invalid",
+    "screen": "SHD Work Order",
+    "purpose": "Mở nguồn công việc trước khi tạo lượt",
+    "action": "Đăng nhập KTV riêng và mở WO mới",
+    "expected": "Đúng WO Assigned",
+    "actual": "luck57leks Assigned hiển thị đúng",
+    "status": "PASS",
+    "document_ids": [
+      "luck57leks"
+    ],
+    "at": "2026-12-09T06:04:55.693Z",
+    "screenshot": "screenshots/01-wo.jpg"
+  },
+  {
+    "case_id": "C-BR-002",
+    "step_id": "02-start1-form",
+    "actor": "inv-tech-67ec2fda@example.invalid",
+    "screen": "Bắt đầu lượt tác nghiệp",
+    "purpose": "Ghi nhận trở ngại chọn combobox trước thao tác",
+    "action": "Chọn bằng fill_form rồi bấm Tiếp tục",
+    "expected": "Chọn được Bắt đầu lượt",
+    "actual": "Công cụ fill chưa chọn giá trị, UI chặn thiếu Thao tác, chưa gửi command",
+    "status": "BLOCKED",
+    "document_ids": [
+      "luck57leks"
+    ],
+    "at": "2026-12-09T06:05:15.728Z",
+    "screenshot": "screenshots/02-start1-form.jpg"
+  },
+  {
+    "case_id": "C-BR-002",
+    "step_id": "03-start1-filled",
+    "actor": "inv-tech-67ec2fda@example.invalid",
+    "screen": "Bắt đầu lượt tác nghiệp",
+    "purpose": "Xác nhận WO trước khi tạo lượt",
+    "action": "Chọn bằng bàn phím, mở form",
+    "expected": "Form có WO và thời điểm",
+    "actual": "Đúng luck57leks và thời điểm hiện tại",
+    "status": "PASS",
+    "document_ids": [
+      "luck57leks"
+    ],
+    "at": "2026-12-09T06:05:47.529Z",
+    "screenshot": "screenshots/03-start1-filled.jpg"
+  },
+  {
+    "case_id": "C-BR-002",
+    "step_id": "04-visit1",
+    "actor": "inv-tech-67ec2fda@example.invalid",
+    "screen": "SHD Visit",
+    "purpose": "Đối chiếu chứng từ sau ghi",
+    "action": "Gửi start_visit một lần và chờ form",
+    "expected": "Route và form cùng lượt mới Started",
+    "actual": "naj7ma1raj Started, không reload",
+    "status": "PASS",
+    "document_ids": [
+      "naj7ma1raj",
+      "luck57leks"
+    ],
+    "at": "2026-12-09T06:06:04.363Z",
+    "screenshot": "screenshots/04-visit1.jpg"
+  },
+  {
+    "case_id": "C-BR-002",
+    "step_id": "05-consume1-filled",
+    "actor": "inv-tech-67ec2fda@example.invalid",
+    "screen": "Ghi tiêu hao vật tư",
+    "purpose": "Xuất một trong hai vật tư cho lượt đầu",
+    "action": "Mở form qua shd_operations.openCommand và nhập quantity 1",
+    "expected": "Đúng reservation và visit1",
+    "actual": "Form có reservation lufk9ii93e và visit naj7ma1raj",
+    "status": "PASS",
+    "document_ids": [
+      "naj7ma1raj",
+      "lufk9ii93e"
+    ],
+    "at": "2026-12-09T06:06:31.316Z",
+    "screenshot": "screenshots/05-consume1-filled.jpg"
+  },
+  {
+    "case_id": "C-BR-002",
+    "step_id": "06-use1",
+    "actor": "inv-tech-67ec2fda@example.invalid",
+    "screen": "SHD Material Use",
+    "purpose": "Kiểm kết quả consume mở được chứng từ nguồn",
+    "action": "Gửi quantity 1 một lần",
+    "expected": "Route và form cùng use mới",
+    "actual": "none7ukld6 Consumed, không màn trắng và không reload",
+    "status": "PASS",
+    "document_ids": [
+      "none7ukld6",
+      "naj7ma1raj"
+    ],
+    "at": "2026-12-09T06:06:43.680Z",
+    "screenshot": "screenshots/06-use1.jpg"
+  },
+  {
+    "case_id": "C-BR-002",
+    "step_id": "07-finish1-filled",
+    "actor": "inv-tech-67ec2fda@example.invalid",
+    "screen": "Kết thúc lượt",
+    "purpose": "Để lại công việc cho lượt hai",
+    "action": "Nhập kết quả và bỏ chọn Completed",
+    "expected": "Lượt đầu Incomplete",
+    "actual": "Form được nhập và checkbox bỏ chọn",
+    "status": "PASS",
+    "document_ids": [
+      "naj7ma1raj"
+    ],
+    "at": "2026-12-09T06:06:58.045Z",
+    "screenshot": "screenshots/07-finish1-filled.jpg"
+  },
+  {
+    "case_id": "C-BR-002",
+    "step_id": "08-visit1-incomplete",
+    "actor": "inv-tech-67ec2fda@example.invalid",
+    "screen": "SHD Visit",
+    "purpose": "Xác nhận trạng thái lượt đầu đã lưu",
+    "action": "Gửi finish_visit một lần",
+    "expected": "naj7ma1raj Incomplete",
+    "actual": "Đối chiếu form sau ghi",
+    "status": "PASS",
+    "document_ids": [
+      "naj7ma1raj"
+    ],
+    "at": "2026-12-09T06:07:06.084Z",
+    "screenshot": "screenshots/08-visit1-incomplete.jpg"
+  },
+  {
+    "case_id": "C-BR-002",
+    "step_id": "09-start2-filled",
+    "actor": "inv-tech-67ec2fda@example.invalid",
+    "screen": "Bắt đầu lượt hai",
+    "purpose": "Kiểm form trước khi chuyển lượt",
+    "action": "Mở lại WO trong cùng SPA, mở start_visit",
+    "expected": "Form có cùng WO",
+    "actual": "luck57leks điền sẵn",
+    "status": "PASS",
+    "document_ids": [
+      "luck57leks"
+    ],
+    "at": "2026-12-09T06:07:12.079Z",
+    "screenshot": "screenshots/09-start2-filled.jpg"
+  },
+  {
+    "case_id": "C-BR-002",
+    "step_id": "10-visit2",
+    "actor": "inv-tech-67ec2fda@example.invalid",
+    "screen": "SHD Visit",
+    "purpose": "Kiểm lỗi hiển thị lượt cũ sau chuyển route",
+    "action": "Gửi start_visit lần hai một lần",
+    "expected": "Lượt mới khác visit1, Started",
+    "actual": "URL và form o4mdq4spm8 Started, không reload",
+    "status": "PASS",
+    "document_ids": [
+      "naj7ma1raj",
+      "o4mdq4spm8"
+    ],
+    "at": "2026-12-09T06:07:20.431Z",
+    "screenshot": "screenshots/10-visit2.jpg"
+  },
+  {
+    "case_id": "C-BR-002",
+    "step_id": "11-consume2-filled",
+    "actor": "inv-tech-67ec2fda@example.invalid",
+    "screen": "Ghi tiêu hao lượt hai",
+    "purpose": "Dùng lượng vật tư còn lại cho đúng lượt",
+    "action": "Nhập quantity 1 trên visit2",
+    "expected": "Form tham chiếu o4mdq4spm8",
+    "actual": "Form có visit2 và reservation gốc",
+    "status": "PASS",
+    "document_ids": [
+      "o4mdq4spm8",
+      "lufk9ii93e"
+    ],
+    "at": "2026-12-09T06:07:26.820Z",
+    "screenshot": "screenshots/11-consume2-filled.jpg"
+  },
+  {
+    "case_id": "C-BR-002",
+    "step_id": "12-use2",
+    "actor": "inv-tech-67ec2fda@example.invalid",
+    "screen": "SHD Material Use",
+    "purpose": "Kiểm form nguồn sau consume lượt hai",
+    "action": "Gửi quantity1 một lần",
+    "expected": "Use mới khác use1, đúng visit2",
+    "actual": "URL/form o9igtf5q86 Consumed, không reload",
+    "status": "PASS",
+    "document_ids": [
+      "none7ukld6",
+      "o9igtf5q86",
+      "o4mdq4spm8"
+    ],
+    "at": "2026-12-09T06:07:38.810Z",
+    "screenshot": "screenshots/12-use2.jpg"
+  },
+  {
+    "case_id": "C-BR-003",
+    "step_id": "13-reservation-source",
+    "actor": "inv-keeper-67ec2fda@example.invalid",
+    "screen": "SHD Reservation",
+    "purpose": "Đọc hạn giữ chỗ đã lưu có phần microsecond",
+    "action": "Đổi sang thủ kho và mở reservation gốc",
+    "expected": "Hạn nguồn có microsecond",
+    "actual": "2026-12-14 13:03:22.608368",
+    "status": "PASS",
+    "document_ids": [
+      "lufk9ii93e"
+    ],
+    "at": "2026-12-09T06:08:09.220Z",
+    "screenshot": "screenshots/13-reservation-source.jpg"
+  },
+  {
+    "case_id": "C-BR-003",
+    "step_id": "14-default-date-fail",
+    "actor": "inv-keeper-67ec2fda@example.invalid",
+    "screen": "Cảnh báo định dạng ngày",
+    "purpose": "Tái hiện lỗi khi mở form từ ngày có microsecond",
+    "action": "Mở reserve từ reservation, đóng form để đọc cảnh báo",
+    "expected": "Không có cảnh báo cho giá trị từ DB",
+    "actual": "Date 2026-12-14 13:03:22.608368 must be in format yyyy-mm-dd",
+    "status": "FAIL",
+    "document_ids": [
+      "lufk9ii93e"
+    ],
+    "at": "2026-12-09T06:08:32.189Z",
+    "screenshot": "screenshots/14-default-date-fail.jpg"
+  },
+  {
+    "case_id": "C-BR-003",
+    "step_id": "15-default-date-fixed",
+    "actor": "inv-keeper-67ec2fda@example.invalid",
+    "screen": "Giữ chỗ vật tư",
+    "purpose": "Kiểm mở form từ giá trị nguồn sau sửa",
+    "action": "Clear cache, reload, mở lại reserve từ cùng nguồn",
+    "expected": "Chỉ form reserve, ngày mặc định hợp lệ",
+    "actual": "Default/value 2026-12-14 13:03:22, chỉ 1 dialog, source vẫn có .608368",
+    "status": "PASS",
+    "document_ids": [
+      "lufk9ii93e"
+    ],
+    "at": "2026-12-09T06:09:53.089Z",
+    "screenshot": "screenshots/15-default-date-fixed.jpg"
+  },
+  {
+    "case_id": "C-BR-003",
+    "step_id": "16-reserve-filled",
+    "actor": "inv-keeper-67ec2fda@example.invalid",
+    "screen": "Giữ chỗ vật tư",
+    "purpose": "Xác nhận form giữ chỗ với ngày mặc định",
+    "action": "Bổ sung 1 đơn vị synthetic qua native prerequisite, nhập quantity1, giữ nguyên ngày",
+    "expected": "Form có ngày đến giây và quantity1",
+    "actual": "Ngày mặc định hợp lệ, không sửa tay",
+    "status": "PASS",
+    "document_ids": [
+      "luck57leks"
+    ],
+    "at": "2026-12-09T06:10:28.017Z",
+    "screenshot": "screenshots/16-reserve-filled.jpg"
+  },
+  {
+    "case_id": "C-BR-003",
+    "step_id": "17-reserve-result",
+    "actor": "inv-keeper-67ec2fda@example.invalid",
+    "screen": "SHD Reservation",
+    "purpose": "Đối chiếu giữ chỗ thành công sau sửa",
+    "action": "Bấm Ghi nhận một lần, giữ ngày mặc định",
+    "expected": "Reservation mới Held quantity1",
+    "actual": "q24ve8f50p Held quantity1, expiry 2026-12-14 13:03:22",
+    "status": "PASS",
+    "document_ids": [
+      "luck57leks",
+      "q24ve8f50p"
+    ],
+    "at": "2026-12-09T06:11:22.968Z",
+    "screenshot": "screenshots/17-reserve-result.jpg"
+  }
+]

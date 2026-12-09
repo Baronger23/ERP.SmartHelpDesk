@@ -1,0 +1,84 @@
+[
+  {
+    "label": "AIS",
+    "company": "AIS Synthetic",
+    "site": "shd-test.p1-p2-ready-final-ais.localhost",
+    "scope": {
+      "company": "AIS Synthetic",
+      "customer": "SHD Shared Customer",
+      "site": "P1-SHARED-SITE"
+    },
+    "request": {
+      "doctype": "SHD Request",
+      "name": "P1-SHARED-REQUEST",
+      "status": "Received",
+      "revision": 1
+    },
+    "replay_payload": {
+      "company": "AIS Synthetic",
+      "customer": "SHD Shared Customer",
+      "site": "P1-SHARED-SITE",
+      "subject": "AIS ONLY compressor inspection",
+      "equipment": "P1-SHARED-EQUIPMENT",
+      "reported_at": "2026-12-09 20:15:14.207836",
+      "received_at": "2026-12-09 20:15:14.207836"
+    },
+    "file_url": "/private/files/p1-shared270808.txt",
+    "unique_request": "iur809spd5",
+    "file_sha256": "83a77cddc781f139b72635acfd5307195a8765971f4d107f5887ac9dfa000e26",
+    "users": [
+      "manager",
+      "customer",
+      "dispatch",
+      "tech",
+      "accounting",
+      "service",
+      "switched"
+    ],
+    "db_identity": [
+      "_79e581ba4d244d1b",
+      "_79e581ba4d244d1b@localhost"
+    ]
+  },
+  {
+    "label": "BMS",
+    "company": "BMS Synthetic",
+    "site": "shd-test.p1-p2-ready-final-bms.localhost",
+    "scope": {
+      "company": "BMS Synthetic",
+      "customer": "SHD Shared Customer",
+      "site": "P1-SHARED-SITE"
+    },
+    "request": {
+      "doctype": "SHD Request",
+      "name": "P1-SHARED-REQUEST",
+      "status": "Received",
+      "revision": 1
+    },
+    "replay_payload": {
+      "company": "BMS Synthetic",
+      "customer": "SHD Shared Customer",
+      "site": "P1-SHARED-SITE",
+      "subject": "BMS ONLY compressor inspection",
+      "equipment": "P1-SHARED-EQUIPMENT",
+      "reported_at": "2026-12-09 20:17:10.049711",
+      "received_at": "2026-12-09 20:17:10.049711"
+    },
+    "file_url": "/private/files/p1-shared8d3055.txt",
+    "unique_request": "k34rtk97g0",
+    "file_sha256": "ef872f727b20e239d8e8278196b7a38d027bc4457b1258c3edb91624566d4a4d",
+    "users": [
+      "manager",
+      "customer",
+      "dispatch",
+      "tech",
+      "accounting",
+      "service",
+      "switched"
+    ],
+    "db_identity": [
+      "_faf3436e6cc8d00e",
+      "_faf3436e6cc8d00e@localhost"
+    ]
+  }
+]

@@ -16,6 +16,11 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - name: Verify documentation and offline regressions
+        run: |
+          python3 scripts/docs/check_docs.py
+          python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+          node scripts/tests/check_purchase_supply_dialog.cjs
       - name: Link checkout on the dedicated CI Bench
         env:
           BENCH_DIR: ${{ vars.SHD_BENCH_DIR }}
@@ -32,9 +37,12 @@ jobs:
         env:
           SHD_DB_ROOT_PASSWORD: ${{ secrets.SHD_DB_ROOT_PASSWORD }}
           BENCH_DIR: ${{ vars.SHD_BENCH_DIR }}
-        run: python3 scripts/tests/run_bench_checks.py --site shd-test.ci.localhost
+        run: >-
+          python3 scripts/tests/run_bench_checks.py
+          --site shd-test.ci.localhost --delivery
+          --output "${{ runner.temp }}/bench-evidence/business_validation.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: bench-evidence
-          path: data/business_validation.json
+          path: ${{ runner.temp }}/bench-evidence/

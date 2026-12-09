@@ -1,8 +1,8 @@
 # Lộ trình triển khai và nghiệm thu SaaS
 
-Status: Active | Scope: kế hoạch đề xuất P0–P8 | Updated: 2026-12-09
+Status: Active | Scope: tiêu chí P0–P8 và trạng thái implementation | Updated: 2026-12-09
 
-P0/P1 Verified trong profile local synthetic, gồm native/HTTP/queue/migration/restore và browser tại [pack P0/P1](p1-multi-tenancy/README.md). P0_COMPLETE=YES, P1_COMPLETE=YES, P2_READY=YES theo các gate đã chạy và giới hạn được ghi. P2–P8 ở trạng thái Planned và các ca tương ứng NOT RUN. Mô tả phase bên dưới giữ mục tiêu và acceptance đã đặt trước triển khai. Trạng thái kiểm thực nằm tại [acceptance](p1-multi-tenancy/acceptance.md) và [delivery tracker](../delivery/README.md).
+P0/P1 Verified trong profile local synthetic tại [pack P0/P1](p1-multi-tenancy/README.md). P2 Verified local, P2_COMPLETE=YES/P3_READY=YES tại [pack P2](p2-control-plane/README.md); P3–P8 Planned/NOT RUN. Quyết định một sản phẩm và Orbit được cập nhật vào tiêu chí, không sửa evidence lịch sử. Fresh wrapper P1 bổ sung đạt109/109 PASS. Mỗi phase dưới giữ mục tiêu, scope/files/dependencies, acceptance/tests/regression, deliverables, rủi ro và rollback; current run khác kế hoạch. Trạng thái chung ở [delivery tracker](../delivery/README.md).
 
 ~~~mermaid
 flowchart LR
@@ -57,18 +57,18 @@ P3/P4 và P5/P6 có thể phát triển song song sau P2 theo dependency. P7 cor
 ## P2 — Control Plane
 
 - **Mục tiêu**. Tạo `shd_platform`, provisioning self-service có kiểm, vận hành được khi retry/crash. F03, F10/F11.
-- **Phạm vi**. Tenant/Domain/Binding/Membership, lifecycle, audit, receipts/outbox, reconciler/executor và platform v1. Minimal plan/policy snapshot cho pilot. Console alpha để tra và quản lý operation, có thể dùng Frappe admin trước khi React Console build. Không mở billing thật.
-- **File và dependency**. `apps/shd_platform/`, `infra/provisioning-executor/`, `apps/smart_helpdesk/smart_helpdesk/platform_bridge/`, `provision.py` và `deploy/staging.example.json` làm mẫu bootstrap, `scripts/tests/saas/test_provisioning.py`. Cần P1, vault/broker, account/role matrix và supported profile.
-- **Acceptance**. Provision end-to-end từ Verified đến Active, mọi operation có audit, retry cùng request hội tụ về một binding/route. Edge và worker chỉ nhận policy đã xác thực. Worker API không mang quyền tùy ý với site/data plane. Hai tenant tồn tại song song, suspend/resume và orphan recovery đúng postconditions.
+- **Phạm vi**. Tenant/Binding/Membership/onboarding, lifecycle, license/validity, audit, durable receipts/jobs, reconciler/executor và platform v1. Một sản phẩm M01–M10, không multi-plan hoặc pricing feature gate. React Console Orbit là deliverable bắt buộc, đăng nhập thực và phân biệt Admin/Owner. Manual confirm/activate/suspend/resume/renew, usage vận hành. Không thanh toán/provider AI thật; commercial policy chưa quyết định.
+- **File và dependency**. `apps/shd_platform/`, `infra/provisioning-executor/`, `infra/deploy/platform_local.py`, `apps/smart_helpdesk/smart_helpdesk/platform_bridge/`, `tenant_boundary.py`, `frontends/saas-console/`, ba shared packages, npm lockfile và `scripts/tests/saas/platform_*.py`. Tái sử dụng `_native` từ `provision.py`, giữ bootstrap doanh nghiệp tách demo. Cần P1 ingress/DB/session, bounded broker, account matrix và profile `vn-vnd-1`; VND là profile ERP, không phải quyết định tiền tệ bán SaaS.
+- **Acceptance**. Đăng ký từ UI/API thật → Admin confirm → site/database/principal riêng, cài/migrate Frappe/ERPNext/SHD, Company/roles/defaults/service/Admin, không seed customer/equipment/chứng từ → Ready/Pending chưa mở ERP → Admin manual activation → Tenant Admin đăng nhập Desk. Mọi operation có audit, duplicate/retry hội tụ một binding/route. Edge/worker chỉ nhận policy đã xác thực; executor allowlist không nhận shell/SQL tùy ý. Hai tenant song song, suspend/resume/session/queued jobs, recovery và quarantine đúng postconditions. Console typecheck/build, responsive/light-dark/keyboard/deep-refresh và errors/loading/empty có bằng chứng thật.
 - **Test cases và hồi quy**. P2-T1 hai signup cùng slug nhận một reservation; key/payload conflict. P2-T2 inject crash sau mỗi side effect, trước ghi receipt, mất Redis và lease takeover. P2-T3 stale fence hoặc mismatched site/owner bị từ chối, ManualReview không auto delete. P2-T4 control outage và suspend race, auth scope Console, config commit boundary, attach site có dữ liệu. Chạy R-DOM, R-SEC, R-OPS và versioned platform contract tests.
-- **Deliverables**. DocTypes, API/schema/examples, reconciler, console alpha, runbook operators, structured audit và staged operations evidence.
+- **Deliverables**. 12 DocTypes/schema, typed API, worker/executor/broker, Console Orbit, canonical architecture/security/model/lifecycle/API, operations guide, acceptance/regression, illustrated UI report và closeout tại [P2](p2-control-plane/README.md). Current implementation và từng run tách khỏi tiêu chí, chưa chạy không đánh PASS.
 - **Rủi ro / rollback**. Chiếm domain, orphan DB hoặc split brain. Kill switch enrollment/worker, drain, giữ mapping last-good, cách ly incomplete sites. Pause/freeze desired state và reconcile thủ công có audit.
 
 ## P3 — React Customer Portal
 
 - **Mục tiêu**. Portal same-origin có parity end-to-end với `/shd_portal`. F04/F07, F11.
 - **Phạm vi**. Build workspace/typed client, Vite manifest, server shell/CSRF, danh sách/chi tiết, intake, quyết định dự toán và nghiệm thu. Role navigation, UI responsive/accessibility và typed payload/version. Chỉ thêm projection/bootstrap nếu gap có contract test.
-- **File và dependency**. `frontends/customer-portal/`, `packages/frappe-client/`, `packages/shd-contracts/`, `packages/ui/`, pnpm manifests, `www/` shell mới và assets builder. Đối chiếu `portal_queries.py`, `api.py`, `customer_portal.js` và IC-01. Cần P2 tenant routing/policy và pin toolchain.
+- **File và dependency**. `frontends/customer-portal/`, `packages/frappe-client/`, `packages/shd-contracts/`, `packages/ui/`, npm workspace/lockfile, `www/` shell mới và assets builder. Dùng lại Orbit và transport P2. Đối chiếu `portal_queries.py`, `api.py`, `customer_portal.js` và IC-01. Cần P2 tenant routing/policy và compatibility gate cho schema business.
 - **Acceptance**. Website User scoped hoàn tất intake và đọc progress, duyệt/từ chối hồ sơ hợp lệ và nghiệm thu đúng thẩm quyền. Reload/retry không nhân request/decision. Website User không vào staff capabilities. A/B host/session độc lập.
 - **Test cases và hồi quy**. P3-T1 so Portal mới/cũ với cùng oracle projection. P3-T2 double click và mất response, key replay cùng ID. P3-T3 revoke role/grant/authority giữa read và submit, stale estimate, inaccessible ID. P3-T4 mobile/keyboard/login/logout/no-store/history và relative deep link. Chạy R-SEC, R-UI, R-DOM M01/M02/M03/M07.
 - **Deliverables**. Portal bundle, typed adapter, mock schema fixtures, browser report và flag rollout.
@@ -84,14 +84,14 @@ P3/P4 và P5/P6 có thể phát triển song song sau P2 theo dependency. P7 cor
 - **Deliverables**. Hai app build, matrix quyền Dashboard/KTV, browser evidence cho M02–M08 và guide chuyển về Desk.
 - **Rủi ro / rollback**. UI bỏ gate tài chính/nghiệp vụ hoặc cache cũ. Tắt action flags rồi routes, về `/shd_work` hoặc Desk, giữ server authority và ledger.
 
-## P5 — Subscription, Entitlement và Billing
+## P5 — License, Subscription và Billing cho một sản phẩm
 
-- **Mục tiêu**. Quản lý plan, snapshot, usage và invoice thuê bao với replay-safe billing. F08, F11, F13.
-- **Phạm vi**. Platform plan/price/subscription revision, service outbox/inbox, usage metric và watermark, sandbox provider, grace period và suspend reconcile. React SaaS Console hoàn thiện account owner/billing/ops screens. Enable shadow metrics trước thu phí. Chốt provider/market rules qua review.
+- **Mục tiêu**. Mở rộng license/validity/history P2 thành subscription và billing replay-safe sau khi chốt commercial policy. Một sản phẩm M01–M10. F08, F11, F13.
+- **Phạm vi**. License/subscription revisions, manual reference/payment history, usage metric/watermark, outbox/inbox và provider sandbox khi được chọn. Không catalog nhiều plan, upgrade/downgrade hoặc bán riêng module. Giá, tiền tệ thương mại, chu kỳ/trial, một lần hay định kỳ, grace/retention/tax và provider phải được quyết định trước phần triển khai phụ thuộc. Console bổ sung billing/usage screens với dữ liệu thật. Shadow metrics trước thu phí.
 - **File và dependency**. `apps/shd_platform/shd_platform/{subscriptions,metering,billing,api}/`, `platform_bridge/`, `frontends/saas-console/`, `packages/platform-contracts/`, `scripts/tests/saas/test_billing.py`. Cần P2, provider sandbox, pricing/retention policy và data minimization.
 - **Acceptance**. Một sản phẩm billing theo tenant/kỳ/revision, reconcile invoice provider khớp rollup, late/duplicate events và usage corrections có audit. Tenant Desk/UI không cần truy cập CP để ghi ERP. Suspend/resume đúng reason/role; không có chênh invoice/ledger native do billing SaaS.
-- **Test cases và hồi quy**. P5-T1 signed webhook, duplicate/out-of-order và timeout sau provider accept. P5-T2 usage batches khớp từng tenant, duplicate hash conflict, late usage và correction. P5-T3 expiry/rotate signing key và revoke; CP outage theo continuity policy. P5-T4 unpaid→grace→suspend→resume, thay plan có version, security lock thắng payment. Chạy R-DOM M07/M10, R-SEC, R-OPS và Console browser.
-- **Deliverables**. Plan/price catalog, sandbox connector, billing/usage reports, Console và reconciliation evidence.
+- **Test cases và hồi quy**. P5-T1 signed webhook, duplicate/out-of-order và timeout sau provider accept nếu gateway được chọn. P5-T2 usage batches theo tenant, duplicate hash conflict, late usage/correction. P5-T3 expiry/rotate signing key/revoke; CP outage theo continuity policy. P5-T4 validity/payment transition theo policy được chốt, security lock thắng payment. Chạy R-DOM M07/M10, R-SEC, R-OPS và Console browser.
+- **Deliverables**. Commercial decision record một sản phẩm, license/payment history, sandbox connector nếu được chọn, billing/usage reports và reconciliation evidence. Không invoice SaaS trong ledger M07 của tenant.
 - **Rủi ro / rollback**. Overcharge hoặc unintentional suspend. Disable charge emission và automated suspension, giữ ledger/outbox ở shadow, reconciliation trước resume. Invoice đã phát xử lý bằng adjustment phù hợp.
 
 ## P6 — AI Multi-tenancy

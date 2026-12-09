@@ -1,0 +1,70 @@
+{
+  "run_id": "2026-12-09-p2-operations-003",
+  "task_ids": [
+    "P2-T2",
+    "P2-T3",
+    "P2-T4"
+  ],
+  "finished_at": "2026-12-09T14:48:51.104238+00:00",
+  "layer": "native-https/outage/ingress/RQ",
+  "environment": {
+    "control_site": "platform.p2-dec09a.localhost",
+    "target": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+    "continuity": "b7ed020b-ff03-4ebf-ac02-603bd20b8c17",
+    "mode": "registry-review"
+  },
+  "commands": [
+    {
+      "command": "platform_operations.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P2-forged-registry-keeps-manual-review",
+      "status": "PASS",
+      "actual": {
+        "operation_id": "b38d6bb5-effd-419d-ab42-22cc1eb6dffa",
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "kind": "suspend",
+        "status": "ManualReview",
+        "step": "publish",
+        "attempts": 1,
+        "error_code": "MANIFEST_MISMATCH",
+        "next_retry_at": null,
+        "completed_steps": [
+          "disable"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-reviewed-registry-pointer-valid",
+      "status": "PASS",
+      "actual": {
+        "generation": 18,
+        "hosts": 4,
+        "error": null
+      }
+    },
+    {
+      "test_id": "P2-forged-registry-cannot-blind-retry",
+      "status": "PASS",
+      "actual": {
+        "http": 409,
+        "error": {
+          "code": "MANUAL_REVIEW_REQUIRED",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-forged-registry-quarantines-target-only",
+      "status": "PASS",
+      "actual": {}
+    }
+  ],
+  "limitations": [
+    "Synthetic single-machine pool; no production HA or RTO claim. Control Redis loss is real FLUSHDB on the owned CP instances only."
+  ],
+  "overall_status": "PASS"
+}

@@ -1,0 +1,1936 @@
+{
+  "run_id": "2026-12-09-p2-closeout-001",
+  "finished_at": "2026-12-09T15:37:24.909145+00:00",
+  "task_ids": [
+    "P2"
+  ],
+  "layer": "local-synthetic-closeout",
+  "code_ref": {
+    "base_sha": "e2379c1c612c128c4f5f112c09b69b2b6bd8240f",
+    "branch": "saas",
+    "dirty": true,
+    "source_manifest_sha256": "b93fc832e9de1f5a34eb4d1a0fef70f68d82fad633e22e0358bfb27eff39eaab"
+  },
+  "environment": {
+    "control_url": "https://platform.p2-dec09a.localhost:8444/console/",
+    "synthetic": true
+  },
+  "commands": [
+    {
+      "command": "P2 evidence/source/credential consistency review",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P2-registration-and-contract",
+      "status": "PASS"
+    },
+    {
+      "test_id": "P2-fresh-native-provision",
+      "status": "PASS"
+    },
+    {
+      "test_id": "P2-privileges-and-isolation",
+      "status": "PASS"
+    },
+    {
+      "test_id": "P2-crash-fencing-adoption",
+      "status": "PASS"
+    },
+    {
+      "test_id": "P2-registry-and-quarantine",
+      "status": "PASS"
+    },
+    {
+      "test_id": "P2-outage-redis-admission-expiry",
+      "status": "PASS"
+    },
+    {
+      "test_id": "P2-scheduler-and-retirement",
+      "status": "PASS"
+    },
+    {
+      "test_id": "P2-ui-e2e-and-accessibility",
+      "status": "PASS"
+    },
+    {
+      "test_id": "P2-credential-rotation-and-scan",
+      "status": "PASS"
+    },
+    {
+      "test_id": "P2-source-and-build",
+      "status": "PASS"
+    },
+    {
+      "test_id": "P2-P1-regression",
+      "status": "PASS"
+    },
+    {
+      "test_id": "P2-user-work-preservation",
+      "status": "PASS"
+    }
+  ],
+  "admitted_assertions": {
+    "PASS": 307,
+    "FAIL": 0,
+    "NOT_RUN": 0
+  },
+  "admitted_rows": [
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-owned-pending-fixture",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-accepted-confirm-1",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-crash-before-receipt-55752831-bootstrap",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-adoption-existing-data-created",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-unexpected-data-quarantined",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-no-auto-delete-or-activation",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-accepted-inspect-6",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-readonly-adoption-inspection",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-adoption-requires-reviewed-hash",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-accepted-adopt-9",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-adoption-detects-data-change",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-accepted-inspect-11",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-adoption-reinspection",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-accepted-adopt-13",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-explicit-adoption-ready",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-recovered-site-still-pending-license",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-accepted-activate-16",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-adopted-data-manual-activation",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "test_id": "P2-active-after-recovery",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-bootstrap-001",
+      "test_id": "P2-bootstrap-owned-requested",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-bootstrap-001",
+      "test_id": "P2-bootstrap-confirm-real",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-bootstrap-001",
+      "test_id": "P2-bootstrap-fresh-native-verify",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-bootstrap-001",
+      "test_id": "P2-bootstrap-ready-remains-unpublished",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-bootstrap-001",
+      "test_id": "P2-bootstrap-native-home-complete",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-bootstrap-001",
+      "test_id": "P2-bootstrap-no-customers-seeded",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-boundary-001",
+      "test_id": "P2-native-company-positive",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-boundary-001",
+      "test_id": "P2-forged-routing-headers-stay-canonical",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-boundary-001",
+      "test_id": "P2-cross-control-session-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-boundary-001",
+      "test_id": "P2-cross-other-tenant-session-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-boundary-001",
+      "test_id": "P2-unknown-host-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-boundary-001",
+      "test_id": "P2-sni-host-mismatch-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-boundary-001",
+      "test_id": "P2-native-private-file-positive",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-boundary-001",
+      "test_id": "P2-native-private-file-guest-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-boundary-001",
+      "test_id": "P2-private-file-other-site-no-data",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-boundary-001",
+      "test_id": "P2-protected-location-internal-only",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-boundary-001",
+      "test_id": "P2-direct-backend-without-trust-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-owned-pending-fixture",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-accepted-confirm-1",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-crash-before-receipt-7799f420-allocate",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-crash-before-receipt-7799f420-install",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-crash-before-receipt-7799f420-bootstrap",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-crash-before-receipt-7799f420-verify",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-all-provision-crashes-recovered",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-recovered-site-still-pending-license",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-accepted-activate-8",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-crash-before-receipt-a46ebc0e-publish",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-crash-before-receipt-a46ebc0e-enable",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-activation-crashes-recovered",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-accepted-suspend-12",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-crash-before-receipt-61b8e1b8-disable",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-suspend-crash-recovered",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-accepted-resume-15",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-transient-retry-resume",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "test_id": "P2-active-after-recovery",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-fencing-001",
+      "test_id": "P2-fence-initial-real-claim",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-fencing-001",
+      "test_id": "P2-fence-real-rr-stale-view",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-fencing-001",
+      "test_id": "P2-stale-receipt-rejected",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-fencing-001",
+      "test_id": "P2-stale-complete-rejected",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-fencing-001",
+      "test_id": "P2-stale-failure-rejected",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-fencing-001",
+      "test_id": "P2-current-executor-binding-positive",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-fencing-001",
+      "test_id": "P2-mismatched-pool-rejected",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-fencing-001",
+      "test_id": "P2-mismatched-generation-rejected",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-fencing-001",
+      "test_id": "P2-executor-wire-signature",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-fencing-001",
+      "test_id": "P2-executor-wire-stale-fence",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-fencing-001",
+      "test_id": "P2-executor-wire-expired",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-fencing-001",
+      "test_id": "P2-executor-wire-audience",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-fencing-001",
+      "test_id": "P2-executor-wire-arbitrary-command",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-guest-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-concurrent-same-key",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-idempotency-conflict",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-slug-reservation",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-slug-injection-0",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-slug-injection-1",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-slug-injection-2",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-slug-injection-3",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-slug-injection-4",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-slug-injection-5",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-owner-deny-confirm",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-owner-deny-activate",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-owner-deny-suspend",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-owner-deny-resume",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-owner-deny-renew",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-owner-deny-decommission",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-owner-deny-retry",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-owner-deny-inspect",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-owner-deny-adopt",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-activation-before-ready",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-denial-no-transition",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-other-owner-id",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-native-list-positive-and-scope",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-native-cross-owner-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-native-owner-write-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-native-admin-command-only",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-csrf-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-page-positive",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-next-page-scoped",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-cursor-cross-principal-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-cursor-tamper-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-single-product-schema-plan",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-single-product-schema-price",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-single-product-schema-features",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-single-product-schema-shell",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-operational-usage",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "test_id": "P2-HTTP-technical-rate-limit",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-003",
+      "test_id": "P2-forged-registry-keeps-manual-review",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-003",
+      "test_id": "P2-reviewed-registry-pointer-valid",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-003",
+      "test_id": "P2-forged-registry-cannot-blind-retry",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-003",
+      "test_id": "P2-forged-registry-quarantines-target-only",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-operations-owned-active-fixtures",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-active-static-file-admission",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-native-job-admitted-before-suspend",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-running-job-finishes-after-pause",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-queued-job-denied-on-paused-site",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-other-site-job-after-denial",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-paused-file-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-control-plane-outage-data-plane-continuity",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-control-outage-static-file-continuity",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-durable-job-survives-control-redis-loss",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-recovered-suspend-policy",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-license-before-expiry",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-expired-http-with-control-down",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-expired-static-file-with-control-down",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-expiry-other-site-continuity",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-expiry-reconciled-after-recovery",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-decommission-retains-database",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "test_id": "P2-decommission-unpublishes-route",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-control-operator-login-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-control-db-broker-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-control-signing-key-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-control-control-config",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-control-executor-key",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-control-data-0-read",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-control-data-0-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-control-data-1-read",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-control-data-1-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-control-data-2-read",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-control-data-2-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-control-data-3-read",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-control-data-3-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-control-data-4-read",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-control-data-4-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-control-control-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-worker-operator-login-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-worker-db-broker-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-worker-signing-key-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-worker-control-config",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-worker-executor-key",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-worker-data-0-read",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-worker-data-0-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-worker-data-1-read",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-worker-data-1-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-worker-data-2-read",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-worker-data-2-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-worker-data-3-read",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-worker-data-3-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-worker-data-4-read",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-worker-data-4-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-worker-control-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-data-operator-login-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-data-db-broker-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-data-signing-key-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-data-control-config",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-data-executor-key",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-data-data-0-read",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-data-data-0-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-data-data-1-read",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-data-data-1-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-data-data-2-read",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-data-data-2-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-data-data-3-read",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-data-data-3-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-data-data-4-read",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-data-data-4-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-uid-data-control-policy-write-deny",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-process-uid-control",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-process-uid-data",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-process-uid-worker",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-process-uid-executor",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-broker-execute-only",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-broker-system-tables-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-broker-input-allowlist",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-broker-allocation-owner-mismatch",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-reference-p1-positive-0",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-protected-p1-http-positive-0",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-reference-p1-positive-1",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-protected-p1-http-positive-1",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-own-positive-0",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-no-implicit-platform-erp-admin-0",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-0-reference-control-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-0-reference-p1-0-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-0-reference-p1-1-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-0-1-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-0-2-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-0-3-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-0-4-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-own-positive-1",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-no-implicit-platform-erp-admin-1",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-1-reference-control-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-1-reference-p1-0-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-1-reference-p1-1-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-1-0-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-1-2-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-1-3-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-1-4-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-own-positive-2",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-no-implicit-platform-erp-admin-2",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-2-reference-control-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-2-reference-p1-0-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-2-reference-p1-1-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-2-0-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-2-1-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-2-3-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-2-4-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-own-positive-3",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-no-implicit-platform-erp-admin-3",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-3-reference-control-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-3-reference-p1-0-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-3-reference-p1-1-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-3-0-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-3-1-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-3-2-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-3-4-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-own-positive-4",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-no-implicit-platform-erp-admin-4",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-4-reference-control-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-4-reference-p1-0-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-4-reference-p1-1-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-4-0-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-4-1-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-4-2-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-db-cross-4-3-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "test_id": "P2-distinct-native-db-principals",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-recovery-007",
+      "test_id": "P2-recovery-same-operation",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-recovery-007",
+      "test_id": "P2-recovery-provision",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-recovery-007",
+      "test_id": "P2-ready-pending",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-recovery-007",
+      "test_id": "P2-unpublished-site",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-recovery-007",
+      "test_id": "P2-activate-accepted",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-recovery-007",
+      "test_id": "P2-activation-complete",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-recovery-007",
+      "test_id": "P2-native-tenant-admin-desk",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-recovery-007",
+      "test_id": "P2-active-url",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-scheduler-002",
+      "test_id": "P2-scheduler-active-fixtures",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-scheduler-002",
+      "test_id": "P2-scheduler-native-lock-running",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-scheduler-002",
+      "test_id": "P2-scheduler-denies-suspended-only",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-scheduler-002",
+      "test_id": "P2-scheduler-restored-after-resume",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-scheduler-002",
+      "test_id": "P2-scheduler-pending-sites-not-admitted",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-002",
+      "test_id": "ui-01-mobile-390-ready",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-002",
+      "test_id": "ui-02-drawer-open",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-002",
+      "test_id": "ui-03-keyboard-wrap",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-002",
+      "test_id": "ui-04-escape-focus-restored",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-002",
+      "test_id": "ui-05-mobile-dark",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-002",
+      "test_id": "ui-06-desktop-ready",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-002",
+      "test_id": "P2-operations-owned-active-fixtures",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-002",
+      "test_id": "P2-active-static-file-admission",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-002",
+      "test_id": "P2-ingress-validation-keeps-generation",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-002",
+      "test_id": "P2-failed-suspend-fails-closed-only-target",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-002",
+      "test_id": "P2-ingress-health-restores-last-good",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-002",
+      "test_id": "P2-rollback-other-tenant-continuity",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-002",
+      "test_id": "P2-registry-reject-stale",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-002",
+      "test_id": "P2-registry-reject-forged",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-01-console-login",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-03-owner-session-ready",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-04-registration-form",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-05-registration-intent",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-06-request-accepted",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-07-admin-separate-login",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-08-admin-session",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-09-admin-review",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-10-admin-deep-refresh",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-11-admin-confirmation-form",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-12-admin-reason",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-14-owner-ready-pending",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-15-admin-ready-pending",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-16-license-review",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-17-license-intent",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-18-admin-active",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-19-owner-active",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-20-tenant-native-login",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-22-native-desk-ready",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-23-native-company-isolation",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-24-suspend-review",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-25-suspend-intent",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-26-admin-suspended",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-27-owner-suspended",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-28-erp-denied-when-suspended",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-29-resume-review",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-30-resume-intent",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-31-admin-resumed",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-32-owner-resumed",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-33-erp-session-revoked",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-34-owner-mobile-dark",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-35-mobile-navigation",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-37-mobile-light",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-39-real-network-loading",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-40-owner-mobile-list",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-41-network-error",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-42-network-recovered",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-43-owner-logout",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-44-back-after-logout",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-45-empty-owner",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-46-owner-scope-denial",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-47-empty-owner-logout",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-48-worker-console-denied",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-49-worker-logout",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-50-owner-restored-desktop",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "test_id": "ui-51-native-relogin-after-resume",
+      "status": "PASS"
+    },
+    {
+      "run_id": "2026-12-09-p2-closeout-001",
+      "test_id": "P2-retired-synthetic-credential-rejected",
+      "status": "PASS",
+      "actual": {
+        "http": 401
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-closeout-001",
+      "test_id": "P2-rotated-private-export-login-positive",
+      "status": "PASS",
+      "actual": {
+        "http": 200
+      }
+    }
+  ],
+  "historical_raw_p2_prefix_counts": {
+    "PASS": 812,
+    "FAIL": 36
+  },
+  "historical_raw_runs": [
+    {
+      "run_id": "2026-12-09-p2-adoption-001",
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 19
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-api-001",
+      "overall_status": "FAIL",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 2
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-api-002",
+      "overall_status": "FAIL",
+      "counts": {
+        "PASS": 7,
+        "FAIL": 2
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-bootstrap-001",
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 6
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-boundary-001",
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 11
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-001",
+      "overall_status": "FAIL",
+      "counts": {
+        "PASS": 46,
+        "FAIL": 5
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-browser-002",
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 6
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-001",
+      "overall_status": "FAIL",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 1
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-crashes-002",
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 18
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-fencing-001",
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 13
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-http-001",
+      "overall_status": "FAIL",
+      "counts": {
+        "PASS": 33,
+        "FAIL": 1
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-http-002",
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 34
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-http-003",
+      "overall_status": "FAIL",
+      "counts": {
+        "PASS": 27,
+        "FAIL": 1
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-http-004",
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 37
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-001",
+      "overall_status": "FAIL",
+      "counts": {
+        "PASS": 7,
+        "FAIL": 1
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-002",
+      "overall_status": "FAIL",
+      "counts": {
+        "PASS": 8,
+        "FAIL": 1
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-003",
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 4
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-004",
+      "overall_status": "FAIL",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 2
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-operations-005",
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 18
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-preflight-001-verify",
+      "overall_status": "FAIL",
+      "counts": {
+        "PASS": 41,
+        "FAIL": 7
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-001",
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 28
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-002",
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 57
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-003",
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 71
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-004",
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 87
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-005",
+      "overall_status": "FAIL",
+      "counts": {
+        "PASS": 104,
+        "FAIL": 2
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-privileges-006",
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 106
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-recovery-002",
+      "overall_status": "FAIL",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 2
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-recovery-003",
+      "overall_status": "FAIL",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 2
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-recovery-004",
+      "overall_status": "FAIL",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 2
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-recovery-005",
+      "overall_status": "FAIL",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 2
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-recovery-006",
+      "overall_status": "FAIL",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 2
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-recovery-007",
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 8
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-scheduler-001",
+      "overall_status": "FAIL",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 1
+      }
+    },
+    {
+      "run_id": "2026-12-09-p2-scheduler-002",
+      "overall_status": "PASS",
+      "counts": {
+        "PASS": 5
+      }
+    }
+  ],
+  "p1_fresh_assertions": {
+    "PASS": 109,
+    "FAIL": 0
+  },
+  "offline_dialog_assertions": {
+    "PASS": 14,
+    "FAIL": 0
+  },
+  "not_run": [
+    {
+      "id": "P3-customer-react",
+      "status": "NOT RUN",
+      "scope": "outside P2 local acceptance"
+    },
+    {
+      "id": "P4-operations-technician-react",
+      "status": "NOT RUN",
+      "scope": "outside P2 local acceptance"
+    },
+    {
+      "id": "P5-commercial-provider-billing",
+      "status": "NOT RUN",
+      "scope": "outside P2 local acceptance"
+    },
+    {
+      "id": "P6-live-AI",
+      "status": "NOT RUN",
+      "scope": "outside P2 local acceptance"
+    },
+    {
+      "id": "P7-production-HA-DR",
+      "status": "NOT RUN",
+      "scope": "outside P2 local acceptance"
+    },
+    {
+      "id": "P8-formal-experimental-evaluation",
+      "status": "NOT RUN",
+      "scope": "outside P2 local acceptance"
+    },
+    {
+      "id": "GitHub-Actions-remote-run",
+      "status": "NOT RUN",
+      "scope": "outside P2 local acceptance"
+    }
+  ],
+  "P2_COMPLETE": "YES",
+  "P3_READY": "YES",
+  "overall_status": "PASS",
+  "limitations": [
+    "Scope is local synthetic; 36 historical failed assertion/runner rows remain, with dispositions in acceptance. Not a production approval.",
+    "Windows ahead of WSL approximately 81.27ms in final read-only sample; P3 business browser tests must preflight clock.",
+    "Shared-source pool has no immutable runtime release pin; production containment, HA/DR, public onboarding and commercial policy remain later phases."
+  ]
+}

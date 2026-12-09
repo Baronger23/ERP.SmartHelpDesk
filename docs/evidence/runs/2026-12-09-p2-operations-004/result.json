@@ -1,0 +1,58 @@
+{
+  "run_id": "2026-12-09-p2-operations-004",
+  "task_ids": [
+    "P2-T2",
+    "P2-T3",
+    "P2-T4"
+  ],
+  "finished_at": "2026-12-09T14:50:08.374622+00:00",
+  "layer": "native-https/outage/ingress/RQ",
+  "environment": {
+    "control_site": "platform.p2-dec09a.localhost",
+    "target": "d171f69f-d3ce-4650-8b01-be78427b2d43",
+    "continuity": "b7ed020b-ff03-4ebf-ac02-603bd20b8c17",
+    "mode": "admission"
+  },
+  "commands": [
+    {
+      "command": "platform_operations.py",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P2-operations-owned-active-fixtures",
+      "status": "PASS",
+      "actual": [
+        "dong-tam-9499ce7",
+        "minh-an-2b794ec"
+      ]
+    },
+    {
+      "test_id": "P2-active-static-file-admission",
+      "status": "PASS",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "P2-native-job-admitted-before-suspend",
+      "status": "FAIL",
+      "actual": {
+        "status": "failed",
+        "stage": null,
+        "site": "dong-tam-9499ce7.p2-dec09a.localhost",
+        "result": null
+      }
+    },
+    {
+      "test_id": "runner",
+      "status": "FAIL",
+      "actual": "AssertionError: P2-native-job-admitted-before-suspend"
+    }
+  ],
+  "limitations": [
+    "Synthetic single-machine pool; no production HA or RTO claim. Control Redis loss is real FLUSHDB on the owned CP instances only."
+  ],
+  "overall_status": "FAIL"
+}

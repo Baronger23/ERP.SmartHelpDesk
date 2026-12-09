@@ -1,0 +1,78 @@
+{
+  "run_id": "2026-12-09-develop-ui-001",
+  "finished_at": "2026-12-09T06:13:36.906Z",
+  "task_ids": [
+    "C-BR-002",
+    "C-BR-003",
+    "C05",
+    "T42"
+  ],
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.develop-1209.localhost",
+    "port": 8007,
+    "browser": "Microsoft Edge via chrome-devtools MCP",
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "app": "0.2.0"
+  },
+  "commands": [
+    {
+      "command": "Visible Edge, native command dialogs, UI submit and read_browser_inventory.py",
+      "exit_code": 0,
+      "artifact": "steps.json"
+    },
+    {
+      "command": "node scripts/tests/check_purchase_supply_dialog.cjs",
+      "exit_code": 0,
+      "checks": 14
+    }
+  ],
+  "results": [
+    {
+      "test_id": "LOCAL-SYNC",
+      "status": "PASS",
+      "expected": "Backup DB/files before migrating local source to 0.2.0",
+      "actual": "Editable install, backup, migrate, build, clear-cache and login styles succeeded",
+      "artifact": "local-sync.json"
+    },
+    {
+      "test_id": "C-BR-002",
+      "status": "PASS",
+      "expected": "Route and displayed record agree within one Desk session",
+      "actual": "Visit1 naj7ma1raj Incomplete, visit2 o4mdq4spm8 Started; use1 none7ukld6, use2 o9igtf5q86, quantity1 each. No full reload between commands.",
+      "artifact": "native-after-visits.json"
+    },
+    {
+      "test_id": "C-BR-003",
+      "status": "PASS",
+      "expected": "Persisted microsecond expiry opens without warning and reserve submits with unchanged default",
+      "actual": "Step14 reproduced before fix. Source retains .608368, dialog uses seconds, new q24ve8f50p Held qty1. New receipt MAT-STE-2026-00024 provided synthetic stock.",
+      "artifacts": [
+        "screenshots/14-default-date-fail.jpg",
+        "screenshots/15-default-date-fixed.jpg",
+        "screenshots/17-reserve-result.jpg",
+        "native-final.json"
+      ]
+    }
+  ],
+  "step_index": "steps.json",
+  "limitations": [
+    "Synthetic isolated users and transactions. Initial C-BR-003 FAIL preserved.",
+    "C-BR-002 was not reproduced on current source. This is a bounded retest, historical root cause unconfirmed.",
+    "Test-site setup-wizard flags completed before Desk access. Keyboard selection used after fill_form failed to select a command.",
+    "Some dialogs were opened via exported shd_operations.openCommand. Visible button clicks submitted commands.",
+    "Password entry omitted from screenshots. Returned browser images saved through Node because direct screenshot path was denied.",
+    "Socket.IO connection errors on test hostname. HTTP and native records verified.",
+    "Real business data, production load and production restore not exercised."
+  ],
+  "overall_status": "PASS",
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/develop-local-ui-ci",
+    "dirty": true,
+    "diff_sha256": "f6921430d135e10ac41f1c2932b014c5f5476dae0204d0303573b7eebbefcbef",
+    "app_source_sha256": "0ccb8417b287a59860452ed15c068a705250279ea0101cd707390076a9dcfa2b"
+  },
+  "started_at": "2026-12-09T06:00:20.548Z"
+}

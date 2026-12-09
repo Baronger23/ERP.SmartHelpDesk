@@ -1,6 +1,6 @@
 # Delivery tracker
 
-Status: Active | Scope: whole product | Updated: 2026-12-08
+Status: Active | Scope: whole product | Updated: 2026-12-09
 
 Đây là nơi duy nhất duy trì trạng thái hiện tại và bước tiếp. Plan giữ thiết
 kế/thứ tự, decision giữ lý do, evidence giữ kết quả từng lần chạy. Cập nhật bảng
@@ -24,6 +24,41 @@ Payment Entry với KPI tài chính. Hồi quy sử dụng các site `shd-test.*
 trên Bench. [Kết quả Bench](../evidence/runs/2026-12-08-team-integration-bench-001/result.json)
 và [kết quả Chrome](../evidence/runs/2026-12-08-team-integration-browser-001/result.json)
 ghi phạm vi đã chạy và chứng từ mẫu.
+
+## Đồng bộ develop và kiểm lại UI — 09/12/2026
+
+Local cập nhật từ `develop@2bbbc4a`, sửa trên nhánh `codex/develop-local-ui-ci`.
+`shd.localhost` đã backup DB/public/private files trước migrate, cài editable
+app 0.2.0, build và clear cache. Web local tại cổng8000 có stylesheet tải đủ.
+[Metadata đồng bộ](../evidence/runs/2026-12-09-develop-ui-001/local-sync.json)
+ghi fingerprint backup ngoài Git.
+
+[Bench trắng cuối](../evidence/runs/2026-12-09-develop-bench-002/result.json)
+đạt23/23 mục, gồm suite nền, C delivery và B02–B07. Lượt001 có22/23 đạt,
+test corpus `has_more` thất bại. Kiểm riêng test đó10 lần đạt, rồi toàn bộ lượt002
+đạt. Nguyên nhân của lần thất bại đầu chưa xác định; giữ evidence gốc.
+
+[UI và đối chiếu native](../evidence/runs/2026-12-09-develop-ui-001/result.json)
+kiểm bằng Edge qua MCP trên site synthetic riêng. C-BR-002 retest PASS trong
+ca hai lượt, hai use, đúng ID/trạng thái sau chuyển route, không cần reload.
+Nguyên nhân lỗi lịch sử chưa xác định. C-BR-003 FIXED/VERIFIED LOCAL theo C-D21,
+giữ ảnh FAIL trước sửa; form lấy expiry microsecond mở được và gửi thành công
+bằng ngày mặc định. Kiểm dialog offline14 assertions và23 unit thuần đạt.
+
+Workflow CI thêm `--delivery`, checks docs/offline và upload thư mục evidence
+của lượt chạy. GitHub run48220659840 tại commit2bbbc4a vẫn Queued ở lần kiểm;
+API xem runner trả403. Bản sửa workflow hiện ở local, chưa push/merge;
+xác nhận thực thi CI trên GitHub còn chờ runner và bản sửa được đưa lên remote.
+
+[Drill restore local](../evidence/runs/2026-12-09-develop-restore-002/result.json)
+đạt đối chiếu bảng SHD và hash hai file public/private sau cố ý sửa sentinel rồi
+restore DB/files. Lượt chuẩn bị001 lỗi tìm executable Bench trong shell thiếu
+PATH, được giữ riêng. Site đích của drill là `shd-test.develop-1209.localhost`.
+
+Ảnh/mô tả trước gửi và sau gửi ở `steps.json` của run UI. Phiên test có lỗi
+Socket.IO trên hostname riêng; HTTP và native reads xác nhận kết quả nghiệp vụ.
+Dữ liệu thật, tải production, topology/retention/failover và restore production
+chưa được kiểm trong lượt này. C01–C06 và UX01 còn các tiêu chí khác ở bảng dưới.
 
 ## Tình trạng công việc
 
@@ -536,3 +571,8 @@ display names site/KTV hoặc next-action theo trạng thái. C-BR-002/003 chưa
 các negative security/fixture còn thiếu vẫn giữ cổng nghiệm thu, không bỏ là
 "không quan trọng". Bước UI tiếp: tên dễ đọc, hành động đúng trạng thái/vai trò
 và form vật tư trong ngữ cảnh, rồi finance theo đúng quyền. Không chạy lại ca cũ.
+
+
+## P2 SaaS Control Plane — 09/12/2026
+
+Implementation local synthetic trên nhánh `saas`: một sản phẩm M01–M10, app Control Plane riêng, worker/executor/bounded allocator và React Console Orbit. [Pack P2](../saas/p2-control-plane/README.md) giữ trạng thái P2_COMPLETE/P3_READY, [acceptance](../saas/p2-control-plane/acceptance.md) giữ mapping gate, [closeout](../saas/p2-control-plane/closeout.md) giữ kết quả bàn giao. Native/HTTP/crash/outage/browser evidence tách từng run; historical FAIL không bị ghi đè. Main Bench và demo P1 được giữ. React nghiệp vụ, billing/provider AI và production là phase sau.

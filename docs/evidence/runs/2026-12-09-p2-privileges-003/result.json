@@ -1,0 +1,627 @@
+{
+  "run_id": "2026-12-09-p2-privileges-003",
+  "task_ids": [
+    "P2"
+  ],
+  "layer": "os/native-permissions",
+  "environment": {
+    "control_site": "platform.p2-dec09a.localhost"
+  },
+  "commands": [
+    {
+      "command": "platform_privileges.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P2-uid-control-operator-login-deny",
+      "status": "PASS",
+      "expected": "Private credential unreadable",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-control-db-broker-deny",
+      "status": "PASS",
+      "expected": "Private credential unreadable",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-control-signing-key-deny",
+      "status": "PASS",
+      "expected": "Private credential unreadable",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-control-control-config",
+      "status": "PASS",
+      "expected": "Only Control realm can read Control DB credentials",
+      "actual": {
+        "readable": true
+      }
+    },
+    {
+      "test_id": "P2-uid-control-executor-key",
+      "status": "PASS",
+      "expected": "Only provisioning worker receives executor capability",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-control-data-0-read",
+      "status": "PASS",
+      "expected": "Only Data realm reads Data DB credentials",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-control-data-0-policy-write-deny",
+      "status": "PASS",
+      "expected": "Only executor can publish activation policy",
+      "actual": {
+        "writable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-control-data-1-read",
+      "status": "PASS",
+      "expected": "Only Data realm reads Data DB credentials",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-control-data-1-policy-write-deny",
+      "status": "PASS",
+      "expected": "Only executor can publish activation policy",
+      "actual": {
+        "writable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-control-data-2-read",
+      "status": "PASS",
+      "expected": "Only Data realm reads Data DB credentials",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-control-data-2-policy-write-deny",
+      "status": "PASS",
+      "expected": "Only executor can publish activation policy",
+      "actual": {
+        "writable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-control-data-3-read",
+      "status": "PASS",
+      "expected": "Only Data realm reads Data DB credentials",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-control-data-3-policy-write-deny",
+      "status": "PASS",
+      "expected": "Only executor can publish activation policy",
+      "actual": {
+        "writable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-control-control-policy-write-deny",
+      "status": "PASS",
+      "expected": "Control backend cannot replace runtime config",
+      "actual": {
+        "writable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-worker-operator-login-deny",
+      "status": "PASS",
+      "expected": "Private credential unreadable",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-worker-db-broker-deny",
+      "status": "PASS",
+      "expected": "Private credential unreadable",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-worker-signing-key-deny",
+      "status": "PASS",
+      "expected": "Private credential unreadable",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-worker-control-config",
+      "status": "PASS",
+      "expected": "Only Control realm can read Control DB credentials",
+      "actual": {
+        "readable": true
+      }
+    },
+    {
+      "test_id": "P2-uid-worker-executor-key",
+      "status": "PASS",
+      "expected": "Only provisioning worker receives executor capability",
+      "actual": {
+        "readable": true
+      }
+    },
+    {
+      "test_id": "P2-uid-worker-data-0-read",
+      "status": "PASS",
+      "expected": "Only Data realm reads Data DB credentials",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-worker-data-0-policy-write-deny",
+      "status": "PASS",
+      "expected": "Only executor can publish activation policy",
+      "actual": {
+        "writable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-worker-data-1-read",
+      "status": "PASS",
+      "expected": "Only Data realm reads Data DB credentials",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-worker-data-1-policy-write-deny",
+      "status": "PASS",
+      "expected": "Only executor can publish activation policy",
+      "actual": {
+        "writable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-worker-data-2-read",
+      "status": "PASS",
+      "expected": "Only Data realm reads Data DB credentials",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-worker-data-2-policy-write-deny",
+      "status": "PASS",
+      "expected": "Only executor can publish activation policy",
+      "actual": {
+        "writable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-worker-data-3-read",
+      "status": "PASS",
+      "expected": "Only Data realm reads Data DB credentials",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-worker-data-3-policy-write-deny",
+      "status": "PASS",
+      "expected": "Only executor can publish activation policy",
+      "actual": {
+        "writable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-worker-control-policy-write-deny",
+      "status": "PASS",
+      "expected": "Control backend cannot replace runtime config",
+      "actual": {
+        "writable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-data-operator-login-deny",
+      "status": "PASS",
+      "expected": "Private credential unreadable",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-data-db-broker-deny",
+      "status": "PASS",
+      "expected": "Private credential unreadable",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-data-signing-key-deny",
+      "status": "PASS",
+      "expected": "Private credential unreadable",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-data-control-config",
+      "status": "PASS",
+      "expected": "Only Control realm can read Control DB credentials",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-data-executor-key",
+      "status": "PASS",
+      "expected": "Only provisioning worker receives executor capability",
+      "actual": {
+        "readable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-data-data-0-read",
+      "status": "PASS",
+      "expected": "Only Data realm reads Data DB credentials",
+      "actual": {
+        "readable": true
+      }
+    },
+    {
+      "test_id": "P2-uid-data-data-0-policy-write-deny",
+      "status": "PASS",
+      "expected": "Only executor can publish activation policy",
+      "actual": {
+        "writable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-data-data-1-read",
+      "status": "PASS",
+      "expected": "Only Data realm reads Data DB credentials",
+      "actual": {
+        "readable": true
+      }
+    },
+    {
+      "test_id": "P2-uid-data-data-1-policy-write-deny",
+      "status": "PASS",
+      "expected": "Only executor can publish activation policy",
+      "actual": {
+        "writable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-data-data-2-read",
+      "status": "PASS",
+      "expected": "Only Data realm reads Data DB credentials",
+      "actual": {
+        "readable": true
+      }
+    },
+    {
+      "test_id": "P2-uid-data-data-2-policy-write-deny",
+      "status": "PASS",
+      "expected": "Only executor can publish activation policy",
+      "actual": {
+        "writable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-data-data-3-read",
+      "status": "PASS",
+      "expected": "Only Data realm reads Data DB credentials",
+      "actual": {
+        "readable": true
+      }
+    },
+    {
+      "test_id": "P2-uid-data-data-3-policy-write-deny",
+      "status": "PASS",
+      "expected": "Only executor can publish activation policy",
+      "actual": {
+        "writable": false
+      }
+    },
+    {
+      "test_id": "P2-uid-data-control-policy-write-deny",
+      "status": "PASS",
+      "expected": "Control backend cannot replace runtime config",
+      "actual": {
+        "writable": false
+      }
+    },
+    {
+      "test_id": "P2-process-uid-control",
+      "status": "PASS",
+      "expected": "Actual live process drops root/operator identity",
+      "actual": {
+        "uid": [
+          "999",
+          "999",
+          "999",
+          "999"
+        ],
+        "expected_uid": 999
+      }
+    },
+    {
+      "test_id": "P2-process-uid-data",
+      "status": "PASS",
+      "expected": "Actual live process drops root/operator identity",
+      "actual": {
+        "uid": [
+          "997",
+          "997",
+          "997",
+          "997"
+        ],
+        "expected_uid": 997
+      }
+    },
+    {
+      "test_id": "P2-process-uid-worker",
+      "status": "PASS",
+      "expected": "Actual live process drops root/operator identity",
+      "actual": {
+        "uid": [
+          "995",
+          "995",
+          "995",
+          "995"
+        ],
+        "expected_uid": 995
+      }
+    },
+    {
+      "test_id": "P2-process-uid-executor",
+      "status": "PASS",
+      "expected": "Actual live process drops root/operator identity",
+      "actual": {
+        "uid": [
+          "994",
+          "994",
+          "994",
+          "994"
+        ],
+        "expected_uid": 994
+      }
+    },
+    {
+      "test_id": "P2-broker-execute-only",
+      "status": "PASS",
+      "expected": "Broker can execute only its pool allocator, not manage arbitrary users/DBs",
+      "actual": [
+        "GRANT USAGE ON *.* TO `shdp27c375f3a`@`localhost`",
+        "GRANT EXECUTE ON PROCEDURE `shdp2_allocator_7c375f3a`.`allocate_owned_site` TO `shdp27c375f3a`@`localhost`"
+      ]
+    },
+    {
+      "test_id": "P2-broker-system-tables-denied",
+      "status": "PASS",
+      "expected": "No read access to MariaDB accounts",
+      "actual": {
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P2-broker-input-allowlist",
+      "status": "PASS",
+      "expected": "Invalid identifiers rejected inside definer boundary",
+      "actual": {
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P2-broker-allocation-owner-mismatch",
+      "status": "PASS",
+      "expected": "Existing allocation cannot be reassigned by an executor credential",
+      "actual": {
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P2-db-own-positive-0",
+      "status": "PASS",
+      "expected": "Tenant DB credential serves its own database",
+      "actual": {
+        "db_identity": [
+          "shdp2_dec09a_7d532b3db171cba9",
+          "shdp2_dec09a_7d532b3db171cba9@localhost"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-no-implicit-platform-erp-admin-0",
+      "status": "PASS",
+      "expected": "Platform Admin has no default ERP account",
+      "actual": {
+        "present": false
+      }
+    },
+    {
+      "test_id": "P2-db-cross-0-1-denied",
+      "status": "PASS",
+      "expected": "Tenant principal cannot read another tenant database",
+      "actual": {
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P2-db-cross-0-2-denied",
+      "status": "PASS",
+      "expected": "Tenant principal cannot read another tenant database",
+      "actual": {
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P2-db-cross-0-3-denied",
+      "status": "PASS",
+      "expected": "Tenant principal cannot read another tenant database",
+      "actual": {
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P2-db-own-positive-1",
+      "status": "PASS",
+      "expected": "Tenant DB credential serves its own database",
+      "actual": {
+        "db_identity": [
+          "shdp2_dec09a_135987569b625d40",
+          "shdp2_dec09a_135987569b625d40@localhost"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-no-implicit-platform-erp-admin-1",
+      "status": "PASS",
+      "expected": "Platform Admin has no default ERP account",
+      "actual": {
+        "present": false
+      }
+    },
+    {
+      "test_id": "P2-db-cross-1-0-denied",
+      "status": "PASS",
+      "expected": "Tenant principal cannot read another tenant database",
+      "actual": {
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P2-db-cross-1-2-denied",
+      "status": "PASS",
+      "expected": "Tenant principal cannot read another tenant database",
+      "actual": {
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P2-db-cross-1-3-denied",
+      "status": "PASS",
+      "expected": "Tenant principal cannot read another tenant database",
+      "actual": {
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P2-db-own-positive-2",
+      "status": "PASS",
+      "expected": "Tenant DB credential serves its own database",
+      "actual": {
+        "db_identity": [
+          "shdp2_dec09a_7777f830009ad870",
+          "shdp2_dec09a_7777f830009ad870@localhost"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-no-implicit-platform-erp-admin-2",
+      "status": "PASS",
+      "expected": "Platform Admin has no default ERP account",
+      "actual": {
+        "present": false
+      }
+    },
+    {
+      "test_id": "P2-db-cross-2-0-denied",
+      "status": "PASS",
+      "expected": "Tenant principal cannot read another tenant database",
+      "actual": {
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P2-db-cross-2-1-denied",
+      "status": "PASS",
+      "expected": "Tenant principal cannot read another tenant database",
+      "actual": {
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P2-db-cross-2-3-denied",
+      "status": "PASS",
+      "expected": "Tenant principal cannot read another tenant database",
+      "actual": {
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P2-db-own-positive-3",
+      "status": "PASS",
+      "expected": "Tenant DB credential serves its own database",
+      "actual": {
+        "db_identity": [
+          "shdp2_dec09a_e349ce1376822a06",
+          "shdp2_dec09a_e349ce1376822a06@localhost"
+        ]
+      }
+    },
+    {
+      "test_id": "P2-no-implicit-platform-erp-admin-3",
+      "status": "PASS",
+      "expected": "Platform Admin has no default ERP account",
+      "actual": {
+        "present": false
+      }
+    },
+    {
+      "test_id": "P2-db-cross-3-0-denied",
+      "status": "PASS",
+      "expected": "Tenant principal cannot read another tenant database",
+      "actual": {
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P2-db-cross-3-1-denied",
+      "status": "PASS",
+      "expected": "Tenant principal cannot read another tenant database",
+      "actual": {
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P2-db-cross-3-2-denied",
+      "status": "PASS",
+      "expected": "Tenant principal cannot read another tenant database",
+      "actual": {
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P2-distinct-native-db-principals",
+      "status": "PASS",
+      "expected": "Every provisioned tenant has a distinct DB/principal",
+      "actual": {
+        "count": 4
+      }
+    }
+  ],
+  "limitations": [
+    "Local POSIX UID boundary; production container/network hardening remains P7."
+  ],
+  "overall_status": "PASS"
+}

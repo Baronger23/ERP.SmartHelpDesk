@@ -1,0 +1,384 @@
+{
+  "jobs": [
+    {
+      "name": "0afd9c53-672b-4cdd-9ef7-ec67f94f0a0c",
+      "tenant": "d171f69f-d3ce-4650-8b01-be78427b2d43",
+      "kind": "activate",
+      "status": "Succeeded",
+      "attempts": 1,
+      "fence": 1,
+      "step": "complete",
+      "error_code": null
+    },
+    {
+      "name": "f84bc4ab-30e7-4c29-a863-8c10a8f56131",
+      "tenant": "d171f69f-d3ce-4650-8b01-be78427b2d43",
+      "kind": "adopt",
+      "status": "Succeeded",
+      "attempts": 1,
+      "fence": 1,
+      "step": "complete",
+      "error_code": null
+    },
+    {
+      "name": "b047d94e-6251-4946-9756-df643064faf1",
+      "tenant": "d171f69f-d3ce-4650-8b01-be78427b2d43",
+      "kind": "inspect",
+      "status": "Succeeded",
+      "attempts": 1,
+      "fence": 1,
+      "step": "complete",
+      "error_code": null
+    },
+    {
+      "name": "037ec1d0-9fbf-495d-851e-402df2fb4c69",
+      "tenant": "d171f69f-d3ce-4650-8b01-be78427b2d43",
+      "kind": "adopt",
+      "status": "ManualReview",
+      "attempts": 1,
+      "fence": 1,
+      "step": "verify_adoption",
+      "error_code": "ADOPTION_SNAPSHOT_CHANGED"
+    },
+    {
+      "name": "43ff1be4-315d-439c-9f2d-bee95a23fdb7",
+      "tenant": "d171f69f-d3ce-4650-8b01-be78427b2d43",
+      "kind": "inspect",
+      "status": "Succeeded",
+      "attempts": 1,
+      "fence": 1,
+      "step": "complete",
+      "error_code": null
+    },
+    {
+      "name": "55752831-00d5-4cfc-83f0-c3d4beee9d9e",
+      "tenant": "d171f69f-d3ce-4650-8b01-be78427b2d43",
+      "kind": "provision",
+      "status": "ManualReview",
+      "attempts": 2,
+      "fence": 2,
+      "step": "verify",
+      "error_code": "UNEXPECTED_BOOTSTRAP_DATA"
+    },
+    {
+      "name": "67ef5c2e-24c1-4dfe-ac71-3fbd2da51c74",
+      "tenant": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+      "kind": "resume",
+      "status": "Succeeded",
+      "attempts": 2,
+      "fence": 2,
+      "step": "complete",
+      "error_code": null
+    },
+    {
+      "name": "61b8e1b8-77e1-4cf6-8aa9-d9a123f17d2f",
+      "tenant": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+      "kind": "suspend",
+      "status": "Succeeded",
+      "attempts": 2,
+      "fence": 2,
+      "step": "complete",
+      "error_code": null
+    },
+    {
+      "name": "a46ebc0e-41ea-4140-87b1-6d7c6b182a5a",
+      "tenant": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+      "kind": "activate",
+      "status": "Succeeded",
+      "attempts": 3,
+      "fence": 3,
+      "step": "complete",
+      "error_code": null
+    },
+    {
+      "name": "7799f420-cdb3-4fe0-88a5-083ba3ac7770",
+      "tenant": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+      "kind": "provision",
+      "status": "Succeeded",
+      "attempts": 5,
+      "fence": 5,
+      "step": "complete",
+      "error_code": null
+    },
+    {
+      "name": "4ee16eef-6adf-4e46-9d8b-2cefd6525dd7",
+      "tenant": "b7ed020b-ff03-4ebf-ac02-603bd20b8c17",
+      "kind": "activate",
+      "status": "Succeeded",
+      "attempts": 1,
+      "fence": 1,
+      "step": "complete",
+      "error_code": null
+    },
+    {
+      "name": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+      "tenant": "b7ed020b-ff03-4ebf-ac02-603bd20b8c17",
+      "kind": "provision",
+      "status": "Succeeded",
+      "attempts": 13,
+      "fence": 13,
+      "step": "complete",
+      "error_code": null
+    }
+  ],
+  "publications": [
+    {
+      "generation": 5,
+      "status": "Published",
+      "desired_hash": "bed6313d3a7ec273dca3435c43f9b399503154a46008b63991afd904e3bb414b"
+    },
+    {
+      "generation": 4,
+      "status": "Published",
+      "desired_hash": "f47446abebe3badc5e3bae96d1823c93644ec819c1255bf1180b6a53afb713bf"
+    },
+    {
+      "generation": 3,
+      "status": "Published",
+      "desired_hash": "513cdc3a71d6c7cf87ac856f27a6aa33a6038b3b40df2ee6489e9ca6a18ea3f8"
+    },
+    {
+      "generation": 2,
+      "status": "Published",
+      "desired_hash": "10143ca39e29c2e5bb0f68dcc346060071a91fb1c445fa7a24175c9b73bab8af"
+    },
+    {
+      "generation": 1,
+      "status": "Published",
+      "desired_hash": "35569c44643d8b539327d2414251e27f78a70ac937f33d5d986be082a21314f0"
+    }
+  ],
+  "attempts": [
+    {
+      "operation": "0afd9c53-672b-4cdd-9ef7-ec67f94f0a0c",
+      "attempt": 1,
+      "fence": 1,
+      "status": "Succeeded",
+      "error_code": null
+    },
+    {
+      "operation": "f84bc4ab-30e7-4c29-a863-8c10a8f56131",
+      "attempt": 1,
+      "fence": 1,
+      "status": "Succeeded",
+      "error_code": null
+    },
+    {
+      "operation": "b047d94e-6251-4946-9756-df643064faf1",
+      "attempt": 1,
+      "fence": 1,
+      "status": "Succeeded",
+      "error_code": null
+    },
+    {
+      "operation": "037ec1d0-9fbf-495d-851e-402df2fb4c69",
+      "attempt": 1,
+      "fence": 1,
+      "status": "Failed",
+      "error_code": "ADOPTION_SNAPSHOT_CHANGED"
+    },
+    {
+      "operation": "43ff1be4-315d-439c-9f2d-bee95a23fdb7",
+      "attempt": 1,
+      "fence": 1,
+      "status": "Succeeded",
+      "error_code": null
+    },
+    {
+      "operation": "55752831-00d5-4cfc-83f0-c3d4beee9d9e",
+      "attempt": 2,
+      "fence": 2,
+      "status": "Failed",
+      "error_code": "UNEXPECTED_BOOTSTRAP_DATA"
+    },
+    {
+      "operation": "55752831-00d5-4cfc-83f0-c3d4beee9d9e",
+      "attempt": 1,
+      "fence": 1,
+      "status": "LeaseLost",
+      "error_code": null
+    },
+    {
+      "operation": "67ef5c2e-24c1-4dfe-ac71-3fbd2da51c74",
+      "attempt": 2,
+      "fence": 2,
+      "status": "Succeeded",
+      "error_code": null
+    },
+    {
+      "operation": "67ef5c2e-24c1-4dfe-ac71-3fbd2da51c74",
+      "attempt": 1,
+      "fence": 1,
+      "status": "Failed",
+      "error_code": "INJECTED_TRANSIENT_FAILURE"
+    },
+    {
+      "operation": "61b8e1b8-77e1-4cf6-8aa9-d9a123f17d2f",
+      "attempt": 2,
+      "fence": 2,
+      "status": "Succeeded",
+      "error_code": null
+    },
+    {
+      "operation": "61b8e1b8-77e1-4cf6-8aa9-d9a123f17d2f",
+      "attempt": 1,
+      "fence": 1,
+      "status": "LeaseLost",
+      "error_code": null
+    },
+    {
+      "operation": "a46ebc0e-41ea-4140-87b1-6d7c6b182a5a",
+      "attempt": 3,
+      "fence": 3,
+      "status": "Succeeded",
+      "error_code": null
+    },
+    {
+      "operation": "a46ebc0e-41ea-4140-87b1-6d7c6b182a5a",
+      "attempt": 2,
+      "fence": 2,
+      "status": "LeaseLost",
+      "error_code": null
+    },
+    {
+      "operation": "a46ebc0e-41ea-4140-87b1-6d7c6b182a5a",
+      "attempt": 1,
+      "fence": 1,
+      "status": "LeaseLost",
+      "error_code": null
+    },
+    {
+      "operation": "7799f420-cdb3-4fe0-88a5-083ba3ac7770",
+      "attempt": 5,
+      "fence": 5,
+      "status": "Succeeded",
+      "error_code": null
+    },
+    {
+      "operation": "7799f420-cdb3-4fe0-88a5-083ba3ac7770",
+      "attempt": 4,
+      "fence": 4,
+      "status": "LeaseLost",
+      "error_code": null
+    },
+    {
+      "operation": "7799f420-cdb3-4fe0-88a5-083ba3ac7770",
+      "attempt": 3,
+      "fence": 3,
+      "status": "LeaseLost",
+      "error_code": null
+    },
+    {
+      "operation": "7799f420-cdb3-4fe0-88a5-083ba3ac7770",
+      "attempt": 2,
+      "fence": 2,
+      "status": "LeaseLost",
+      "error_code": null
+    },
+    {
+      "operation": "7799f420-cdb3-4fe0-88a5-083ba3ac7770",
+      "attempt": 1,
+      "fence": 1,
+      "status": "LeaseLost",
+      "error_code": null
+    },
+    {
+      "operation": "4ee16eef-6adf-4e46-9d8b-2cefd6525dd7",
+      "attempt": 1,
+      "fence": 1,
+      "status": "Succeeded",
+      "error_code": null
+    },
+    {
+      "operation": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+      "attempt": 13,
+      "fence": 13,
+      "status": "Succeeded",
+      "error_code": null
+    },
+    {
+      "operation": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+      "attempt": 12,
+      "fence": 12,
+      "status": "Failed",
+      "error_code": "ACTION_FAILED"
+    },
+    {
+      "operation": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+      "attempt": 11,
+      "fence": 11,
+      "status": "Failed",
+      "error_code": "ACTION_FAILED"
+    },
+    {
+      "operation": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+      "attempt": 10,
+      "fence": 10,
+      "status": "Failed",
+      "error_code": "ACTION_FAILED"
+    },
+    {
+      "operation": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+      "attempt": 9,
+      "fence": 9,
+      "status": "Failed",
+      "error_code": "ACTION_FAILED"
+    },
+    {
+      "operation": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+      "attempt": 8,
+      "fence": 8,
+      "status": "Failed",
+      "error_code": "ACTION_FAILED"
+    },
+    {
+      "operation": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+      "attempt": 7,
+      "fence": 7,
+      "status": "Failed",
+      "error_code": "ACTION_FAILED"
+    },
+    {
+      "operation": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+      "attempt": 6,
+      "fence": 6,
+      "status": "Failed",
+      "error_code": "EXECUTOR_FAILED"
+    },
+    {
+      "operation": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+      "attempt": 5,
+      "fence": 5,
+      "status": "Failed",
+      "error_code": "EXECUTOR_FAILED"
+    },
+    {
+      "operation": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+      "attempt": 4,
+      "fence": 4,
+      "status": "Failed",
+      "error_code": "EXECUTOR_FAILED"
+    },
+    {
+      "operation": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+      "attempt": 3,
+      "fence": 3,
+      "status": "Failed",
+      "error_code": "EXECUTOR_FAILED"
+    },
+    {
+      "operation": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+      "attempt": 2,
+      "fence": 2,
+      "status": "Failed",
+      "error_code": "EXECUTOR_FAILED"
+    },
+    {
+      "operation": "23f926fc-6e4a-4b14-a3c7-27e1989f53b3",
+      "attempt": 1,
+      "fence": 1,
+      "status": "Failed",
+      "error_code": "EXECUTOR_FAILED"
+    }
+  ]
+}

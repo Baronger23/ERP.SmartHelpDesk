@@ -1,0 +1,400 @@
+{
+  "run_id": "2026-12-09-p2-http-001",
+  "finished_at": "2026-12-09T12:59:04.130046+00:00",
+  "task_ids": [
+    "P2-T1",
+    "P2-T3",
+    "P2-T4"
+  ],
+  "layer": "https/native-permissions/concurrency",
+  "environment": {
+    "control_site": "platform.p2-dec09a.localhost"
+  },
+  "commands": [
+    {
+      "command": "platform_http.py",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P2-HTTP-guest-denied",
+      "status": "PASS",
+      "actual": 403
+    },
+    {
+      "test_id": "P2-HTTP-concurrent-same-key",
+      "status": "FAIL",
+      "actual": {
+        "statuses": [
+          201,
+          201,
+          404
+        ],
+        "ids": [
+          "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+          "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+          null
+        ]
+      }
+    },
+    {
+      "test_id": "P2-HTTP-idempotency-conflict",
+      "status": "PASS",
+      "actual": {
+        "http": 409,
+        "error": {
+          "code": "IDEMPOTENCY_CONFLICT",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-slug-reservation",
+      "status": "PASS",
+      "actual": {
+        "statuses": [
+          409,
+          201
+        ]
+      }
+    },
+    {
+      "test_id": "P2-HTTP-slug-injection-0",
+      "status": "PASS",
+      "actual": {
+        "http": 400,
+        "error": {
+          "code": "INVALID_SLUG",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-slug-injection-1",
+      "status": "PASS",
+      "actual": {
+        "http": 400,
+        "error": {
+          "code": "INVALID_SLUG",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-slug-injection-2",
+      "status": "PASS",
+      "actual": {
+        "http": 400,
+        "error": {
+          "code": "INVALID_SLUG",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-slug-injection-3",
+      "status": "PASS",
+      "actual": {
+        "http": 400,
+        "error": {
+          "code": "INVALID_SLUG",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-slug-injection-4",
+      "status": "PASS",
+      "actual": {
+        "http": 400,
+        "error": {
+          "code": "INVALID_SLUG",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-slug-injection-5",
+      "status": "PASS",
+      "actual": {
+        "http": 400,
+        "error": {
+          "code": "INVALID_SLUG",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-owner-deny-confirm",
+      "status": "PASS",
+      "actual": {
+        "http": 403,
+        "error": {
+          "code": "FORBIDDEN",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-owner-deny-activate",
+      "status": "PASS",
+      "actual": {
+        "http": 403,
+        "error": {
+          "code": "FORBIDDEN",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-owner-deny-suspend",
+      "status": "PASS",
+      "actual": {
+        "http": 403,
+        "error": {
+          "code": "FORBIDDEN",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-owner-deny-resume",
+      "status": "PASS",
+      "actual": {
+        "http": 403,
+        "error": {
+          "code": "FORBIDDEN",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-owner-deny-renew",
+      "status": "PASS",
+      "actual": {
+        "http": 403,
+        "error": {
+          "code": "FORBIDDEN",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-owner-deny-decommission",
+      "status": "PASS",
+      "actual": {
+        "http": 403,
+        "error": {
+          "code": "FORBIDDEN",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-owner-deny-retry",
+      "status": "PASS",
+      "actual": {
+        "http": 403,
+        "error": {
+          "code": "FORBIDDEN",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-owner-deny-inspect",
+      "status": "PASS",
+      "actual": {
+        "http": 403,
+        "error": {
+          "code": "FORBIDDEN",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-owner-deny-adopt",
+      "status": "PASS",
+      "actual": {
+        "http": 403,
+        "error": {
+          "code": "FORBIDDEN",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-activation-before-ready",
+      "status": "PASS",
+      "actual": {
+        "http": 409,
+        "error": {
+          "code": "INVALID_TRANSITION",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-denial-no-transition",
+      "status": "PASS",
+      "actual": {
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "slug": "dong-tam-8a17337",
+        "display_name": "Dong Tam Synthetic 17337",
+        "owner": "owner@p2.example.invalid",
+        "lifecycle": "Requested",
+        "provisioning_state": "Pending",
+        "license_state": "Pending",
+        "valid_until": null,
+        "version": 1,
+        "generation": 1,
+        "product": "Smart HelpDesk",
+        "modules": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M10"
+        ],
+        "actions": [
+          "confirm"
+        ],
+        "operation_id": null,
+        "site_url": null
+      }
+    },
+    {
+      "test_id": "P2-HTTP-other-owner-id",
+      "status": "PASS",
+      "actual": 404
+    },
+    {
+      "test_id": "P2-HTTP-native-list-positive-and-scope",
+      "status": "PASS",
+      "actual": {
+        "http": 200,
+        "rows": [
+          {
+            "name": "b7ed020b-ff03-4ebf-ac02-603bd20b8c17",
+            "principal": "owner@p2.example.invalid"
+          },
+          {
+            "name": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+            "principal": "owner@p2.example.invalid"
+          },
+          {
+            "name": "481d9f0f-6ccd-476f-b9aa-f153019e740e",
+            "principal": "owner@p2.example.invalid"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "P2-HTTP-native-cross-owner-denied",
+      "status": "PASS",
+      "actual": 403
+    },
+    {
+      "test_id": "P2-HTTP-native-owner-write-denied",
+      "status": "PASS",
+      "actual": 403
+    },
+    {
+      "test_id": "P2-HTTP-native-admin-command-only",
+      "status": "PASS",
+      "actual": 403
+    },
+    {
+      "test_id": "P2-HTTP-csrf-denied",
+      "status": "PASS",
+      "actual": {
+        "http": 400,
+        "traceback_present": false
+      }
+    },
+    {
+      "test_id": "P2-HTTP-page-positive",
+      "status": "PASS",
+      "actual": {
+        "http": 200,
+        "count": 1,
+        "has_cursor": true
+      }
+    },
+    {
+      "test_id": "P2-HTTP-single-product-schema-plan",
+      "status": "PASS",
+      "actual": {
+        "http": 400,
+        "error": {
+          "code": "INVALID_SCHEMA",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-single-product-schema-price",
+      "status": "PASS",
+      "actual": {
+        "http": 400,
+        "error": {
+          "code": "INVALID_SCHEMA",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-single-product-schema-features",
+      "status": "PASS",
+      "actual": {
+        "http": 400,
+        "error": {
+          "code": "INVALID_SCHEMA",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-single-product-schema-shell",
+      "status": "PASS",
+      "actual": {
+        "http": 400,
+        "error": {
+          "code": "INVALID_SCHEMA",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "test_id": "P2-HTTP-operational-usage",
+      "status": "PASS",
+      "actual": {
+        "tenant_id": "93b3ea47-9a38-4602-a01a-9c5b1bf31d83",
+        "metrics": [],
+        "billing_mode": "manual_activation",
+        "price": null
+      }
+    },
+    {
+      "test_id": "P2-HTTP-technical-rate-limit",
+      "status": "PASS",
+      "actual": {
+        "http": 429,
+        "error": {
+          "code": "RATE_LIMITED",
+          "retryable": true
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Native HTTP contracts; browser, Data Plane and fault recovery recorded separately."
+  ],
+  "overall_status": "FAIL"
+}
