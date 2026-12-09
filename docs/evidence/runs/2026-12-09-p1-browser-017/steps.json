@@ -1,0 +1,335 @@
+[
+  {
+    "case_id": "AIS-manager-login-form",
+    "step_id": 1,
+    "occurred_at": "2026-12-09T09:28:03.794979+00:00",
+    "actor": "Guest",
+    "route": "https://shd-test.p1-dec09a-ais.localhost:8443/login",
+    "purpose": "Mở trang đăng nhập đúng doanh nghiệp",
+    "action": "Mở trang đăng nhập đúng doanh nghiệp",
+    "expected": "Đăng nhập trên hostname tenant qua TLS",
+    "actual": {
+      "title": "Login",
+      "protocol": "https:"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/01-AIS-manager-login-form.png"
+  },
+  {
+    "case_id": "AIS-desk",
+    "step_id": 2,
+    "occurred_at": "2026-12-09T09:28:06.749365+00:00",
+    "actor": "manager@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-ais.localhost:8443/desk",
+    "purpose": "Kiểm tra nhân viên mở Desk và menu nghiệp vụ",
+    "action": "Kiểm tra nhân viên mở Desk và menu nghiệp vụ",
+    "expected": "Desk đúng actor và doanh nghiệp",
+    "actual": {
+      "user": "manager@p1.example.invalid",
+      "title": "Desktop"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/02-AIS-desk.png"
+  },
+  {
+    "case_id": "AIS-native-company",
+    "step_id": 3,
+    "occurred_at": "2026-12-09T09:28:07.961864+00:00",
+    "actor": "manager@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-ais.localhost:8443/desk/company/AIS%20Synthetic",
+    "purpose": "Đối chiếu pháp nhân ERPNext trong tenant",
+    "action": "Đối chiếu pháp nhân ERPNext trong tenant",
+    "expected": "AIS Synthetic",
+    "actual": {
+      "status": 200,
+      "name": "AIS Synthetic"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/03-AIS-native-company.png"
+  },
+  {
+    "case_id": "BMS-manager-login-form",
+    "step_id": 4,
+    "occurred_at": "2026-12-09T09:28:08.852760+00:00",
+    "actor": "Guest",
+    "route": "https://shd-test.p1-dec09a-bms.localhost:8443/login",
+    "purpose": "Mở trang đăng nhập đúng doanh nghiệp",
+    "action": "Mở trang đăng nhập đúng doanh nghiệp",
+    "expected": "Đăng nhập trên hostname tenant qua TLS",
+    "actual": {
+      "title": "Login",
+      "protocol": "https:"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/04-BMS-manager-login-form.png"
+  },
+  {
+    "case_id": "BMS-desk",
+    "step_id": 5,
+    "occurred_at": "2026-12-09T09:28:11.357977+00:00",
+    "actor": "manager@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-bms.localhost:8443/desk",
+    "purpose": "Kiểm tra nhân viên mở Desk và menu nghiệp vụ",
+    "action": "Kiểm tra nhân viên mở Desk và menu nghiệp vụ",
+    "expected": "Desk đúng actor và doanh nghiệp",
+    "actual": {
+      "user": "manager@p1.example.invalid",
+      "title": "Desktop"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/05-BMS-desk.png"
+  },
+  {
+    "case_id": "BMS-native-company",
+    "step_id": 6,
+    "occurred_at": "2026-12-09T09:28:12.542816+00:00",
+    "actor": "manager@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-bms.localhost:8443/desk/company/BMS%20Synthetic",
+    "purpose": "Đối chiếu pháp nhân ERPNext trong tenant",
+    "action": "Đối chiếu pháp nhân ERPNext trong tenant",
+    "expected": "BMS Synthetic",
+    "actual": {
+      "status": 200,
+      "name": "BMS Synthetic"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/06-BMS-native-company.png"
+  },
+  {
+    "case_id": "AIS-customer-login-form",
+    "step_id": 7,
+    "occurred_at": "2026-12-09T09:28:13.203850+00:00",
+    "actor": "Guest",
+    "route": "https://shd-test.p1-dec09a-ais.localhost:8443/login",
+    "purpose": "Mở trang đăng nhập đúng doanh nghiệp",
+    "action": "Mở trang đăng nhập đúng doanh nghiệp",
+    "expected": "Đăng nhập trên hostname tenant qua TLS",
+    "actual": {
+      "title": "Login",
+      "protocol": "https:"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/07-AIS-customer-login-form.png"
+  },
+  {
+    "case_id": "AIS-portal",
+    "step_id": 8,
+    "occurred_at": "2026-12-09T09:28:14.524542+00:00",
+    "actor": "customer@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-ais.localhost:8443/shd_portal",
+    "purpose": "Khách hàng xem danh sách yêu cầu và địa điểm đã được cấp quyền",
+    "action": "Khách hàng xem danh sách yêu cầu và địa điểm đã được cấp quyền",
+    "expected": "AIS ONLY và địa điểm đúng tenant",
+    "actual": "AIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS ONLY compressor inspection · Đã tiếp nhậnAIS unique sentinel · Đã tiếp nhận",
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/08-AIS-portal.png"
+  },
+  {
+    "case_id": "AIS-intake-before",
+    "step_id": 9,
+    "occurred_at": "2026-12-09T09:28:14.918299+00:00",
+    "actor": "customer@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-ais.localhost:8443/shd_portal",
+    "purpose": "Điền yêu cầu kiểm tra máy nén trước khi gửi",
+    "action": "Điền yêu cầu kiểm tra máy nén trước khi gửi",
+    "expected": "Form đúng địa điểm, thiết bị và nội dung",
+    "actual": {
+      "site": "AIS Industrial Plant",
+      "subject": "AIS browser P1 compressor check"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/09-AIS-intake-before.png"
+  },
+  {
+    "case_id": "AIS-future-validation",
+    "step_id": 10,
+    "occurred_at": "2026-12-09T09:28:16.344352+00:00",
+    "actor": "customer@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-ais.localhost:8443/shd_portal",
+    "purpose": "Đối chiếu gate thời gian khi clock trình duyệt đi trước server",
+    "action": "Đối chiếu gate thời gian khi clock trình duyệt đi trước server",
+    "expected": "Từ chối sự kiện trong tương lai và giữ nội dung để gửi lại",
+    "actual": {
+      "status": "Chưa xác nhận được kết quả. Giữ nguyên nội dung và gửi lại để kiểm tra cùng lượt yêu cầu.",
+      "validation_message": "Business event cannot be in the future"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/10-AIS-future-validation.png"
+  },
+  {
+    "case_id": "AIS-retry-before",
+    "step_id": 11,
+    "occurred_at": "2026-12-09T09:28:18.232104+00:00",
+    "actor": "customer@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-ais.localhost:8443/shd_portal",
+    "purpose": "Giữ nguyên nội dung và ý định gửi lại sau lỗi thời gian",
+    "action": "Giữ nguyên nội dung và ý định gửi lại sau lỗi thời gian",
+    "expected": "Form giữ nguyên dữ liệu",
+    "actual": "AIS browser P1 compressor check",
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/11-AIS-retry-before.png"
+  },
+  {
+    "case_id": "AIS-intake-after",
+    "step_id": 12,
+    "occurred_at": "2026-12-09T09:28:19.392981+00:00",
+    "actor": "customer@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-ais.localhost:8443/shd_portal",
+    "purpose": "Gửi qua business command và xem mã yêu cầu được tiếp nhận",
+    "action": "Gửi qua business command và xem mã yêu cầu được tiếp nhận",
+    "expected": "Một hồ sơ được tiếp nhận và có chi tiết",
+    "actual": "Đã tiếp nhận yêu cầu dvmddqvsjl",
+    "status": "PASS",
+    "document_ids": [
+      "dvmddqvsjl"
+    ],
+    "screenshot": "screenshots/12-AIS-intake-after.png"
+  },
+  {
+    "case_id": "AIS-foreign-denied",
+    "step_id": 13,
+    "occurred_at": "2026-12-09T09:28:19.494163+00:00",
+    "actor": "customer@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-ais.localhost:8443/shd_portal",
+    "purpose": "Kiểm tra khách không mở được mã hồ sơ riêng của doanh nghiệp còn lại",
+    "action": "Kiểm tra khách không mở được mã hồ sơ riêng của doanh nghiệp còn lại",
+    "expected": "Từ chối ngoài phạm vi, hồ sơ tenant hiện tại vẫn đọc được",
+    "actual": {
+      "denied": true,
+      "status": 403
+    },
+    "status": "PASS",
+    "document_ids": [
+      "3tdqk2bn0k"
+    ],
+    "screenshot": "screenshots/13-AIS-foreign-denied.png"
+  },
+  {
+    "case_id": "BMS-customer-login-form",
+    "step_id": 14,
+    "occurred_at": "2026-12-09T09:28:20.315809+00:00",
+    "actor": "Guest",
+    "route": "https://shd-test.p1-dec09a-bms.localhost:8443/login",
+    "purpose": "Mở trang đăng nhập đúng doanh nghiệp",
+    "action": "Mở trang đăng nhập đúng doanh nghiệp",
+    "expected": "Đăng nhập trên hostname tenant qua TLS",
+    "actual": {
+      "title": "Login",
+      "protocol": "https:"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/14-BMS-customer-login-form.png"
+  },
+  {
+    "case_id": "BMS-portal",
+    "step_id": 15,
+    "occurred_at": "2026-12-09T09:28:21.605839+00:00",
+    "actor": "customer@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-bms.localhost:8443/shd_portal",
+    "purpose": "Khách hàng xem danh sách yêu cầu và địa điểm đã được cấp quyền",
+    "action": "Khách hàng xem danh sách yêu cầu và địa điểm đã được cấp quyền",
+    "expected": "BMS ONLY và địa điểm đúng tenant",
+    "actual": "BMS browser P1 compressor check · Đã tiếp nhậnBMS browser P1 compressor check · Đã tiếp nhậnBMS browser P1 compressor check · Đã tiếp nhậnBMS browser P1 compressor check · Đã tiếp nhậnBMS browser P1 compressor check · Đã tiếp nhậnBMS ONLY compressor inspection · Đã tiếp nhậnBMS unique sentinel · Đã tiếp nhận",
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/15-BMS-portal.png"
+  },
+  {
+    "case_id": "BMS-intake-before",
+    "step_id": 16,
+    "occurred_at": "2026-12-09T09:28:22.041942+00:00",
+    "actor": "customer@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-bms.localhost:8443/shd_portal",
+    "purpose": "Điền yêu cầu kiểm tra máy nén trước khi gửi",
+    "action": "Điền yêu cầu kiểm tra máy nén trước khi gửi",
+    "expected": "Form đúng địa điểm, thiết bị và nội dung",
+    "actual": {
+      "site": "BMS Industrial Plant",
+      "subject": "BMS browser P1 compressor check"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/16-BMS-intake-before.png"
+  },
+  {
+    "case_id": "BMS-intake-after",
+    "step_id": 17,
+    "occurred_at": "2026-12-09T09:28:23.369712+00:00",
+    "actor": "customer@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-bms.localhost:8443/shd_portal",
+    "purpose": "Gửi qua business command và xem mã yêu cầu được tiếp nhận",
+    "action": "Gửi qua business command và xem mã yêu cầu được tiếp nhận",
+    "expected": "Một hồ sơ được tiếp nhận và có chi tiết",
+    "actual": "Đã tiếp nhận yêu cầu e0vmrnuph2",
+    "status": "PASS",
+    "document_ids": [
+      "e0vmrnuph2"
+    ],
+    "screenshot": "screenshots/17-BMS-intake-after.png"
+  },
+  {
+    "case_id": "BMS-foreign-denied",
+    "step_id": 18,
+    "occurred_at": "2026-12-09T09:28:23.466146+00:00",
+    "actor": "customer@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-bms.localhost:8443/shd_portal",
+    "purpose": "Kiểm tra khách không mở được mã hồ sơ riêng của doanh nghiệp còn lại",
+    "action": "Kiểm tra khách không mở được mã hồ sơ riêng của doanh nghiệp còn lại",
+    "expected": "Từ chối ngoài phạm vi, hồ sơ tenant hiện tại vẫn đọc được",
+    "actual": {
+      "denied": true,
+      "status": 403
+    },
+    "status": "PASS",
+    "document_ids": [
+      "2884pu9pup"
+    ],
+    "screenshot": "screenshots/18-BMS-foreign-denied.png"
+  },
+  {
+    "case_id": "AIS-browser-realtime",
+    "step_id": 19,
+    "occurred_at": "2026-12-09T09:28:23.635732+00:00",
+    "actor": "manager@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-ais.localhost:8443/desk/company/AIS%20Synthetic",
+    "purpose": "Kiểm kết nối cập nhật thời gian thực trên Desk",
+    "action": "Kiểm kết nối cập nhật thời gian thực trên Desk",
+    "expected": "Socket kết nối namespace đúng site",
+    "actual": {
+      "connected": true,
+      "namespace": "/shd-test.p1-dec09a-ais.localhost"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/19-AIS-browser-realtime.png"
+  },
+  {
+    "case_id": "BMS-browser-realtime",
+    "step_id": 20,
+    "occurred_at": "2026-12-09T09:28:23.776228+00:00",
+    "actor": "manager@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-bms.localhost:8443/desk/company/BMS%20Synthetic",
+    "purpose": "Kiểm kết nối cập nhật thời gian thực trên Desk",
+    "action": "Kiểm kết nối cập nhật thời gian thực trên Desk",
+    "expected": "Socket kết nối namespace đúng site",
+    "actual": {
+      "connected": true,
+      "namespace": "/shd-test.p1-dec09a-bms.localhost"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/20-BMS-browser-realtime.png"
+  }
+]

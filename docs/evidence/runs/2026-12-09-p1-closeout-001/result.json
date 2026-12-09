@@ -1,0 +1,1790 @@
+{
+  "run_id": "2026-12-09-p1-closeout-001",
+  "started_at": "2026-12-09T09:17:43.516127+00:00",
+  "finished_at": "2026-12-09T09:47:05.982375+00:00",
+  "task_ids": [
+    "P0",
+    "P1"
+  ],
+  "layer": "closeout/documentation/native/http/queue/browser",
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/develop-local-ui-ci",
+    "dirty": true,
+    "artifact": "source-manifest.json",
+    "sha256": "107ff2f1dd06e803babe20e57e4e4426fd3f8f92c0e3167da67170a711c665c5"
+  },
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-saas/dec09a",
+    "manifest": "runtime-manifest.json"
+  },
+  "commands": [
+    {
+      "test_id": "R-DOC-final",
+      "command": "C:\\Users\\ACER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "started_at": "2026-12-09T09:35:35.068367+00:00",
+      "finished_at": "2026-12-09T09:35:35.488380+00:00",
+      "log": "docs-check.log"
+    },
+    {
+      "test_id": "R-OFFLINE-unit",
+      "command": "C:\\Users\\ACER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe -m unittest discover -s scripts/tests -p test_*.py",
+      "exit_code": 0,
+      "started_at": "2026-12-09T09:35:35.488416+00:00",
+      "finished_at": "2026-12-09T09:35:35.911106+00:00",
+      "log": "offline-unit.log"
+    },
+    {
+      "test_id": "R-OFFLINE-dialog",
+      "command": "node scripts/tests/check_purchase_supply_dialog.cjs",
+      "exit_code": 0,
+      "started_at": "2026-12-09T09:35:35.911139+00:00",
+      "finished_at": "2026-12-09T09:35:35.978510+00:00",
+      "log": "offline-dialog.log"
+    },
+    {
+      "test_id": "R-DOC-final",
+      "command": "C:\\Users\\ACER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "finished_at": "2026-12-09T09:42:25.973899+00:00",
+      "log": "docs-check.log"
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P0-T3-secret-scan",
+      "status": "PASS",
+      "expected": "No credential patterns in scanned text sources",
+      "actual": {
+        "candidates": [],
+        "text_files": 1656,
+        "excludes": [
+          "untracked user archives",
+          "binary media",
+          "private runtime"
+        ]
+      },
+      "artifact": "../2026-12-09-p0-readiness-003/result.json",
+      "source_run": "2026-12-09-p0-readiness-003"
+    },
+    {
+      "test_id": "P0-T3-seed-guard",
+      "status": "PASS",
+      "expected": "Both fixture/demo guards deny an undesignated site",
+      "actual": {
+        "denied": true
+      },
+      "artifact": "../2026-12-09-p0-readiness-003/result.json",
+      "source_run": "2026-12-09-p0-readiness-003"
+    },
+    {
+      "test_id": "P0-T2-bootstrap-schema",
+      "status": "PASS",
+      "expected": "Malformed config rejected before writes",
+      "actual": true,
+      "artifact": "../2026-12-09-p0-readiness-003/result.json",
+      "source_run": "2026-12-09-p0-readiness-003"
+    },
+    {
+      "test_id": "P0-T2-profile",
+      "status": "PASS",
+      "expected": "Supported VND synthetic profile; unsupported currency denied",
+      "actual": {
+        "version": "vnd-demo-1",
+        "currency": "VND",
+        "currency_precision": 0,
+        "rounding_method": "Banker's Rounding",
+        "tax_policy": "untaxed-demo",
+        "amount_precision": 0,
+        "rate_precision": 6,
+        "quantity_precision": 6
+      },
+      "artifact": "../2026-12-09-p0-readiness-003/result.json",
+      "source_run": "2026-12-09-p0-readiness-003"
+    },
+    {
+      "test_id": "P0-T1-two-profiles",
+      "status": "PASS",
+      "expected": "Both tenant Portal and KPI profiles measured",
+      "actual": {
+        "sites": [
+          "shd-test.p1-dec09a-ais.localhost",
+          "shd-test.p1-dec09a-bms.localhost"
+        ],
+        "versions": {
+          "frappe": "16.33.1",
+          "erpnext": "16.34.2",
+          "python": "Python 3.14.10",
+          "node": "v24.22.2",
+          "mariadb_server": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+          "redis_server": "7.0.15",
+          "nginx": "nginx version: nginx/1.24.0 (Ubuntu)"
+        }
+      },
+      "artifact": "../2026-12-09-p0-readiness-003/result.json",
+      "source_run": "2026-12-09-p0-readiness-003"
+    },
+    {
+      "test_id": "P1-T2-AIS-same-name",
+      "status": "PASS",
+      "expected": "Own tenant content",
+      "actual": {
+        "status": 200,
+        "subject": "AIS ONLY compressor inspection"
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-AIS-private-file",
+      "status": "PASS",
+      "expected": "83a77cddc781f139b72635acfd5307195a8765971f4d107f5887ac9dfa000e26",
+      "actual": {
+        "status": 200,
+        "sha256": "83a77cddc781f139b72635acfd5307195a8765971f4d107f5887ac9dfa000e26"
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-AIS-foreign-id",
+      "status": "PASS",
+      "expected": "403 outside scope",
+      "actual": {
+        "status": 403
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-AIS-command-replay",
+      "status": "PASS",
+      "expected": "Same receipt and ID",
+      "actual": {
+        "status": 200,
+        "name": "P1-SHARED-REQUEST"
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T1-AIS-forged-headers",
+      "status": "PASS",
+      "expected": "Ingress overwrites untrusted headers",
+      "actual": {
+        "status": 200
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T1-AIS-cookie",
+      "status": "PASS",
+      "expected": "Host-only Secure HttpOnly",
+      "actual": {
+        "secure": true,
+        "host_only": true,
+        "http_only": true
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T1-AIS-unknown",
+      "status": "PASS",
+      "expected": "421",
+      "actual": 421,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T1-AIS-sni-host",
+      "status": "PASS",
+      "expected": "421 on SNI/Host mismatch",
+      "actual": 421,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T1-AIS-cookie-replay",
+      "status": "PASS",
+      "expected": "Tenant A sid cannot authenticate at B",
+      "actual": 403,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-AIS-roles",
+      "status": "PASS",
+      "expected": "Same email has independent roles",
+      "actual": {
+        "triage": true
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T4-AIS-db-principal",
+      "status": "PASS",
+      "expected": "Cross DB SELECT denied",
+      "actual": {
+        "own_db": "_9af4038d775b5a72",
+        "denied": true
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-AIS-native-company",
+      "status": "PASS",
+      "expected": "Native Company private to DB",
+      "actual": [
+        "SHD Integration",
+        "AIS Synthetic"
+      ],
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-AIS-native-http",
+      "status": "PASS",
+      "expected": "Authorized native ERP document",
+      "actual": 200,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-AIS-portal-native-deny",
+      "status": "PASS",
+      "expected": "Website role has no native Company access",
+      "actual": 403,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-AIS-document-hook",
+      "status": "PASS",
+      "expected": "Direct document scope hook returns own content",
+      "actual": 200,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-AIS-list-hook",
+      "status": "PASS",
+      "expected": "Positive list with own sentinel and no foreign content",
+      "actual": {
+        "status": 200,
+        "rows": 4
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-AIS-guest-private-deny",
+      "status": "PASS",
+      "expected": "Guest cannot download private evidence",
+      "actual": 403,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T3-AIS-rag-lock",
+      "status": "PASS",
+      "expected": "Actual lock path accepts site-prefixed key",
+      "actual": {
+        "key_namespace": "_9af4038d775b5a72"
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T3-AIS-ai-off",
+      "status": "PASS",
+      "expected": "No provider admission",
+      "actual": true,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-BMS-same-name",
+      "status": "PASS",
+      "expected": "Own tenant content",
+      "actual": {
+        "status": 200,
+        "subject": "BMS ONLY compressor inspection"
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-BMS-private-file",
+      "status": "PASS",
+      "expected": "ef872f727b20e239d8e8278196b7a38d027bc4457b1258c3edb91624566d4a4d",
+      "actual": {
+        "status": 200,
+        "sha256": "ef872f727b20e239d8e8278196b7a38d027bc4457b1258c3edb91624566d4a4d"
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-BMS-foreign-id",
+      "status": "PASS",
+      "expected": "403 outside scope",
+      "actual": {
+        "status": 403
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-BMS-command-replay",
+      "status": "PASS",
+      "expected": "Same receipt and ID",
+      "actual": {
+        "status": 200,
+        "name": "P1-SHARED-REQUEST"
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T1-BMS-forged-headers",
+      "status": "PASS",
+      "expected": "Ingress overwrites untrusted headers",
+      "actual": {
+        "status": 200
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T1-BMS-cookie",
+      "status": "PASS",
+      "expected": "Host-only Secure HttpOnly",
+      "actual": {
+        "secure": true,
+        "host_only": true,
+        "http_only": true
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T1-BMS-unknown",
+      "status": "PASS",
+      "expected": "421",
+      "actual": 421,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T1-BMS-sni-host",
+      "status": "PASS",
+      "expected": "421 on SNI/Host mismatch",
+      "actual": 421,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T1-BMS-cookie-replay",
+      "status": "PASS",
+      "expected": "Tenant A sid cannot authenticate at B",
+      "actual": 403,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-BMS-roles",
+      "status": "PASS",
+      "expected": "Same email has independent roles",
+      "actual": {
+        "triage": false
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T4-BMS-db-principal",
+      "status": "PASS",
+      "expected": "Cross DB SELECT denied",
+      "actual": {
+        "own_db": "_d4218b8855b0eafc",
+        "denied": true
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-BMS-native-company",
+      "status": "PASS",
+      "expected": "Native Company private to DB",
+      "actual": [
+        "SHD Integration",
+        "BMS Synthetic"
+      ],
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-BMS-native-http",
+      "status": "PASS",
+      "expected": "Authorized native ERP document",
+      "actual": 200,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-BMS-portal-native-deny",
+      "status": "PASS",
+      "expected": "Website role has no native Company access",
+      "actual": 403,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-BMS-document-hook",
+      "status": "PASS",
+      "expected": "Direct document scope hook returns own content",
+      "actual": 200,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-BMS-list-hook",
+      "status": "PASS",
+      "expected": "Positive list with own sentinel and no foreign content",
+      "actual": {
+        "status": 200,
+        "rows": 4
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T2-BMS-guest-private-deny",
+      "status": "PASS",
+      "expected": "Guest cannot download private evidence",
+      "actual": 403,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T3-BMS-rag-lock",
+      "status": "PASS",
+      "expected": "Actual lock path accepts site-prefixed key",
+      "actual": {
+        "key_namespace": "_d4218b8855b0eafc"
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T3-BMS-ai-off",
+      "status": "PASS",
+      "expected": "No provider admission",
+      "actual": true,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T3-original-raw-lock-collision",
+      "status": "PASS",
+      "expected": "Reproduce shared raw Redis lock collision",
+      "actual": "Second acquire denied",
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T3-corrected-lock-concurrent",
+      "status": "PASS",
+      "expected": "B enters actual builder while A holds same generation lock",
+      "actual": 1,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T3-worker-probe-0",
+      "status": "PASS",
+      "expected": "Correct DB, actor and site",
+      "actual": {
+        "site": "shd-test.p1-dec09a-ais.localhost",
+        "user": "service@p1.example.invalid",
+        "db": "_9af4038d775b5a72",
+        "pid": 8012,
+        "tag": "probe-0"
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T3-worker-probe-1",
+      "status": "PASS",
+      "expected": "Correct DB, actor and site",
+      "actual": {
+        "site": "shd-test.p1-dec09a-bms.localhost",
+        "user": "service@p1.example.invalid",
+        "db": "_d4218b8855b0eafc",
+        "pid": 8012,
+        "tag": "probe-1"
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T3-worker-probe-2",
+      "status": "PASS",
+      "expected": "Correct DB, actor and site",
+      "actual": {
+        "site": "shd-test.p1-dec09a-ais.localhost",
+        "user": "service@p1.example.invalid",
+        "db": "_9af4038d775b5a72",
+        "pid": 8012,
+        "tag": "probe-2"
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T3-worker-probe-3",
+      "status": "PASS",
+      "expected": "Correct DB, actor and site",
+      "actual": {
+        "site": "shd-test.p1-dec09a-bms.localhost",
+        "user": "service@p1.example.invalid",
+        "db": "_d4218b8855b0eafc",
+        "pid": 8012,
+        "tag": "probe-3"
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T3-one-process",
+      "status": "PASS",
+      "expected": "Same worker PID for A/B/A/B",
+      "actual": [
+        8012,
+        8012,
+        8012,
+        8012
+      ],
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T4-paused-job",
+      "status": "PASS",
+      "expected": "Rejected at dispatch, no effects",
+      "actual": {
+        "failed": true
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T4-other-active",
+      "status": "PASS",
+      "expected": "B continues while A paused",
+      "actual": {
+        "finished": true
+      },
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T1-logout",
+      "status": "PASS",
+      "expected": "B session survives A logout",
+      "actual": 200,
+      "artifact": "../2026-12-09-p1-isolation-005/result.json",
+      "source_run": "2026-12-09-p1-isolation-005"
+    },
+    {
+      "test_id": "P1-T3-cache-shd-test.p1-dec09a-ais.localhost",
+      "status": "PASS",
+      "expected": "Shared logical cache key retains own site state",
+      "actual": {
+        "site": "shd-test.p1-dec09a-ais.localhost"
+      },
+      "artifact": "../2026-12-09-p1-boundary-003/result.json",
+      "source_run": "2026-12-09-p1-boundary-003"
+    },
+    {
+      "test_id": "P1-T1-origin-shd-test.p1-dec09a-ais.localhost",
+      "status": "PASS",
+      "expected": "Both native same-origin polling and explicit origin work; foreign origin denied",
+      "actual": {
+        "bad": 403,
+        "good": 200,
+        "native_no_origin": 200
+      },
+      "artifact": "../2026-12-09-p1-boundary-003/result.json",
+      "source_run": "2026-12-09-p1-boundary-003"
+    },
+    {
+      "test_id": "P1-T3-cache-shd-test.p1-dec09a-bms.localhost",
+      "status": "PASS",
+      "expected": "Shared logical cache key retains own site state",
+      "actual": {
+        "site": "shd-test.p1-dec09a-bms.localhost"
+      },
+      "artifact": "../2026-12-09-p1-boundary-003/result.json",
+      "source_run": "2026-12-09-p1-boundary-003"
+    },
+    {
+      "test_id": "P1-T1-origin-shd-test.p1-dec09a-bms.localhost",
+      "status": "PASS",
+      "expected": "Both native same-origin polling and explicit origin work; foreign origin denied",
+      "actual": {
+        "bad": 403,
+        "good": 200,
+        "native_no_origin": 200
+      },
+      "artifact": "../2026-12-09-p1-boundary-003/result.json",
+      "source_run": "2026-12-09-p1-boundary-003"
+    },
+    {
+      "test_id": "P1-T4-http-pause",
+      "status": "PASS",
+      "expected": "Paused A denies HTTP admission while B works",
+      "actual": {
+        "A": 403,
+        "B": 200
+      },
+      "artifact": "../2026-12-09-p1-boundary-003/result.json",
+      "source_run": "2026-12-09-p1-boundary-003"
+    },
+    {
+      "test_id": "P1-T4-http-resume",
+      "status": "PASS",
+      "expected": "A resumes on its existing session",
+      "actual": 200,
+      "artifact": "../2026-12-09-p1-boundary-003/result.json",
+      "source_run": "2026-12-09-p1-boundary-003"
+    },
+    {
+      "test_id": "P1-T1-explicit-logout",
+      "status": "PASS",
+      "expected": "A logged out; B remains authenticated",
+      "actual": {
+        "A": 403,
+        "B": 200
+      },
+      "artifact": "../2026-12-09-p1-boundary-003/result.json",
+      "source_run": "2026-12-09-p1-boundary-003"
+    },
+    {
+      "test_id": "P1-T1-no-direct-tcp-web",
+      "status": "PASS",
+      "expected": "Actual server process exposes Unix socket and zero TCP listeners",
+      "actual": {
+        "tcp_listeners": []
+      },
+      "artifact": "../2026-12-09-p1-boundary-003/result.json",
+      "source_run": "2026-12-09-p1-boundary-003"
+    },
+    {
+      "test_id": "P1-T1-no-direct-tcp-realtime",
+      "status": "PASS",
+      "expected": "Actual server process exposes Unix socket and zero TCP listeners",
+      "actual": {
+        "tcp_listeners": []
+      },
+      "artifact": "../2026-12-09-p1-boundary-003/result.json",
+      "source_run": "2026-12-09-p1-boundary-003"
+    },
+    {
+      "test_id": "P1-T1-direct-untrusted-socket",
+      "status": "PASS",
+      "expected": "Even local direct web socket without trusted header is rejected",
+      "actual": "403",
+      "artifact": "../2026-12-09-p1-boundary-003/result.json",
+      "source_run": "2026-12-09-p1-boundary-003"
+    },
+    {
+      "test_id": "P1-T4-periodic-scheduler",
+      "status": "PASS",
+      "expected": "Live shared scheduler is restricted to both registered sites",
+      "actual": {
+        "observed_at": "2026-12-09T09:05:33.667822+00:00",
+        "sites": [
+          {
+            "site": "shd-test.p1-dec09a-ais.localhost",
+            "paused": true
+          },
+          {
+            "site": "shd-test.p1-dec09a-bms.localhost",
+            "paused": true
+          }
+        ]
+      },
+      "artifact": "../2026-12-09-p1-boundary-003/result.json",
+      "source_run": "2026-12-09-p1-boundary-003"
+    },
+    {
+      "test_id": "P1-T1-AIS-csrf",
+      "status": "PASS",
+      "expected": "Actual boot session rejects bad CSRF and accepts correct CSRF",
+      "actual": {
+        "invalid": 400,
+        "valid": 200
+      },
+      "artifact": "../2026-12-09-p1-transport-004/result.json",
+      "source_run": "2026-12-09-p1-transport-004"
+    },
+    {
+      "test_id": "P1-T2-AIS-same-native-id",
+      "status": "PASS",
+      "expected": "Same native stock entry ID contains tenant-specific Company and quantity",
+      "actual": {
+        "status": 200,
+        "company": "AIS Synthetic",
+        "qty": [
+          3.0
+        ]
+      },
+      "artifact": "../2026-12-09-p1-transport-004/result.json",
+      "source_run": "2026-12-09-p1-transport-004"
+    },
+    {
+      "test_id": "P1-T2-AIS-run-sentinel",
+      "status": "PASS",
+      "expected": "Same persisted run ID resolves to own objective",
+      "actual": 200,
+      "artifact": "../2026-12-09-p1-transport-004/result.json",
+      "source_run": "2026-12-09-p1-transport-004"
+    },
+    {
+      "test_id": "P1-T1-BMS-csrf",
+      "status": "PASS",
+      "expected": "Actual boot session rejects bad CSRF and accepts correct CSRF",
+      "actual": {
+        "invalid": 400,
+        "valid": 200
+      },
+      "artifact": "../2026-12-09-p1-transport-004/result.json",
+      "source_run": "2026-12-09-p1-transport-004"
+    },
+    {
+      "test_id": "P1-T2-BMS-same-native-id",
+      "status": "PASS",
+      "expected": "Same native stock entry ID contains tenant-specific Company and quantity",
+      "actual": {
+        "status": 200,
+        "company": "BMS Synthetic",
+        "qty": [
+          5.0
+        ]
+      },
+      "artifact": "../2026-12-09-p1-transport-004/result.json",
+      "source_run": "2026-12-09-p1-transport-004"
+    },
+    {
+      "test_id": "P1-T2-BMS-run-sentinel",
+      "status": "PASS",
+      "expected": "Same persisted run ID resolves to own objective",
+      "actual": 200,
+      "artifact": "../2026-12-09-p1-transport-004/result.json",
+      "source_run": "2026-12-09-p1-transport-004"
+    },
+    {
+      "test_id": "P1-T2-realtime",
+      "status": "PASS",
+      "expected": "Both live sockets receive exactly their event, forged namespace refused",
+      "actual": {
+        "ready": 2,
+        "events": [
+          [
+            {
+              "site": "shd-test.p1-dec09a-ais.localhost",
+              "tag": "AIS-ONLY-EVENT"
+            }
+          ],
+          [
+            {
+              "site": "shd-test.p1-dec09a-bms.localhost",
+              "tag": "BMS-ONLY-EVENT"
+            }
+          ]
+        ],
+        "foreignConnected": false,
+        "errors": []
+      },
+      "artifact": "../2026-12-09-p1-transport-004/result.json",
+      "source_run": "2026-12-09-p1-transport-004"
+    },
+    {
+      "test_id": "P1-T3-concurrent-job-ids",
+      "status": "PASS",
+      "expected": "Both same-ID jobs succeed in their own namespace",
+      "actual": [
+        {
+          "site": "shd-test.p1-dec09a-ais.localhost",
+          "user": "service@p1.example.invalid",
+          "db": "_9af4038d775b5a72",
+          "pid": 8012,
+          "tag": "concurrent-shared"
+        },
+        {
+          "site": "shd-test.p1-dec09a-bms.localhost",
+          "user": "service@p1.example.invalid",
+          "db": "_d4218b8855b0eafc",
+          "pid": 8012,
+          "tag": "concurrent-shared"
+        }
+      ],
+      "artifact": "../2026-12-09-p1-transport-004/result.json",
+      "source_run": "2026-12-09-p1-transport-004"
+    },
+    {
+      "test_id": "P1-T4-AIS-migrate-rerun",
+      "status": "PASS",
+      "expected": "SHD row hashes preserved after two migrations",
+      "actual": {
+        "tables": 43
+      },
+      "artifact": "../2026-12-09-p1-operations-003/result.json",
+      "source_run": "2026-12-09-p1-operations-003"
+    },
+    {
+      "test_id": "P1-T4-AIS-native-schema",
+      "status": "PASS",
+      "expected": "Native fields and composite unique constraint present",
+      "actual": {
+        "fields": [
+          "custom_shd_reservation",
+          "custom_shd_reason",
+          "custom_shd_work_order"
+        ]
+      },
+      "artifact": "../2026-12-09-p1-operations-003/result.json",
+      "source_run": "2026-12-09-p1-operations-003"
+    },
+    {
+      "test_id": "P1-T4-BMS-migrate-rerun",
+      "status": "PASS",
+      "expected": "SHD row hashes preserved after two migrations",
+      "actual": {
+        "tables": 43
+      },
+      "artifact": "../2026-12-09-p1-operations-003/result.json",
+      "source_run": "2026-12-09-p1-operations-003"
+    },
+    {
+      "test_id": "P1-T4-BMS-native-schema",
+      "status": "PASS",
+      "expected": "Native fields and composite unique constraint present",
+      "actual": {
+        "fields": [
+          "custom_shd_reservation",
+          "custom_shd_reason",
+          "custom_shd_work_order"
+        ]
+      },
+      "artifact": "../2026-12-09-p1-operations-003/result.json",
+      "source_run": "2026-12-09-p1-operations-003"
+    },
+    {
+      "test_id": "P1-T4-baseline-upgrade",
+      "status": "PASS",
+      "expected": "HEAD baseline snapshot data preserved on current migration",
+      "actual": {
+        "source_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+        "site": "shd-test.p1-dec09a-regression.localhost"
+      },
+      "artifact": "../2026-12-09-p1-operations-003/result.json",
+      "source_run": "2026-12-09-p1-operations-003"
+    },
+    {
+      "test_id": "P1-T4-scheduler-paused",
+      "status": "PASS",
+      "expected": "Paused A creates zero occurrences; active B creates exactly one",
+      "actual": {
+        "occurrences": 0
+      },
+      "artifact": "../2026-12-09-p1-operations-003/result.json",
+      "source_run": "2026-12-09-p1-operations-003"
+    },
+    {
+      "test_id": "P1-T4-scheduler-active",
+      "status": "PASS",
+      "expected": "Paused A creates zero occurrences; active B creates exactly one",
+      "actual": {
+        "occurrences": 1
+      },
+      "artifact": "../2026-12-09-p1-operations-003/result.json",
+      "source_run": "2026-12-09-p1-operations-003"
+    },
+    {
+      "test_id": "P1-T4-service-identity",
+      "status": "PASS",
+      "expected": "Named scheduler identity owns domain event",
+      "actual": "service@p1.example.invalid",
+      "artifact": "../2026-12-09-p1-operations-003/result.json",
+      "source_run": "2026-12-09-p1-operations-003"
+    },
+    {
+      "test_id": "P1-T4-scheduler-resume",
+      "status": "PASS",
+      "expected": "A resumes with exactly one occurrence; repeated cycle creates zero",
+      "actual": {
+        "occurrences": 1,
+        "replay_created": 0
+      },
+      "artifact": "../2026-12-09-p1-operations-003/result.json",
+      "source_run": "2026-12-09-p1-operations-003"
+    },
+    {
+      "test_id": "P1-T3-error-path",
+      "status": "PASS",
+      "expected": "Synthetic worker exception recorded",
+      "actual": true,
+      "artifact": "../2026-12-09-p1-operations-003/result.json",
+      "source_run": "2026-12-09-p1-operations-003"
+    },
+    {
+      "test_id": "P1-T3-error-recovery",
+      "status": "PASS",
+      "expected": "B runs with B actor/DB after A exception",
+      "actual": {
+        "site": "shd-test.p1-dec09a-bms.localhost",
+        "user": "service@p1.example.invalid",
+        "db": "_d4218b8855b0eafc",
+        "pid": 6619,
+        "tag": "after-failure"
+      },
+      "artifact": "../2026-12-09-p1-operations-003/result.json",
+      "source_run": "2026-12-09-p1-operations-003"
+    },
+    {
+      "test_id": "P1-T3-queued-recovery",
+      "status": "PASS",
+      "expected": "Queued job persisted through owned Redis restart",
+      "actual": {
+        "site": "shd-test.p1-dec09a-ais.localhost",
+        "user": "service@p1.example.invalid",
+        "db": "_9af4038d775b5a72",
+        "pid": 7949,
+        "tag": "queued-before-redis-restart"
+      },
+      "artifact": "../2026-12-09-p1-operations-003/result.json",
+      "source_run": "2026-12-09-p1-operations-003"
+    },
+    {
+      "test_id": "P1-T3-redis-worker-restart",
+      "status": "PASS",
+      "expected": "Owned Redis and worker restart, A has correct context",
+      "actual": {
+        "site": "shd-test.p1-dec09a-ais.localhost",
+        "user": "service@p1.example.invalid",
+        "db": "_9af4038d775b5a72",
+        "pid": 7949,
+        "tag": "after-redis-worker-restart"
+      },
+      "artifact": "../2026-12-09-p1-operations-003/result.json",
+      "source_run": "2026-12-09-p1-operations-003"
+    },
+    {
+      "test_id": "pre_web_fixtures",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "pre_web_http_token",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "live_erpnext_mariadb_integration",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "live_mariadb_concurrency",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "live_authenticated_http",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "desk_role_acceptance",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "live_ai1_erp_context",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "owner_portal_ai_permissions",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "ai_v3_runtime_protocol",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "live_ic02_material_readiness",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "inventory_delivery",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "finance_delivery",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "review_delivery",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "delivery_mariadb_concurrency",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "native_scope_http",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "sla_queue",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "smart_helpdesk.tests.test_b03_dispatch_schedule.run",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "smart_helpdesk.tests.test_b04_technician_flow.run",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "smart_helpdesk.tests.test_b05_equipment_pm.run",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "smart_helpdesk.tests.test_b06_kpi_dashboard.run",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "smart_helpdesk.tests.test_b07_alerts_notifications.run",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "deterministic_sla_calendar",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "bedrock_converse_adapter",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-regression-003/result.json",
+      "source_run": "2026-12-09-p1-regression-003"
+    },
+    {
+      "test_id": "T45",
+      "status": "PASS",
+      "expected": "Source suite reports success",
+      "actual": "PASS in referenced suite",
+      "artifact": "../2026-12-09-p1-restore-001/result.json",
+      "source_run": "2026-12-09-p1-restore-001"
+    },
+    {
+      "test_id": "P0-P1-exact-private-value-scan",
+      "status": "PASS",
+      "expected": "No secret matches / complete roles and navigation",
+      "actual": "PASS",
+      "artifact": "private-value-scan.json"
+    },
+    {
+      "test_id": "P1-install-roles-navigation",
+      "status": "PASS",
+      "expected": "No secret matches / complete roles and navigation",
+      "actual": "PASS",
+      "artifact": "runtime-manifest.json"
+    },
+    {
+      "test_id": "R-DOC-final",
+      "status": "PASS",
+      "expected": "Final validation exits successfully",
+      "actual": {
+        "exit_code": 0,
+        "output_log": "docs-check.log"
+      },
+      "artifact": "docs-check.log"
+    },
+    {
+      "test_id": "R-OFFLINE-unit",
+      "status": "PASS",
+      "expected": "Final validation exits successfully",
+      "actual": {
+        "exit_code": 0,
+        "output_log": "offline-unit.log"
+      },
+      "artifact": "offline-unit.log"
+    },
+    {
+      "test_id": "R-OFFLINE-dialog",
+      "status": "PASS",
+      "expected": "Final validation exits successfully",
+      "actual": {
+        "exit_code": 0,
+        "output_log": "offline-dialog.log"
+      },
+      "artifact": "offline-dialog.log"
+    },
+    {
+      "test_id": "AIS-manager-login-form",
+      "step_id": 1,
+      "status": "PASS",
+      "expected": "Đăng nhập trên hostname tenant qua TLS",
+      "actual": {
+        "title": "Login",
+        "protocol": "https:"
+      },
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/01-AIS-manager-login-form.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "AIS-desk",
+      "step_id": 2,
+      "status": "PASS",
+      "expected": "Desk đúng actor và doanh nghiệp",
+      "actual": {
+        "user": "manager@p1.example.invalid",
+        "title": "Desktop"
+      },
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/02-AIS-desk.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "AIS-native-company",
+      "step_id": 3,
+      "status": "PASS",
+      "expected": "AIS Synthetic",
+      "actual": {
+        "status": 200,
+        "name": "AIS Synthetic"
+      },
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/03-AIS-native-company.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "BMS-manager-login-form",
+      "step_id": 4,
+      "status": "PASS",
+      "expected": "Đăng nhập trên hostname tenant qua TLS",
+      "actual": {
+        "title": "Login",
+        "protocol": "https:"
+      },
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/04-BMS-manager-login-form.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "BMS-desk",
+      "step_id": 5,
+      "status": "PASS",
+      "expected": "Desk đúng actor và doanh nghiệp",
+      "actual": {
+        "user": "manager@p1.example.invalid",
+        "title": "Desktop"
+      },
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/05-BMS-desk.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "BMS-native-company",
+      "step_id": 6,
+      "status": "PASS",
+      "expected": "BMS Synthetic",
+      "actual": {
+        "status": 200,
+        "name": "BMS Synthetic"
+      },
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/06-BMS-native-company.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "AIS-customer-login-form",
+      "step_id": 7,
+      "status": "PASS",
+      "expected": "Đăng nhập trên hostname tenant qua TLS",
+      "actual": {
+        "title": "Login",
+        "protocol": "https:"
+      },
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/07-AIS-customer-login-form.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "AIS-portal",
+      "step_id": 8,
+      "status": "PASS",
+      "expected": "AIS ONLY và địa điểm đúng tenant",
+      "actual": "AIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS ONLY compressor inspection · Đã tiếp nhậnAIS unique sentinel · Đã tiếp nhận",
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/08-AIS-portal.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "AIS-intake-before",
+      "step_id": 9,
+      "status": "PASS",
+      "expected": "Form đúng địa điểm, thiết bị và nội dung",
+      "actual": {
+        "site": "AIS Industrial Plant",
+        "subject": "AIS browser P1 compressor check"
+      },
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/09-AIS-intake-before.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "AIS-future-validation",
+      "step_id": 10,
+      "status": "PASS",
+      "expected": "Từ chối sự kiện trong tương lai và giữ nội dung để gửi lại",
+      "actual": {
+        "status": "Chưa xác nhận được kết quả. Giữ nguyên nội dung và gửi lại để kiểm tra cùng lượt yêu cầu.",
+        "validation_message": "Business event cannot be in the future"
+      },
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/10-AIS-future-validation.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "AIS-retry-before",
+      "step_id": 11,
+      "status": "PASS",
+      "expected": "Form giữ nguyên dữ liệu",
+      "actual": "AIS browser P1 compressor check",
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/11-AIS-retry-before.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "AIS-intake-after",
+      "step_id": 12,
+      "status": "PASS",
+      "expected": "Một hồ sơ được tiếp nhận và có chi tiết",
+      "actual": "Đã tiếp nhận yêu cầu dvmddqvsjl",
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/12-AIS-intake-after.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "AIS-foreign-denied",
+      "step_id": 13,
+      "status": "PASS",
+      "expected": "Từ chối ngoài phạm vi, hồ sơ tenant hiện tại vẫn đọc được",
+      "actual": {
+        "denied": true,
+        "status": 403
+      },
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/13-AIS-foreign-denied.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "BMS-customer-login-form",
+      "step_id": 14,
+      "status": "PASS",
+      "expected": "Đăng nhập trên hostname tenant qua TLS",
+      "actual": {
+        "title": "Login",
+        "protocol": "https:"
+      },
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/14-BMS-customer-login-form.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "BMS-portal",
+      "step_id": 15,
+      "status": "PASS",
+      "expected": "BMS ONLY và địa điểm đúng tenant",
+      "actual": "BMS browser P1 compressor check · Đã tiếp nhậnBMS browser P1 compressor check · Đã tiếp nhậnBMS browser P1 compressor check · Đã tiếp nhậnBMS browser P1 compressor check · Đã tiếp nhậnBMS browser P1 compressor check · Đã tiếp nhậnBMS ONLY compressor inspection · Đã tiếp nhậnBMS unique sentinel · Đã tiếp nhận",
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/15-BMS-portal.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "BMS-intake-before",
+      "step_id": 16,
+      "status": "PASS",
+      "expected": "Form đúng địa điểm, thiết bị và nội dung",
+      "actual": {
+        "site": "BMS Industrial Plant",
+        "subject": "BMS browser P1 compressor check"
+      },
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/16-BMS-intake-before.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "BMS-intake-after",
+      "step_id": 17,
+      "status": "PASS",
+      "expected": "Một hồ sơ được tiếp nhận và có chi tiết",
+      "actual": "Đã tiếp nhận yêu cầu e0vmrnuph2",
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/17-BMS-intake-after.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "BMS-foreign-denied",
+      "step_id": 18,
+      "status": "PASS",
+      "expected": "Từ chối ngoài phạm vi, hồ sơ tenant hiện tại vẫn đọc được",
+      "actual": {
+        "denied": true,
+        "status": 403
+      },
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/18-BMS-foreign-denied.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "AIS-browser-realtime",
+      "step_id": 19,
+      "status": "PASS",
+      "expected": "Socket kết nối namespace đúng site",
+      "actual": {
+        "connected": true,
+        "namespace": "/shd-test.p1-dec09a-ais.localhost"
+      },
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/19-AIS-browser-realtime.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "BMS-browser-realtime",
+      "step_id": 20,
+      "status": "PASS",
+      "expected": "Socket kết nối namespace đúng site",
+      "actual": {
+        "connected": true,
+        "namespace": "/shd-test.p1-dec09a-bms.localhost"
+      },
+      "artifact": "../2026-12-09-p1-browser-017/screenshots/20-BMS-browser-realtime.png",
+      "source_run": "2026-12-09-p1-browser-017"
+    },
+    {
+      "test_id": "P1-T3-idle-worker",
+      "status": "PASS",
+      "expected": "Idle dequeue renews heartbeat and the same PID executes A and B",
+      "actual": {
+        "idle_seconds": 50.214,
+        "heartbeat_renewed": true,
+        "states": [
+          {
+            "site": "shd-test.p1-dec09a-ais.localhost",
+            "user": "service@p1.example.invalid",
+            "db": "_9af4038d775b5a72",
+            "pid": 8536,
+            "tag": "after-idle"
+          },
+          {
+            "site": "shd-test.p1-dec09a-bms.localhost",
+            "user": "service@p1.example.invalid",
+            "db": "_d4218b8855b0eafc",
+            "pid": 8536,
+            "tag": "after-idle"
+          }
+        ]
+      },
+      "artifact": "../2026-12-09-p1-worker-idle-001/result.json",
+      "source_run": "2026-12-09-p1-worker-idle-001"
+    }
+  ],
+  "historical_runs": [
+    {
+      "run_id": "2026-12-09-p0-readiness-001",
+      "status": "PASS",
+      "PASS": 5,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p0-readiness-002",
+      "status": "PASS",
+      "PASS": 5,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p0-readiness-003",
+      "status": "PASS",
+      "PASS": 5,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-boundary-001",
+      "status": "FAIL",
+      "PASS": 7,
+      "FAIL": 2
+    },
+    {
+      "run_id": "2026-12-09-p1-boundary-002",
+      "status": "PASS",
+      "PASS": 9,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-boundary-003",
+      "status": "PASS",
+      "PASS": 11,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-browser-001",
+      "status": "FAIL",
+      "PASS": 1,
+      "FAIL": 1
+    },
+    {
+      "run_id": "2026-12-09-p1-browser-002",
+      "status": "FAIL",
+      "PASS": 1,
+      "FAIL": 1
+    },
+    {
+      "run_id": "2026-12-09-p1-browser-003",
+      "status": "FAIL",
+      "PASS": 1,
+      "FAIL": 1
+    },
+    {
+      "run_id": "2026-12-09-p1-browser-004",
+      "status": "FAIL",
+      "PASS": 1,
+      "FAIL": 1
+    },
+    {
+      "run_id": "2026-12-09-p1-browser-005",
+      "status": "FAIL",
+      "PASS": 1,
+      "FAIL": 1
+    },
+    {
+      "run_id": "2026-12-09-p1-browser-006",
+      "status": "FAIL",
+      "PASS": 1,
+      "FAIL": 1
+    },
+    {
+      "run_id": "2026-12-09-p1-browser-007",
+      "status": "FAIL",
+      "PASS": 9,
+      "FAIL": 1
+    },
+    {
+      "run_id": "2026-12-09-p1-browser-008",
+      "status": "FAIL",
+      "PASS": 17,
+      "FAIL": 2
+    },
+    {
+      "run_id": "2026-12-09-p1-browser-009",
+      "status": "FAIL",
+      "PASS": 0,
+      "FAIL": 1
+    },
+    {
+      "run_id": "2026-12-09-p1-browser-010",
+      "status": "FAIL",
+      "PASS": 0,
+      "FAIL": 1
+    },
+    {
+      "run_id": "2026-12-09-p1-browser-011",
+      "status": "PASS",
+      "PASS": 2,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-browser-012",
+      "status": "PASS",
+      "PASS": 12,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-browser-013",
+      "status": "PASS",
+      "PASS": 14,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-browser-014",
+      "status": "PASS",
+      "PASS": 14,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-browser-015",
+      "status": "FAIL",
+      "PASS": 3,
+      "FAIL": 2
+    },
+    {
+      "run_id": "2026-12-09-p1-browser-016",
+      "status": "PASS",
+      "PASS": 14,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-browser-017",
+      "status": "PASS",
+      "PASS": 20,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-isolation-002",
+      "status": "FAIL",
+      "PASS": 42,
+      "FAIL": 6
+    },
+    {
+      "run_id": "2026-12-09-p1-isolation-003",
+      "status": "PASS",
+      "PASS": 48,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-isolation-004",
+      "status": "PASS",
+      "PASS": 48,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-isolation-005",
+      "status": "PASS",
+      "PASS": 48,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-operations-001",
+      "status": "FAIL",
+      "PASS": 9,
+      "FAIL": 2
+    },
+    {
+      "run_id": "2026-12-09-p1-operations-002",
+      "status": "FAIL",
+      "PASS": 10,
+      "FAIL": 2
+    },
+    {
+      "run_id": "2026-12-09-p1-operations-003",
+      "status": "PASS",
+      "PASS": 13,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-regression-001",
+      "status": "PASS",
+      "PASS": 23,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-regression-002",
+      "status": "FAIL",
+      "PASS": 17,
+      "FAIL": 6
+    },
+    {
+      "run_id": "2026-12-09-p1-regression-003",
+      "status": "PASS",
+      "PASS": 23,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-restore-001",
+      "status": "PASS",
+      "PASS": 1,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-scheduler-001",
+      "status": "PASS",
+      "PASS": 3,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-scheduler-002",
+      "status": "PASS",
+      "PASS": 4,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-transport-001",
+      "status": "FAIL",
+      "PASS": 7,
+      "FAIL": 1
+    },
+    {
+      "run_id": "2026-12-09-p1-transport-002",
+      "status": "PASS",
+      "PASS": 8,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-transport-003",
+      "status": "PASS",
+      "PASS": 8,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-transport-004",
+      "status": "PASS",
+      "PASS": 8,
+      "FAIL": 0
+    },
+    {
+      "run_id": "2026-12-09-p1-worker-idle-001",
+      "status": "PASS",
+      "PASS": 1,
+      "FAIL": 0
+    }
+  ],
+  "changed_files": "changed-files.json",
+  "out_of_scope": [
+    {
+      "test_id": "P2-P8 implementation",
+      "status": "NOT RUN"
+    },
+    {
+      "test_id": "live AI provider",
+      "status": "NOT RUN"
+    },
+    {
+      "test_id": "production HA/load",
+      "status": "NOT RUN"
+    },
+    {
+      "test_id": "older-than-HEAD legacy schema",
+      "status": "NOT RUN"
+    },
+    {
+      "test_id": "sustained host-guest clock synchronization",
+      "status": "NOT RUN"
+    }
+  ],
+  "limitations": [
+    "Local synthetic VND untaxed profile; does not establish production readiness.",
+    "MCP browser connection timed out twice; visible Edge CDP fallback was used.",
+    "WSL clock advanced about 1.67 seconds after user approval; future-event rejection still occurred and unchanged-intent retry was verified.",
+    "Some historical FAIL runs are retained. The aggregation uses explicit PASS case references and later complete retests.",
+    "Exact-value secret scan excludes short values and unrelated private/user archives.",
+    "The final runner wrapper was not executed as one fresh end-to-end run after all harness repairs; its components have individual runtime evidence.",
+    "An idle Redis timeout stopped the local worker in the first final smoke; short dequeue cycles passed a real heartbeat/A-B retest. Original transport cause remains unverified."
+  ],
+  "overall_status": "PASS",
+  "P0_COMPLETE": "YES",
+  "P1_COMPLETE": "YES",
+  "P2_READY": "YES",
+  "documentation_diagrams": {
+    "mermaid_version": "11.12.0",
+    "rendered": 6,
+    "status": "PASS"
+  },
+  "framework_boundary_hashes": "framework-boundaries.json",
+  "clock_observation": "clock-observation.json",
+  "source_reference_limitation": "Older run metadata records baseline SHA and dirty state; the closeout adds current source/framework fingerprints and explicit case references.",
+  "counts": {
+    "PASS": 135,
+    "FAIL": 0,
+    "NOT RUN": 0,
+    "BLOCKED": 0
+  },
+  "count_unit": "Referenced acceptance entries and suite groups; nested unit assertions are reported separately.",
+  "nested_offline_tests": {
+    "unit_tests": 23,
+    "dialog_assertions": 14
+  },
+  "out_of_scope_counts": {
+    "NOT RUN": 5
+  },
+  "runtime_smoke": "final-runtime-smoke.json",
+  "historical_runtime_smoke": "runtime-smoke-001.json",
+  "final_private_value_scan": "private-value-scan-final.json",
+  "consistency_check": "consistency.json",
+  "worker_liveness_followup": "worker-liveness-final.json"
+}

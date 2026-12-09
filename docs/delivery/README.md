@@ -27,7 +27,7 @@ ghi phạm vi đã chạy và chứng từ mẫu.
 
 ## Tình trạng công việc
 
-P0 SaaS Readiness có baseline measurement, config classification, supported profiles và secret/seed guard evidence trong [readiness](../saas/p1-multi-tenancy/readiness.md). Bản triển khai và acceptance của shared tenant pool được bổ sung cùng commit P1.
+P0/P1 SaaS Verified local, với P0_COMPLETE=YES, P1_COMPLETE=YES và P2_READY=YES trong profile synthetic. Pool AIS/BMS có kiểm native/HTTP/queue/migration/restore/browser. Lệch clock Windows/WSL, future-event rejection và retry nguyên intent được ghi riêng, chưa xác minh đồng bộ clock bền vững. Xem [pack P0/P1](../saas/p1-multi-tenancy/README.md) và [ma trận bằng chứng](../saas/p1-multi-tenancy/acceptance.md).
 
 | Phần/lát | Status | Bằng chứng hiện có | Còn thiếu / bước tiếp |
 |---|---|---|---|

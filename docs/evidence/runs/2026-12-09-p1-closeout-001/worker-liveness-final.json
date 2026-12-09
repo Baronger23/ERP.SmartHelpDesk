@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "pid": 8536,
+  "alive_before_probes": true,
+  "uptime_seconds_before_probes": 527.35,
+  "states": [
+    {
+      "site": "shd-test.p1-dec09a-ais.localhost",
+      "user": "service@p1.example.invalid",
+      "db": "_9af4038d775b5a72",
+      "pid": 8536,
+      "tag": "after-long-idle"
+    },
+    {
+      "site": "shd-test.p1-dec09a-bms.localhost",
+      "user": "service@p1.example.invalid",
+      "db": "_d4218b8855b0eafc",
+      "pid": 8536,
+      "tag": "after-long-idle"
+    }
+  ],
+  "extends": "../2026-12-09-p1-worker-idle-001/result.json"
+}

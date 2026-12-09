@@ -1,0 +1,45 @@
+{
+  "run_id": "2026-12-09-p1-browser-002",
+  "started_at": "2026-12-09T08:34:44.933478+00:00",
+  "finished_at": "2026-12-09T08:34:44.933478+00:00",
+  "task_ids": [
+    "P1"
+  ],
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true
+  },
+  "layer": "browser",
+  "environment": {
+    "driver": "visible Edge CDP fallback"
+  },
+  "commands": [
+    {
+      "command": "browser.py",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "AIS-manager-login-form",
+      "status": "PASS",
+      "expected": "Đăng nhập trên hostname tenant qua TLS",
+      "actual": {
+        "title": "Login",
+        "protocol": "https:"
+      },
+      "artifact": "screenshots/01-AIS-manager-login-form.png"
+    },
+    {
+      "test_id": "browser-driver-completion",
+      "status": "FAIL",
+      "expected": "Complete browser acceptance with screenshots",
+      "actual": "Harness evaluated Desk boot during document replacement."
+    }
+  ],
+  "overall_status": "FAIL",
+  "limitations": [
+    "Finalized from retained steps and observed driver failure. Timing bounds use first/last recorded step; original process start/end were not retained.",
+    "No missing screenshots reconstructed; earlier steps retained exactly."
+  ]
+}

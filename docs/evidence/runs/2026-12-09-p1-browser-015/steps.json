@@ -1,0 +1,64 @@
+[
+  {
+    "case_id": "AIS-customer-login-form",
+    "step_id": 1,
+    "occurred_at": "2026-12-09T09:23:03.495450+00:00",
+    "actor": "Guest",
+    "route": "https://shd-test.p1-dec09a-ais.localhost:8443/login",
+    "purpose": "Mở trang đăng nhập đúng doanh nghiệp",
+    "action": "Mở trang đăng nhập đúng doanh nghiệp",
+    "expected": "Đăng nhập trên hostname tenant qua TLS",
+    "actual": {
+      "title": "Login",
+      "protocol": "https:"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/01-AIS-customer-login-form.png"
+  },
+  {
+    "case_id": "AIS-portal",
+    "step_id": 2,
+    "occurred_at": "2026-12-09T09:23:04.872378+00:00",
+    "actor": "customer@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-ais.localhost:8443/shd_portal",
+    "purpose": "Khách hàng xem danh sách yêu cầu và địa điểm đã được cấp quyền",
+    "action": "Khách hàng xem danh sách yêu cầu và địa điểm đã được cấp quyền",
+    "expected": "AIS ONLY và địa điểm đúng tenant",
+    "actual": "AIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS ONLY compressor inspection · Đã tiếp nhậnAIS unique sentinel · Đã tiếp nhận",
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/02-AIS-portal.png"
+  },
+  {
+    "case_id": "AIS-intake-before",
+    "step_id": 3,
+    "occurred_at": "2026-12-09T09:23:05.776467+00:00",
+    "actor": "customer@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-ais.localhost:8443/shd_portal",
+    "purpose": "Điền yêu cầu kiểm tra máy nén trước khi gửi",
+    "action": "Điền yêu cầu kiểm tra máy nén trước khi gửi",
+    "expected": "Form đúng địa điểm, thiết bị và nội dung",
+    "actual": {
+      "site": "AIS Industrial Plant",
+      "subject": "AIS browser P1 compressor check"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/03-AIS-intake-before.png"
+  },
+  {
+    "case_id": "AIS-future-validation",
+    "step_id": 4,
+    "occurred_at": "2026-12-09T09:23:06.652408+00:00",
+    "actor": "customer@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-ais.localhost:8443/shd_portal",
+    "purpose": "Đối chiếu gate thời gian khi clock trình duyệt đi trước server",
+    "action": "Đối chiếu gate thời gian khi clock trình duyệt đi trước server",
+    "expected": "Từ chối sự kiện trong tương lai và giữ nội dung để gửi lại",
+    "actual": "Chưa xác nhận được kết quả. Giữ nguyên nội dung và gửi lại để kiểm tra cùng lượt yêu cầu.",
+    "status": "FAIL",
+    "document_ids": [],
+    "screenshot": "screenshots/04-AIS-future-validation.png"
+  }
+]

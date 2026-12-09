@@ -7,9 +7,11 @@ const path = require('node:path');
 async function main() {
   const dialogs = [], calls = [];
   const args = ['demand','expected_revision','purchase_order','reason'].map(name=>({name,required:true}));
-  const context = {window:{}, crypto:require('node:crypto').webcrypto,
+  const context = {window:{}, document:{getElementById:()=>true}, crypto:require('node:crypto').webcrypto,
     frappe:{listview_settings:{},ui:{form:{on(){}},Dialog:class {
       constructor(options) {this.options=options;dialogs.push(this);}
+      get_values() { return {}; }
+      get $wrapper() { return {addClass(){}}; }
       show() {} hide() {}
     }},call:async(method)=>{calls.push(method);return {message:[{command:'close_purchase_supply',arguments:args}]};}}};
   const source = path.resolve(__dirname,'../../apps/smart_helpdesk/smart_helpdesk/public/js/operations.js');

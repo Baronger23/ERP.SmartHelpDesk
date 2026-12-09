@@ -1,0 +1,54 @@
+{
+  "run_id": "2026-12-09-p1-worker-idle-001",
+  "started_at": "2026-12-09T09:38:41.768263+00:00",
+  "finished_at": "2026-12-09T09:39:30.328510+00:00",
+  "task_ids": [
+    "P1"
+  ],
+  "layer": "native/queue",
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true
+  },
+  "environment": {
+    "sites": [
+      "shd-test.p1-dec09a-ais.localhost",
+      "shd-test.p1-dec09a-bms.localhost"
+    ]
+  },
+  "commands": [
+    {
+      "command": "operations.py --worker-idle-only",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P1-T3-idle-worker",
+      "status": "PASS",
+      "expected": "Idle dequeue renews heartbeat and the same PID executes A and B",
+      "actual": {
+        "idle_seconds": 50.214,
+        "heartbeat_renewed": true,
+        "states": [
+          {
+            "site": "shd-test.p1-dec09a-ais.localhost",
+            "user": "service@p1.example.invalid",
+            "db": "_9af4038d775b5a72",
+            "pid": 8536,
+            "tag": "after-idle"
+          },
+          {
+            "site": "shd-test.p1-dec09a-bms.localhost",
+            "user": "service@p1.example.invalid",
+            "db": "_d4218b8855b0eafc",
+            "pid": 8536,
+            "tag": "after-idle"
+          }
+        ]
+      }
+    }
+  ],
+  "limitations": [],
+  "overall_status": "PASS"
+}

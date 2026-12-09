@@ -1,0 +1,145 @@
+{
+  "run_id": "2026-12-09-p1-operations-002",
+  "started_at": "2026-12-09T08:28:58.291057+00:00",
+  "finished_at": "2026-12-09T08:31:23.958416+00:00",
+  "task_ids": [
+    "P1"
+  ],
+  "layer": "migration/native/queue",
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true
+  },
+  "environment": {
+    "sites": [
+      "shd-test.p1-dec09a-ais.localhost",
+      "shd-test.p1-dec09a-bms.localhost"
+    ],
+    "root": "/home/viettrung1404/.local/share/shd-saas/dec09a"
+  },
+  "commands": [
+    {
+      "command": "operations.py --run-id dec09a",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P1-T4-AIS-migrate-rerun",
+      "status": "PASS",
+      "expected": "SHD row hashes preserved after two migrations",
+      "actual": {
+        "tables": 43
+      }
+    },
+    {
+      "test_id": "P1-T4-AIS-native-schema",
+      "status": "PASS",
+      "expected": "Native fields and composite unique constraint present",
+      "actual": {
+        "fields": [
+          "custom_shd_reservation",
+          "custom_shd_reason",
+          "custom_shd_work_order"
+        ]
+      }
+    },
+    {
+      "test_id": "P1-T4-BMS-migrate-rerun",
+      "status": "PASS",
+      "expected": "SHD row hashes preserved after two migrations",
+      "actual": {
+        "tables": 43
+      }
+    },
+    {
+      "test_id": "P1-T4-BMS-native-schema",
+      "status": "PASS",
+      "expected": "Native fields and composite unique constraint present",
+      "actual": {
+        "fields": [
+          "custom_shd_reservation",
+          "custom_shd_reason",
+          "custom_shd_work_order"
+        ]
+      }
+    },
+    {
+      "test_id": "P1-T4-baseline-upgrade",
+      "status": "PASS",
+      "expected": "HEAD baseline snapshot data preserved on current migration",
+      "actual": {
+        "source_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+        "site": "shd-test.p1-dec09a-regression.localhost"
+      }
+    },
+    {
+      "test_id": "P1-T4-scheduler-paused",
+      "status": "PASS",
+      "expected": "Paused A creates zero occurrences; active B creates exactly one",
+      "actual": {
+        "occurrences": 0
+      }
+    },
+    {
+      "test_id": "P1-T4-scheduler-active",
+      "status": "FAIL",
+      "expected": "Paused A creates zero occurrences; active B creates exactly one",
+      "actual": {
+        "occurrences": 0
+      }
+    },
+    {
+      "test_id": "P1-T4-service-identity",
+      "status": "FAIL",
+      "expected": "Named scheduler identity owns domain event",
+      "actual": null
+    },
+    {
+      "test_id": "P1-T3-error-path",
+      "status": "PASS",
+      "expected": "Synthetic worker exception recorded",
+      "actual": true
+    },
+    {
+      "test_id": "P1-T3-error-recovery",
+      "status": "PASS",
+      "expected": "B runs with B actor/DB after A exception",
+      "actual": {
+        "site": "shd-test.p1-dec09a-bms.localhost",
+        "user": "service@p1.example.invalid",
+        "db": "_d4218b8855b0eafc",
+        "pid": 5964,
+        "tag": "after-failure"
+      }
+    },
+    {
+      "test_id": "P1-T3-queued-recovery",
+      "status": "PASS",
+      "expected": "Queued job persisted through owned Redis restart",
+      "actual": {
+        "site": "shd-test.p1-dec09a-ais.localhost",
+        "user": "service@p1.example.invalid",
+        "db": "_9af4038d775b5a72",
+        "pid": 6169,
+        "tag": "queued-before-redis-restart"
+      }
+    },
+    {
+      "test_id": "P1-T3-redis-worker-restart",
+      "status": "PASS",
+      "expected": "Owned Redis and worker restart, A has correct context",
+      "actual": {
+        "site": "shd-test.p1-dec09a-ais.localhost",
+        "user": "service@p1.example.invalid",
+        "db": "_9af4038d775b5a72",
+        "pid": 6169,
+        "tag": "after-redis-worker-restart"
+      }
+    }
+  ],
+  "limitations": [
+    "Legacy baseline uses current HEAD schema; older historical schema versions require a separate supported profile."
+  ],
+  "overall_status": "FAIL"
+}

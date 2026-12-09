@@ -1,0 +1,197 @@
+{
+  "run_id": "2026-12-09-p1-browser-008",
+  "started_at": "2026-12-09T08:54:27.905647+00:00",
+  "finished_at": "2026-12-09T08:55:06.585032+00:00",
+  "task_ids": [
+    "P1"
+  ],
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true
+  },
+  "layer": "browser",
+  "environment": {
+    "driver": "visible Edge CDP fallback"
+  },
+  "commands": [
+    {
+      "command": "browser.py",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "AIS-manager-login-form",
+      "status": "PASS",
+      "expected": "Đăng nhập trên hostname tenant qua TLS",
+      "actual": {
+        "title": "Login",
+        "protocol": "https:"
+      },
+      "artifact": "screenshots/01-AIS-manager-login-form.png"
+    },
+    {
+      "test_id": "AIS-desk",
+      "status": "PASS",
+      "expected": "Desk đúng actor và doanh nghiệp",
+      "actual": {
+        "user": "manager@p1.example.invalid",
+        "title": "Desktop"
+      },
+      "artifact": "screenshots/02-AIS-desk.png"
+    },
+    {
+      "test_id": "AIS-native-company",
+      "status": "PASS",
+      "expected": "AIS Synthetic",
+      "actual": {
+        "status": 200,
+        "name": "AIS Synthetic"
+      },
+      "artifact": "screenshots/03-AIS-native-company.png"
+    },
+    {
+      "test_id": "BMS-manager-login-form",
+      "status": "PASS",
+      "expected": "Đăng nhập trên hostname tenant qua TLS",
+      "actual": {
+        "title": "Login",
+        "protocol": "https:"
+      },
+      "artifact": "screenshots/04-BMS-manager-login-form.png"
+    },
+    {
+      "test_id": "BMS-desk",
+      "status": "PASS",
+      "expected": "Desk đúng actor và doanh nghiệp",
+      "actual": {
+        "user": "manager@p1.example.invalid",
+        "title": "Desktop"
+      },
+      "artifact": "screenshots/05-BMS-desk.png"
+    },
+    {
+      "test_id": "BMS-native-company",
+      "status": "PASS",
+      "expected": "BMS Synthetic",
+      "actual": {
+        "status": 200,
+        "name": "BMS Synthetic"
+      },
+      "artifact": "screenshots/06-BMS-native-company.png"
+    },
+    {
+      "test_id": "AIS-customer-login-form",
+      "status": "PASS",
+      "expected": "Đăng nhập trên hostname tenant qua TLS",
+      "actual": {
+        "title": "Login",
+        "protocol": "https:"
+      },
+      "artifact": "screenshots/07-AIS-customer-login-form.png"
+    },
+    {
+      "test_id": "AIS-portal",
+      "status": "PASS",
+      "expected": "AIS ONLY và địa điểm đúng tenant",
+      "actual": "AIS ONLY compressor inspection · Đã tiếp nhậnAIS unique sentinel · Đã tiếp nhận",
+      "artifact": "screenshots/08-AIS-portal.png"
+    },
+    {
+      "test_id": "AIS-intake-before",
+      "status": "PASS",
+      "expected": "Form đúng địa điểm, thiết bị và nội dung",
+      "actual": {
+        "site": "AIS Industrial Plant",
+        "subject": "AIS browser P1 compressor check"
+      },
+      "artifact": "screenshots/09-AIS-intake-before.png"
+    },
+    {
+      "test_id": "AIS-future-validation",
+      "status": "FAIL",
+      "expected": "Từ chối sự kiện trong tương lai và giữ nội dung để gửi lại",
+      "actual": "Chưa xác nhận được kết quả. Giữ nguyên nội dung và gửi lại để kiểm tra cùng lượt yêu cầu.",
+      "artifact": "screenshots/10-AIS-future-validation.png"
+    },
+    {
+      "test_id": "AIS-retry-before",
+      "status": "PASS",
+      "expected": "Form giữ nguyên dữ liệu",
+      "actual": "AIS browser P1 compressor check",
+      "artifact": "screenshots/11-AIS-retry-before.png"
+    },
+    {
+      "test_id": "AIS-intake-after",
+      "status": "PASS",
+      "expected": "Một hồ sơ được tiếp nhận và có chi tiết",
+      "actual": "Đã tiếp nhận yêu cầu qf5liefa19",
+      "artifact": "screenshots/12-AIS-intake-after.png"
+    },
+    {
+      "test_id": "AIS-foreign-denied",
+      "status": "PASS",
+      "expected": "Từ chối ngoài phạm vi, hồ sơ tenant hiện tại vẫn đọc được",
+      "actual": {
+        "denied": true,
+        "status": 403
+      },
+      "artifact": "screenshots/13-AIS-foreign-denied.png"
+    },
+    {
+      "test_id": "BMS-customer-login-form",
+      "status": "PASS",
+      "expected": "Đăng nhập trên hostname tenant qua TLS",
+      "actual": {
+        "title": "Login",
+        "protocol": "https:"
+      },
+      "artifact": "screenshots/14-BMS-customer-login-form.png"
+    },
+    {
+      "test_id": "BMS-portal",
+      "status": "PASS",
+      "expected": "BMS ONLY và địa điểm đúng tenant",
+      "actual": "BMS ONLY compressor inspection · Đã tiếp nhậnBMS unique sentinel · Đã tiếp nhận",
+      "artifact": "screenshots/15-BMS-portal.png"
+    },
+    {
+      "test_id": "BMS-intake-before",
+      "status": "PASS",
+      "expected": "Form đúng địa điểm, thiết bị và nội dung",
+      "actual": {
+        "site": "BMS Industrial Plant",
+        "subject": "BMS browser P1 compressor check"
+      },
+      "artifact": "screenshots/16-BMS-intake-before.png"
+    },
+    {
+      "test_id": "BMS-intake-after",
+      "status": "PASS",
+      "expected": "Một hồ sơ được tiếp nhận và có chi tiết",
+      "actual": "Đã tiếp nhận yêu cầu qh3pniutqd",
+      "artifact": "screenshots/17-BMS-intake-after.png"
+    },
+    {
+      "test_id": "BMS-foreign-denied",
+      "status": "PASS",
+      "expected": "Từ chối ngoài phạm vi, hồ sơ tenant hiện tại vẫn đọc được",
+      "actual": {
+        "denied": true,
+        "status": 403
+      },
+      "artifact": "screenshots/18-BMS-foreign-denied.png"
+    },
+    {
+      "test_id": "browser-driver-completion",
+      "status": "FAIL",
+      "expected": "Complete browser acceptance with screenshots",
+      "actual": "Future-validation oracle ran before modal text appeared; inactive-target screenshot then timed out."
+    }
+  ],
+  "overall_status": "FAIL",
+  "limitations": [
+    "Finalized from retained steps and observed driver failure. Timing bounds use first/last recorded step; original process start/end were not retained.",
+    "No missing screenshots reconstructed; earlier steps retained exactly."
+  ]
+}

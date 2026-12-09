@@ -1,0 +1,58 @@
+{
+  "http": [
+    {
+      "url": "http://127.0.0.1:8000/login",
+      "host": "shd.localhost",
+      "http_status": 200
+    },
+    {
+      "url": "https://shd-test.p1-dec09a-ais.localhost:8443/login",
+      "host": null,
+      "http_status": 200
+    },
+    {
+      "url": "https://shd-test.p1-dec09a-bms.localhost:8443/login",
+      "host": null,
+      "http_status": 200
+    }
+  ],
+  "owned_processes": [
+    {
+      "name": "cache",
+      "pid": 7938,
+      "alive": true
+    },
+    {
+      "name": "nginx",
+      "pid": 5282,
+      "alive": true
+    },
+    {
+      "name": "queue",
+      "pid": 7939,
+      "alive": true
+    },
+    {
+      "name": "realtime",
+      "pid": 7948,
+      "alive": true
+    },
+    {
+      "name": "scheduler",
+      "pid": 7974,
+      "alive": true
+    },
+    {
+      "name": "web",
+      "pid": 8011,
+      "alive": true
+    },
+    {
+      "name": "worker",
+      "pid": 8012,
+      "alive": false
+    }
+  ],
+  "status": "FAIL",
+  "client_note": "Windows Python getaddrinfo did not resolve shd.localhost; HTTP verification uses WSL hosts resolution and explicit Host for the existing main service."
+}

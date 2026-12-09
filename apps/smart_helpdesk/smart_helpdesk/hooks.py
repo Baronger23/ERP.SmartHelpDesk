@@ -9,6 +9,8 @@ role_home_page = {"AIS Customer Portal": "shd_portal", "AIS Field Technician": "
 get_website_user_home_page = "smart_helpdesk.staff_home.home"
 after_install = "smart_helpdesk.install.sync"
 after_migrate = "smart_helpdesk.install.sync"
+before_request = ["smart_helpdesk.tenant_boundary.before_request"]
+before_job = ["smart_helpdesk.tenant_boundary.before_job"]
 
 from smart_helpdesk.schema import SCHEMAS as _SCHEMAS
 

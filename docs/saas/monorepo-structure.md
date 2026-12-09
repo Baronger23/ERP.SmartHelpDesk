@@ -45,6 +45,7 @@ pnpm-lock.yaml
 
 Các đường dẫn mới là mục tiêu. `deploy/`, `docker/` và script Bench dev hiện có tiếp tục phục vụ người dùng local. `infra/` giữ artifacts triển khai production riêng với ví dụ staging. Config môi trường giữ public defaults và schema, secret trong vault theo environment profile. Bench folders, site snapshots, build dist và generated assets không source control.
 
+P1 đã thêm static ingress template, registry example và runners tại `scripts/tests/saas/`, với runtime nằm ngoài repository. [Pack P0/P1](p1-multi-tenancy/README.md) ghi layout thực thi và phần đã kiểm.
 
 | Boundary | Quy tắc build/dependency |
 |---|---|

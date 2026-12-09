@@ -1,0 +1,105 @@
+{
+  "run_id": "2026-12-09-p1-boundary-002",
+  "started_at": "2026-12-09T08:40:47.337437+00:00",
+  "finished_at": "2026-12-09T08:40:48.325641+00:00",
+  "task_ids": [
+    "P1"
+  ],
+  "layer": "http/native/network",
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true
+  },
+  "environment": {
+    "sites": [
+      "shd-test.p1-dec09a-ais.localhost",
+      "shd-test.p1-dec09a-bms.localhost"
+    ]
+  },
+  "commands": [
+    {
+      "command": "boundary_checks.py --run-id dec09a",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P1-T3-cache-shd-test.p1-dec09a-ais.localhost",
+      "status": "PASS",
+      "expected": "Shared logical cache key retains own site state",
+      "actual": {
+        "site": "shd-test.p1-dec09a-ais.localhost"
+      }
+    },
+    {
+      "test_id": "P1-T1-origin-shd-test.p1-dec09a-ais.localhost",
+      "status": "PASS",
+      "expected": "Valid realtime origin works; foreign origin denied",
+      "actual": {
+        "bad": 403,
+        "good": 200
+      }
+    },
+    {
+      "test_id": "P1-T3-cache-shd-test.p1-dec09a-bms.localhost",
+      "status": "PASS",
+      "expected": "Shared logical cache key retains own site state",
+      "actual": {
+        "site": "shd-test.p1-dec09a-bms.localhost"
+      }
+    },
+    {
+      "test_id": "P1-T1-origin-shd-test.p1-dec09a-bms.localhost",
+      "status": "PASS",
+      "expected": "Valid realtime origin works; foreign origin denied",
+      "actual": {
+        "bad": 403,
+        "good": 200
+      }
+    },
+    {
+      "test_id": "P1-T4-http-pause",
+      "status": "PASS",
+      "expected": "Paused A denies HTTP admission while B works",
+      "actual": {
+        "A": 403,
+        "B": 200
+      }
+    },
+    {
+      "test_id": "P1-T4-http-resume",
+      "status": "PASS",
+      "expected": "A resumes on its existing session",
+      "actual": 200
+    },
+    {
+      "test_id": "P1-T1-explicit-logout",
+      "status": "PASS",
+      "expected": "A logged out; B remains authenticated",
+      "actual": {
+        "A": 403,
+        "B": 200
+      }
+    },
+    {
+      "test_id": "P1-T1-no-direct-tcp-web",
+      "status": "PASS",
+      "expected": "Actual server process exposes Unix socket and zero TCP listeners",
+      "actual": {
+        "tcp_listeners": []
+      }
+    },
+    {
+      "test_id": "P1-T1-no-direct-tcp-realtime",
+      "status": "PASS",
+      "expected": "Actual server process exposes Unix socket and zero TCP listeners",
+      "actual": {
+        "tcp_listeners": []
+      }
+    }
+  ],
+  "limitations": [
+    "Local trusted host operator can access owned Unix sockets; tenant clients use ingress."
+  ],
+  "overall_status": "PASS"
+}

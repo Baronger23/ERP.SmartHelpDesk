@@ -1,0 +1,36 @@
+[
+  {
+    "case_id": "AIS-browser-realtime",
+    "step_id": 1,
+    "occurred_at": "2026-12-09T08:58:54.510147+00:00",
+    "actor": "manager@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-ais.localhost:8443/desk/company/AIS%20Synthetic",
+    "purpose": "Kiểm cập nhật thời gian thực trên Desk đang mở",
+    "action": "Kiểm cập nhật thời gian thực trên Desk đang mở",
+    "expected": "Socket kết nối namespace của đúng tenant",
+    "actual": {
+      "connected": true,
+      "namespace": "/shd-test.p1-dec09a-ais.localhost"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/01-AIS-browser-realtime.png"
+  },
+  {
+    "case_id": "BMS-browser-realtime",
+    "step_id": 2,
+    "occurred_at": "2026-12-09T08:58:55.944413+00:00",
+    "actor": "manager@p1.example.invalid",
+    "route": "https://shd-test.p1-dec09a-bms.localhost:8443/desk/company/BMS%20Synthetic",
+    "purpose": "Kiểm cập nhật thời gian thực trên Desk đang mở",
+    "action": "Kiểm cập nhật thời gian thực trên Desk đang mở",
+    "expected": "Socket kết nối namespace của đúng tenant",
+    "actual": {
+      "connected": true,
+      "namespace": "/shd-test.p1-dec09a-bms.localhost"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/02-BMS-browser-realtime.png"
+  }
+]

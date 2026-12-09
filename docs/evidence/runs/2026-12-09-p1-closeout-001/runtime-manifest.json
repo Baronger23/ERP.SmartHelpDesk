@@ -1,0 +1,105 @@
+{
+  "sites": [
+    {
+      "site": "shd-test.p1-dec09a-ais.localhost",
+      "db_identity": [
+        "_9af4038d775b5a72",
+        "_9af4038d775b5a72@localhost"
+      ],
+      "installed_apps": [
+        "frappe",
+        "erpnext",
+        "smart_helpdesk"
+      ],
+      "roles_present": [
+        "AIS Service Manager",
+        "AIS Dispatcher",
+        "AIS Field Technician",
+        "AIS Warehouse Keeper",
+        "AIS Purchasing",
+        "AIS Billing Accountant",
+        "AIS Customer Portal",
+        "AIS Knowledge Reviewer"
+      ],
+      "workspace_present": true,
+      "pages_present": [
+        "shd-intake",
+        "shd-dispatch",
+        "shd-materials",
+        "shd-finance"
+      ]
+    },
+    {
+      "site": "shd-test.p1-dec09a-bms.localhost",
+      "db_identity": [
+        "_d4218b8855b0eafc",
+        "_d4218b8855b0eafc@localhost"
+      ],
+      "installed_apps": [
+        "frappe",
+        "erpnext",
+        "smart_helpdesk"
+      ],
+      "roles_present": [
+        "AIS Service Manager",
+        "AIS Dispatcher",
+        "AIS Field Technician",
+        "AIS Warehouse Keeper",
+        "AIS Purchasing",
+        "AIS Billing Accountant",
+        "AIS Customer Portal",
+        "AIS Knowledge Reviewer"
+      ],
+      "workspace_present": true,
+      "pages_present": [
+        "shd-intake",
+        "shd-dispatch",
+        "shd-materials",
+        "shd-finance"
+      ]
+    }
+  ],
+  "registry": {
+    "schema_version": 1,
+    "run_id": "dec09a",
+    "tenants": [
+      {
+        "key": "AIS",
+        "host": "shd-test.p1-dec09a-ais.localhost",
+        "site": "shd-test.p1-dec09a-ais.localhost",
+        "state": "active",
+        "generation": 1
+      },
+      {
+        "key": "BMS",
+        "host": "shd-test.p1-dec09a-bms.localhost",
+        "site": "shd-test.p1-dec09a-bms.localhost",
+        "state": "active",
+        "generation": 1
+      }
+    ]
+  },
+  "periodic_scheduler": {
+    "observed_at": "2026-12-09T09:15:21.702067+00:00",
+    "sites": [
+      {
+        "site": "shd-test.p1-dec09a-ais.localhost",
+        "paused": true
+      },
+      {
+        "site": "shd-test.p1-dec09a-bms.localhost",
+        "paused": true
+      }
+    ]
+  },
+  "fresh_install_logs": [
+    {
+      "path": "/home/viettrung1404/.local/share/shd-saas/dec09a/logs/AIS-new-site.txt",
+      "sha256": "1cee77ed69c2085810a5e03e8eb8a5b5f25882fba2c0a224c6c997269866be11"
+    },
+    {
+      "path": "/home/viettrung1404/.local/share/shd-saas/dec09a/logs/BMS-new-site.txt",
+      "sha256": "1cee77ed69c2085810a5e03e8eb8a5b5f25882fba2c0a224c6c997269866be11"
+    }
+  ]
+}

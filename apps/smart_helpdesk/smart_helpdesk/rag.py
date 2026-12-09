@@ -40,6 +40,8 @@ def reviewer():
 
 
 def client(read_timeout=30):
+    from smart_helpdesk.tenant_boundary import require_ai_enabled
+    require_ai_enabled()
     kwargs = {"region_name": frappe.conf.get("shd_bedrock_region"),
               "config": Config(connect_timeout=2, read_timeout=read_timeout, retries={"total_max_attempts": 1})}
     access, secret = frappe.conf.get("shd_bedrock_access_key_id"), frappe.conf.get("shd_bedrock_secret_access_key")
@@ -181,7 +183,7 @@ def ingest(knowledge, file_id=None):
 
 def build_generation(generation):
     # Redis excludes duplicate workers; stable chunk keys permit retry after loss.
-    lock=frappe.cache.lock("shd-rag-build:"+generation,timeout=660,blocking_timeout=1)
+    lock=frappe.cache.lock(frappe.cache.make_key("shd-rag-build:"+generation),timeout=660,blocking_timeout=1)
     if not lock.acquire(blocking=True):
         return
     try:

@@ -1,0 +1,241 @@
+{
+  "run_id": "2026-12-09-p1-browser-017",
+  "started_at": "2026-12-09T09:28:03.089540+00:00",
+  "finished_at": "2026-12-09T09:28:23.778219+00:00",
+  "task_ids": [
+    "P1"
+  ],
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true
+  },
+  "layer": "browser",
+  "environment": {
+    "browser": "Edg/158.0.4370.61",
+    "sites": [
+      "shd-test.p1-dec09a-ais.localhost",
+      "shd-test.p1-dec09a-bms.localhost"
+    ],
+    "visible": true,
+    "driver": "CDP fallback on isolated Edge profile"
+  },
+  "commands": [
+    {
+      "command": "browser.py (local synthetic credential source)",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "AIS-manager-login-form",
+      "step_id": 1,
+      "status": "PASS",
+      "expected": "Đăng nhập trên hostname tenant qua TLS",
+      "actual": {
+        "title": "Login",
+        "protocol": "https:"
+      },
+      "artifact": "screenshots/01-AIS-manager-login-form.png"
+    },
+    {
+      "test_id": "AIS-desk",
+      "step_id": 2,
+      "status": "PASS",
+      "expected": "Desk đúng actor và doanh nghiệp",
+      "actual": {
+        "user": "manager@p1.example.invalid",
+        "title": "Desktop"
+      },
+      "artifact": "screenshots/02-AIS-desk.png"
+    },
+    {
+      "test_id": "AIS-native-company",
+      "step_id": 3,
+      "status": "PASS",
+      "expected": "AIS Synthetic",
+      "actual": {
+        "status": 200,
+        "name": "AIS Synthetic"
+      },
+      "artifact": "screenshots/03-AIS-native-company.png"
+    },
+    {
+      "test_id": "BMS-manager-login-form",
+      "step_id": 4,
+      "status": "PASS",
+      "expected": "Đăng nhập trên hostname tenant qua TLS",
+      "actual": {
+        "title": "Login",
+        "protocol": "https:"
+      },
+      "artifact": "screenshots/04-BMS-manager-login-form.png"
+    },
+    {
+      "test_id": "BMS-desk",
+      "step_id": 5,
+      "status": "PASS",
+      "expected": "Desk đúng actor và doanh nghiệp",
+      "actual": {
+        "user": "manager@p1.example.invalid",
+        "title": "Desktop"
+      },
+      "artifact": "screenshots/05-BMS-desk.png"
+    },
+    {
+      "test_id": "BMS-native-company",
+      "step_id": 6,
+      "status": "PASS",
+      "expected": "BMS Synthetic",
+      "actual": {
+        "status": 200,
+        "name": "BMS Synthetic"
+      },
+      "artifact": "screenshots/06-BMS-native-company.png"
+    },
+    {
+      "test_id": "AIS-customer-login-form",
+      "step_id": 7,
+      "status": "PASS",
+      "expected": "Đăng nhập trên hostname tenant qua TLS",
+      "actual": {
+        "title": "Login",
+        "protocol": "https:"
+      },
+      "artifact": "screenshots/07-AIS-customer-login-form.png"
+    },
+    {
+      "test_id": "AIS-portal",
+      "step_id": 8,
+      "status": "PASS",
+      "expected": "AIS ONLY và địa điểm đúng tenant",
+      "actual": "AIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS ONLY compressor inspection · Đã tiếp nhậnAIS unique sentinel · Đã tiếp nhận",
+      "artifact": "screenshots/08-AIS-portal.png"
+    },
+    {
+      "test_id": "AIS-intake-before",
+      "step_id": 9,
+      "status": "PASS",
+      "expected": "Form đúng địa điểm, thiết bị và nội dung",
+      "actual": {
+        "site": "AIS Industrial Plant",
+        "subject": "AIS browser P1 compressor check"
+      },
+      "artifact": "screenshots/09-AIS-intake-before.png"
+    },
+    {
+      "test_id": "AIS-future-validation",
+      "step_id": 10,
+      "status": "PASS",
+      "expected": "Từ chối sự kiện trong tương lai và giữ nội dung để gửi lại",
+      "actual": {
+        "status": "Chưa xác nhận được kết quả. Giữ nguyên nội dung và gửi lại để kiểm tra cùng lượt yêu cầu.",
+        "validation_message": "Business event cannot be in the future"
+      },
+      "artifact": "screenshots/10-AIS-future-validation.png"
+    },
+    {
+      "test_id": "AIS-retry-before",
+      "step_id": 11,
+      "status": "PASS",
+      "expected": "Form giữ nguyên dữ liệu",
+      "actual": "AIS browser P1 compressor check",
+      "artifact": "screenshots/11-AIS-retry-before.png"
+    },
+    {
+      "test_id": "AIS-intake-after",
+      "step_id": 12,
+      "status": "PASS",
+      "expected": "Một hồ sơ được tiếp nhận và có chi tiết",
+      "actual": "Đã tiếp nhận yêu cầu dvmddqvsjl",
+      "artifact": "screenshots/12-AIS-intake-after.png"
+    },
+    {
+      "test_id": "AIS-foreign-denied",
+      "step_id": 13,
+      "status": "PASS",
+      "expected": "Từ chối ngoài phạm vi, hồ sơ tenant hiện tại vẫn đọc được",
+      "actual": {
+        "denied": true,
+        "status": 403
+      },
+      "artifact": "screenshots/13-AIS-foreign-denied.png"
+    },
+    {
+      "test_id": "BMS-customer-login-form",
+      "step_id": 14,
+      "status": "PASS",
+      "expected": "Đăng nhập trên hostname tenant qua TLS",
+      "actual": {
+        "title": "Login",
+        "protocol": "https:"
+      },
+      "artifact": "screenshots/14-BMS-customer-login-form.png"
+    },
+    {
+      "test_id": "BMS-portal",
+      "step_id": 15,
+      "status": "PASS",
+      "expected": "BMS ONLY và địa điểm đúng tenant",
+      "actual": "BMS browser P1 compressor check · Đã tiếp nhậnBMS browser P1 compressor check · Đã tiếp nhậnBMS browser P1 compressor check · Đã tiếp nhậnBMS browser P1 compressor check · Đã tiếp nhậnBMS browser P1 compressor check · Đã tiếp nhậnBMS ONLY compressor inspection · Đã tiếp nhậnBMS unique sentinel · Đã tiếp nhận",
+      "artifact": "screenshots/15-BMS-portal.png"
+    },
+    {
+      "test_id": "BMS-intake-before",
+      "step_id": 16,
+      "status": "PASS",
+      "expected": "Form đúng địa điểm, thiết bị và nội dung",
+      "actual": {
+        "site": "BMS Industrial Plant",
+        "subject": "BMS browser P1 compressor check"
+      },
+      "artifact": "screenshots/16-BMS-intake-before.png"
+    },
+    {
+      "test_id": "BMS-intake-after",
+      "step_id": 17,
+      "status": "PASS",
+      "expected": "Một hồ sơ được tiếp nhận và có chi tiết",
+      "actual": "Đã tiếp nhận yêu cầu e0vmrnuph2",
+      "artifact": "screenshots/17-BMS-intake-after.png"
+    },
+    {
+      "test_id": "BMS-foreign-denied",
+      "step_id": 18,
+      "status": "PASS",
+      "expected": "Từ chối ngoài phạm vi, hồ sơ tenant hiện tại vẫn đọc được",
+      "actual": {
+        "denied": true,
+        "status": 403
+      },
+      "artifact": "screenshots/18-BMS-foreign-denied.png"
+    },
+    {
+      "test_id": "AIS-browser-realtime",
+      "step_id": 19,
+      "status": "PASS",
+      "expected": "Socket kết nối namespace đúng site",
+      "actual": {
+        "connected": true,
+        "namespace": "/shd-test.p1-dec09a-ais.localhost"
+      },
+      "artifact": "screenshots/19-AIS-browser-realtime.png"
+    },
+    {
+      "test_id": "BMS-browser-realtime",
+      "step_id": 20,
+      "status": "PASS",
+      "expected": "Socket kết nối namespace đúng site",
+      "actual": {
+        "connected": true,
+        "namespace": "/shd-test.p1-dec09a-bms.localhost"
+      },
+      "artifact": "screenshots/20-BMS-browser-realtime.png"
+    }
+  ],
+  "limitations": [
+    "Configured chrome-devtools MCP timed out twice; visible Edge controlled through local CDP.",
+    "Observed Windows/WSL clock skew may exercise the actual future-event rejection and unchanged-intent retry.",
+    "Password entry intentionally excluded from screenshots."
+  ],
+  "overall_status": "PASS"
+}

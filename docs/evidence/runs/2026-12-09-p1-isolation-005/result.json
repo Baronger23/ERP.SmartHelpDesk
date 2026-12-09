@@ -1,0 +1,414 @@
+{
+  "run_id": "2026-12-09-p1-isolation-005",
+  "started_at": "2026-12-09T09:05:28+0000",
+  "finished_at": "2026-12-09T09:05:33+0000",
+  "task_ids": [
+    "P0",
+    "P1"
+  ],
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true
+  },
+  "layer": "native/http/concurrency",
+  "environment": {
+    "pool": "/home/viettrung1404/.local/share/shd-saas/dec09a",
+    "sites": [
+      "shd-test.p1-dec09a-ais.localhost",
+      "shd-test.p1-dec09a-bms.localhost"
+    ]
+  },
+  "commands": [
+    {
+      "command": "verify.py --run-id dec09a",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P1-T2-AIS-same-name",
+      "status": "PASS",
+      "expected": "Own tenant content",
+      "actual": {
+        "status": 200,
+        "subject": "AIS ONLY compressor inspection"
+      }
+    },
+    {
+      "test_id": "P1-T2-AIS-private-file",
+      "status": "PASS",
+      "expected": "83a77cddc781f139b72635acfd5307195a8765971f4d107f5887ac9dfa000e26",
+      "actual": {
+        "status": 200,
+        "sha256": "83a77cddc781f139b72635acfd5307195a8765971f4d107f5887ac9dfa000e26"
+      }
+    },
+    {
+      "test_id": "P1-T2-AIS-foreign-id",
+      "status": "PASS",
+      "expected": "403 outside scope",
+      "actual": {
+        "status": 403
+      }
+    },
+    {
+      "test_id": "P1-T2-AIS-command-replay",
+      "status": "PASS",
+      "expected": "Same receipt and ID",
+      "actual": {
+        "status": 200,
+        "name": "P1-SHARED-REQUEST"
+      }
+    },
+    {
+      "test_id": "P1-T1-AIS-forged-headers",
+      "status": "PASS",
+      "expected": "Ingress overwrites untrusted headers",
+      "actual": {
+        "status": 200
+      }
+    },
+    {
+      "test_id": "P1-T1-AIS-cookie",
+      "status": "PASS",
+      "expected": "Host-only Secure HttpOnly",
+      "actual": {
+        "secure": true,
+        "host_only": true,
+        "http_only": true
+      }
+    },
+    {
+      "test_id": "P1-T1-AIS-unknown",
+      "status": "PASS",
+      "expected": "421",
+      "actual": 421
+    },
+    {
+      "test_id": "P1-T1-AIS-sni-host",
+      "status": "PASS",
+      "expected": "421 on SNI/Host mismatch",
+      "actual": 421
+    },
+    {
+      "test_id": "P1-T1-AIS-cookie-replay",
+      "status": "PASS",
+      "expected": "Tenant A sid cannot authenticate at B",
+      "actual": 403
+    },
+    {
+      "test_id": "P1-T2-AIS-roles",
+      "status": "PASS",
+      "expected": "Same email has independent roles",
+      "actual": {
+        "triage": true
+      }
+    },
+    {
+      "test_id": "P1-T4-AIS-db-principal",
+      "status": "PASS",
+      "expected": "Cross DB SELECT denied",
+      "actual": {
+        "own_db": "_9af4038d775b5a72",
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P1-T2-AIS-native-company",
+      "status": "PASS",
+      "expected": "Native Company private to DB",
+      "actual": [
+        "SHD Integration",
+        "AIS Synthetic"
+      ]
+    },
+    {
+      "test_id": "P1-T2-AIS-native-http",
+      "status": "PASS",
+      "expected": "Authorized native ERP document",
+      "actual": 200
+    },
+    {
+      "test_id": "P1-T2-AIS-portal-native-deny",
+      "status": "PASS",
+      "expected": "Website role has no native Company access",
+      "actual": 403
+    },
+    {
+      "test_id": "P1-T2-AIS-document-hook",
+      "status": "PASS",
+      "expected": "Direct document scope hook returns own content",
+      "actual": 200
+    },
+    {
+      "test_id": "P1-T2-AIS-list-hook",
+      "status": "PASS",
+      "expected": "Positive list with own sentinel and no foreign content",
+      "actual": {
+        "status": 200,
+        "rows": 4
+      }
+    },
+    {
+      "test_id": "P1-T2-AIS-guest-private-deny",
+      "status": "PASS",
+      "expected": "Guest cannot download private evidence",
+      "actual": 403
+    },
+    {
+      "test_id": "P1-T3-AIS-rag-lock",
+      "status": "PASS",
+      "expected": "Actual lock path accepts site-prefixed key",
+      "actual": {
+        "key_namespace": "_9af4038d775b5a72"
+      }
+    },
+    {
+      "test_id": "P1-T3-AIS-ai-off",
+      "status": "PASS",
+      "expected": "No provider admission",
+      "actual": true
+    },
+    {
+      "test_id": "P1-T2-BMS-same-name",
+      "status": "PASS",
+      "expected": "Own tenant content",
+      "actual": {
+        "status": 200,
+        "subject": "BMS ONLY compressor inspection"
+      }
+    },
+    {
+      "test_id": "P1-T2-BMS-private-file",
+      "status": "PASS",
+      "expected": "ef872f727b20e239d8e8278196b7a38d027bc4457b1258c3edb91624566d4a4d",
+      "actual": {
+        "status": 200,
+        "sha256": "ef872f727b20e239d8e8278196b7a38d027bc4457b1258c3edb91624566d4a4d"
+      }
+    },
+    {
+      "test_id": "P1-T2-BMS-foreign-id",
+      "status": "PASS",
+      "expected": "403 outside scope",
+      "actual": {
+        "status": 403
+      }
+    },
+    {
+      "test_id": "P1-T2-BMS-command-replay",
+      "status": "PASS",
+      "expected": "Same receipt and ID",
+      "actual": {
+        "status": 200,
+        "name": "P1-SHARED-REQUEST"
+      }
+    },
+    {
+      "test_id": "P1-T1-BMS-forged-headers",
+      "status": "PASS",
+      "expected": "Ingress overwrites untrusted headers",
+      "actual": {
+        "status": 200
+      }
+    },
+    {
+      "test_id": "P1-T1-BMS-cookie",
+      "status": "PASS",
+      "expected": "Host-only Secure HttpOnly",
+      "actual": {
+        "secure": true,
+        "host_only": true,
+        "http_only": true
+      }
+    },
+    {
+      "test_id": "P1-T1-BMS-unknown",
+      "status": "PASS",
+      "expected": "421",
+      "actual": 421
+    },
+    {
+      "test_id": "P1-T1-BMS-sni-host",
+      "status": "PASS",
+      "expected": "421 on SNI/Host mismatch",
+      "actual": 421
+    },
+    {
+      "test_id": "P1-T1-BMS-cookie-replay",
+      "status": "PASS",
+      "expected": "Tenant A sid cannot authenticate at B",
+      "actual": 403
+    },
+    {
+      "test_id": "P1-T2-BMS-roles",
+      "status": "PASS",
+      "expected": "Same email has independent roles",
+      "actual": {
+        "triage": false
+      }
+    },
+    {
+      "test_id": "P1-T4-BMS-db-principal",
+      "status": "PASS",
+      "expected": "Cross DB SELECT denied",
+      "actual": {
+        "own_db": "_d4218b8855b0eafc",
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P1-T2-BMS-native-company",
+      "status": "PASS",
+      "expected": "Native Company private to DB",
+      "actual": [
+        "SHD Integration",
+        "BMS Synthetic"
+      ]
+    },
+    {
+      "test_id": "P1-T2-BMS-native-http",
+      "status": "PASS",
+      "expected": "Authorized native ERP document",
+      "actual": 200
+    },
+    {
+      "test_id": "P1-T2-BMS-portal-native-deny",
+      "status": "PASS",
+      "expected": "Website role has no native Company access",
+      "actual": 403
+    },
+    {
+      "test_id": "P1-T2-BMS-document-hook",
+      "status": "PASS",
+      "expected": "Direct document scope hook returns own content",
+      "actual": 200
+    },
+    {
+      "test_id": "P1-T2-BMS-list-hook",
+      "status": "PASS",
+      "expected": "Positive list with own sentinel and no foreign content",
+      "actual": {
+        "status": 200,
+        "rows": 4
+      }
+    },
+    {
+      "test_id": "P1-T2-BMS-guest-private-deny",
+      "status": "PASS",
+      "expected": "Guest cannot download private evidence",
+      "actual": 403
+    },
+    {
+      "test_id": "P1-T3-BMS-rag-lock",
+      "status": "PASS",
+      "expected": "Actual lock path accepts site-prefixed key",
+      "actual": {
+        "key_namespace": "_d4218b8855b0eafc"
+      }
+    },
+    {
+      "test_id": "P1-T3-BMS-ai-off",
+      "status": "PASS",
+      "expected": "No provider admission",
+      "actual": true
+    },
+    {
+      "test_id": "P1-T3-original-raw-lock-collision",
+      "status": "PASS",
+      "expected": "Reproduce shared raw Redis lock collision",
+      "actual": "Second acquire denied"
+    },
+    {
+      "test_id": "P1-T3-corrected-lock-concurrent",
+      "status": "PASS",
+      "expected": "B enters actual builder while A holds same generation lock",
+      "actual": 1
+    },
+    {
+      "test_id": "P1-T3-worker-probe-0",
+      "status": "PASS",
+      "expected": "Correct DB, actor and site",
+      "actual": {
+        "site": "shd-test.p1-dec09a-ais.localhost",
+        "user": "service@p1.example.invalid",
+        "db": "_9af4038d775b5a72",
+        "pid": 8012,
+        "tag": "probe-0"
+      }
+    },
+    {
+      "test_id": "P1-T3-worker-probe-1",
+      "status": "PASS",
+      "expected": "Correct DB, actor and site",
+      "actual": {
+        "site": "shd-test.p1-dec09a-bms.localhost",
+        "user": "service@p1.example.invalid",
+        "db": "_d4218b8855b0eafc",
+        "pid": 8012,
+        "tag": "probe-1"
+      }
+    },
+    {
+      "test_id": "P1-T3-worker-probe-2",
+      "status": "PASS",
+      "expected": "Correct DB, actor and site",
+      "actual": {
+        "site": "shd-test.p1-dec09a-ais.localhost",
+        "user": "service@p1.example.invalid",
+        "db": "_9af4038d775b5a72",
+        "pid": 8012,
+        "tag": "probe-2"
+      }
+    },
+    {
+      "test_id": "P1-T3-worker-probe-3",
+      "status": "PASS",
+      "expected": "Correct DB, actor and site",
+      "actual": {
+        "site": "shd-test.p1-dec09a-bms.localhost",
+        "user": "service@p1.example.invalid",
+        "db": "_d4218b8855b0eafc",
+        "pid": 8012,
+        "tag": "probe-3"
+      }
+    },
+    {
+      "test_id": "P1-T3-one-process",
+      "status": "PASS",
+      "expected": "Same worker PID for A/B/A/B",
+      "actual": [
+        8012,
+        8012,
+        8012,
+        8012
+      ]
+    },
+    {
+      "test_id": "P1-T4-paused-job",
+      "status": "PASS",
+      "expected": "Rejected at dispatch, no effects",
+      "actual": {
+        "failed": true
+      }
+    },
+    {
+      "test_id": "P1-T4-other-active",
+      "status": "PASS",
+      "expected": "B continues while A paused",
+      "actual": {
+        "finished": true
+      }
+    },
+    {
+      "test_id": "P1-T1-logout",
+      "status": "PASS",
+      "expected": "B session survives A logout",
+      "actual": 200
+    }
+  ],
+  "limitations": [
+    "Browser, TLS trust, realtime, restart and migration drill reported separately."
+  ],
+  "overall_status": "PASS"
+}

@@ -1,0 +1,53 @@
+{
+  "run_id": "2026-12-09-p1-browser-011",
+  "started_at": "2026-12-09T08:58:50.380142+00:00",
+  "finished_at": "2026-12-09T08:58:55.946438+00:00",
+  "task_ids": [
+    "P1"
+  ],
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true
+  },
+  "layer": "browser",
+  "environment": {
+    "browser": "Edg/158.0.4370.61",
+    "sites": [
+      "shd-test.p1-dec09a-ais.localhost",
+      "shd-test.p1-dec09a-bms.localhost"
+    ],
+    "visible": true
+  },
+  "commands": [
+    {
+      "command": "browser.py --finish-existing",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "AIS-browser-realtime",
+      "status": "PASS",
+      "expected": "Socket kết nối namespace của đúng tenant",
+      "actual": {
+        "connected": true,
+        "namespace": "/shd-test.p1-dec09a-ais.localhost"
+      },
+      "artifact": "screenshots/01-AIS-browser-realtime.png"
+    },
+    {
+      "test_id": "BMS-browser-realtime",
+      "status": "PASS",
+      "expected": "Socket kết nối namespace của đúng tenant",
+      "actual": {
+        "connected": true,
+        "namespace": "/shd-test.p1-dec09a-bms.localhost"
+      },
+      "artifact": "screenshots/02-BMS-browser-realtime.png"
+    }
+  ],
+  "limitations": [
+    "Continues remaining realtime checks on existing targets; earlier Desk/Portal steps retained in browser-008."
+  ],
+  "overall_status": "PASS"
+}

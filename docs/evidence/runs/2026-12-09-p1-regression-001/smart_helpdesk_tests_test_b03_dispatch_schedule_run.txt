@@ -1,0 +1,15 @@
+=== B03 TEST: Setting up isolated fixtures ===
+--- Test 1: Precheck candidates, Valid Assign, Retry & Idempotency Conflict ---
+PASS: Precheck, skill/availability validation, valid assign, and idempotency verified.
+--- Test 2: Occupied slot blocked, Stale UI version blocked, Reschedule frees old slot ---
+PASS: Stale version protection, rollback preservation, and old-slot release verified.
+--- Test 3: Material readiness enforcement & expiry guard ---
+PASS: Material readiness & reservation expiry guard enforced.
+--- Test 4: Workflow boundary (In progress cannot be reassigned) ---
+PASS: In progress WO reassignment properly refused per workflow contract.
+--- Test 5: Time-bounded query, Permissions & Cross-customer Isolation ---
+PASS: Permissions, time-window bounding and cross-customer isolation verified.
+--- Test 6: Live MariaDB Concurrency (double-book race + stale-WO race) ---
+PASS: Live MariaDB races resolved cleanly: slot=[{'outcome': 'Assigned', 'wo': '51cp5ssrvh'}, {'outcome': 'Rejected', 'reason': 'Technician is already booked'}], same_wo=[{'outcome': 'Assigned', 'tech': 'b03.tech1@example.invalid', 'rev': 2}, {'outcome': 'Rejected', 'reason': 'STALE_VERSION: Work order booking has changed since you loaded it; refresh and retry'}]
+=== ALL B03 ACCEPTANCE & CONCURRENCY TESTS PASSED SUCCESSFULLY ===
+{"success": true, "documents": {"wo1": "511cp7rgog", "wo2": "5116hvqoih", "wo3": "5120506jpi", "wo_b": "513pae8i2c", "race_wo_a": "51cp5ssrvh", "race_wo_b": "51dstuhsf7", "race_wo_same": "51emqua4li"}, "slot_race": [{"outcome": "Assigned", "wo": "51cp5ssrvh"}, {"outcome": "Rejected", "reason": "Technician is already booked"}], "same_wo_race": [{"outcome": "Assigned", "tech": "b03.tech1@example.invalid", "rev": 2}, {"outcome": "Rejected", "reason": "STALE_VERSION: Work order booking has changed since you loaded it; refresh and retry"}]}

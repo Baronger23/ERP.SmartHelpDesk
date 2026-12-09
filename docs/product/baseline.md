@@ -58,7 +58,7 @@ trì trong domain/contract và plan có liên quan, không sao chép toàn bộ 
 
 ## Phân biệt thiết kế và hiện trạng
 
-P0 SaaS Readiness bổ sung [phân tích kiến trúc và lộ trình](../saas/README.md), cùng [baseline measurement/config/profile](../saas/p1-multi-tenancy/readiness.md) trên dữ liệu synthetic. Triển khai cách ly tenant được tách sang P1; Control Plane, React, billing và live AI thuộc phase sau.
+Người dùng mở rộng phạm vi sang triển khai P0/P1 SaaS ngày09/12/2026, với site/database riêng và shared application pool trên hai tenant synthetic. [Pack P0/P1](../saas/p1-multi-tenancy/README.md) giữ topology, evidence và giới hạn, [SaaS roadmap](../saas/implementation-roadmap.md) giữ acceptance đã thiết kế. P2 Control Plane, React, billing và live AI thuộc phase sau.
 
 [Tracker](../delivery/README.md) là nơi duy nhất duy trì trạng thái công việc,
 phần đã kiểm và bước tiếp. [Evidence](../evidence/README.md) định nghĩa bằng chứng.

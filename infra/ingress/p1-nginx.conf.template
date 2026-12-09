@@ -1,0 +1,42 @@
+server {
+    listen 127.0.0.1:8443 ssl;
+    server_name @SITE@;
+    ssl_certificate @ROOT@/tls/site.crt;
+    ssl_certificate_key @ROOT@/tls/site.key;
+    if ($ssl_server_name != $host) { return 421; }
+    client_max_body_size 8m;
+    add_header X-Content-Type-Options nosniff always;
+    location /assets/ {
+        alias @ASSETS@/;
+    }
+    location /protected/ {
+        internal;
+        alias @ROOT@/sites/@SITE@/;
+    }
+    location /files/ {
+        alias @ROOT@/sites/@SITE@/public/files/;
+    }
+    location /socket.io {
+        if ($shd_bad_socket_origin) { return 403; }
+        proxy_pass http://unix:@ROOT@/realtime.sock;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_set_header Host @SITE@:8443;
+        proxy_set_header Origin https://@SITE@:8443;
+        proxy_set_header X-Frappe-Site-Name @SITE@;
+    }
+    location / {
+        proxy_pass http://unix:@ROOT@/web.sock;
+        proxy_set_header Host @SITE@:8443;
+        proxy_set_header X-Frappe-Site-Name @SITE@;
+        proxy_set_header X-SHD-Ingress-Token @TOKEN@;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-Host @SITE@:8443;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header Forwarded "";
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_hide_header X-Powered-By;
+        add_header Cache-Control "private, no-store" always;
+    }
+}

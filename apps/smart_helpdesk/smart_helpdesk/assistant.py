@@ -61,6 +61,8 @@ def evidence(context):
 
 
 def generate(question, sources, max_tokens=2048, temperature=None, output_schema=None, instructions=None):
+    from smart_helpdesk.tenant_boundary import require_ai_enabled
+    require_ai_enabled()
     if contains_control_instruction(question) or any(contains_control_instruction(source["text"]) for source in sources):
         raise ValueError("UNTRUSTED_MODEL_INPUT")
     model = frappe.conf.get("shd_ai_model") or os.environ.get("BEDROCK_MODEL_ID")

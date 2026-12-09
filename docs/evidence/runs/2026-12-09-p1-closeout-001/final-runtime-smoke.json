@@ -1,0 +1,76 @@
+{
+  "http": [
+    {
+      "url": "http://127.0.0.1:8000/login",
+      "host": "shd.localhost",
+      "http_status": 200
+    },
+    {
+      "url": "https://shd-test.p1-dec09a-ais.localhost:8443/login",
+      "host": null,
+      "http_status": 200
+    },
+    {
+      "url": "https://shd-test.p1-dec09a-bms.localhost:8443/login",
+      "host": null,
+      "http_status": 200
+    }
+  ],
+  "owned_processes": [
+    {
+      "name": "cache",
+      "pid": 7938,
+      "alive": true,
+      "uptime_seconds": 2419.63
+    },
+    {
+      "name": "nginx",
+      "pid": 5282,
+      "alive": true,
+      "uptime_seconds": 5450.37
+    },
+    {
+      "name": "queue",
+      "pid": 7939,
+      "alive": true,
+      "uptime_seconds": 2419.63
+    },
+    {
+      "name": "realtime",
+      "pid": 7948,
+      "alive": true,
+      "uptime_seconds": 2418.62
+    },
+    {
+      "name": "scheduler",
+      "pid": 7974,
+      "alive": true,
+      "uptime_seconds": 2411.3
+    },
+    {
+      "name": "web",
+      "pid": 8011,
+      "alive": true,
+      "uptime_seconds": 2326.98
+    },
+    {
+      "name": "worker",
+      "pid": 8536,
+      "alive": true,
+      "uptime_seconds": 205.79
+    }
+  ],
+  "worker_idle_policy": {
+    "rq_default": {
+      "redis_socket_timeout": 415,
+      "dequeue_timeout": 405
+    },
+    "p1_worker": {
+      "redis_socket_timeout": 55,
+      "dequeue_timeout": 45
+    },
+    "rq_worker_source_sha256": "55d79437f45f8e78934f5842877919c02189027a8490ef0357a111d8b67c8fe6"
+  },
+  "status": "PASS",
+  "rerun_of": "runtime-smoke-001.json"
+}

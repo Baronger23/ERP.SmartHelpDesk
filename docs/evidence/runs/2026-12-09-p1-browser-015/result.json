@@ -1,0 +1,68 @@
+{
+  "run_id": "2026-12-09-p1-browser-015",
+  "started_at": "2026-12-09T09:23:03.495450+00:00",
+  "finished_at": "2026-12-09T09:23:06.652408+00:00",
+  "task_ids": [
+    "P1"
+  ],
+  "layer": "browser",
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true
+  },
+  "environment": {
+    "driver": "visible Edge CDP"
+  },
+  "commands": [
+    {
+      "command": "browser.py --portal-only",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "AIS-customer-login-form",
+      "status": "PASS",
+      "expected": "Đăng nhập trên hostname tenant qua TLS",
+      "actual": {
+        "title": "Login",
+        "protocol": "https:"
+      },
+      "artifact": "screenshots/01-AIS-customer-login-form.png"
+    },
+    {
+      "test_id": "AIS-portal",
+      "status": "PASS",
+      "expected": "AIS ONLY và địa điểm đúng tenant",
+      "actual": "AIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS browser P1 compressor check · Đã tiếp nhậnAIS ONLY compressor inspection · Đã tiếp nhậnAIS unique sentinel · Đã tiếp nhận",
+      "artifact": "screenshots/02-AIS-portal.png"
+    },
+    {
+      "test_id": "AIS-intake-before",
+      "status": "PASS",
+      "expected": "Form đúng địa điểm, thiết bị và nội dung",
+      "actual": {
+        "site": "AIS Industrial Plant",
+        "subject": "AIS browser P1 compressor check"
+      },
+      "artifact": "screenshots/03-AIS-intake-before.png"
+    },
+    {
+      "test_id": "AIS-future-validation",
+      "status": "FAIL",
+      "expected": "Từ chối sự kiện trong tương lai và giữ nội dung để gửi lại",
+      "actual": "Chưa xác nhận được kết quả. Giữ nguyên nội dung và gửi lại để kiểm tra cùng lượt yêu cầu.",
+      "artifact": "screenshots/04-AIS-future-validation.png"
+    },
+    {
+      "test_id": "driver-modal-dismissal",
+      "status": "FAIL",
+      "expected": "Dismiss visible error before retry",
+      "actual": "Click occurred during modal transition; close wait timed out."
+    }
+  ],
+  "limitations": [
+    "Finalized from observed failure and retained steps; timing bounds are first/last recorded steps."
+  ],
+  "overall_status": "FAIL"
+}

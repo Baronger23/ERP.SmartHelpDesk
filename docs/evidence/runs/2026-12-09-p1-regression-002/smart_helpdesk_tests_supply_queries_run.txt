@@ -1,0 +1,61 @@
+Traceback (most recent call last):
+  File "/home/viettrung1404/frappe-bench/apps/frappe/frappe/commands/utils.py", line 297, in execute
+    ret = frappe.get_attr(method)(*fn_args, **fn_kwargs)
+  File "/mnt/d/VS_Code/problems.Python/CSHTTT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/supply_queries.py", line 78, in run
+    wo, other = order(), order()
+                ~~~~~^^
+  File "/mnt/d/VS_Code/problems.Python/CSHTTT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/supply_queries.py", line 72, in order
+    acceptance.call_as(acceptance.DISPATCH, "triage", request=req["name"], priority="Medium",
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        reason="IC02 provider acceptance", owner=acceptance.DISPATCH, agreement=acceptance._agreement_id())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/VS_Code/problems.Python/CSHTTT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/tests/acceptance.py", line 68, in call_as
+    return execute(command, payload, key or frappe.generate_hash(length=20))
+  File "/home/viettrung1404/frappe-bench/apps/frappe/frappe/utils/typing_validations.py", line 36, in wrapper
+    return func(*args, **kwargs)
+  File "/mnt/d/VS_Code/problems.Python/CSHTTT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/api.py", line 100, in execute
+    value = handler(**normalize_dates(payload))
+  File "/mnt/d/VS_Code/problems.Python/CSHTTT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk/operations.py", line 155, in triage
+    frappe.throw("Agreement does not cover request")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/viettrung1404/frappe-bench/apps/frappe/frappe/utils/messages.py", line 159, in throw
+    msgprint(
+    ~~~~~~~~^
+    	msg,
+     ^^^^
+    ...<7 lines>...
+    	allow_dangerous_html=allow_dangerous_html,
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/viettrung1404/frappe-bench/apps/frappe/frappe/utils/messages.py", line 118, in msgprint
+    _raise_exception()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/viettrung1404/frappe-bench/apps/frappe/frappe/utils/messages.py", line 59, in _raise_exception
+    raise exc
+frappe.exceptions.ValidationError: Agreement does not cover request
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/viettrung1404/frappe-bench/apps/frappe/frappe/utils/bench_helper.py", line 48, in invoke
+    return super().invoke(ctx)
+           ~~~~~~~~~~~~~~^^^^^
+  File "/home/viettrung1404/.local/share/shd-saas/dec09a/env/lib/python3.14/site-packages/click/core.py", line 1970, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/viettrung1404/.local/share/shd-saas/dec09a/env/lib/python3.14/site-packages/click/core.py", line 1353, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/viettrung1404/.local/share/shd-saas/dec09a/env/lib/python3.14/site-packages/click/core.py", line 907, in invoke
+    return callback(*args, **kwargs)
+  File "/home/viettrung1404/.local/share/shd-saas/dec09a/env/lib/python3.14/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/home/viettrung1404/frappe-bench/apps/frappe/frappe/commands/__init__.py", line 28, in _func
+    ret = f(ctx.obj, *args, **kwargs)
+  File "/home/viettrung1404/frappe-bench/apps/frappe/frappe/commands/utils.py", line 301, in execute
+    ret = eval(code, globals(), locals())  # nosemgrep
+  File "<bench execute>", line 1, in <module>
+NameError: name 'smart_helpdesk' is not defined
+
+name 'smart_helpdesk' is not defined

@@ -2,7 +2,7 @@
 
 Status: Active | Scope: kế hoạch đề xuất P0–P8 | Updated: 2026-12-09
 
-P0 giữ baseline đo và supported profile tại [readiness](p1-multi-tenancy/readiness.md). Kết quả runtime của P1 được bổ sung cùng bản triển khai Multi-tenancy Foundation. Mô tả phase bên dưới giữ mục tiêu và acceptance đã thiết kế; trạng thái công việc theo [delivery tracker](../delivery/README.md).
+P0/P1 Verified trong profile local synthetic, gồm native/HTTP/queue/migration/restore và browser tại [pack P0/P1](p1-multi-tenancy/README.md). P0_COMPLETE=YES, P1_COMPLETE=YES, P2_READY=YES theo các gate đã chạy và giới hạn được ghi. P2–P8 ở trạng thái Planned và các ca tương ứng NOT RUN. Mô tả phase bên dưới giữ mục tiêu và acceptance đã đặt trước triển khai. Trạng thái kiểm thực nằm tại [acceptance](p1-multi-tenancy/acceptance.md) và [delivery tracker](../delivery/README.md).
 
 ~~~mermaid
 flowchart LR

@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "AIS-manager-login-form",
+    "step_id": 1,
+    "occurred_at": "2026-12-09T08:36:32.072883+00:00",
+    "actor": "Guest",
+    "route": "https://shd-test.p1-dec09a-ais.localhost:8443/login",
+    "purpose": "Mở trang đăng nhập đúng doanh nghiệp",
+    "action": "Mở trang đăng nhập đúng doanh nghiệp",
+    "expected": "Đăng nhập trên hostname tenant qua TLS",
+    "actual": {
+      "title": "Login",
+      "protocol": "https:"
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/01-AIS-manager-login-form.png"
+  }
+]

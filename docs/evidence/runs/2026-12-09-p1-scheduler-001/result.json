@@ -1,0 +1,51 @@
+{
+  "run_id": "2026-12-09-p1-scheduler-001",
+  "started_at": "2026-12-09T08:32:43.398003+00:00",
+  "finished_at": "2026-12-09T08:32:46.595797+00:00",
+  "task_ids": [
+    "P1"
+  ],
+  "layer": "native/queue",
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true
+  },
+  "environment": {
+    "sites": [
+      "shd-test.p1-dec09a-ais.localhost",
+      "shd-test.p1-dec09a-bms.localhost"
+    ]
+  },
+  "commands": [
+    {
+      "command": "operations.py --scheduler-only",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P1-T4-scheduler-paused",
+      "status": "PASS",
+      "expected": "Paused A creates zero occurrences; active B creates exactly one",
+      "actual": {
+        "occurrences": 0
+      }
+    },
+    {
+      "test_id": "P1-T4-scheduler-active",
+      "status": "PASS",
+      "expected": "Paused A creates zero occurrences; active B creates exactly one",
+      "actual": {
+        "occurrences": 1
+      }
+    },
+    {
+      "test_id": "P1-T4-service-identity",
+      "status": "PASS",
+      "expected": "Named scheduler identity owns domain event",
+      "actual": "service@p1.example.invalid"
+    }
+  ],
+  "limitations": [],
+  "overall_status": "PASS"
+}
