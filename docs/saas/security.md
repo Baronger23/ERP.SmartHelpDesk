@@ -1,0 +1,50 @@
+# Bảo mật và cách ly tenant
+
+Status: Active | Scope: mô hình bảo mật đề xuất | Updated: 2026-12-09
+
+Tenant được chọn tại ingress trước authentication. Frappe session/auth xác định actor trong database đã chọn, sau đó ERPNext permissions và M10 quyết định action và scope. Platform feature gate chỉ cấp khả năng dùng tính năng SaaS. Ví dụ AI được bật theo plan và actor vẫn phải được phép đọc equipment, evidence và scope tool hiện tại. [Hiện trạng F03–F09](current-state.md#danh-mục-phát-hiện-và-điều-kiện-giải-quyết)
+
+## Authentication flow
+
+~~~mermaid
+sequenceDiagram
+    participant B as Browser
+    participant E as Tenant ingress
+    participant F as Frappe site tenant
+    participant M as M10 + ERPNext
+    B->>E: HTTPS known tenant host
+    E->>F: Internal route by canonical host and generation
+    F-->>B: Frappe login or private SPA shell
+    B->>F: Existing Frappe sign-in on same host through ingress
+    F-->>B: Host-only Secure HttpOnly sid cookie
+    B->>E: Same-origin RPC plus CSRF token for POST
+    E->>F: Verified site context
+    F->>M: Validate user, role, scope and command binding
+    M-->>B: Scoped data or permission error
+~~~
+
+- Frappe login riêng theo host, role landing và redirect tương đối đã kiểm. Bootstrap shell từ Frappe cấp CSRF token đúng session cho frontend. Cookie `sid` host-only, `Secure`, `HttpOnly`, `SameSite=Lax` theo kiểm sau TLS proxy. Không chia cookie theo parent domain. Giữ CSRF check và origin chặt, bao gồm các POST đọc. Vite dev chỉ proxy đến synthetic site được chọn, có kiểm Host. [Frappe auth v16.33.1](https://github.com/frappe/frappe/blob/v16.33.1/frappe/auth.py)
+- SaaS Console có origin và session riêng cho platform. Account owner là membership của Control Plane, tenant admin là User tại Data Plane. Invite tenant owner dùng cơ chế Frappe cơ bản, one-time/hạn ngắn, với audit và xác minh đích. Console chỉ liên kết đến host hợp lệ, người dùng qua login của site. OIDC liên Tenant có thể bổ sung sau bằng auth code + PKCE và mapping theo issuer, subject, tenant membership. Token, state, nonce, redirect allowlist và session vẫn scope site. Xác nhận MCP/tài khoản browser không thuộc lượt thiết kế.
+- Service auth dùng identity short-lived và scope nhỏ theo từng plane, tenant/pool, audience và environment. Webhook provider có verify riêng. Người quản trị platform mặc định truy cập metadata vận hành và billing. Khi cần hỗ trợ data plane, workflow cấp named access tạm thời theo tenant, có phê duyệt, hết hạn và audit. Break-glass riêng với MFA ở layer quản trị và có ghi nhận lý do.
+
+## Ranh giới và kiểm soát
+
+| Bề mặt | Kiểm soát đề xuất | Oracle ở staging |
+|---|---|---|
+| Host, DNS, realtime | Canonicalize host, đồng thuận TLS/SNI, allowlist chính xác, loại header định tuyến/forwarded từ client, chỉ trusted ingress được đặt site header cho backend. Unknown, suspended và drift generation có route policy rõ. Cấm direct reachability backend, file roots, DB và Redis. Socket handshake xác thực session và site route đồng nhất với HTTP. | Unknown host không vào ERP, mọi session/notification chỉ vào tenant đã bind. Ghi test với hai site synthetic có user và ID trùng. |
+| Quyền ERP/M10 | Giữ hook trên native và SHD list/doc, tái kiểm grant/authority/state/assignment tại command và lúc replay. Dữ liệu UI, name/path, flags và query params đều chưa đáng tin. Profile Role/Company/Contact Authority test trong mỗi site, ngay cả với người dùng kiêm role. | Cùng thao tác Desk và React có kết quả giống nhau. Revocation chặn truy cập mới, truy cập tệp và replay, không thay đổi ledger vì thao tác bị từ chối. |
+| Session và HTTP cache | Cookie host-only, CSRF token trong bộ nhớ phiên, CSP và referrer policy, no-store cho shell/session/login/API/private files, versioned static assets có hash. Logout/quyền đổi xóa state, taint/in-flight cache. Lọc exception và error metadata. | Hai tab A/B không chia kênh logout/bộ nhớ dữ liệu. Sau logout hoặc revoke, access bị chặn theo semantics đã kiểm của Frappe và app. Proxy không phát response private từ cache. |
+| DB/Redis/workers | DB login scope database site, credentials riêng, clear context trong finally, kiểm site và provisioning generation tại adapter/job admission, tenant+generation cho custom Redis key/lock/rate limiter. Frappe `make_key` cho cache API liên site, kiểm method thô. Hạn mức queue per tenant, `after_commit` cho outbox; replay safe và check state khi bắt đầu. | Hai site trùng job/run/generation/work order ID, jobs xen kẽ thực thi đúng DB. Scheduler/recovery dừng nhận việc sau suspend, queued job bị chặn tại admission. |
+| File | File private trong filesystem/site mount hoặc object namespace có IAM theo site/pool. Giữ quyền parent và private guard, content hash, MIME/size, scan và retention. Ingress phân biệt /assets, /files, /private/files. Khi chuyển object storage, tạo URL ngắn hạn sau khi authorize và giới hạn tài nguyên, proxy nếu quyền phải thu hồi tức thì. | Tên file giống nhau ở A/B cho đúng hash mỗi site; principal sai scope không tải được bằng URL trực tiếp, snapshot restore giữ nguyên liên kết và privacy. |
+| Secret và network | Secret manager, scope/workload identity và rotation cho DB, signing key, billing và AI, reference trong CP/job/config. Package/image public không chứa secrets; redaction cho CLI/monitoring. Dùng network rules tách CP/web/worker/executor. | Tenant DB user chỉ thấy DB của tenant; non-provision worker không có quyền create DB hoặc đổi route. Rotation chạy kiểm với canary, không ghi token vào evidence. |
+| Audit/privacy | Audit ghi correlation ID, tenant UUID/generation, actor ID, action và outcome. Hạn chế xuất DTO/customer data ra platform logs. Hạn chế access và retention riêng cho ERP, usage, support và backups. | Reconstruct một operation từ intent đến state sau redaction; restore chỉ với approver/target hợp lệ, truy cập đã audit. |
+
+Site-per-DB là ranh giới dữ liệu và kết nối. Các site trong cùng pool vẫn chia sẻ process/runtime và có thể chia sẻ Redis/queue, host tài nguyên. Isolation giữa tenant phụ thuộc trusted app và operator trong pool. Tenant có yêu cầu blast radius riêng dùng pool/DB instance/credentials riêng theo policy. Custom code/Server Script và app install do platform kiểm soát. Tenant admin được cấp quyền cấu hình đã hỗ trợ theo profile, quyền chạy code/sysadmin dành cho vai trò vận hành.
+
+## AI và RAG
+
+1. **Admission**. Kiểm entitlement hiệu lực, service identity và budget ở create run, step phục hồi, upload/index, embed/retrieval và mọi model invocation, kể cả standalone assistant. Revalidate actor/grants, source revision và approval binding qua code hiện tại. Giữ model, profile, region và policy version trong receipt run, khi thay profile thì xử lý resume rõ ràng.
+2. **Provider**. Chọn profile per tenant từ pinned allowlist, ưu tiên IAM workload role hoặc broker TTL ngắn cấp scope theo tenant/model/region. Profile thiếu thì báo unavailable. Quota per tenant và global concurrency hạn chế noisy neighbor. Kiểm hợp đồng dữ liệu/provider region trước enable, thu metadata usage tối thiểu, không bật full prompt/output log cho pool mặc định. [Bedrock invocation logging](https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html)
+3. **Corpus**. Giữ knowledge, vector, prompt/evidence, approval và Agent Run trong site. Chỉ embedding source đã qua kiểm quyền/trạng thái parsing. Bảo vệ ngày hiệu lực, content hash và Active generation. Delete/revoke loại nguồn ngay khỏi retrieval/citations, xử lý reindex/retention có receipt. Test generation ID trùng để bắt khóa Redis ở F05.
+4. **Scale**. Nếu độ bao phủ hoặc latency không đạt khi benchmark, thử dedicated index/collection mỗi tenant với credential giới hạn, tenant+generation trong index/queue/cache, lọc company/customer/site và hiệu lực trước retrieval, reread source tại site trước trả câu trả lời hoặc dùng tool. Tạo shadow index và so recall/freshness/ACL trước switch. DB vẫn giữ source-level authority. Restore rebuild theo manifest và publication flags, chỉ serve generation sau completeness check.
+5. **Guardrails**. Giữ tool allowlist, validation input, approval và provenance. Prompt/doc untrusted được loại hoặc đóng gói đúng ranh giới, replay commit vẫn yêu cầu thẩm quyền, không thêm write path qua model. Phase test provider mock kiểm denial, timeout, identity drift, receipt và redaction. Chỉ pilot live provider sau khi test staging và duyệt policy. [Agent storage](../../apps/smart_helpdesk/smart_helpdesk/agent_storage.py) · [Agent proposals](../../apps/smart_helpdesk/smart_helpdesk/agent_proposals.py) · [RAG](../../apps/smart_helpdesk/smart_helpdesk/rag.py)

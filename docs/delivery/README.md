@@ -27,6 +27,8 @@ ghi phạm vi đã chạy và chứng từ mẫu.
 
 ## Tình trạng công việc
 
+P0 SaaS Readiness có baseline measurement, config classification, supported profiles và secret/seed guard evidence trong [readiness](../saas/p1-multi-tenancy/readiness.md). Bản triển khai và acceptance của shared tenant pool được bổ sung cùng commit P1.
+
 | Phần/lát | Status | Bằng chứng hiện có | Còn thiếu / bước tiếp |
 |---|---|---|---|
 | Khung tài liệu DOC-GOV-001 | Verified (documentation) | Docs home/AGENTS/rule/manifest/task pack; checker đạt, 9 kiểm thử công cụ đạt. [Run artifact](../evidence/runs/2026-11-30-docs-001/result.json) | Duy trì theo rule; kết quả này không xác minh nghiệp vụ/runtime và không làm C01–C06 Done. |

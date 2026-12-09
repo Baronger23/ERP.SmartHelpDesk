@@ -58,6 +58,8 @@ trì trong domain/contract và plan có liên quan, không sao chép toàn bộ 
 
 ## Phân biệt thiết kế và hiện trạng
 
+P0 SaaS Readiness bổ sung [phân tích kiến trúc và lộ trình](../saas/README.md), cùng [baseline measurement/config/profile](../saas/p1-multi-tenancy/readiness.md) trên dữ liệu synthetic. Triển khai cách ly tenant được tách sang P1; Control Plane, React, billing và live AI thuộc phase sau.
+
 [Tracker](../delivery/README.md) là nơi duy nhất duy trì trạng thái công việc,
 phần đã kiểm và bước tiếp. [Evidence](../evidence/README.md) định nghĩa bằng chứng.
 Code hiện tại có thể thiếu rule đã Selected; đó là gap phải triển khai, không

@@ -1,0 +1,37 @@
+# Triển khai, migration và disaster recovery
+
+Status: Active | Scope: runbook thiết kế SaaS | Updated: 2026-12-09
+
+## Topology theo môi trường
+
+| Môi trường | Kiến trúc đề xuất | Dữ liệu và promotion |
+|---|---|---|
+| Dev | Bench WSL/Linux hiện có, song song hai site synthetic + một Control site/Bench tách process khi P2. Vite local khi triển khai UI. | Test fixtures tách vùng, không đưa production snapshot vào dev. |
+| Staging | Images ghim, ingress TLS có routing production-like, Control Plane DB/cache/queue riêng, một pool Data Plane với web/realtime/worker/scheduler, DB A/B accounts và volumes riêng. Sandbox payment/provider. | Job CI tạo prefix/site vô danh duy nhất; cleanup chỉ theo ID sở hữu. Cold/hot tests gồm mất Redis, lỗi network, replay webhook và restore. |
+| Production | Edge DNS/TLS/WAF và LB, Control Plane management origin cùng riêng DB/Redis/provisioning. Pool Data Plane theo region và release cohort, web/realtime replicas, worker queues và scheduler điều phối theo site, MariaDB có HA/PITR và Redis private. Files native per site trên persistent volume đáp ứng chung web/worker trong pool, đánh giá object storage sau. | Immutable images, registry/policy signed, restricted pool executor. Capacity guard theo tenants, DB connections/size, queue lag, CPU và restore time. |
+
+Chia pool trước khi DB/queue contention hoặc RTO vượt ngưỡng. Dùng một scheduler leader trên pool hoặc cơ chế khử trùng được chứng minh với phiên bản ghim. Định mức concurrency mỗi tenant và tách queue theo latency class. Ingress, media và Socket.IO cùng nhận registry generation, edge chỉ route active. Đo health riêng control, pool và site. Định danh tenant high-cardinality trong logs/traces được bảo vệ, metrics fleet giới hạn cardinality và dashboard có access scope. Alert theo lỗi route, credential, failed provisioning, billing reconciliation lag, AI budget và độ mới snapshot.
+
+## CI/CD và phát hành
+
+1. **PR checks**. Docs/link/manifest, schema/contracts và tests mục tiêu Python/TypeScript, frontend build/a11y smoke. So generated DTO, giữ M01–M10 command compatibility. Kiểm dependencies, secrets, migrations và cấu hình. Chạy native Bench suite, destructive runner chỉ hạ tầng ephemeral. CI cấp DB admin cho isolated harness, môi trường deploy nhận identity giới hạn qua pipeline riêng. [CI hiện có](../../.github/workflows/bench-checks.yml) · [Runner hiện có](../../scripts/tests/run_bench_checks.py)
+2. **Build**. Ghim upstream version/digest, build Control/Data/Executor images và frontend manifest một lần, lưu SBOM/attestation/signatures. Artifact có release compatibility và schema revision min/max. Deploy cùng digest từ staging sang prod. Giữ asset hash cũ trong cửa sổ browser compatibility.
+3. **Staging**. Fresh install và upgrade từ snapshot synthetic N−1, chạy A/B same-name, API/browser parity, backup/restore, scheduler, fault injection và payment sandbox. Dùng evidence convention hiện có. Bật provider/payment theo flags tách biệt. [Evidence](../evidence/README.md)
+4. **Canary**. Profile theo cohort, site maintenance gate, backup và preflight. Pool canary chạy trước fleet, đo error/latency/queue, tỷ lệ reconcile và DB locks, kiểm nghiệp vụ native. Stop promotion nếu lỗi permission, migration, chênh ledger hoặc restore test. Khi mở rộng, migration theo giới hạn concurrency, ghi version và failure cho từng site.
+5. **Rollback**. Với schema tương thích, chọn image/manifest đã test và disable feature mới. Với DDL bất tương thích, freeze và ưu tiên forward fix; restore chỉ về checkpoint đã duyệt và xử lý dữ liệu phát sinh sau đó. Cấm đưa mixed versions khỏi support window vào cùng route. Webhook inbox, usage outbox và registry state có contract tương thích giữa hai plane.
+
+## Migration và cutover
+
+Sau khi quét version/schema, SQL constraints, số lượng và checksum kiểm thử, files, encryption key và app manifests, chuyển từng site. Dùng maintenance mode và drain worker/site scheduler, chốt backup nhất quán. `install.sync` và migrations chạy trên site đã chọn, có preflight duplicate/invalid rows và lock budget. Chạy migrate lại để phát hiện drift, kiểm layouts/native permissions và tính nhất quán DB, config, files. Ghi release/version, checkpoint và postconditions trước mở route. Không dùng các thao tác xóa site của runner làm rollback production. Quy trình adopt/cutover chi tiết ở [kiến trúc mục tiêu](target-architecture.md#tenant-đầu-tiên-từ-site-erp-đang-vận-hành).
+
+## Backup và restore
+
+- **Tenant**. Snapshot DB nhất quán, public/private file manifest và blobs, site config đã lọc, encryption key version và references, app/image versions, route/binding generation, active RAG source/generation references. Native dumps/files lấy từ cùng freeze/checkpoint hoặc DB PITR kết hợp file versions. Ghi checksum, kích thước, thời điểm, tenant and generation, encryption retention và backup actor. Khóa giải mã được backup/rotate bằng vault riêng. [Frappe backup](https://docs.frappe.io/framework/user/en/bench/reference/backup)
+- **Control Plane**. Backup độc lập DB/attachments, registry generations, operation receipts, usage/billing ledger và signing key refs. Redis là transient. Recovery dùng DB/outboxes, reconcile provider invoice/payment theo canonical refs và resource ownership trước resume job. Registry signed last-known-good dùng cho continuity đã định. Khu vực dự phòng có images, metadata/KMS và quota preflight.
+- **Restore một site**. Kiểm auth và manifest đúng tenant, provision restore target generation mới trong mạng cô lập. Disable schedule, email/webhooks/provider và external traffic. Restore theo tuple version, đối chiếu DB links, receipts, file hashes và access, key decrypt, native ledgers, authority, knowledge source/index. Hủy sessions/rotate integration credentials theo sự cố và kiểm queue. Reconcile provider-side outcomes và receipts sau điểm khôi phục, fence writer/source cũ, đổi route nguyên tử rồi mở từng integration. [Frappe restore](https://docs.frappe.io/framework/user/en/bench/reference/restore) · [Drill hiện có](../../scripts/tests/check_restore.py)
+- **Toàn pool/region**. Restore Control Plane trước đối với thay đổi registry. Có đường vận hành cho tenant core qua registry đã ký còn hiệu lực khi Control Plane chưa lên. Bring up pool capacity và policy generation, restore site theo business priority, audit từng điều kiện bình thường. AI index ngoài DB nếu thêm ở P6 có thể rebuild bằng authoritative corpus; disable retrieval cho đến khi điều kiện đủ.
+- **Retention/diễn tập**. Backup encrypted in transit/at rest, off-account/region theo policy, immutable history hạn chế quyền restore/delete. Định kỳ restore bắt mẫu tenant và full pool trên STG, bao gồm realm/key recovery và tenant lớn. Cơ chế legal hold và purge đi cùng lifecycle. Không mở integration khi clone chưa tách DNS và credentials.
+
+## Mục tiêu vận hành ban đầu cần đo
+
+Đề xuất mục tiêu pilot cho core tương tác 99,9% availability theo cửa sổ 30 ngày, p95 query phổ biến dưới 500 ms server-side với workload đã công bố và p95 provisioning site chuẩn dưới 15 phút. Mục tiêu DR ban đầu RPO ≤ 1 giờ, RTO ≤ 4 giờ cho từng site trong size band đã test. Fleet/region RPO/RTO do pilot tính riêng từ capacity. Đo load và restore trong staging, rồi đo availability sau một cửa sổ vận hành đủ dài bằng synthetic probes trên từng cohort. Retention, TTL, SLO và quota thương mại chỉ cam kết sau P7/P8, và số liệu test cần ghi environment, cohort, window, dữ liệu và số lần lặp. Kiểm tài liệu upstream ngày 2026-12-09, runtime dùng version ghim trong [hiện trạng](current-state.md).

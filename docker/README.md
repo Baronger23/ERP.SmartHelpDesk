@@ -26,8 +26,8 @@ Thư mục này chứa các script tiện ích để quản lý cụm container 
 Để các script trong dự án tự động kết nối với local instance này, đảm bảo file [`.env`](../.env) ở thư mục gốc có các thông số:
 ```env
 FRAPPE_BASE_URL=http://localhost:8080
-FRAPPE_API_KEY=f76b087b4d0fd45
-FRAPPE_API_SECRET=e00918ed98d7fd8
+FRAPPE_API_KEY=<local-api-key>
+FRAPPE_API_SECRET=<local-api-secret>
 ```
 *(Nếu muốn chuyển lại lên Frappe Cloud, chỉ cần sao chép nội dung từ `.env.cloud` sang `.env`).*
 

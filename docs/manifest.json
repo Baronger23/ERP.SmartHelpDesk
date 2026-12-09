@@ -9,9 +9,87 @@
     "docs/evidence",
     "docs/archive",
     "docs/implementation/c01_c06",
-    "docs/implementation/contracts"
+    "docs/implementation/contracts",
+    "docs/saas"
   ],
   "documents": [
+    {
+      "id": "saas-p1-readiness",
+      "path": "docs/saas/p1-multi-tenancy/readiness.md",
+      "kind": "analysis",
+      "status": "Active",
+      "scope": "P0 readiness"
+    },
+    {
+      "id": "saas-index",
+      "path": "docs/saas/README.md",
+      "kind": "navigation",
+      "status": "Active",
+      "scope": "SaaS proposal"
+    },
+    {
+      "id": "saas-current-state",
+      "path": "docs/saas/current-state.md",
+      "kind": "analysis",
+      "status": "Active",
+      "scope": "SaaS readiness evidence"
+    },
+    {
+      "id": "saas-target-architecture",
+      "path": "docs/saas/target-architecture.md",
+      "kind": "architecture",
+      "status": "Active",
+      "scope": "SaaS proposal"
+    },
+    {
+      "id": "saas-control-plane",
+      "path": "docs/saas/control-plane.md",
+      "kind": "architecture",
+      "status": "Active",
+      "scope": "SaaS proposal"
+    },
+    {
+      "id": "saas-security",
+      "path": "docs/saas/security.md",
+      "kind": "architecture",
+      "status": "Active",
+      "scope": "SaaS proposal"
+    },
+    {
+      "id": "saas-frontend",
+      "path": "docs/saas/frontend-integration.md",
+      "kind": "architecture",
+      "status": "Active",
+      "scope": "SaaS proposal"
+    },
+    {
+      "id": "saas-monorepo",
+      "path": "docs/saas/monorepo-structure.md",
+      "kind": "architecture",
+      "status": "Active",
+      "scope": "SaaS proposal"
+    },
+    {
+      "id": "saas-deployment-recovery",
+      "path": "docs/saas/deployment-and-recovery.md",
+      "kind": "architecture",
+      "status": "Active",
+      "scope": "SaaS proposal"
+    },
+    {
+      "id": "saas-roadmap",
+      "path": "docs/saas/implementation-roadmap.md",
+      "kind": "plan",
+      "status": "Active",
+      "scope": "SaaS proposal"
+    },
+    {
+      "id": "saas-decisions",
+      "path": "docs/saas/decisions.md",
+      "kind": "decisions",
+      "status": "Active",
+      "scope": "SaaS proposal"
+    },
     {
       "id": "agent-rules",
       "path": "AGENTS.md",
@@ -247,6 +325,26 @@
     }
   ],
   "authorities": [
+    {
+      "topic": "saas-proposal-navigation",
+      "path": "docs/saas/README.md"
+    },
+    {
+      "topic": "saas-architecture-proposal",
+      "path": "docs/saas/target-architecture.md"
+    },
+    {
+      "topic": "saas-provisioning-and-billing-proposal",
+      "path": "docs/saas/control-plane.md"
+    },
+    {
+      "topic": "saas-decisions-proposal",
+      "path": "docs/saas/decisions.md"
+    },
+    {
+      "topic": "saas-implementation-plan",
+      "path": "docs/saas/implementation-roadmap.md"
+    },
     {
       "topic": "document-navigation",
       "path": "docs/README.md"

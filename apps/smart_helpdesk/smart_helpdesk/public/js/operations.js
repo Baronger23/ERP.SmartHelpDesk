@@ -36,7 +36,7 @@
     work_order_id: 'Gói công việc', request: 'Yêu cầu', response: 'Nội dung phản hồi', origin_kind: 'Loại nguồn việc', origin: 'Nguồn việc',
     scope_text: 'Phạm vi công việc', required_for_restoration: 'Bắt buộc để khôi phục', package_key: 'Mã gói việc',
     company: 'Công ty', customer: 'Khách hàng', site: 'Địa điểm', equipment: 'Thiết bị', subject: 'Nội dung yêu cầu',
-    reported_at: 'Thời điểm khách báo', received_at: 'Thời điểm AIS nhận', occurred_at: 'Thời điểm thực tế',
+    reported_at: 'Thời điểm khách báo', received_at: 'Thời điểm đơn vị dịch vụ nhận', occurred_at: 'Thời điểm thực tế',
     service_type: 'Loại dịch vụ', reason: 'Lý do / căn cứ', owner: 'Người chịu trách nhiệm', priority: 'Mức ưu tiên',
     agreement: 'Phiên bản hợp đồng', incident: 'Sự cố', technician: 'Kỹ thuật viên', starts_at: 'Bắt đầu lịch',
     ends_at: 'Kết thúc lịch', required_skill: 'Kỹ năng yêu cầu', visit: 'Lượt tác nghiệp', outcome: 'Kết quả',
@@ -621,7 +621,7 @@
       fields: [
         {fieldtype: 'Section Break', label: 'Khách báo gì?'},
         fields.subject, fields.service_type, fields.site, {fieldtype: 'HTML', fieldname: 'scope_summary'}, fields.equipment,
-        {fieldtype: 'Section Break', label: 'AIS nhận khi nào?'},
+        {fieldtype: 'Section Break', label: 'Đơn vị dịch vụ nhận khi nào?'},
         fields.reported_at, fields.received_at
       ],
       secondary_action_label: 'Hủy',
@@ -637,7 +637,7 @@
           const field = dialog.get_field(invalidSubject ? 'subject' : 'received_at');
           field.df.description = invalidSubject
             ? 'Nhập nội dung khách báo.'
-            : 'Giờ AIS nhận phải bằng hoặc sau giờ khách báo.';
+            : 'Giờ đơn vị dịch vụ nhận phải bằng hoặc sau giờ khách báo.';
           field.set_description();
           field.$input.trigger('focus');
           return;
