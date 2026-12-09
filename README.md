@@ -50,7 +50,7 @@ Cài đặt xong, bench có các DocType SHD gồm Agent Run/Step/Checkpoint/Pro
 bench --site shd.localhost execute smart_helpdesk.demo.seed
 ```
 
-Bộ demo gồm hai khách hàng, hợp đồng, ca sửa chữa đến hóa đơn nháp, ca chờ vật tư, PM, KPI và tri thức. Lệnh chạy lại không tạo trùng nghiệp vụ. Xem [dữ liệu demo và kịch bản trình diễn](docs/implementation/demo_local.md) để sao lưu, chuẩn bị site và đối chiếu số liệu.
+Bộ demo gồm hai khách hàng, hợp đồng, ca sửa chữa đến hóa đơn nháp, ca chờ vật tư, PM, KPI và tri thức. Lệnh chạy lại không tạo trùng nghiệp vụ. Xem [dữ liệu demo và kịch bản trình diễn](docs/implementation/demo_local.md) để sao lưu, chuẩn bị site và đối chiếu số liệu. Khi tự thao tác, mở [hướng dẫn kiểm thử UI M01–M10, Portal và AI](docs/implementation/demo_giao_dien_tung_buoc.md).
 
 [Hướng dẫn triển khai và vận hành](docs/implementation/business_modules.md) mô tả cấu hình scope/authority, policy SLA, chuỗi nghiệp vụ, API, giới hạn và phần chưa triển khai. Cần cấu hình khách/site/máy, hợp đồng, người duyệt và quyền trước vận hành; dữ liệu demo không tự thành chính sách đã duyệt.
 

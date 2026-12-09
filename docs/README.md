@@ -26,6 +26,7 @@ phiên làm việc. Không cần đọc mọi file hoặc lịch sử chat trư�
 | Làm C01–C06 | [Plan](delivery/c01-c06/plan.md), [acceptance](delivery/c01-c06/acceptance.md), [sources](delivery/c01-c06/sources.md) | Task pack: cách làm, cách chứng minh và nguồn tham khảo. |
 | Schema và mẫu API | [Contract nhóm](implementation/contract_tich_hop_nhom_3_nguoi.md), [IC-02](implementation/contracts/IC-02/README.md), [AI-1](implementation/ai1_erp_context.md) | Contract thực thi phải được version; mẫu không phải bằng chứng runtime. |
 | Cài/chạy/kiểm thử/phục hồi | [Operations index](operations/README.md) | Trỏ tới hướng dẫn vận hành hiện có; không duy trì hai bản lệnh cài. |
+| Tự kiểm thử trên giao diện | [Hướng dẫn thao tác M01–M10, Portal và AI](implementation/demo_giao_dien_tung_buoc.md) | Tài khoản, đường dẫn, ca thành công, ca bị chặn và đối chiếu chứng từ. |
 | Kết quả đã kiểm chứng | [Evidence convention](evidence/README.md), report run có metadata | Giữ từng lần chạy và giới hạn, không ghi đè lịch sử. |
 | Chia kiểm thử browser cho Muse | [Testing rule](governance/testing.md), [phiếu C](delivery/c01-c06/muse.md) | Một gói theo batch, input thật và mẫu kết quả; không phải gửi DOM sau từng click. |
 | UI và design tokens | [DESIGN.md](../DESIGN.md) | Dùng trong Desk hiện có; không tạo một frontend riêng chỉ vì có bộ token. |

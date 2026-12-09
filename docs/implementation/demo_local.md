@@ -22,7 +22,17 @@ bench --site shd.localhost execute smart_helpdesk.demo.seed
 
 Khởi động `bench start` trong terminal riêng và mở [Smart Helpdesk](http://shd.localhost:8000/desk/smart-helpdesk). Nếu đang mở Desk, nhấn **Ctrl+F5**. Đăng nhập bằng tài khoản Administrator đang sử dụng trên site.
 
-Seeder chỉ chạy bằng Administrator trên `shd.localhost`. Các nghiệp vụ SHD đi qua `smart_helpdesk.api.execute`; các chứng từ tồn đầu, mua hàng và hóa đơn dùng DocType native của ERPNext. Lệnh không drop site hoặc xóa dữ liệu hiện có. Biên nhận có khóa cố định để chạy lại không cộng tồn, tạo thêm PO/hóa đơn hay đặt lại trạng thái các hồ sơ đã trình diễn. Chạy lại cũng không gia hạn hợp đồng hoặc duyệt lại hồ sơ đã hết hạn.
+Seeder yêu cầu Administrator. Site được phép là `shd.localhost` hoặc site `shd-test.*` đã bật `allow_tests` dành riêng cho thử nghiệm. Các nghiệp vụ SHD đi qua `smart_helpdesk.api.execute`; các chứng từ tồn đầu, mua hàng và hóa đơn dùng DocType native của ERPNext. Lệnh không drop site hoặc xóa dữ liệu hiện có. Biên nhận có khóa cố định để chạy lại không cộng tồn, tạo thêm PO/hóa đơn hay đặt lại trạng thái các hồ sơ đã trình diễn. Chạy lại cũng không gia hạn hợp đồng hoặc duyệt lại hồ sơ đã hết hạn.
+
+### Cấu hình VND cho ca hóa đơn trên site demo mới
+
+Nếu gặp `MONEY_PROFILE_UNAVAILABLE`, mở **System Settings** trên site demo
+bằng Administrator. Đặt **Currency Precision** bằng **0** và **Rounding Method**
+là **Banker's Rounding**. Bật **Use Number Format from Currency** và kiểm
+**Number Format** của VND là `#,###`. Trong **Customize Form** của
+**Sales Invoice Item**, kiểm **Precision** của `rate` và `qty` bằng **6**.
+ERPNext cần Currency VND đang bật và invoice demo dùng cấu hình không thuế. Cấu hình fixture Bench nằm ở [fixtures.py](../../apps/smart_helpdesk/smart_helpdesk/tests/fixtures.py).
+Dùng site demo đã cấu hình trước khi chạy lại seed hoặc lập chứng từ mới.
 
 ## Dữ liệu theo module
 
