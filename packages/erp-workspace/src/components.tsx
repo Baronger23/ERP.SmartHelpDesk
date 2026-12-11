@@ -1,17 +1,17 @@
 import workspaceLabels from './labels.json'
-import {useEffect,useRef,type ReactNode} from 'react'
+import {useId,type ReactNode} from 'react'
 import {Link} from 'react-router-dom'
 import {AlertCircle,Loader2,ArrowUpRight,RefreshCw} from 'lucide-react'
-import {Badge,Card,CardBody,buttonVariants} from '@shd/ui'
+import {Badge,Card,CardBody,buttonVariants,useDialogFocus} from '@shd/ui'
 import {Button} from './button'
 import {TenantError} from '@shd/frappe-client/staff'
 import {date,decimal} from '@shd/frappe-client/format'
 import meta from '@shd/contracts/legacy-ui'
 export {date,decimal}
-export const label=(key:string)=>((workspaceLabels as Record<string,string>)[key])||(meta.fieldLabels as Record<string,string>)[key]||(meta.statusLabels as Record<string,string>)[key]||(meta.labels as Record<string,string>)[key]||key
+export const label=(key:string)=>((workspaceLabels as Record<string,string>)[key])||(meta.fieldLabels as Record<string,string>)[key]||(meta.statusLabels as Record<string,string>)[key]||(meta.labels as Record<string,string>)[key]||key.replaceAll('_',' ')
 export function Title({title,description,action}:{title:string;description?:string;action?:ReactNode}){return <div className="erp-title-row"><div><h1>{title}</h1>{description&&<p>{description}</p>}</div>{action}</div>}
 export function Panel({title,children,action}:{title:string;children:ReactNode;action?:ReactNode}){return <Card><CardBody className="p-5 sm:p-6"><div className="flex justify-between items-center gap-3 mb-5"><h2 className="font-semibold text-slate-200">{title}</h2>{action}</div>{children}</CardBody></Card>}
-export function Status({value}:{value:string}){return <Badge dot variant={['Completed','Customer accepted','Accepted','Closed','Approved','Active','Fulfilled','Published'].includes(value)?'success':['Cancelled','Revoked','Rejected'].includes(value)?'danger':['Waiting','Awaiting approval','Draft','Planned'].includes(value)?'warning':'neutral'}>{label(value)}</Badge>}
+export function Status({value,doctype}:{value:string;doctype?:string}){return <Badge dot variant={['Completed','Customer accepted','Accepted','Closed','Approved','Active','Fulfilled','Published'].includes(value)?'success':['Cancelled','Revoked','Rejected'].includes(value)?'danger':['Waiting','Awaiting approval','Draft','Planned'].includes(value)?'warning':'neutral'}>{value==='Active'?(doctype==='SHD Request'?'Đang xử lý':'Đang hoạt động'):label(value)}</Badge>}
 export function Loading(){return <div role="status" className="space-y-4 py-8"><p className="flex gap-2 text-sm text-slate-400"><Loader2 size={18} className="animate-spin"/>Đang tải dữ liệu…</p>{[1,2,3].map(x=><div key={x} className="h-16 animate-pulse rounded-xl bg-orbit-surface2"/>)}</div>}
 export function Empty({text='Chưa có hồ sơ trong phạm vi này.'}:{text?:string}){return <div className="py-10 text-center text-sm text-slate-400">{text}</div>}
 export function ErrorBox({error,retry}:{error:unknown;retry?:()=>void}){
@@ -28,9 +28,8 @@ export function Field({name,title,type='text',value,onChange,required=false,disa
   return <label className="erp-field"><span>{title||label(name)}{required?' *':''}</span>{children||(type==='textarea'?<textarea aria-label={title||label(name)} value={value} onChange={e=>onChange(e.target.value)} required={required} disabled={disabled} readOnly={readOnly}/>:<input aria-label={title||label(name)} type={type} value={value} onInput={['date','datetime-local'].includes(type)?e=>onChange(e.currentTarget.value):undefined} onChange={e=>onChange(e.target.value)} required={required} disabled={disabled} readOnly={readOnly}/>)}</label>
 }
 export function Modal({title,children,busy,onClose}:{title:string;children:ReactNode;busy:boolean;onClose:()=>void}){
-  const ref=useRef<HTMLDialogElement>(null),previous=useRef<Element|null>(null)
-  useEffect(()=>{previous.current=document.activeElement;ref.current!.showModal();return()=>{ref.current?.close();(previous.current as HTMLElement)?.focus?.()}},[])
-  return <dialog ref={ref} className="erp-modal" aria-labelledby="erp-modal-title" onCancel={e=>{e.preventDefault();if(!busy)onClose()}}><header><h2 id="erp-modal-title">{title}</h2></header>{children}<Button variant="ghost" className="mt-4" disabled={busy} onClick={onClose}>Quay lại</Button></dialog>
+  const ref=useDialogFocus(),titleId=useId()
+  return <dialog ref={ref} className="erp-modal" aria-labelledby={titleId} aria-busy={busy} onCancel={e=>{e.preventDefault();if(!busy)onClose()}}><header><h2 id={titleId}>{title}</h2></header>{children}<Button type="button" variant="ghost" className="mt-4" disabled={busy} onClick={onClose}>Quay lại</Button></dialog>
 }
 export function NativeLink({doctype,name,children}:{doctype:string;name?:string;children?:ReactNode}){const path='/desk/'+doctype.toLowerCase().replaceAll(' ','-')+(name?'/'+encodeURIComponent(name):'');return <a className="erp-native" href={path} target="_blank" rel="noreferrer">{children||'Mở trong ERPNext Desk'}<ArrowUpRight size={14}/></a>}
 export const recordPath=(dt:string,name?:string)=>'/records/'+encodeURIComponent(dt)+(name?'/'+encodeURIComponent(name):'')

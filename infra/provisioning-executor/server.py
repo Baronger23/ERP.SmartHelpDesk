@@ -189,7 +189,7 @@ class Handler(socketserver.StreamRequestHandler):
                 raise RuntimeError("INVALID_EXECUTOR_REQUEST")
             frappe.init(self.server.marker["control_site"], sites_path=str(self.server.root / "control/sites"))
             frappe.connect()
-            frappe.set_user("worker@p2.example.invalid")
+            frappe.set_user(frappe.conf.get("shd_platform_worker_user") or "worker@p2.example.invalid")
             result = step(self.server.root, self.server.marker, payload)
             response = {"nonce": nonce, "ok": True, "result": result}
         except Exception as exc:

@@ -17,3 +17,24 @@ Fresh tests establish transactions/receipt replay/selected races/native permissi
 Public Production Deployment was removed from the mandatory roadmap by D20; P7 is the final phase. Public cloud/Kubernetes, production promotion/image signing/CI-CD, HA, advanced telemetry/alerting, per-tenant compute scheduling, encrypted off-site backups/PITR and advanced disaster recovery are **Future Work**, not local-MVP blockers. Existing Docker, infrastructure and backup mechanisms remain. PUBLIC_PRODUCTION_READY and CLOUD_DEPLOYED are out of scope/unverified, not claimed YES.
 
 Rollback within current scope: return to the compatible recorded release/flags for affected frontend/provider policy, leave AI off when unsure, fence the named tenant if needed, and preserve DB/files/receipts/usage/audit. Do not revert native ledgers, drop additive schema or replay ambiguous writes to restore a visual state. Detailed rollback procedures remain in the relevant P1–P6 packs and [local operations](local-operation-and-demo.md).
+
+
+## Current supplement — FP02–FP06
+
+The P7 findings remain historical. Current existing-Edge browser execution and
+fixes are recorded in the [UI register](../final-hardening/fp03-ui-ux-polish.md)
+and [FP05 journey](../final-hardening/fp05-final-browser-journey.md). Selected
+four-app themes/mobile, dialog keyboard, form/empty/offline/denied feedback and
+real repair→native SI/PE settlement have evidence. This is not exhaustive screen/
+role/state coverage, fresh PM/finding/knowledge mutation or full cold-start master
+setup. Raw failures and mistaken oracles are preserved separately from review.
+
+Anonymous registration uses native Frappe verification/password and a private
+synthetic operator mailbox; external SMTP/public delivery remains unverified.
+Native setup links expire after1200seconds in the current runtime; expired links
+require a fresh native reset, not an expiry bypass or database verification edit.
+Visit evidence remains internal/private; Portal does not republish Visit files.
+AIS+BMS showcase is explicitly seeded; the ordinary browser-created tenant has
+zero demo rows. Existing data remains. Comprehensive final acceptance waits for
+the independently managed security review and remaining browser prerequisites.
+FINAL_HARDENING_COMPLETE=NO; no historical result was rewritten.

@@ -20,6 +20,7 @@ before_job = ["smart_helpdesk.tenant_boundary.before_job"]
 from smart_helpdesk.schema import SCHEMAS as _SCHEMAS
 
 doc_events = {
+    "User": {"validate": "smart_helpdesk.customer_access.validate_user"},
     "*": {
         "validate": "smart_helpdesk.security.guard_write",
         "on_trash": "smart_helpdesk.security.guard_delete",

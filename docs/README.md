@@ -30,7 +30,7 @@ phiên làm việc. Không cần đọc mọi file hoặc lịch sử chat trư�
 | Kết quả đã kiểm chứng | [Evidence convention](evidence/README.md), report run có metadata | Giữ từng lần chạy và giới hạn, không ghi đè lịch sử. |
 | Chia kiểm thử browser cho Muse | [Testing rule](governance/testing.md), [phiếu C](delivery/c01-c06/muse.md) | Một gói theo batch, input thật và mẫu kết quả; không phải gửi DOM sau từng click. |
 | UI và design tokens | [DESIGN.md](../DESIGN.md) | Dùng trong Desk hiện có; không tạo một frontend riêng chỉ vì có bộ token. |
-| Chuyển đổi ERP SaaS theo mô hình site/database riêng | [SaaS architecture và delivery](saas/README.md) | Hiện trạng, Control/Data Plane và P0–P5 verified local; P5 Enterprise Onboarding theo approval; P6 implementation/native verified với browser/live gates mở, P7 final evaluation planned. |
+| Chuyển đổi ERP SaaS theo mô hình site/database riêng | [SaaS architecture và delivery](saas/README.md) | Hiện trạng, Control/Data Plane và P0–P5 verified local; P5 Enterprise Onboarding theo approval; P6/P7 local evidence và historical gates; current [Final Hardening](saas/final-hardening/README.md) tách fresh browser/security dependencies. |
 
 Danh sách file được quản lý và vai trò nằm trong [manifest.json](manifest.json).
 `python scripts/docs/check_docs.py` kiểm manifest, liên kết, redirect và cấu trúc.

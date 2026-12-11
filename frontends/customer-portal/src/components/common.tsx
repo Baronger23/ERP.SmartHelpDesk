@@ -1,7 +1,7 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { AlertCircle, ArrowRight, Loader2, RefreshCw, Wrench } from 'lucide-react'
-import { Badge, Button, buttonVariants, Card, CardBody } from '@shd/ui'
+import { Badge, Button, buttonVariants, Card, CardBody, useDialogFocus } from '@shd/ui'
 import { TenantError } from '@shd/frappe-client/tenant'
 import type { Page, RequestRow } from '@shd/contracts'
 export const labels:Record<string,string>={Received:'Đã tiếp nhận',Ready:'Đã phân loại',Active:'Đang xử lý',Restored:'Đã khôi phục',Accepted:'Đã nghiệm thu',Closed:'Đã đóng',Cancelled:'Đã hủy',Duplicate:'Trùng yêu cầu',Planned:'Đã lập kế hoạch',Assigned:'Đã phân công','In progress':'Đang thực hiện','Technically complete':'Hoàn tất kỹ thuật','Customer accepted':'Khách đã nghiệm thu','Awaiting approval':'Chờ duyệt',Approved:'Đã duyệt',Rejected:'Đã từ chối',Superseded:'Đã thay thế'}
@@ -20,7 +20,6 @@ export function Pagination({page,onPage}:{page?:Page;onPage:(n:number)=>void}){r
 export function RequestCards({items}:{items:RequestRow[]}){return !items.length?<Empty text="Chưa có yêu cầu trong phạm vi này."/>:<div className="divide-y divide-orbit-border">{items.map(row=><Link key={row.name} to={'/requests/'+encodeURIComponent(row.name)} className="request-row group"><div className="min-w-0"><p className="text-xs text-slate-500 mb-1 font-mono">{row.name}</p><h2 className="font-medium text-slate-200 break-words group-hover:text-orbit-primary-light">{row.subject}</h2><p className="text-xs text-slate-400 mt-2">{date(row.received_at)}</p></div><div className="flex items-center gap-3 shrink-0"><Status value={row.status}/><ArrowRight size={16} className="text-slate-500 hidden sm:block"/></div></Link>)}</div>}
 export function Panel({title,children}:{title:string;children:ReactNode}){return <Card><CardBody className="p-5 sm:p-6"><h2 className="text-base font-semibold text-slate-200 mb-5">{title}</h2>{children}</CardBody></Card>}
 export function Confirm({title,children,onClose,busy}:{title:string;children:ReactNode;onClose:()=>void;busy:boolean}){
-  const ref=useRef<HTMLDialogElement>(null)
-  useEffect(()=>{const dialog=ref.current!;dialog.showModal();return()=>{dialog.close()}},[])
-  return <dialog ref={ref} aria-labelledby="confirm-title" className="portal-dialog" onCancel={event=>{event.preventDefault();if(!busy)onClose()}}><h2 id="confirm-title" className="text-lg font-semibold mb-3 text-slate-100">{title}</h2>{children}<Button variant="ghost" className="mt-4" disabled={busy} onClick={onClose}>Quay lại</Button></dialog>
+  const ref=useDialogFocus(),titleId=useId()
+  return <dialog ref={ref} aria-labelledby={titleId} aria-busy={busy} className="portal-dialog" onCancel={event=>{event.preventDefault();if(!busy)onClose()}}><h2 id={titleId} className="text-lg font-semibold mb-3 text-slate-100">{title}</h2>{children}<Button type="button" variant="ghost" className="mt-4" disabled={busy} onClick={onClose}>Quay lại</Button></dialog>
 }

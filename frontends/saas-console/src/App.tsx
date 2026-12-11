@@ -7,10 +7,20 @@ import { useTheme } from '@shd/ui/theme'
 import { SidebarContext, useSidebar, useSidebarState } from '@shd/ui/sidebar'
 import { ApiError, rpc, setCsrf, signIn, signOut } from '@shd/frappe-client'
 import type { Action, AuditList, Bootstrap, MutationResult, Operation, Tenant, TenantList } from '@shd/platform-contracts'
+import {Applicant, CompleteRegistration} from './Applicant'
 
 const StateChart = lazy(() => import('./StateChart'))
 
 const labels: Record<string, string> = {Requested: 'Chưa khởi tạo', Verified: 'Đã xác nhận', Provisioning: 'Đang khởi tạo', Ready: 'Chờ kích hoạt', Active: 'Đang hoạt động', Failed: 'Cần xử lý', Suspended: 'Tạm ngưng', Decommissioning: 'Đang lưu trữ', Archived: 'Đã lưu trữ', Pending: 'Chờ xử lý', Queued: 'Đang chờ', Running: 'Đang thực hiện', Succeeded: 'Hoàn tất', ManualReview: 'Cần kiểm tra thủ công', Expired: 'Hết hạn', Revoked: 'Đã thu hồi', Rejected: 'Đã từ chối'}
+function auditLabel(action:string){
+  const steps:Record<string,string>={allocate:'Chuẩn bị không gian',install:'Cài đặt ứng dụng',bootstrap:'Cấu hình doanh nghiệp',verify:'Kiểm tra điều kiện',publish:'Công bố truy cập',enable:'Kích hoạt truy cập',disable:'Tạm ngưng truy cập',unpublish:'Ngừng công bố truy cập'}
+  const operations:Record<string,string>={provision:'khởi tạo doanh nghiệp',activate:'kích hoạt truy cập',suspend:'tạm ngưng',resume:'khôi phục truy cập',decommission:'lưu trữ doanh nghiệp'}
+  if(action==='claim')return 'Tiếp nhận xử lý'
+  const [phase,...parts]=action.split('_'),name=parts.join('_')
+  if(phase==='step'&&steps[name])return steps[name]
+  if(['queue','complete','fail','retry'].includes(phase)&&operations[name])return ({queue:'Xếp hàng',complete:'Hoàn tất',fail:'Xử lý chưa thành công',retry:'Thử lại'} as Record<string,string>)[phase]+' '+operations[name]
+  return 'Cập nhật quản trị'
+}
 const actionLabels: Record<Action, string> = {confirm: 'Chấp thuận & khởi tạo', reject: 'Từ chối yêu cầu', activate: 'Xác nhận kích hoạt', suspend: 'Tạm ngưng', resume: 'Tiếp tục cung cấp', retry: 'Thử lại khởi tạo', renew: 'Gia hạn quyền sử dụng', decommission: 'Lưu trữ doanh nghiệp', inspect: 'Kiểm tra dữ liệu hiện có', adopt: 'Tiếp nhận dữ liệu đã kiểm tra'}
 const errorLabels: Record<string, string> = {AUTH_FAILED: 'Email hoặc mật khẩu chưa đúng.', AUTH_REQUIRED: 'Phiên đã hết hạn. Vui lòng đăng nhập lại.', FORBIDDEN: 'Bạn không có quyền thực hiện thao tác này.', NOT_FOUND: 'Không tìm thấy doanh nghiệp trong phạm vi của bạn.', SLUG_UNAVAILABLE: 'Mã doanh nghiệp đã được sử dụng.', VERSION_CONFLICT: 'Trạng thái đã thay đổi. Hãy tải lại trước khi thực hiện.', IDEMPOTENCY_CONFLICT: 'Lượt yêu cầu này có nội dung khác. Hãy kiểm tra trạng thái trước khi tạo lượt mới.', OPERATION_IN_PROGRESS: 'Một thao tác đang được xử lý. Vui lòng chờ kết quả.', INVALID_SLUG: 'Mã cần 3–40 ký tự thường, số hoặc dấu gạch ngang, bắt đầu bằng chữ.', POOL_CAPACITY_REACHED: 'Hệ thống chưa đủ tài nguyên để nhận thêm yêu cầu.', INVALID_COMPANY:'Tên doanh nghiệp cần ít nhất hai ký tự có nội dung.', CONTACT_NAME_REQUIRED:'Vui lòng nhập tên người liên hệ có ít nhất hai ký tự.', INVALID_CONTACT:'Thông tin liên hệ vượt giới hạn hoặc chưa hợp lệ.', INVALID_ADMIN_EMAIL:'Email quản trị phải trùng với tài khoản nền tảng đã đăng nhập.', REASON_REQUIRED:'Vui lòng ghi lý do từ 5 đến 500 ký tự.'}
 function message(error: unknown) { return error instanceof ApiError ? errorLabels[error.code] || `Chưa thực hiện được yêu cầu (${error.code}).` : 'Chưa xác nhận được kết quả. Hãy kiểm tra kết nối và thử lại cùng lượt yêu cầu.' }
@@ -34,9 +44,12 @@ export default function App() {
   if (error && !boot) return <main className="platform-page"><ErrorBox text={error}/><Button className="mt-4" onClick={() => void reload().catch(() => {})}>Thử kết nối lại</Button></main>
   if (!boot) return <Loading/>
   const authorized = Boolean(boot.user && (boot.is_admin || boot.can_register))
+  const pending = boot.user && boot.applicant_pending
   return <Auth.Provider value={{boot, reload}}><Routes key={(boot.user || 'guest') + ':' + boot.is_admin + ':' + boot.can_register}>
-    <Route path="/sign-in" element={authorized ? <Navigate to="/tenants" replace/> : boot.user ? <AccessDenied/> : <Login/>}/>
-    <Route element={authorized ? <Layout/> : boot.user ? <AccessDenied/> : <Navigate to="/sign-in" replace/>}>
+    <Route path="/sign-up" element={authorized ? <Navigate to="/tenants" replace/> : boot.user ? <Navigate to="/complete-registration" replace/> : <Applicant csrf={boot.csrf_token} available={boot.signup_available}/>}/>
+    <Route path="/complete-registration" element={authorized ? <Navigate to="/register" replace/> : boot.user ? <CompleteRegistration csrf={boot.csrf_token} reload={reload}/> : <Navigate to="/sign-in" replace/>}/>
+    <Route path="/sign-in" element={authorized ? <Navigate to="/tenants" replace/> : pending ? <Navigate to="/complete-registration" replace/> : boot.user ? <AccessDenied/> : <Login/>}/>
+    <Route element={authorized ? <Layout/> : pending ? <Navigate to="/complete-registration" replace/> : boot.user ? <AccessDenied/> : <Navigate to="/sign-in" replace/>}>
       <Route index element={<Navigate to="/tenants" replace/>}/>
       <Route path="/tenants" element={<Tenants/>}/>
       <Route path="/register" element={boot.can_register ? <Register/> : <ErrorBox text="Tài khoản chưa được cấp quyền đăng ký doanh nghiệp."/>}/>
@@ -55,7 +68,7 @@ function AccessDenied() {
 }
 
 function Login() {
-  const {reload} = useContext(Auth)
+  const {boot,reload} = useContext(Auth)
   const [busy, setBusy] = useState(false), [error, setError] = useState('')
   return <div className="min-h-screen bg-orbit-bg flex">
     <aside className="hidden lg:flex w-1/2 flex-col justify-between p-12 border-r border-orbit-border relative"><Brand/>
@@ -69,7 +82,7 @@ function Login() {
         <Input id="login-email" label="Email" name="email" type="email" autoComplete="username" required/>
         <Input id="login-password" label="Mật khẩu" name="password" type="password" autoComplete="current-password" required/>
         {error && <ErrorBox text={error}/>}<Button className="w-full" size="lg" loading={busy} type="submit" icon={<ArrowRight size={16}/>} iconPosition="right">Đăng nhập</Button>
-      </form><p className="text-xs text-slate-400 mt-7 leading-relaxed">Cần tài khoản hoặc đặt lại mật khẩu? Liên hệ quản trị nền tảng để được hỗ trợ.</p>
+      </form><div className="text-sm mt-7 space-y-3">{boot.signup_available&&<p><Link className="text-orbit-primary-light" to="/sign-up">Chưa có tài khoản? Đăng ký doanh nghiệp</Link></p>}<p><a className="text-slate-400" href="/login#forgot">Quên mật khẩu?</a></p></div>
     </motion.div></main>
   </div>
 }
@@ -96,7 +109,7 @@ function ConsoleLayout() {
       <nav aria-label="Doanh nghiệp" className="flex-1 p-3 space-y-2"><p className="text-xs text-slate-500 px-3 py-3">{!compact && (boot.is_admin ? 'QUẢN TRỊ NỀN TẢNG' : 'KHÔNG GIAN DOANH NGHIỆP')}</p>
         <Link title="Doanh nghiệp" aria-label="Doanh nghiệp" to="/tenants" onClick={closeMobile} className={`flex gap-3 items-center rounded-lg px-3 py-3 text-sm ${location.pathname.startsWith('/tenants') ? 'bg-orbit-primary/15 text-slate-100' : 'text-slate-400'}`}><Building2 size={18}/>{!compact && 'Doanh nghiệp'}</Link>
         {boot.can_register && <Link title="Đăng ký doanh nghiệp" aria-label="Đăng ký doanh nghiệp" to="/register" onClick={closeMobile} className={`flex gap-3 items-center rounded-lg px-3 py-3 text-sm ${location.pathname === '/register' ? 'bg-orbit-primary/15 text-slate-100' : 'text-slate-400'}`}><Plus size={18}/>{!compact && 'Đăng ký doanh nghiệp'}</Link>}
-      </nav><div className="p-4 border-t border-orbit-border"><p className="text-sm text-slate-300 truncate" title={boot.user || ''}>{compact ? boot.user?.slice(0,2).toUpperCase() : boot.user}</p>{!compact && <p className="text-xs text-slate-500 mt-1">{boot.is_admin ? 'Platform Admin' : 'Tenant Owner'}</p>}</div>
+      </nav><div className="p-4 border-t border-orbit-border"><p className="text-sm text-slate-300 truncate" title={boot.user || ''}>{compact ? (boot.full_name||boot.user)?.slice(0,2).toUpperCase() : (boot.full_name||boot.user)}</p>{!compact && <p className="text-xs text-slate-500 mt-1">{boot.is_admin ? 'Platform Admin' : 'Tenant Owner'}</p>}</div>
     </motion.aside>
     <motion.div animate={{marginLeft: isMobile ? 0 : compact ? 72 : 256}} className="relative flex flex-col flex-1 min-w-0 h-screen" inert={isMobile && mobileOpen}>
       <header className="h-16 border-b border-orbit-border bg-orbit-surface/80 backdrop-blur-xl flex items-center px-4 sm:px-6 gap-3 shrink-0"><button id="nav-toggle" aria-label="Ẩn hoặc mở điều hướng" aria-expanded={isMobile ? mobileOpen : !collapsed} onClick={toggle} className="p-2 rounded-lg text-slate-400 hover:bg-white/5"><Menu size={19}/></button><span className="text-sm text-slate-400">Nền tảng</span><span className="text-slate-600">/</span><span className="text-sm text-slate-200 truncate">{location.pathname === '/register' ? 'Đăng ký' : 'Doanh nghiệp'}</span>
@@ -153,7 +166,7 @@ function Register() {
       <Input id="admin-email" label="Email quản trị doanh nghiệp" type="email" value={boot.user||''} readOnly hint="Dùng email của tài khoản nền tảng đã đăng nhập."/>
       <Input id="contact-name" label="Người liên hệ" name="contact_name" required minLength={2} maxLength={100} disabled={busy||Boolean(intent)}/>
       <Input id="contact-phone" label="Số điện thoại liên hệ (nếu có)" name="contact_phone" type="tel" maxLength={40} disabled={busy||Boolean(intent)}/>
-      <Input id="company-slug" label="Mã doanh nghiệp / subdomain mong muốn" name="slug" required pattern="[a-z][a-z0-9-]{2,39}" maxLength={40} hint="Ví dụ: bao-tri-minh-an. Mã được giữ riêng cho doanh nghiệp." disabled={busy||Boolean(intent)}/>
+      <Input id="company-slug" label="Mã doanh nghiệp / subdomain mong muốn" name="slug" required pattern="[a-z](?:[a-z0-9]|-){2,39}" maxLength={40} hint="Ví dụ: bao-tri-minh-an. Mã được giữ riêng cho doanh nghiệp." disabled={busy||Boolean(intent)}/>
       <div><label className="platform-label" htmlFor="requirements">Nhu cầu sử dụng (nếu có)</label><textarea id="requirements" className="platform-textarea" name="requirements" maxLength={2000} rows={4} disabled={busy||Boolean(intent)}/></div>
       <div className="rounded-lg border border-orbit-border bg-orbit-surface2 p-4"><p className="text-sm font-medium text-slate-200">Smart HelpDesk · M01–M10</p><p className="text-sm text-slate-400 mt-2">Đầy đủ nghiệp vụ, Customer Portal, Operations và Technician Portal. AI hoạt động theo điều kiện vận hành thực tế. Quyền từng người dùng do doanh nghiệp quản lý.</p></div>
       {error&&<ErrorBox text={error}/>}<div className="flex justify-end gap-3 items-center"><Link to="/tenants" className="text-sm text-slate-400">Quay lại</Link><Button type="submit" loading={busy} icon={<ArrowRight size={15}/>} iconPosition="right">{intent&&error?'Gửi lại cùng yêu cầu':'Gửi đăng ký'}</Button></div>
@@ -183,7 +196,7 @@ function Detail() {
       {tenant.site_url&&<div className="mt-5 text-sm text-slate-400"><p>Thiết lập tài khoản bằng email quản trị đã đăng ký theo hướng dẫn nhận qua kênh liên hệ. Liên hệ quản trị nền tảng nếu cần hỗ trợ.</p><div className="flex flex-wrap gap-4 mt-3">{[['ERPNext Desk','/desk/'],['Operations','/ops/'],['Technician Portal','/tech/'],['Customer Portal','/portal/']].map(([label,path])=><a key={path} className="text-orbit-primary-light" href={tenant.site_url+path} target="_blank" rel="noopener noreferrer">{label}</a>)}</div><p className="text-xs mt-2">Mỗi giao diện kiểm tra quyền của tài khoản trong doanh nghiệp.</p></div>}
     </CardBody></Card>
     <Card><CardBody className="p-6"><div className="flex justify-between items-center mb-4"><h2 className="font-semibold text-slate-200">Lịch sử quản trị</h2><Button type="button" size="sm" variant="ghost" onClick={()=>void loadHistory()}>Tải lại lịch sử</Button></div>
-      {!history?<p className="text-sm text-slate-400">Đang tải lịch sử…</p>:<><ol className="space-y-4">{history.items.map(row=><li key={row.name} className="text-sm border-b border-orbit-border pb-3"><p className="text-slate-200">{row.action} · {labels[row.outcome]||row.outcome}</p><p className="text-xs text-slate-500 mt-1">{time(row.recorded_at)} · {row.principal}</p>{row.reason&&<p className="text-slate-400 mt-2 whitespace-pre-wrap">{row.reason}</p>}</li>)}</ol>{history.next_cursor&&<Button type="button" className="mt-4" variant="outline" onClick={()=>void loadHistory(history.next_cursor!)}>Xem thêm lịch sử</Button>}</>}
+      {!history?<p className="text-sm text-slate-400">Đang tải lịch sử…</p>:<><ol className="space-y-4">{history.items.map(row=><li key={row.name} className="text-sm border-b border-orbit-border pb-3"><p className="text-slate-200">{{request_tenant:'Gửi hồ sơ doanh nghiệp',confirm:'Chấp thuận hồ sơ',reject:'Từ chối hồ sơ',provision:'Khởi tạo doanh nghiệp',activate:'Kích hoạt truy cập',suspend:'Tạm ngưng truy cập',resume:'Khôi phục truy cập'}[row.action]||actionLabels[row.action as Action]||auditLabel(row.action)} · {labels[row.outcome]||row.outcome}</p><p className="text-xs text-slate-500 mt-1">{time(row.recorded_at)} · {row.principal}</p>{row.reason&&<p className="text-slate-400 mt-2 whitespace-pre-wrap">{row.reason}</p>}</li>)}</ol>{history.next_cursor&&<Button type="button" className="mt-4" variant="outline" onClick={()=>void loadHistory(history.next_cursor!)}>Xem thêm lịch sử</Button>}</>}
     </CardBody></Card>
     </div><Card className="self-start"><CardBody className="p-6"><div className="flex gap-2 mb-4"><ShieldCheck size={18} className="text-orbit-primary-light"/><h2 className="font-semibold text-slate-200">{boot.is_admin?'Xét duyệt và quản trị':'Theo dõi yêu cầu'}</h2></div>
       <p className="text-sm text-slate-400">{boot.is_admin?'Xác nhận đúng doanh nghiệp và lý do. Mọi thao tác được lưu lịch sử.':'Sau khi được chấp thuận, hệ thống tự khởi tạo và kích hoạt khi kiểm tra thành công.'}</p>

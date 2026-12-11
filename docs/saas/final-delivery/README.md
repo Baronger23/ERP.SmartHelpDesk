@@ -19,3 +19,19 @@ Kết quả chính: native23/23groups, boundary27checks, AI retrieval/ACL22 và 
 | [Evidence/reproduction](../p7-experimental-evaluation/environment-and-reproducibility.md) | Filtered raw package, hashes, source/dataset/workload versions and safe reproduction |
 
 Reviewer artifact: sibling `ERP.SmartHelpDesk-artifacts/p7-review-package.zip`, with external SHA256 sidecar and internal file index. It is prepared for independent review, not an assertion that a reviewer approved it. Credentials/private debug logs/site configs/DB dumps are excluded. Original user work and existing sites/databases/infrastructure/history remain; no commit/push/merge/reset.
+
+
+## Current Final Hardening supplement
+
+[FP02–FP06 tracker](../final-hardening/README.md) là current supplement sau P7:
+native applicant registration/verification, Orbit UI changes, AIS+BMS showcase,
+updated access/role/local/demo guides và evidence riêng. Các số P7 ở trên giữ
+nguyên lịch sử, không đại diện cho final working tree mới.
+
+FP02 actual browser registration/native recovery→manual approval→Active đã chạy.
+FP03 selected four-app mobile/themes/keyboard/error checks và before/after có
+evidence. FP05 AIS repair→native SI/PE658.500VND/outstanding0, separate purchasing,
+onboarding và KPI được đối chiếu. Raw FAIL/oracle review giữ riêng; FP03/FP05 ghi
+phần chưa phủ. Security review do Daybreak quản lý riêng; comprehensive acceptance
+vẫn NOT RUN và **FINAL_HARDENING_COMPLETE=NO**. Không cloud,
+paid model, commercial plans/gateway hoặc production signoff.

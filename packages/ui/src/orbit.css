@@ -177,3 +177,18 @@ html:not(.dark) .border-orbit-border { border-color: var(--border); }
 /* Nav active indicator in light mode — make it readable */
 html:not(.dark) .bg-orbit-primary\/15 { background-color: rgba(124, 58, 237, 0.12) !important; }
 html:not(.dark) .bg-orbit-primary\/10 { background-color: rgba(124, 58, 237, 0.10) !important; }
+
+/* Orbit light semantic foregrounds, shared by all four application shells. */
+html:not(.dark) {
+  --color-orbit-primary-light: #6d28d9;
+  --color-orbit-success: #047857;
+  --color-orbit-warning: #92400e;
+  --color-orbit-danger: #b91c1c;
+}
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-orbit-primary-light);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

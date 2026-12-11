@@ -18,7 +18,7 @@ while True:
     try:
         frappe.init(marker["control_site"], sites_path=".")
         frappe.connect()
-        frappe.set_user("worker@p2.example.invalid")
+        frappe.set_user(frappe.conf.get("shd_platform_worker_user") or "worker@p2.example.invalid")
         from shd_platform.jobs import run_one
         worked = run_one()
     except Exception:

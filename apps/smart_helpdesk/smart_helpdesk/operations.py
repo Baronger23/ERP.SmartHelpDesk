@@ -54,6 +54,8 @@ def register(record_type, values):
     if record_type in ("SHD Agreement", "SHD Contact Authority") and get_datetime(values["valid_until"]) <= get_datetime(values["valid_from"]):
         frappe.throw("Invalid effective dates")
     if record_type == "SHD Access Grant":
+        from smart_helpdesk.customer_access import validate_grant
+        validate_grant(frappe._dict(values, status="Active"))
         values.setdefault("resource_type", "Service")
         if {x.strip() for x in values["actions"].split(",")} - {"read", "operate"}:
             frappe.throw("Only read and operate grants are supported")

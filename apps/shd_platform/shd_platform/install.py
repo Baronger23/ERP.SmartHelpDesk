@@ -11,6 +11,8 @@ def before_install():
 
 def sync():
     before_install()
+    from shd_platform.applicants import sync as sync_applicants
+    sync_applicants()
     for name, fields in UNIQUE.items():
         frappe.db.add_unique(name, fields)
     frappe.db.add_index("Platform Provisioning Job", ["status", "next_retry_at", "lease_until"])

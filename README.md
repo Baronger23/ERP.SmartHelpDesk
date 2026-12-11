@@ -4,7 +4,7 @@
 [Rule cho agent](AGENTS.md) · [Trạng thái triển khai](docs/delivery/README.md).
 README này giữ hướng dẫn dựng/chạy nền; quyết định và task hiện hành đi từ docs home.
 
-Baseline SaaS local P0–P5: [Operations/Technician và evidence](docs/saas/p4-operations-technician/README.md), [khởi động/URLs](docs/saas/p4-operations-technician/operations.md). P4_COMPLETE=YES trong profile synthetic; P5_COMPLETE=YES trong scope local synthetic: Enterprise Onboarding đã kiểm theo yêu cầu mới tại [pack P5](docs/saas/p5-enterprise-onboarding/README.md). Chưa triển khai P6/P7. M07 ERP native giữ nguyên.
+Baseline SaaS local P0–P5: [Operations/Technician và evidence](docs/saas/p4-operations-technician/README.md), [khởi động/URLs](docs/saas/p4-operations-technician/operations.md). P4_COMPLETE=YES trong profile synthetic; P5_COMPLETE=YES trong scope local synthetic: Enterprise Onboarding đã kiểm theo yêu cầu mới tại [pack P5](docs/saas/p5-enterprise-onboarding/README.md). P6/P7 đã có implementation và local evidence; đọc [final delivery](docs/saas/final-delivery/README.md) và [Final Hardening](docs/saas/final-hardening/README.md) để phân biệt historical/current gates. M07 ERP native giữ nguyên.
 
 Hệ thống dịch vụ bảo trì công nghiệp B2B trên ERPNext/Frappe. Custom app `apps/smart_helpdesk` hiện thực lõi nghiệp vụ theo bộ thiết kế v3, [API đọc ngữ cảnh ERP](docs/implementation/ai1_erp_context.md) và trợ lý KTV gọi model có dẫn nguồn. AI v3 hiện có tám workflow US-41–48, Hybrid RAG với Titan embedding, checkpoint/resume và tạo nháp sau phê duyệt; xem [cách chạy và demo UI](docs/implementation/huong_dan_chay_va_demo_ai_v3.md) cùng [bằng chứng và giới hạn](docs/implementation/ai_v3_progress.md).
 

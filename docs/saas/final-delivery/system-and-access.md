@@ -68,3 +68,24 @@ Applicant signs into CP → submits application → Requested with no Data Site 
 [Agent runtime](../../../apps/smart_helpdesk/smart_helpdesk/agent_runtime.py) stores runs/steps/checkpoints in the tenant DB, queues after commit, restores actor/site context and uses leases/checkpoints for recovery. [Proposals](../../../apps/smart_helpdesk/smart_helpdesk/agent_proposals.py) bind human decisions to current inputs and execute through existing commands. [Governance](../../../apps/smart_helpdesk/smart_helpdesk/ai_governance.py) checks tenant opt-in, allowed provider/model, request/concurrency/budget, usage reservation/settlement and circuit state before dispatch and after relevant changes.
 
 [RAG](../../../apps/smart_helpdesk/smart_helpdesk/rag.py) keeps generation/chunks/embedding metadata inside each site's database, filters publication/validity/revision/model/company/customer/site before use, and preserves citations/provenance. A separate external vector service is not part of this verified local path. P7 reuses frozen P6 duplicate-ID fixtures to test retrieval and HTTP-stub orchestration. Recall/MRR and literal citation validity are measured; actual model semantic quality, real tokens and cost remain **NOT RUN**. Newly provisioned business tenants default to AI off.
+
+
+## Current local access guide — FP02–FP06
+
+Use the [maintained local setup and role guide](local-operation-and-demo.md) for
+Console/AIS/BMS URLs, private credentials, native mailbox handling, startup and
+12–15/5-minute demo scripts. All example companies/accounts are fictional.
+Console now permits opted-in self-registration through native email verification;
+company approval remains manual. Owner and tenant ERP sessions/passwords are
+separate. A received request is not an Active ERP tenant.
+
+Role entry: Applicant/Platform Admin→Console; Customer→Portal;
+Dispatcher/Warehouse/Purchasing/Accountant/Manager/Reviewer→Ops and role-appropriate
+native Desk; Technician→Tech. Tenant Admin configures native roles and explicit
+scopes. Portal scope must identify the correct Customer/Site; Contact Authority
+for approve/accept remains independent. [FP01](../final-hardening/fp01-customer-access-grant.md)
+holds the current security contract and its own evidence, not a general scan PASS.
+
+Current feature/test limitations and source revisions are in [Final Hardening](../final-hardening/README.md).
+Historical P7 accounts/results above remain historical; never copy credentials,
+private bearer setup URLs or DB config into the report.

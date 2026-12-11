@@ -1,0 +1,303 @@
+{
+  "run_id": "2026-12-11-fp03-fp05-browser-001",
+  "started_at": "2026-12-11T08:43:52.276504+00:00",
+  "finished_at": "2026-12-11T09:54:37.267943+00:00",
+  "task_ids": [
+    "FP02",
+    "FP03",
+    "FP05",
+    "FP06"
+  ],
+  "code_ref": {
+    "sha": "bdff6af56f3528e852bb32e8197f51abc4d5fcdb",
+    "branch": "codex/final-hardening",
+    "dirty": true,
+    "artifact": "Per-run source-manifest-start/end.json in verified archive"
+  },
+  "layer": "browser/native/http/offline",
+  "overall_status": "BLOCKED",
+  "environment": {
+    "browser": "Existing visible Microsoft Edge via chrome-devtools; one background task tab61",
+    "runtime": "owned local demo, synthetic CP/AIS/BMS/new tenant",
+    "versions": {
+      "frappe": "16.33.1",
+      "erpnext": "16.34.2",
+      "python": "3.14.10",
+      "mariadb": "10.11.14"
+    }
+  },
+  "commands": [
+    {
+      "command": "Codex direct MCP browser execution",
+      "exit_code": null,
+      "log": "Per-run steps.json + raw results (FAIL rows retained)"
+    },
+    {
+      "command": "Read-only native reconciliation",
+      "exit_code": 0,
+      "log": "2026-12-11-browser-native-001/result.json"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "log": "browser-ui-npm-test.log"
+    },
+    {
+      "command": "npm run typecheck; npm run build; final shared Ops/Tech rebuild with tsc",
+      "exit_code": 0,
+      "log": "browser-ui-build.log; browser-timeline-build.log"
+    },
+    {
+      "command": "final_hardening_smoke.py --runtime <owned-demo> --evidence <external-run>",
+      "exit_code": 0,
+      "log": "2026-12-11-candidate-smoke-003/result.json"
+    }
+  ],
+  "results": [
+    {
+      "test_id": "FP02-browser-functional",
+      "status": "PASS",
+      "actual": "Registration native recovery after root-RPC fix; manual approval→provision→Owner Active; independent native ERP setup after expiry/refreshed link. Not pristine all-first-attempt success."
+    },
+    {
+      "test_id": "FP03-selected-UX",
+      "status": "PASS",
+      "actual": "Selected four-app360px light/dark; desktop journey; focus/Tab/ShiftTab/Escape/restore; slug; empty/offline/error/retry; labels/status/audit/timeline. Grid/uploader copy source/build checked."
+    },
+    {
+      "test_id": "FP05-core-repair",
+      "status": "PASS",
+      "actual": "AIS new Request→triage→estimate approval→reserve→assign→visit/consume/time/evidence/restore→accept/close→native SI/PE658500VND, outstanding0"
+    },
+    {
+      "test_id": "FP05-independent-purchase",
+      "status": "PASS",
+      "actual": "Separate existing shortage case top-up MR/PO/PR00002, independent maker/checker, accepted1/rejected0"
+    },
+    {
+      "test_id": "FP05-native-reconciliation",
+      "status": "PASS",
+      "actual": "11/11 native assertions stock/GL/SI/PE/PR/private Visit file/new tenant zero demo"
+    },
+    {
+      "test_id": "FP05-PM-finding-knowledge-mutation",
+      "status": "NOT RUN",
+      "actual": "Current browser only viewed existing PM/knowledge; no replay of seeded completed workflows"
+    },
+    {
+      "test_id": "FP05-comprehensive-final-acceptance",
+      "status": "NOT RUN",
+      "actual": "Waits separate security review and remaining full acceptance coverage; deep review not performed by this run"
+    },
+    {
+      "test_id": "Security-review-dependency",
+      "status": "BLOCKED",
+      "actual": "Separately managed Daybreak; no security PASS inferred"
+    }
+  ],
+  "document_ids": {
+    "tenant_id": "07b00ce4-ad1d-4528-8dc5-114fcd7bf61a",
+    "request": "kdhpvruk7g",
+    "work_order": "n04u9cme0n",
+    "estimate": "nh67ddhl05",
+    "reservation": "pa4ivhu3df",
+    "visit": "v1fk9khntu",
+    "material_use": "vb99g3qu2g",
+    "time_log": "00e7ffigl6",
+    "sales_invoice": "ACC-SINV-2026-00002",
+    "payment_entry": "ACC-PAY-2026-00002",
+    "supplement_supply": "rr1grhviqk",
+    "supplement_po": "PUR-ORD-2026-00002",
+    "supplement_pr": "MAT-PRE-2026-00002"
+  },
+  "runs": [
+    {
+      "run_id": "2026-12-11-browser-exploration-001",
+      "overall_status": "FAIL",
+      "raw_counts": {
+        "PASS": 2,
+        "FAIL": 8,
+        "BLOCKED": 0,
+        "NOT RUN": 0
+      },
+      "steps": 10,
+      "screenshots": 7,
+      "missing_screenshots": [
+        "UI01-console-login",
+        "UI01R-console-login",
+        "J01-signup-form"
+      ],
+      "supplemental_captured_steps": 0,
+      "result_sha256": "b431e3855c836c22b303b6a8adbad34717178f66fb52a97636576f0cdec04d96",
+      "fingerprints": {
+        "source-manifest-start.json": "9581de2c033e6db6597adf55c109f5dcdc24484750c6cecf8decaa0a5792a517",
+        "source-manifest-end.json": "09703cd5ec45a4db1fe66650b66dd785c8f87d19ecd96c101d06d75d124f92f4"
+      },
+      "source_bundle_stable": {
+        "source_sha256": true,
+        "bundle_sha256": true
+      },
+      "adjudication": null
+    },
+    {
+      "run_id": "2026-12-11-browser-regression-001",
+      "overall_status": "FAIL",
+      "raw_counts": {
+        "PASS": 96,
+        "FAIL": 15,
+        "BLOCKED": 0,
+        "NOT RUN": 0
+      },
+      "steps": 111,
+      "screenshots": 111,
+      "missing_screenshots": [],
+      "supplemental_captured_steps": 0,
+      "result_sha256": "803393dccd820a74cd6712edf7f22f564f03b06a17a927315ba013a46ee8891b",
+      "fingerprints": {
+        "source-manifest-start.json": "04c251e9a9b2018674eb989eb99764842da7173f491c248c6198ca63b59ba759",
+        "source-manifest-end.json": "75b3732f39635f77aae17b135fe065222e6898ece9c8172b28069c50bb7cadcd"
+      },
+      "source_bundle_stable": {
+        "source_sha256": true,
+        "bundle_sha256": true
+      },
+      "adjudication": "2026-12-11-browser-regression-001/adjudication.json"
+    },
+    {
+      "run_id": "2026-12-11-browser-polish-001",
+      "overall_status": "FAIL",
+      "raw_counts": {
+        "PASS": 35,
+        "FAIL": 4,
+        "BLOCKED": 0,
+        "NOT RUN": 0
+      },
+      "steps": 41,
+      "screenshots": 41,
+      "missing_screenshots": [],
+      "supplemental_captured_steps": 2,
+      "result_sha256": "3e7b6fe554a3b2cfd66c7694043dddefb62d276accde093a7e628b24ff92c437",
+      "fingerprints": {
+        "source-manifest-start.json": "c582e6fb3696bba8f79e433e2def51ef71341d4ea41d6cd9c55b4674a97beef6",
+        "source-manifest-end.json": "839a00bf98fccead9275269103719c578c954a941fe1ecc76d0f4732fa913e52"
+      },
+      "source_bundle_stable": {
+        "source_sha256": true,
+        "bundle_sha256": true
+      },
+      "adjudication": "2026-12-11-browser-polish-001/adjudication.json"
+    },
+    {
+      "run_id": "2026-12-11-browser-final-001",
+      "overall_status": "PASS",
+      "raw_counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0
+      },
+      "steps": 4,
+      "screenshots": 4,
+      "missing_screenshots": [],
+      "supplemental_captured_steps": 0,
+      "result_sha256": "385560c1d7752e556eebbadb662ba9f9115a04b52719daea2a30580c15dc10d0",
+      "fingerprints": {
+        "source-manifest-start.json": "9ef04252dddc69637735c3491e83e8d334d144e7e7b95ef3e4cb899e084f1d7f",
+        "source-manifest-end.json": "d1c14f8dd62b6d3cd4ca2753103f008e03d89a4d7c41f538241d694afd5c7f71"
+      },
+      "source_bundle_stable": {
+        "source_sha256": true,
+        "bundle_sha256": true
+      },
+      "adjudication": null
+    },
+    {
+      "run_id": "2026-12-11-browser-native-001",
+      "overall_status": "PASS",
+      "raw_counts": {
+        "PASS": 11,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0
+      },
+      "steps": 0,
+      "screenshots": 0,
+      "missing_screenshots": [],
+      "supplemental_captured_steps": 0,
+      "result_sha256": "6666ba520bc50a31e13cce5b1cc72ed1bfbb4da18a2bc8627b16c75701f3c646",
+      "fingerprints": {
+        "source-manifest-start.json": "4049d8212a20930e2f71ce6e9ad9170f9b926ac48d18b620c970c91fbe16e7c1",
+        "source-manifest-end.json": "971a569f3d607d31d1927bcec320923b787ce9a2ad8eea7bc32fdb1b15a9341f"
+      },
+      "source_bundle_stable": {
+        "source_sha256": true,
+        "bundle_sha256": false
+      },
+      "adjudication": null
+    },
+    {
+      "run_id": "2026-12-11-candidate-smoke-002",
+      "overall_status": "PASS",
+      "raw_counts": {
+        "PASS": 9,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0
+      },
+      "steps": 0,
+      "screenshots": 0,
+      "missing_screenshots": [],
+      "supplemental_captured_steps": 0,
+      "result_sha256": "db3228397a2d563e6173d557d7264ba83546fd139802c41dcb6ff04f61bffa9c",
+      "fingerprints": {
+        "source-manifest-start.json": "9d37a1a0b6dfd7210e99e383d51ee5c3ca0b79d50b6a41d382e5315c68495a5e",
+        "source-manifest-end.json": "4695dfab5d1db8cd9ca555cf18779b904d6734db6e33bede76cbfa9ae6f6bf7e"
+      },
+      "source_bundle_stable": {
+        "source_sha256": true,
+        "bundle_sha256": true
+      },
+      "adjudication": null
+    },
+    {
+      "run_id": "2026-12-11-candidate-smoke-003",
+      "overall_status": "PASS",
+      "raw_counts": {
+        "PASS": 9,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0
+      },
+      "steps": 0,
+      "screenshots": 0,
+      "missing_screenshots": [],
+      "supplemental_captured_steps": 0,
+      "result_sha256": "e65f651a1f1abbcaf603832329c40987be7ecf4b6792eb59ec9571df676cd534",
+      "fingerprints": {
+        "source-manifest-start.json": "3896732e9ca42cf63c09f05f43dceb43aef5e5e989d275bb26ae99fad1b5f0da",
+        "source-manifest-end.json": "b56feee7c88b7ef6478f777444299b8b057f17f77c44c53c1f61e7611575d612"
+      },
+      "source_bundle_stable": {
+        "source_sha256": true,
+        "bundle_sha256": true
+      },
+      "adjudication": null
+    }
+  ],
+  "artifacts": {
+    "archive": "../ERP.SmartHelpDesk-artifacts/fp03-fp05-browser-2026-12-11-002.zip",
+    "sha256": "a484b39428feb16d1e409fb5e9697ae825b91752f136301caf55c0c0cab837da",
+    "verified": "ZIP CRC and every internal entry SHA256 re-read",
+    "manifest": "artifact-manifest.json inside archive",
+    "browser_steps": 166,
+    "screenshots": 163,
+    "selected_images": "screenshots/"
+  },
+  "limitations": [
+    "Functional branches use existing synthetic AIS masters. New tenant onboarding is separate; not complete cold-start master configuration through UI.",
+    "Raw FAILs and rejected false-positive PASS are preserved, separately adjudicated by Codex, not human/external approval.",
+    "Secret entry intentionally not captured. Initial MCP filePath screenshots denied; screenshots later saved from MCP image output, no browser foreground/profile workaround.",
+    "No external SMTP, actual model/provider, production/cloud, paid service or security certification.",
+    "No new security assessment or exhaustive role/viewport/field/error matrix. Historical P0–P7 results unchanged."
+  ]
+}

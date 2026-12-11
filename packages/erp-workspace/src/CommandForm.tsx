@@ -1,4 +1,4 @@
-import {useEffect,useId,useState} from 'react'
+import {useEffect,useId,useRef,useState} from 'react'
 import {Button} from './button'
 import meta from '@shd/contracts/legacy-ui'
 import type {RecordDetail,Field as ContractField,Json} from '@shd/contracts/staff'
@@ -18,6 +18,17 @@ export function CommandForm({command,record,extra={},onClose,onSuccess}:{command
   const {boot}=useSession(),config=boot.commands.find(x=>x.command===command),mutation=useMutation()
   const [values,setValues]=useState(()=>initialPayload(command,record,{...(command==='triage'?{owner:boot.user}:{}),...extra},config?.arguments||[])),[confirm,setConfirm]=useState(false),[checked,setChecked]=useState(false)
   const [validation,setValidation]=useState('')
+  const form=useRef<HTMLFormElement>(null)
+  useEffect(()=>{
+    const node=form.current,dialog=node?.closest('dialog')
+    if(!node||!dialog?.open)return
+    // Disabled edit fields lose focus on review; keep keyboard focus in the
+    // current step, including after an ambiguous or failed submission.
+    if(!node.contains(document.activeElement)||document.activeElement?.matches(':disabled')){
+      const next=node.querySelector<HTMLElement>('input:not(:disabled),select:not(:disabled),textarea:not(:disabled),button:not(:disabled)')
+      ;(next||dialog).focus({preventScroll:true})
+    }
+  },[confirm,mutation.busy,mutation.locked])
   if(!config)return <Modal title="Thao tác không khả dụng" busy={false} onClose={onClose}><p>Vai trò hiện tại không được thực hiện thao tác này. Tải lại hồ sơ để kiểm tra quyền.</p></Modal>
   const update=(key:string,value:unknown)=>setValues(x=>({...x,[key]:value}))
   const fixed=new Set(['expected_revision','expected_modified','binding_hash',...(record?['record_type','name',contextKeys[record.record.source.doctype]]:[]),...(command==='receive_purchase'&&record?.record.source.doctype==='SHD Demand Supply'?['demand','purchase_order']:[])])
@@ -38,7 +49,7 @@ export function CommandForm({command,record,extra={},onClose,onSuccess}:{command
   return <Modal title={label(command)} busy={mutation.busy} onClose={onClose}>
     {record&&<div className="erp-context"><p>{record.record.title}</p><span>{record.record.source.doctype} · {record.record.source.name}</span><Status value={record.record.status}/></div>}
     <p className="text-xs text-slate-400 mb-5">Giờ doanh nghiệp: {boot.timezone}. Thời điểm thực tế được lấy từ máy chủ tại lượt gửi; retry giữ nguyên thời điểm và nội dung.</p>
-    <form className="space-y-4" onSubmit={e=>{e.preventDefault();if(!confirm){const tableRequired=command==='restore'?['measurements']:command==='propose_estimate'?['lines']:command==='complete_pm'?['observations']:[];const missing=config.arguments.filter(a=>(a.required||tableRequired.includes(a.name))&&!timeFields.includes(a.name)&&((tableRequired.includes(a.name)&&Array.isArray(values[a.name])&&!(values[a.name] as unknown[]).length)||values[a.name]===null||values[a.name]===undefined||typeof values[a.name]==='string'&&!String(values[a.name]).trim()));if(missing.length){setValidation('Điền đủ: '+missing.map(a=>label(a.name)).join(', '));return}setValidation('');setConfirm(true);return}void submit()}}>
+    <form ref={form} className="space-y-4" onSubmit={e=>{e.preventDefault();if(!confirm){const tableRequired=command==='restore'?['measurements']:command==='propose_estimate'?['lines']:command==='complete_pm'?['observations']:[];const missing=config.arguments.filter(a=>(a.required||tableRequired.includes(a.name))&&!timeFields.includes(a.name)&&((tableRequired.includes(a.name)&&Array.isArray(values[a.name])&&!(values[a.name] as unknown[]).length)||values[a.name]===null||values[a.name]===undefined||typeof values[a.name]==='string'&&!String(values[a.name]).trim()));if(missing.length){setValidation('Điền đủ: '+missing.map(a=>label(a.name)).join(', '));return}setValidation('');setConfirm(true);return}void submit()}}>
       {config.arguments.filter(a=>!timeFields.includes(a.name)&&!fixed.has(a.name)).map(arg=>{
         const key=arg.name,value=values[key],disabled=mutation.busy||mutation.locked||confirm
         if(tables[key])return <Grid key={key} record={record} name={key} rows={(value||[]) as Values[]} onChange={v=>update(key,v)} disabled={disabled}/>
@@ -60,7 +71,7 @@ export function CommandForm({command,record,extra={},onClose,onSuccess}:{command
 }
 function Grid({name,rows,onChange,disabled,record}:{name:string;rows:Values[];onChange:(v:Values[])=>void;disabled:boolean;record?:RecordDetail}){
   const columns=tables[name],set=(index:number,key:string,value:unknown)=>onChange(rows.map((x,i)=>i===index?{...x,[key]:value}:x))
-  return <fieldset className="erp-grid-field"><legend>{label(name)}</legend>{rows.map((row,i)=><div className="erp-grid-row" key={i}>{columns.map(c=>c.fieldtype==='Link'?<RelationField key={c.fieldname} name={c.fieldname} title={c.label+' '+(i+1)} kind={c.options||''} record={record} value={String(row[c.fieldname]??'')} onChange={v=>set(i,c.fieldname,v)} required={Boolean(c.reqd)} disabled={disabled}/>:<Field key={c.fieldname} name={c.fieldname} title={c.label+' '+(i+1)} type={c.fieldtype==='Datetime'?'datetime-local':'text'} value={String(row[c.fieldname]??'')} onChange={v=>set(i,c.fieldname,v)} required={Boolean(c.reqd)} disabled={disabled}>{c.fieldtype==='Select'?<select aria-label={c.label+' '+(i+1)} value={String(row[c.fieldname]||c.default||'')} onChange={e=>set(i,c.fieldname,e.target.value)} disabled={disabled}>{(c.options||'').split('\n').map(v=><option key={v} value={v}>{label(v)}</option>)}</select>:undefined}</Field>)}<Button variant="ghost" disabled={disabled} onClick={()=>onChange(rows.filter((_,at)=>at!==i))}>Bỏ dòng {i+1}</Button></div>)}<Button variant="outline" disabled={disabled||rows.length>=200} onClick={()=>onChange([...rows,Object.fromEntries(columns.map(c=>[c.fieldname,c.default??'']))])}>Thêm dòng {label(name).toLowerCase()}</Button></fieldset>
+  return <fieldset className="erp-grid-field"><legend>{label(name)}</legend>{rows.map((row,i)=><div className="erp-grid-row" key={i}>{columns.map(c=>c.fieldtype==='Link'?<RelationField key={c.fieldname} name={c.fieldname} title={c.label+' '+(i+1)} kind={c.options||''} record={record} value={String(row[c.fieldname]??'')} onChange={v=>set(i,c.fieldname,v)} required={Boolean(c.reqd)} disabled={disabled}/>:<Field key={c.fieldname} name={c.fieldname} title={c.label+' '+(i+1)} type={c.fieldtype==='Datetime'?'datetime-local':'text'} value={String(row[c.fieldname]??'')} onChange={v=>set(i,c.fieldname,v)} required={Boolean(c.reqd)} disabled={disabled}>{c.fieldtype==='Select'?<select aria-label={c.label+' '+(i+1)} value={String(row[c.fieldname]||c.default||'')} onChange={e=>set(i,c.fieldname,e.target.value)} disabled={disabled}>{(c.options||'').split('\n').map(v=><option key={v} value={v}>{label(v)}</option>)}</select>:undefined}</Field>)}<Button variant="ghost" disabled={disabled} onClick={()=>onChange(rows.filter((_,at)=>at!==i))}>Bỏ dòng {i+1}</Button></div>)}<Button variant="outline" disabled={disabled||rows.length>=200} onClick={()=>onChange([...rows,Object.fromEntries(columns.map(c=>[c.fieldname,c.default??'']))])}>Thêm {label(name).toLowerCase().startsWith('dòng ')?'':'dòng '}{label(name).toLowerCase()}</Button></fieldset>
 }
 function RelationField({name,title,kind,record,value,onChange,required,disabled}:{name:string;title?:string;kind:string;record?:RecordDetail;value:string;onChange:(v:string)=>void;required?:boolean;disabled:boolean}){
  const id=useId(),{boot}=useSession(),[items,setItems]=useState<{name:string;label:string}[]>([]),[error,setError]=useState<unknown>(),[busy,setBusy]=useState(false)

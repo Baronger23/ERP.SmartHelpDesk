@@ -68,7 +68,11 @@ def bootstrap():
     from frappe.sessions import get_csrf_token
     user = frappe.session.user
     enabled = user != "Guest" and bool(frappe.db.get_value("User", user, "enabled"))
+    from shd_platform.applicants import available, pending
     return {"user": user if enabled else None, "is_admin": enabled and is_admin(),
+            "full_name": frappe.db.get_value("User", user, "full_name") if enabled else None,
+            "signup_available": available(),
+            "applicant_pending": bool(enabled and pending(user)),
             "can_register": enabled and (is_admin() or "SHD Tenant Owner" in frappe.get_roles()),
             "csrf_token": get_csrf_token(), "product": "Smart HelpDesk", "profile": service.PROFILE,
             "region": "local", "single_product": True}, 200

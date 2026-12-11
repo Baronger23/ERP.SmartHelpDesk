@@ -98,3 +98,107 @@ Authority: [P7 protocol](p7-experimental-evaluation/protocol.md), [P7 evidence/r
 D20 clarification trước integrated UI measurements: sau khi fresh task tab hoạt động, protocol v2 cho thêm một functional-acceptance tenant riêng, cap23 với physical≤20; hai benchmark tenants và mọi thresholds/gold giữ nguyên. Không gộp sample UI này vào provisioning comparison.
 
 D20 verification notes: Tenant Admin cấu hình ERPNext Sales Master Manager qua native User UI để tạo Customer; System Manager không được giả là quyền tạo mọi ERP master. P7 không đổi default role/bootstrap hoặc security policy để bỏ bước cấu hình. Legacy owner_tasks model double nhận/call before_dispatch theo adapter hiện tại; chỉ test source đổi, không business handler/API. Research failures và same-artifact oracle review giữ riêng, không human/external approval.
+
+
+## SaaS-D21 — Showcase local có dữ liệu nghiệp vụ nhất quán
+
+Status Selected, 2026-12-11, theo yêu cầu seed demo và domain local của người dùng.
+Scope: một runtime `demo` mới với `console.smarthelpdesk.localhost` và hai tenant
+`ais.smarthelpdesk.localhost`, `minhphat.smarthelpdesk.localhost`; giữ `dec09a` và
+mọi evidence P0–P7. Không đổi phase/production scope của D20.
+
+Chọn dữ liệu tổng hợp có tên người, công ty, nhà máy, thiết bị, hàng/dịch vụ và
+ngữ cảnh tiếng Việt; email reserved `.example`, địa chỉ/đơn giá ghi rõ mô phỏng.
+Hai doanh nghiệp dịch vụ B2B có database riêng; mỗi tenant phục vụ hai khách hàng
+được giới hạn scope. Giữ approval onboarding, named-role quyền hiện có và ERP
+native ledger. Không chọn đổi hostname hoặc reset tenant benchmark vì hostname/
+registry/binding/config là một tập identity đã seal và cần giữ lịch sử.
+
+Seed chỉ trên tenant synthetic local có opt-in đúng profile/company, chạy dưới
+operator Administrator. SHD qua commands/receipts; Stock Entry/PO/PR, invoice và
+Payment Entry đi qua native insert/submit với validation. Tạo leaf Bank Account
+trong chart demo khi chưa có; không ghi trực tiếp Bin/SLE/GL. Profile VND0/6/6,
+không thuế theo C-D06, không biến thành chính sách thuế thực. Sau commit, manifest
+DB là dấu hoàn tất; lần sau giữ thao tác người trình diễn và không nhân bản dữ
+liệu hoặc đổi mật khẩu. Manifest private JSON chỉ là export có thể khôi phục.
+
+Đổi domain suffix/control label chỉ khi dựng runtime mới, chỉ `.localhost`,
+validate trước tạo resources và từ chối rename runtime đã có. Worker/executor
+đọc service actor từ config sealed; fallback actor cũ cho pool cũ. Không đổi role
+hoặc nới quyền service. Stop cho RQ tối đa55giây để kết thúc poll45giây; không
+force kill để có kết quả đẹp. Đây là compatibility patch hẹp, chưa có review của
+thành viên khác hoặc thay đổi production.
+
+Acceptance: hai tenant Active qua API approval, số lượng và quan hệ đúng manifest,
+stock/reservation/receipt/GL/invoice/payment khớp, named-role HTTPS login, customer
+scope/cross-tenant SID bị chặn, seed lặp không đổi business ledger/password,
+wrapper start/stop và docs check. Browser phải có ảnh thực nếu thực hiện; tool
+không kết nối thì ghi BLOCKED, không dùng HTTP thay cho browser PASS. Actual model
+AI tiếp tục NOT RUN; không thêm stub response vào dữ liệu nghiệp vụ. Xem lại khi
+muốn domain public, quy trình gửi mail, dữ liệu doanh nghiệp thật hoặc migration.
+
+## SaaS-D22 — FP01 conditional Customer grant policy
+
+Status: Selected / implemented local, 2026-12-11. Authority: user-authorized FP01
+defensive review; không đổi kiến trúc hoặc tám phase P0–P7.
+
+SEC-01: Customer rỗng của Access Grant từng là wildcard cho cả staff và Customer
+Portal. Chọn mandatory Company/Customer hợp lệ theo **target Portal role**, quan
+hệ operational qua SHD Site; Site/Warehouse nếu có phải khớp. Validate ở command
+và native Document hook, lọc grant legacy không hợp lệ khi đọc. Không auto-fill,
+không revoke hoặc thay user thật; admin-only audit read-only phục vụ reconciliation.
+
+Giữ optional Customer trong schema cho staff Company-wide và internal multi-role.
+Không chọn `reqd=1` toàn cục vì làm mất quyền nghiệp vụ hợp lệ. Không infer Customer
+từ email hoặc giả Customer chỉ thuộc một Company. Với Customer Portal/internal AIS
+role conflict, giữ chính sách đang có trong working tree: dùng account riêng, chặn
+User save và fail closed legacy grants; đây là ngoại lệ cụ thể cho ma trận multi-role,
+không cấm nhân viên kiêm nhiệm nhiều internal/native roles.
+
+Không đổi native Frappe/ERPNext permissions, tenant admission, Contact Authority,
+approval, idempotency hoặc AI quotas/provider policy. Không schema migration.
+Acceptance: [FP01](final-hardening/fp01-customer-access-grant.md) và
+[evidence](../evidence/runs/2026-12-11-fp01-review-001/result.json) kiểm grant mới/cũ,
+role transition, scope, portal projections, native hooks, staff/technician và scoped
+AI read. Daybreak access denied; scan BLOCKED và browser NOT RUN, không đóng mọi
+Final Hardening gate. Revisit nếu cho phép một identity đồng thời là customer/staff,
+đổi ownership model hoặc cần performance/concurrent-policy guarantees.
+
+
+## SaaS-D23 — FP02–FP06 local completion after P7
+
+Status Selected, 2026-12-11, theo yêu cầu tự triển khai/kiểm thử/bàn giao của người dùng.
+Không P8, không production cloud, không chi phí hoặc commercial billing. D21
+historical AIS/Minh Phát được giữ; thêm BMS profile/tenant mới, mặc định seed AIS+BMS.
+Không rename/reset dữ liệu cũ hoặc auto-seed tenant vừa provision.
+
+Chọn native Frappe User signup/reset/session/CSRF/password policy cho applicant.
+Additive User markers do server bảo vệ; native key verification xảy ra trước khi
+server cấp duy nhất SHD Tenant Owner. Applicant gửi hồ sơ; manual Platform Admin
+approval và provisioning/automatic activation reuse P5 không thay contract.
+Không chọn password/token service mới, role payload từ browser hoặc auto approval.
+Local opted-in synthetic mailbox giữ native bearer riêng, không tuyên bố SMTP public.
+
+Bốn React apps giữ Orbit; shared dialog focus/keyboard, contextual status/labels,
+display names và light semantic foregrounds. Selected UI changes cần browser
+before/after; typecheck/build không đóng visual gate. Seed dùng business/native
+commands, exact opt-in/company/site, preflight nhận đúng P2 bootstrap records,
+advisory lock và durable manifest; so sánh current native ledgers/replay digests.
+Không chọn update Bin/SLE/GL trực tiếp hoặc reset dataset để diễn lại.
+
+Acceptance: FP02 native/HTTPS + browser; FP03 role/viewport/theme/modal/screenshots;
+FP04 AIS+BMS manifest/ledger/password idempotency; FP05 frozen integrated journey và
+security-review dependency; FP06 canonical docs/access/local/role/demo scripts.
+Security sâu quản lý riêng bằng Daybreak. Chưa có verdict/dependency/browser thì
+FINAL_HARDENING_COMPLETE=NO. Xem lại khi muốn SMTP/public signup rollout, production,
+new modules, commercial plans hoặc thay auth/permission contracts.
+
+FP03/FP05 browser follow-up11/12: native password-reset web bundle dispatches the
+exact update_password method through root POST cmd; support that native route in
+the verification hook alongside method/v1 paths. Do not bypass key validation or
+assign Owner before verification. Keep Visit files internal and native invitation
+expiry intact; rejected alternatives were broad RPC acceptance, direct verification
+marker writes or permission expansion to satisfy mistaken UI expectations.
+Shared form focus follows review/edit/busy transitions; enum labels use a known
+field whitelist to avoid translating free-text business content. Functional
+regressions proceed while security remains an open comprehensive-acceptance dependency.

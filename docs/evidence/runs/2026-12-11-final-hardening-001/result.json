@@ -1,0 +1,184 @@
+{
+  "run_id": "2026-12-11-final-hardening-001",
+  "started_at": "2026-12-11T08:14:26.371792+00:00",
+  "finished_at": "2026-12-11T08:36:11.292479+00:00",
+  "task_ids": [
+    "FP02",
+    "FP03",
+    "FP04",
+    "FP05",
+    "FP06"
+  ],
+  "code_ref": {
+    "sha": "bdff6af56f3528e852bb32e8197f51abc4d5fcdb",
+    "branch": "codex/final-hardening",
+    "dirty": true,
+    "tracked_diff_sha256": "6d0c8716fba25e4a2bae9f41e7c0d62b2fa368320d8f160c8d9cab306901f73d",
+    "artifact": "../ERP.SmartHelpDesk-artifacts/final-hardening/final-source-fingerprints.json"
+  },
+  "layer": "native/http/offline/documentation",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/demo",
+    "synthetic": true,
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "smart_helpdesk": "0.2.0",
+    "python": "3.14.10",
+    "mariadb": "10.11.14-MariaDB-0ubuntu0.24.04.1"
+  },
+  "commands": [
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "log_ref": "../ERP.SmartHelpDesk-artifacts/final-hardening-node-final.log"
+    },
+    {
+      "command": "npm run typecheck",
+      "exit_code": 0,
+      "log_ref": "../ERP.SmartHelpDesk-artifacts/final-hardening-typecheck-final.log"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "log_ref": "../ERP.SmartHelpDesk-artifacts/final-hardening-build-final-002.log"
+    },
+    {
+      "command": "python -m unittest discover -s scripts/tests/saas -p test_showcase_domains.py (WSL)",
+      "exit_code": 0,
+      "log_ref": "../ERP.SmartHelpDesk-artifacts/final-hardening-domains-final.log"
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "log_ref": "../ERP.SmartHelpDesk-artifacts/final-hardening-docs-final.log"
+    }
+  ],
+  "results": [
+    {
+      "test_id": "FP02-native-https",
+      "status": "PASS",
+      "expected": "Native applicant verification, manual review, automatic Active and zero automatic showcase rows",
+      "actual": "15/15 rows in applicant-003; current 3 completion/state controls in frozen smoke separately verified",
+      "artifact_refs": [
+        "2026-12-11-applicant-003",
+        "2026-12-11-candidate-smoke-001"
+      ]
+    },
+    {
+      "test_id": "FP03-static-production-assets",
+      "status": "PASS",
+      "expected": "Four apps typecheck/build; bytes served match final bundles",
+      "actual": "TypeScript exit0; Node33/33; four production builds; 28 JS/CSS artifacts match HTTPS bytes in frozen smoke"
+    },
+    {
+      "test_id": "FP04-showcase-current-replay",
+      "status": "PASS",
+      "expected": "AIS+BMS real native workflows, current stock/finance reconciliation, idempotency and preserved historical data",
+      "actual": "AIS/BMS/Minh Phat each 15 requests,12 work orders,6 equipment,9 named role logins; 7 stock bins/site reconcile; GL balanced; replay leaves business/password/manifest digests identical",
+      "artifact_refs": [
+        "2026-12-11-showcase-002"
+      ]
+    },
+    {
+      "test_id": "FP03-browser",
+      "status": "BLOCKED",
+      "expected": "Real Edge exploratory/keyboard/theme/responsive/before-after screenshots",
+      "actual": "list_pages timed out 3 initial times; after user reported allowing connection, one WebSocket403 and a subsequent 60000ms timeout; no page attachment or screenshot"
+    },
+    {
+      "test_id": "FP05-integrated-browser",
+      "status": "NOT RUN",
+      "expected": "Frozen role journeys and current React/backend/native reconciliation",
+      "actual": "Execution protocol prepared; browser blocked. Comprehensive acceptance awaits security dependency"
+    },
+    {
+      "test_id": "FP05-security-review-dependency",
+      "status": "NOT RUN",
+      "expected": "Separate security review verdict available before comprehensive final acceptance",
+      "actual": "Managed separately through Daybreak; no verdict asserted by this run"
+    },
+    {
+      "test_id": "FP06-documentation",
+      "status": "PASS",
+      "expected": "Current contracts/status/access/local/role/demo scripts and historical P6 disposition; docs structural checks",
+      "actual": "Canonical docs updated, 12-15/5-minute scripts prepared, docs checker108 managed documents; no runtime claims derived from checker"
+    }
+  ],
+  "raw_runs": [
+    {
+      "run_id": "2026-12-11-applicant-001",
+      "status": "FAIL",
+      "raw_ref": "ERP.SmartHelpDesk-artifacts/final-hardening/2026-12-11-applicant-001/result.json",
+      "result_sha256": "8bd05f8f10d5b648326b5c41ff728046f3df30d5d73f605d43843cd1fadf0295",
+      "pass_rows": 0,
+      "fail_rows": 1,
+      "source_changed_during_run": [],
+      "bundles_equal": true
+    },
+    {
+      "run_id": "2026-12-11-applicant-002",
+      "status": "FAIL",
+      "raw_ref": "ERP.SmartHelpDesk-artifacts/final-hardening/2026-12-11-applicant-002/result.json",
+      "result_sha256": "02b4fb8dcc191f646971d400f9cbfe32b6c54089da5d8b021e33893931a6abd0",
+      "pass_rows": 8,
+      "fail_rows": 2,
+      "source_changed_during_run": [],
+      "bundles_equal": false
+    },
+    {
+      "run_id": "2026-12-11-applicant-003",
+      "status": "PASS",
+      "raw_ref": "ERP.SmartHelpDesk-artifacts/final-hardening/2026-12-11-applicant-003/result.json",
+      "result_sha256": "bec7b6ed139c4fc0c603fbec9dbe383c2f5e4847a46e00641180d1e591bec04c",
+      "pass_rows": 15,
+      "fail_rows": 0,
+      "source_changed_during_run": [
+        "frontends/saas-console/src/Applicant.tsx",
+        "packages/ui/src/orbit.css",
+        "apps/shd_platform/shd_platform/applicants.py",
+        "packages/ui/src/hooks/useDialogFocus.ts",
+        "apps/shd_platform/shd_platform/api/v1.py"
+      ],
+      "bundles_equal": true
+    },
+    {
+      "run_id": "2026-12-11-showcase-001",
+      "status": "FAIL",
+      "raw_ref": "ERP.SmartHelpDesk-artifacts/final-hardening/2026-12-11-showcase-001/result.json",
+      "result_sha256": "5f01dbfda6529cda39aca420916872f12aa6514db48f8432d0f522f3843d5f69",
+      "pass_rows": 2,
+      "fail_rows": 1,
+      "source_changed_during_run": [],
+      "bundles_equal": true
+    },
+    {
+      "run_id": "2026-12-11-showcase-002",
+      "status": "PASS",
+      "raw_ref": "ERP.SmartHelpDesk-artifacts/final-hardening/2026-12-11-showcase-002/result.json",
+      "result_sha256": "63ae580ab3cba5dc52f3f57ed223f066ed9dd8f1da7b5afd42503c679be6f3b2",
+      "pass_rows": 3,
+      "fail_rows": 0,
+      "source_changed_during_run": [],
+      "bundles_equal": false
+    },
+    {
+      "run_id": "2026-12-11-candidate-smoke-001",
+      "status": "PASS",
+      "raw_ref": "ERP.SmartHelpDesk-artifacts/final-hardening/2026-12-11-candidate-smoke-001/result.json",
+      "result_sha256": "88124e15d0424b4fe819c9412ea5f78248af2120a3abaa40f39c8736160e45be",
+      "pass_rows": 9,
+      "fail_rows": 0,
+      "source_changed_during_run": [],
+      "bundles_equal": true
+    }
+  ],
+  "limitations": [
+    "Native/HTTPS/static checks do not prove browser rendering, keyboard, responsive layout or visual consistency",
+    "No current before/after screenshots or FP05 browser E2E",
+    "No external SMTP delivery, live model/provider call, independent reviewer approval or production/cloud deployment",
+    "Native development runs record source/bundle drift; only candidate-smoke-001 is source-and-bundle frozen",
+    "Historical failed runs and parallel FP01 user work retained; no commit/push/merge/reset"
+  ],
+  "overall_status": "BLOCKED",
+  "final_hardening_complete": false
+}

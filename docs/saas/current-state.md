@@ -72,3 +72,7 @@ Bản rà soát dưới đây là snapshot trước implementation P1. Các find
 | F13 | `SHD Entitlement` là snapshot từ Agreement cho công việc, `Sales Invoice`/Payment Entry phục vụ service billing tại tenant. [Schema](../../apps/smart_helpdesk/smart_helpdesk/schema.py#L37) · [Commercial](../../apps/smart_helpdesk/smart_helpdesk/commercial.py) | P5 dùng namespace platform riêng cho subscription và quota. Không chuyển số liệu ledger nghiệp vụ lên Control Plane. |
 
 Điều kiện trước pilot là đóng F03–F07 ở staging, xác minh install/migrate và giữ hợp đồng nghiệp vụ F01/F02/F10. AI giữ tắt đến khi P6 có bằng chứng. F03, F05 và F08 mô tả điều kiện rủi ro hoặc hành vi source, chưa xác lập sự cố rò rỉ giữa tenant trong môi trường thực.
+
+## Current Final Hardening supplement — FP02–FP06
+
+[Current tracker](final-hardening/README.md) bổ sung applicant self-registration native, shared Orbit UI polish, AIS+BMS explicit showcase và updated role/local/demo handover. P7 historical evidence giữ nguyên; current browser và separately managed security review vẫn là dependencies cho comprehensive final acceptance. Không P8 hoặc cloud/paid services.

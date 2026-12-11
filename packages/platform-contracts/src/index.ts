@@ -2,6 +2,9 @@ export interface Bootstrap {
   user: string | null
   is_admin: boolean
   can_register: boolean
+  full_name: string | null
+  signup_available: boolean
+  applicant_pending: boolean
   csrf_token: string
   product: 'Smart HelpDesk'
   profile: 'vn-vnd-1'

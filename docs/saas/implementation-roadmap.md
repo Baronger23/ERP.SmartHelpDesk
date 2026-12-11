@@ -124,3 +124,7 @@ Trạng thái implementation/evidence hiện hành: [pack P6](p6-ai-multi-tenanc
 ## Future Work — Deferred Scope
 
 Production deployment, public cloud/Kubernetes, production CI/CD/immutable promotion, High Availability, advanced observability/on-call và multi-region/advanced disaster recovery không thuộc roadmap hiện tại. Có thể nghiên cứu sau khi được ủy quyền mới; không có completion flag hay phase identifier bắt buộc cho các hạng mục này. Existing local infrastructure/CI/backup tools vẫn giữ. [Local operation/deferred design](deployment-and-recovery.md).
+
+## Current Final Hardening supplement — FP02–FP06
+
+[Current tracker](final-hardening/README.md) bổ sung applicant self-registration native, shared Orbit UI polish, AIS+BMS explicit showcase và updated role/local/demo handover. P7 historical evidence giữ nguyên; current browser và separately managed security review vẫn là dependencies cho comprehensive final acceptance. Không P8 hoặc cloud/paid services.

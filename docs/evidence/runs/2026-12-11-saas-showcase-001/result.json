@@ -1,0 +1,137 @@
+{
+  "run_id": "2026-12-11-saas-showcase-001",
+  "recorded_at": "2026-12-11T07:43:46.161026+00:00",
+  "scope": "SaaS-D21 synthetic local showcase; no production or actual model",
+  "source": {
+    "baseline_sha": "bdff6af56f3528e852bb32e8197f51abc4d5fcdb",
+    "branch": "codex/saas-realistic-demo",
+    "dirty": true,
+    "sha256": {
+      "infra/deploy/platform_local.py": "40cbd52ae22f6e87431779abd92b4c7ea7b0b40708c51583b10b44d2b9791a54",
+      "infra/provisioning-executor/control_setup.py": "f44d26fc04adad91777f30f9e3081633c298e278852bae605cf2c25092ff0d5c",
+      "infra/provisioning-executor/worker.py": "65837c53bb5d31a10266923ec8dc7cea36bd8485592cc2928d6a3a1dd4d5897a",
+      "infra/provisioning-executor/server.py": "34cdc72ca680a6c31db677c12e154d93b5b5aba0f3bf7fa41d30b29c6bfb2a06",
+      "apps/smart_helpdesk/smart_helpdesk/saas_demo.py": "77541e288b7716104f1d39241b4e2cd878aea0600f186da82e29cb7f4f164d0f",
+      "scripts/demo/saas.py": "ed0e9d66e1a14552ba82cf347d4ee4256cbcaa315fead523b48cd8674aac2757",
+      "scripts/demo/saas.ps1": "3bb649f023067d7bfe574eabbb454b34a3abebb0c7518d54c766c12641ca8dd7",
+      "scripts/tests/saas/test_showcase_domains.py": "44d297f2061d58d5d7b91ff1729e39c767207b8d1d05e397ab8019211414affa"
+    }
+  },
+  "runtime": "/home/viettrung1404/.local/share/shd-platform/demo",
+  "status": "PASS native/HTTPS; BLOCKED browser",
+  "native_https": {
+    "success": true,
+    "owner": "shd-local-showcase-v1",
+    "layer": "native/HTTPS",
+    "checks": [
+      {
+        "tenant": "ais",
+        "active": true,
+        "requests": 15,
+        "work_orders": 12,
+        "equipment": 6,
+        "gl_balanced": true,
+        "invoices": [
+          {
+            "name": "ACC-SINV-2026-00001",
+            "grand_total": 2575000.0,
+            "outstanding_amount": 0.0
+          }
+        ],
+        "named_account_logins": 9,
+        "role_workspace_data": 9
+      },
+      {
+        "tenant": "minhphat",
+        "active": true,
+        "requests": 15,
+        "work_orders": 12,
+        "equipment": 6,
+        "gl_balanced": true,
+        "invoices": [
+          {
+            "name": "ACC-SINV-2026-00001",
+            "grand_total": 2575000.0,
+            "outstanding_amount": 1030000.0
+          }
+        ],
+        "named_account_logins": 9,
+        "role_workspace_data": 9
+      },
+      {
+        "cross_tenant_session": "denied",
+        "http": 403
+      }
+    ]
+  },
+  "replay_and_restart": {
+    "success": true,
+    "table_counts": {
+      "ais": 61,
+      "minhphat": 61
+    },
+    "credentials_unchanged": true,
+    "foreign_profile_guard": "PASS",
+    "business_tables_unchanged": true
+  },
+  "checks": [
+    {
+      "id": "domains",
+      "status": "PASS",
+      "actual": "2 unittest methods, 8 malformed/external cases; immutable rename guard and legacy default reuse"
+    },
+    {
+      "id": "seed-replay",
+      "status": "PASS",
+      "actual": "Re-ran PowerShell seed; exact business rows and credential digest unchanged on both sites"
+    },
+    {
+      "id": "start-stop-start",
+      "status": "PASS",
+      "actual": "Owned PowerShell start, stop, restart and post-restart native/HTTPS verification; runtime kept running"
+    },
+    {
+      "id": "windows-https",
+      "status": "PASS",
+      "actual": "Console and both Ops URLs returned HTTP 200 using Windows Schannel trust, explicit loopback resolution and best-effort revocation for local CA; chain and hostname validation enabled"
+    },
+    {
+      "id": "bench-apps",
+      "status": "PASS",
+      "actual": "Native bench_helper from Data sites with explicit FRAPPE_BENCH_ROOT: Frappe 16.33.1, ERPNext 16.34.2, smart_helpdesk 0.2.0"
+    },
+    {
+      "id": "powershell-parse",
+      "status": "PASS",
+      "actual": "Wrapper parsed and actual start/stop/seed/verify/access executed"
+    },
+    {
+      "id": "browser",
+      "status": "BLOCKED",
+      "actual": "chrome-devtools list_pages timed out twice; no browser navigation, foregrounding, new profile or screenshots"
+    },
+    {
+      "id": "live-ai",
+      "status": "NOT RUN",
+      "actual": "AI remains disabled in both tenant configs; no provider call"
+    },
+    {
+      "id": "docs",
+      "status": "PASS",
+      "actual": "python scripts/docs/check_docs.py: 95 maintained documents; links/manifest/authorities valid"
+    }
+  ],
+  "resolved_setup_findings": [
+    "New CP account domain exposed two hardcoded worker actor references; sealed config actor with legacy fallback allowed queued provisioning to continue.",
+    "First business seed rolled back at missing bank leaf; confirmed Customer/SHD Request/Sales Invoice/Payment Entry all zero, then added native bank Account and seeded successfully.",
+    "Original 10s stop bound was shorter than native shutdown/poll; bounded graceful wait increased, final stop succeeded.",
+    "PowerShell wslpath backslashes and root-global bench package lookup corrected; wrapper and native Bench helper reverified."
+  ],
+  "private_artifacts": "runtime/operator; credentials also exported outside Git to the user private temporary folder",
+  "limits": [
+    "No browser rendering or screenshot acceptance in this run.",
+    "This is an existing-machine bootstrap, not a clean-machine installer.",
+    "Untaxed VND synthetic profile is not a real tax policy.",
+    "Historical P0-P7 results are not rerun or relabelled by this showcase."
+  ]
+}

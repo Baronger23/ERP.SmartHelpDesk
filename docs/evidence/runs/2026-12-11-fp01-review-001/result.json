@@ -1,0 +1,507 @@
+{
+  "run_id": "2026-12-11-fp01-review-001",
+  "started_at": "2026-12-11T08:13:53.714369+00:00",
+  "finished_at": "2026-12-11T08:15:01.387651+00:00",
+  "task_ids": [
+    "FP01",
+    "SEC-01"
+  ],
+  "code_ref": {
+    "sha": "bdff6af56f3528e852bb32e8197f51abc4d5fcdb",
+    "branch": "codex/final-hardening",
+    "dirty": true,
+    "file_sha256": {
+      "smart_helpdesk/customer_access.py": "1314bd479b9ecf10bca148a718585967653f87c3746aef2271f07835c9516ac7",
+      "smart_helpdesk/security.py": "086d4ebb16f0a6370e5687a283ba9e7746a56f88169ddf26a11b556e0106834a",
+      "smart_helpdesk/hooks.py": "64668c8868b7385d6ab7e41e7cfafb00b513f6b05ad98ee9fc3f3a8e8a1a0829",
+      "smart_helpdesk/operations.py": "c19ae3f3dda19bf9b1dd4752f8103f16f4d0cdcad56cfd02bfdbea92be551c2b",
+      "smart_helpdesk/native_security.py": "a6c63a5d3348e81d819ceff83c799f53c51dd1214493894cc287bf6b0df6ea1d",
+      "smart_helpdesk/portal_queries.py": "49db763602e683736b3756a1f0e5ed60406c2a00f76702bc6fb17d55c15e417c",
+      "smart_helpdesk/portal_workspace.py": "bc3716afb545492ff1f7e94cab5b9bc7551abc4e799545f8c3d70ba8f5677276",
+      "smart_helpdesk/api.py": "fa686ba9f463a8c52457a79ef58545e4f55ada8909fea8ecba7219a0f82a6e00",
+      "smart_helpdesk/core.py": "8bfa1e599a2e3e01aafa76de14180ba804e470860cf27c5bfcaef7dca5328ca7",
+      "smart_helpdesk/agent_tools.py": "44fccb99ca3d7fc1949ad8806ba9fab4e83a747181b04f6f0caa2d51a1b01404",
+      "smart_helpdesk/agent_policy.py": "65ebccd42bcd67ea8d1fe40accad0bc04707ea0e21fbf1cfeeb64ac06f9c5e1c",
+      "smart_helpdesk/schema.py": "4f5f6ee056cdabd3e357aac3d56ab4c69b8e00ec37b89b3a5a0851260085597e",
+      "smart_helpdesk/tests/customer_access_grants.py": "e92f16fc4813975552e65584eff029f9ea55bfab4335dc93514698760cd8918e",
+      "smart_helpdesk/smart_helpdesk/doctype/shd_access_grant/shd_access_grant.json": "0560bf665d8e0fd89d1933c777e197fa7b0ecbd20d69c6c9ef06882f895f2e00",
+      "smart_helpdesk/smart_helpdesk/doctype/shd_access_grant/shd_access_grant.py": "71d3124dc9363ad756c47381996afb33ed12d8960465f78ae66e8236895294cf"
+    },
+    "runner_sha256": "5a1927b799eaa115139fe98ea295a462b9b3c255c383e08c15a22f709f16047c",
+    "baseline_security_sha256": "9ac66ab141f4a6353a59d7e0a4c6e725b562a34801dbae66584777090ccb5ec2"
+  },
+  "layer": "native",
+  "environment": {
+    "kind": "two pre-existing isolated synthetic Frappe sites; native test mode; no database recreation"
+  },
+  "commands": [
+    {
+      "command": "run_customer_access_regression.py --site shd-test.fp01-a-1211.localhost",
+      "exit_code": 0,
+      "log": "archive:native-a-007/tests.txt"
+    },
+    {
+      "command": "run_customer_access_regression.py --site shd-test.fp01-b-1211.localhost",
+      "exit_code": 0,
+      "log": "archive:native-b-002/tests.txt"
+    }
+  ],
+  "daybreak": {
+    "status": "BLOCKED",
+    "bootstrap": {
+      "access": "denied",
+      "isEligibleWorkspace": false,
+      "localSecurityEnabled": false,
+      "githubConnected": null
+    },
+    "open_defense_factory_result": null,
+    "scan_id": null,
+    "paid_or_cloud_launch": false
+  },
+  "results": [
+    {
+      "run_id": "native-a-007",
+      "started_at": "2026-12-11T08:13:53.714369+00:00",
+      "finished_at": "2026-12-11T08:14:32.203812+00:00",
+      "layer": "native",
+      "environment": {
+        "site": "shd-test.fp01-a-1211.localhost",
+        "frappe": "16.33.1",
+        "erpnext": "16.34.2",
+        "mariadb": "10.11.14-MariaDB-0ubuntu0.24.04.1"
+      },
+      "commands": [
+        {
+          "command": "run_customer_access_regression.py --site shd-test.fp01-a-1211.localhost",
+          "exit_code": 0,
+          "log": "archive:native-a-007/tests.txt"
+        }
+      ],
+      "baseline_reproduction": {
+        "status": "REPRODUCED",
+        "cross_customer_document_allowed": true,
+        "visible_fixture_requests": 2,
+        "cross_customer_operation_authorized": true,
+        "source_sha256": "9ac66ab141f4a6353a59d7e0a4c6e725b562a34801dbae66584777090ccb5ec2",
+        "method": "Pinned HEAD security module against transaction-local legacy wildcard fixture; actual MariaDB predicate"
+      },
+      "preservation": {
+        "tables": [
+          "User",
+          "Has Role",
+          "SHD Access Grant",
+          "Customer",
+          "SHD Site",
+          "SHD Request"
+        ],
+        "sha256_before": "aba254706a64f9c867406af02634947f7b34aacf156b4e920a7afbb78e54fb95",
+        "sha256_after": "aba254706a64f9c867406af02634947f7b34aacf156b4e920a7afbb78e54fb95",
+        "unchanged": true
+      },
+      "results": {
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_results": [
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_audit_is_readonly_and_restricted_to_administrator",
+          "status": "PASS",
+          "expected": "audit is readonly and restricted to administrator",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_conflicting_roles_rejected_and_legacy_conflict_denied",
+          "status": "PASS",
+          "expected": "conflicting roles rejected and legacy conflict denied",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_customer_cannot_issue_grants_or_write_generic_records",
+          "status": "PASS",
+          "expected": "customer cannot issue grants or write generic records",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_customer_without_site_stays_customer_scoped",
+          "status": "PASS",
+          "expected": "customer without site stays customer scoped",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_foreign_warehouse_rejected",
+          "status": "PASS",
+          "expected": "foreign warehouse rejected",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_internal_role_combinations_remain_supported",
+          "status": "PASS",
+          "expected": "internal role combinations remain supported",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_invalid_legacy_grant_can_be_revoked",
+          "status": "PASS",
+          "expected": "invalid legacy grant can be revoked",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_invalid_legacy_reactivation_rejected",
+          "status": "PASS",
+          "expected": "invalid legacy reactivation rejected",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_invalid_legacy_row_does_not_hide_valid_grant",
+          "status": "PASS",
+          "expected": "invalid legacy row does not hide valid grant",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_legacy_mismatched_site_and_customer_denied",
+          "status": "PASS",
+          "expected": "legacy mismatched site and customer denied",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_legacy_wildcard_denied_by_list_doc_native_and_ai",
+          "status": "PASS",
+          "expected": "legacy wildcard denied by list doc native and ai",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_manager_can_issue_scoped_grants_dispatcher_cannot",
+          "status": "PASS",
+          "expected": "manager can issue scoped grants dispatcher cannot",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_native_service_invoice_scope_and_native_roles_both_apply",
+          "status": "PASS",
+          "expected": "native service invoice scope and native roles both apply",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_native_validation_covers_ignore_permissions_and_install",
+          "status": "PASS",
+          "expected": "native validation covers ignore permissions and install",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_private_file_parent_acl_tracks_customer_scope",
+          "status": "PASS",
+          "expected": "private file parent acl tracks customer scope",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_react_customer_projection_uses_same_policy",
+          "status": "PASS",
+          "expected": "react customer projection uses same policy",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_readonly_and_resource_limits_not_broadened",
+          "status": "PASS",
+          "expected": "readonly and resource limits not broadened",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_register_rejects_customer_wildcard",
+          "status": "PASS",
+          "expected": "register rejects customer wildcard",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_revoked_and_expired_grants_denied",
+          "status": "PASS",
+          "expected": "revoked and expired grants denied",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_role_transition_invalidates_existing_wildcard",
+          "status": "PASS",
+          "expected": "role transition invalidates existing wildcard",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_site_customer_mismatch_rejected",
+          "status": "PASS",
+          "expected": "site customer mismatch rejected",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_staff_company_wide_rights_preserved",
+          "status": "PASS",
+          "expected": "staff company wide rights preserved",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_technician_assignment_still_enforced",
+          "status": "PASS",
+          "expected": "technician assignment still enforced",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_valid_customer_grant_list_document_and_legacy_portal",
+          "status": "PASS",
+          "expected": "valid customer grant list document and legacy portal",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_wrong_company_customer_relationship_rejected",
+          "status": "PASS",
+          "expected": "wrong company customer relationship rejected",
+          "actual": "Native assertions passed"
+        }
+      ],
+      "limitations": [
+        "Native Python/API calls, not HTTP or browser sessions",
+        "No provider invocation, tenant routing or concurrency verification",
+        "Fixtures use unique synthetic principals and rollback; no changes to existing users or grants"
+      ],
+      "overall_status": "PASS"
+    },
+    {
+      "run_id": "native-b-002",
+      "started_at": "2026-12-11T08:14:17.491293+00:00",
+      "finished_at": "2026-12-11T08:15:01.387651+00:00",
+      "layer": "native",
+      "environment": {
+        "site": "shd-test.fp01-b-1211.localhost",
+        "frappe": "16.33.1",
+        "erpnext": "16.34.2",
+        "mariadb": "10.11.14-MariaDB-0ubuntu0.24.04.1"
+      },
+      "commands": [
+        {
+          "command": "run_customer_access_regression.py --site shd-test.fp01-b-1211.localhost",
+          "exit_code": 0,
+          "log": "archive:native-b-002/tests.txt"
+        }
+      ],
+      "baseline_reproduction": {
+        "status": "REPRODUCED",
+        "cross_customer_document_allowed": true,
+        "visible_fixture_requests": 2,
+        "cross_customer_operation_authorized": true,
+        "source_sha256": "9ac66ab141f4a6353a59d7e0a4c6e725b562a34801dbae66584777090ccb5ec2",
+        "method": "Pinned HEAD security module against transaction-local legacy wildcard fixture; actual MariaDB predicate"
+      },
+      "preservation": {
+        "tables": [
+          "User",
+          "Has Role",
+          "SHD Access Grant",
+          "Customer",
+          "SHD Site",
+          "SHD Request"
+        ],
+        "sha256_before": "270676d897b4e3a4b8c59bca3125cd780e5dc65b5c91349cde68777a83c47774",
+        "sha256_after": "270676d897b4e3a4b8c59bca3125cd780e5dc65b5c91349cde68777a83c47774",
+        "unchanged": true
+      },
+      "results": {
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "test_results": [
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_audit_is_readonly_and_restricted_to_administrator",
+          "status": "PASS",
+          "expected": "audit is readonly and restricted to administrator",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_conflicting_roles_rejected_and_legacy_conflict_denied",
+          "status": "PASS",
+          "expected": "conflicting roles rejected and legacy conflict denied",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_customer_cannot_issue_grants_or_write_generic_records",
+          "status": "PASS",
+          "expected": "customer cannot issue grants or write generic records",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_customer_without_site_stays_customer_scoped",
+          "status": "PASS",
+          "expected": "customer without site stays customer scoped",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_foreign_warehouse_rejected",
+          "status": "PASS",
+          "expected": "foreign warehouse rejected",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_internal_role_combinations_remain_supported",
+          "status": "PASS",
+          "expected": "internal role combinations remain supported",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_invalid_legacy_grant_can_be_revoked",
+          "status": "PASS",
+          "expected": "invalid legacy grant can be revoked",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_invalid_legacy_reactivation_rejected",
+          "status": "PASS",
+          "expected": "invalid legacy reactivation rejected",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_invalid_legacy_row_does_not_hide_valid_grant",
+          "status": "PASS",
+          "expected": "invalid legacy row does not hide valid grant",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_legacy_mismatched_site_and_customer_denied",
+          "status": "PASS",
+          "expected": "legacy mismatched site and customer denied",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_legacy_wildcard_denied_by_list_doc_native_and_ai",
+          "status": "PASS",
+          "expected": "legacy wildcard denied by list doc native and ai",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_manager_can_issue_scoped_grants_dispatcher_cannot",
+          "status": "PASS",
+          "expected": "manager can issue scoped grants dispatcher cannot",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_native_service_invoice_scope_and_native_roles_both_apply",
+          "status": "PASS",
+          "expected": "native service invoice scope and native roles both apply",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_native_validation_covers_ignore_permissions_and_install",
+          "status": "PASS",
+          "expected": "native validation covers ignore permissions and install",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_private_file_parent_acl_tracks_customer_scope",
+          "status": "PASS",
+          "expected": "private file parent acl tracks customer scope",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_react_customer_projection_uses_same_policy",
+          "status": "PASS",
+          "expected": "react customer projection uses same policy",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_readonly_and_resource_limits_not_broadened",
+          "status": "PASS",
+          "expected": "readonly and resource limits not broadened",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_register_rejects_customer_wildcard",
+          "status": "PASS",
+          "expected": "register rejects customer wildcard",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_revoked_and_expired_grants_denied",
+          "status": "PASS",
+          "expected": "revoked and expired grants denied",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_role_transition_invalidates_existing_wildcard",
+          "status": "PASS",
+          "expected": "role transition invalidates existing wildcard",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_site_customer_mismatch_rejected",
+          "status": "PASS",
+          "expected": "site customer mismatch rejected",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_staff_company_wide_rights_preserved",
+          "status": "PASS",
+          "expected": "staff company wide rights preserved",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_technician_assignment_still_enforced",
+          "status": "PASS",
+          "expected": "technician assignment still enforced",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_valid_customer_grant_list_document_and_legacy_portal",
+          "status": "PASS",
+          "expected": "valid customer grant list document and legacy portal",
+          "actual": "Native assertions passed"
+        },
+        {
+          "test_id": "smart_helpdesk.tests.customer_access_grants.CustomerAccessGrants.test_wrong_company_customer_relationship_rejected",
+          "status": "PASS",
+          "expected": "wrong company customer relationship rejected",
+          "actual": "Native assertions passed"
+        }
+      ],
+      "limitations": [
+        "Native Python/API calls, not HTTP or browser sessions",
+        "No provider invocation, tenant routing or concurrency verification",
+        "Fixtures use unique synthetic principals and rollback; no changes to existing users or grants"
+      ],
+      "overall_status": "PASS"
+    }
+  ],
+  "entry_policy_files_preserved": {
+    "apps/smart_helpdesk/smart_helpdesk/customer_access.py": true,
+    "apps/smart_helpdesk/smart_helpdesk/hooks.py": true,
+    "apps/smart_helpdesk/smart_helpdesk/security.py": true
+  },
+  "archive": {
+    "path": "../ERP.SmartHelpDesk-artifacts/fp01-review-20261211/2026-12-11-fp01-review-001.zip",
+    "sha256": "604d15258127ab86427d7522902a302dfccd669adaf1dff1fd70667285a4789e",
+    "contains": "native run logs/results, baseline security source, entry fingerprints and preflight error observations"
+  },
+  "verification": {
+    "static_review": "completed in FP01 scope",
+    "native_regression": "PASS 25 tests per site; 50 executions, 25 distinct cases",
+    "daybreak_scan": "BLOCKED",
+    "http": "NOT RUN",
+    "browser": "NOT RUN",
+    "concurrency": "NOT RUN",
+    "full_stock_accounting_flow": "NOT RUN",
+    "live_ai": "NOT RUN"
+  },
+  "limitations": [
+    "Daybreak scan blocked by account/workspace access; local manual review is not Daybreak scanner output",
+    "Synthetic native regression does not prove browser/session/tenant routing or production authorization",
+    "Permission hook tests use synthetic in-memory native invoice/File objects; no ledger submit or real file download",
+    "Source hashes rechecked after tests; concurrent unrelated worktree changes preserved",
+    "Preflight errors and native-a-005 harness TypeError retained; no verdict rewriting"
+  ],
+  "overall_status": "PARTIAL",
+  "documentation_check": {
+    "command": "python scripts/docs/check_docs.py",
+    "exit_code": 0,
+    "status": "PASS",
+    "actual": "108 managed documents; manifest/local paths/authorities/redirects valid",
+    "limitations": "No runtime, remote URL or heading-anchor verification"
+  },
+  "review_report": "docs/saas/final-hardening/fp01-customer-access-grant.md"
+}

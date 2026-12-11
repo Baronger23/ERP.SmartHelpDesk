@@ -30,9 +30,15 @@ def roles(user=None):
 
 
 def grants(user=None):
+    from smart_helpdesk.customer_access import actor_policy, grant_issue
+    user = user or frappe.session.user
+    customer, unsafe = actor_policy(user)
+    if unsafe:
+        return []
     suffix = " FOR UPDATE" if frappe.flags.shd_command else ""
-    return frappe.db.sql("SELECT company,customer,site,warehouse,resource_type,actions,valid_until FROM `tabSHD Access Grant` WHERE user=%s AND status='Active'" + suffix,
-                         user or frappe.session.user, as_dict=True)
+    rows = frappe.db.sql("SELECT company,customer,site,warehouse,resource_type,actions,valid_until FROM `tabSHD Access Grant` WHERE user=%s AND status='Active'" + suffix,
+                         user, as_dict=True)
+    return [row for row in rows if not customer or not grant_issue(row, user=user)]
 
 
 def resource_type(doctype):
@@ -305,6 +311,9 @@ def protect_file(doc, method=None):
 
 
 def guard_write(doc, method=None):
+    if doc.doctype == "SHD Access Grant":
+        from smart_helpdesk.customer_access import validate_grant
+        validate_grant(doc)
     if doc.doctype not in SCHEMAS:
         previous = doc.get_doc_before_save()
         if previous:

@@ -78,3 +78,21 @@ Request details/history chỉ owner membership Active hoặc Platform Admin đư
 ## Final evaluation theo D20
 
 Tám phase chính thức P0–P7; P7 là [Experimental Evaluation & Final Acceptance](p7-experimental-evaluation/README.md). Production cloud/HA/CI-CD/advanced monitoring/DR là Deferred Future Work, không prerequisite local MVP. Model thật NOT RUN theo người dùng. [Final delivery](final-delivery/README.md) dẫn current source/acceptance; historical reports không thay fresh tests.
+
+## FP01 Customer Access Grant — conditional scope contract
+
+[SaaS-D22](decisions.md) giới hạn target `AIS Customer Portal` vào grant có
+Company/Customer hợp lệ và quan hệ qua SHD Site; Site/Warehouse cụ thể phải khớp.
+Customer rỗng không bao giờ là Company-wide grant cho Portal, kể cả legacy grant
+hoặc role thêm sau issuance. Validation ở `operations.register` và native validate
+hook; bộ lọc chung `security.grants` bảo vệ document/list/portal/AI/native SHD-origin
+consumers. Customer scope là explicit management-issued delegation, không suy từ
+email hoặc Contact Authority. Authority approve/accept vẫn là gate độc lập.
+
+Staff System User không có Portal role vẫn được cấp grant Company-wide và nhiều
+internal roles hợp lệ. Portal trộn AIS internal roles bị reject khi lưu User,
+legacy conflict không dùng được SHD grants. Schema Customer vẫn optional cho staff;
+không đổi DocPerm/native ERP permissions hoặc tenant site/database boundary.
+Audit read-only, không tự sửa legacy grants. [FP01 review](final-hardening/fp01-customer-access-grant.md)
+ghi source, native regression và residual risks; Daybreak scan BLOCKED, chưa có
+fresh HTTP/browser/production signoff.

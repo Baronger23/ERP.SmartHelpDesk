@@ -151,3 +151,22 @@ Native owner setup dùng Frappe reset key có hash/expiry/one-time và /update-p
 ## Final evaluation theo D20
 
 Tám phase chính thức P0–P7; P7 là [Experimental Evaluation & Final Acceptance](p7-experimental-evaluation/README.md). Production cloud/HA/CI-CD/advanced monitoring/DR là Deferred Future Work, không prerequisite local MVP. Model thật NOT RUN theo người dùng. [Final delivery](final-delivery/README.md) dẫn current source/acceptance; historical reports không thay fresh tests.
+
+
+## FP02 applicant self-registration supplement
+
+Current local implementation adds [native signup/verification](final-hardening/fp02-applicant-registration.md)
+and guest `/console/sign-up` plus `/console/complete-registration`. Two protected
+User markers track self-registration/native verification; no role before verification.
+POST `shd_platform.applicants.register(email,full_name)` returns a generic
+verification_required response. POST `shd_platform.applicants.complete` grants the
+fixed Owner role only to the authenticated verified applicant. Native User
+password/reset-key/session/CSRF remains authoritative; no new password/token format.
+Bootstrap adds full_name/signup_available/applicant_pending; old CP sites without
+additive metadata retain existing bootstrap behavior and signup-off default.
+P5 review/worker/tenant DTOs and existing manual tenants are compatible.
+
+The opted-in synthetic local mailbox is operator-only; native key expiry/single use
+remain enforced. External SMTP and current browser evidence are not claimed.
+[D23](decisions.md) and [Final Hardening acceptance](final-hardening/acceptance.md)
+qualify current state separately from P2/P5 historical results.

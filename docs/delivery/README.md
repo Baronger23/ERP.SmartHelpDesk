@@ -1,10 +1,31 @@
 # Delivery tracker
 
-Status: Active | Scope: whole product | Updated: 2026-12-10
+Status: Active | Scope: whole product | Updated: 2026-12-11
 
 Đây là nơi duy nhất duy trì trạng thái hiện tại và bước tiếp. Plan giữ thiết
 kế/thứ tự, decision giữ lý do, evidence giữ kết quả từng lần chạy. Cập nhật bảng
 này khi code/check/bằng chứng thay đổi; không tạo status report theo ngày cạnh tranh.
+
+## Showcase SaaS local — 11/12/2026
+
+[SaaS-D21](../saas/decisions.md): runtime `demo` riêng với Console và hai tenant
+AIS/Minh Phát dưới `*.smarthelpdesk.localhost`, reuse Bench/env hiện có, giữ
+runtime/evidence P0–P7. Seed implemented và Verified **native/HTTPS** theo
+[run showcase001](../evidence/runs/2026-12-11-saas-showcase-001/result.json).
+Mỗi tenant 2 khách hàng/6 thiết bị/15 requests/12 WO/9 named accounts; native stock,
+PO/PR một phần/cách ly, PM finding→repair, reviewed knowledge, SI/PE và KPI thật.
+Invoice 2.575.000 VND; AIS outstanding 0, Minh Phát1.030.000 VND.
+
+Đã kiểm18 account logins và workspace có dữ liệu qua HTTPS, customer scope,
+foreign SID 403, GL cân bằng/invoice không xuất kho lần hai; seed lặp và
+stop/start giữ hash 61 business tables mỗi tenant cùng credential digest.
+Domain guards/default compatibility, PowerShell wrapper/native Bench helper
+đã chạy. Browser **BLOCKED**: MCP `list_pages` timeout hai lần, không ảnh hoặc UI
+PASS. Live AI NOT RUN/disabled. [Runbook hiện hành](../saas/final-delivery/local-operation-and-demo.md)
+giữ lệnh start/stop/seed/verify/access, file account private và kịch bản trình diễn.
+Triển khai ở nhánh `codex/saas-realistic-demo`; chưa commit/push/merge hoặc có
+review của thành viên khác. Bước tiếp nếu kiểm UI: kết nối lại Edge hiện có,
+capture từng bước mới trên showcase; không replay ca P7 để bù ảnh.
 
 ## Baseline được biết
 
@@ -407,7 +428,7 @@ riêng, gồm manager profile giống prep007 và manager chỉ AIS Service Mana
 không PO read/select/write/submit, full replacement, guard negatives và atomic
 rollback, cùng hồi quy keeper B01. `dialog-check.json` đạt7checks offline UI
 schema/default/không gọi lookup; không thay browser acceptance. `resume-ready.json`
-đạt43checks chỉ đọc: checkpoint MC06 đúng, old005/prep006/ca học Paid giữ nguyên.
+đạt 43checks chỉ đọc: checkpoint MC06 đúng, old005/prep006/ca học Paid giữ nguyên.
 Browser sau sửa B02 vẫn NOT RUN; cache giao diện site đã clear để lấy form mới,
 không reset hoặc migrate site.
 
@@ -599,3 +620,30 @@ Triển khai local synthetic trên nhánh saas, chưa commit/push/merge. [Pack P
 [D20](../saas/decisions.md) quy định tám phase P0–P7; P7 là [Experimental Evaluation & Final Acceptance](../saas/p7-experimental-evaluation/README.md), phase cuối. Production deployment/cloud/production CI-CD/HA/advanced monitoring/DR là Future Work, không prerequisite local MVP. Hạ tầng/backup/Docker hiện có được giữ. Model thật thiếu credential giữ NOT RUN theo người dùng, không blocker cho các mục tiêu local đã đạt. [Final delivery](../saas/final-delivery/README.md) ghi current acceptance riêng từng lớp; chưa có fresh gate thì không nhận PASS.
 
 P7 fresh final verification: native23/23groups; security27; AI retrieval/ACL22 và governance/recovery44checks PASS; raw browser113PASS/8FAIL có review và recovery2PASS,24responsive/theme cases PASS. [Final acceptance](../saas/p7-experimental-evaluation/acceptance.md) là current status; các số P5/P6 phía trên thuộc handover lịch sử. Model thật NOT RUN, không đổi thành PASS.
+
+## FP01 targeted defensive review — 11/12/2026
+
+[FP01](../saas/final-hardening/fp01-customer-access-grant.md), [SaaS-D22](../saas/decisions.md):
+SEC-01 confirmed trên committed baseline; giữ/review phần grant filter và User/native
+validation đã có trong dirty working tree, thêm command validation sớm và regression
+synthetic.25 native tests/site trên hai database local đạt; before/after hashes của
+sáu bảng User/roles/grants/customer/site/request không đổi sau rollback.
+[Evidence](../evidence/runs/2026-12-11-fp01-review-001/result.json) gắn đúng code hashes.
+
+Daybreak bootstrap `access=denied`, `localSecurityEnabled=false`: standard local
+scan BLOCKED, không cloud/paid fallback. Chưa kiểm HTTP/browser/concurrency/full
+ERP workflow trong FP01. Fix prepared/targeted native verified, chưa đóng final
+signoff; không commit/push/merge hoặc thay roadmap P0–P7. Các thay đổi ngoài FP01
+đang tồn tại/song song được giữ nguyên; kiểm lại fingerprints khi tích hợp.
+
+
+## FP02–FP06 current local completion
+
+[Final Hardening tracker](../saas/final-hardening/README.md) records native applicant
+signup/verification and P5 approval/provisioning, shared Orbit UI polish and the
+explicit AIS+BMS showcase. Additive code preserves existing dirty work and
+Minh Phát/dec09a data. [Role/access/local/demo guide](../saas/final-delivery/local-operation-and-demo.md)
+contains both 12–15-minute and 5-minute scripts. [Regression evidence](../saas/final-hardening/regression-results.md)
+distinguishes actual runs, retained failures and historical P7 outcomes.
+Browser connection is BLOCKED; comprehensive final acceptance remains open pending
+browser evidence and separately managed security review. No P8/cloud/paid services.

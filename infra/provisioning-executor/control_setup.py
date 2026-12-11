@@ -25,6 +25,7 @@ config.update(shd_trusted_ingress_secret=credentials["control_ingress_secret"], 
     shd_platform_executor_socket=str(root / "broker/executor.sock"),
     shd_platform_executor_key_file=str(root / "worker/executor.key"),
     shd_platform_synthetic=True, pause_scheduler=True, enable_scheduler=0, mute_emails=True,
+    shd_platform_worker_user=credentials["worker"],
     host_name=f"https://{site}:{marker['control_port']}")
 atomic_json(path, config)
 frappe.init(site=site, sites_path=".")

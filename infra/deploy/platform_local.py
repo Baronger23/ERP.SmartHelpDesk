@@ -4,6 +4,7 @@ import grp
 import json
 import os
 import pwd
+import re
 import secrets
 import shutil
 import signal
@@ -18,13 +19,20 @@ sys.path.insert(0, str(REPO / "infra/provisioning-executor"))
 from localio import RUN_ID, atomic_json, owned, run
 
 
-def setup(run_id):
+def setup(run_id, domain_suffix=None, control_label="platform"):
     if os.geteuid() == 0 or not RUN_ID.fullmatch(run_id):
         raise ValueError("Run setup as the operator with a valid run ID")
     source = Path.home() / "frappe-bench"
     root = Path.home() / ".local/share/shd-platform" / run_id
+    suffix = domain_suffix or f"p2-{run_id}.localhost"
+    label = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
+    if (not re.fullmatch(rf"{label}(?:\.{label})*\.localhost", suffix)
+            or len(suffix) > 190 or not re.fullmatch(label, control_label)):
+        raise ValueError("Use a local .localhost suffix and a valid control label")
     if root.exists():
         root, previous = owned(root)
+        if domain_suffix and (previous["domain_suffix"] != suffix or previous["control_site"] != control_label + "." + suffix):
+            raise ValueError("Existing runtime domains are immutable; choose a new run ID")
         return root if previous.get("setup_complete") else finish_setup(root)
     for port in (8444, 8445, 11431, 11432, 11433, 11434):
         with socket.socket() as probe:
@@ -33,7 +41,7 @@ def setup(run_id):
     root.mkdir(parents=True, mode=0o700)
     marker = {"run_id": run_id, "root": str(root), "operator_home": str(Path.home()), "operator_uid": os.getuid(),
         "repo": str(REPO), "source_bench": str(source), "synthetic": True,
-        "domain_suffix": f"p2-{run_id}.localhost", "control_site": f"platform.p2-{run_id}.localhost",
+        "domain_suffix": suffix, "control_site": control_label + "." + suffix,
         "pool": "local-" + run_id, "control_port": 8444, "data_port": 8445}
     atomic_json(root / "owner.json", marker)
     for folder in ("operator", "broker", "broker/secrets", "broker/resources", "registry", "tls", "logs", "worker", "control", "data"):
@@ -42,6 +50,10 @@ def setup(run_id):
         "worker": "worker@p2.example.invalid", "password": secrets.token_urlsafe(28), "administrator_password": secrets.token_urlsafe(32),
         "control_ingress_secret": secrets.token_urlsafe(40), "broker_password": secrets.token_urlsafe(32),
         "data_unpublished_secret": secrets.token_urlsafe(40)}
+    if domain_suffix:
+        email_domain = suffix.removesuffix(".localhost") + ".example"
+        for persona in ("admin", "owner", "other", "worker"):
+            credentials[persona] = persona + "@" + email_domain
     atomic_json(root / "operator/demo-credentials.json", credentials)
     (root / "worker/executor.key").write_bytes(secrets.token_bytes(48))
     (root / "registry/signing.key").write_bytes(secrets.token_bytes(48))
@@ -210,7 +222,9 @@ def stop(root):
         if text and Path(f"/proc/{text}/cwd").exists():
             if not Path(f"/proc/{text}/cwd").resolve().is_relative_to(root): raise RuntimeError("PID ownership changed")
             os.killpg(int(text), signal.SIGTERM)
-            for _ in range(100):
+            # RQ's blocking dequeue may take 45s to return after warm shutdown;
+            # gunicorn also drains in-flight requests. Keep data/receipts intact.
+            for _ in range(550 if name == "data-worker" else 350):
                 if not Path(f"/proc/{text}/cwd").exists(): break
                 time.sleep(.1)
             else: raise RuntimeError("Owned process did not stop")
@@ -222,9 +236,11 @@ if __name__ == "__main__":
     parser.add_argument("action", choices=("setup", "start", "stop", "harden", "credentials"))
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--runtime", type=Path)
+    parser.add_argument("--domain-suffix", help="New local runtimes only, e.g. smarthelpdesk.localhost")
+    parser.add_argument("--control-label", default="platform")
     args = parser.parse_args()
     root = args.runtime or Path.home() / ".local/share/shd-platform" / args.run_id
-    if args.action == "setup": root = setup(args.run_id)
+    if args.action == "setup": root = setup(args.run_id, args.domain_suffix, args.control_label)
     elif args.action == "start": start(root)
     elif args.action == "stop": stop(root)
     elif args.action == "harden":
