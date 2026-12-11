@@ -1,0 +1,242 @@
+[
+  {
+    "case_id": "SAAS-WSL",
+    "step_id": "console-login-owner-preflight",
+    "timestamp": "2026-12-11T14:03:54.380+07:00",
+    "actor": "Chủ doanh nghiệp",
+    "route": "/console/sign-in",
+    "purpose": "Mở màn đăng nhập đúng host Control Plane.",
+    "expected": "HTML và form login qua HTTPS hợp lệ.",
+    "actual": "Đã thấy form. Ảnh preflight bị ghi đè khi sửa kiểm tra TLS của công cụ.",
+    "status": "PASS",
+    "document_ids": {},
+    "screenshot": null
+  },
+  {
+    "case_id": "SAAS-WSL",
+    "step_id": "console-login-owner",
+    "timestamp": "2026-12-11T14:04:25.828+07:00",
+    "actor": "Chủ doanh nghiệp",
+    "route": "/console/sign-in",
+    "purpose": "Mở màn đăng nhập đúng host Control Plane.",
+    "expected": "HTML và form login qua HTTPS hợp lệ.",
+    "actual": "Đã thấy form đăng nhập. Ảnh chụp trước khi nhập mật khẩu.",
+    "status": "PASS",
+    "document_ids": {},
+    "screenshot": "screenshots/console-login-owner.png"
+  },
+  {
+    "case_id": "SAAS-WSL",
+    "step_id": "console-form-filled",
+    "timestamp": "2026-12-11T14:04:26.768+07:00",
+    "actor": "Chủ doanh nghiệp",
+    "route": "/console/register",
+    "purpose": "Chuẩn bị đơn để cấp tenant SaaS mới.",
+    "expected": "Tên và slug phù hợp dữ liệu tổng hợp.",
+    "actual": "Đã nhập An Phát Demo và slug an-phat-demo.",
+    "status": "PASS",
+    "document_ids": {},
+    "screenshot": "screenshots/console-form-filled.png"
+  },
+  {
+    "case_id": "SAAS-WSL",
+    "step_id": "console-requested",
+    "timestamp": "2026-12-11T14:04:27.035+07:00",
+    "actor": "Chủ doanh nghiệp",
+    "route": "/console/tenants/85ccfefa-d7e6-4c8a-ba39-d3eb079639aa",
+    "purpose": "Xác nhận đơn được ghi trong Control Plane.",
+    "expected": "Đơn Chờ xét duyệt và có tenant ID.",
+    "actual": "Console hiển thị Chờ xét duyệt.",
+    "status": "PASS",
+    "document_ids": {
+      "tenant_id": "85ccfefa-d7e6-4c8a-ba39-d3eb079639aa"
+    },
+    "screenshot": "screenshots/console-requested.png"
+  },
+  {
+    "case_id": "SAAS-WSL",
+    "step_id": "console-login-admin",
+    "timestamp": "2026-12-11T14:04:29.058+07:00",
+    "actor": "Platform Admin",
+    "route": "/console/sign-in",
+    "purpose": "Mở màn đăng nhập đúng host Control Plane.",
+    "expected": "HTML và form login qua HTTPS hợp lệ.",
+    "actual": "Đã thấy form đăng nhập. Ảnh chụp trước khi nhập mật khẩu.",
+    "status": "PASS",
+    "document_ids": {},
+    "screenshot": "screenshots/console-login-admin.png"
+  },
+  {
+    "case_id": "SAAS-WSL",
+    "step_id": "console-approval-filled",
+    "timestamp": "2026-12-11T14:04:29.966+07:00",
+    "actor": "Platform Admin",
+    "route": "/console/tenants/85ccfefa-d7e6-4c8a-ba39-d3eb079639aa",
+    "purpose": "Kiểm đơn và lý do cấp tenant.",
+    "expected": "Đúng tenant và có lý do phê duyệt.",
+    "actual": "Form duyệt An Phát Demo sẵn sàng.",
+    "status": "PASS",
+    "document_ids": {
+      "tenant_id": "85ccfefa-d7e6-4c8a-ba39-d3eb079639aa"
+    },
+    "screenshot": "screenshots/console-approval-filled.png"
+  },
+  {
+    "case_id": "SAAS-WSL",
+    "step_id": "console-approval-accepted",
+    "timestamp": "2026-12-11T14:04:30.165+07:00",
+    "actor": "Platform Admin",
+    "route": "/console/tenants/85ccfefa-d7e6-4c8a-ba39-d3eb079639aa",
+    "purpose": "Theo dõi job sau quyết định phê duyệt.",
+    "expected": "Hệ thống tiếp nhận thao tác và cấp operation ID.",
+    "actual": "Đã có job provisioning.",
+    "status": "PASS",
+    "document_ids": {
+      "tenant_id": "85ccfefa-d7e6-4c8a-ba39-d3eb079639aa",
+      "slug": "an-phat-demo",
+      "operation_id": "16250bd5-9c8b-4593-a354-4fa5ccbf8da0",
+      "site_url": "https://an-phat-demo.p2-wsl-demo.localhost:8445",
+      "activate_operation_id": "b337e6c1-a246-4944-abb7-809632d7ae02"
+    },
+    "screenshot": "screenshots/console-approval-accepted.png"
+  },
+  {
+    "case_id": "SAAS-WSL",
+    "step_id": "console-active",
+    "timestamp": "2026-12-11T14:06:14.835+07:00",
+    "actor": "Platform Admin",
+    "route": "/console/tenants/85ccfefa-d7e6-4c8a-ba39-d3eb079639aa",
+    "purpose": "Đối chiếu tenant hoạt động và các link workspace.",
+    "expected": "Active, có link Desk, Operations, Technician và Portal.",
+    "actual": "Console đã công bố các link vào tenant.",
+    "status": "PASS",
+    "document_ids": {
+      "tenant_id": "85ccfefa-d7e6-4c8a-ba39-d3eb079639aa",
+      "slug": "an-phat-demo",
+      "operation_id": "16250bd5-9c8b-4593-a354-4fa5ccbf8da0",
+      "site_url": "https://an-phat-demo.p2-wsl-demo.localhost:8445",
+      "activate_operation_id": "b337e6c1-a246-4944-abb7-809632d7ae02"
+    },
+    "screenshot": "screenshots/console-active.png"
+  },
+  {
+    "case_id": "SAAS-WSL",
+    "step_id": "tenant-login-desk",
+    "timestamp": "2026-12-11T14:06:45.246+07:00",
+    "actor": "Quản trị doanh nghiệp",
+    "route": "/login",
+    "purpose": "Mở màn đăng nhập đúng site doanh nghiệp.",
+    "expected": "Form đăng nhập xuất hiện qua HTTPS.",
+    "actual": "Form đã hiển thị trước khi nhập thông tin đăng nhập.",
+    "status": "PASS",
+    "document_ids": {
+      "tenant_id": "85ccfefa-d7e6-4c8a-ba39-d3eb079639aa"
+    },
+    "screenshot": "screenshots/tenant-login-desk.png"
+  },
+  {
+    "case_id": "SAAS-WSL",
+    "step_id": "tenant-desk",
+    "timestamp": "2026-12-11T14:06:50.182+07:00",
+    "actor": "Quản trị doanh nghiệp",
+    "route": "/desk/shd-work-order/idrabslp75",
+    "purpose": "Mở chứng từ gói công việc bằng Desk của tenant.",
+    "expected": "Gói Demo hiện ở trạng thái Assigned.",
+    "actual": "Desk đã mở gói Demo và đọc đúng trạng thái.",
+    "status": "PASS",
+    "document_ids": {
+      "work_order_id": "idrabslp75"
+    },
+    "screenshot": "screenshots/tenant-desk.png"
+  },
+  {
+    "case_id": "SAAS-WSL",
+    "step_id": "tenant-login-ops",
+    "timestamp": "2026-12-11T14:06:50.940+07:00",
+    "actor": "Quản trị doanh nghiệp",
+    "route": "/ops/sign-in",
+    "purpose": "Mở màn đăng nhập đúng site doanh nghiệp.",
+    "expected": "Form đăng nhập xuất hiện qua HTTPS.",
+    "actual": "Form đã hiển thị trước khi nhập thông tin đăng nhập.",
+    "status": "PASS",
+    "document_ids": {
+      "tenant_id": "85ccfefa-d7e6-4c8a-ba39-d3eb079639aa"
+    },
+    "screenshot": "screenshots/tenant-login-ops.png"
+  },
+  {
+    "case_id": "SAAS-WSL",
+    "step_id": "tenant-ops",
+    "timestamp": "2026-12-11T14:06:52.532+07:00",
+    "actor": "Quản trị doanh nghiệp",
+    "route": "/ops/service",
+    "purpose": "Mở lại route sâu Ops để đọc yêu cầu trong hàng đợi SLA.",
+    "expected": "Có quyền Ops và thấy yêu cầu demo.",
+    "actual": "Đã đọc cùng yêu cầu mẫu trong hàng đợi SLA.",
+    "status": "PASS",
+    "document_ids": {
+      "request_id": "idq8em4bhn"
+    },
+    "screenshot": "screenshots/tenant-ops.png"
+  },
+  {
+    "case_id": "SAAS-WSL",
+    "step_id": "tenant-login-portal",
+    "timestamp": "2026-12-11T14:06:53.507+07:00",
+    "actor": "Khách Portal",
+    "route": "/portal/sign-in",
+    "purpose": "Mở màn đăng nhập đúng site doanh nghiệp.",
+    "expected": "Form đăng nhập xuất hiện qua HTTPS.",
+    "actual": "Form đã hiển thị trước khi nhập thông tin đăng nhập.",
+    "status": "PASS",
+    "document_ids": {
+      "tenant_id": "85ccfefa-d7e6-4c8a-ba39-d3eb079639aa"
+    },
+    "screenshot": "screenshots/tenant-login-portal.png"
+  },
+  {
+    "case_id": "SAAS-WSL",
+    "step_id": "tenant-portal",
+    "timestamp": "2026-12-11T14:06:55.517+07:00",
+    "actor": "Khách Portal",
+    "route": "/portal/requests/idq8em4bhn",
+    "purpose": "Đọc chi tiết yêu cầu dưới vai trò khách Portal.",
+    "expected": "Có quyền Portal và thấy nội dung yêu cầu thuộc phạm vi.",
+    "actual": "Đã mở yêu cầu demo trên Portal.",
+    "status": "PASS",
+    "document_ids": {
+      "request_id": "idq8em4bhn"
+    },
+    "screenshot": "screenshots/tenant-portal.png"
+  },
+  {
+    "case_id": "SAAS-WSL",
+    "step_id": "tenant-login-tech",
+    "timestamp": "2026-12-11T14:06:56.562+07:00",
+    "actor": "Kỹ thuật viên",
+    "route": "/tech/sign-in",
+    "purpose": "Mở màn đăng nhập đúng site doanh nghiệp.",
+    "expected": "Form đăng nhập xuất hiện qua HTTPS.",
+    "actual": "Form đã hiển thị trước khi nhập thông tin đăng nhập.",
+    "status": "PASS",
+    "document_ids": {
+      "tenant_id": "85ccfefa-d7e6-4c8a-ba39-d3eb079639aa"
+    },
+    "screenshot": "screenshots/tenant-login-tech.png"
+  },
+  {
+    "case_id": "SAAS-WSL",
+    "step_id": "tenant-tech",
+    "timestamp": "2026-12-11T14:06:58.000+07:00",
+    "actor": "Kỹ thuật viên",
+    "route": "/tech/work/idrabslp75",
+    "purpose": "Đọc gói công việc đã giao cho kỹ thuật viên.",
+    "expected": "Có quyền Tech và thấy gói công việc được giao.",
+    "actual": "Tech đã hiển thị đúng gói công việc.",
+    "status": "PASS",
+    "document_ids": {
+      "work_order_id": "idrabslp75"
+    },
+    "screenshot": "screenshots/tenant-tech.png"
+  }
+]

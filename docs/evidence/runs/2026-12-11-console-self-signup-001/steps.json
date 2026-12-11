@@ -1,0 +1,181 @@
+[
+  {
+    "case_id": "SIGNUP-01",
+    "step_id": "01-signup-form",
+    "at": "2026-12-11T16:28:15.812+07:00",
+    "actor": "Khách chưa đăng nhập",
+    "route": "/console/sign-up",
+    "purpose": "Điền họ tên, email thử trên form tự đăng ký",
+    "action": "Điền họ tên, email thử trên form tự đăng ký",
+    "expected": "Có form từ màn đăng nhập",
+    "actual": "Đã mở và điền form",
+    "status": "PASS",
+    "document_ids": [
+      "customer-selfsignup-1211b@example.invalid"
+    ],
+    "screenshot": "screenshots/01-signup-form.png"
+  },
+  {
+    "case_id": "SIGNUP-01",
+    "step_id": "02-verification-form",
+    "at": "2026-12-11T16:28:16.345+07:00",
+    "actor": "Khách chưa đăng nhập",
+    "route": "/console/sign-up",
+    "purpose": "Gửi mã xác minh",
+    "action": "Gửi mã xác minh",
+    "expected": "Bước xác minh hiện ra, chưa có User",
+    "actual": "HTTP 202, hộp thư local nhận mã, kiểm MariaDB chưa có User",
+    "status": "PASS",
+    "document_ids": [
+      "customer-selfsignup-1211b@example.invalid"
+    ],
+    "screenshot": "screenshots/02-verification-form.png"
+  },
+  {
+    "case_id": "SIGNUP-02",
+    "step_id": "03-invalid-code",
+    "at": "2026-12-11T16:29:05.378+07:00",
+    "actor": "Khách chưa đăng nhập",
+    "route": "/console/sign-up",
+    "purpose": "Nhập mã sai",
+    "action": "Nhập mã sai",
+    "expected": "Không tạo User, giải thích mã sai hoặc hết hạn",
+    "actual": "Ops Console báo mã sai/đã dùng/hết hạn; xóa trường mã và mật khẩu trước khi chụp",
+    "status": "PASS",
+    "document_ids": [
+      "customer-selfsignup-1211b@example.invalid"
+    ],
+    "screenshot": "screenshots/03-invalid-code.png"
+  },
+  {
+    "case_id": "SIGNUP-02",
+    "step_id": "04-account-verified",
+    "at": "2026-12-11T16:29:13.773+07:00",
+    "actor": "Người đăng ký",
+    "route": "/console/sign-in",
+    "purpose": "Xác minh mã đúng, đặt mật khẩu Console",
+    "action": "Xác minh mã đúng, đặt mật khẩu Console",
+    "expected": "Chuyển về đăng nhập có thông báo xác minh",
+    "actual": "Hiện Email đã được xác minh; native tạo Website User với đúng role SHD Tenant Owner",
+    "status": "PASS",
+    "document_ids": [
+      "customer-selfsignup-1211b@example.invalid"
+    ],
+    "screenshot": "screenshots/04-account-verified.png"
+  },
+  {
+    "case_id": "SIGNUP-03",
+    "step_id": "05-owner-console",
+    "at": "2026-12-11T16:29:35.244+07:00",
+    "actor": "SHD Tenant Owner",
+    "route": "/console/tenants",
+    "purpose": "Đăng nhập bằng tài khoản vừa tạo",
+    "action": "Đăng nhập bằng tài khoản vừa tạo",
+    "expected": "Hiện Doanh nghiệp của tôi và nút đăng ký",
+    "actual": "Console nhận login và quyền đăng ký",
+    "status": "PASS",
+    "document_ids": [
+      "customer-selfsignup-1211b@example.invalid"
+    ],
+    "screenshot": "screenshots/05-owner-console.png"
+  },
+  {
+    "case_id": "SIGNUP-03",
+    "step_id": "06-tenant-request-form",
+    "at": "2026-12-11T16:30:01.813+07:00",
+    "actor": "SHD Tenant Owner",
+    "route": "/console/register",
+    "purpose": "Điền doanh nghiệp và subdomain",
+    "action": "Điền doanh nghiệp và subdomain",
+    "expected": "Email quản trị lấy từ tài khoản đã xác minh",
+    "actual": "Form hiện đúng email ở trường chỉ đọc",
+    "status": "PASS",
+    "document_ids": [
+      "customer-selfsignup-1211b@example.invalid",
+      "console-tu-dang-ky-1211b"
+    ],
+    "screenshot": "screenshots/06-tenant-request-form.png"
+  },
+  {
+    "case_id": "SIGNUP-03",
+    "step_id": "07-awaiting-approval",
+    "at": "2026-12-11T16:30:06.426+07:00",
+    "actor": "SHD Tenant Owner",
+    "route": "/console/tenants/e2d0c6f0-f50a-4e6d-bec2-b22c185af6dc",
+    "purpose": "Gửi yêu cầu tạo site",
+    "action": "Gửi yêu cầu tạo site",
+    "expected": "Chờ xét duyệt; chưa có binding và job",
+    "actual": "Console hiện Chờ xét duyệt, kiểm native Requested và 0 job",
+    "status": "PASS",
+    "document_ids": [
+      "e2d0c6f0-f50a-4e6d-bec2-b22c185af6dc"
+    ],
+    "screenshot": "screenshots/07-awaiting-approval.png"
+  },
+  {
+    "case_id": "SIGNUP-04",
+    "step_id": "08-admin-review",
+    "at": "2026-12-11T16:30:51.364+07:00",
+    "actor": "SHD Platform Admin",
+    "route": "/console/tenants/e2d0c6f0-f50a-4e6d-bec2-b22c185af6dc",
+    "purpose": "Mở đúng yêu cầu ở phiên admin và nhập lý do duyệt",
+    "action": "Mở đúng yêu cầu ở phiên admin và nhập lý do duyệt",
+    "expected": "Có hành động Chấp thuận & khởi tạo",
+    "actual": "Form xác nhận hiện cùng tenant và lý do tổng hợp",
+    "status": "PASS",
+    "document_ids": [
+      "e2d0c6f0-f50a-4e6d-bec2-b22c185af6dc"
+    ],
+    "screenshot": "screenshots/08-admin-review.png"
+  },
+  {
+    "case_id": "SIGNUP-04",
+    "step_id": "09-admin-approved",
+    "at": "2026-12-11T16:30:52.162+07:00",
+    "actor": "SHD Platform Admin",
+    "route": "/console/tenants/e2d0c6f0-f50a-4e6d-bec2-b22c185af6dc",
+    "purpose": "Duyệt yêu cầu",
+    "action": "Duyệt yêu cầu",
+    "expected": "Review chuyển Verified, worker nhận job",
+    "actual": "Console hiện Đã chấp thuận; native admin demo là reviewer",
+    "status": "PASS",
+    "document_ids": [
+      "e2d0c6f0-f50a-4e6d-bec2-b22c185af6dc"
+    ],
+    "screenshot": "screenshots/09-admin-approved.png"
+  },
+  {
+    "case_id": "SIGNUP-05",
+    "step_id": "10-tenant-active",
+    "at": "2026-12-11T16:33:52.740+07:00",
+    "actor": "SHD Tenant Owner",
+    "route": "/console/tenants/e2d0c6f0-f50a-4e6d-bec2-b22c185af6dc",
+    "purpose": "Mở lại yêu cầu sau khi worker hoàn tất",
+    "action": "Mở lại yêu cầu sau khi worker hoàn tất",
+    "expected": "Hiện Active và link site",
+    "actual": "Console hiện Đang hoạt động, job provision và activate đều Succeeded",
+    "status": "PASS",
+    "document_ids": [
+      "e2d0c6f0-f50a-4e6d-bec2-b22c185af6dc",
+      "console-tu-dang-ky-1211b"
+    ],
+    "screenshot": "screenshots/10-tenant-active.png"
+  },
+  {
+    "case_id": "SIGNUP-05",
+    "step_id": "11-tenant-desk-login",
+    "at": "2026-12-11T16:33:53.460+07:00",
+    "actor": "SHD Tenant Owner",
+    "route": "/desk/ → /login",
+    "purpose": "Theo link Desk từ Console",
+    "action": "Theo link Desk từ Console",
+    "expected": "Đến đúng hostname mới và hiện đăng nhập riêng",
+    "actual": "Desk yêu cầu đăng nhập tenant, phiên Console giữ tách biệt",
+    "status": "PASS",
+    "document_ids": [
+      "e2d0c6f0-f50a-4e6d-bec2-b22c185af6dc",
+      "console-tu-dang-ky-1211b"
+    ],
+    "screenshot": "screenshots/11-tenant-desk-login.png"
+  }
+]

@@ -142,6 +142,10 @@ có; start_visit tái kiểm thời điểm bắt đầu thực tế. Việc cho
 đủ vật tư cho một phần visit cần workflow partial-plan được định nghĩa, không
 tự bỏ guard để chạy nhiều visit. Không thay tổng lượng/giá đã duyệt ở C04.
 
+Khi đóng yêu cầu đã nghiệm thu, phát hành sự kiện giải phóng phần hold còn dư
+tại kho cấp cho các gói đã nghiệm thu. Nếu còn hàng ở kho tác nghiệp, kho ghi
+phiếu trả trước khi đóng. Mục bổ sung của C-D08 mô tả lý do và xử lý hàng đến muộn.
+
 ### 5.2 Write sẽ triển khai
 
 | Command | Input tối thiểu | Quy tắc ghi / output |

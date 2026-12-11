@@ -19,6 +19,9 @@ from smart_helpdesk.core import (
 )
 from smart_helpdesk.security import require
 
+COMPLETED_WORK = ("Technically complete", "Customer accepted", "Closed", "Cancelled")
+OPEN_HOLD = ("Held", "Partially consumed")
+
 
 def bin_balance(item, warehouse, company):
     wh = frappe.get_doc("Warehouse", warehouse)
@@ -80,7 +83,9 @@ def declare_materials(work_order_id, requirements):
         frappe.throw("Material requirements must be an array")
     keys = set()
     for row in entries:
-        if set(row) != {"item", "warehouse", "quantity"} or (row["item"], row["warehouse"]) in keys:
+        if (not isinstance(row, dict) or set(row) != {"item", "warehouse", "quantity"}
+                or not all(isinstance(row[field], str) and row[field].strip() for field in ("item", "warehouse"))
+                or (row["item"], row["warehouse"]) in keys):
             frappe.throw("Unique item, warehouse, quantity rows required")
         keys.add((row["item"], row["warehouse"]))
         row["quantity"] = str(number(row["quantity"]))
@@ -113,6 +118,8 @@ def available_stock(work_order_id, item, warehouse):
 @command("AIS Warehouse Keeper", "AIS Dispatcher")
 def reserve(work_order_id, item, warehouse, quantity, expires_at):
     wo = work_order(work_order_id)
+    if wo.status in COMPLETED_WORK:
+        frappe.throw("MATERIAL_WORK_COMPLETE: Gói đã hoàn thành, không thể giữ thêm vật tư.")
     usable_warehouse(wo, warehouse)
     qty = number(quantity)
     if get_datetime(expires_at) <= now_datetime():
@@ -139,9 +146,59 @@ def release_reservation(reservation, reason):
     doc = locked("SHD Reservation", reservation)
     if doc.status not in ("Held", "Partially consumed") or not reason.strip():
         frappe.throw("Open reservation and release reason required")
-    change(doc, "ReservationReleased", {"remaining_qty": 0, "status": "Released",
-        "details": {**(data(doc.details) or {}), "reason": reason}})
+    release_hold(doc, reason)
     return result(doc)
+
+
+def release_hold(doc, reason, request=None):
+    details = {**(data(doc.details) or {}), "reason": reason}
+    if request:
+        details["released_on_request"] = request
+    change(doc, "ReservationReleased", {"remaining_qty": 0, "status": "Released", "details": details})
+
+
+def custody_source(row):
+    return row.get("source_reservation") or (data(row.details) or {}).get("source_reservation")
+
+
+def work_reservations(work_order_id, *, for_update=True):
+    suffix = " FOR UPDATE" if for_update else ""
+    return frappe.db.sql(
+        """SELECT name, quantity, status, remaining_qty, source_reservation, details
+           FROM `tabSHD Reservation` WHERE work_order=%s ORDER BY name""" + suffix,
+        work_order_id, as_dict=True,
+    )
+
+
+def unused_at_custody(row, reservations, *, for_update=True):
+    suffix = " FOR UPDATE" if for_update else ""
+    moved = [other.quantity for other in reservations if custody_source(other) == row.name]
+    used = frappe.db.sql(
+        "SELECT quantity FROM `tabSHD Material Use` WHERE reservation=%s" + suffix, row.name, pluck=True,
+    )
+    returned = frappe.db.sql(
+        "SELECT quantity FROM `tabSHD Material Return` WHERE reservation=%s" + suffix, row.name, pluck=True,
+    )
+    return Decimal(str(row.quantity)) - sum((Decimal(str(qty)) for qty in moved + used + returned), Decimal(0))
+
+
+def settle_request_materials(wo, request):
+    # Caller holds the work order lock, which serializes reserve/transfer/consume/return.
+    reservations = work_reservations(wo.name)
+    for row in reservations:
+        if custody_source(row) and unused_at_custody(row, reservations) > 0:
+            frappe.throw(
+                "MATERIAL_RETURN_REQUIRED: Còn vật tư chưa dùng đã chuyển sang kho tác nghiệp. "
+                "Nhân viên kho cần ghi nhận Trả vật tư chưa dùng về kho trước khi đóng yêu cầu."
+            )
+    released = []
+    for row in reservations:
+        if row.status in OPEN_HOLD and row.remaining_qty > 0:
+            # This only reduces a reservation. It does not move stock or write to Bin/SLE.
+            doc = frappe.get_doc("SHD Reservation", row.name, for_update=True)
+            release_hold(doc, "Giải phóng vật tư dư khi đóng yêu cầu: " + request, request)
+            released.append(doc.name)
+    return released
 
 
 @command("AIS Warehouse Keeper", "AIS Field Technician")
@@ -221,12 +278,7 @@ def return_unused_material(reservation, expected_revision, target_warehouse, qua
     if isinstance(expected_revision, bool) or str(expected_revision) != str(doc.revision):
         frappe.throw("STALE_VERSION: reservation changed")
     qty = number(quantity)
-    custody = frappe.get_all("SHD Reservation", filters={"work_order": wo.name},
-                             fields=["quantity", "source_reservation", "details"])
-    moved = [r.quantity for r in custody if (r.source_reservation or (data(r.details) or {}).get("source_reservation")) == doc.name]
-    used = frappe.get_all("SHD Material Use", filters={"reservation": doc.name}, pluck="quantity")
-    returned = frappe.get_all("SHD Material Return", filters={"reservation": doc.name}, pluck="quantity")
-    unconsumed = Decimal(str(doc.quantity)) - sum((Decimal(str(q)) for q in moved + used + returned), Decimal(0))
+    unconsumed = unused_at_custody(doc, work_reservations(wo.name))
     if qty > unconsumed:
         frappe.throw("Return exceeds traced unused material at this custody location")
     remaining = Decimal(str(doc.remaining_qty)) if doc.status in ("Held", "Partially consumed") else Decimal(0)
@@ -475,7 +527,8 @@ def _post_checked_purchase_receipt(po, demand, accepted, rejected, rejected_ware
 @command("AIS Warehouse Keeper")
 def receive_purchase(demand, accepted_quantity, rejected_quantity="0", rejected_warehouse=None, purchase_order=None):
     doc = locked("SHD Demand", demand)
-    usable_warehouse(read("SHD Work Order", doc.work_order), doc.warehouse)
+    wo = locked("SHD Work Order", doc.work_order, "read")
+    usable_warehouse(wo, doc.warehouse)
     if not doc.purchase_order:
         frappe.throw("Approved purchase order required")
     po = frappe.get_doc("Purchase Order", purchase_order or doc.purchase_order, for_update=True)
@@ -489,13 +542,13 @@ def receive_purchase(demand, accepted_quantity, rejected_quantity="0", rejected_
     if rejected:
         if not rejected_warehouse or rejected_warehouse == doc.warehouse:
             frappe.throw("Rejected stock must go to a separate quarantine warehouse")
-        warehouse_scope(read("SHD Work Order", doc.work_order), rejected_warehouse)
+        warehouse_scope(wo, rejected_warehouse)
         wh = frappe.get_doc("Warehouse", rejected_warehouse)
         if wh.company != doc.company or wh.is_group or wh.disabled or not wh.get("is_rejected_warehouse"):
             frappe.throw("Rejected stock requires an active, marked quarantine warehouse in the same company")
     receipt = _post_checked_purchase_receipt(po, doc, accepted, rejected, rejected_warehouse)
     from smart_helpdesk.procurement import allocation, allocated_quantity
-    if accepted and (data(doc.details) or {}).get("allocation_initialized"):
+    if accepted and wo.status not in COMPLETED_WORK and (data(doc.details) or {}).get("allocation_initialized"):
         from datetime import timedelta
         remaining = max(Decimal(0), Decimal(str(doc.quantity)) - (allocated_quantity(doc) or Decimal(0)))
         assign_qty = min(accepted, remaining)
@@ -508,7 +561,8 @@ def receive_purchase(demand, accepted_quantity, rejected_quantity="0", rejected_
     target = Decimal(str((data(doc.details) or {}).get("net_quantity", doc.quantity)))
     covered = allocated_quantity(doc)
     fulfilled = covered >= Decimal(str(doc.quantity)) if covered is not None else Decimal(str(accepted_total)) >= target
-    change(doc, "SupplyReceived", {"status": "Fulfilled" if fulfilled else "Partially fulfilled",
+    status = doc.status if wo.status in COMPLETED_WORK else "Fulfilled" if fulfilled else "Partially fulfilled"
+    change(doc, "SupplyReceived", {"status": status,
         "details": {**(data(doc.details) or {}), "accepted_total": str(accepted_total), "last_receipt": receipt.name,
                     "last_rejected_quantity": str(rejected)}})
     return {**result(doc), "purchase_receipt": receipt.name, "accepted_quantity": str(accepted), "rejected_quantity": str(rejected)}

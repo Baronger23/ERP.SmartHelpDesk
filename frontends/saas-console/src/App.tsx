@@ -8,11 +8,26 @@ import { SidebarContext, useSidebar, useSidebarState } from '@shd/ui/sidebar'
 import { ApiError, rpc, setCsrf, signIn, signOut } from '@shd/frappe-client'
 import type { Action, AuditList, Bootstrap, MutationResult, Operation, Tenant, TenantList } from '@shd/platform-contracts'
 
+import { Signup } from './Signup'
+
 const StateChart = lazy(() => import('./StateChart'))
 
 const labels: Record<string, string> = {Requested: 'Chưa khởi tạo', Verified: 'Đã xác nhận', Provisioning: 'Đang khởi tạo', Ready: 'Chờ kích hoạt', Active: 'Đang hoạt động', Failed: 'Cần xử lý', Suspended: 'Tạm ngưng', Decommissioning: 'Đang lưu trữ', Archived: 'Đã lưu trữ', Pending: 'Chờ xử lý', Queued: 'Đang chờ', Running: 'Đang thực hiện', Succeeded: 'Hoàn tất', ManualReview: 'Cần kiểm tra thủ công', Expired: 'Hết hạn', Revoked: 'Đã thu hồi', Rejected: 'Đã từ chối'}
 const actionLabels: Record<Action, string> = {confirm: 'Chấp thuận & khởi tạo', reject: 'Từ chối yêu cầu', activate: 'Xác nhận kích hoạt', suspend: 'Tạm ngưng', resume: 'Tiếp tục cung cấp', retry: 'Thử lại khởi tạo', renew: 'Gia hạn quyền sử dụng', decommission: 'Lưu trữ doanh nghiệp', inspect: 'Kiểm tra dữ liệu hiện có', adopt: 'Tiếp nhận dữ liệu đã kiểm tra'}
 const errorLabels: Record<string, string> = {AUTH_FAILED: 'Email hoặc mật khẩu chưa đúng.', AUTH_REQUIRED: 'Phiên đã hết hạn. Vui lòng đăng nhập lại.', FORBIDDEN: 'Bạn không có quyền thực hiện thao tác này.', NOT_FOUND: 'Không tìm thấy doanh nghiệp trong phạm vi của bạn.', SLUG_UNAVAILABLE: 'Mã doanh nghiệp đã được sử dụng.', VERSION_CONFLICT: 'Trạng thái đã thay đổi. Hãy tải lại trước khi thực hiện.', IDEMPOTENCY_CONFLICT: 'Lượt yêu cầu này có nội dung khác. Hãy kiểm tra trạng thái trước khi tạo lượt mới.', OPERATION_IN_PROGRESS: 'Một thao tác đang được xử lý. Vui lòng chờ kết quả.', INVALID_SLUG: 'Mã cần 3–40 ký tự thường, số hoặc dấu gạch ngang, bắt đầu bằng chữ.', POOL_CAPACITY_REACHED: 'Hệ thống chưa đủ tài nguyên để nhận thêm yêu cầu.', INVALID_COMPANY:'Tên doanh nghiệp cần ít nhất hai ký tự có nội dung.', CONTACT_NAME_REQUIRED:'Vui lòng nhập tên người liên hệ có ít nhất hai ký tự.', INVALID_CONTACT:'Thông tin liên hệ vượt giới hạn hoặc chưa hợp lệ.', INVALID_ADMIN_EMAIL:'Email quản trị phải trùng với tài khoản nền tảng đã đăng nhập.', REASON_REQUIRED:'Vui lòng ghi lý do từ 5 đến 500 ký tự.'}
+Object.assign(errorLabels, {
+  SIGNUP_DISABLED: 'Tính năng tự đăng ký hiện đang tắt.',
+  SIGNUP_ALREADY_SIGNED_IN: 'Bạn đã có phiên đăng nhập. Vui lòng đăng xuất trước khi tạo tài khoản khác.',
+  SIGNUP_INVALID_EMAIL: 'Vui lòng nhập một địa chỉ email hợp lệ.',
+  SIGNUP_INVALID_NAME: 'Vui lòng nhập họ và tên từ 2 đến 100 ký tự.',
+  SIGNUP_DEMO_EMAIL_REQUIRED: 'Hãy dùng email demo thuộc example.invalid, ví dụ khach-demo@example.invalid.',
+  SIGNUP_CODE_DISABLED: 'Bản demo đã chuyển sang đăng ký trực tiếp. Hãy tải lại màn đăng ký.',
+  SIGNUP_EMAIL_IN_USE: 'Email demo này đã có tài khoản. Hãy đăng nhập hoặc chọn email mẫu khác.',
+  SIGNUP_DELIVERY_UNAVAILABLE: 'Chưa gửi được mã xác minh. Vui lòng thử lại sau.',
+  SIGNUP_RATE_LIMITED: 'Bạn đã yêu cầu hoặc thử mã quá nhiều lần. Vui lòng chờ rồi thử lại.',
+  SIGNUP_CODE_INVALID: 'Mã xác minh sai, đã dùng hoặc hết hạn. Kiểm tra mã mới nhất hoặc gửi lại mã.',
+  SIGNUP_PASSWORD_WEAK: 'Mật khẩu cần từ 12 đến 128 ký tự và đủ mạnh. Hãy chọn mật khẩu dài, tránh tên hoặc email của bạn.',
+})
 function message(error: unknown) { return error instanceof ApiError ? errorLabels[error.code] || `Chưa thực hiện được yêu cầu (${error.code}).` : 'Chưa xác nhận được kết quả. Hãy kiểm tra kết nối và thử lại cùng lượt yêu cầu.' }
 function Status({value}: {value: string}) { return <Badge dot variant={value === 'Active' || value === 'Succeeded' ? 'success' : value === 'Failed' || value === 'ManualReview' || value === 'Rejected' ? 'danger' : value === 'Suspended' ? 'warning' : 'neutral'}>{labels[value] || value}</Badge> }
 function Brand() { return <div className="flex items-center gap-3"><div className="w-9 h-9 rounded-xl bg-orbit-primary grid place-items-center text-white glow-primary"><Wrench size={19}/></div><span className="text-slate-100 font-semibold tracking-tight">Smart HelpDesk</span></div> }
@@ -36,6 +51,7 @@ export default function App() {
   const authorized = Boolean(boot.user && (boot.is_admin || boot.can_register))
   return <Auth.Provider value={{boot, reload}}><Routes key={(boot.user || 'guest') + ':' + boot.is_admin + ':' + boot.can_register}>
     <Route path="/sign-in" element={authorized ? <Navigate to="/tenants" replace/> : boot.user ? <AccessDenied/> : <Login/>}/>
+    <Route path="/sign-up" element={boot.user || !boot.can_sign_up ? <Navigate to="/sign-in" replace/> : <Signup formatError={message} demoWithoutVerification={Boolean(boot.demo_signup_without_verification)}/>}/>
     <Route element={authorized ? <Layout/> : boot.user ? <AccessDenied/> : <Navigate to="/sign-in" replace/>}>
       <Route index element={<Navigate to="/tenants" replace/>}/>
       <Route path="/tenants" element={<Tenants/>}/>
@@ -55,7 +71,8 @@ function AccessDenied() {
 }
 
 function Login() {
-  const {reload} = useContext(Auth)
+  const {boot,reload} = useContext(Auth)
+  const signup = useLocation().state as { signupMessage?: string; email?: string } | null
   const [busy, setBusy] = useState(false), [error, setError] = useState('')
   return <div className="min-h-screen bg-orbit-bg flex">
     <aside className="hidden lg:flex w-1/2 flex-col justify-between p-12 border-r border-orbit-border relative"><Brand/>
@@ -66,10 +83,13 @@ function Login() {
     <main className="flex-1 grid place-items-center p-6 relative"><motion.div initial={{opacity: 0, y: 12}} animate={{opacity: 1, y: 0}} className="w-full max-w-sm">
       <div className="lg:hidden mb-10"><Brand/></div><h1 className="text-2xl font-semibold text-slate-100">Đăng nhập</h1><p className="text-slate-400 text-sm mt-2 mb-8">Truy cập tài khoản nền tảng của bạn.</p>
       <form className="space-y-5" onSubmit={async event => {event.preventDefault(); if (busy) return; const form = new FormData(event.currentTarget); setBusy(true); setError(''); try {await signIn(String(form.get('email')), String(form.get('password'))); await reload()} catch(err) {setError(message(err))} finally {setBusy(false)}}}>
-        <Input id="login-email" label="Email" name="email" type="email" autoComplete="username" required/>
+        {signup?.signupMessage&&<p role="status" className="rounded-lg border border-orbit-border px-4 py-3 text-sm text-slate-300">{signup.signupMessage}</p>}
+        <Input id="login-email" label="Email" name="email" type="email" autoComplete="username" defaultValue={signup?.email} required/>
         <Input id="login-password" label="Mật khẩu" name="password" type="password" autoComplete="current-password" required/>
         {error && <ErrorBox text={error}/>}<Button className="w-full" size="lg" loading={busy} type="submit" icon={<ArrowRight size={16}/>} iconPosition="right">Đăng nhập</Button>
-      </form><p className="text-xs text-slate-400 mt-7 leading-relaxed">Cần tài khoản hoặc đặt lại mật khẩu? Liên hệ quản trị nền tảng để được hỗ trợ.</p>
+      </form>
+      {boot.can_sign_up&&<p className="mt-6 text-sm text-slate-300">Chưa có tài khoản? <Link to="/sign-up" className="text-orbit-primary-light font-medium">Tạo tài khoản Console</Link></p>}
+      <p className="mt-4 text-xs text-slate-400 leading-relaxed">Cần đặt lại mật khẩu? Liên hệ quản trị nền tảng.</p>
     </motion.div></main>
   </div>
 }
@@ -153,7 +173,7 @@ function Register() {
       <Input id="admin-email" label="Email quản trị doanh nghiệp" type="email" value={boot.user||''} readOnly hint="Dùng email của tài khoản nền tảng đã đăng nhập."/>
       <Input id="contact-name" label="Người liên hệ" name="contact_name" required minLength={2} maxLength={100} disabled={busy||Boolean(intent)}/>
       <Input id="contact-phone" label="Số điện thoại liên hệ (nếu có)" name="contact_phone" type="tel" maxLength={40} disabled={busy||Boolean(intent)}/>
-      <Input id="company-slug" label="Mã doanh nghiệp / subdomain mong muốn" name="slug" required pattern="[a-z][a-z0-9-]{2,39}" maxLength={40} hint="Ví dụ: bao-tri-minh-an. Mã được giữ riêng cho doanh nghiệp." disabled={busy||Boolean(intent)}/>
+      <Input id="company-slug" label="Mã doanh nghiệp / subdomain mong muốn" name="slug" required pattern="[a-z][a-z0-9\-]{2,39}" maxLength={40} hint="Ví dụ: bao-tri-minh-an. Mã được giữ riêng cho doanh nghiệp." disabled={busy||Boolean(intent)}/>
       <div><label className="platform-label" htmlFor="requirements">Nhu cầu sử dụng (nếu có)</label><textarea id="requirements" className="platform-textarea" name="requirements" maxLength={2000} rows={4} disabled={busy||Boolean(intent)}/></div>
       <div className="rounded-lg border border-orbit-border bg-orbit-surface2 p-4"><p className="text-sm font-medium text-slate-200">Smart HelpDesk · M01–M10</p><p className="text-sm text-slate-400 mt-2">Đầy đủ nghiệp vụ, Customer Portal, Operations và Technician Portal. AI hoạt động theo điều kiện vận hành thực tế. Quyền từng người dùng do doanh nghiệp quản lý.</p></div>
       {error&&<ErrorBox text={error}/>}<div className="flex justify-end gap-3 items-center"><Link to="/tenants" className="text-sm text-slate-400">Quay lại</Link><Button type="submit" loading={busy} icon={<ArrowRight size={15}/>} iconPosition="right">{intent&&error?'Gửi lại cùng yêu cầu':'Gửi đăng ký'}</Button></div>

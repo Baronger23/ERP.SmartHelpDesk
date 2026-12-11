@@ -1,0 +1,336 @@
+[
+  {
+    "case_id": "T16a",
+    "step_id": "01-plan-input",
+    "actor": "Quản trị tenant",
+    "route": "/ops/records/SHD%20Work%20Order/4f42m7hcd3",
+    "at": "2026-12-11T15:32:52.447+07:00",
+    "purpose": "Điền vật tư và kho trên gói đã có giữ chỗ",
+    "action": "Điền vật tư và kho trên gói đã có giữ chỗ",
+    "expected": "Form ghi đúng mã và 1 đơn vị",
+    "actual": "Form đã kiểm trước gửi",
+    "status": "PASS",
+    "document_ids": [
+      "4f42m7hcd3",
+      "4f4cc6rvhh"
+    ],
+    "screenshot": "screenshots/01-plan-input.png"
+  },
+  {
+    "case_id": "T16a",
+    "step_id": "02-plan-rejected",
+    "actor": "Quản trị tenant",
+    "route": "/ops/records/SHD%20Work%20Order/4f42m7hcd3",
+    "at": "2026-12-11T15:32:53.044+07:00",
+    "purpose": "Thử khai báo sau khi đã giữ kho",
+    "action": "Thử khai báo sau khi đã giữ kho",
+    "expected": "Thông báo nêu rõ lịch sử giữ/chuyển/dùng",
+    "actual": "Ops nêu nguyên nhân và yêu cầu điều chỉnh phạm vi; DB không tạo dòng kế hoạch",
+    "status": "PASS",
+    "document_ids": [
+      "4f42m7hcd3",
+      "4f4cc6rvhh"
+    ],
+    "screenshot": "screenshots/02-plan-rejected.png"
+  },
+  {
+    "case_id": "T16b",
+    "step_id": "03-close-input",
+    "actor": "Quản trị tenant",
+    "route": "/ops/records/SHD%20Request/4f5m0516m3",
+    "at": "2026-12-11T15:33:08.947+07:00",
+    "purpose": "Thử đóng ca còn vật tư đã chuyển",
+    "action": "Thử đóng ca còn vật tư đã chuyển",
+    "expected": "Form báo phần dư xử lý lúc đóng",
+    "actual": "Đã nhập lý do và xác nhận",
+    "status": "PASS",
+    "document_ids": [
+      "4f5m0516m3",
+      "4f9q7bsfqq"
+    ],
+    "screenshot": "screenshots/03-close-input.png"
+  },
+  {
+    "case_id": "T16b",
+    "step_id": "04-close-blocked",
+    "actor": "Quản trị tenant",
+    "route": "/ops/records/SHD%20Request/4f5m0516m3",
+    "at": "2026-12-11T15:33:09.567+07:00",
+    "purpose": "Đóng ca còn một phần vật tư ở kho tác nghiệp",
+    "action": "Đóng ca còn một phần vật tư ở kho tác nghiệp",
+    "expected": "Chặn đóng; giữ kho cấp giữ nguyên",
+    "actual": "Thông báo cần trả vật tư; native Accepted, hold kho cấp Held, chỉ có 2 Stock Entry cũ",
+    "status": "PASS",
+    "document_ids": [
+      "4f5m0516m3",
+      "4f5a8cnlvm",
+      "4f9q7bsfqq"
+    ],
+    "screenshot": "screenshots/04-close-blocked.png"
+  },
+  {
+    "case_id": "T16b",
+    "step_id": "05-return-input",
+    "actor": "AIS Warehouse Keeper",
+    "route": "/ops/records/SHD%20Reservation/4f9q7bsfqq",
+    "at": "2026-12-11T15:33:36.133+07:00",
+    "purpose": "Trả một phần dư từ kho tác nghiệp về kho cấp",
+    "action": "Trả một phần dư từ kho tác nghiệp về kho cấp",
+    "expected": "Đúng kho, số lượng và lý do",
+    "actual": "Form trả ghi 1 đơn vị",
+    "status": "PASS",
+    "document_ids": [
+      "4f9q7bsfqq"
+    ],
+    "screenshot": "screenshots/05-return-input.png"
+  },
+  {
+    "case_id": "T16b",
+    "step_id": "06-return-result",
+    "actor": "AIS Warehouse Keeper",
+    "route": "/ops/records/SHD%20Material%20Return/5e55d60se0",
+    "at": "2026-12-11T15:34:01.704+07:00",
+    "purpose": "Kiểm phiếu trả sau ghi sổ",
+    "action": "Kiểm phiếu trả sau ghi sổ",
+    "expected": "Có phiếu trả và Stock Entry chuyển kho",
+    "actual": "Ops hiện Returned, kho xe từ 1 về 0, kho cấp nhận 1",
+    "status": "PASS",
+    "document_ids": [
+      "4f9q7bsfqq",
+      "5e55d60se0",
+      "MAT-STE-2026-00005"
+    ],
+    "screenshot": "screenshots/06-return-result.png"
+  },
+  {
+    "case_id": "T16b",
+    "step_id": "07-close-retry-input",
+    "actor": "Quản trị tenant",
+    "route": "/ops/records/SHD%20Request/4f5m0516m3",
+    "at": "2026-12-11T15:34:10.013+07:00",
+    "purpose": "Đóng lại sau khi trả kho",
+    "action": "Đóng lại sau khi trả kho",
+    "expected": "Xác nhận đúng yêu cầu và lý do",
+    "actual": "Đã mở và xác nhận đúng yêu cầu",
+    "status": "PASS",
+    "document_ids": [
+      "4f5m0516m3"
+    ],
+    "screenshot": "screenshots/07-close-retry-input.png"
+  },
+  {
+    "case_id": "T16b",
+    "step_id": "08-close-success",
+    "actor": "Quản trị tenant",
+    "route": "/ops/records/SHD%20Request/4f5m0516m3",
+    "at": "2026-12-11T15:34:10.550+07:00",
+    "purpose": "Kiểm sau đóng",
+    "action": "Kiểm sau đóng",
+    "expected": "Ops hiện Đã đóng",
+    "actual": "Đã đóng, không còn nút Đóng yêu cầu",
+    "status": "PASS",
+    "document_ids": [
+      "4f5m0516m3",
+      "4f5a8cnlvm"
+    ],
+    "screenshot": "screenshots/08-close-success.png"
+  },
+  {
+    "case_id": "T16b",
+    "step_id": "09-desk-closed",
+    "actor": "Quản trị tenant",
+    "route": "/desk/shd-request/4f5m0516m3",
+    "at": "2026-12-11T15:35:47.571+07:00",
+    "purpose": "Đối chiếu Desk cùng tenant",
+    "action": "Đối chiếu Desk cùng tenant",
+    "expected": "Desk đọc Closed",
+    "actual": "Desk đọc đúng mã và Closed",
+    "status": "PASS",
+    "document_ids": [
+      "4f5m0516m3"
+    ],
+    "screenshot": "screenshots/09-desk-closed.png"
+  },
+  {
+    "case_id": "T16a",
+    "step_id": "10-plan-allowed-input",
+    "actor": "Quản trị tenant",
+    "route": "/ops/records/SHD%20Work%20Order/6mro941s8k",
+    "at": "2026-12-11T15:36:08.166+07:00",
+    "purpose": "Khai báo cho gói chưa có hold",
+    "action": "Khai báo cho gói chưa có hold",
+    "expected": "Cho phép lưu dữ liệu hợp lệ",
+    "actual": "Đã kiểm form trước khi ghi",
+    "status": "PASS",
+    "document_ids": [
+      "6mro941s8k"
+    ],
+    "screenshot": "screenshots/10-plan-allowed-input.png"
+  },
+  {
+    "case_id": "T16a",
+    "step_id": "11-plan-allowed-saved",
+    "actor": "Quản trị tenant",
+    "route": "/ops/records/SHD%20Work%20Order/6mro941s8k",
+    "at": "2026-12-11T15:36:08.725+07:00",
+    "purpose": "Xác nhận kế hoạch hợp lệ đã được ghi",
+    "action": "Xác nhận kế hoạch hợp lệ đã được ghi",
+    "expected": "Tạo một dòng active, lượng 1",
+    "actual": "Ops xác nhận, MariaDB có dòng active lượng 1",
+    "status": "PASS",
+    "document_ids": [
+      "6mro941s8k",
+      "6u3rgbgi03"
+    ],
+    "screenshot": "screenshots/11-plan-allowed-saved.png"
+  },
+  {
+    "case_id": "T16c",
+    "step_id": "12-released-close-input",
+    "actor": "Quản trị tenant",
+    "route": "/ops/records/SHD%20Request/6mrmgife3d",
+    "at": "2026-12-11T15:36:13.808+07:00",
+    "purpose": "Thử đóng khi đã nhả hold nhưng hàng còn trên xe",
+    "action": "Thử đóng khi đã nhả hold nhưng hàng còn trên xe",
+    "expected": "Kiểm tra vật tư thực còn ở kho tác nghiệp",
+    "actual": "Chuẩn bị xác nhận đóng",
+    "status": "PASS",
+    "document_ids": [
+      "6mrmgife3d",
+      "6mvtal32s7"
+    ],
+    "screenshot": "screenshots/12-released-close-input.png"
+  },
+  {
+    "case_id": "T16c",
+    "step_id": "13-released-blocked",
+    "actor": "Quản trị tenant",
+    "route": "/ops/records/SHD%20Request/6mrmgife3d",
+    "at": "2026-12-11T15:36:14.659+07:00",
+    "purpose": "Đóng khi chưa có phiếu trả dù reservation Released",
+    "action": "Đóng khi chưa có phiếu trả dù reservation Released",
+    "expected": "Vẫn chặn đóng và chỉ dẫn phiếu trả",
+    "actual": "Ops chỉ đúng thao tác “Trả vật tư chưa dùng”",
+    "status": "PASS",
+    "document_ids": [
+      "6mrmgife3d",
+      "6mvtal32s7"
+    ],
+    "screenshot": "screenshots/13-released-blocked.png"
+  },
+  {
+    "case_id": "T16c",
+    "step_id": "14-released-return-available",
+    "actor": "AIS Warehouse Keeper",
+    "route": "/ops/records/SHD%20Reservation/6mvtal32s7",
+    "at": "2026-12-11T15:36:14.815+07:00",
+    "purpose": "Kiểm đường trả vật tư khi phiếu đã Released",
+    "action": "Kiểm đường trả vật tư khi phiếu đã Released",
+    "expected": "Kho vẫn làm được phiếu trả khi lượng chưa dùng còn",
+    "actual": "Ops hiển thị thao tác Trả vật tư chưa dùng",
+    "status": "PASS",
+    "document_ids": [
+      "6mvtal32s7"
+    ],
+    "screenshot": "screenshots/14-released-return-available.png"
+  },
+  {
+    "case_id": "T16c",
+    "step_id": "15-released-return-input",
+    "actor": "AIS Warehouse Keeper",
+    "route": "/ops/records/SHD%20Reservation/6mvtal32s7",
+    "at": "2026-12-11T15:36:21.141+07:00",
+    "purpose": "Điền phiếu trả sau khi đã nhả giữ chỗ",
+    "action": "Điền phiếu trả sau khi đã nhả giữ chỗ",
+    "expected": "Có kho nhận, lý do và lượng",
+    "actual": "Form sẵn sàng ghi 1 đơn vị",
+    "status": "PASS",
+    "document_ids": [
+      "6mvtal32s7"
+    ],
+    "screenshot": "screenshots/15-released-return-input.png"
+  },
+  {
+    "case_id": "T16c",
+    "step_id": "16-released-return-saved",
+    "actor": "AIS Warehouse Keeper",
+    "route": "/ops/records/SHD%20Material%20Return/71tksdmiro",
+    "at": "2026-12-11T15:36:22.108+07:00",
+    "purpose": "Kiểm phiếu trả sau khi ghi",
+    "action": "Kiểm phiếu trả sau khi ghi",
+    "expected": "Có Stock Entry chuyển kho native",
+    "actual": "Ops hiện Returned và có chứng từ chuyển kho",
+    "status": "PASS",
+    "document_ids": [
+      "6mvtal32s7",
+      "71tksdmiro",
+      "MAT-STE-2026-00007"
+    ],
+    "screenshot": "screenshots/16-released-return-saved.png"
+  },
+  {
+    "case_id": "T16c",
+    "step_id": "17-final-close-input",
+    "actor": "Quản trị tenant",
+    "route": "/ops/records/SHD%20Request/6mrmgife3d",
+    "at": "2026-12-11T15:38:18.405+07:00",
+    "purpose": "Đóng sau khi ghi trả kho",
+    "action": "Đóng sau khi ghi trả kho",
+    "expected": "Form nhắc phần chỉ giữ được nhả lúc đóng",
+    "actual": "Đã kiểm form trước ghi",
+    "status": "PASS",
+    "document_ids": [
+      "6mrmgife3d"
+    ],
+    "screenshot": "screenshots/17-final-close-input.png"
+  },
+  {
+    "case_id": "T16c",
+    "step_id": "18-final-closed",
+    "actor": "Quản trị tenant",
+    "route": "/ops/records/SHD%20Request/6mrmgife3d",
+    "at": "2026-12-11T15:38:18.584+07:00",
+    "purpose": "Kiểm mặc định sau khi đã trả",
+    "action": "Kiểm mặc định sau khi đã trả",
+    "expected": "Ops Đã đóng",
+    "actual": "Đã đóng; DB ghi đúng một hold được giải phóng cùng command",
+    "status": "PASS",
+    "document_ids": [
+      "6mrmgife3d",
+      "6msia0u7s2"
+    ],
+    "screenshot": "screenshots/18-final-closed.png"
+  },
+  {
+    "case_id": "T16c",
+    "step_id": "19-final-desk",
+    "actor": "Quản trị tenant",
+    "route": "/desk/shd-request/6mrmgife3d",
+    "at": "2026-12-11T15:38:19.097+07:00",
+    "purpose": "Đối chiếu mã yêu cầu và trạng thái Desk",
+    "action": "Đối chiếu mã yêu cầu và trạng thái Desk",
+    "expected": "Desk Closed",
+    "actual": "Desk hiện Closed cùng hồ sơ",
+    "status": "PASS",
+    "document_ids": [
+      "6mrmgife3d"
+    ],
+    "screenshot": "screenshots/19-final-desk.png"
+  },
+  {
+    "case_id": "T16c",
+    "step_id": "20-final-desk-hold",
+    "actor": "Quản trị tenant",
+    "route": "/desk/shd-reservation/6msia0u7s2",
+    "at": "2026-12-11T15:38:19.679+07:00",
+    "purpose": "Đối chiếu hold tự nhả trên Desk",
+    "action": "Đối chiếu hold tự nhả trên Desk",
+    "expected": "Released, không còn giữ",
+    "actual": "Desk đúng Released, số lượng còn giữ bằng 0",
+    "status": "PASS",
+    "document_ids": [
+      "6msia0u7s2"
+    ],
+    "screenshot": "screenshots/20-final-desk-hold.png"
+  }
+]

@@ -1,0 +1,688 @@
+[
+  {
+    "step_id": "01-user-form",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/user/new-user-nlswfuzqsa",
+    "action": "Điền User mẫu và tắt thư mời",
+    "purpose": "Điền User mẫu và tắt thư mời",
+    "expected": "Có email và tên đúng",
+    "actual": "Form User sẵn sàng lưu",
+    "document_ids": {
+      "user": "uat-2m-ae528b@p2.example.invalid"
+    },
+    "screenshot": "screenshots/01-user-form.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:13:53.978+07:00"
+  },
+  {
+    "step_id": "02-portal-role",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/user/uat-2m-ae528b%40p2.example.invalid",
+    "action": "Chọn quyền AIS Customer Portal",
+    "purpose": "Chọn quyền AIS Customer Portal",
+    "expected": "Website User có role khách hàng",
+    "actual": "Đã chọn role Portal trước khi lưu",
+    "document_ids": {
+      "user": "uat-2m-ae528b@p2.example.invalid"
+    },
+    "screenshot": "screenshots/02-portal-role.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:13:55.218+07:00"
+  },
+  {
+    "step_id": "03-portal-role-saved",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/user/uat-2m-ae528b%40p2.example.invalid",
+    "action": "Lưu role Portal và đặt mật khẩu",
+    "purpose": "Lưu role Portal và đặt mật khẩu",
+    "expected": "User còn là Website User và có role Portal",
+    "actual": "Desk đã lưu quyền và tài khoản Portal",
+    "document_ids": {
+      "user": "uat-2m-ae528b@p2.example.invalid"
+    },
+    "screenshot": "screenshots/03-portal-role-saved.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:16:39.210+07:00"
+  },
+  {
+    "step_id": "04-portal-without-scope",
+    "case_id": "UAT-2M",
+    "actor": "AIS Customer Portal",
+    "route": "/portal/requests/new",
+    "action": "Mở form Portal trước khi cấp phạm vi",
+    "purpose": "Mở form Portal trước khi cấp phạm vi",
+    "expected": "Tài khoản vào Portal nhưng chưa có địa điểm để gửi",
+    "actual": "Portal báo chưa có địa điểm được cấp quyền",
+    "document_ids": {
+      "user": "uat-2m-ae528b@p2.example.invalid"
+    },
+    "screenshot": "screenshots/04-portal-without-scope.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:16:40.810+07:00"
+  },
+  {
+    "step_id": "04b-native-sales-grant",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/user/buyer.uat-ops-1211%40p2.example.invalid",
+    "action": "Tạm cấp quyền Sales User cho nhân viên mẫu",
+    "purpose": "Tạm cấp quyền Sales User cho nhân viên mẫu",
+    "expected": "Đúng nhân viên thử có quyền tạo Customer",
+    "actual": "Sales User cấp cho tài khoản buyer mẫu",
+    "document_ids": {
+      "user": "buyer.uat-ops-1211@p2.example.invalid"
+    },
+    "screenshot": "screenshots/04b-native-sales-grant.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:04.784+07:00"
+  },
+  {
+    "step_id": "05-customer-input",
+    "case_id": "UAT-2M",
+    "actor": "Sales User mẫu",
+    "route": "/desk/customer/new-customer-goiaukikph",
+    "action": "Tạo hồ sơ công ty khách hàng",
+    "purpose": "Tạo hồ sơ công ty khách hàng",
+    "expected": "Tên và loại Company đúng",
+    "actual": "Đã điền thông tin Customer",
+    "document_ids": {
+      "customer": "UAT-2M-ae528b Xuong ABC"
+    },
+    "screenshot": "screenshots/05-customer-input.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:07.872+07:00"
+  },
+  {
+    "step_id": "06-customer-saved",
+    "case_id": "UAT-2M",
+    "actor": "Sales User mẫu",
+    "route": "/desk/customer/UAT-2M-ae528b%20Xuong%20ABC",
+    "action": "Kiểm hồ sơ Customer đã lưu",
+    "purpose": "Kiểm hồ sơ Customer đã lưu",
+    "expected": "Có Customer trên ERPNext",
+    "actual": "Desk mở Customer vừa tạo",
+    "document_ids": {
+      "customer": "UAT-2M-ae528b Xuong ABC"
+    },
+    "screenshot": "screenshots/06-customer-saved.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:08.381+07:00"
+  },
+  {
+    "step_id": "06b-native-sales-restored",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/user/buyer.uat-ops-1211%40p2.example.invalid",
+    "action": "Thu hồi quyền Sales User sau thao tác",
+    "purpose": "Thu hồi quyền Sales User sau thao tác",
+    "expected": "Quyền mẫu về trạng thái ban đầu",
+    "actual": "Đã bỏ Sales User khỏi buyer mẫu",
+    "document_ids": {
+      "user": "buyer.uat-ops-1211@p2.example.invalid"
+    },
+    "screenshot": "screenshots/06b-native-sales-restored.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:09.285+07:00"
+  },
+  {
+    "step_id": "07-site-input",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-agreement",
+    "action": "Tạo địa điểm bảo trì",
+    "purpose": "Tạo địa điểm bảo trì",
+    "expected": "Form đúng khách, địa điểm và thông tin nghiệp vụ",
+    "actual": "Đã kiểm form trước lưu",
+    "document_ids": {
+      "doctype": "SHD Site",
+      "customer": "UAT-2M-ae528b Xuong ABC"
+    },
+    "screenshot": "screenshots/07-site-input.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:10.588+07:00"
+  },
+  {
+    "step_id": "07-site-saved",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-site/2n0a9e269g",
+    "action": "Kiểm hồ sơ vừa lưu",
+    "purpose": "Kiểm hồ sơ vừa lưu",
+    "expected": "Có mã hồ sơ Desk",
+    "actual": "Desk đọc trạng thái Active",
+    "document_ids": {
+      "doctype": "SHD Site",
+      "id": "2n0a9e269g"
+    },
+    "screenshot": "screenshots/07-site-saved.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:11.072+07:00"
+  },
+  {
+    "step_id": "08-device-a-input",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-agreement",
+    "action": "Khai báo máy bơm model UAT-PUMP-80",
+    "purpose": "Khai báo máy bơm model UAT-PUMP-80",
+    "expected": "Form đúng khách, địa điểm và thông tin nghiệp vụ",
+    "actual": "Đã kiểm form trước lưu",
+    "document_ids": {
+      "doctype": "SHD Equipment",
+      "customer": "UAT-2M-ae528b Xuong ABC"
+    },
+    "screenshot": "screenshots/08-device-a-input.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:12.398+07:00"
+  },
+  {
+    "step_id": "08-device-a-saved",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-equipment/2nhl6h7ers",
+    "action": "Kiểm hồ sơ vừa lưu",
+    "purpose": "Kiểm hồ sơ vừa lưu",
+    "expected": "Có mã hồ sơ Desk",
+    "actual": "Desk đọc trạng thái Active",
+    "document_ids": {
+      "doctype": "SHD Equipment",
+      "id": "2nhl6h7ers"
+    },
+    "screenshot": "screenshots/08-device-a-saved.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:12.851+07:00"
+  },
+  {
+    "step_id": "09-grant-input",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-agreement",
+    "action": "Cấp quyền Portal cho đúng khách và địa điểm",
+    "purpose": "Cấp quyền Portal cho đúng khách và địa điểm",
+    "expected": "Form đúng khách, địa điểm và thông tin nghiệp vụ",
+    "actual": "Đã kiểm form trước lưu",
+    "document_ids": {
+      "doctype": "SHD Access Grant",
+      "customer": "UAT-2M-ae528b Xuong ABC"
+    },
+    "screenshot": "screenshots/09-grant-input.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:14.124+07:00"
+  },
+  {
+    "step_id": "09-grant-saved",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-access-grant/2o15j4kaaa",
+    "action": "Kiểm hồ sơ vừa lưu",
+    "purpose": "Kiểm hồ sơ vừa lưu",
+    "expected": "Có mã hồ sơ Desk",
+    "actual": "Desk đọc trạng thái Active",
+    "document_ids": {
+      "doctype": "SHD Access Grant",
+      "id": "2o15j4kaaa"
+    },
+    "screenshot": "screenshots/09-grant-saved.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:14.541+07:00"
+  },
+  {
+    "step_id": "10-agreement-a-input",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-agreement",
+    "action": "Lập hợp đồng riêng cho AGREEMENTA",
+    "purpose": "Lập hợp đồng riêng cho AGREEMENTA",
+    "expected": "Form đúng khách, địa điểm và thông tin nghiệp vụ",
+    "actual": "Đã kiểm form trước lưu",
+    "document_ids": {
+      "doctype": "SHD Agreement",
+      "customer": "UAT-2M-ae528b Xuong ABC",
+      "equipment": "2nhl6h7ers"
+    },
+    "screenshot": "screenshots/10-agreement-a-input.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:15.846+07:00"
+  },
+  {
+    "step_id": "10-agreement-a-saved",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-agreement/2ohefgh1fu",
+    "action": "Kiểm hồ sơ vừa lưu",
+    "purpose": "Kiểm hồ sơ vừa lưu",
+    "expected": "Có mã hồ sơ Desk",
+    "actual": "Desk đọc trạng thái Draft",
+    "document_ids": {
+      "doctype": "SHD Agreement",
+      "id": "2ohefgh1fu"
+    },
+    "screenshot": "screenshots/10-agreement-a-saved.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:16.373+07:00"
+  },
+  {
+    "step_id": "10-agreement-a-activate",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/ops/records/SHD%20Agreement/2ohefgh1fu",
+    "action": "Duyệt và công bố hợp đồng",
+    "purpose": "Duyệt và công bố hợp đồng",
+    "expected": "Xác nhận đúng hợp đồng có thiết bị",
+    "actual": "Đã xác nhận trên giao diện Ops",
+    "document_ids": {
+      "agreement": "2ohefgh1fu",
+      "equipment": "2nhl6h7ers"
+    },
+    "screenshot": "screenshots/10-agreement-a-activate.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:17.546+07:00"
+  },
+  {
+    "step_id": "10-agreement-a-active",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-agreement/2ohefgh1fu",
+    "action": "Đối chiếu hợp đồng đã công bố",
+    "purpose": "Đối chiếu hợp đồng đã công bố",
+    "expected": "Desk đọc Active và đúng thiết bị",
+    "actual": "Hợp đồng Active đúng phạm vi",
+    "document_ids": {
+      "agreement": "2ohefgh1fu",
+      "equipment": "2nhl6h7ers"
+    },
+    "screenshot": "screenshots/10-agreement-a-active.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:17.927+07:00"
+  },
+  {
+    "step_id": "11-request-a-input",
+    "case_id": "UAT-2M",
+    "actor": "AIS Customer Portal",
+    "route": "/portal/requests/new",
+    "action": "Gửi yêu cầu từ cùng người liên hệ",
+    "purpose": "Gửi yêu cầu từ cùng người liên hệ",
+    "expected": "Đúng máy và địa điểm",
+    "actual": "Form Portal đã chọn thiết bị",
+    "document_ids": {
+      "user": "uat-2m-ae528b@p2.example.invalid",
+      "equipment": "2nhl6h7ers"
+    },
+    "screenshot": "screenshots/11-request-a-input.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:22.637+07:00"
+  },
+  {
+    "step_id": "11-request-a-saved",
+    "case_id": "UAT-2M",
+    "actor": "AIS Customer Portal",
+    "route": "/portal/requests/2qhfnnob41",
+    "action": "Đối chiếu mã yêu cầu sau khi gửi",
+    "purpose": "Đối chiếu mã yêu cầu sau khi gửi",
+    "expected": "Nhận mã riêng cho từng máy",
+    "actual": "Portal đã tạo yêu cầu",
+    "document_ids": {
+      "request": "2qhfnnob41",
+      "equipment": "2nhl6h7ers",
+      "user": "uat-2m-ae528b@p2.example.invalid"
+    },
+    "screenshot": "screenshots/11-request-a-saved.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:22.798+07:00"
+  },
+  {
+    "step_id": "12-triage-a-input",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/ops/records/SHD%20Request/2qhfnnob41",
+    "action": "Phân loại và áp đúng hợp đồng",
+    "purpose": "Phân loại và áp đúng hợp đồng",
+    "expected": "Xác nhận đúng dữ liệu cho ca kiểm",
+    "actual": "Form Ops sẵn sàng gửi",
+    "document_ids": {
+      "request": "2qhfnnob41",
+      "agreement": "2ohefgh1fu"
+    },
+    "screenshot": "screenshots/12-triage-a-input.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:23.982+07:00"
+  },
+  {
+    "step_id": "12-triage-a-saved",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-request/2qhfnnob41",
+    "action": "Đối chiếu yêu cầu đã áp hợp đồng",
+    "purpose": "Đối chiếu yêu cầu đã áp hợp đồng",
+    "expected": "Desk hiện giai đoạn sẵn sàng và có Entitlement",
+    "actual": "Đã tạo căn cứ SLA cho yêu cầu",
+    "document_ids": {
+      "request": "2qhfnnob41",
+      "agreement": "2ohefgh1fu",
+      "entitlement": "2qtu1jm8kd"
+    },
+    "screenshot": "screenshots/12-triage-a-saved.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:24.607+07:00"
+  },
+  {
+    "step_id": "13-work-a-input",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/ops/records/SHD%20Request/2qhfnnob41",
+    "action": "Chuẩn bị tạo gói công việc",
+    "purpose": "Chuẩn bị tạo gói công việc",
+    "expected": "Đúng yêu cầu và phạm vi",
+    "actual": "Đã mở form tạo gói",
+    "document_ids": {
+      "request": "2qhfnnob41"
+    },
+    "screenshot": "screenshots/13-work-a-input.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:25.690+07:00"
+  },
+  {
+    "step_id": "13-work-a-saved",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-work-order/2rd17qjo09",
+    "action": "Đối chiếu gói việc trong Desk",
+    "purpose": "Đối chiếu gói việc trong Desk",
+    "expected": "Gói Planned và mở được",
+    "actual": "Có gói việc riêng cho yêu cầu",
+    "document_ids": {
+      "request": "2qhfnnob41",
+      "work_order": "2rd17qjo09"
+    },
+    "screenshot": "screenshots/13-work-a-saved.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:26.287+07:00"
+  },
+  {
+    "step_id": "14-device-b-input",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-agreement",
+    "action": "Thêm máy nén khí model UAT-COMP-25 cho cùng khách",
+    "purpose": "Thêm máy nén khí model UAT-COMP-25 cho cùng khách",
+    "expected": "Form đúng khách, địa điểm và thông tin nghiệp vụ",
+    "actual": "Đã kiểm form trước lưu",
+    "document_ids": {
+      "doctype": "SHD Equipment",
+      "customer": "UAT-2M-ae528b Xuong ABC"
+    },
+    "screenshot": "screenshots/14-device-b-input.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:27.673+07:00"
+  },
+  {
+    "step_id": "14-device-b-saved",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-equipment/2rv36kcdum",
+    "action": "Kiểm hồ sơ vừa lưu",
+    "purpose": "Kiểm hồ sơ vừa lưu",
+    "expected": "Có mã hồ sơ Desk",
+    "actual": "Desk đọc trạng thái Active",
+    "document_ids": {
+      "doctype": "SHD Equipment",
+      "id": "2rv36kcdum"
+    },
+    "screenshot": "screenshots/14-device-b-saved.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:28.083+07:00"
+  },
+  {
+    "step_id": "15-agreement-b-input",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-agreement",
+    "action": "Lập hợp đồng riêng cho AGREEMENTB",
+    "purpose": "Lập hợp đồng riêng cho AGREEMENTB",
+    "expected": "Form đúng khách, địa điểm và thông tin nghiệp vụ",
+    "actual": "Đã kiểm form trước lưu",
+    "document_ids": {
+      "doctype": "SHD Agreement",
+      "customer": "UAT-2M-ae528b Xuong ABC",
+      "equipment": "2rv36kcdum"
+    },
+    "screenshot": "screenshots/15-agreement-b-input.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:29.354+07:00"
+  },
+  {
+    "step_id": "15-agreement-b-saved",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-agreement/2sfbf68fna",
+    "action": "Kiểm hồ sơ vừa lưu",
+    "purpose": "Kiểm hồ sơ vừa lưu",
+    "expected": "Có mã hồ sơ Desk",
+    "actual": "Desk đọc trạng thái Draft",
+    "document_ids": {
+      "doctype": "SHD Agreement",
+      "id": "2sfbf68fna"
+    },
+    "screenshot": "screenshots/15-agreement-b-saved.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:29.841+07:00"
+  },
+  {
+    "step_id": "15-agreement-b-activate",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/ops/records/SHD%20Agreement/2sfbf68fna",
+    "action": "Duyệt và công bố hợp đồng",
+    "purpose": "Duyệt và công bố hợp đồng",
+    "expected": "Xác nhận đúng hợp đồng có thiết bị",
+    "actual": "Đã xác nhận trên giao diện Ops",
+    "document_ids": {
+      "agreement": "2sfbf68fna",
+      "equipment": "2rv36kcdum"
+    },
+    "screenshot": "screenshots/15-agreement-b-activate.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:30.879+07:00"
+  },
+  {
+    "step_id": "15-agreement-b-active",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-agreement/2sfbf68fna",
+    "action": "Đối chiếu hợp đồng đã công bố",
+    "purpose": "Đối chiếu hợp đồng đã công bố",
+    "expected": "Desk đọc Active và đúng thiết bị",
+    "actual": "Hợp đồng Active đúng phạm vi",
+    "document_ids": {
+      "agreement": "2sfbf68fna",
+      "equipment": "2rv36kcdum"
+    },
+    "screenshot": "screenshots/15-agreement-b-active.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:31.262+07:00"
+  },
+  {
+    "step_id": "16-one-account-two-machines",
+    "case_id": "UAT-2M",
+    "actor": "AIS Customer Portal",
+    "route": "/portal/requests/new",
+    "action": "Mở danh mục trên cùng phiên sau khi thêm máy",
+    "purpose": "Mở danh mục trên cùng phiên sau khi thêm máy",
+    "expected": "Cả hai thiết bị khác model có thể chọn",
+    "actual": "Một tài khoản có đủ hai máy ở cùng địa điểm",
+    "document_ids": {
+      "user": "uat-2m-ae528b@p2.example.invalid",
+      "machines": [
+        {
+          "value": "2nhl6h7ers",
+          "label": "UAT-2M-ae528b-PUMP · UAT-PUMP-80"
+        },
+        {
+          "value": "2rv36kcdum",
+          "label": "UAT-2M-ae528b-COMP · UAT-COMP-25"
+        }
+      ]
+    },
+    "screenshot": "screenshots/16-one-account-two-machines.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:32.208+07:00"
+  },
+  {
+    "step_id": "17-request-b-input",
+    "case_id": "UAT-2M",
+    "actor": "AIS Customer Portal",
+    "route": "/portal/requests/new",
+    "action": "Gửi yêu cầu từ cùng người liên hệ",
+    "purpose": "Gửi yêu cầu từ cùng người liên hệ",
+    "expected": "Đúng máy và địa điểm",
+    "actual": "Form Portal đã chọn thiết bị",
+    "document_ids": {
+      "user": "uat-2m-ae528b@p2.example.invalid",
+      "equipment": "2rv36kcdum"
+    },
+    "screenshot": "screenshots/17-request-b-input.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:33.157+07:00"
+  },
+  {
+    "step_id": "17-request-b-saved",
+    "case_id": "UAT-2M",
+    "actor": "AIS Customer Portal",
+    "route": "/portal/requests/2u9ek6ho4r",
+    "action": "Đối chiếu mã yêu cầu sau khi gửi",
+    "purpose": "Đối chiếu mã yêu cầu sau khi gửi",
+    "expected": "Nhận mã riêng cho từng máy",
+    "actual": "Portal đã tạo yêu cầu",
+    "document_ids": {
+      "request": "2u9ek6ho4r",
+      "equipment": "2rv36kcdum",
+      "user": "uat-2m-ae528b@p2.example.invalid"
+    },
+    "screenshot": "screenshots/17-request-b-saved.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:33.288+07:00"
+  },
+  {
+    "step_id": "18-cross-contract-input",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/ops/records/SHD%20Request/2u9ek6ho4r",
+    "action": "Thử áp hợp đồng máy A cho yêu cầu máy B",
+    "purpose": "Thử áp hợp đồng máy A cho yêu cầu máy B",
+    "expected": "Xác nhận đúng dữ liệu cho ca kiểm",
+    "actual": "Form Ops sẵn sàng gửi",
+    "document_ids": {
+      "request": "2u9ek6ho4r",
+      "agreement": "2ohefgh1fu"
+    },
+    "screenshot": "screenshots/18-cross-contract-input.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:34.343+07:00"
+  },
+  {
+    "step_id": "18-cross-contract-blocked",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/ops/records/SHD%20Request/2u9ek6ho4r",
+    "action": "Máy chủ từ chối hợp đồng của máy khác",
+    "purpose": "Máy chủ từ chối hợp đồng của máy khác",
+    "expected": "Yêu cầu vẫn Received",
+    "actual": "Ops chặn, thông báo UI chung; server xác nhận hợp đồng không bao phủ yêu cầu",
+    "document_ids": {
+      "request": "2u9ek6ho4r",
+      "agreement": "2ohefgh1fu"
+    },
+    "screenshot": "screenshots/18-cross-contract-blocked.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:34.455+07:00"
+  },
+  {
+    "step_id": "19-triage-b-input",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/ops/records/SHD%20Request/2u9ek6ho4r",
+    "action": "Phân loại và áp đúng hợp đồng",
+    "purpose": "Phân loại và áp đúng hợp đồng",
+    "expected": "Xác nhận đúng dữ liệu cho ca kiểm",
+    "actual": "Form Ops sẵn sàng gửi",
+    "document_ids": {
+      "request": "2u9ek6ho4r",
+      "agreement": "2sfbf68fna"
+    },
+    "screenshot": "screenshots/19-triage-b-input.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:35.756+07:00"
+  },
+  {
+    "step_id": "19-triage-b-saved",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-request/2u9ek6ho4r",
+    "action": "Đối chiếu yêu cầu đã áp hợp đồng",
+    "purpose": "Đối chiếu yêu cầu đã áp hợp đồng",
+    "expected": "Desk hiện giai đoạn sẵn sàng và có Entitlement",
+    "actual": "Đã tạo căn cứ SLA cho yêu cầu",
+    "document_ids": {
+      "request": "2u9ek6ho4r",
+      "agreement": "2sfbf68fna",
+      "entitlement": "2v2jbuv846"
+    },
+    "screenshot": "screenshots/19-triage-b-saved.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:36.144+07:00"
+  },
+  {
+    "step_id": "20-work-b-input",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/ops/records/SHD%20Request/2u9ek6ho4r",
+    "action": "Chuẩn bị tạo gói công việc",
+    "purpose": "Chuẩn bị tạo gói công việc",
+    "expected": "Đúng yêu cầu và phạm vi",
+    "actual": "Đã mở form tạo gói",
+    "document_ids": {
+      "request": "2u9ek6ho4r"
+    },
+    "screenshot": "screenshots/20-work-b-input.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:37.188+07:00"
+  },
+  {
+    "step_id": "20-work-b-saved",
+    "case_id": "UAT-2M",
+    "actor": "Owner tenant",
+    "route": "/desk/shd-work-order/2vfe0likq2",
+    "action": "Đối chiếu gói việc trong Desk",
+    "purpose": "Đối chiếu gói việc trong Desk",
+    "expected": "Gói Planned và mở được",
+    "actual": "Có gói việc riêng cho yêu cầu",
+    "document_ids": {
+      "request": "2u9ek6ho4r",
+      "work_order": "2vfe0likq2"
+    },
+    "screenshot": "screenshots/20-work-b-saved.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:37.623+07:00"
+  },
+  {
+    "step_id": "21-two-requests",
+    "case_id": "UAT-2M",
+    "actor": "AIS Customer Portal",
+    "route": "/portal/requests",
+    "action": "Kiểm danh sách yêu cầu trên cùng tài khoản",
+    "purpose": "Kiểm danh sách yêu cầu trên cùng tài khoản",
+    "expected": "Cả hai ca của hai máy cùng hiển thị",
+    "actual": "Portal hiển thị hai yêu cầu độc lập của cùng khách",
+    "document_ids": {
+      "requestA": "2qhfnnob41",
+      "requestB": "2u9ek6ho4r",
+      "user": "uat-2m-ae528b@p2.example.invalid"
+    },
+    "screenshot": "screenshots/21-two-requests.png",
+    "status": "PASS",
+    "at": "2026-12-11T17:18:38.056+07:00"
+  }
+]

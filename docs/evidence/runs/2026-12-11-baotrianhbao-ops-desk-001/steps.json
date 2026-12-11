@@ -1,0 +1,1686 @@
+[
+  {
+    "case_id": "UAT-NAV",
+    "step_id": "01-ops-initial",
+    "at": "2026-12-11T15:01:26.980+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/",
+    "purpose": "Xác nhận chủ tenant mở Ops",
+    "action": "Xác nhận chủ tenant mở Ops với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Đúng địa chỉ tenant",
+    "actual": "Tổng quan Ops tải, chưa có hồ sơ",
+    "status": "PASS",
+    "document_ids": {},
+    "screenshot": "screenshots/01-ops-initial.png"
+  },
+  {
+    "case_id": "UAT-INTAKE",
+    "step_id": "02-portal-intake-form",
+    "at": "2026-12-11T15:02:25.496+07:00",
+    "actor": "AIS Customer Portal",
+    "route": "/portal/",
+    "purpose": "Khách báo rung máy bơm",
+    "action": "Khách báo rung máy bơm với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Đúng địa điểm, thiết bị và mô tả",
+    "actual": "Form xác nhận trước khi gửi",
+    "status": "PASS",
+    "document_ids": {
+      "equipment": "ib9q9du0il"
+    },
+    "screenshot": "screenshots/02-portal-intake-form.png"
+  },
+  {
+    "case_id": "UAT-INTAKE",
+    "step_id": "03-portal-intake-receipt",
+    "at": "2026-12-11T15:02:25.946+07:00",
+    "actor": "AIS Customer Portal",
+    "route": "/portal/",
+    "purpose": "Khách nhận mã báo hỏng",
+    "action": "Khách nhận mã báo hỏng với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống tạo yêu cầu trong tenant",
+    "actual": "Ảnh chụp lúc chuyển trang, ID new tạm thời; bước 04 xác minh mã thật.",
+    "status": "INFO",
+    "document_ids": {
+      "request": "new"
+    },
+    "screenshot": "screenshots/03-portal-intake-receipt.png"
+  },
+  {
+    "case_id": "UAT-INTAKE",
+    "step_id": "04-portal-request-created",
+    "at": "2026-12-11T15:02:37.837+07:00",
+    "actor": "AIS Customer Portal",
+    "route": "/portal/",
+    "purpose": "Đối chiếu mã yêu cầu sau khi điều hướng hoàn tất",
+    "action": "Đối chiếu mã yêu cầu sau khi điều hướng hoàn tất với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Chi tiết yêu cầu hiện mã hồ sơ",
+    "actual": "Portal đã hiện yêu cầu",
+    "status": "PASS",
+    "document_ids": {
+      "request": "j5o0aihfe2"
+    },
+    "screenshot": "screenshots/04-portal-request-created.png"
+  },
+  {
+    "case_id": "UAT-INTAKE",
+    "step_id": "05-triage-input",
+    "at": "2026-12-11T15:03:16.093+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/service",
+    "purpose": "Phân loại yêu cầu và áp hợp đồng trong Ops",
+    "action": "Phân loại yêu cầu và áp hợp đồng trong Ops với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "request": "j5o0aihfe2",
+      "agreement": "ib9a0c515q"
+    },
+    "screenshot": "screenshots/05-triage-input.png"
+  },
+  {
+    "case_id": "UAT-INTAKE",
+    "step_id": "05-triage-result",
+    "at": "2026-12-11T15:03:16.584+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/records/SHD%20Request/j5o0aihfe2",
+    "purpose": "Phân loại yêu cầu và áp hợp đồng trong Ops",
+    "action": "Phân loại yêu cầu và áp hợp đồng trong Ops với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đang tải dữ liệu… Ảnh của bước này ghi lại lúc tải lại; kiểm tra kết quả bằng mã hồ sơ và bằng chứng các bước tiếp theo.",
+    "status": "INFO",
+    "document_ids": {
+      "request": "j5o0aihfe2",
+      "agreement": "ib9a0c515q",
+      "url": "/ops/records/SHD%20Request/j5o0aihfe2"
+    },
+    "screenshot": "screenshots/05-triage-result.png"
+  },
+  {
+    "case_id": "UAT-INTAKE",
+    "step_id": "06-acknowledge-input",
+    "at": "2026-12-11T15:03:27.574+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/service",
+    "purpose": "Đơn vị bảo trì phản hồi khách trên Ops",
+    "action": "Đơn vị bảo trì phản hồi khách trên Ops với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "request": "j5o0aihfe2"
+    },
+    "screenshot": "screenshots/06-acknowledge-input.png"
+  },
+  {
+    "case_id": "UAT-INTAKE",
+    "step_id": "06-acknowledge-result",
+    "at": "2026-12-11T15:03:28.106+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/records/SHD%20Request/j5o0aihfe2",
+    "purpose": "Đơn vị bảo trì phản hồi khách trên Ops",
+    "action": "Đơn vị bảo trì phản hồi khách trên Ops với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đã ghi nhận từ máy chủ.",
+    "status": "PASS",
+    "document_ids": {
+      "request": "j5o0aihfe2",
+      "url": "/ops/records/SHD%20Request/j5o0aihfe2"
+    },
+    "screenshot": "screenshots/06-acknowledge-result.png"
+  },
+  {
+    "case_id": "UAT-INTAKE",
+    "step_id": "07-wait-input",
+    "at": "2026-12-11T15:03:37.411+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/service",
+    "purpose": "Ghi lý do, người phụ trách và ETA chờ",
+    "action": "Ghi lý do, người phụ trách và ETA chờ với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "request": "j5o0aihfe2"
+    },
+    "screenshot": "screenshots/07-wait-input.png"
+  },
+  {
+    "case_id": "UAT-INTAKE",
+    "step_id": "07-wait-result",
+    "at": "2026-12-11T15:03:38.132+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/records/SHD%20Wait%20Interval/jsa0rqk0ls",
+    "purpose": "Ghi lý do, người phụ trách và ETA chờ",
+    "action": "Ghi lý do, người phụ trách và ETA chờ với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đang tải dữ liệu… Ảnh của bước này ghi lại lúc tải lại; kiểm tra kết quả bằng mã hồ sơ và bằng chứng các bước tiếp theo.",
+    "status": "INFO",
+    "document_ids": {
+      "request": "j5o0aihfe2",
+      "url": "/ops/records/SHD%20Wait%20Interval/jsa0rqk0ls"
+    },
+    "screenshot": "screenshots/07-wait-result.png"
+  },
+  {
+    "case_id": "UAT-INTAKE",
+    "step_id": "08-end-wait-input",
+    "at": "2026-12-11T15:03:45.473+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/service",
+    "purpose": "Kết thúc khoảng chờ khi đã có thông tin",
+    "action": "Kết thúc khoảng chờ khi đã có thông tin với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "wait": "jsa0rqk0ls"
+    },
+    "screenshot": "screenshots/08-end-wait-input.png"
+  },
+  {
+    "case_id": "UAT-INTAKE",
+    "step_id": "08-end-wait-result",
+    "at": "2026-12-11T15:03:45.983+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/records/SHD%20Wait%20Interval/jsa0rqk0ls",
+    "purpose": "Kết thúc khoảng chờ khi đã có thông tin",
+    "action": "Kết thúc khoảng chờ khi đã có thông tin với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đã ghi nhận từ máy chủ.",
+    "status": "PASS",
+    "document_ids": {
+      "wait": "jsa0rqk0ls",
+      "url": "/ops/records/SHD%20Wait%20Interval/jsa0rqk0ls"
+    },
+    "screenshot": "screenshots/08-end-wait-result.png"
+  },
+  {
+    "case_id": "UAT-INTAKE",
+    "step_id": "09-work-order-input",
+    "at": "2026-12-11T15:03:53.922+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/service",
+    "purpose": "Tạo gói sửa chữa liên kết sự cố",
+    "action": "Tạo gói sửa chữa liên kết sự cố với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "request": "j5o0aihfe2",
+      "incident": "jl2aqkol51"
+    },
+    "screenshot": "screenshots/09-work-order-input.png"
+  },
+  {
+    "case_id": "UAT-INTAKE",
+    "step_id": "09-work-order-result",
+    "at": "2026-12-11T15:03:54.395+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/records/SHD%20Work%20Order/k13ksace8s",
+    "purpose": "Tạo gói sửa chữa liên kết sự cố",
+    "action": "Tạo gói sửa chữa liên kết sự cố với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đang tải dữ liệu… Ảnh của bước này ghi lại lúc tải lại; kiểm tra kết quả bằng mã hồ sơ và bằng chứng các bước tiếp theo.",
+    "status": "INFO",
+    "document_ids": {
+      "request": "j5o0aihfe2",
+      "incident": "jl2aqkol51",
+      "url": "/ops/records/SHD%20Work%20Order/k13ksace8s"
+    },
+    "screenshot": "screenshots/09-work-order-result.png"
+  },
+  {
+    "case_id": "UAT-PURCHASE",
+    "step_id": "10-demand-input",
+    "at": "2026-12-11T15:04:08.851+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/procurement",
+    "purpose": "Lập nhu cầu mua 2 phụ tùng đang thiếu cho gói sửa chữa",
+    "action": "Lập nhu cầu mua 2 phụ tùng đang thiếu cho gói sửa chữa với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "k13ksace8s",
+      "item": "UAT-OPS-1211-BUY"
+    },
+    "screenshot": "screenshots/10-demand-input.png"
+  },
+  {
+    "case_id": "UAT-PURCHASE",
+    "step_id": "10-demand-result",
+    "at": "2026-12-11T15:04:09.351+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/records/SHD%20Demand/k651gs7qkc",
+    "purpose": "Lập nhu cầu mua 2 phụ tùng đang thiếu cho gói sửa chữa",
+    "action": "Lập nhu cầu mua 2 phụ tùng đang thiếu cho gói sửa chữa với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đang tải dữ liệu… Ảnh của bước này ghi lại lúc tải lại; kiểm tra kết quả bằng mã hồ sơ và bằng chứng các bước tiếp theo.",
+    "status": "INFO",
+    "document_ids": {
+      "work_order": "k13ksace8s",
+      "item": "UAT-OPS-1211-BUY",
+      "url": "/ops/records/SHD%20Demand/k651gs7qkc"
+    },
+    "screenshot": "screenshots/10-demand-result.png"
+  },
+  {
+    "case_id": "UAT-PURCHASE",
+    "step_id": "11-requisition-input",
+    "at": "2026-12-11T15:04:17.465+07:00",
+    "actor": "Nhân viên mua hàng",
+    "route": "/ops/procurement",
+    "purpose": "Nhân viên mua hàng lập đề nghị mua từ nhu cầu",
+    "action": "Nhân viên mua hàng lập đề nghị mua từ nhu cầu với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "k651gs7qkc"
+    },
+    "screenshot": "screenshots/11-requisition-input.png"
+  },
+  {
+    "case_id": "UAT-PURCHASE",
+    "step_id": "11-requisition-result",
+    "at": "2026-12-11T15:04:18.050+07:00",
+    "actor": "Nhân viên mua hàng",
+    "route": "/ops/records/SHD%20Demand/k651gs7qkc",
+    "purpose": "Nhân viên mua hàng lập đề nghị mua từ nhu cầu",
+    "action": "Nhân viên mua hàng lập đề nghị mua từ nhu cầu với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đang tải dữ liệu… Ảnh của bước này ghi lại lúc tải lại; kiểm tra kết quả bằng mã hồ sơ và bằng chứng các bước tiếp theo.",
+    "status": "INFO",
+    "document_ids": {
+      "demand": "k651gs7qkc",
+      "url": "/ops/records/SHD%20Demand/k651gs7qkc"
+    },
+    "screenshot": "screenshots/11-requisition-result.png"
+  },
+  {
+    "case_id": "UAT-PURCHASE",
+    "step_id": "12-prepare-po-input",
+    "at": "2026-12-11T15:04:26.599+07:00",
+    "actor": "Nhân viên mua hàng",
+    "route": "/ops/procurement",
+    "purpose": "Nhân viên mua hàng lập đơn mua nháp",
+    "action": "Nhân viên mua hàng lập đơn mua nháp với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "k651gs7qkc",
+      "supplier": "UAT-OPS-1211 Supplier"
+    },
+    "screenshot": "screenshots/12-prepare-po-input.png"
+  },
+  {
+    "case_id": "UAT-PURCHASE",
+    "step_id": "12-prepare-po-result",
+    "at": "2026-12-11T15:04:27.305+07:00",
+    "actor": "Nhân viên mua hàng",
+    "route": "/ops/records/SHD%20Demand/k651gs7qkc",
+    "purpose": "Nhân viên mua hàng lập đơn mua nháp",
+    "action": "Nhân viên mua hàng lập đơn mua nháp với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đang tải dữ liệu… Ảnh của bước này ghi lại lúc tải lại; kiểm tra kết quả bằng mã hồ sơ và bằng chứng các bước tiếp theo.",
+    "status": "INFO",
+    "document_ids": {
+      "demand": "k651gs7qkc",
+      "supplier": "UAT-OPS-1211 Supplier",
+      "url": "/ops/records/SHD%20Demand/k651gs7qkc"
+    },
+    "screenshot": "screenshots/12-prepare-po-result.png"
+  },
+  {
+    "case_id": "UAT-PURCHASE",
+    "step_id": "13-approve-po-input",
+    "at": "2026-12-11T15:04:34.371+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/procurement",
+    "purpose": "Quản trị tenant duyệt đơn mua do tài khoản mua hàng lập",
+    "action": "Quản trị tenant duyệt đơn mua do tài khoản mua hàng lập với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "k651gs7qkc"
+    },
+    "screenshot": "screenshots/13-approve-po-input.png"
+  },
+  {
+    "case_id": "UAT-PURCHASE",
+    "step_id": "13-approve-po-result",
+    "at": "2026-12-11T15:04:34.963+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/records/SHD%20Demand/k651gs7qkc",
+    "purpose": "Quản trị tenant duyệt đơn mua do tài khoản mua hàng lập",
+    "action": "Quản trị tenant duyệt đơn mua do tài khoản mua hàng lập với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đã ghi nhận từ máy chủ.",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "k651gs7qkc",
+      "url": "/ops/records/SHD%20Demand/k651gs7qkc"
+    },
+    "screenshot": "screenshots/13-approve-po-result.png"
+  },
+  {
+    "case_id": "UAT-PURCHASE",
+    "step_id": "14-partial-receipt-input",
+    "at": "2026-12-11T15:04:45.443+07:00",
+    "actor": "Nhân viên kho",
+    "route": "/ops/procurement",
+    "purpose": "Thủ kho nhận 1/2 vật tư theo đúng PO",
+    "action": "Thủ kho nhận 1/2 vật tư theo đúng PO với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "k651gs7qkc",
+      "po": "PUR-ORD-2026-00001"
+    },
+    "screenshot": "screenshots/14-partial-receipt-input.png"
+  },
+  {
+    "case_id": "UAT-PURCHASE",
+    "step_id": "14-partial-receipt-result",
+    "at": "2026-12-11T15:04:46.636+07:00",
+    "actor": "Nhân viên kho",
+    "route": "/ops/records/SHD%20Demand/k651gs7qkc",
+    "purpose": "Thủ kho nhận 1/2 vật tư theo đúng PO",
+    "action": "Thủ kho nhận 1/2 vật tư theo đúng PO với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đã ghi nhận từ máy chủ.",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "k651gs7qkc",
+      "po": "PUR-ORD-2026-00001",
+      "url": "/ops/records/SHD%20Demand/k651gs7qkc"
+    },
+    "screenshot": "screenshots/14-partial-receipt-result.png"
+  },
+  {
+    "case_id": "UAT-PURCHASE",
+    "step_id": "15-final-receipt-input",
+    "at": "2026-12-11T15:04:47.860+07:00",
+    "actor": "Nhân viên kho",
+    "route": "/ops/procurement",
+    "purpose": "Thủ kho nhận nốt 1 vật tư, hoàn tất PO 2 món",
+    "action": "Thủ kho nhận nốt 1 vật tư, hoàn tất PO 2 món với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "demand": "k651gs7qkc",
+      "po": "PUR-ORD-2026-00001"
+    },
+    "screenshot": "screenshots/15-final-receipt-input.png"
+  },
+  {
+    "case_id": "UAT-PURCHASE",
+    "step_id": "15-final-receipt-result",
+    "at": "2026-12-11T15:04:48.573+07:00",
+    "actor": "Nhân viên kho",
+    "route": "/ops/records/SHD%20Demand/k651gs7qkc",
+    "purpose": "Thủ kho nhận nốt 1 vật tư, hoàn tất PO 2 món",
+    "action": "Thủ kho nhận nốt 1 vật tư, hoàn tất PO 2 món với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đang tải dữ liệu… Ảnh của bước này ghi lại lúc tải lại; kiểm tra kết quả bằng mã hồ sơ và bằng chứng các bước tiếp theo.",
+    "status": "INFO",
+    "document_ids": {
+      "demand": "k651gs7qkc",
+      "po": "PUR-ORD-2026-00001",
+      "url": "/ops/records/SHD%20Demand/k651gs7qkc"
+    },
+    "screenshot": "screenshots/15-final-receipt-result.png"
+  },
+  {
+    "case_id": "UAT-ESTIMATE",
+    "step_id": "16-estimate-input",
+    "at": "2026-12-11T15:05:05.387+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/portal/",
+    "purpose": "Lập dự toán thay vật tư 240 VND",
+    "action": "Lập dự toán thay vật tư 240 VND với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "k13ksace8s"
+    },
+    "screenshot": "screenshots/16-estimate-input.png"
+  },
+  {
+    "case_id": "UAT-ESTIMATE",
+    "step_id": "16-estimate-result",
+    "at": "2026-12-11T15:05:05.866+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/records/SHD%20Estimate/kndf3i56l0",
+    "purpose": "Lập dự toán thay vật tư 240 VND",
+    "action": "Lập dự toán thay vật tư 240 VND với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đang tải dữ liệu… Ảnh của bước này ghi lại lúc tải lại; kiểm tra kết quả bằng mã hồ sơ và bằng chứng các bước tiếp theo.",
+    "status": "INFO",
+    "document_ids": {
+      "work_order": "k13ksace8s",
+      "url": "/ops/records/SHD%20Estimate/kndf3i56l0"
+    },
+    "screenshot": "screenshots/16-estimate-result.png"
+  },
+  {
+    "case_id": "UAT-ESTIMATE",
+    "step_id": "17-estimate-decision-input",
+    "at": "2026-12-11T15:05:22.027+07:00",
+    "actor": "AIS Customer Portal",
+    "route": "/portal/",
+    "purpose": "Khách xác nhận chi phí",
+    "action": "Khách xác nhận chi phí với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Kiểm tra số tiền và đồng ý",
+    "actual": "Form xác nhận dự toán đã điền",
+    "status": "PASS",
+    "document_ids": {
+      "estimate": "kndf3i56l0"
+    },
+    "screenshot": "screenshots/17-estimate-decision-input.png"
+  },
+  {
+    "case_id": "UAT-ESTIMATE",
+    "step_id": "17-estimate-approved",
+    "at": "2026-12-11T15:05:22.482+07:00",
+    "actor": "AIS Customer Portal",
+    "route": "/portal/",
+    "purpose": "Khách duyệt dự toán",
+    "action": "Khách duyệt dự toán với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Dự toán được ghi nhận",
+    "actual": "Dialog duyệt đã đóng sau thao tác",
+    "status": "PASS",
+    "document_ids": {
+      "estimate": "kndf3i56l0"
+    },
+    "screenshot": "screenshots/17-estimate-approved.png"
+  },
+  {
+    "case_id": "UAT-STOCK",
+    "step_id": "18-declare-material-input",
+    "at": "2026-12-11T15:05:30.134+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/inventory",
+    "purpose": "Khai báo vật tư sẽ dùng trước khi phân công",
+    "action": "Khai báo vật tư sẽ dùng trước khi phân công với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "k13ksace8s",
+      "item": "UAT-OPS-1211-PART"
+    },
+    "screenshot": "screenshots/18-declare-material-input.png"
+  },
+  {
+    "case_id": "UAT-STOCK",
+    "step_id": "18-declare-material-result",
+    "at": "2026-12-11T15:05:30.655+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/records/SHD%20Work%20Order/k13ksace8s",
+    "purpose": "Khai báo vật tư sẽ dùng trước khi phân công",
+    "action": "Khai báo vật tư sẽ dùng trước khi phân công với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Trạng thái hoặc nội dung chưa thỏa điều kiện nghiệp vụ. Kiểm tra hồ sơ và tải lại phiên bản hiện tại.",
+    "status": "FAIL",
+    "document_ids": {
+      "work_order": "k13ksace8s",
+      "item": "UAT-OPS-1211-PART",
+      "url": "/ops/records/SHD%20Work%20Order/k13ksace8s"
+    },
+    "screenshot": "screenshots/18-declare-material-result.png"
+  },
+  {
+    "case_id": "UAT-STOCK",
+    "step_id": "19-reserve-part-input",
+    "at": "2026-12-11T15:05:55.842+07:00",
+    "actor": "Nhân viên kho",
+    "route": "/ops/inventory",
+    "purpose": "Thủ kho giữ 1 phụ tùng có sẵn cho gói sửa chữa",
+    "action": "Thủ kho giữ 1 phụ tùng có sẵn cho gói sửa chữa với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "k13ksace8s",
+      "item": "UAT-OPS-1211-PART"
+    },
+    "screenshot": "screenshots/19-reserve-part-input.png"
+  },
+  {
+    "case_id": "UAT-STOCK",
+    "step_id": "19-reserve-part-result",
+    "at": "2026-12-11T15:05:56.306+07:00",
+    "actor": "Nhân viên kho",
+    "route": "/ops/records/SHD%20Reservation/l7hg31hrj5",
+    "purpose": "Thủ kho giữ 1 phụ tùng có sẵn cho gói sửa chữa",
+    "action": "Thủ kho giữ 1 phụ tùng có sẵn cho gói sửa chữa với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đang tải dữ liệu… Ảnh của bước này ghi lại lúc tải lại; kiểm tra kết quả bằng mã hồ sơ và bằng chứng các bước tiếp theo.",
+    "status": "INFO",
+    "document_ids": {
+      "work_order": "k13ksace8s",
+      "item": "UAT-OPS-1211-PART",
+      "url": "/ops/records/SHD%20Reservation/l7hg31hrj5"
+    },
+    "screenshot": "screenshots/19-reserve-part-result.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "20-assign-input",
+    "at": "2026-12-11T15:06:04.961+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/tech/",
+    "purpose": "Phân công đúng kỹ năng và lịch cho kỹ thuật viên",
+    "action": "Phân công đúng kỹ năng và lịch cho kỹ thuật viên với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "k13ksace8s"
+    },
+    "screenshot": "screenshots/20-assign-input.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "20-assign-result",
+    "at": "2026-12-11T15:06:05.524+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/records/SHD%20Work%20Order/k13ksace8s",
+    "purpose": "Phân công đúng kỹ năng và lịch cho kỹ thuật viên",
+    "action": "Phân công đúng kỹ năng và lịch cho kỹ thuật viên với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đang tải dữ liệu… Ảnh của bước này ghi lại lúc tải lại; kiểm tra kết quả bằng mã hồ sơ và bằng chứng các bước tiếp theo.",
+    "status": "INFO",
+    "document_ids": {
+      "work_order": "k13ksace8s",
+      "url": "/ops/records/SHD%20Work%20Order/k13ksace8s"
+    },
+    "screenshot": "screenshots/20-assign-result.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "21-tech-start-input",
+    "at": "2026-12-11T15:06:18.029+07:00",
+    "actor": "AIS Field Technician",
+    "route": "/tech/",
+    "purpose": "Kỹ thuật viên nhận đúng ca và bắt đầu lượt sửa",
+    "action": "Kỹ thuật viên nhận đúng ca và bắt đầu lượt sửa với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "k13ksace8s"
+    },
+    "screenshot": "screenshots/21-tech-start-input.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "21-tech-start-result",
+    "at": "2026-12-11T15:06:18.556+07:00",
+    "actor": "AIS Field Technician",
+    "route": "/tech/work/k13ksace8s",
+    "purpose": "Kỹ thuật viên nhận đúng ca và bắt đầu lượt sửa",
+    "action": "Kỹ thuật viên nhận đúng ca và bắt đầu lượt sửa với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đang tải dữ liệu… Ảnh của bước này ghi lại lúc tải lại; kiểm tra kết quả bằng mã hồ sơ và bằng chứng các bước tiếp theo.",
+    "status": "INFO",
+    "document_ids": {
+      "work_order": "k13ksace8s",
+      "url": "/tech/work/k13ksace8s"
+    },
+    "screenshot": "screenshots/21-tech-start-result.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "22-tech-consume-input",
+    "at": "2026-12-11T15:06:25.821+07:00",
+    "actor": "AIS Field Technician",
+    "route": "/tech/",
+    "purpose": "Kỹ thuật viên xuất dùng đúng vật tư giữ chỗ cho lượt",
+    "action": "Kỹ thuật viên xuất dùng đúng vật tư giữ chỗ cho lượt với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "k13ksace8s",
+      "visit": "le08um6str",
+      "reservation": "l7hg31hrj5"
+    },
+    "screenshot": "screenshots/22-tech-consume-input.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "22-tech-consume-result",
+    "at": "2026-12-11T15:06:26.414+07:00",
+    "actor": "AIS Field Technician",
+    "route": "/tech/work/k13ksace8s",
+    "purpose": "Kỹ thuật viên xuất dùng đúng vật tư giữ chỗ cho lượt",
+    "action": "Kỹ thuật viên xuất dùng đúng vật tư giữ chỗ cho lượt với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đang tải dữ liệu… Ảnh của bước này ghi lại lúc tải lại; kiểm tra kết quả bằng mã hồ sơ và bằng chứng các bước tiếp theo.",
+    "status": "INFO",
+    "document_ids": {
+      "work_order": "k13ksace8s",
+      "visit": "le08um6str",
+      "reservation": "l7hg31hrj5",
+      "url": "/tech/work/k13ksace8s"
+    },
+    "screenshot": "screenshots/22-tech-consume-result.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "23-evidence-input",
+    "at": "2026-12-11T15:06:37.264+07:00",
+    "actor": "AIS Field Technician",
+    "route": "/tech/",
+    "purpose": "Đính kèm tệp giả lập cho lượt sửa",
+    "action": "Đính kèm tệp giả lập cho lượt sửa với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Tệp nằm trong form của lượt tác nghiệp",
+    "actual": "Tệp giả lập sẵn sàng để tải lên",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "k13ksace8s"
+    },
+    "screenshot": "screenshots/23-evidence-input.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "23-evidence-uploaded",
+    "at": "2026-12-11T15:06:37.821+07:00",
+    "actor": "AIS Field Technician",
+    "route": "/tech/",
+    "purpose": "Kiểm bằng chứng trong lượt",
+    "action": "Kiểm bằng chứng trong lượt với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "File xuất hiện với chức năng tải private",
+    "actual": "Tech hiện tệp minh chứng đã lưu",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "k13ksace8s",
+      "visit": "le08um6str"
+    },
+    "screenshot": "screenshots/23-evidence-uploaded.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "24-finish-visit-input",
+    "at": "2026-12-11T15:06:46.703+07:00",
+    "actor": "AIS Field Technician",
+    "route": "/tech/",
+    "purpose": "Kết thúc lượt thao tác với kết quả và bằng chứng",
+    "action": "Kết thúc lượt thao tác với kết quả và bằng chứng với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "k13ksace8s",
+      "visit": "le08um6str"
+    },
+    "screenshot": "screenshots/24-finish-visit-input.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "24-finish-visit-result",
+    "at": "2026-12-11T15:06:47.201+07:00",
+    "actor": "AIS Field Technician",
+    "route": "/tech/work/k13ksace8s",
+    "purpose": "Kết thúc lượt thao tác với kết quả và bằng chứng",
+    "action": "Kết thúc lượt thao tác với kết quả và bằng chứng với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đang tải dữ liệu… Ảnh của bước này ghi lại lúc tải lại; kiểm tra kết quả bằng mã hồ sơ và bằng chứng các bước tiếp theo.",
+    "status": "INFO",
+    "document_ids": {
+      "work_order": "k13ksace8s",
+      "visit": "le08um6str",
+      "url": "/tech/work/k13ksace8s"
+    },
+    "screenshot": "screenshots/24-finish-visit-result.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "25-log-time-input",
+    "at": "2026-12-11T15:06:54.714+07:00",
+    "actor": "AIS Field Technician",
+    "route": "/tech/",
+    "purpose": "Ghi công thử trong thời gian thực tế của lượt",
+    "action": "Ghi công thử trong thời gian thực tế của lượt với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "visit": "le08um6str"
+    },
+    "screenshot": "screenshots/25-log-time-input.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "25-log-time-result",
+    "at": "2026-12-11T15:06:55.227+07:00",
+    "actor": "AIS Field Technician",
+    "route": "/tech/work/k13ksace8s",
+    "purpose": "Ghi công thử trong thời gian thực tế của lượt",
+    "action": "Ghi công thử trong thời gian thực tế của lượt với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đang tải dữ liệu… Ảnh của bước này ghi lại lúc tải lại; kiểm tra kết quả bằng mã hồ sơ và bằng chứng các bước tiếp theo.",
+    "status": "INFO",
+    "document_ids": {
+      "visit": "le08um6str",
+      "url": "/tech/work/k13ksace8s"
+    },
+    "screenshot": "screenshots/25-log-time-result.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "26-restore-input",
+    "at": "2026-12-11T15:07:06.502+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/tech/",
+    "purpose": "Ghi thông số và xác nhận hoàn tất kỹ thuật",
+    "action": "Ghi thông số và xác nhận hoàn tất kỹ thuật với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "k13ksace8s"
+    },
+    "screenshot": "screenshots/26-restore-input.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "26-restore-result",
+    "at": "2026-12-11T15:07:07.010+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/tech/work/k13ksace8s",
+    "purpose": "Ghi thông số và xác nhận hoàn tất kỹ thuật",
+    "action": "Ghi thông số và xác nhận hoàn tất kỹ thuật với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đang tải dữ liệu… Ảnh của bước này ghi lại lúc tải lại; kiểm tra kết quả bằng mã hồ sơ và bằng chứng các bước tiếp theo.",
+    "status": "INFO",
+    "document_ids": {
+      "work_order": "k13ksace8s",
+      "url": "/tech/work/k13ksace8s"
+    },
+    "screenshot": "screenshots/26-restore-result.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "27-accept-input",
+    "at": "2026-12-11T15:07:32.135+07:00",
+    "actor": "AIS Customer Portal",
+    "route": "/portal/",
+    "purpose": "Khách kiểm kết quả sửa và xác nhận nghiệm thu",
+    "action": "Khách kiểm kết quả sửa và xác nhận nghiệm thu với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Xác nhận đúng gói hoàn tất kỹ thuật",
+    "actual": "Dialog có ghi nhận nghiệm thu",
+    "status": "PASS",
+    "document_ids": {
+      "request": "j5o0aihfe2",
+      "work_order": "k13ksace8s"
+    },
+    "screenshot": "screenshots/27-accept-input.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "27-customer-accepted",
+    "at": "2026-12-11T15:07:32.767+07:00",
+    "actor": "AIS Customer Portal",
+    "route": "/portal/",
+    "purpose": "Kiểm lại kết quả nghiệm thu",
+    "action": "Kiểm lại kết quả nghiệm thu với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Yêu cầu đã nghiệm thu",
+    "actual": "Portal cập nhật trạng thái đã nghiệm thu",
+    "status": "PASS",
+    "document_ids": {
+      "request": "j5o0aihfe2",
+      "work_order": "k13ksace8s"
+    },
+    "screenshot": "screenshots/27-customer-accepted.png"
+  },
+  {
+    "case_id": "UAT-BILLING",
+    "step_id": "28-charge-input",
+    "at": "2026-12-11T15:07:43.355+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/finance",
+    "purpose": "Kế toán đối soát theo vật tư đã xuất và dự toán khách duyệt",
+    "action": "Kế toán đối soát theo vật tư đã xuất và dự toán khách duyệt với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "material_use": "lh17l22ini",
+      "work_order": "k13ksace8s"
+    },
+    "screenshot": "screenshots/28-charge-input.png"
+  },
+  {
+    "case_id": "UAT-BILLING",
+    "step_id": "28-charge-result",
+    "at": "2026-12-11T15:07:43.840+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/finance",
+    "purpose": "Kế toán đối soát theo vật tư đã xuất và dự toán khách duyệt",
+    "action": "Kế toán đối soát theo vật tư đã xuất và dự toán khách duyệt với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đã ghi nhận từ máy chủ.",
+    "status": "PASS",
+    "document_ids": {
+      "material_use": "lh17l22ini",
+      "work_order": "k13ksace8s",
+      "url": "/ops/finance"
+    },
+    "screenshot": "screenshots/28-charge-result.png"
+  },
+  {
+    "case_id": "UAT-BILLING",
+    "step_id": "29-invoice-draft-input",
+    "at": "2026-12-11T15:07:50.892+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/finance",
+    "purpose": "Lập hóa đơn nháp 240 VND từ phí đã đối soát",
+    "action": "Lập hóa đơn nháp 240 VND từ phí đã đối soát với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "k13ksace8s"
+    },
+    "screenshot": "screenshots/29-invoice-draft-input.png"
+  },
+  {
+    "case_id": "UAT-BILLING",
+    "step_id": "29-invoice-draft-result",
+    "at": "2026-12-11T15:07:51.720+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/finance",
+    "purpose": "Lập hóa đơn nháp 240 VND từ phí đã đối soát",
+    "action": "Lập hóa đơn nháp 240 VND từ phí đã đối soát với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đã ghi nhận từ máy chủ.",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "k13ksace8s",
+      "url": "/ops/finance"
+    },
+    "screenshot": "screenshots/29-invoice-draft-result.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "30-close-request-input",
+    "at": "2026-12-11T15:08:04.293+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/tech/",
+    "purpose": "Đóng yêu cầu sau khi có nghiệm thu",
+    "action": "Đóng yêu cầu sau khi có nghiệm thu với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "request": "j5o0aihfe2",
+      "work_order": "k13ksace8s"
+    },
+    "screenshot": "screenshots/30-close-request-input.png"
+  },
+  {
+    "case_id": "UAT-REPAIR",
+    "step_id": "30-close-request-result",
+    "at": "2026-12-11T15:08:04.835+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/records/SHD%20Request/j5o0aihfe2",
+    "purpose": "Đóng yêu cầu sau khi có nghiệm thu",
+    "action": "Đóng yêu cầu sau khi có nghiệm thu với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đã ghi nhận từ máy chủ.",
+    "status": "PASS",
+    "document_ids": {
+      "request": "j5o0aihfe2",
+      "work_order": "k13ksace8s",
+      "url": "/ops/records/SHD%20Request/j5o0aihfe2"
+    },
+    "screenshot": "screenshots/30-close-request-result.png"
+  },
+  {
+    "case_id": "UAT-PM",
+    "step_id": "31-pm-generate-input",
+    "at": "2026-12-11T15:08:17.855+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/maintenance",
+    "purpose": "Sinh kỳ bảo trì từ kế hoạch đang hiệu lực",
+    "action": "Sinh kỳ bảo trì từ kế hoạch đang hiệu lực với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "pm_plan": "ibbck60l02"
+    },
+    "screenshot": "screenshots/31-pm-generate-input.png"
+  },
+  {
+    "case_id": "UAT-PM",
+    "step_id": "31-pm-generate-result",
+    "at": "2026-12-11T15:08:18.400+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/records/SHD%20PM%20Occurrence/mjb5tdhbtl",
+    "purpose": "Sinh kỳ bảo trì từ kế hoạch đang hiệu lực",
+    "action": "Sinh kỳ bảo trì từ kế hoạch đang hiệu lực với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đang tải dữ liệu… Ảnh của bước này ghi lại lúc tải lại; kiểm tra kết quả bằng mã hồ sơ và bằng chứng các bước tiếp theo.",
+    "status": "INFO",
+    "document_ids": {
+      "pm_plan": "ibbck60l02",
+      "url": "/ops/records/SHD%20PM%20Occurrence/mjb5tdhbtl"
+    },
+    "screenshot": "screenshots/31-pm-generate-result.png"
+  },
+  {
+    "case_id": "UAT-KNOWLEDGE",
+    "step_id": "32-publish-knowledge-input",
+    "at": "2026-12-11T15:08:27.104+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/knowledge",
+    "purpose": "Duyệt tài liệu nội bộ theo thiết bị và phiên bản",
+    "action": "Duyệt tài liệu nội bộ theo thiết bị và phiên bản với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "knowledge": "ibbnevqrrp"
+    },
+    "screenshot": "screenshots/32-publish-knowledge-input.png"
+  },
+  {
+    "case_id": "UAT-KNOWLEDGE",
+    "step_id": "32-publish-knowledge-result",
+    "at": "2026-12-11T15:08:27.653+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/records/SHD%20Knowledge/ibbnevqrrp",
+    "purpose": "Duyệt tài liệu nội bộ theo thiết bị và phiên bản",
+    "action": "Duyệt tài liệu nội bộ theo thiết bị và phiên bản với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đã ghi nhận từ máy chủ.",
+    "status": "PASS",
+    "document_ids": {
+      "knowledge": "ibbnevqrrp",
+      "url": "/ops/records/SHD%20Knowledge/ibbnevqrrp"
+    },
+    "screenshot": "screenshots/32-publish-knowledge-result.png"
+  },
+  {
+    "case_id": "UAT-REPORTING",
+    "step_id": "33-ops-kpi-live",
+    "at": "2026-12-11T15:08:44.805+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/reports",
+    "purpose": "Xem báo cáo SLA theo kỳ sau khi đóng yêu cầu",
+    "action": "Xem báo cáo SLA theo kỳ sau khi đóng yêu cầu với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hiện số liệu theo thời gian và công ty",
+    "actual": "Ops tải báo cáo KPI theo kỳ",
+    "status": "PASS",
+    "document_ids": {
+      "company": "BaoNguyen"
+    },
+    "screenshot": "screenshots/33-ops-kpi-live.png"
+  },
+  {
+    "case_id": "UAT-PM",
+    "step_id": "34-pm-reschedule-input",
+    "at": "2026-12-11T15:09:03.515+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/maintenance",
+    "purpose": "Duyệt hoãn kỳ bảo trì và giữ dấu vết hạn gốc",
+    "action": "Duyệt hoãn kỳ bảo trì và giữ dấu vết hạn gốc với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form đúng hồ sơ và giá trị nhập",
+    "actual": "Đã mở bước xác nhận",
+    "status": "PASS",
+    "document_ids": {
+      "occurrence": "mjb5tdhbtl"
+    },
+    "screenshot": "screenshots/34-pm-reschedule-input.png"
+  },
+  {
+    "case_id": "UAT-PM",
+    "step_id": "34-pm-reschedule-result",
+    "at": "2026-12-11T15:09:04.057+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/records/SHD%20PM%20Occurrence/mjb5tdhbtl",
+    "purpose": "Duyệt hoãn kỳ bảo trì và giữ dấu vết hạn gốc",
+    "action": "Duyệt hoãn kỳ bảo trì và giữ dấu vết hạn gốc với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hệ thống ghi nghiệp vụ",
+    "actual": "Đang tải dữ liệu… Ảnh của bước này ghi lại lúc tải lại; kiểm tra kết quả bằng mã hồ sơ và bằng chứng các bước tiếp theo.",
+    "status": "INFO",
+    "document_ids": {
+      "occurrence": "mjb5tdhbtl",
+      "url": "/ops/records/SHD%20PM%20Occurrence/mjb5tdhbtl"
+    },
+    "screenshot": "screenshots/34-pm-reschedule-result.png"
+  },
+  {
+    "case_id": "UAT-NAV",
+    "step_id": "35-customers",
+    "at": "2026-12-11T15:09:04.858+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/",
+    "purpose": "Kiểm điều hướng Khách hàng",
+    "action": "Kiểm điều hướng Khách hàng với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Màn tải và đọc dữ liệu theo quyền",
+    "actual": "Màn Ops tải được",
+    "status": "PASS",
+    "document_ids": {},
+    "screenshot": "screenshots/35-customers.png"
+  },
+  {
+    "case_id": "UAT-NAV",
+    "step_id": "35-assets",
+    "at": "2026-12-11T15:09:05.641+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/",
+    "purpose": "Kiểm điều hướng Thiết bị",
+    "action": "Kiểm điều hướng Thiết bị với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Màn tải và đọc dữ liệu theo quyền",
+    "actual": "Màn Ops tải được",
+    "status": "PASS",
+    "document_ids": {},
+    "screenshot": "screenshots/35-assets.png"
+  },
+  {
+    "case_id": "UAT-NAV",
+    "step_id": "35-procurement",
+    "at": "2026-12-11T15:09:06.386+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/",
+    "purpose": "Kiểm điều hướng Mua hàng",
+    "action": "Kiểm điều hướng Mua hàng với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Màn tải và đọc dữ liệu theo quyền",
+    "actual": "Màn Ops tải được",
+    "status": "PASS",
+    "document_ids": {},
+    "screenshot": "screenshots/35-procurement.png"
+  },
+  {
+    "case_id": "UAT-NAV",
+    "step_id": "35-inventory",
+    "at": "2026-12-11T15:09:07.166+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/",
+    "purpose": "Kiểm điều hướng Vật tư",
+    "action": "Kiểm điều hướng Vật tư với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Màn tải và đọc dữ liệu theo quyền",
+    "actual": "Màn Ops tải được",
+    "status": "PASS",
+    "document_ids": {},
+    "screenshot": "screenshots/35-inventory.png"
+  },
+  {
+    "case_id": "UAT-NAV",
+    "step_id": "35-administration",
+    "at": "2026-12-11T15:09:07.937+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/",
+    "purpose": "Kiểm điều hướng Access Grant",
+    "action": "Kiểm điều hướng Access Grant với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Màn tải và đọc dữ liệu theo quyền",
+    "actual": "Màn Ops tải được",
+    "status": "PASS",
+    "document_ids": {},
+    "screenshot": "screenshots/35-administration.png"
+  },
+  {
+    "case_id": "UAT-BILLING",
+    "step_id": "36-desk-invoice-draft",
+    "at": "2026-12-11T15:10:20.859+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "Đối chiếu hóa đơn từ Ops sang Desk",
+    "action": "Đối chiếu hóa đơn từ Ops sang Desk với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Đúng mã gói, hóa đơn nháp 240 VND",
+    "actual": "Desk hiện cùng hóa đơn và Work Order",
+    "status": "PASS",
+    "document_ids": {
+      "invoice": "ACC-SINV-2026-00001",
+      "work_order": "k13ksace8s"
+    },
+    "screenshot": "screenshots/36-desk-invoice-draft.png"
+  },
+  {
+    "case_id": "UAT-BILLING",
+    "step_id": "37-desk-invoice-submit-confirm",
+    "at": "2026-12-11T15:10:24.206+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "Xác nhận ghi sổ hóa đơn mẫu",
+    "action": "Xác nhận ghi sổ hóa đơn mẫu với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Dialog xác nhận đúng hóa đơn",
+    "actual": "Đã mở xác nhận Submit Desk",
+    "status": "PASS",
+    "document_ids": {
+      "invoice": "ACC-SINV-2026-00001"
+    },
+    "screenshot": "screenshots/37-desk-invoice-submit-confirm.png"
+  },
+  {
+    "case_id": "UAT-BILLING",
+    "step_id": "37-desk-invoice-submitted",
+    "at": "2026-12-11T15:10:31.008+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "Kiểm ghi sổ hóa đơn",
+    "action": "Kiểm ghi sổ hóa đơn với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Docstatus Submitted, còn phải thu 240 VND",
+    "actual": "Đã submit hóa đơn Desk",
+    "status": "PASS",
+    "document_ids": {
+      "invoice": "ACC-SINV-2026-00001",
+      "outstanding": 240
+    },
+    "screenshot": "screenshots/37-desk-invoice-submitted.png"
+  },
+  {
+    "case_id": "UAT-BILLING",
+    "step_id": "38-payment-draft",
+    "at": "2026-12-11T15:17:09.646+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "Kiểm Payment Entry map từ hóa đơn",
+    "action": "Kiểm Payment Entry map từ hóa đơn với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Tham chiếu và số tiền 240 VND",
+    "actual": "Desk tự điền đúng hóa đơn và số tiền",
+    "status": "PASS",
+    "document_ids": {
+      "invoice": "ACC-SINV-2026-00001"
+    },
+    "screenshot": "screenshots/38-payment-draft.png"
+  },
+  {
+    "case_id": "UAT-BILLING",
+    "step_id": "38-payment-saved",
+    "at": "2026-12-11T15:17:10.050+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "Kiểm mã chứng từ thu tiền",
+    "action": "Kiểm mã chứng từ thu tiền với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Payment Entry có mã nháp",
+    "actual": "Đã lưu Payment Entry",
+    "status": "PASS",
+    "document_ids": {
+      "invoice": "ACC-SINV-2026-00001",
+      "payment": "ACC-PAY-2026-00001"
+    },
+    "screenshot": "screenshots/38-payment-saved.png"
+  },
+  {
+    "case_id": "UAT-BILLING",
+    "step_id": "39-payment-submit-confirm",
+    "at": "2026-12-11T15:17:10.371+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "Xác nhận thu tiền mẫu",
+    "action": "Xác nhận thu tiền mẫu với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Hiện xác nhận Submit",
+    "actual": "Đã kiểm bước xác nhận Desk",
+    "status": "PASS",
+    "document_ids": {
+      "invoice": "ACC-SINV-2026-00001",
+      "payment": "ACC-PAY-2026-00001"
+    },
+    "screenshot": "screenshots/39-payment-submit-confirm.png"
+  },
+  {
+    "case_id": "UAT-BILLING",
+    "step_id": "39-payment-submitted",
+    "at": "2026-12-11T15:17:10.818+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "Kiểm khoản thu ghi sổ",
+    "action": "Kiểm khoản thu ghi sổ với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Payment Entry Submitted",
+    "actual": "Đã ghi sổ 240 VND",
+    "status": "PASS",
+    "document_ids": {
+      "invoice": "ACC-SINV-2026-00001",
+      "payment": "ACC-PAY-2026-00001"
+    },
+    "screenshot": "screenshots/39-payment-submitted.png"
+  },
+  {
+    "case_id": "UAT-BILLING",
+    "step_id": "40-paid-desk",
+    "at": "2026-12-11T15:17:11.498+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "Đối chiếu hóa đơn sau thu tiền",
+    "action": "Đối chiếu hóa đơn sau thu tiền với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Đã thanh toán và còn phải thu 0",
+    "actual": "Desk cho Paid, công nợ bằng 0",
+    "status": "PASS",
+    "document_ids": {
+      "invoice": "ACC-SINV-2026-00001",
+      "payment": "ACC-PAY-2026-00001"
+    },
+    "screenshot": "screenshots/40-paid-desk.png"
+  },
+  {
+    "case_id": "UAT-DESK",
+    "step_id": "41-desk-request",
+    "at": "2026-12-11T15:17:15.033+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "So khớp mã và trạng thái với hồ sơ Ops",
+    "action": "So khớp mã và trạng thái với hồ sơ Ops với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Desk đọc cùng hồ sơ và trạng thái mong đợi",
+    "actual": "Desk hiện {\"status\":\"Closed\",\"name\":\"j5o0aihfe2\",\"docstatus\":0}",
+    "status": "PASS",
+    "document_ids": {
+      "doctype": "SHD Request",
+      "name": "j5o0aihfe2"
+    },
+    "screenshot": "screenshots/41-desk-request.png"
+  },
+  {
+    "case_id": "UAT-DESK",
+    "step_id": "42-desk-work",
+    "at": "2026-12-11T15:17:15.490+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "So khớp mã và trạng thái với hồ sơ Ops",
+    "action": "So khớp mã và trạng thái với hồ sơ Ops với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Desk đọc cùng hồ sơ và trạng thái mong đợi",
+    "actual": "Desk hiện {\"status\":\"Customer accepted\",\"name\":\"k13ksace8s\",\"docstatus\":0}",
+    "status": "PASS",
+    "document_ids": {
+      "doctype": "SHD Work Order",
+      "name": "k13ksace8s"
+    },
+    "screenshot": "screenshots/42-desk-work.png"
+  },
+  {
+    "case_id": "UAT-DESK",
+    "step_id": "43-desk-purchase-order",
+    "at": "2026-12-11T15:17:16.364+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "So khớp mã và trạng thái với hồ sơ Ops",
+    "action": "So khớp mã và trạng thái với hồ sơ Ops với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Desk đọc cùng hồ sơ và trạng thái mong đợi",
+    "actual": "Desk hiện {\"status\":\"To Bill\",\"name\":\"PUR-ORD-2026-00001\",\"docstatus\":1}",
+    "status": "PASS",
+    "document_ids": {
+      "doctype": "Purchase Order",
+      "name": "PUR-ORD-2026-00001"
+    },
+    "screenshot": "screenshots/43-desk-purchase-order.png"
+  },
+  {
+    "case_id": "UAT-DESK",
+    "step_id": "44-desk-demand",
+    "at": "2026-12-11T15:17:16.779+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "So khớp mã và trạng thái với hồ sơ Ops",
+    "action": "So khớp mã và trạng thái với hồ sơ Ops với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Desk đọc cùng hồ sơ và trạng thái mong đợi",
+    "actual": "Desk hiện {\"status\":\"Fulfilled\",\"name\":\"k651gs7qkc\",\"docstatus\":0}",
+    "status": "PASS",
+    "document_ids": {
+      "doctype": "SHD Demand",
+      "name": "k651gs7qkc"
+    },
+    "screenshot": "screenshots/44-desk-demand.png"
+  },
+  {
+    "case_id": "UAT-BILLING",
+    "step_id": "45-ops-paid-sync",
+    "at": "2026-12-11T15:17:17.802+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/finance",
+    "purpose": "Mở lại tài chính Ops sau khi Desk ghi khoản thu",
+    "action": "Mở lại tài chính Ops sau khi Desk ghi khoản thu với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Cùng mã Sales Invoice, trạng thái đã thanh toán",
+    "actual": "Ops hiện cùng hóa đơn và trạng thái đã thanh toán.",
+    "status": "PASS",
+    "document_ids": {
+      "invoice": "ACC-SINV-2026-00001",
+      "work_order": "k13ksace8s"
+    },
+    "screenshot": "screenshots/45-ops-paid-sync.png"
+  },
+  {
+    "case_id": "UAT-ACCOUNT",
+    "step_id": "46-ops-account-availability",
+    "at": "2026-12-11T15:18:02.951+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/user",
+    "purpose": "Kiểm tra thao tác tạo mới ngay tại Ops",
+    "action": "Kiểm tra thao tác tạo mới ngay tại Ops với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Xác định chức năng giao diện có hỗ trợ",
+    "actual": "Thao tác hiển thị: Access Grant, Contact Authority, Kỹ thuật viên, Quản lý trong Desk, Áp dụng, Tải lại, warehouse.uat-ops-1211@p2.example.invalid\n\nibabbg2i06 · UAT-OPS-1211 Customer\n\nĐang xử lý, warehouse.uat-ops-1211@p2.example.invalid\n\niba1oj9gkt · UAT-OPS-1211 Customer\n\nĐang xử lý, warehouse.uat-ops-1211@p2.example.invalid\n\nibao18p5jj · UAT-OPS-1211 Customer\n\nĐang xử lý, buyer.uat-ops-1211@p2.example.invalid\n\nibabcra0mk · UAT-OPS-1211 Customer\n\nĐang xử lý, buyer.uat-ops-1211@p2.example.invalid\n\nibapa4qo2q · UAT-OPS-1211 Customer\n\nĐang xử lý, buyer.uat-ops-1211@p2.example.invalid\n\nibatfncna0 · UAT-OPS-1211 Customer\n\nĐang xử lý, technician.uat-ops-1211@p2.example.invalid\n\nibas5bigho · UAT-OPS-1211 Customer\n\nĐang xử lý, technician.uat-ops-1211@p2.example.invalid\n\nibaustto5t · UAT-OPS-1211 Customer\n\nĐang xử lý, technician.uat-ops-1211@p2.example.invalid\n\nib9tuuik9o · UAT-OPS-1211 Customer\n\nĐang xử lý, customer.uat-ops-1211@p2.example.invalid\n\nib9iold5mj · UAT-OPS-1211 Customer\n\nĐang xử lý",
+    "status": "INFO",
+    "document_ids": {},
+    "screenshot": "screenshots/46-ops-account-availability.png"
+  },
+  {
+    "case_id": "UAT-AGREEMENT",
+    "step_id": "47-ops-agreement-availability",
+    "at": "2026-12-11T15:18:04.577+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/customers",
+    "purpose": "Kiểm tra thao tác tạo mới ngay tại Ops",
+    "action": "Kiểm tra thao tác tạo mới ngay tại Ops với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Xác định chức năng giao diện có hỗ trợ",
+    "actual": "Thao tác hiển thị: Khách hàng, Địa điểm, Hợp đồng, Quản lý trong Desk, Áp dụng, Tải lại, UAT-OPS-1211 Hợp đồng\n\nib9a0c515q · UAT-OPS-1211 Customer\n\nĐang xử lý, Trang trước, Trang tiếp, Benjamin Njami / ThemeWagon",
+    "status": "INFO",
+    "document_ids": {},
+    "screenshot": "screenshots/47-ops-agreement-availability.png"
+  },
+  {
+    "case_id": "UAT-ACCOUNT",
+    "step_id": "48-desk-user-input",
+    "at": "2026-12-11T15:18:48.407+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "Tạo người dùng mẫu từ form Desk, tắt gửi thư",
+    "action": "Tạo người dùng mẫu từ form Desk, tắt gửi thư với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Form ghi email tổng hợp và tên",
+    "actual": "Đã điền form; ô chọn role không hiển thị trước khi lưu",
+    "status": "INFO",
+    "document_ids": {
+      "user": "customer.new-ui-uat-1211@p2.example.invalid"
+    },
+    "screenshot": "screenshots/48-desk-user-input.png"
+  },
+  {
+    "case_id": "UAT-ACCOUNT",
+    "step_id": "49-desk-user-created",
+    "at": "2026-12-11T15:18:49.006+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "Kiểm tài khoản mẫu sau lưu",
+    "action": "Kiểm tài khoản mẫu sau lưu với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Có bản ghi User tại tenant",
+    "actual": "Đã tạo User: {\"name\":\"customer.new-ui-uat-1211@p2.example.invalid\",\"type\":\"Website User\",\"roles\":[]}",
+    "status": "PASS",
+    "document_ids": {
+      "user": "customer.new-ui-uat-1211@p2.example.invalid"
+    },
+    "screenshot": "screenshots/49-desk-user-created.png"
+  },
+  {
+    "case_id": "UAT-ACCOUNT",
+    "step_id": "52-portal-customer-access",
+    "at": "2026-12-11T15:19:49.935+07:00",
+    "actor": "AIS Customer Portal",
+    "route": "/portal/",
+    "purpose": "Khách vào được Portal",
+    "action": "Khách vào được Portal với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Portal mở với tài khoản khách",
+    "actual": "Đăng nhập với role AIS Customer Portal mở được Portal",
+    "status": "PASS",
+    "document_ids": {
+      "role": "AIS Customer Portal"
+    },
+    "screenshot": "screenshots/52-portal-customer-access.png"
+  },
+  {
+    "case_id": "UAT-ACCOUNT",
+    "step_id": "53-portal-desk-denied",
+    "at": "2026-12-11T15:19:50.096+07:00",
+    "actor": "AIS Customer Portal",
+    "route": "/desk/",
+    "purpose": "Khách thử mở URL Desk trên tenant",
+    "action": "Khách thử mở URL Desk trên tenant với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Desk bị từ chối",
+    "actual": "HTTP 403 · /desk/",
+    "status": "PASS",
+    "document_ids": {
+      "role": "AIS Customer Portal"
+    },
+    "screenshot": "screenshots/53-portal-desk-denied.png"
+  },
+  {
+    "case_id": "UAT-ACCOUNT",
+    "step_id": "54-desk-customer-role-input",
+    "at": "2026-12-11T15:20:09.529+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "Gán quyền Portal qua Desk",
+    "action": "Gán quyền Portal qua Desk với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Chọn AIS Customer Portal",
+    "actual": "Đã chọn role khách trên form",
+    "status": "PASS",
+    "document_ids": {
+      "user": "customer.new-ui-uat-1211@p2.example.invalid",
+      "role": "AIS Customer Portal"
+    },
+    "screenshot": "screenshots/54-desk-customer-role-input.png"
+  },
+  {
+    "case_id": "UAT-ACCOUNT",
+    "step_id": "55-desk-customer-role-saved",
+    "at": "2026-12-11T15:20:09.870+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "Kiểm quyền đã lưu",
+    "action": "Kiểm quyền đã lưu với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Có AIS Customer Portal và loại Website User",
+    "actual": "Đã lưu role, User Type là Website User",
+    "status": "PASS",
+    "document_ids": {
+      "user": "customer.new-ui-uat-1211@p2.example.invalid",
+      "role": "AIS Customer Portal"
+    },
+    "screenshot": "screenshots/55-desk-customer-role-saved.png"
+  },
+  {
+    "case_id": "UAT-AGREEMENT",
+    "step_id": "50-desk-agreement-input",
+    "at": "2026-12-11T15:20:14.427+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "Lập hợp đồng mẫu trong Desk",
+    "action": "Lập hợp đồng mẫu trong Desk với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Khách, địa điểm, thời hạn, dịch vụ và SLA đã nhập",
+    "actual": "Đã nhập hợp đồng tư vấn, không trùng hợp đồng sửa chữa",
+    "status": "PASS",
+    "document_ids": {
+      "title": "UAT-OPS-1211 Hợp đồng từ Desk"
+    },
+    "screenshot": "screenshots/50-desk-agreement-input.png"
+  },
+  {
+    "case_id": "UAT-AGREEMENT",
+    "step_id": "51-ops-agreement-draft",
+    "at": "2026-12-11T15:20:15.174+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/records/SHD%20Agreement/tjboomc27g",
+    "purpose": "So khớp hợp đồng vừa tạo trong Desk",
+    "action": "So khớp hợp đồng vừa tạo trong Desk với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Ops hiện hợp đồng mới",
+    "actual": "Ops đã thấy hợp đồng vừa tạo qua Desk",
+    "status": "PASS",
+    "document_ids": {
+      "url": "/ops/records/SHD%20Agreement/tjboomc27g"
+    },
+    "screenshot": "screenshots/51-ops-agreement-draft.png"
+  },
+  {
+    "case_id": "UAT-AGREEMENT",
+    "step_id": "56-ops-agreement-activate-input",
+    "at": "2026-12-11T15:21:15.762+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/customers",
+    "purpose": "Công bố hợp đồng tư vấn mới",
+    "action": "Công bố hợp đồng tư vấn mới với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Có xác nhận trước công bố",
+    "actual": "Đã xác nhận đúng hồ sơ",
+    "status": "PASS",
+    "document_ids": {
+      "agreement": "/ops/records/SHD%20Agreement/tjboomc27g"
+    },
+    "screenshot": "screenshots/56-ops-agreement-activate-input.png"
+  },
+  {
+    "case_id": "UAT-AGREEMENT",
+    "step_id": "57-ops-agreement-active",
+    "at": "2026-12-11T15:21:16.080+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/customers",
+    "purpose": "Xác nhận hợp đồng được công bố",
+    "action": "Xác nhận hợp đồng được công bố với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Máy chủ đã lưu, dừng hiện nút công bố nháp",
+    "actual": "Ops báo đã ghi nhận",
+    "status": "PASS",
+    "document_ids": {
+      "agreement": "/ops/records/SHD%20Agreement/tjboomc27g"
+    },
+    "screenshot": "screenshots/57-ops-agreement-active.png"
+  },
+  {
+    "case_id": "UAT-AGREEMENT",
+    "step_id": "58-desk-agreement-active",
+    "at": "2026-12-11T15:21:16.676+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/desk/",
+    "purpose": "Đối chiếu hợp đồng sau công bố ở Ops",
+    "action": "Đối chiếu hợp đồng sau công bố ở Ops với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Desk đọc Active",
+    "actual": "Desk đọc đúng hợp đồng Active",
+    "status": "PASS",
+    "document_ids": {
+      "agreement": "tjboomc27g"
+    },
+    "screenshot": "screenshots/58-desk-agreement-active.png"
+  },
+  {
+    "case_id": "UAT-NAV",
+    "step_id": "59-ops-dispatch",
+    "at": "2026-12-11T15:21:21.149+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/dispatch",
+    "purpose": "Kiểm tải trang tác nghiệp",
+    "action": "Kiểm tải trang tác nghiệp với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Trang hiển thị giao diện theo vai trò quản trị",
+    "actual": "Màn hình đã tải",
+    "status": "PASS",
+    "document_ids": {
+      "route": "/ops/dispatch"
+    },
+    "screenshot": "screenshots/59-ops-dispatch.png"
+  },
+  {
+    "case_id": "UAT-NAV",
+    "step_id": "60-ops-notifications",
+    "at": "2026-12-11T15:21:55.387+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/notifications",
+    "purpose": "Kiểm tải trang tác nghiệp",
+    "action": "Kiểm tải trang tác nghiệp với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Trang hiển thị giao diện theo vai trò quản trị",
+    "actual": "Màn hình đã tải",
+    "status": "PASS",
+    "document_ids": {
+      "route": "/ops/notifications"
+    },
+    "screenshot": "screenshots/60-ops-notifications.png"
+  },
+  {
+    "case_id": "UAT-REPORTING",
+    "step_id": "61-ops-kpi-snapshot-input",
+    "at": "2026-12-11T15:21:56.740+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/reports",
+    "purpose": "Chốt báo cáo theo kỳ mẫu",
+    "action": "Chốt báo cáo theo kỳ mẫu với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Xác nhận đúng kỳ và công ty",
+    "actual": "Đã xác nhận phạm vi báo cáo",
+    "status": "PASS",
+    "document_ids": {
+      "company": "BaoNguyen"
+    },
+    "screenshot": "screenshots/61-ops-kpi-snapshot-input.png"
+  },
+  {
+    "case_id": "UAT-REPORTING",
+    "step_id": "62-ops-kpi-snapshot-saved",
+    "at": "2026-12-11T15:21:57.062+07:00",
+    "actor": "Tenant owner / System Manager",
+    "route": "/ops/reports",
+    "purpose": "Chọn và mở snapshot vừa chốt",
+    "action": "Chọn và mở snapshot vừa chốt với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Đổi từ Live sang snapshot có mã",
+    "actual": "Ops đọc được snapshot đã lưu",
+    "status": "PASS",
+    "document_ids": {
+      "snapshot": "ujd1h4i35i"
+    },
+    "screenshot": "screenshots/62-ops-kpi-snapshot-saved.png"
+  },
+  {
+    "case_id": "UAT-STOCK",
+    "step_id": "63-release-input",
+    "at": "2026-12-11T15:22:46.542+07:00",
+    "actor": "Nhân viên kho",
+    "route": "/ops/inventory",
+    "purpose": "Nhân viên kho giải phóng một phần vật tư không dùng",
+    "action": "Nhân viên kho giải phóng một phần vật tư không dùng với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Đúng mã giữ kho, có lý do",
+    "actual": "Xác nhận giải phóng vật tư dự phòng",
+    "status": "PASS",
+    "document_ids": {
+      "reservation": "khoevosvpa"
+    },
+    "screenshot": "screenshots/63-release-input.png"
+  },
+  {
+    "case_id": "UAT-STOCK",
+    "step_id": "63-release-result",
+    "at": "2026-12-11T15:22:46.726+07:00",
+    "actor": "Nhân viên kho",
+    "route": "/ops/inventory",
+    "purpose": "Kiểm cập nhật giữ vật tư sau khi giải phóng",
+    "action": "Kiểm cập nhật giữ vật tư sau khi giải phóng với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Máy chủ xác nhận và nút giải phóng tắt",
+    "actual": "Đã ghi nhận",
+    "status": "PASS",
+    "document_ids": {
+      "reservation": "khoevosvpa"
+    },
+    "screenshot": "screenshots/63-release-result.png"
+  },
+  {
+    "case_id": "UAT-STOCK",
+    "step_id": "64-release-input",
+    "at": "2026-12-11T15:22:47.807+07:00",
+    "actor": "Nhân viên kho",
+    "route": "/ops/inventory",
+    "purpose": "Nhân viên kho giải phóng một phần vật tư không dùng",
+    "action": "Nhân viên kho giải phóng một phần vật tư không dùng với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Đúng mã giữ kho, có lý do",
+    "actual": "Xác nhận giải phóng vật tư dự phòng",
+    "status": "PASS",
+    "document_ids": {
+      "reservation": "kibt1h0f2k"
+    },
+    "screenshot": "screenshots/64-release-input.png"
+  },
+  {
+    "case_id": "UAT-STOCK",
+    "step_id": "64-release-result",
+    "at": "2026-12-11T15:22:47.985+07:00",
+    "actor": "Nhân viên kho",
+    "route": "/ops/inventory",
+    "purpose": "Kiểm cập nhật giữ vật tư sau khi giải phóng",
+    "action": "Kiểm cập nhật giữ vật tư sau khi giải phóng với dữ liệu tổng hợp UAT-OPS-1211",
+    "expected": "Máy chủ xác nhận và nút giải phóng tắt",
+    "actual": "Đã ghi nhận",
+    "status": "PASS",
+    "document_ids": {
+      "reservation": "kibt1h0f2k"
+    },
+    "screenshot": "screenshots/64-release-result.png"
+  }
+]

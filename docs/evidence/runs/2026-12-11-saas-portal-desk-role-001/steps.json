@@ -1,0 +1,146 @@
+[
+  {
+    "case_id": "SAAS-PORTAL-DESK",
+    "step_id": "portal-login-screen",
+    "timestamp": "2026-12-11T14:38:03.263+07:00",
+    "actor": "Khách Portal",
+    "route": "/portal/sign-in",
+    "purpose": "Xác nhận đúng trang đăng nhập khách trên site mẫu.",
+    "expected": "Portal nạp qua HTTPS và có form đăng nhập.",
+    "actual": "Form hiển thị, ảnh trước khi nhập mật khẩu.",
+    "status": "PASS",
+    "document_ids": {},
+    "screenshot": "screenshots/portal-login-screen.png"
+  },
+  {
+    "case_id": "SAAS-PORTAL-DESK",
+    "step_id": "before-portal-desk",
+    "timestamp": "2026-12-11T14:38:05.587+07:00",
+    "actor": "Khách Portal",
+    "route": "/desk/",
+    "purpose": "Ghi lại quyền Desk ngoài thiết kế trước khi sửa.",
+    "expected": "Tái hiện khách Portal truy cập được Desk ở cấu hình cũ.",
+    "actual": "Trước khi sửa, Desk trả HTTP 200 cho tài khoản khách.",
+    "status": "PASS",
+    "document_ids": {},
+    "screenshot": "screenshots/before-portal-desk.png"
+  },
+  {
+    "case_id": "SAAS-PORTAL-DESK",
+    "step_id": "old-session-revoked",
+    "timestamp": "2026-12-11T14:38:36.149+07:00",
+    "actor": "Khách Portal",
+    "route": "/login",
+    "purpose": "Thử lại phiên đã mở Desk trước khi sửa.",
+    "expected": "Phiên cũ bị thu hồi, Desk yêu cầu đăng nhập.",
+    "actual": "Đã được đưa về màn đăng nhập, phía khách không còn phiên Desk.",
+    "status": "PASS",
+    "document_ids": {},
+    "screenshot": "screenshots/old-session-revoked.png"
+  },
+  {
+    "case_id": "SAAS-PORTAL-DESK",
+    "step_id": "portal-request-allowed",
+    "timestamp": "2026-12-11T14:38:37.721+07:00",
+    "actor": "Khách Portal",
+    "route": "/portal/requests/idq8em4bhn",
+    "purpose": "Mở yêu cầu bảo trì bằng phiên đăng nhập mới.",
+    "expected": "Portal hiển thị yêu cầu thuộc phạm vi.",
+    "actual": "HTTP 200, đúng yêu cầu và quyền Portal.",
+    "status": "PASS",
+    "document_ids": {
+      "request_id": "idq8em4bhn"
+    },
+    "screenshot": "screenshots/portal-request-allowed.png"
+  },
+  {
+    "case_id": "SAAS-PORTAL-DESK",
+    "step_id": "desk-root-blocked",
+    "timestamp": "2026-12-11T14:38:37.953+07:00",
+    "actor": "Khách Portal",
+    "route": "/desk/",
+    "purpose": "Thử mở Desk bằng phiên khách mới.",
+    "expected": "HTTP 403 từ Frappe.",
+    "actual": "HTTP 403, máy chủ từ chối mở Desk.",
+    "status": "PASS",
+    "document_ids": {
+      "site": "an-phat-demo.p2-wsl-demo.localhost"
+    },
+    "screenshot": "screenshots/desk-root-blocked.png"
+  },
+  {
+    "case_id": "SAAS-PORTAL-DESK",
+    "step_id": "desk-record-blocked",
+    "timestamp": "2026-12-11T14:38:38.137+07:00",
+    "actor": "Khách Portal",
+    "route": "/desk/shd-work-order/idrabslp75",
+    "purpose": "Thử mở Desk bằng phiên khách mới.",
+    "expected": "HTTP 403 từ Frappe.",
+    "actual": "HTTP 403, máy chủ từ chối mở Desk.",
+    "status": "PASS",
+    "document_ids": {
+      "site": "an-phat-demo.p2-wsl-demo.localhost"
+    },
+    "screenshot": "screenshots/desk-record-blocked.png"
+  },
+  {
+    "case_id": "SAAS-PORTAL-DESK",
+    "step_id": "admin-an-phat-demo",
+    "timestamp": "2026-12-11T14:38:40.675+07:00",
+    "actor": "Tenant Admin",
+    "route": "/desk/",
+    "purpose": "Kiểm quản trị doanh nghiệp vẫn mở được Desk.",
+    "expected": "HTTP 200, phiên đúng tài khoản và Desk tải hoàn chỉnh.",
+    "actual": "HTTP 200, đã xác nhận tài khoản quản trị.",
+    "status": "PASS",
+    "document_ids": {
+      "site": "an-phat-demo.p2-wsl-demo.localhost"
+    },
+    "screenshot": "screenshots/admin-an-phat-demo.png"
+  },
+  {
+    "case_id": "SAAS-PORTAL-DESK",
+    "step_id": "admin-baotrianhbao",
+    "timestamp": "2026-12-11T14:38:43.699+07:00",
+    "actor": "Tenant Admin",
+    "route": "/desk/",
+    "purpose": "Kiểm quản trị doanh nghiệp vẫn mở được Desk.",
+    "expected": "HTTP 200, phiên đúng tài khoản và Desk tải hoàn chỉnh.",
+    "actual": "HTTP 200, đã xác nhận tài khoản quản trị.",
+    "status": "PASS",
+    "document_ids": {
+      "site": "baotrianhbao.p2-wsl-demo.localhost"
+    },
+    "screenshot": "screenshots/admin-baotrianhbao.png"
+  },
+  {
+    "case_id": "SAAS-PORTAL-DESK",
+    "step_id": "ops-role-denied",
+    "timestamp": "2026-12-11T14:39:20.997+07:00",
+    "actor": "Khách Portal",
+    "route": "/ops/",
+    "purpose": "Xác nhận màn nhân viên giữ kiểm tra vai trò.",
+    "expected": "UI từ chối tài khoản khách và API trả quyền Ops/Tech tắt.",
+    "actual": "UI báo thiếu quyền; can_ops và can_tech đều false.",
+    "status": "PASS",
+    "document_ids": {
+      "site": "an-phat-demo.p2-wsl-demo.localhost"
+    },
+    "screenshot": "screenshots/ops-role-denied.png"
+  },
+  {
+    "case_id": "SAAS-PORTAL-DESK",
+    "step_id": "tech-role-denied",
+    "timestamp": "2026-12-11T14:39:21.240+07:00",
+    "actor": "Khách Portal",
+    "route": "/tech/",
+    "purpose": "Xác nhận màn nhân viên giữ kiểm tra vai trò.",
+    "expected": "UI từ chối tài khoản khách và API trả quyền Ops/Tech tắt.",
+    "actual": "UI báo thiếu quyền; can_ops và can_tech đều false.",
+    "status": "PASS",
+    "document_ids": {
+      "site": "an-phat-demo.p2-wsl-demo.localhost"
+    },
+    "screenshot": "screenshots/tech-role-denied.png"
+  }
+]

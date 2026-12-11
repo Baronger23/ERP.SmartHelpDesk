@@ -1,6 +1,6 @@
 # Sổ quyết định kiến trúc SaaS
 
-Status: Active | Scope: official P0–P7 local MVP decisions | Updated: 2026-12-10
+Status: Active | Scope: official P0–P7 local MVP decisions | Updated: 2026-12-11
 
 SaaS-D01–D08 là các phương án mục tiêu ban đầu; site-per-DB D01 được cụ thể hóa/Selected trong local P1 bởi D09, CP/executor D02 trong P2 bởi D14, frontend D03 bởi D13. Các phần fleet/production còn Proposed. Nội dung multi-plan cũ của D04/D05 được thay bằng D12; định hướng commercial billing/licensing của D05 và phần thương mại D12 được **Superseded bởi D18**. Policy kỹ thuật, admission và tách M07 vẫn giữ. D09–D11 Selected cho P0/P1; D12–D15 Selected trong P2. Historical evidence P0/P1 giữ nguyên.
 
@@ -98,3 +98,25 @@ Authority: [P7 protocol](p7-experimental-evaluation/protocol.md), [P7 evidence/r
 D20 clarification trước integrated UI measurements: sau khi fresh task tab hoạt động, protocol v2 cho thêm một functional-acceptance tenant riêng, cap23 với physical≤20; hai benchmark tenants và mọi thresholds/gold giữ nguyên. Không gộp sample UI này vào provisioning comparison.
 
 D20 verification notes: Tenant Admin cấu hình ERPNext Sales Master Manager qua native User UI để tạo Customer; System Manager không được giả là quyền tạo mọi ERP master. P7 không đổi default role/bootstrap hoặc security policy để bỏ bước cấu hình. Legacy owner_tasks model double nhận/call before_dispatch theo adapter hiện tại; chỉ test source đổi, không business handler/API. Research failures và same-artifact oracle review giữ riêng, không human/external approval.
+
+## SaaS-D21 — Khách tự xác minh email để tạo tài khoản Console
+
+**Selected · 11/12/2026 · Phạm vi local SaaS WSL.** Bổ sung xác minh email
+trước khi cấp `SHD Tenant Owner`, tiếp tục dùng identity và mật khẩu Frappe.
+Chỉ tạo tài khoản sau khi dùng đúng mã còn hiệu lực. Phương án cấp tài khoản
+thủ công vẫn phục vụ demo sẵn có, nhưng cần người bán can thiệp trước mọi yêu
+cầu. Phương án cấp role ngay khi nhập email sẽ cho phép đăng ký doanh nghiệp
+bằng địa chỉ chưa xác minh, nên chọn bước xác minh trước.
+
+Vòng đời doanh nghiệp tiếp tục theo D18. Hai loại xác minh tách biệt: mã email
+tạo identity Console, còn quyết định của Platform Admin cho phép khởi tạo
+một tenant cụ thể. Dùng cờ opt-in Control Plane, Email Queue native và hộp
+thư nội bộ có TTL trên bản demo đã tắt gửi mail. [Control Plane](control-plane.md)
+
+### Bổ sung cho chế độ trình diễn WSL
+
+Cho phép đăng ký thẳng khi Control Plane là synthetic local, đang tắt mail,
+bật cờ riêng và nhận email mẫu dưới `example.invalid`. So với giao một mã
+cho người test qua hộp thư nội bộ, chế độ này giảm bước thao tác. Backend giữ
+same-origin, giới hạn yêu cầu, chính sách mật khẩu, role Owner cố định và
+ghi audit riêng. [Kết quả kiểm demo](../evidence/runs/2026-12-11-console-demo-direct-001/result.json)

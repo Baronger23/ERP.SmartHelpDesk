@@ -1,0 +1,125 @@
+{
+  "run_id": "2026-12-11-baotrianhbao-material-close-001",
+  "task_ids": [
+    "P2",
+    "C01",
+    "C02",
+    "T16a",
+    "T16b",
+    "T16c"
+  ],
+  "layer": "browser",
+  "code_ref": {
+    "sha": "bdff6af56f3528e852bb32e8197f51abc4d5fcdb",
+    "branch": "saas",
+    "dirty": true,
+    "patch": "change.patch",
+    "sha256": "7151a6ad383348c4b0370580f8cd265a00ca99ead0b3e914b15d52908e33aa63",
+    "prior_portal_role_patch": "install.py SHA-256 bde1bd9af26cda0511da41fdd4770b6ae834daaec93fda893bfe5abaf01ba2c9"
+  },
+  "environment": {
+    "type": "WSL Ubuntu, SaaS demo export",
+    "site": "baotrianhbao.p2-wsl-demo.localhost",
+    "port": 8445,
+    "runtime": {
+      "frappe": "16.33.1",
+      "erpnext": "16.34.2"
+    }
+  },
+  "commands": [
+    {
+      "command": "npm run build --workspace=@shd/operations-dashboard",
+      "exit_code": 0,
+      "log_ref": "Ops bundle index-CsbXdQrr.js"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "log_ref": "33 frontend tests passed"
+    },
+    {
+      "command": "Chrome DevTools MCP, Ops and Desk",
+      "exit_code": null,
+      "log_ref": "screenshots/01-plan-input.png through screenshots/16-released-return-saved.png"
+    },
+    {
+      "command": "Chrome CDP session continues after screenshot stalled",
+      "exit_code": 0,
+      "log_ref": "screenshots/17-final-close-input.png through screenshots/20-final-desk-hold.png"
+    },
+    {
+      "command": "Frappe ORM: before/after inventory and native receipt rollback test",
+      "exit_code": 0,
+      "log_ref": "native.json"
+    },
+    {
+      "command": "python3 scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "log_ref": "Local WSL documentation checker"
+    }
+  ],
+  "results": [
+    {
+      "id": "T16a",
+      "status": "PASS",
+      "expected": "Cụ thể hóa lỗi khi có lịch sử giữ vật tư; gói mới lưu được kế hoạch",
+      "actual": "Chrome thấy lỗi lịch sử, dòng ở gói mới được ghi đúng lượng; ORM thấy gói bị chặn không có dòng kế hoạch",
+      "steps": [
+        "01-plan-input",
+        "02-plan-rejected",
+        "10-plan-allowed-input",
+        "11-plan-allowed-saved"
+      ]
+    },
+    {
+      "id": "T16b",
+      "status": "PASS",
+      "expected": "Chặn đóng khi vật tư ở xe, rồi cho đóng và tự nhả hold tại kho cấp sau trả",
+      "actual": "Chặn trước khi có phiếu trả; kho trả 1; Ops và Desk cùng Closed; không tạo Stock Entry khi đóng",
+      "steps": [
+        "03-close-input",
+        "04-close-blocked",
+        "05-return-input",
+        "06-return-result",
+        "07-close-retry-input",
+        "08-close-success",
+        "09-desk-closed"
+      ]
+    },
+    {
+      "id": "T16c",
+      "status": "PASS",
+      "expected": "Phiếu Released vẫn trả hàng được nếu chưa dùng và còn ở xe",
+      "actual": "Kho mở và ghi phiếu trả qua Chrome, ca đóng, hold kho cấp Released. MariaDB xác nhận hai sự kiện dùng cùng command, Bin và Stock Entry giữ nguyên trong bước đóng",
+      "steps": [
+        "12-released-close-input",
+        "13-released-blocked",
+        "14-released-return-available",
+        "15-released-return-input",
+        "16-released-return-saved",
+        "17-final-close-input",
+        "18-final-closed",
+        "19-final-desk",
+        "20-final-desk-hold"
+      ]
+    },
+    {
+      "id": "T16d-native",
+      "status": "PASS",
+      "expected": "PO đã duyệt có thể nhận hàng về kho sau khi đóng ca mà không giữ mới",
+      "actual": "Trong giao dịch kiểm thử có rollback, Purchase Receipt Submitted, tồn tăng 1, không tạo reservation mới",
+      "steps": []
+    }
+  ],
+  "overall_status": "PASS",
+  "steps_ref": "steps.json",
+  "limitations": [
+    "Phạm vi kiểm lỗi khai báo và đóng ca mẫu. Không chạy bộ tái tạo site hoặc sửa dữ liệu ca lịch sử.",
+    "Fixture chuẩn bị tới gói đã nghiệm thu bằng các command nghiệp vụ native. Các lần khai báo, đóng bị chặn, ghi trả và đóng lại thao tác qua UI thật.",
+    "Chrome DevTools MCP dừng khi chụp ảnh trước lần đóng cuối; xác nhận DB vẫn Accepted rồi tiếp tục bằng Chrome CDP trong phiên mới.",
+    "Kiểm mua đến muộn qua command native trong giao dịch rollback, không có ảnh browser của ca này.",
+    "Chỉ sửa bản SaaS WSL. Checkout Windows develop giữ nguyên."
+  ],
+  "started_at": "2026-12-11T15:32:52.447+07:00",
+  "finished_at": "2026-12-11T15:40:50.893+07:00"
+}

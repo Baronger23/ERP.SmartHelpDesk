@@ -26,7 +26,20 @@ async function call(path: string, payload?: Record<string,unknown>): Promise<unk
         // Frappe exception, SQL, payload or traceback with local variables.
         const messages=typeof body._server_messages==='string'?body._server_messages:''
         const known:[string,string][]=[['Estimate is stale, changed or expired','ESTIMATE_STALE'],['No effective customer authority','AUTHORITY_REQUIRED'],['IDEMPOTENCY_CONFLICT','IDEMPOTENCY_CONFLICT'],['CONCURRENCY_CONFLICT','CONCURRENCY_CONFLICT'],['Business event cannot be in the future','FUTURE_EVENT']]
-        known.push(['Workspace exceeds projection limit','PROJECTION_LIMIT'])
+        known.push(
+          ['Workspace exceeds projection limit','PROJECTION_LIMIT'],
+          ['MATERIAL_PLAN_CUSTODY','MATERIAL_PLAN_CUSTODY'],
+          ['Declare material needs before scheduling work','MATERIAL_PLAN_NOT_PLANNED'],
+          ['Unique item, warehouse, quantity rows required','MATERIAL_PLAN_ROWS'],
+          ['Equipment must be resolved before preparing material','MATERIAL_EQUIPMENT_REQUIRED'],
+          ['No approved item/model compatibility','MATERIAL_INCOMPATIBLE'],
+          ['Warehouse must be active, a leaf and in the same company','MATERIAL_WAREHOUSE_INVALID'],
+          ['QUARANTINED_STOCK','QUARANTINED_STOCK'],
+          ['Invalid decimal quantity','INVALID_QUANTITY'],
+          ['Quantity must be finite and','INVALID_QUANTITY'],
+          ['MATERIAL_RETURN_REQUIRED','MATERIAL_RETURN_REQUIRED'],
+          ['MATERIAL_WORK_COMPLETE','MATERIAL_WORK_COMPLETE'],
+        )
         for(const safe of ['STALE_VERSION','BOOKING_CONFLICT','MATERIAL_NOT_READY','INSUFFICIENT_STOCK','STALE_APPROVAL'])known.push([safe,safe])
         known.push(['Technician is already booked','BOOKING_CONFLICT'],['Required material is not reserved','MATERIAL_NOT_READY'],['Purchase maker cannot approve their own purchase','MAKER_CHECKER'],['Source has already been reconciled','SOURCE_RECONCILED'])
         const aiCodes=['AI_DISABLED_FOR_SITE','AI_POLICY_CHANGED','AI_BUDGET_EXCEEDED','AI_CONCURRENCY_LIMIT','AI_RATE_LIMIT','AI_CIRCUIT_OPEN','AI_INPUT_LIMIT','MODEL_NOT_CONFIGURED','MODEL_RATE_LIMIT','MODEL_UNAVAILABLE']

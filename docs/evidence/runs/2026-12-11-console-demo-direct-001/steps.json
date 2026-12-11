@@ -1,0 +1,67 @@
+[
+  {
+    "case_id": "DEMO-DIRECT",
+    "step_id": "01-signup-form",
+    "route": "/console/sign-up",
+    "actor": "Khách demo",
+    "purpose": "Mở form tự đăng ký",
+    "action": "Mở form tự đăng ký",
+    "expected": "Hiện mật khẩu và không có ô mã",
+    "actual": "Chrome hiện nút Tạo tài khoản demo",
+    "status": "PASS",
+    "document_ids": [
+      "demo-direct-ee803e@example.invalid"
+    ],
+    "screenshot": "screenshots/01-signup-form.png",
+    "at": "2026-12-11T16:46:33+07:00"
+  },
+  {
+    "case_id": "DEMO-DIRECT",
+    "step_id": "02-account-created",
+    "route": "/console/sign-in",
+    "actor": "Khách demo",
+    "purpose": "Gửi tạo tài khoản demo",
+    "action": "Gửi tạo tài khoản demo",
+    "expected": "HTTP 201 và về đăng nhập",
+    "actual": "Console hiện tài khoản đã tạo. Không gọi API OTP.",
+    "status": "PASS",
+    "document_ids": [
+      "demo-direct-ee803e@example.invalid"
+    ],
+    "screenshot": "screenshots/02-account-created.png",
+    "at": "2026-12-11T16:46:33+07:00"
+  },
+  {
+    "case_id": "DEMO-DIRECT",
+    "step_id": "03-tenant-request-form",
+    "route": "/console/register",
+    "actor": "SHD Tenant Owner",
+    "purpose": "Đăng nhập rồi điền yêu cầu cho doanh nghiệp",
+    "action": "Đăng nhập rồi điền yêu cầu cho doanh nghiệp",
+    "expected": "Email quản trị tự điền",
+    "actual": "Email khớp tài khoản, chỉ đọc",
+    "status": "PASS",
+    "document_ids": [
+      "demo-direct-ee803e@example.invalid",
+      "demo-direct-ee803e"
+    ],
+    "screenshot": "screenshots/03-tenant-request-form.png",
+    "at": "2026-12-11T16:46:33+07:00"
+  },
+  {
+    "case_id": "DEMO-DIRECT",
+    "step_id": "04-awaiting-admin",
+    "route": "/console/tenants/17cd9e4e-649a-43c6-afbf-d409e1ed40ca",
+    "actor": "SHD Tenant Owner",
+    "purpose": "Gửi yêu cầu tạo site",
+    "action": "Gửi yêu cầu tạo site",
+    "expected": "Chờ xét duyệt, chưa cấp site",
+    "actual": "Console hiện Chờ xét duyệt, native Requested và 0 job",
+    "status": "PASS",
+    "document_ids": [
+      "17cd9e4e-649a-43c6-afbf-d409e1ed40ca"
+    ],
+    "screenshot": "screenshots/04-awaiting-admin.png",
+    "at": "2026-12-11T16:46:33+07:00"
+  }
+]

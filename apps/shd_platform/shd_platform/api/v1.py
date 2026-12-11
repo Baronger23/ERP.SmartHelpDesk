@@ -8,7 +8,7 @@ import time
 import uuid
 
 import frappe
-from shd_platform import service
+from shd_platform import service, signup
 from shd_platform.security import is_admin
 
 
@@ -39,12 +39,15 @@ def cursor_after(token, filters=None):
         raise service.PlatformError("INVALID_CURSOR")
 
 
-def endpoint(fn):
+def endpoint(fn=None, *, public_post=False):
+    if fn is None:
+        return functools.partial(endpoint, public_post=public_post)
+
     @functools.wraps(fn)
     def wrapped(*args, **kwargs):
         request_id = str(uuid.uuid4())
         try:
-            if frappe.request.method == "POST":
+            if frappe.request.method == "POST" and not public_post:
                 actor = service.principal()
                 # Atomic Redis counter with TTL; namespace is the Control DB.
                 # A lost cache connection fails the request before any intent.
@@ -70,8 +73,28 @@ def bootstrap():
     enabled = user != "Guest" and bool(frappe.db.get_value("User", user, "enabled"))
     return {"user": user if enabled else None, "is_admin": enabled and is_admin(),
             "can_register": enabled and (is_admin() or "SHD Tenant Owner" in frappe.get_roles()),
+            "can_sign_up": signup.enabled(),
+            "demo_signup_without_verification": signup.direct_demo_enabled(),
             "csrf_token": get_csrf_token(), "product": "Smart HelpDesk", "profile": service.PROFILE,
             "region": "local", "single_product": True}, 200
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+@endpoint(public_post=True)
+def start_console_signup(email, full_name):
+    return signup.start(email, full_name), 202
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+@endpoint(public_post=True)
+def verify_console_signup(challenge_id, code, password):
+    return signup.verify(challenge_id, code, password), 201
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+@endpoint(public_post=True)
+def complete_demo_console_signup(email, full_name, password):
+    return signup.complete_demo(email, full_name, password), 201
 
 
 @frappe.whitelist(methods=["POST"])

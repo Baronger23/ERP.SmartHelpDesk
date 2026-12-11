@@ -93,6 +93,13 @@ tổng M20 không nhất quán và code_ref Muse thiếu digest diff/app hash; g
 artifact gốc, không sửa hồi tố. Tại mốc review30/11, app khớp toàn bộ file manifest native011;
 điều này không chứng minh byte nguồn trong thời gian Muse chạy.
 
+## SaaS WSL — vật tư khi đóng yêu cầu
+
+Đã sửa ánh xạ lý do từ chối khai báo kế hoạch và xử lý phần dư khi đóng ca.
+Phạm vi quyết định và nghiệm thu nằm trong [C-D08](../decisions/c01-c06.md#c-d08--trả-vật-tư-chưa-dùng-về-kho-tổng)
+và các ca T16a–T16c của [ma trận C01–C06](c01-c06/acceptance.md).
+Lượt kiểm trên tenant demo baotrianhbao có [bằng chứng Chrome và đối chiếu native](../evidence/runs/2026-12-11-baotrianhbao-material-close-001/result.json).
+
 ## Bước tiếp theo đã chọn
 
 Ca thực hành có hướng dẫn ngày01/12 đã hoàn tất: Request `lrm5vku72r` Closed,

@@ -1,0 +1,364 @@
+{
+  "run_id": "2026-12-11-baotrianhbao-ops-desk-001",
+  "started_at": "2026-12-11T15:01:26.980+07:00",
+  "finished_at": "2026-12-11T15:24:08+07:00",
+  "task_ids": [
+    "P2",
+    "C01-C06"
+  ],
+  "code_ref": {
+    "sha": "bdff6af56f3528e852bb32e8197f51abc4d5fcdb",
+    "branch": "saas",
+    "dirty": true,
+    "local_change": "Bản SaaS export; patch role Portal trước lượt chạy. install.py SHA-256 bde1bd9af26cda0511da41fdd4770b6ae834daaec93fda893bfe5abaf01ba2c9"
+  },
+  "layer": "browser",
+  "environment": {
+    "kind": "WSL Ubuntu, isolated SaaS demo",
+    "runtime": {
+      "frappe": "16.33.1",
+      "erpnext": "16.34.2"
+    },
+    "site": "baotrianhbao.p2-wsl-demo.localhost",
+    "port": 8445,
+    "browser": "Google Chrome DevTools MCP, tiếp nối Chrome DevTools Protocol sau khi tab MCP treo"
+  },
+  "commands": [
+    {
+      "command": "Chrome DevTools MCP: thao tác Portal/Ops/Tech và submit Sales Invoice trong Desk",
+      "exit_code": null,
+      "log_ref": "steps.json"
+    },
+    {
+      "command": "Chrome MCP: chụp ảnh Payment Entry nháp, dừng do tab treo",
+      "exit_code": null,
+      "log_ref": "Payment Entry chưa được lưu, xác nhận trạng thái bằng truy vấn đọc trước khi tiếp tục"
+    },
+    {
+      "command": "Chrome CDP qua browser riêng: tạo khoản thu, đổi vai trò, tạo hợp đồng, chốt KPI và giải phóng kho",
+      "exit_code": 0,
+      "log_ref": "steps.json"
+    },
+    {
+      "command": "Frappe ORM chỉ đọc trên tenant: trạng thái chứng từ, GL và tồn kho",
+      "exit_code": 0,
+      "log_ref": "results"
+    }
+  ],
+  "results": [
+    {
+      "id": "UAT-INTAKE",
+      "title": "Portal báo hỏng, Ops nhận và phân loại",
+      "status": "PASS",
+      "expected": "Cùng yêu cầu, có hợp đồng, incident, SLA và work order",
+      "actual": "Khách báo rung bơm; Ops tiếp nhận, áp hợp đồng, xác nhận, hẹn ETA, bắt đầu và kết thúc chờ, mở gói sửa.",
+      "document_ids": [
+        "j5o0aihfe2",
+        "jl2aqkol51",
+        "jl2jfigmsg",
+        "ib9a0c515q",
+        "k13ksace8s"
+      ],
+      "steps": [
+        "02-portal-intake-form",
+        "03-portal-intake-receipt",
+        "04-portal-request-created",
+        "05-triage-input",
+        "05-triage-result",
+        "06-acknowledge-input",
+        "06-acknowledge-result",
+        "07-wait-input",
+        "07-wait-result",
+        "08-end-wait-input",
+        "08-end-wait-result",
+        "09-work-order-input",
+        "09-work-order-result"
+      ]
+    },
+    {
+      "id": "UAT-PURCHASE",
+      "title": "Nhu cầu, duyệt mua và nhập kho",
+      "status": "PASS",
+      "expected": "Tách người lập, người duyệt và người nhập; đủ hai đơn vị",
+      "actual": "Demand Fulfilled; PO 300 VND nhận 100% qua hai phiếu Submitted, mỗi phiếu 1 đơn vị. PO To Bill, chưa lập hóa đơn nhà cung cấp.",
+      "document_ids": [
+        "k651gs7qkc",
+        "MAT-MR-2026-00001",
+        "PUR-ORD-2026-00001",
+        "MAT-PRE-2026-00001",
+        "MAT-PRE-2026-00002"
+      ],
+      "steps": [
+        "10-demand-input",
+        "10-demand-result",
+        "11-requisition-input",
+        "11-requisition-result",
+        "12-prepare-po-input",
+        "12-prepare-po-result",
+        "13-approve-po-input",
+        "13-approve-po-result",
+        "14-partial-receipt-input",
+        "14-partial-receipt-result",
+        "15-final-receipt-input",
+        "15-final-receipt-result"
+      ]
+    },
+    {
+      "id": "UAT-ESTIMATE",
+      "title": "Dự toán và khách duyệt",
+      "status": "PASS",
+      "expected": "Portal duyệt được dự toán do Ops lập",
+      "actual": "Dự toán mẫu 240 VND đã được khách duyệt.",
+      "document_ids": [
+        "kndf3i56l0"
+      ],
+      "steps": [
+        "16-estimate-input",
+        "16-estimate-result",
+        "17-estimate-decision-input",
+        "17-estimate-approved"
+      ]
+    },
+    {
+      "id": "UAT-STOCK",
+      "title": "Giữ, xuất dùng và giải phóng",
+      "status": "PASS",
+      "expected": "Xuất đúng một phụ tùng; người kho giải phóng được hai vật tư dự phòng",
+      "actual": "1 PART xuất dùng, số dư 2. Hai lượt nhập BUY giữ cho ca mặc dù đã đóng; kho giải phóng thủ công cả hai. Tồn BUY là 2.",
+      "document_ids": [
+        "l7hg31hrj5",
+        "lh17l22ini",
+        "khoevosvpa",
+        "kibt1h0f2k"
+      ],
+      "steps": [
+        "18-declare-material-input",
+        "18-declare-material-result",
+        "19-reserve-part-input",
+        "19-reserve-part-result",
+        "63-release-input",
+        "63-release-result",
+        "64-release-input",
+        "64-release-result"
+      ]
+    },
+    {
+      "id": "UAT-MATERIAL-PLAN-UI",
+      "title": "Thông báo điều kiện khai báo vật tư",
+      "status": "FAIL",
+      "expected": "Thông báo cho biết điều kiện giữ kho hoặc chỉ hiện thao tác phù hợp",
+      "actual": "Sau hai lượt nhập tạo reservation, Ops vẫn cho mở lệnh Khai báo vật tư cần chuẩn bị. Lệnh bị từ chối với thông báo chung. Mã nguồn có guard khi thay kế hoạch sau khi phát sinh reservation; lịch sử kho xác nhận có reservation trước lần thử.",
+      "document_ids": [
+        "k13ksace8s",
+        "khoevosvpa",
+        "kibt1h0f2k"
+      ],
+      "steps": [
+        "18-declare-material-input",
+        "18-declare-material-result"
+      ]
+    },
+    {
+      "id": "UAT-REPAIR",
+      "title": "Kỹ thuật sửa máy và khách nghiệm thu",
+      "status": "PASS",
+      "expected": "Đúng người nhận ca; có lượt, giờ công, minh chứng và nghiệm thu",
+      "actual": "Tech nhận, thực hiện visit, ghi giờ công, gắn file private; Ops phục hồi, Portal nghiệm thu, yêu cầu đóng.",
+      "document_ids": [
+        "k13ksace8s",
+        "le08um6str",
+        "m5dlfaqtk4",
+        "j5o0aihfe2"
+      ],
+      "steps": [
+        "20-assign-input",
+        "20-assign-result",
+        "21-tech-start-input",
+        "21-tech-start-result",
+        "22-tech-consume-input",
+        "22-tech-consume-result",
+        "23-evidence-input",
+        "23-evidence-uploaded",
+        "24-finish-visit-input",
+        "24-finish-visit-result",
+        "25-log-time-input",
+        "25-log-time-result",
+        "26-restore-input",
+        "26-restore-result",
+        "27-accept-input",
+        "27-customer-accepted",
+        "30-close-request-input",
+        "30-close-request-result"
+      ]
+    },
+    {
+      "id": "UAT-BILLING",
+      "title": "Hóa đơn dịch vụ và thu tiền",
+      "status": "PASS",
+      "expected": "Desk và Ops cùng số tiền, đã thu 240 VND, số dư 0",
+      "actual": "Ops tạo nháp, Desk bằng owner submit Sales Invoice và Payment Entry. Cả hai có bút toán Nợ/Có cân 240 VND. Invoice Paid, outstanding 0, update_stock=0; Ops hiện số đã trả và số còn phải thu.",
+      "document_ids": [
+        "ACC-SINV-2026-00001",
+        "ACC-PAY-2026-00001"
+      ],
+      "steps": [
+        "28-charge-input",
+        "28-charge-result",
+        "29-invoice-draft-input",
+        "29-invoice-draft-result",
+        "36-desk-invoice-draft",
+        "37-desk-invoice-submit-confirm",
+        "37-desk-invoice-submitted",
+        "38-payment-draft",
+        "38-payment-saved",
+        "39-payment-submit-confirm",
+        "39-payment-submitted",
+        "40-paid-desk",
+        "45-ops-paid-sync"
+      ]
+    },
+    {
+      "id": "UAT-PM",
+      "title": "Tạo và hoãn kỳ bảo trì",
+      "status": "PASS",
+      "expected": "Lưu lịch điều chỉnh và giữ nguyên ngày gốc",
+      "actual": "Kỳ Scheduled; hạn gốc 11/12, hạn mới 14/12/2026.",
+      "document_ids": [
+        "ibbck60l02",
+        "mjb5tdhbtl"
+      ],
+      "steps": [
+        "31-pm-generate-input",
+        "31-pm-generate-result",
+        "34-pm-reschedule-input",
+        "34-pm-reschedule-result"
+      ]
+    },
+    {
+      "id": "UAT-PM-COMPLETE",
+      "title": "Hoàn tất checklist PM",
+      "status": "NOT RUN",
+      "expected": "Có gói PM ở trạng thái phù hợp để hoàn tất checklist",
+      "actual": "Kỳ mới chưa liên kết gói PM đang thực hiện. Màn Ops của kỳ mẫu chỉ hiện hoãn kỳ và tải lại.",
+      "document_ids": [
+        "mjb5tdhbtl"
+      ],
+      "steps": [
+        "34-pm-reschedule-result"
+      ]
+    },
+    {
+      "id": "UAT-KNOWLEDGE",
+      "title": "Duyệt, công bố tri thức",
+      "status": "PASS",
+      "expected": "Ops đưa bản nháp thành Published",
+      "actual": "Công bố qua Ops, kiểm lại trạng thái native Published.",
+      "document_ids": [
+        "ibbnevqrrp"
+      ],
+      "steps": [
+        "32-publish-knowledge-input",
+        "32-publish-knowledge-result"
+      ]
+    },
+    {
+      "id": "UAT-REPORTING",
+      "title": "KPI live và snapshot",
+      "status": "PASS",
+      "expected": "Đọc KPI theo công ty và chốt bản lưu",
+      "actual": "Ops đổi qua snapshot theo kỳ, xác nhận ID ở DB.",
+      "document_ids": [
+        "ujd1h4i35i"
+      ],
+      "steps": [
+        "33-ops-kpi-live",
+        "61-ops-kpi-snapshot-input",
+        "62-ops-kpi-snapshot-saved"
+      ]
+    },
+    {
+      "id": "UAT-ACCOUNT",
+      "title": "Tạo người dùng và phân quyền Portal",
+      "status": "PASS",
+      "expected": "Có tài khoản Website User; khách hiện hữu bị Desk từ chối",
+      "actual": "Tạo và lưu AIS Customer Portal trong Desk. Tài khoản khách đã có phạm vi đăng nhập Portal thành công, Desk trả 403. Không gửi email mời thử.",
+      "document_ids": [
+        "customer.new-ui-uat-1211@p2.example.invalid",
+        "customer.uat-ops-1211@p2.example.invalid"
+      ],
+      "steps": [
+        "46-ops-account-availability",
+        "48-desk-user-input",
+        "49-desk-user-created",
+        "52-portal-customer-access",
+        "53-portal-desk-denied",
+        "54-desk-customer-role-input",
+        "55-desk-customer-role-saved"
+      ]
+    },
+    {
+      "id": "UAT-AGREEMENT",
+      "title": "Tạo hợp đồng trong Desk, công bố trong Ops",
+      "status": "PASS",
+      "expected": "Đồng bộ hai chiều trạng thái cùng hợp đồng",
+      "actual": "Desk tạo bản nháp, Ops thấy và duyệt, Desk đọc Active.",
+      "document_ids": [
+        "tjboomc27g"
+      ],
+      "steps": [
+        "47-ops-agreement-availability",
+        "50-desk-agreement-input",
+        "51-ops-agreement-draft",
+        "56-ops-agreement-activate-input",
+        "57-ops-agreement-active",
+        "58-desk-agreement-active"
+      ]
+    },
+    {
+      "id": "UAT-DESK",
+      "title": "Mở hồ sơ nghiệp vụ từ Desk bằng owner",
+      "status": "PASS",
+      "expected": "Cùng mã và trạng thái như Ops",
+      "actual": "Desk mở request Closed, work order Customer accepted, PO nhận đủ 100%, Demand Fulfilled.",
+      "document_ids": [
+        "j5o0aihfe2",
+        "k13ksace8s",
+        "PUR-ORD-2026-00001",
+        "k651gs7qkc"
+      ],
+      "steps": [
+        "41-desk-request",
+        "42-desk-work",
+        "43-desk-purchase-order",
+        "44-desk-demand"
+      ]
+    },
+    {
+      "id": "UAT-NAV",
+      "title": "Kiểm tải các màn Ops còn lại",
+      "status": "PASS",
+      "expected": "Hiển thị theo quyền quản trị",
+      "actual": "Mở quản trị, tài sản, khách hàng, mua hàng, kho, điều phối, cảnh báo. Không có cảnh báo chưa đọc để thử thao tác đánh dấu.",
+      "document_ids": [],
+      "steps": [
+        "01-ops-initial",
+        "35-customers",
+        "35-assets",
+        "35-procurement",
+        "35-inventory",
+        "35-administration",
+        "59-ops-dispatch",
+        "60-ops-notifications"
+      ]
+    }
+  ],
+  "steps_ref": "steps.json",
+  "overall_status": "FAIL",
+  "limitations": [
+    "Tổng lượt không đạt do UX khai báo vật tư và checklist PM chưa kiểm. Luồng chính theo dữ liệu mẫu hoàn tất.",
+    "Các tài khoản mua hàng, kho, kỹ thuật, khách dùng cho luồng sửa và hợp đồng sửa chữa ban đầu được chuẩn bị trong tenant. Người dùng Portal và hợp đồng tư vấn thứ hai được tạo qua Desk; Ops đưa liên kết Quản lý trong Desk ở các tab danh mục này.",
+    "Không thử gửi email, Sales Order độc lập, hóa đơn nhà cung cấp, các biến thể mua trả hoặc cách ly, hủy/hoàn tiền, nhắc việc nền và AI.",
+    "Không tạo lại site và không thay đổi checkout develop. Giữ dữ liệu mẫu có tiền tố UAT-OPS-1211 để đối chiếu.",
+    "Một số ảnh kết quả bắt đúng lúc React tải lại; mục lục đánh dấu INFO. Ảnh 03 ghi lúc đổi route; ảnh 04 xác minh mã thật. Lượt chụp Payment Entry bị treo được ghi ở commands, sau đó tiếp tục với phiên Chrome riêng."
+  ]
+}

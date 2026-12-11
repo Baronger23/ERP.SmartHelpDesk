@@ -1,0 +1,121 @@
+{
+  "run_id": "2026-12-11-saas-portal-desk-role-001",
+  "task_ids": [
+    "SAAS-PORTAL-DESK"
+  ],
+  "layer": "browser",
+  "started_at": "2026-12-11T14:38:03.263+07:00",
+  "finished_at": "2026-12-11T14:39:45.246601+07:00",
+  "code_ref": {
+    "branch": "origin/saas isolated WSL export",
+    "sha": "bdff6af56f3528e852bb32e8197f51abc4d5fcdb",
+    "dirty": true,
+    "patch": "install.patch",
+    "patch_sha256": "c9ed135e43b8ee8244933806a7c23ef7d6d7bd8110281a5e591115fa36166863"
+  },
+  "environment": {
+    "type": "Ubuntu WSL synthetic pool, Edge",
+    "runtime": "wsl-demo",
+    "tenants": [
+      "an-phat-demo.p2-wsl-demo.localhost",
+      "baotrianhbao.p2-wsl-demo.localhost"
+    ]
+  },
+  "commands": [
+    {
+      "command": "Apply install.sync_customer_portal_desk_access on both managed tenant sites",
+      "exit_code": 0,
+      "artifact": "role-applied.json"
+    },
+    {
+      "command": "Edge Portal account and two tenant administrator sessions",
+      "exit_code": 0,
+      "artifact": "steps.json"
+    }
+  ],
+  "results": [
+    {
+      "step_id": "old-session-revoked",
+      "expected": "Phiên cũ bị thu hồi, Desk yêu cầu đăng nhập.",
+      "actual": "Đã được đưa về màn đăng nhập, phía khách không còn phiên Desk.",
+      "status": "PASS",
+      "document_ids": {},
+      "screenshot": "screenshots/old-session-revoked.png"
+    },
+    {
+      "step_id": "portal-request-allowed",
+      "expected": "Portal hiển thị yêu cầu thuộc phạm vi.",
+      "actual": "HTTP 200, đúng yêu cầu và quyền Portal.",
+      "status": "PASS",
+      "document_ids": {
+        "request_id": "idq8em4bhn"
+      },
+      "screenshot": "screenshots/portal-request-allowed.png"
+    },
+    {
+      "step_id": "desk-root-blocked",
+      "expected": "HTTP 403 từ Frappe.",
+      "actual": "HTTP 403, máy chủ từ chối mở Desk.",
+      "status": "PASS",
+      "document_ids": {
+        "site": "an-phat-demo.p2-wsl-demo.localhost"
+      },
+      "screenshot": "screenshots/desk-root-blocked.png"
+    },
+    {
+      "step_id": "desk-record-blocked",
+      "expected": "HTTP 403 từ Frappe.",
+      "actual": "HTTP 403, máy chủ từ chối mở Desk.",
+      "status": "PASS",
+      "document_ids": {
+        "site": "an-phat-demo.p2-wsl-demo.localhost"
+      },
+      "screenshot": "screenshots/desk-record-blocked.png"
+    },
+    {
+      "step_id": "admin-an-phat-demo",
+      "expected": "HTTP 200, phiên đúng tài khoản và Desk tải hoàn chỉnh.",
+      "actual": "HTTP 200, đã xác nhận tài khoản quản trị.",
+      "status": "PASS",
+      "document_ids": {
+        "site": "an-phat-demo.p2-wsl-demo.localhost"
+      },
+      "screenshot": "screenshots/admin-an-phat-demo.png"
+    },
+    {
+      "step_id": "admin-baotrianhbao",
+      "expected": "HTTP 200, phiên đúng tài khoản và Desk tải hoàn chỉnh.",
+      "actual": "HTTP 200, đã xác nhận tài khoản quản trị.",
+      "status": "PASS",
+      "document_ids": {
+        "site": "baotrianhbao.p2-wsl-demo.localhost"
+      },
+      "screenshot": "screenshots/admin-baotrianhbao.png"
+    },
+    {
+      "step_id": "ops-role-denied",
+      "expected": "UI từ chối tài khoản khách và API trả quyền Ops/Tech tắt.",
+      "actual": "UI báo thiếu quyền; can_ops và can_tech đều false.",
+      "status": "PASS",
+      "document_ids": {
+        "site": "an-phat-demo.p2-wsl-demo.localhost"
+      },
+      "screenshot": "screenshots/ops-role-denied.png"
+    },
+    {
+      "step_id": "tech-role-denied",
+      "expected": "UI từ chối tài khoản khách và API trả quyền Ops/Tech tắt.",
+      "actual": "UI báo thiếu quyền; can_ops và can_tech đều false.",
+      "status": "PASS",
+      "document_ids": {
+        "site": "an-phat-demo.p2-wsl-demo.localhost"
+      },
+      "screenshot": "screenshots/tech-role-denied.png"
+    }
+  ],
+  "limitations": [
+    "Customer session exercised on An Phát Demo. The second tenant has no account assigned AIS Customer Portal; its Role record and the administrator Desk were verified.",
+    "No clean-site recreation was run. Install and migrate both call the same guarded, idempotent helper."
+  ],
+  "overall_status": "PASS"
+}

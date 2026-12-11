@@ -51,6 +51,10 @@ phụ thuộc thiếu ghi BLOCKED cùng nguyên nhân, không dùng PASS* thay c
 | T15 | Kho khác company, không đủ lượng, expired/batch/serial hoặc visit sai WO | Bị chặn theo hỗ trợ baseline; không bỏ guard để chạy demo | HTTP validation + native/SHD không phát sinh tác động. |
 | T16 | Hàng chưa dùng còn ở xe nhưng hold đã quá hạn/WO đã nghiệm thu | Luồng trả có quyền hoạt động theo whitelist đã chốt; không gia hạn giả/không mở lại nghiệp vụ tiêu hao terminal | Return receipt, custody, ledger; terminal consume vẫn bị chặn theo policy. |
 
+| T16a | Ops khai báo kế hoạch khi đã có hold, so với gói mới chưa có hold | Ca bị chặn hiện rõ lịch sử vật tư; gói mới vẫn lưu kế hoạch | Browser, dòng kế hoạch và trạng thái hold. |
+| T16b | Chủ tenant đóng ca đã nghiệm thu có một hold ở kho cấp và hàng thừa ở kho tác nghiệp | Chặn và không đổi trạng thái trước phiếu trả. Sau phiếu trả, đóng ca và nhả hold kho cấp trong cùng giao dịch. Chỉ phiếu trả thay đổi tồn | Browser Ops, Desk, reservation, Bin và Stock Entry. |
+| T16c | Hàng còn trên xe nhưng phiếu giữ đã Released | Ops vẫn cho kho trả vật tư có truy vết; lệnh đóng vẫn kiểm tồn custody thực | Browser theo vai trò kho, phiếu trả và chứng từ native. |
+
 ## Demand, mua hàng và ETA
 
 | ID | Ca | Kết quả phải đạt | Bằng chứng chính |

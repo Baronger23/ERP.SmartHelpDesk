@@ -1,6 +1,6 @@
 # Control Plane và provisioning
 
-Status: Active | Scope: P2–P5 local synthetic và ranh giới Future Work | Updated: 2026-12-10
+Status: Active | Scope: P2–P5 local synthetic và ranh giới Future Work | Updated: 2026-12-11
 
 `shd_platform` chạy trên Frappe site/database riêng; site này không cài ERPNext hoặc `smart_helpdesk`. Một doanh nghiệp tương ứng một Data Plane site, database, DB principal và thư mục files riêng. Customer, SHD Site, Equipment, Agreement, Access Grant và Contact Authority vẫn là dữ liệu bên trong doanh nghiệp. [Kiến trúc](target-architecture.md), [quyết định D12/D13](decisions.md), [bàn giao P2](p2-control-plane/README.md).
 
@@ -15,7 +15,7 @@ Nguồn schema duy nhất: [schema.py](../../apps/shd_platform/shd_platform/sche
 | Platform Pool | region, capacity, Enabled/Quarantined, release_digest | Pool local cap kỹ thuật20 reservations chưa Archived, loại review Rejected; không quota thương mại. |
 | Platform Tenant | slug unique, canonical_host unique, principal, region/profile, lifecycle, provisioning_state, license_state, valid_until, version/generation, binding, last_operation, activation_policy, activated_at | Identity và desired state; Manual legacy/Approval mới. Version đổi khi command/operation hoàn tất; generation định danh binding. |
 | Platform Membership | unique(tenant, principal), Owner, Active/Revoked | Scope của principal trong Control Plane, không cấp quyền ERP. |
-| Platform Onboarding Request | tenant unique, principal, Requested/Verified/Rejected, request_hash, confirmed_by/at, admin_email/contact_name/contact_phone/requirements/review_reason | Chứng cứ đăng ký/xét duyệt; principal là authenticated CP account đã được cấp như P2, không anonymous signup. |
+| Platform Onboarding Request | tenant unique, principal, Requested/Verified/Rejected, request_hash, confirmed_by/at, admin_email/contact_name/contact_phone/requirements/review_reason | Chứng cứ đăng ký/xét duyệt; principal là tài khoản Console đã xác thực; WSL synthetic hỗ trợ tự đăng ký demo, còn chế độ email yêu cầu xác minh. |
 | Platform Site Binding | site_key unique, unique(tenant, generation), pool, opaque resource_ref, db_identity, release_digest, Allocated/Ready/Published/Retired | Liên kết deployment; không lưu DB/Admin password. |
 | Platform Provisioning Job | kind, status/step, desired_hash/payload, generation, fence, lease_until, attempts, next_retry_at, error_code, receipts | Durable queue trong MariaDB; không phụ thuộc Redis để giữ intent. |
 | Platform Operation Attempt | unique(operation, attempt), fence, Running/Succeeded/Failed/LeaseLost, UTC timestamps | Giữ các lần thử, không ghi đè kết quả cũ bằng một nhãn PASS. |
@@ -146,7 +146,32 @@ Các run ở [acceptance P2](p2-control-plane/README.md) phân biệt HTTP/nativ
 
 Không thêm DocType: Tenant có activation_policy Manual/Approval và activated_at; Onboarding Request có admin_email/contact_name/contact_phone/requirements/review_reason. API request_tenant giữ payload P2 hợp lệ, Console mới gửi Approval + contact; email phải là authenticated CP owner. Confirm/reject Admin-only serialized theo tenant version. Reject giữ history/slug, không cấp binding hoặc physical reservation. Approval provision success và child activate intent được commit cùng transaction; reuse worker fencing/retry/health/registry. Chi tiết implementation và gates tại [P5](p5-enterprise-onboarding/README.md).
 
-Native owner setup dùng Frappe reset key có hash/expiry/one-time và /update-password. Local synthetic outbox private thuộc executor; CP API không nhận URL/token. External SMTP delivery và public anonymous CP signup chưa được xác minh. Không gọi local mailbox là production delivery. Existing CP account được cấp role SHD Tenant Owner như P2.
+Native owner setup dùng Frappe reset key có hash/expiry/one-time và /update-password. Local synthetic outbox private thuộc executor; CP API không nhận URL/token. Vận chuyển link đặt mật khẩu vào ERP vẫn dùng hộp thư riêng local synthetic. Xem mục tự đăng ký tài khoản Console cho bước xác minh email ở Control Plane.
+
+## Tự đăng ký tài khoản Console trên WSL
+
+Bản demo WSL hiện bật `shd_console_signup_enabled` và
+`shd_console_demo_signup_without_verification`. Mở `/console/sign-up`,
+nhập họ tên, email mẫu thuộc `example.invalid` và mật khẩu, rồi chọn **Tạo
+tài khoản demo**. Console gọi `complete_demo_console_signup` để tạo Frappe
+`Website User` có role `SHD Tenant Owner`. API chỉ nhận POST cùng origin,
+khi site synthetic local đang tắt mail. Email đã có giữ nguyên quyền và mật
+khẩu. Backend áp dụng giới hạn theo IP/email và chính sách mật khẩu native.
+
+Sau khi khách đăng nhập, **Đăng ký doanh nghiệp** ghi yêu cầu `Requested`.
+Admin duyệt rồi worker tạo/kích hoạt site. User ERP trên site doanh nghiệp
+thuộc quy trình cấp quyền tenant riêng. Dữ liệu kiểm lại và ảnh nằm trong
+[lượt đăng ký demo WSL](../evidence/runs/2026-12-11-console-demo-direct-001/result.json).
+
+### Chế độ xác minh email
+
+Khi bật tự đăng ký và tắt cờ đăng ký thẳng, RPC
+`start_console_signup(email, full_name)` và
+`verify_console_signup(challenge_id, code, password)` dùng mã 8 chữ số trong
+15 phút. Redis lưu HMAC và TTL; mã dùng một lần, tối đa năm lần nhập sai,
+giãn cách gửi lại 60 giây. Với site synthetic tắt mail, mã được giao qua Redis
+runtime cho operator. Site gửi mail thật dùng Frappe Email Queue. Lượt kiểm
+xác minh trước được giữ tại [evidence Console](../evidence/runs/2026-12-11-console-self-signup-001/result.json).
 
 ## Final evaluation theo D20
 

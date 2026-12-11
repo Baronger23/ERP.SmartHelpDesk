@@ -78,3 +78,14 @@ Request details/history chỉ owner membership Active hoặc Platform Admin đư
 ## Final evaluation theo D20
 
 Tám phase chính thức P0–P7; P7 là [Experimental Evaluation & Final Acceptance](p7-experimental-evaluation/README.md). Production cloud/HA/CI-CD/advanced monitoring/DR là Deferred Future Work, không prerequisite local MVP. Model thật NOT RUN theo người dùng. [Final delivery](final-delivery/README.md) dẫn current source/acceptance; historical reports không thay fresh tests.
+
+
+### Customer Portal role in the WSL SaaS demo
+
+Install and migrate both reconcile `AIS Customer Portal.desk_access` to zero
+even when Frappe created the Role during DocType import. Saving the Role through
+Frappe recalculates affected user types and revokes sessions when a customer
+becomes a Website User. Staff Desk eligibility remains determined by the user's
+other roles. In the WSL demo, a fresh customer session opened its allowed Portal
+record and received HTTP 403 for Desk routes. Both tenant administrators opened
+Desk successfully. [Local regression](../evidence/runs/2026-12-11-saas-portal-desk-role-001/result.json)

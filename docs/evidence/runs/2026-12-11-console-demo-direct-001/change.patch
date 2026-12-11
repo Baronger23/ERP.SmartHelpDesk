@@ -1,0 +1,452 @@
+--- a/apps/shd_platform/shd_platform/api/v1.py
++++ b/apps/shd_platform/shd_platform/api/v1.py
+@@ -74,6 +74,7 @@
+     return {"user": user if enabled else None, "is_admin": enabled and is_admin(),
+             "can_register": enabled and (is_admin() or "SHD Tenant Owner" in frappe.get_roles()),
+             "can_sign_up": signup.enabled(),
++            "demo_signup_without_verification": signup.direct_demo_enabled(),
+             "csrf_token": get_csrf_token(), "product": "Smart HelpDesk", "profile": service.PROFILE,
+             "region": "local", "single_product": True}, 200
+ 
+@@ -90,6 +91,12 @@
+     return signup.verify(challenge_id, code, password), 201
+ 
+ 
++@frappe.whitelist(allow_guest=True, methods=["POST"])
++@endpoint(public_post=True)
++def complete_demo_console_signup(email, full_name, password):
++    return signup.complete_demo(email, full_name, password), 201
++
++
+ @frappe.whitelist(methods=["POST"])
+ @endpoint
+ def request_tenant(payload, idempotency_key):
+--- a/apps/shd_platform/shd_platform/signup.py
++++ b/apps/shd_platform/shd_platform/signup.py
+@@ -53,6 +53,10 @@
+     )
+ 
+ 
++def direct_demo_enabled():
++    return enabled() and demo_delivery() and frappe.conf.get("shd_console_demo_signup_without_verification") is True
++
++
+ def require_guest_origin():
+     if not enabled():
+         raise PlatformError("SIGNUP_DISABLED", 404)
+@@ -116,13 +120,31 @@
+         raise PlatformError("SIGNUP_DELIVERY_UNAVAILABLE", 503, True)
+ 
+ 
++def normalize_name(value):
++    name = " ".join(value.split()) if isinstance(value, str) and len(value) <= 100 else ""
++    if len(name) < 2 or any(ord(char) < 32 or char in "<>" for char in name):
++        raise PlatformError("SIGNUP_INVALID_NAME")
++    return name
++
++
++def validate_password(password):
++    if not isinstance(password, str) or not 12 <= len(password) <= 128 or any(ord(char) < 32 for char in password):
++        raise PlatformError("SIGNUP_PASSWORD_WEAK")
++
++
++def validate_password_strength(password, name, email):
++    strength = test_password_strength(password, user_data=(name, email))
++    if strength and not strength.get("feedback", {}).get("password_policy_validation_passed"):
++        raise PlatformError("SIGNUP_PASSWORD_WEAK")
++
++
+ def start(email, full_name):
+     require_guest_origin()
++    if direct_demo_enabled():
++        raise PlatformError("SIGNUP_CODE_DISABLED", 409)
+     enforce_limit("start-ip", frappe.local.request_ip, 12)
+     email = normalize_email(email)
+-    name = " ".join(full_name.split()) if isinstance(full_name, str) and len(full_name) <= 100 else ""
+-    if len(name) < 2 or any(ord(char) < 32 or char in "<>" for char in name):
+-        raise PlatformError("SIGNUP_INVALID_NAME")
++    name = normalize_name(full_name)
+     email_tag = fingerprint(email)
+     delivery_key = cache_key("cooldown", email_tag)
+     if not frappe.cache.set(delivery_key, "1", ex=RESEND_DELAY, nx=True):
+@@ -151,8 +173,7 @@
+         raise PlatformError("SIGNUP_CODE_INVALID")
+     if not isinstance(code, str) or not CODE_FORMAT.fullmatch(code):
+         raise PlatformError("SIGNUP_CODE_INVALID")
+-    if not isinstance(password, str) or not 12 <= len(password) <= 128 or any(ord(char) < 32 for char in password):
+-        raise PlatformError("SIGNUP_PASSWORD_WEAK")
++    validate_password(password)
+     key = cache_key("challenge", challenge_id)
+     raw = frappe.cache.get(key)
+     if not raw:
+@@ -160,9 +181,7 @@
+     entry = json.loads(raw)
+     matched = hmac.compare_digest(entry["digest"], code_digest(challenge_id, code))
+     if matched:
+-        strength = test_password_strength(password, user_data=(entry["name"], entry["email"]))
+-        if strength and not strength.get("feedback", {}).get("password_policy_validation_passed"):
+-            raise PlatformError("SIGNUP_PASSWORD_WEAK")
++        validate_password_strength(password, entry["name"], entry["email"])
+     if not frappe.cache.eval(
+         CHECK_ATTEMPT, 2, key, cache_key("attempts", challenge_id), raw, int(matched), CODE_ATTEMPTS,
+     ):
+@@ -170,21 +189,38 @@
+ 
+     if demo_delivery():
+         frappe.cache.delete(cache_key("demo-mail", challenge_id))
+-    email = entry["email"]
++    create_owner(entry["email"], entry["name"], password, "console_signup_verified", "SIGNUP_CODE_INVALID", 400)
++    return {"verified": True}
++
++
++def complete_demo(email, full_name, password):
++    require_guest_origin()
++    if not direct_demo_enabled():
++        raise PlatformError("SIGNUP_DISABLED", 404)
++    enforce_limit("demo-signup-ip", frappe.local.request_ip, 12)
++    email = normalize_email(email)
++    name = normalize_name(full_name)
++    enforce_limit("demo-signup-email", email, 5)
++    validate_password(password)
++    validate_password_strength(password, name, email)
++    create_owner(email, name, password, "console_demo_signup", "SIGNUP_EMAIL_IN_USE", 409)
++    return {"created": True}
++
++
++def create_owner(email, name, password, action, duplicate_error, duplicate_status):
+     try:
+-        # MariaDB's User identity serializes concurrent enrollment for the same email.
++        # The native User primary key also handles concurrent signup for the same email.
+         if frappe.db.exists("User", email):
+-            raise PlatformError("SIGNUP_CODE_INVALID")
++            raise PlatformError(duplicate_error, duplicate_status)
+         frappe.get_doc({
+-            "doctype": "User", "email": email, "first_name": entry["name"],
++            "doctype": "User", "email": email, "first_name": name,
+             "user_type": "Website User", "enabled": 1, "send_welcome_email": 0,
+             "new_password": password, "roles": [{"role": "SHD Tenant Owner"}],
+         }).insert(ignore_permissions=True)
+     except frappe.DuplicateEntryError:
+-        raise PlatformError("SIGNUP_CODE_INVALID") from None
++        raise PlatformError(duplicate_error, duplicate_status) from None
+     with command_mode():
+         insert("Platform Audit Log", {
+-            "principal": email, "action": "console_signup_verified", "outcome": "Succeeded",
++            "principal": email, "action": action, "outcome": "Succeeded",
+             "correlation_id": str(uuid.uuid4()), "recorded_at": db_now(),
+         })
+-    return {"verified": True}
+--- a/docs/implementation/demo_giao_dien_tung_buoc.md
++++ b/docs/implementation/demo_giao_dien_tung_buoc.md
+@@ -381,23 +381,36 @@
+ 
+ ### Tự đăng ký trên Console và chờ cấp site
+ 
+-1. Mở [Console WSL](https://platform.p2-wsl-demo.localhost:8444/console/sign-in)
+-   rồi chọn **Tạo tài khoản Console**. Nhập họ tên và email thử thuộc
+-   `example.invalid`; bấm **Gửi mã xác minh**. Operator lấy mã từ hộp thư
+-   nội bộ của WSL. Mã thật nằm ngoài ảnh và nhật ký.
+-2. Thử một mã sai, sau đó nhập mã đúng và đặt mật khẩu Console. Đăng nhập
+-   bằng email vừa xác minh. Trang **Doanh nghiệp của tôi** xuất hiện cùng
+-   quyền gửi đăng ký. Chọn **Đăng ký doanh nghiệp**, nhập tên, subdomain và
+-   người liên hệ rồi gửi. Email quản trị được điền từ tài khoản đang dùng.
+-3. Trước khi duyệt, kiểm yêu cầu **Chờ xét duyệt**, tenant **Chưa khởi tạo**.
+-   Đổi sang phiên admin nền tảng, mở cùng mã yêu cầu, bấm **Chấp thuận & khởi
+-   tạo**, nhập lý do rồi xác nhận. Theo dõi job đến khi Console hiện
+-   **Đang hoạt động** và có link site. Mật khẩu Console dùng cho Console.
+-   Khi mở ERP của doanh nghiệp, dùng tài khoản và bước đặt mật khẩu của
+-   tenant.
+-4. Ca Chrome mẫu có slug `console-tu-dang-ky-1211b`.
+-   [Mở yêu cầu trên Console](https://platform.p2-wsl-demo.localhost:8444/console/tenants/e2d0c6f0-f50a-4e6d-bec2-b22c185af6dc)
+-   · [Kết quả kiểm](../evidence/runs/2026-12-11-console-self-signup-001/result.json)
++1. Mở [Console WSL](https://platform.p2-wsl-demo.localhost:8444/console/sign-up),
++   nhập họ tên, email mẫu chưa dùng dưới `example.invalid` và mật khẩu.
++   Chọn **Tạo tài khoản demo** rồi đăng nhập bằng email vừa tạo.
++2. Chọn **Đăng ký doanh nghiệp**. Nhập tên, subdomain và người liên hệ.
++   Email quản trị được điền từ tài khoản đăng nhập. Gửi và kiểm trạng thái
++   **Chờ xét duyệt**. [Ca Chrome dùng đăng ký thẳng](../evidence/runs/2026-12-11-console-demo-direct-001/result.json)
++3. Ở phiên admin nền tảng, mở yêu cầu, chọn **Chấp thuận & khởi tạo**, điền
++   lý do và xác nhận. Theo dõi đến khi **Đang hoạt động** và có link site.
++   Desk dùng quy trình đặt mật khẩu của tenant. [Bằng chứng duyệt và tạo site](../evidence/runs/2026-12-11-console-self-signup-001/result.json)
++
++### Khách hàng của đơn vị bảo trì tham gia Portal
++
++1. Trên Desk của tenant, nhân viên lập **Customer** trong ERPNext, thêm
++   **SHD Site** cho địa điểm của khách và **SHD Equipment** cho máy.
++2. Tạo User trên tenant theo email khách, gán **AIS Customer Portal** dưới
++   dạng Website User. Cấp **SHD Access Grant** đúng khách, địa điểm và
++   hành động phù hợp. Nếu người đó được duyệt chi phí hoặc nghiệm thu,
++   gán **SHD Contact Authority** tương ứng với thời hạn và hạn mức.
++3. Tạo **SHD Agreement** theo loại dịch vụ, khách, địa điểm, thiết bị
++   khi giới hạn theo máy, SLA và thời hạn. Quản lý công bố hợp đồng đến
++   trạng thái Active. User, quyền, thiết bị và hợp đồng hiện cần được thiết
++   lập qua các bước riêng.
++4. Khách đăng nhập `/portal/` của tenant và gửi yêu cầu theo địa điểm và
++   máy được cấp. Hệ thống ghi yêu cầu cho Ops. Điều phối chọn hợp đồng
++   hiệu lực khi phân loại; backend kiểm phạm vi, tạo Entitlement, tính hạn
++   SLA rồi mở luồng công việc. Xem [M01](#m01), [M02](#m02) và [M10](#m10).
++5. Với bảo trì định kỳ, tạo và duyệt **SHD PM Plan** theo thiết bị. Lệnh sinh
++   kỳ tạo **PM Occurrence** và gói việc **PM_MAIN**. Scheduler có thể tự sinh
++   kỳ đến hạn nếu tenant đã cấu hình service user của lịch; Ops cũng có thao
++   tác sinh kỳ. Xem [M04](#m04).
+ 
+ ### Mở đúng tenant và đổi vai trò
+ 
+--- a/docs/saas/control-plane.md
++++ b/docs/saas/control-plane.md
+@@ -15,7 +15,7 @@
+ | Platform Pool | region, capacity, Enabled/Quarantined, release_digest | Pool local cap kỹ thuật20 reservations chưa Archived, loại review Rejected; không quota thương mại. |
+ | Platform Tenant | slug unique, canonical_host unique, principal, region/profile, lifecycle, provisioning_state, license_state, valid_until, version/generation, binding, last_operation, activation_policy, activated_at | Identity và desired state; Manual legacy/Approval mới. Version đổi khi command/operation hoàn tất; generation định danh binding. |
+ | Platform Membership | unique(tenant, principal), Owner, Active/Revoked | Scope của principal trong Control Plane, không cấp quyền ERP. |
+-| Platform Onboarding Request | tenant unique, principal, Requested/Verified/Rejected, request_hash, confirmed_by/at, admin_email/contact_name/contact_phone/requirements/review_reason | Chứng cứ đăng ký/xét duyệt; principal là tài khoản Console đã xác thực, được quản trị cấp hoặc hoàn tất tự đăng ký đã xác minh email. |
++| Platform Onboarding Request | tenant unique, principal, Requested/Verified/Rejected, request_hash, confirmed_by/at, admin_email/contact_name/contact_phone/requirements/review_reason | Chứng cứ đăng ký/xét duyệt; principal là tài khoản Console đã xác thực; WSL synthetic hỗ trợ tự đăng ký demo, còn chế độ email yêu cầu xác minh. |
+ | Platform Site Binding | site_key unique, unique(tenant, generation), pool, opaque resource_ref, db_identity, release_digest, Allocated/Ready/Published/Retired | Liên kết deployment; không lưu DB/Admin password. |
+ | Platform Provisioning Job | kind, status/step, desired_hash/payload, generation, fence, lease_until, attempts, next_retry_at, error_code, receipts | Durable queue trong MariaDB; không phụ thuộc Redis để giữ intent. |
+ | Platform Operation Attempt | unique(operation, attempt), fence, Running/Succeeded/Failed/LeaseLost, UTC timestamps | Giữ các lần thử, không ghi đè kết quả cũ bằng một nhãn PASS. |
+@@ -150,43 +150,28 @@
+ 
+ ## Tự đăng ký tài khoản Console trên WSL
+ 
+-Khi bật `shd_console_signup_enabled` trên Control Plane, khách mở
+-`/console/sign-up`, điền họ tên/email và xác minh mã 8 chữ số trong 15 phút.
+-Sau xác minh, tài khoản Frappe `Website User` có role `SHD Tenant Owner`.
+-Đăng nhập bằng mật khẩu vừa đặt rồi mở **Đăng ký doanh nghiệp**. Lệnh
+-`request_tenant` tiếp tục lấy email quản trị từ cùng principal và ghi
+-`Requested`. Admin duyệt để đưa job tạo/kích hoạt site vào worker có sẵn.
+-Tài khoản ERP bên trong site thuộc luồng cấp quyền tenant riêng.
+-
+-- RPC v1 `start_console_signup(email, full_name)` và
+-  `verify_console_signup(challenge_id, code, password)` chỉ nhận POST cùng
+-  origin Console dành cho khách. Session và CSRF native được giữ. Response
+-  khởi tạo chứa challenge ngẫu nhiên và thời gian chờ, còn kết quả xác minh
+-  chứa trạng thái. Mã xác minh và mật khẩu nằm ngoài response.
+-- Redis scope theo Control DB, giữ HMAC của mã và TTL; tối đa năm lượt nhập
+-  mã sai cho một challenge, giới hạn theo IP/email và giãn cách gửi lại 60
+-  giây. Xác minh đúng tiêu thụ challenge một lần. Nếu email đã có tài khoản,
+-  bước gửi trả cùng dạng response; hệ thống giữ nguyên quyền và mật khẩu.
+-- WSL synthetic đang tắt outbound mail. Với địa chỉ `example.invalid` hoặc
+-  subdomain của nó, mã đi vào hộp thư Redis nội bộ có TTL và chỉ operator
+-  của runtime đọc. Trên site được cấu hình gửi mail thực, mã dùng Frappe
+-  Email Queue qua Email Account mặc định. Lượt WSL chỉ xác minh hộp thư nội
+-  bộ, login, quyền, xét duyệt và worker tạo site.
+-
+-### Đọc mã thử trên WSL
+-
+-Sau khi bấm **Gửi mã xác minh**, mở **DevTools → Network**, chọn request
+-`start_console_signup` và sao chép `message.data.challenge_id` từ response.
+-Trong terminal WSL của người vận hành runtime local, dùng mã thử trong
+-hộp thư nội bộ bằng lệnh sau (thay UUID ở cuối bằng challenge vừa sao chép):
+-
+-```sh
+-cd ~/.local/share/shd-platform/wsl-demo/control/sites
+-../env/bin/python -c 'import sys,json,frappe; from shd_platform.signup import cache_key; frappe.init("platform.p2-wsl-demo.localhost", sites_path="."); item=frappe.cache.get(cache_key("demo-mail",sys.argv[1])); print(json.loads(item)["code"] if item else "Mã không còn hiệu lực")' CHALLENGE_ID
+-```
+-
+-Nhập mã vào Console trước khi hết hạn. Terminal đọc hộp thư chỉ dành cho
+-người vận hành bản demo.
++Bản demo WSL hiện bật `shd_console_signup_enabled` và
++`shd_console_demo_signup_without_verification`. Mở `/console/sign-up`,
++nhập họ tên, email mẫu thuộc `example.invalid` và mật khẩu, rồi chọn **Tạo
++tài khoản demo**. Console gọi `complete_demo_console_signup` để tạo Frappe
++`Website User` có role `SHD Tenant Owner`. API chỉ nhận POST cùng origin,
++khi site synthetic local đang tắt mail. Email đã có giữ nguyên quyền và mật
++khẩu. Backend áp dụng giới hạn theo IP/email và chính sách mật khẩu native.
++
++Sau khi khách đăng nhập, **Đăng ký doanh nghiệp** ghi yêu cầu `Requested`.
++Admin duyệt rồi worker tạo/kích hoạt site. User ERP trên site doanh nghiệp
++thuộc quy trình cấp quyền tenant riêng. Dữ liệu kiểm lại và ảnh nằm trong
++[lượt đăng ký demo WSL](../evidence/runs/2026-12-11-console-demo-direct-001/result.json).
++
++### Chế độ xác minh email
++
++Khi bật tự đăng ký và tắt cờ đăng ký thẳng, RPC
++`start_console_signup(email, full_name)` và
++`verify_console_signup(challenge_id, code, password)` dùng mã 8 chữ số trong
++15 phút. Redis lưu HMAC và TTL; mã dùng một lần, tối đa năm lần nhập sai,
++giãn cách gửi lại 60 giây. Với site synthetic tắt mail, mã được giao qua Redis
++runtime cho operator. Site gửi mail thật dùng Frappe Email Queue. Lượt kiểm
++xác minh trước được giữ tại [evidence Console](../evidence/runs/2026-12-11-console-self-signup-001/result.json).
+ 
+ ## Final evaluation theo D20
+ 
+--- a/docs/saas/current-state.md
++++ b/docs/saas/current-state.md
+@@ -10,11 +10,12 @@
+ 
+ ## SaaS WSL · Tự đăng ký tài khoản Console
+ 
+-Đã triển khai xác minh email trước khi cấp role Owner. Khách đăng nhập, gửi
+-yêu cầu bằng email đã xác minh và theo dõi đến khi admin chấp thuận. Worker
+-tiếp tục dùng job provisioning/activation của P5. Phạm vi kiểm Chrome, hộp
+-thư nội bộ và kiểm native được giữ trong [lượt kiểm WSL](../evidence/runs/2026-12-11-console-self-signup-001/result.json).
+-[Contract và cấu hình](control-plane.md#tự-đăng-ký-tài-khoản-console-trên-wsl)
++Demo WSL dùng chế độ đăng ký thẳng với email mẫu và mật khẩu. Chrome xác
++nhận đăng nhập được và gửi yêu cầu ở trạng thái chờ admin duyệt. Xem [kết quả
++đăng ký thẳng](../evidence/runs/2026-12-11-console-demo-direct-001/result.json)
++và [phiên bản kiểm có mã](../evidence/runs/2026-12-11-console-self-signup-001/result.json).
++Luồng duyệt và tạo site vẫn dùng provisioning/activation P5.
++[Contract và cấu hình](control-plane.md#tự-đăng-ký-tài-khoản-console-trên-wsl).
+ 
+ ## Historical snapshot trước P1 — Superseded cho hiện trạng
+ 
+--- a/docs/saas/decisions.md
++++ b/docs/saas/decisions.md
+@@ -112,3 +112,11 @@
+ tạo identity Console, còn quyết định của Platform Admin cho phép khởi tạo
+ một tenant cụ thể. Dùng cờ opt-in Control Plane, Email Queue native và hộp
+ thư nội bộ có TTL trên bản demo đã tắt gửi mail. [Control Plane](control-plane.md)
++
++### Bổ sung cho chế độ trình diễn WSL
++
++Cho phép đăng ký thẳng khi Control Plane là synthetic local, đang tắt mail,
++bật cờ riêng và nhận email mẫu dưới `example.invalid`. So với giao một mã
++cho người test qua hộp thư nội bộ, chế độ này giảm bước thao tác. Backend giữ
++same-origin, giới hạn yêu cầu, chính sách mật khẩu, role Owner cố định và
++ghi audit riêng. [Kết quả kiểm demo](../evidence/runs/2026-12-11-console-demo-direct-001/result.json)
+--- a/frontends/saas-console/src/App.tsx
++++ b/frontends/saas-console/src/App.tsx
+@@ -20,7 +20,9 @@
+   SIGNUP_ALREADY_SIGNED_IN: 'Bạn đã có phiên đăng nhập. Vui lòng đăng xuất trước khi tạo tài khoản khác.',
+   SIGNUP_INVALID_EMAIL: 'Vui lòng nhập một địa chỉ email hợp lệ.',
+   SIGNUP_INVALID_NAME: 'Vui lòng nhập họ và tên từ 2 đến 100 ký tự.',
+-  SIGNUP_DEMO_EMAIL_REQUIRED: 'Bản WSL dùng hộp thư thử nội bộ. Hãy dùng địa chỉ demo kết thúc bằng @example.invalid hoặc .example.invalid.',
++  SIGNUP_DEMO_EMAIL_REQUIRED: 'Hãy dùng email demo thuộc example.invalid, ví dụ khach-demo@example.invalid.',
++  SIGNUP_CODE_DISABLED: 'Bản demo đã chuyển sang đăng ký trực tiếp. Hãy tải lại màn đăng ký.',
++  SIGNUP_EMAIL_IN_USE: 'Email demo này đã có tài khoản. Hãy đăng nhập hoặc chọn email mẫu khác.',
+   SIGNUP_DELIVERY_UNAVAILABLE: 'Chưa gửi được mã xác minh. Vui lòng thử lại sau.',
+   SIGNUP_RATE_LIMITED: 'Bạn đã yêu cầu hoặc thử mã quá nhiều lần. Vui lòng chờ rồi thử lại.',
+   SIGNUP_CODE_INVALID: 'Mã xác minh sai, đã dùng hoặc hết hạn. Kiểm tra mã mới nhất hoặc gửi lại mã.',
+@@ -49,7 +51,7 @@
+   const authorized = Boolean(boot.user && (boot.is_admin || boot.can_register))
+   return <Auth.Provider value={{boot, reload}}><Routes key={(boot.user || 'guest') + ':' + boot.is_admin + ':' + boot.can_register}>
+     <Route path="/sign-in" element={authorized ? <Navigate to="/tenants" replace/> : boot.user ? <AccessDenied/> : <Login/>}/>
+-    <Route path="/sign-up" element={boot.user || !boot.can_sign_up ? <Navigate to="/sign-in" replace/> : <Signup formatError={message}/>}/>
++    <Route path="/sign-up" element={boot.user || !boot.can_sign_up ? <Navigate to="/sign-in" replace/> : <Signup formatError={message} demoWithoutVerification={Boolean(boot.demo_signup_without_verification)}/>}/>
+     <Route element={authorized ? <Layout/> : boot.user ? <AccessDenied/> : <Navigate to="/sign-in" replace/>}>
+       <Route index element={<Navigate to="/tenants" replace/>}/>
+       <Route path="/tenants" element={<Tenants/>}/>
+@@ -70,7 +72,7 @@
+ 
+ function Login() {
+   const {boot,reload} = useContext(Auth)
+-  const signup = useLocation().state as { verified?: boolean; email?: string } | null
++  const signup = useLocation().state as { signupMessage?: string; email?: string } | null
+   const [busy, setBusy] = useState(false), [error, setError] = useState('')
+   return <div className="min-h-screen bg-orbit-bg flex">
+     <aside className="hidden lg:flex w-1/2 flex-col justify-between p-12 border-r border-orbit-border relative"><Brand/>
+@@ -81,7 +83,7 @@
+     <main className="flex-1 grid place-items-center p-6 relative"><motion.div initial={{opacity: 0, y: 12}} animate={{opacity: 1, y: 0}} className="w-full max-w-sm">
+       <div className="lg:hidden mb-10"><Brand/></div><h1 className="text-2xl font-semibold text-slate-100">Đăng nhập</h1><p className="text-slate-400 text-sm mt-2 mb-8">Truy cập tài khoản nền tảng của bạn.</p>
+       <form className="space-y-5" onSubmit={async event => {event.preventDefault(); if (busy) return; const form = new FormData(event.currentTarget); setBusy(true); setError(''); try {await signIn(String(form.get('email')), String(form.get('password'))); await reload()} catch(err) {setError(message(err))} finally {setBusy(false)}}}>
+-        {signup?.verified&&<p role="status" className="rounded-lg border border-orbit-border px-4 py-3 text-sm text-slate-300">Email đã được xác minh. Đăng nhập để gửi yêu cầu tạo site.</p>}
++        {signup?.signupMessage&&<p role="status" className="rounded-lg border border-orbit-border px-4 py-3 text-sm text-slate-300">{signup.signupMessage}</p>}
+         <Input id="login-email" label="Email" name="email" type="email" autoComplete="username" defaultValue={signup?.email} required/>
+         <Input id="login-password" label="Mật khẩu" name="password" type="password" autoComplete="current-password" required/>
+         {error && <ErrorBox text={error}/>}<Button className="w-full" size="lg" loading={busy} type="submit" icon={<ArrowRight size={16}/>} iconPosition="right">Đăng nhập</Button>
+--- a/frontends/saas-console/src/Signup.tsx
++++ b/frontends/saas-console/src/Signup.tsx
+@@ -5,7 +5,14 @@
+ 
+ type Challenge = { challenge_id: string; expires_in: number; resend_after: number }
+ 
+-export function Signup({ formatError }: { formatError: (error: unknown) => string }) {
++function PasswordFields({ disabled }: { disabled: boolean }) {
++  return <>
++    <Input id="signup-password" label="Mật khẩu" name="password" type="password" autoComplete="new-password" minLength={12} maxLength={128} hint="Tối thiểu 12 ký tự." required disabled={disabled}/>
++    <Input id="signup-confirm" label="Nhập lại mật khẩu" name="confirm_password" type="password" autoComplete="new-password" minLength={12} maxLength={128} required disabled={disabled}/>
++  </>
++}
++
++export function Signup({ formatError, demoWithoutVerification }: { formatError: (error: unknown) => string; demoWithoutVerification: boolean }) {
+   const navigate = useNavigate()
+   const [email, setEmail] = useState('')
+   const [fullName, setFullName] = useState('')
+@@ -39,9 +46,9 @@
+     }
+   }
+ 
+-  async function verify(event: FormEvent<HTMLFormElement>) {
++  async function completeSignup(event: FormEvent<HTMLFormElement>) {
+     event.preventDefault()
+-    if (!challenge || busy) return
++    if ((!demoWithoutVerification && !challenge) || busy) return
+     const fields = new FormData(event.currentTarget)
+     const password = String(fields.get('password'))
+     if (password !== fields.get('confirm_password')) {
+@@ -51,10 +58,17 @@
+     setBusy(true)
+     setError('')
+     try {
+-      await rpc('verify_console_signup', {
+-        challenge_id: challenge.challenge_id, code: String(fields.get('code')), password,
+-      }, true)
+-      navigate('/sign-in', { replace: true, state: { verified: true, email: email.trim().toLowerCase() } })
++      if (demoWithoutVerification) {
++        await rpc('complete_demo_console_signup', { email, full_name: fullName, password }, true)
++      } else if (challenge) {
++        await rpc('verify_console_signup', {
++          challenge_id: challenge.challenge_id, code: String(fields.get('code')), password,
++        }, true)
++      }
++      const signupMessage = demoWithoutVerification
++        ? 'Tài khoản demo đã được tạo. Đăng nhập để gửi yêu cầu tạo site.'
++        : 'Email đã được xác minh. Đăng nhập để gửi yêu cầu tạo site.'
++      navigate('/sign-in', { replace: true, state: { signupMessage, email: email.trim().toLowerCase() } })
+     } catch (failure) {
+       setError(formatError(failure))
+     } finally {
+@@ -69,13 +83,14 @@
+       <p className="mt-2 text-sm text-slate-300">
+         {challenge
+           ? <>Nhập mã 8 chữ số đã gửi đến <strong>{email}</strong>. Mã có hiệu lực trong {challenge.expires_in / 60} phút.</>
+-          : 'Xác minh email để đăng nhập Console và gửi yêu cầu tạo site cho doanh nghiệp.'}
++          : demoWithoutVerification
++            ? 'Dùng email mẫu thuộc example.invalid để tạo tài khoản demo và gửi yêu cầu tạo site.'
++            : 'Xác minh email để đăng nhập Console và gửi yêu cầu tạo site cho doanh nghiệp.'}
+       </p>
+       {error && <p role="alert" className="mt-5 rounded-lg border border-orbit-danger/20 bg-orbit-danger/10 px-4 py-3 text-sm">{error}</p>}
+-      {challenge ? <form key={challenge.challenge_id} className="mt-6 space-y-5" onSubmit={verify}>
++      {challenge ? <form key={challenge.challenge_id} className="mt-6 space-y-5" onSubmit={completeSignup}>
+         <Input id="signup-code" label="Mã xác minh" name="code" autoComplete="one-time-code" inputMode="numeric" maxLength={8} pattern="[0-9]{8}" required disabled={busy}/>
+-        <Input id="signup-password" label="Mật khẩu" name="password" type="password" autoComplete="new-password" minLength={12} maxLength={128} hint="Tối thiểu 12 ký tự." required disabled={busy}/>
+-        <Input id="signup-confirm" label="Nhập lại mật khẩu" name="confirm_password" type="password" autoComplete="new-password" minLength={12} maxLength={128} required disabled={busy}/>
++        <PasswordFields disabled={busy}/>
+         <Button className="w-full" type="submit" loading={busy}>Xác minh và tạo tài khoản</Button>
+         <div className="flex flex-wrap items-center justify-between gap-2">
+           <Button type="button" variant="ghost" disabled={busy} onClick={() => { setChallenge(undefined); setError('') }}>Đổi email</Button>
+@@ -83,10 +98,11 @@
+             {resendSeconds > 0 ? 'Gửi lại sau ' + resendSeconds + ' giây' : 'Gửi lại mã'}
+           </Button>
+         </div>
+-      </form> : <form className="mt-6 space-y-5" onSubmit={event => { event.preventDefault(); void sendCode() }}>
++      </form> : <form className="mt-6 space-y-5" onSubmit={demoWithoutVerification ? completeSignup : event => { event.preventDefault(); void sendCode() }}>
+         <Input id="signup-name" label="Họ và tên" name="full_name" autoComplete="name" value={fullName} onChange={event => setFullName(event.target.value)} minLength={2} maxLength={100} required disabled={busy}/>
+         <Input id="signup-email" label="Email" name="email" type="email" autoComplete="email" value={email} onChange={event => setEmail(event.target.value)} maxLength={140} required disabled={busy}/>
+-        <Button className="w-full" type="submit" loading={busy}>Gửi mã xác minh</Button>
++        {demoWithoutVerification&&<PasswordFields disabled={busy}/>}
++        <Button className="w-full" type="submit" loading={busy}>{demoWithoutVerification ? 'Tạo tài khoản demo' : 'Gửi mã xác minh'}</Button>
+       </form>}
+       <p className="mt-6 text-sm text-slate-300"><Link to="/sign-in" className="text-orbit-primary-light">Quay lại đăng nhập</Link></p>
+     </section>
+--- a/infra/provisioning-executor/control_setup.py
++++ b/infra/provisioning-executor/control_setup.py
+@@ -24,7 +24,8 @@
+     shd_platform_pool=marker["pool"], shd_platform_data_tls_port=marker["data_port"],
+     shd_platform_executor_socket=str(root / "broker/executor.sock"),
+     shd_platform_executor_key_file=str(root / "worker/executor.key"),
+-    shd_platform_synthetic=True, shd_console_signup_enabled=True, pause_scheduler=True, enable_scheduler=0, mute_emails=True,
++    shd_platform_synthetic=True, shd_console_signup_enabled=True, shd_console_demo_signup_without_verification=True,
++    pause_scheduler=True, enable_scheduler=0, mute_emails=True,
+     host_name=f"https://{site}:{marker['control_port']}")
+ atomic_json(path, config)
+ frappe.init(site=site, sites_path=".")
+--- a/packages/platform-contracts/src/index.ts
++++ b/packages/platform-contracts/src/index.ts
+@@ -3,6 +3,7 @@
+   is_admin: boolean
+   can_register: boolean
+   can_sign_up?: boolean
++  demo_signup_without_verification?: boolean
+   csrf_token: string
+   product: 'Smart HelpDesk'
+   profile: 'vn-vnd-1'

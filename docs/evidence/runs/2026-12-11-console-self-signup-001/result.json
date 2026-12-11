@@ -1,0 +1,132 @@
+{
+  "run_id": "2026-12-11-console-self-signup-001",
+  "task_ids": [
+    "P2",
+    "P5"
+  ],
+  "layer": "browser",
+  "code_ref": {
+    "sha": "bdff6af56f3528e852bb32e8197f51abc4d5fcdb",
+    "branch": "saas",
+    "dirty": true,
+    "patch": "change.patch",
+    "sha256": "8a3739c437df72501d1b759ced60151b6aa79ac7e5b5e11aafcd5421683fbef6",
+    "note": "SaaS WSL export có các bản sửa demo trước đó; patch này chỉ gồm thay đổi self-signup."
+  },
+  "environment": {
+    "type": "WSL Ubuntu isolated synthetic",
+    "control_site": "platform.p2-wsl-demo.localhost",
+    "control_port": 8444,
+    "data_port": 8445,
+    "applicant_email": "customer-selfsignup-1211b@example.invalid",
+    "tenant_slug": "console-tu-dang-ky-1211b",
+    "tenant_id": "e2d0c6f0-f50a-4e6d-bec2-b22c185af6dc",
+    "runtime": {
+      "frappe": "16.33.1",
+      "erpnext": "16.34.2"
+    }
+  },
+  "commands": [
+    {
+      "command": "npm run build --workspace=@shd/saas-console",
+      "exit_code": 0,
+      "log_ref": "Console bundle index-CE5BeDhO.js"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "log_ref": "33 frontend tests PASS"
+    },
+    {
+      "command": "Chrome DevTools MCP and Chrome CDP continuation",
+      "exit_code": 0,
+      "log_ref": "steps.json"
+    },
+    {
+      "command": "Frappe ORM, Redis and same-origin HTTP verification",
+      "exit_code": 0,
+      "log_ref": "results"
+    },
+    {
+      "command": "python3 scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "log_ref": "WSL docs checker"
+    }
+  ],
+  "results": [
+    {
+      "id": "SIGNUP-01",
+      "status": "PASS",
+      "expected": "Mở form public và chỉ tạo user sau khi có mã đúng",
+      "actual": "Console gửi mã vào mailbox demo; xác minh ORM chưa có User ngay sau gửi.",
+      "steps": [
+        "01-signup-form",
+        "02-verification-form"
+      ]
+    },
+    {
+      "id": "SIGNUP-02",
+      "status": "PASS",
+      "expected": "Mã sai bị chặn; mã đúng dùng một lần và chỉ cấp role Owner",
+      "actual": "Mã sai hiện lỗi; mã đúng tạo Website User chỉ có SHD Tenant Owner, audit đúng một lần. Redis challenge và mailbox hết hiệu lực sau xác minh.",
+      "steps": [
+        "03-invalid-code",
+        "04-account-verified"
+      ]
+    },
+    {
+      "id": "SIGNUP-03",
+      "status": "PASS",
+      "expected": "Owner mới tự gửi yêu cầu; chưa cấp site trước duyệt",
+      "actual": "Console dùng email đã xác minh; yêu cầu Requested, chưa có binding và 0 job. Kiểm lại regex subdomain trong Chrome chặn dấu gạch dưới, nhận dấu gạch ngang.",
+      "steps": [
+        "05-owner-console",
+        "06-tenant-request-form",
+        "07-awaiting-approval"
+      ]
+    },
+    {
+      "id": "SIGNUP-04",
+      "status": "PASS",
+      "expected": "Platform Admin dùng thao tác duyệt đã có",
+      "actual": "Tài khoản admin demo duyệt từ UI. Review Verified, có job provision.",
+      "steps": [
+        "08-admin-review",
+        "09-admin-approved"
+      ]
+    },
+    {
+      "id": "SIGNUP-05",
+      "status": "PASS",
+      "expected": "Worker provision và activate, link Desk đúng site riêng",
+      "actual": "Provision và activate đều Succeeded lần đầu, tenant Active. Chrome mở login riêng qua link Desk.",
+      "steps": [
+        "10-tenant-active",
+        "11-tenant-desk-login"
+      ]
+    },
+    {
+      "id": "SIGNUP-BOUNDARY",
+      "status": "PASS",
+      "expected": "POST khác origin bị chặn, mã đã dùng hết hiệu lực, email đã tồn tại không bị ghi đè",
+      "actual": {
+        "cross_origin": 403,
+        "replay_code": 400,
+        "existing_response": 202,
+        "existing_account_unchanged": true
+      },
+      "steps": []
+    }
+  ],
+  "limitations": [
+    "Mail ra ngoài bị tắt trong WSL. Kiểm bằng mailbox Redis nội bộ dành cho địa chỉ demo; SMTP thực chưa được thử.",
+    "Lượt cuối tiếp tục qua Chrome CDP sau khi chụp ảnh trên tab MCP bị treo. Không gửi lại hoặc duyệt lại yêu cầu.",
+    "Kiểm tới màn đăng nhập Desk của site mới. Mật khẩu ERP của tenant và đăng nhập Console là hai bước riêng.",
+    "CLI lint DESIGN.md chưa có trong bộ dependencies local; form được kiểm trực tiếp bằng Chrome.",
+    "Dữ liệu thử được giữ trong SaaS WSL. Checkout Windows develop giữ nguyên."
+  ],
+  "steps_ref": "steps.json",
+  "overall_status": "PASS",
+  "started_at": "2026-12-11T16:28:15.812+07:00",
+  "finished_at": "2026-12-11T16:35:09.670+07:00"
+}

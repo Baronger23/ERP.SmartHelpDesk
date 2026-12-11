@@ -1,12 +1,21 @@
 # Hiện trạng Smart HelpDesk Multi-tenant ERP SaaS
 
-Status: Active | Scope: current local MVP P0–P7 và historical P0 findings | Updated: 2026-12-10
+Status: Active | Scope: current local MVP P0–P7 và historical P0 findings | Updated: 2026-12-11
 
 [D20](decisions.md) quy định tám phase P0–P7; P7 là Experimental Evaluation & Final Acceptance, production operations deferred. Hiện có Frappe Control site + shd_platform, bounded worker/executor/allocator/signed ingress và Data pool site/database/principal/files riêng; React Console/Portal/Ops/Technician dùng Orbit với native sessions/CSRF, native ERPNext Desk và M01–M10 command contracts. P5 approval tự provision/health/activate open-ended, không commercial tiers/billing. M07 trong tenant giữ nguyên.
 
 P6 có site-bound AI provider/usage/RAG/tool/approval controls. Native/HTTP/stub đã kiểm theo [P6 acceptance](p6-ai-multi-tenancy/acceptance.md); model thật NOT RUN theo chỉ dẫn mới. P7 fresh verification có23/23native groups,27boundary checks,22retrieval/ACL và44governance/recovery checks PASS; frozen browser121steps giữ raw113PASS/8FAIL cùng review/recovery tại [final acceptance](p7-experimental-evaluation/acceptance.md). Không suy source tồn tại hoặc historical COMPLETE thành fresh verification.
 
 [Final evaluation](p7-experimental-evaluation/README.md) giữ environment/hardware/source fingerprints và experiments hiện hành; [final delivery](final-delivery/README.md) dẫn architecture/module coverage/known issues thật. Production cloud, HA, advanced monitoring/DR không là gate. Hạ tầng/backup/Docker hiện có không bị xóa vì đổi roadmap.
+
+## SaaS WSL · Tự đăng ký tài khoản Console
+
+Demo WSL dùng chế độ đăng ký thẳng với email mẫu và mật khẩu. Chrome xác
+nhận đăng nhập được và gửi yêu cầu ở trạng thái chờ admin duyệt. Xem [kết quả
+đăng ký thẳng](../evidence/runs/2026-12-11-console-demo-direct-001/result.json)
+và [phiên bản kiểm có mã](../evidence/runs/2026-12-11-console-self-signup-001/result.json).
+Luồng duyệt và tạo site vẫn dùng provisioning/activation P5.
+[Contract và cấu hình](control-plane.md#tự-đăng-ký-tài-khoản-console-trên-wsl).
 
 ## Historical snapshot trước P1 — Superseded cho hiện trạng
 

@@ -391,11 +391,26 @@ def close_request(request, reason):
         frappe.throw("All required work must be restored and accepted")
     if frappe.db.exists("SHD Wait Interval", {"request": request, "status": "Waiting"}):
         frappe.throw("Resolve open waiting intervals first")
+    from smart_helpdesk.inventory import settle_request_materials
+
+    source_key = {"incident": doc.incident} if doc.incident else {"request": doc.name}
+    source = frappe.db.get_value("SHD Work Source", source_key, for_update=True)
+    released = []
+    if source:
+        orders = frappe.db.sql(
+            """SELECT name FROM `tabSHD Work Order` WHERE source=%s
+               AND status IN ('Customer accepted', 'Closed') ORDER BY name FOR UPDATE""",
+            source, pluck=True,
+        )
+        for order_id in orders:
+            order = locked("SHD Work Order", order_id)
+            same_scope(doc, order)
+            released.extend(settle_request_materials(order, doc.name))
     change(doc, "ServiceRequestClosed", {
         "status": "Closed",
         "closed_at": now_datetime(),
         "details": {**(data(doc.details) or {}), "closure_reason": reason.strip(),
-                    "closed_by": frappe.session.user},
+                    "closed_by": frappe.session.user, "released_reservation_count": len(released)},
     })
     return result(doc)
 
