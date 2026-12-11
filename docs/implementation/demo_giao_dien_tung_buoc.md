@@ -1,10 +1,10 @@
 # Tự kiểm thử Smart Helpdesk trên giao diện
 
-Status: Active | Scope: M01–M10, Portal, AI | Updated: 2026-12-08
+Status: Active | Scope: M01–M10, Portal, AI, SaaS WSL | Updated: 2026-12-11
 
-Hướng dẫn cho nhánh `codex/team-integration`, Frappe v16 và ERPNext v16. Dùng dữ liệu giả lập. Mỗi ca có vai trò, màn hình, dữ liệu nhập và kết quả cần đối chiếu. Mã chứng từ do site của bạn sinh ra, hãy lưu mã mới sau mỗi bước.
+Hướng dẫn cho nhánh `codex/team-integration`, Frappe v16 và ERPNext v16. Dùng dữ liệu giả lập. Mỗi ca có vai trò, màn hình, dữ liệu nhập và kết quả cần đối chiếu. Mã chứng từ do site của bạn sinh ra, hãy lưu mã mới sau mỗi bước. Mục 15 hướng dẫn kiểm trên bản SaaS WSL với các màn React Ops, Portal và Tech.
 
-[Chuẩn bị](#chuan-bi) · [M01 Hợp đồng](#m01) · [M02 SLA](#m02) · [M03 KTV](#m03) · [M04 PM](#m04) · [M05 Kho](#m05) · [M06 Mua hàng](#m06) · [M07 Hóa đơn](#m07) · [M08 KPI](#m08) · [M09 Tri thức](#m09) · [M10 Quyền](#m10) · [Portal](#portal) · [AI](#ai) · [Ghi kết quả](#ghi-ket-qua)
+[Chuẩn bị](#chuan-bi) · [M01 Hợp đồng](#m01) · [M02 SLA](#m02) · [M03 KTV](#m03) · [M04 PM](#m04) · [M05 Kho](#m05) · [M06 Mua hàng](#m06) · [M07 Hóa đơn](#m07) · [M08 KPI](#m08) · [M09 Tri thức](#m09) · [M10 Quyền](#m10) · [Portal](#portal) · [AI](#ai) · [Ghi kết quả](#ghi-ket-qua) · [SaaS WSL · baotrianhbao](#saas-wsl-baotrianhbao)
 
 <a name="chuan-bi"></a>
 
@@ -372,3 +372,132 @@ Sau mỗi ca, lưu một dòng gồm **ngày giờ · site · vai trò · mã đ
 | Chuẩn bị xong nhưng chưa chạy được một ca | Ghi **Chưa chạy** nếu thiếu dữ liệu hoặc vai trò. Ghi **Bị chặn** kèm thông báo nếu gặp lỗi môi trường. |
 
 Xem [nhật ký ca Chrome](../evidence/runs/2026-12-08-team-integration-browser-001/steps.json) để đối chiếu các kết quả đã có, và [tiêu chí nghiệm thu mở rộng của C01–C06](../delivery/c01-c06/acceptance.md) khi cần kiểm sâu thêm quyền native, ledger, tranh chấp hoặc phục hồi.
+
+<a name="saas-wsl-baotrianhbao"></a>
+
+## 15. SaaS WSL · Kiểm nghiệp vụ trên tenant baotrianhbao
+
+Bản chạy thử ngày 11/12/2026 dùng nhánh `saas`, mốc nguồn `bdff6af`, trên WSL Ubuntu với Frappe 16.33.1 và ERPNext 16.34.2. Bản SaaS local có thay đổi role Portal. Lượt kiểm lại vật tư dùng thêm bản sửa đóng ca và thông báo lỗi. Hồ sơ bên dưới dùng dữ liệu giả lập của công ty **BaoNguyen**. Mở các mã để đối chiếu ca đã chạy. Khi làm lại, tạo ca mới có tiền tố riêng để giữ lịch sử các chứng từ đã ghi sổ.
+
+### Tự đăng ký trên Console và chờ cấp site
+
+1. Mở [Console WSL](https://platform.p2-wsl-demo.localhost:8444/console/sign-up),
+   nhập họ tên, email mẫu chưa dùng dưới `example.invalid` và mật khẩu.
+   Chọn **Tạo tài khoản demo** rồi đăng nhập bằng email vừa tạo.
+2. Chọn **Đăng ký doanh nghiệp**. Nhập tên, subdomain và người liên hệ.
+   Email quản trị được điền từ tài khoản đăng nhập. Gửi và kiểm trạng thái
+   **Chờ xét duyệt**. [Ca Chrome dùng đăng ký thẳng](../evidence/runs/2026-12-11-console-demo-direct-001/result.json)
+3. Ở phiên admin nền tảng, mở yêu cầu, chọn **Chấp thuận & khởi tạo**, điền
+   lý do và xác nhận. Theo dõi đến khi **Đang hoạt động** và có link site.
+   Desk dùng quy trình đặt mật khẩu của tenant. [Bằng chứng duyệt và tạo site](../evidence/runs/2026-12-11-console-self-signup-001/result.json)
+
+### Khách hàng của đơn vị bảo trì tham gia Portal
+
+1. Trên Desk của tenant, nhân viên lập **Customer** trong ERPNext, thêm
+   **SHD Site** cho địa điểm của khách và **SHD Equipment** cho máy.
+2. Tạo User trên tenant theo email khách, gán **AIS Customer Portal** dưới
+   dạng Website User. Cấp **SHD Access Grant** đúng khách, địa điểm và
+   hành động phù hợp. Nếu người đó được duyệt chi phí hoặc nghiệm thu,
+   gán **SHD Contact Authority** tương ứng với thời hạn và hạn mức.
+3. Tạo **SHD Agreement** theo loại dịch vụ, khách, địa điểm, thiết bị
+   khi giới hạn theo máy, SLA và thời hạn. Quản lý công bố hợp đồng đến
+   trạng thái Active. User, quyền, thiết bị và hợp đồng hiện cần được thiết
+   lập qua các bước riêng.
+4. Khách đăng nhập `/portal/` của tenant và gửi yêu cầu theo địa điểm và
+   máy được cấp. Hệ thống ghi yêu cầu cho Ops. Điều phối chọn hợp đồng
+   hiệu lực khi phân loại; backend kiểm phạm vi, tạo Entitlement, tính hạn
+   SLA rồi mở luồng công việc. Xem [M01](#m01), [M02](#m02) và [M10](#m10).
+5. Với bảo trì định kỳ, tạo và duyệt **SHD PM Plan** theo thiết bị. Lệnh sinh
+   kỳ tạo **PM Occurrence** và gói việc **PM_MAIN**. Scheduler có thể tự sinh
+   kỳ đến hạn nếu tenant đã cấu hình service user của lịch; Ops cũng có thao
+   tác sinh kỳ. Xem [M04](#m04).
+
+#### Ca kiểm một tài khoản Portal dùng cho hai model máy
+
+Trên baotrianhbao, tài khoản Portal mẫu ban đầu chưa có địa điểm để báo hỏng.
+Sau khi lập Customer và cấp grant theo địa điểm, cùng tài khoản đã gửi yêu
+cầu cho máy bơm model `UAT-PUMP-80` và máy nén model `UAT-COMP-25`. Hai hợp
+đồng đều Active, với SLA phản hồi lần lượt 30 và 60 phút. Khi chọn hợp đồng
+máy bơm cho yêu cầu máy nén, máy chủ từ chối. Chọn đúng hợp đồng sinh
+Entitlement và gói việc riêng cho từng máy. Lượt này kết thúc ở gói Planned.
+
+Để tạo Customer trong Desk, dùng người có quyền ERPNext native **Sales User**
+hoặc **Sales Master Manager**. Role quản lý dịch vụ của tenant có thể duy trì
+hồ sơ SHD theo phạm vi nhưng quyền tạo Customer lấy từ ERPNext.
+[Kết quả](../evidence/runs/2026-12-11-baotrianhbao-two-machines-001/result.json) ·
+[Ảnh theo bước](../evidence/runs/2026-12-11-baotrianhbao-two-machines-001/steps.json)
+
+### Mở đúng tenant và đổi vai trò
+
+- Mở [Ops dịch vụ](https://baotrianhbao.p2-wsl-demo.localhost:8445/ops/service), [Portal](https://baotrianhbao.p2-wsl-demo.localhost:8445/portal/), [Tech](https://baotrianhbao.p2-wsl-demo.localhost:8445/tech/) và [Desk](https://baotrianhbao.p2-wsl-demo.localhost:8445/desk/) trên cùng host tenant. Giữ phiên riêng cho từng vai trò bằng profile hoặc cửa sổ đăng nhập riêng.
+- Trên Ops, mở hồ sơ, chọn nút trong **Thao tác tiếp theo**, điền form, bấm **Kiểm tra thao tác**, đánh dấu xác nhận rồi bấm **Xác nhận ghi nhận**. Chờ trang tải lại và xem mã, trạng thái hoặc chứng từ liên kết.
+- Khi kiểm Desk, dùng tài khoản quản trị **của tenant**. So mã với Ops trước khi ghi sổ. Nhật ký từng bước ghi người thao tác, kết quả và ảnh chụp; đối chiếu thương mại và kho dựa trên chứng từ native.
+
+| Vai trò | Email tổng hợp trên tenant | Dùng trong ca |
+| --- | --- | --- |
+| Quản trị tenant | `admin@p2.example.invalid` | Tiếp nhận, điều phối, duyệt PO, Ops Finance, Desk và đối chiếu chứng từ |
+| Khách hàng | `customer.uat-ops-1211@p2.example.invalid` | Portal báo hỏng, duyệt dự toán, nghiệm thu và xác minh Desk trả 403 |
+| Mua hàng | `buyer.uat-ops-1211@p2.example.invalid` | Lập đề nghị mua và PO nháp |
+| Kho | `warehouse.uat-ops-1211@p2.example.invalid` | Nhập từng phần, giữ chỗ, giải phóng và trả vật tư |
+| Kỹ thuật viên | `technician.uat-ops-1211@p2.example.invalid` | Mở việc được giao trên Tech, bắt đầu lượt sửa, xuất dùng, ghi minh chứng và giờ công |
+
+Dùng khách **UAT-OPS-1211 Customer**, địa điểm **UAT-OPS-1211 Xưởng A** và thiết bị **UAT-OPS-1211 PUMP**. Tài khoản dùng cho ca sửa, quyền theo khách/kho, hợp đồng sửa chữa ban đầu và dữ liệu gốc được chuẩn bị bằng lệnh nghiệp vụ trên tenant. Luồng dưới đây có một User Portal và một hợp đồng tư vấn khác được tạo trực tiếp trên Desk để kiểm quy trình quản trị.
+
+### Khách báo hỏng, Ops nhận ca, Tech sửa và khách nghiệm thu
+
+1. **Khách / Portal:** Gửi yêu cầu sửa máy bơm rung, chọn địa điểm và thiết bị. Chờ trang chi tiết hiện mã yêu cầu. Ca mẫu nhận mã `j5o0aihfe2`.
+2. **Quản trị / Ops → Dịch vụ:** Tìm yêu cầu trong hàng đợi SLA, phân loại, chọn hợp đồng sửa chữa `ib9a0c515q` và ghi phản hồi. Thử ghi lý do chờ, người phụ trách và ETA rồi kết thúc khoảng chờ `jsa0rqk0ls`. Mở sự cố `jl2aqkol51` và tạo gói `k13ksace8s`. Hồ sơ entitlement đã lưu có mã `jl2jfigmsg`. [Mở yêu cầu trên Ops](https://baotrianhbao.p2-wsl-demo.localhost:8445/ops/records/SHD%20Request/j5o0aihfe2)
+3. **Quản trị / Ops và khách / Portal:** Lập dự toán `kndf3i56l0` cho một vật tư, tổng **240 VND**. Đổi sang khách, mở cùng yêu cầu và duyệt chi phí. Kiểm Portal hiện dự toán đã được duyệt.
+4. **Kho và quản trị / Ops:** Giữ **1** vật tư `UAT-OPS-1211-PART` tại **UAT-OPS-1211 Main - T849D21E**, được phiếu `l7hg31hrj5`. Phân công đúng kỹ thuật viên và lịch trên gói. [Mở gói sửa trên Ops](https://baotrianhbao.p2-wsl-demo.localhost:8445/ops/records/SHD%20Work%20Order/k13ksace8s)
+5. **Kỹ thuật viên / Tech:** Mở công việc được giao, bắt đầu lượt `le08um6str`, xuất dùng **1** vật tư từ phiếu giữ và kiểm Material Use `lh17l22ini`. Tải tệp tổng hợp `UAT-OPS-1211-minh-chung.txt`, sau đó hoàn tất lượt, ghi **0,001 giờ** và **0 giờ tính phí**. Tệp được lưu với quyền riêng tư. Ghi khôi phục với kết quả đo **8 bar**.
+6. **Khách / Portal, quản trị / Ops:** Khách mở lại yêu cầu, đọc kết quả và nghiệm thu. Bản ghi nghiệm thu là `m5dlfaqtk4`. Quản trị đóng yêu cầu. Desk đọc yêu cầu `Closed` và gói `Customer accepted`.
+
+### Mua vật tư, duyệt đơn và nhập kho hai lần
+
+1. **Quản trị / Ops:** Trên gói sửa, ghi nhu cầu mua **2** đơn vị `UAT-OPS-1211-BUY`. Nhu cầu mẫu là `k651gs7qkc`.
+2. **Mua hàng / Ops:** Mở nhu cầu trong Mua hàng, lập Material Request `MAT-MR-2026-00001` và PO nháp `PUR-ORD-2026-00001`. Chọn nhà cung cấp **UAT-OPS-1211 Supplier**, đơn giá **150 VND**, tổng **300 VND**. Đổi sang tài khoản quản trị để duyệt đúng PO do người mua hàng lập.
+3. **Kho / Ops:** Nhận **1** đơn vị theo PO, đối chiếu nhu cầu mới đáp ứng một phần. Nhận tiếp **1** đơn vị. Hai Purchase Receipt đã ghi sổ là `MAT-PRE-2026-00001` và `MAT-PRE-2026-00002`.
+4. **Quản trị / Desk:** PO đã nhận **100%**, trạng thái `To Bill`; nhu cầu `Fulfilled`. Vật tư mua vào thực tế là **2** đơn vị. Ở lượt đầu, hai đơn vị còn giữ cho gói sau khi đóng ca. Tài khoản kho đã giải phóng thủ công cả hai phiếu `khoevosvpa`, `kibt1h0f2k`; tồn thực vẫn là **2**. Quy trình hiện tại dùng bước tự nhả ở mục kiểm lại vật tư bên dưới. [Nhu cầu trên Ops](https://baotrianhbao.p2-wsl-demo.localhost:8445/ops/records/SHD%20Demand/k651gs7qkc) · [Đơn mua trên Desk](https://baotrianhbao.p2-wsl-demo.localhost:8445/desk/purchase-order/PUR-ORD-2026-00001)
+
+### Đối soát, hóa đơn và thu tiền
+
+1. **Quản trị / Ops Finance:** Chọn cùng gói `k13ksace8s`, đối soát nguồn Material Use đã xuất và lập hóa đơn nháp **240 VND**.
+2. **Quản trị / Desk:** Mở Sales Invoice `ACC-SINV-2026-00001`, so gói và số tiền rồi **Submit**. Từ hóa đơn chọn **Create → Payment**, kiểm tham chiếu, số tiền 240 VND và tài khoản tiền mặt. Lưu rồi submit Payment Entry `ACC-PAY-2026-00001`.
+3. Mở lại hóa đơn, xác nhận `Paid`, còn phải thu **0 VND**. Đối chiếu Ops Finance thấy cùng hóa đơn, đã trả **240 VND**, còn phải thu **0 VND**. Đối chiếu native ghi nhận Nợ/Có cân **240 VND** cho mỗi chứng từ. Hóa đơn có `update_stock=0`; vật tư được xuất ở lượt sửa. [Hóa đơn Desk](https://baotrianhbao.p2-wsl-demo.localhost:8445/desk/sales-invoice/ACC-SINV-2026-00001) · [Khoản thu Desk](https://baotrianhbao.p2-wsl-demo.localhost:8445/desk/payment-entry/ACC-PAY-2026-00001) · [Tài chính Ops](https://baotrianhbao.p2-wsl-demo.localhost:8445/ops/finance?work_order=k13ksace8s)
+
+### Tạo User Portal, công bố hợp đồng và kiểm quyền
+
+1. **Quản trị / Desk → User:** Thêm người dùng mẫu `customer.new-ui-uat-1211@p2.example.invalid` bằng form đầy đủ, tắt gửi thư mời rồi lưu. Vào **Roles & Permissions**, gán **AIS Customer Portal** và lưu. Đối chiếu tài khoản vẫn có User Type **Website User**.
+2. **Khách có quyền theo ca:** Dùng `customer.uat-ops-1211@p2.example.invalid` để kiểm phiên thực tế. Portal mở được; mở trực tiếp `/desk/` nhận **HTTP 403**. User mới ở bước 1 dùng để kiểm quy trình tạo và gán role.
+3. **Quản trị / Desk → SHD Agreement:** Mở **Chức năng → Tạo hồ sơ** rồi chọn `SHD Agreement`. Điền khách, địa điểm, thiết bị, hiệu lực, loại **Consultation** và SLA. Hợp đồng mẫu có tên **UAT-OPS-1211 Hợp đồng từ Desk**, dùng phản hồi 30 phút, khôi phục 240 phút. Lưu bản nháp.
+4. **Quản trị / Ops → Khách hàng → Hợp đồng:** Tìm hợp đồng `tjboomc27g`, chọn **Duyệt và công bố phiên bản**. Quay về Desk, xác nhận cùng hồ sơ ở trạng thái `Active`. Các tab Hợp đồng và Quản trị trên Ops có liên kết **Quản lý trong Desk** để mở giao diện duy trì danh mục. [Hợp đồng trên Ops](https://baotrianhbao.p2-wsl-demo.localhost:8445/ops/records/SHD%20Agreement/tjboomc27g)
+
+### Bảo trì định kỳ, tri thức, KPI và mở các màn Ops
+
+| Màn | Thao tác đã thực hiện | Kết quả |
+| --- | --- | --- |
+| Ops → Bảo trì | Từ kế hoạch `ibbck60l02`, sinh kỳ `mjb5tdhbtl`, chọn **Duyệt hoãn bảo trì** | Trạng thái `Scheduled`, giữ hạn gốc **11/12/2026**, hạn điều chỉnh **14/12/2026** |
+| Ops → Tri thức | Mở bản nháp `ibbnevqrrp`, duyệt và công bố | Trạng thái `Published` |
+| Ops → KPI và báo cáo | Chọn **BaoNguyen** và kỳ, bấm **Xem báo cáo**. Dùng **Lập snapshot theo kỳ**, rồi mở snapshot trong **Nguồn báo cáo** | KPI hiện tại tải được và snapshot `ujd1h4i35i` mở được |
+| Ops → Điều phối, Cảnh báo, Khách hàng, Tài sản, Mua hàng, Kho, Quản trị | Mở từng màn dưới quyền quản trị tenant | Màn hình hiển thị. Danh sách cảnh báo của phiên không có cảnh báo chưa đọc để thử đánh dấu |
+
+### Kiểm lại khai báo vật tư và xử lý phần dư khi đóng ca
+
+#### Khai báo trước và sau khi đã giữ vật tư
+
+1. **Quản trị / Ops → Gói công việc:** Mở gói mới còn **Chờ phân công**, vào **Khai báo vật tư cần chuẩn bị**, nhập vật tư tương thích, kho cấp và lượng **1**. Gói `6mro941s8k` lưu được dòng kế hoạch `6u3rgbgi03`.
+2. Mở gói còn chờ phân công nhưng đã có phiếu giữ `4f4cc6rvhh`, thử khai báo thay đổi. Gói `4f42m7hcd3` trả lý do cụ thể về lịch sử giữ, chuyển hoặc dùng vật tư và yêu cầu điều chỉnh phạm vi có phê duyệt. Xác minh không phát sinh dòng kế hoạch. Lượt đầu của ca sửa chính đã gặp thông báo chung; lượt kiểm lại xác nhận bản sửa hiển thị lý do. [Ảnh cảnh báo mới](../evidence/runs/2026-12-11-baotrianhbao-material-close-001/screenshots/02-plan-rejected.png)
+
+#### Đóng ca sau khi xử lý hai loại vật tư dư
+
+1. Chuẩn bị ca đã nghiệm thu, còn một phần giữ ở kho cấp và một phần chưa dùng ở **UAT-OPS-1211 Vehicle - T849D21E**. Ca thử thường là `4f5m0516m3`; ca thử phiếu xe đã nhả giữ chỗ là `6mrmgife3d`.
+2. **Quản trị / Ops:** Thử **Đóng yêu cầu**. Kiểm yêu cầu vẫn `Accepted`, phần giữ tại kho cấp vẫn `Held`. Ops hướng dẫn nhân viên kho mở phiếu và chọn **Trả vật tư chưa dùng**. Với ca thứ hai, phiếu xe đã `Released` nhưng hàng còn ở xe, nên vẫn phải ghi nhận trả.
+3. **Kho / Ops:** Mở phiếu giữ của kho tác nghiệp, chọn **Trả vật tư chưa dùng**, nhập kho cấp, lượng **1** và lý do. Kiểm có phiếu trả và Stock Entry chuyển kho. Ca thường có phiếu trả `5e55d60se0` và Stock Entry `MAT-STE-2026-00005`. Ca đã nhả giữ có phiếu trả `71tksdmiro` và Stock Entry `MAT-STE-2026-00007`. [Phiếu trả ca kiểm lại](https://baotrianhbao.p2-wsl-demo.localhost:8445/ops/records/SHD%20Material%20Return/71tksdmiro)
+4. **Quản trị / Ops rồi Desk:** Đóng lại yêu cầu sau khi trả. Desk của ca `6mrmgife3d` hiện `Closed`; phiếu giữ tại kho cấp `6msia0u7s2` hiện `Released`, còn giữ **0**. Đối chiếu native cho thấy sự kiện đóng ca và giải phóng thuộc cùng một lần ghi. Tồn thực và số Stock Entry giữ nguyên giữa thời điểm sau trả và sau đóng. [Yêu cầu trên Desk](https://baotrianhbao.p2-wsl-demo.localhost:8445/desk/shd-request/6mrmgife3d) · [Phiếu giữ trên Desk](https://baotrianhbao.p2-wsl-demo.localhost:8445/desk/shd-reservation/6msia0u7s2)
+5. **Kiểm riêng bằng lệnh native:** Với PO đã duyệt và hàng đến sau khi ca đóng, phiếu nhập ghi sổ, tồn tăng **1**, ca vẫn đóng và không phát sinh giữ chỗ mới. Giao dịch này được rollback sau kiểm tra.
+
+### Phạm vi và bằng chứng
+
+- Lượt Ops–Desk có **102 bước có ảnh**, ghi nhận lỗi thông báo khai báo vật tư trước khi sửa và giới hạn của ca PM. Một số ảnh chụp giữa lúc tải lại được đánh dấu thông tin; dùng bước tiếp theo hoặc đối chiếu native để xác nhận kết quả. [Kết quả Ops–Desk](../evidence/runs/2026-12-11-baotrianhbao-ops-desk-001/result.json) · [Mục lục 102 bước](../evidence/runs/2026-12-11-baotrianhbao-ops-desk-001/steps.json)
+- Lượt kiểm lại vật tư có **20 bước có ảnh**. Bước đóng và đối chiếu cuối tiếp tục qua Chrome DevTools Protocol trong phiên Chrome riêng sau khi lần chụp trên tab DevTools bị treo. [Kết quả kiểm lại vật tư](../evidence/runs/2026-12-11-baotrianhbao-material-close-001/result.json) · [Mục lục 20 bước](../evidence/runs/2026-12-11-baotrianhbao-material-close-001/steps.json) · [Đối chiếu native](../evidence/runs/2026-12-11-baotrianhbao-material-close-001/native.json)
+- **Chưa chạy trong hai lượt này:** checklist hoàn tất PM trên gói bảo trì đang thực hiện, Sales Order độc lập, hóa đơn nhà cung cấp, trả hàng hoặc cách ly theo PO, hủy hoặc hoàn tiền, gửi email mời, nhắc việc nền và AI. Các màn còn lại trong tài liệu có dữ liệu và môi trường kiểm thử riêng.

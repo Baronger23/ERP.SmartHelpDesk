@@ -1,0 +1,86 @@
+{
+  "request": "6mrmgife3d",
+  "request_status": "Closed",
+  "root_hold": "6msia0u7s2",
+  "root_hold_status": "Released",
+  "remaining": 0,
+  "return_doc": "71tksdmiro",
+  "transfer_stock_entry": "MAT-STE-2026-00007",
+  "previous_bins_match": true,
+  "previous_stock_entries_match": true,
+  "entries": [
+    "MAT-STE-2026-00006",
+    "MAT-STE-2026-00007"
+  ],
+  "events": [
+    {
+      "event_type": "ReservationReleased",
+      "command_id": "bcb356fa4225a383f7283f6f8c88e2124f57deea5c7d7e48098a5f8a03694932",
+      "actor": "admin@p2.example.invalid"
+    },
+    {
+      "event_type": "ServiceRequestClosed",
+      "command_id": "bcb356fa4225a383f7283f6f8c88e2124f57deea5c7d7e48098a5f8a03694932",
+      "actor": "admin@p2.example.invalid"
+    }
+  ],
+  "plan": [
+    {
+      "name": "6u3rgbgi03",
+      "planned_qty": 1,
+      "warehouse": "UAT-OPS-1211 Main - T849D21E",
+      "item": "UAT-OPS-1211-PART"
+    }
+  ],
+  "bins": [
+    {
+      "item_code": "UAT-OPS-1211-BUY",
+      "warehouse": "UAT-OPS-1211 Main - T849D21E",
+      "actual_qty": 1
+    },
+    {
+      "item_code": "UAT-OPS-1211-BUY",
+      "warehouse": "UAT-OPS-1211 Vehicle - T849D21E",
+      "actual_qty": 0
+    },
+    {
+      "item_code": "UAT-OPS-1211-PART",
+      "warehouse": "UAT-OPS-1211 Main - T849D21E",
+      "actual_qty": 2
+    }
+  ],
+  "late_receipt": {
+    "receipt_submitted": true,
+    "new_hold": false,
+    "stock_delta": 1,
+    "rollback_fixture": true
+  },
+  "before_close": {
+    "request": "Accepted",
+    "hold": {
+      "status": "Held",
+      "remaining_qty": 1
+    },
+    "bins": [
+      {
+        "item_code": "UAT-OPS-1211-BUY",
+        "warehouse": "UAT-OPS-1211 Main - T849D21E",
+        "actual_qty": 1
+      },
+      {
+        "item_code": "UAT-OPS-1211-BUY",
+        "warehouse": "UAT-OPS-1211 Vehicle - T849D21E",
+        "actual_qty": 0
+      },
+      {
+        "item_code": "UAT-OPS-1211-PART",
+        "warehouse": "UAT-OPS-1211 Main - T849D21E",
+        "actual_qty": 2
+      }
+    ],
+    "entries": [
+      "MAT-STE-2026-00006",
+      "MAT-STE-2026-00007"
+    ]
+  }
+}

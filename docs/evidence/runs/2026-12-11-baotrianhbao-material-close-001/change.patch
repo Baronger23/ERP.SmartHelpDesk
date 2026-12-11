@@ -1,0 +1,357 @@
+--- a/apps/smart_helpdesk/smart_helpdesk/inventory.py
++++ b/apps/smart_helpdesk/smart_helpdesk/inventory.py
+@@ -19,6 +19,9 @@
+ )
+ from smart_helpdesk.security import require
+ 
++COMPLETED_WORK = ("Technically complete", "Customer accepted", "Closed", "Cancelled")
++OPEN_HOLD = ("Held", "Partially consumed")
++
+ 
+ def bin_balance(item, warehouse, company):
+     wh = frappe.get_doc("Warehouse", warehouse)
+@@ -80,7 +83,9 @@
+         frappe.throw("Material requirements must be an array")
+     keys = set()
+     for row in entries:
+-        if set(row) != {"item", "warehouse", "quantity"} or (row["item"], row["warehouse"]) in keys:
++        if (not isinstance(row, dict) or set(row) != {"item", "warehouse", "quantity"}
++                or not all(isinstance(row[field], str) and row[field].strip() for field in ("item", "warehouse"))
++                or (row["item"], row["warehouse"]) in keys):
+             frappe.throw("Unique item, warehouse, quantity rows required")
+         keys.add((row["item"], row["warehouse"]))
+         row["quantity"] = str(number(row["quantity"]))
+@@ -113,6 +118,8 @@
+ @command("AIS Warehouse Keeper", "AIS Dispatcher")
+ def reserve(work_order_id, item, warehouse, quantity, expires_at):
+     wo = work_order(work_order_id)
++    if wo.status in COMPLETED_WORK:
++        frappe.throw("MATERIAL_WORK_COMPLETE: Gói đã hoàn thành, không thể giữ thêm vật tư.")
+     usable_warehouse(wo, warehouse)
+     qty = number(quantity)
+     if get_datetime(expires_at) <= now_datetime():
+@@ -139,11 +146,61 @@
+     doc = locked("SHD Reservation", reservation)
+     if doc.status not in ("Held", "Partially consumed") or not reason.strip():
+         frappe.throw("Open reservation and release reason required")
+-    change(doc, "ReservationReleased", {"remaining_qty": 0, "status": "Released",
+-        "details": {**(data(doc.details) or {}), "reason": reason}})
++    release_hold(doc, reason)
+     return result(doc)
+ 
+ 
++def release_hold(doc, reason, request=None):
++    details = {**(data(doc.details) or {}), "reason": reason}
++    if request:
++        details["released_on_request"] = request
++    change(doc, "ReservationReleased", {"remaining_qty": 0, "status": "Released", "details": details})
++
++
++def custody_source(row):
++    return row.get("source_reservation") or (data(row.details) or {}).get("source_reservation")
++
++
++def work_reservations(work_order_id, *, for_update=True):
++    suffix = " FOR UPDATE" if for_update else ""
++    return frappe.db.sql(
++        """SELECT name, quantity, status, remaining_qty, source_reservation, details
++           FROM `tabSHD Reservation` WHERE work_order=%s ORDER BY name""" + suffix,
++        work_order_id, as_dict=True,
++    )
++
++
++def unused_at_custody(row, reservations, *, for_update=True):
++    suffix = " FOR UPDATE" if for_update else ""
++    moved = [other.quantity for other in reservations if custody_source(other) == row.name]
++    used = frappe.db.sql(
++        "SELECT quantity FROM `tabSHD Material Use` WHERE reservation=%s" + suffix, row.name, pluck=True,
++    )
++    returned = frappe.db.sql(
++        "SELECT quantity FROM `tabSHD Material Return` WHERE reservation=%s" + suffix, row.name, pluck=True,
++    )
++    return Decimal(str(row.quantity)) - sum((Decimal(str(qty)) for qty in moved + used + returned), Decimal(0))
++
++
++def settle_request_materials(wo, request):
++    # Caller holds the work order lock, which serializes reserve/transfer/consume/return.
++    reservations = work_reservations(wo.name)
++    for row in reservations:
++        if custody_source(row) and unused_at_custody(row, reservations) > 0:
++            frappe.throw(
++                "MATERIAL_RETURN_REQUIRED: Còn vật tư chưa dùng đã chuyển sang kho tác nghiệp. "
++                "Nhân viên kho cần ghi nhận Trả vật tư chưa dùng về kho trước khi đóng yêu cầu."
++            )
++    released = []
++    for row in reservations:
++        if row.status in OPEN_HOLD and row.remaining_qty > 0:
++            # This only reduces a reservation. It does not move stock or write to Bin/SLE.
++            doc = frappe.get_doc("SHD Reservation", row.name, for_update=True)
++            release_hold(doc, "Giải phóng vật tư dư khi đóng yêu cầu: " + request, request)
++            released.append(doc.name)
++    return released
++
++
+ @command("AIS Warehouse Keeper", "AIS Field Technician")
+ def consume(reservation, visit, quantity):
+     initial = read("SHD Reservation", reservation)
+@@ -221,12 +278,7 @@
+     if isinstance(expected_revision, bool) or str(expected_revision) != str(doc.revision):
+         frappe.throw("STALE_VERSION: reservation changed")
+     qty = number(quantity)
+-    custody = frappe.get_all("SHD Reservation", filters={"work_order": wo.name},
+-                             fields=["quantity", "source_reservation", "details"])
+-    moved = [r.quantity for r in custody if (r.source_reservation or (data(r.details) or {}).get("source_reservation")) == doc.name]
+-    used = frappe.get_all("SHD Material Use", filters={"reservation": doc.name}, pluck="quantity")
+-    returned = frappe.get_all("SHD Material Return", filters={"reservation": doc.name}, pluck="quantity")
+-    unconsumed = Decimal(str(doc.quantity)) - sum((Decimal(str(q)) for q in moved + used + returned), Decimal(0))
++    unconsumed = unused_at_custody(doc, work_reservations(wo.name))
+     if qty > unconsumed:
+         frappe.throw("Return exceeds traced unused material at this custody location")
+     remaining = Decimal(str(doc.remaining_qty)) if doc.status in ("Held", "Partially consumed") else Decimal(0)
+@@ -475,7 +527,8 @@
+ @command("AIS Warehouse Keeper")
+ def receive_purchase(demand, accepted_quantity, rejected_quantity="0", rejected_warehouse=None, purchase_order=None):
+     doc = locked("SHD Demand", demand)
+-    usable_warehouse(read("SHD Work Order", doc.work_order), doc.warehouse)
++    wo = locked("SHD Work Order", doc.work_order, "read")
++    usable_warehouse(wo, doc.warehouse)
+     if not doc.purchase_order:
+         frappe.throw("Approved purchase order required")
+     po = frappe.get_doc("Purchase Order", purchase_order or doc.purchase_order, for_update=True)
+@@ -489,13 +542,13 @@
+     if rejected:
+         if not rejected_warehouse or rejected_warehouse == doc.warehouse:
+             frappe.throw("Rejected stock must go to a separate quarantine warehouse")
+-        warehouse_scope(read("SHD Work Order", doc.work_order), rejected_warehouse)
++        warehouse_scope(wo, rejected_warehouse)
+         wh = frappe.get_doc("Warehouse", rejected_warehouse)
+         if wh.company != doc.company or wh.is_group or wh.disabled or not wh.get("is_rejected_warehouse"):
+             frappe.throw("Rejected stock requires an active, marked quarantine warehouse in the same company")
+     receipt = _post_checked_purchase_receipt(po, doc, accepted, rejected, rejected_warehouse)
+     from smart_helpdesk.procurement import allocation, allocated_quantity
+-    if accepted and (data(doc.details) or {}).get("allocation_initialized"):
++    if accepted and wo.status not in COMPLETED_WORK and (data(doc.details) or {}).get("allocation_initialized"):
+         from datetime import timedelta
+         remaining = max(Decimal(0), Decimal(str(doc.quantity)) - (allocated_quantity(doc) or Decimal(0)))
+         assign_qty = min(accepted, remaining)
+@@ -508,7 +561,8 @@
+     target = Decimal(str((data(doc.details) or {}).get("net_quantity", doc.quantity)))
+     covered = allocated_quantity(doc)
+     fulfilled = covered >= Decimal(str(doc.quantity)) if covered is not None else Decimal(str(accepted_total)) >= target
+-    change(doc, "SupplyReceived", {"status": "Fulfilled" if fulfilled else "Partially fulfilled",
++    status = doc.status if wo.status in COMPLETED_WORK else "Fulfilled" if fulfilled else "Partially fulfilled"
++    change(doc, "SupplyReceived", {"status": status,
+         "details": {**(data(doc.details) or {}), "accepted_total": str(accepted_total), "last_receipt": receipt.name,
+                     "last_rejected_quantity": str(rejected)}})
+     return {**result(doc), "purchase_receipt": receipt.name, "accepted_quantity": str(accepted), "rejected_quantity": str(rejected)}
+--- a/apps/smart_helpdesk/smart_helpdesk/materials.py
++++ b/apps/smart_helpdesk/smart_helpdesk/materials.py
+@@ -14,8 +14,10 @@
+ 
+ 
+ def declare_plan(wo, entries):
+-    if frappe.db.exists("SHD Reservation", {"work_order": wo.name}) and data(wo.material_requirements) != entries:
+-        frappe.throw("Material planning with custody history requires an explicit scope change")
++    if data(wo.material_requirements) != entries and frappe.db.get_value(
++        "SHD Reservation", {"work_order": wo.name}, for_update=True,
++    ):
++        frappe.throw("MATERIAL_PLAN_CUSTODY: Vật tư của gói đã có lịch sử giữ kho, cấp kho hoặc sử dụng. Muốn đổi kế hoạch, cần điều chỉnh phạm vi công việc có phê duyệt.")
+     active = set()
+     for row in entries:
+         key = plan_key(wo, row["item"], row["warehouse"])
+--- a/apps/smart_helpdesk/smart_helpdesk/operations.py
++++ b/apps/smart_helpdesk/smart_helpdesk/operations.py
+@@ -391,11 +391,26 @@
+         frappe.throw("All required work must be restored and accepted")
+     if frappe.db.exists("SHD Wait Interval", {"request": request, "status": "Waiting"}):
+         frappe.throw("Resolve open waiting intervals first")
++    from smart_helpdesk.inventory import settle_request_materials
++
++    source_key = {"incident": doc.incident} if doc.incident else {"request": doc.name}
++    source = frappe.db.get_value("SHD Work Source", source_key, for_update=True)
++    released = []
++    if source:
++        orders = frappe.db.sql(
++            """SELECT name FROM `tabSHD Work Order` WHERE source=%s
++               AND status IN ('Customer accepted', 'Closed') ORDER BY name FOR UPDATE""",
++            source, pluck=True,
++        )
++        for order_id in orders:
++            order = locked("SHD Work Order", order_id)
++            same_scope(doc, order)
++            released.extend(settle_request_materials(order, doc.name))
+     change(doc, "ServiceRequestClosed", {
+         "status": "Closed",
+         "closed_at": now_datetime(),
+         "details": {**(data(doc.details) or {}), "closure_reason": reason.strip(),
+-                    "closed_by": frappe.session.user},
++                    "closed_by": frappe.session.user, "released_reservation_count": len(released)},
+     })
+     return result(doc)
+ 
+--- a/apps/smart_helpdesk/smart_helpdesk/staff_workspace.py
++++ b/apps/smart_helpdesk/smart_helpdesk/staff_workspace.py
+@@ -298,6 +298,12 @@
+         pm_source = frappe.db.get_value("SHD Work Source", {"pm_occurrence": doc.name}, "name")
+         work = frappe.get_list("SHD Work Order", filters={"source": pm_source, "package_key": "PM_MAIN"}, fields=["status"], limit_page_length=1) if pm_source else []
+         bindings["pm_work_status"] = work[0].status if work else ""
++    if doctype == "SHD Reservation" and doc.status == "Released":
++        from smart_helpdesk.inventory import custody_source, unused_at_custody, work_reservations
++        if custody_source(doc) and unused_at_custody(
++            doc, work_reservations(doc.work_order, for_update=False), for_update=False,
++        ) > 0:
++            bindings["returnable_custody"] = "1"
+     related = _related(doc)
+     result = {"record": _row(doc), "fields": fields, "can_operate": doctype != "Customer" and permits(doc, "operate"),
+               "related": related, "bindings": bindings}
+--- a/docs/decisions/c01-c06.md
++++ b/docs/decisions/c01-c06.md
+@@ -295,6 +295,24 @@
+ Material Issue, không tạo doanh thu từ việc trả. Hàng đã tiêu hao trả lại thuộc
+ workflow correction/return khác; serial/core recovery vẫn là X04 ngoài đợt này.
+ 
++### Đóng yêu cầu dịch vụ trên SaaS WSL — 11/12/2026
++
++Khi đóng yêu cầu, tự giải phóng lượng đang giữ ở kho cấp của các gói đã nghiệm
++thu thuộc cùng nguồn công việc. Ghi sự kiện reservation và đóng yêu cầu trong
++cùng giao dịch; không phát sinh Stock Entry hay sửa số tồn. Gói chưa nghiệm thu
++có thể còn việc nên giữ nguyên đặt chỗ. Hàng đến sau khi gói đã hoàn tất vẫn
++được nhập kho theo PO và không cấp thêm cho gói đã hoàn tất.
++
++Nếu vật tư đã chuyển sang kho tác nghiệp, tính phần chưa dùng từ chuỗi chuyển,
++xuất dùng và phiếu trả, kể cả phiếu giữ đã được giải phóng thủ công. Chặn đóng
++cho đến khi kho ghi phiếu trả phần dư. Không tự sinh phiếu chuyển vì hệ thống
++không xác nhận được hàng thực đã về kho. So với việc buộc kho giải phóng mọi
++phiếu bằng tay, cách này bỏ thao tác thừa mà vẫn giữ chứng từ chuyển kho vật lý.
++
++Lệnh khai báo kế hoạch báo rõ lý do khi đã có lịch sử giữ vật tư. Giữ nguyên
++ràng buộc điều chỉnh phạm vi đã duyệt theo C-D07 và ánh xạ lỗi nghiệp vụ có kiểm
++soát ở Ops; không hiển thị traceback của máy chủ.
++
+ ## C-D09 — Kiểm kê ảnh hưởng hold đang mở
+ 
+ **Status:** Selected · **Chosen:** A · **Date:** 2026-11-30.
+--- a/docs/delivery/README.md
++++ b/docs/delivery/README.md
+@@ -93,6 +93,13 @@
+ artifact gốc, không sửa hồi tố. Tại mốc review30/11, app khớp toàn bộ file manifest native011;
+ điều này không chứng minh byte nguồn trong thời gian Muse chạy.
+ 
++## SaaS WSL — vật tư khi đóng yêu cầu
++
++Đã sửa ánh xạ lý do từ chối khai báo kế hoạch và xử lý phần dư khi đóng ca.
++Phạm vi quyết định và nghiệm thu nằm trong [C-D08](../decisions/c01-c06.md#c-d08--trả-vật-tư-chưa-dùng-về-kho-tổng)
++và các ca T16a–T16c của [ma trận C01–C06](c01-c06/acceptance.md).
++Lượt kiểm trên tenant demo baotrianhbao có [bằng chứng Chrome và đối chiếu native](../evidence/runs/2026-12-11-baotrianhbao-material-close-001/result.json).
++
+ ## Bước tiếp theo đã chọn
+ 
+ Ca thực hành có hướng dẫn ngày01/12 đã hoàn tất: Request `lrm5vku72r` Closed,
+--- a/docs/delivery/c01-c06/acceptance.md
++++ b/docs/delivery/c01-c06/acceptance.md
+@@ -51,6 +51,10 @@
+ | T15 | Kho khác company, không đủ lượng, expired/batch/serial hoặc visit sai WO | Bị chặn theo hỗ trợ baseline; không bỏ guard để chạy demo | HTTP validation + native/SHD không phát sinh tác động. |
+ | T16 | Hàng chưa dùng còn ở xe nhưng hold đã quá hạn/WO đã nghiệm thu | Luồng trả có quyền hoạt động theo whitelist đã chốt; không gia hạn giả/không mở lại nghiệp vụ tiêu hao terminal | Return receipt, custody, ledger; terminal consume vẫn bị chặn theo policy. |
+ 
++| T16a | Ops khai báo kế hoạch khi đã có hold, so với gói mới chưa có hold | Ca bị chặn hiện rõ lịch sử vật tư; gói mới vẫn lưu kế hoạch | Browser, dòng kế hoạch và trạng thái hold. |
++| T16b | Chủ tenant đóng ca đã nghiệm thu có một hold ở kho cấp và hàng thừa ở kho tác nghiệp | Chặn và không đổi trạng thái trước phiếu trả. Sau phiếu trả, đóng ca và nhả hold kho cấp trong cùng giao dịch. Chỉ phiếu trả thay đổi tồn | Browser Ops, Desk, reservation, Bin và Stock Entry. |
++| T16c | Hàng còn trên xe nhưng phiếu giữ đã Released | Ops vẫn cho kho trả vật tư có truy vết; lệnh đóng vẫn kiểm tồn custody thực | Browser theo vai trò kho, phiếu trả và chứng từ native. |
++
+ ## Demand, mua hàng và ETA
+ 
+ | ID | Ca | Kết quả phải đạt | Bằng chứng chính |
+--- a/docs/delivery/c01-c06/plan.md
++++ b/docs/delivery/c01-c06/plan.md
+@@ -142,6 +142,10 @@
+ đủ vật tư cho một phần visit cần workflow partial-plan được định nghĩa, không
+ tự bỏ guard để chạy nhiều visit. Không thay tổng lượng/giá đã duyệt ở C04.
+ 
++Khi đóng yêu cầu đã nghiệm thu, phát hành sự kiện giải phóng phần hold còn dư
++tại kho cấp cho các gói đã nghiệm thu. Nếu còn hàng ở kho tác nghiệp, kho ghi
++phiếu trả trước khi đóng. Mục bổ sung của C-D08 mô tả lý do và xử lý hàng đến muộn.
++
+ ### 5.2 Write sẽ triển khai
+ 
+ | Command | Input tối thiểu | Quy tắc ghi / output |
+--- a/docs/implementation/contracts/IC-02/README.md
++++ b/docs/implementation/contracts/IC-02/README.md
+@@ -50,6 +50,12 @@
+ payload. Consumers can simulate a rejected fetch for timeout and replace a stored
+ observation for stale UI testing. Native Frappe error envelopes remain unchanged.
+ 
++Khi đóng yêu cầu dịch vụ đã nghiệm thu, hold tại kho cấp được giải phóng trong
++giao dịch đóng. Hold có hàng đã chuyển kho tác nghiệp phải được đối soát qua
++lượng chuyển, dùng và trả. Lỗi `MATERIAL_RETURN_REQUIRED` yêu cầu ghi phiếu trả
++trước khi đóng. `MATERIAL_PLAN_CUSTODY` phân biệt việc sửa kế hoạch sau khi có
++lịch sử giữ vật tư. Đây là lỗi của các lệnh ghi; DTO đọc IC-02 v1/v2 giữ nguyên.
++
+ ## Verification
+ 
+ Offline provider and JSON Schema checks (Python with tzdata on Windows;
+--- a/packages/erp-workspace/src/CommandForm.tsx
++++ b/packages/erp-workspace/src/CommandForm.tsx
+@@ -38,6 +38,7 @@
+   return <Modal title={label(command)} busy={mutation.busy} onClose={onClose}>
+     {record&&<div className="erp-context"><p>{record.record.title}</p><span>{record.record.source.doctype} · {record.record.source.name}</span><Status value={record.record.status}/></div>}
+     <p className="text-xs text-slate-400 mb-5">Giờ doanh nghiệp: {boot.timezone}. Thời điểm thực tế được lấy từ máy chủ tại lượt gửi; retry giữ nguyên thời điểm và nội dung.</p>
++    {command==='close_request'&&<p className="erp-callout">Khi đóng yêu cầu, hệ thống giải phóng vật tư còn giữ tại kho cấp cho gói đã nghiệm thu. Nếu đã chuyển vật tư sang kho tác nghiệp, nhân viên kho cần ghi nhận phần chưa dùng trả về kho trước.</p>}
+     <form className="space-y-4" onSubmit={e=>{e.preventDefault();if(!confirm){const tableRequired=command==='restore'?['measurements']:command==='propose_estimate'?['lines']:command==='complete_pm'?['observations']:[];const missing=config.arguments.filter(a=>(a.required||tableRequired.includes(a.name))&&!timeFields.includes(a.name)&&((tableRequired.includes(a.name)&&Array.isArray(values[a.name])&&!(values[a.name] as unknown[]).length)||values[a.name]===null||values[a.name]===undefined||typeof values[a.name]==='string'&&!String(values[a.name]).trim()));if(missing.length){setValidation('Điền đủ: '+missing.map(a=>label(a.name)).join(', '));return}setValidation('');setConfirm(true);return}void submit()}}>
+       {config.arguments.filter(a=>!timeFields.includes(a.name)&&!fixed.has(a.name)).map(arg=>{
+         const key=arg.name,value=values[key],disabled=mutation.busy||mutation.locked||confirm
+--- a/packages/erp-workspace/src/action-model.ts
++++ b/packages/erp-workspace/src/action-model.ts
+@@ -26,7 +26,8 @@
+     if(x==='restore')return status==='In progress'
+     if(x==='accept_work')return status==='Technically complete'
+     if(x==='reserve'||x==='create_demand')return !['Technically complete','Customer accepted'].includes(status)
+-    if(x==='consume'||x==='release_reservation'||x==='transfer_reserved'||x==='return_unused_material')return ['Held','Partially consumed'].includes(status)
++    if(x==='return_unused_material')return ['Held','Partially consumed'].includes(status)||detail.bindings.returnable_custody==='1'
++    if(x==='consume'||x==='release_reservation'||x==='transfer_reserved')return ['Held','Partially consumed'].includes(status)
+     if(x==='generate_pm')return status==='Active'
+     if(x==='postpone_pm')return status==='Scheduled'
+     if(x==='complete_pm')return status==='Scheduled'&&['In progress','Technically complete','Customer accepted'].includes(detail.bindings.pm_work_status||'')
+--- a/packages/erp-workspace/src/components.tsx
++++ b/packages/erp-workspace/src/components.tsx
+@@ -18,6 +18,18 @@
+   let message='Chưa xác nhận được kết quả. Kiểm tra kết nối; lượt gửi lại giữ nguyên khóa và nội dung.'
+   if(error instanceof TenantError){
+     const known:Record<string,string>={STALE_APPROVAL:'Quyết định mua đã thay đổi. Tải lại nguồn mua và binding trước khi duyệt.',MAKER_CHECKER:'Người lập không được tự duyệt đơn mua này. Cần người duyệt có thẩm quyền khác.',SOURCE_RECONCILED:'Nguồn đã được đối soát. Mở khoản phí hiện có để kiểm tra.',STALE_VERSION:'Hồ sơ đã thay đổi. Tải lại phiên bản hiện tại và kiểm tra trước khi xác nhận lại.',BOOKING_CONFLICT:'Kỹ thuật viên đã có lịch trùng. Kiểm tra lại lịch khả dụng.',MATERIAL_NOT_READY:'Vật tư chưa giữ đủ tới cuối lịch dự kiến. Giải quyết thiếu hụt trước khi phân công.',INSUFFICIENT_STOCK:'Tồn khả dụng không đủ; một công việc khác có thể vừa giữ vật tư.',ESTIMATE_STALE:'Dự toán đã thay đổi hoặc hết hiệu lực. Cần quyết định cho phiên bản hiện tại.',AUTHORITY_REQUIRED:'Thẩm quyền hiện tại không cho phép quyết định này.',PROJECTION_LIMIT:'Hồ sơ vượt giới hạn hiển thị. Thu hẹp bộ lọc hoặc mở chứng từ native để xem đầy đủ.',IDEMPOTENCY_CONFLICT:'Khóa đã gắn với nội dung khác. Tra kết quả lượt trước trước khi gửi lệnh mới.',CONCURRENCY_CONFLICT:'Giao dịch đã rollback do tranh chấp. Gửi lại đúng khóa và nội dung để kiểm tra.',AUTH_FAILED:'Email hoặc mật khẩu chưa đúng.'}
++    Object.assign(known,{
++      MATERIAL_PLAN_CUSTODY:'Gói đã có lịch sử giữ, chuyển hoặc dùng vật tư. Muốn đổi kế hoạch, hãy yêu cầu điều chỉnh phạm vi công việc có phê duyệt.',
++      MATERIAL_PLAN_NOT_PLANNED:'Chỉ khai báo vật tư khi gói còn ở trạng thái Lập kế hoạch, trước khi phân công.',
++      MATERIAL_PLAN_ROWS:'Mỗi dòng cần có vật tư, kho và số lượng. Mỗi cặp vật tư và kho chỉ được nhập một lần.',
++      MATERIAL_EQUIPMENT_REQUIRED:'Gói chưa có thiết bị. Hãy bổ sung thiết bị cho hồ sơ nguồn trước khi khai báo vật tư.',
++      MATERIAL_INCOMPATIBLE:'Chưa có phê duyệt tương thích cho vật tư và model thiết bị. Kiểm tra mục Tài sản → Tương thích vật tư.',
++      MATERIAL_WAREHOUSE_INVALID:'Chọn kho đang hoạt động, nhận hàng trực tiếp và thuộc đúng công ty.',
++      QUARANTINED_STOCK:'Vật tư ở kho cách ly không được cấp cho ca dịch vụ. Hãy chọn kho đủ điều kiện.',
++      MATERIAL_RETURN_REQUIRED:'Còn vật tư chưa dùng đã chuyển sang kho tác nghiệp. Nhờ nhân viên kho mở phiếu giữ, chọn “Trả vật tư chưa dùng” và trả hàng về kho cấp trước khi đóng yêu cầu lại.',
++      INVALID_QUANTITY:'Nhập số lượng hợp lệ theo yêu cầu của thao tác.',
++      MATERIAL_WORK_COMPLETE:'Gói đã hoàn thành. Kho không thể giữ thêm vật tư cho gói này.',
++    })
+     Object.assign(known,{AI_DISABLED_FOR_SITE:'AI đang tắt trên doanh nghiệp này.',AI_POLICY_CHANGED:'Policy đã thay đổi. Kiểm tra lại nguồn và tạo lượt hỗ trợ mới.',AI_BUDGET_EXCEEDED:'Đã tới budget AI kỹ thuật trong ngày UTC. Quản trị viên có thể kiểm tra usage.',AI_CONCURRENCY_LIMIT:'Đang có đủ lượt AI chạy đồng thời. Hãy đợi lượt hiện tại hoàn tất.',AI_RATE_LIMIT:'Đã tới giới hạn request trong phút. Hãy thử lại sau.',AI_CIRCUIT_OPEN:'Provider đang tạm ngừng sau nhiều lỗi. Hãy đợi trước khi thử lại.',AI_INPUT_LIMIT:'Nội dung vượt giới hạn AI kỹ thuật.',MODEL_NOT_CONFIGURED:'Provider AI chưa được cấu hình hợp lệ.',MODEL_RATE_LIMIT:'Provider đang giới hạn request.',MODEL_UNAVAILABLE:'Provider chưa phản hồi được. Usage chưa rõ vẫn được giữ chỗ.'})
+     message=known[error.code]||(error.status===401?'Phiên đã hết hạn. Đăng nhập lại để tiếp tục.':error.status===403?'Quyền, phạm vi kho hoặc phân công không cho phép thao tác này.':error.status===404?'Không tìm thấy hồ sơ trong phạm vi của bạn.':[400,409,417].includes(error.status)?'Trạng thái hoặc nội dung chưa thỏa điều kiện nghiệp vụ. Kiểm tra hồ sơ và tải lại phiên bản hiện tại.':message)
+   }else if(error instanceof Error&&error.message==='INVALID_CONTRACT')message='Dữ liệu trả về chưa đúng định dạng an toàn. Tải lại hoặc liên hệ quản trị viên nếu lỗi tiếp diễn.'
+--- a/packages/frappe-client/src/tenant.ts
++++ b/packages/frappe-client/src/tenant.ts
+@@ -26,7 +26,20 @@
+         // Frappe exception, SQL, payload or traceback with local variables.
+         const messages=typeof body._server_messages==='string'?body._server_messages:''
+         const known:[string,string][]=[['Estimate is stale, changed or expired','ESTIMATE_STALE'],['No effective customer authority','AUTHORITY_REQUIRED'],['IDEMPOTENCY_CONFLICT','IDEMPOTENCY_CONFLICT'],['CONCURRENCY_CONFLICT','CONCURRENCY_CONFLICT'],['Business event cannot be in the future','FUTURE_EVENT']]
+-        known.push(['Workspace exceeds projection limit','PROJECTION_LIMIT'])
++        known.push(
++          ['Workspace exceeds projection limit','PROJECTION_LIMIT'],
++          ['MATERIAL_PLAN_CUSTODY','MATERIAL_PLAN_CUSTODY'],
++          ['Declare material needs before scheduling work','MATERIAL_PLAN_NOT_PLANNED'],
++          ['Unique item, warehouse, quantity rows required','MATERIAL_PLAN_ROWS'],
++          ['Equipment must be resolved before preparing material','MATERIAL_EQUIPMENT_REQUIRED'],
++          ['No approved item/model compatibility','MATERIAL_INCOMPATIBLE'],
++          ['Warehouse must be active, a leaf and in the same company','MATERIAL_WAREHOUSE_INVALID'],
++          ['QUARANTINED_STOCK','QUARANTINED_STOCK'],
++          ['Invalid decimal quantity','INVALID_QUANTITY'],
++          ['Quantity must be finite and','INVALID_QUANTITY'],
++          ['MATERIAL_RETURN_REQUIRED','MATERIAL_RETURN_REQUIRED'],
++          ['MATERIAL_WORK_COMPLETE','MATERIAL_WORK_COMPLETE'],
++        )
+         for(const safe of ['STALE_VERSION','BOOKING_CONFLICT','MATERIAL_NOT_READY','INSUFFICIENT_STOCK','STALE_APPROVAL'])known.push([safe,safe])
+         known.push(['Technician is already booked','BOOKING_CONFLICT'],['Required material is not reserved','MATERIAL_NOT_READY'],['Purchase maker cannot approve their own purchase','MAKER_CHECKER'],['Source has already been reconciled','SOURCE_RECONCILED'])
+         const aiCodes=['AI_DISABLED_FOR_SITE','AI_POLICY_CHANGED','AI_BUDGET_EXCEEDED','AI_CONCURRENCY_LIMIT','AI_RATE_LIMIT','AI_CIRCUIT_OPEN','AI_INPUT_LIMIT','MODEL_NOT_CONFIGURED','MODEL_RATE_LIMIT','MODEL_UNAVAILABLE']

@@ -1,0 +1,90 @@
+{
+  "run_id": "2026-12-11-console-demo-direct-001",
+  "started_at": "2026-12-11T16:46:33+07:00",
+  "finished_at": "2026-12-11T16:46:33+07:00",
+  "task_ids": [
+    "P2",
+    "P5"
+  ],
+  "layer": "browser",
+  "code_ref": {
+    "sha": "bdff6af56f3528e852bb32e8197f51abc4d5fcdb",
+    "branch": "saas",
+    "dirty": true,
+    "patch": "change.patch",
+    "sha256": "e75f84576fd93b1c8a931eb0148ef8bae240fe798c4f2734d75f26c21ca0791e",
+    "baseline": "SaaS WSL có thay đổi Console xác minh email trước đó."
+  },
+  "environment": {
+    "kind": "WSL synthetic",
+    "control_site": "platform.p2-wsl-demo.localhost",
+    "port": 8444,
+    "fixture": {
+      "email": "demo-direct-ee803e@example.invalid",
+      "slug": "demo-direct-ee803e",
+      "tenant": "17cd9e4e-649a-43c6-afbf-d409e1ed40ca",
+      "otp_calls": 0,
+      "review": "Requested"
+    }
+  },
+  "commands": [
+    {
+      "command": "npm run build --workspace=@shd/saas-console",
+      "exit_code": 0,
+      "log_ref": "index-CpN90qzZ.js"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "log_ref": "33 frontend tests passed"
+    },
+    {
+      "command": "Chrome DevTools Protocol: đăng ký, login, gửi yêu cầu",
+      "exit_code": 0,
+      "log_ref": "steps.json"
+    },
+    {
+      "command": "Frappe + HTTPS: kiểm role, trạng thái và ranh giới demo",
+      "exit_code": 0,
+      "log_ref": "results"
+    },
+    {
+      "command": "python3 scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "log_ref": "SaaS WSL docs checker"
+    }
+  ],
+  "results": [
+    {
+      "id": "DEMO-DIRECT",
+      "status": "PASS",
+      "expected": "Tạo User demo, không OTP, gửi yêu cầu chờ duyệt",
+      "actual": "HTTP 201, Website User chỉ có role Owner. Chrome gửi yêu cầu và native Requested, chưa có provisioning job.",
+      "steps": [
+        "01-signup-form",
+        "02-account-created",
+        "03-tenant-request-form",
+        "04-awaiting-admin"
+      ]
+    },
+    {
+      "id": "DEMO-BOUNDARY",
+      "status": "PASS",
+      "expected": "Từ chối email ngoài demo và trùng, giữ bước duyệt",
+      "actual": {
+        "duplicate_email": 409,
+        "non_demo_email": 400,
+        "old_code_endpoint": 409,
+        "role": "SHD Tenant Owner",
+        "tenant_review": "Requested",
+        "provision_jobs": 0
+      }
+    }
+  ],
+  "steps_ref": "steps.json",
+  "overall_status": "PASS",
+  "limitations": [
+    "Lượt này dừng ở Chờ xét duyệt. Provisioning sau duyệt đã chạy ở lượt console-self-signup-001.",
+    "Không gửi SMTP. Chế độ đăng ký thẳng chỉ bật trên demo WSL; source develop giữ nguyên."
+  ]
+}

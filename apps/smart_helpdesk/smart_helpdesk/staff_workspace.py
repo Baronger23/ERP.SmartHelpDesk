@@ -298,6 +298,12 @@ def record(doctype, name):
         pm_source = frappe.db.get_value("SHD Work Source", {"pm_occurrence": doc.name}, "name")
         work = frappe.get_list("SHD Work Order", filters={"source": pm_source, "package_key": "PM_MAIN"}, fields=["status"], limit_page_length=1) if pm_source else []
         bindings["pm_work_status"] = work[0].status if work else ""
+    if doctype == "SHD Reservation" and doc.status == "Released":
+        from smart_helpdesk.inventory import custody_source, unused_at_custody, work_reservations
+        if custody_source(doc) and unused_at_custody(
+            doc, work_reservations(doc.work_order, for_update=False), for_update=False,
+        ) > 0:
+            bindings["returnable_custody"] = "1"
     related = _related(doc)
     result = {"record": _row(doc), "fields": fields, "can_operate": doctype != "Customer" and permits(doc, "operate"),
               "related": related, "bindings": bindings}

@@ -1,0 +1,104 @@
+{
+  "run_id": "2026-12-11-baotrianhbao-two-machines-001",
+  "task_ids": [
+    "P3",
+    "P4",
+    "M01",
+    "M02",
+    "M03",
+    "M10"
+  ],
+  "code_ref": {
+    "sha": "bdff6af56f3528e852bb32e8197f51abc4d5fcdb",
+    "branch": "saas",
+    "dirty": true,
+    "note": "Export SaaS WSL có các bản vá Portal/material và Console đã chạy. Lượt này chỉ kiểm nghiệp vụ.",
+    "existing_patch_refs": [
+      "../2026-12-11-baotrianhbao-material-close-001/change.patch",
+      "../2026-12-11-console-demo-direct-001/change.patch"
+    ]
+  },
+  "layer": "browser",
+  "environment": {
+    "kind": "WSL Ubuntu isolated synthetic",
+    "site": "baotrianhbao.p2-wsl-demo.localhost",
+    "port": 8445,
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "customer": "UAT-2M-ae528b Xuong ABC",
+    "data_untouched": "develop Windows"
+  },
+  "started_at": "2026-12-11T17:13:53.978+07:00",
+  "finished_at": "2026-12-11T17:19:31+07:00",
+  "commands": [
+    {
+      "command": "Chrome DevTools Protocol: Desk tạo danh mục, Ops duyệt và phân loại, Portal gửi hai yêu cầu",
+      "exit_code": 0,
+      "log_ref": "steps.json"
+    },
+    {
+      "command": "Frappe ORM: quyền Website User, Entitlement/SLA và khôi phục role Sales User",
+      "exit_code": 0,
+      "log_ref": "native.json"
+    },
+    {
+      "command": "python3 scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "log_ref": "WSL documentation check"
+    }
+  ],
+  "results": [
+    {
+      "id": "UAT-2M-PORTAL",
+      "status": "PASS",
+      "expected": "Website User có role khách, cấp đúng phạm vi trước khi gửi yêu cầu",
+      "actual": "User vào Portal. Trước cấp grant, Portal báo chưa có địa điểm. Native xác nhận chỉ một grant trên cùng User và Xưởng A."
+    },
+    {
+      "id": "UAT-2M-AGREEMENT-A",
+      "status": "PASS",
+      "expected": "Hợp đồng máy bơm Active, yêu cầu dùng SLA máy bơm",
+      "actual": {
+        "machine": "2nhl6h7ers",
+        "model": "UAT-PUMP-80",
+        "agreement": "2ohefgh1fu",
+        "request": "2qhfnnob41",
+        "entitlement": "2qtu1jm8kd",
+        "response_sla_minutes": 30,
+        "work_order": "2rd17qjo09",
+        "request_status": "Active",
+        "work_status": "Planned"
+      }
+    },
+    {
+      "id": "UAT-2M-AGREEMENT-B",
+      "status": "PASS",
+      "expected": "Cùng Customer, địa điểm và Portal User thêm model khác, với hợp đồng và SLA riêng",
+      "actual": {
+        "machine": "2rv36kcdum",
+        "model": "UAT-COMP-25",
+        "agreement": "2sfbf68fna",
+        "request": "2u9ek6ho4r",
+        "entitlement": "2v2jbuv846",
+        "response_sla_minutes": 60,
+        "work_order": "2vfe0likq2",
+        "request_status": "Active",
+        "work_status": "Planned"
+      }
+    },
+    {
+      "id": "UAT-2M-WRONG-AGREEMENT",
+      "status": "PASS",
+      "expected": "Lấy hợp đồng A cho yêu cầu máy B phải bị từ chối trước khi lưu",
+      "actual": "Server trả Agreement does not cover request, request vẫn Received, chưa có Entitlement. Giao diện chỉ báo lỗi nghiệp vụ chung."
+    }
+  ],
+  "steps_ref": "steps.json",
+  "overall_status": "PASS",
+  "limitations": [
+    "Tài khoản quản trị tenant không có quyền native tạo Customer. Cấp Sales User tạm cho tài khoản buyer mẫu để thao tác giao diện, thu hồi ngay sau lưu Customer và đọc lại quyền.",
+    "Các lượt thao tác mở trường mật khẩu đã chỉnh locator cho đúng form đã thu gọn, rồi mới lưu và đăng nhập. Không chụp giá trị bí mật.",
+    "Luồng chạy tới hai gói Planned, chưa đi qua thực hiện sửa, hóa đơn hoặc thu tiền cho hai ca mới.",
+    "Thử hợp đồng sai có chứng cứ server và trạng thái trước/sau. Nội dung cảnh báo phản hồi ở Ops vẫn chung."
+  ]
+}

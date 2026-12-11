@@ -3,6 +3,14 @@ import frappe
 from smart_helpdesk.schema import ROLES, field
 
 
+def sync_customer_portal_desk_access():
+    # DocType import can create this role with Frappe's default Desk Access.
+    role = frappe.get_doc("Role", "AIS Customer Portal")
+    if role.desk_access:
+        role.desk_access = 0
+        role.save(ignore_permissions=True)
+
+
 def sync():
     """Additive, repeatable migration; never imports demo data or broadens native roles.
 
@@ -20,6 +28,7 @@ def sync():
             if not frappe.db.exists("Role", role):
                 frappe.get_doc({"doctype": "Role", "role_name": role,
                                 "desk_access": int(role != "AIS Customer Portal")}).insert(ignore_permissions=True)
+        sync_customer_portal_desk_access()
         if not frappe.db.exists("Module Def", "Smart Helpdesk"):
             frappe.get_doc({"doctype": "Module Def", "module_name": "Smart Helpdesk", "app_name": "smart_helpdesk"}).insert(ignore_permissions=True)
         for name, fields in [

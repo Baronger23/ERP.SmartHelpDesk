@@ -5,6 +5,8 @@ export interface Bootstrap {
   full_name: string | null
   signup_available: boolean
   applicant_pending: boolean
+  can_sign_up?: boolean
+  demo_signup_without_verification?: boolean
   csrf_token: string
   product: 'Smart HelpDesk'
   profile: 'vn-vnd-1'

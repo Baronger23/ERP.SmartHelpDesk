@@ -26,7 +26,8 @@ export function actionsFor(detail:RecordDetail,allowed:string[],roles:string[]=[
     if(x==='restore')return status==='In progress'
     if(x==='accept_work')return status==='Technically complete'
     if(x==='reserve'||x==='create_demand')return !['Technically complete','Customer accepted'].includes(status)
-    if(x==='consume'||x==='release_reservation'||x==='transfer_reserved'||x==='return_unused_material')return ['Held','Partially consumed'].includes(status)
+    if(x==='return_unused_material')return ['Held','Partially consumed'].includes(status)||detail.bindings.returnable_custody==='1'
+    if(x==='consume'||x==='release_reservation'||x==='transfer_reserved')return ['Held','Partially consumed'].includes(status)
     if(x==='generate_pm')return status==='Active'
     if(x==='postpone_pm')return status==='Scheduled'
     if(x==='complete_pm')return status==='Scheduled'&&['In progress','Technically complete','Customer accepted'].includes(detail.bindings.pm_work_status||'')

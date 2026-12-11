@@ -7,7 +7,8 @@ import { useTheme } from '@shd/ui/theme'
 import { SidebarContext, useSidebar, useSidebarState } from '@shd/ui/sidebar'
 import { ApiError, rpc, setCsrf, signIn, signOut } from '@shd/frappe-client'
 import type { Action, AuditList, Bootstrap, MutationResult, Operation, Tenant, TenantList } from '@shd/platform-contracts'
-import {Applicant, CompleteRegistration} from './Applicant'
+import { Applicant, CompleteRegistration } from './Applicant'
+import { Signup } from './Signup'
 
 const StateChart = lazy(() => import('./StateChart'))
 
@@ -23,6 +24,19 @@ function auditLabel(action:string){
 }
 const actionLabels: Record<Action, string> = {confirm: 'Chấp thuận & khởi tạo', reject: 'Từ chối yêu cầu', activate: 'Xác nhận kích hoạt', suspend: 'Tạm ngưng', resume: 'Tiếp tục cung cấp', retry: 'Thử lại khởi tạo', renew: 'Gia hạn quyền sử dụng', decommission: 'Lưu trữ doanh nghiệp', inspect: 'Kiểm tra dữ liệu hiện có', adopt: 'Tiếp nhận dữ liệu đã kiểm tra'}
 const errorLabels: Record<string, string> = {AUTH_FAILED: 'Email hoặc mật khẩu chưa đúng.', AUTH_REQUIRED: 'Phiên đã hết hạn. Vui lòng đăng nhập lại.', FORBIDDEN: 'Bạn không có quyền thực hiện thao tác này.', NOT_FOUND: 'Không tìm thấy doanh nghiệp trong phạm vi của bạn.', SLUG_UNAVAILABLE: 'Mã doanh nghiệp đã được sử dụng.', VERSION_CONFLICT: 'Trạng thái đã thay đổi. Hãy tải lại trước khi thực hiện.', IDEMPOTENCY_CONFLICT: 'Lượt yêu cầu này có nội dung khác. Hãy kiểm tra trạng thái trước khi tạo lượt mới.', OPERATION_IN_PROGRESS: 'Một thao tác đang được xử lý. Vui lòng chờ kết quả.', INVALID_SLUG: 'Mã cần 3–40 ký tự thường, số hoặc dấu gạch ngang, bắt đầu bằng chữ.', POOL_CAPACITY_REACHED: 'Hệ thống chưa đủ tài nguyên để nhận thêm yêu cầu.', INVALID_COMPANY:'Tên doanh nghiệp cần ít nhất hai ký tự có nội dung.', CONTACT_NAME_REQUIRED:'Vui lòng nhập tên người liên hệ có ít nhất hai ký tự.', INVALID_CONTACT:'Thông tin liên hệ vượt giới hạn hoặc chưa hợp lệ.', INVALID_ADMIN_EMAIL:'Email quản trị phải trùng với tài khoản nền tảng đã đăng nhập.', REASON_REQUIRED:'Vui lòng ghi lý do từ 5 đến 500 ký tự.'}
+Object.assign(errorLabels, {
+  SIGNUP_DISABLED: 'Tính năng tự đăng ký hiện đang tắt.',
+  SIGNUP_ALREADY_SIGNED_IN: 'Bạn đã có phiên đăng nhập. Vui lòng đăng xuất trước khi tạo tài khoản khác.',
+  SIGNUP_INVALID_EMAIL: 'Vui lòng nhập một địa chỉ email hợp lệ.',
+  SIGNUP_INVALID_NAME: 'Vui lòng nhập họ và tên từ 2 đến 100 ký tự.',
+  SIGNUP_DEMO_EMAIL_REQUIRED: 'Hãy dùng email demo thuộc example.invalid, ví dụ khach-demo@example.invalid.',
+  SIGNUP_CODE_DISABLED: 'Bản demo đã chuyển sang đăng ký trực tiếp. Hãy tải lại màn đăng ký.',
+  SIGNUP_EMAIL_IN_USE: 'Email demo này đã có tài khoản. Hãy đăng nhập hoặc chọn email mẫu khác.',
+  SIGNUP_DELIVERY_UNAVAILABLE: 'Chưa gửi được mã xác minh. Vui lòng thử lại sau.',
+  SIGNUP_RATE_LIMITED: 'Bạn đã yêu cầu hoặc thử mã quá nhiều lần. Vui lòng chờ rồi thử lại.',
+  SIGNUP_CODE_INVALID: 'Mã xác minh sai, đã dùng hoặc hết hạn. Kiểm tra mã mới nhất hoặc gửi lại mã.',
+  SIGNUP_PASSWORD_WEAK: 'Mật khẩu cần từ 12 đến 128 ký tự và đủ mạnh. Hãy chọn mật khẩu dài, tránh tên hoặc email của bạn.',
+})
 function message(error: unknown) { return error instanceof ApiError ? errorLabels[error.code] || `Chưa thực hiện được yêu cầu (${error.code}).` : 'Chưa xác nhận được kết quả. Hãy kiểm tra kết nối và thử lại cùng lượt yêu cầu.' }
 function Status({value}: {value: string}) { return <Badge dot variant={value === 'Active' || value === 'Succeeded' ? 'success' : value === 'Failed' || value === 'ManualReview' || value === 'Rejected' ? 'danger' : value === 'Suspended' ? 'warning' : 'neutral'}>{labels[value] || value}</Badge> }
 function Brand() { return <div className="flex items-center gap-3"><div className="w-9 h-9 rounded-xl bg-orbit-primary grid place-items-center text-white glow-primary"><Wrench size={19}/></div><span className="text-slate-100 font-semibold tracking-tight">Smart HelpDesk</span></div> }
@@ -46,7 +60,7 @@ export default function App() {
   const authorized = Boolean(boot.user && (boot.is_admin || boot.can_register))
   const pending = boot.user && boot.applicant_pending
   return <Auth.Provider value={{boot, reload}}><Routes key={(boot.user || 'guest') + ':' + boot.is_admin + ':' + boot.can_register}>
-    <Route path="/sign-up" element={authorized ? <Navigate to="/tenants" replace/> : boot.user ? <Navigate to="/complete-registration" replace/> : <Applicant csrf={boot.csrf_token} available={boot.signup_available}/>}/>
+    <Route path="/sign-up" element={authorized ? <Navigate to="/tenants" replace/> : boot.user ? <Navigate to="/complete-registration" replace/> : boot.can_sign_up ? <Signup formatError={message} demoWithoutVerification={Boolean(boot.demo_signup_without_verification)}/> : <Applicant csrf={boot.csrf_token} available={boot.signup_available}/>}/>
     <Route path="/complete-registration" element={authorized ? <Navigate to="/register" replace/> : boot.user ? <CompleteRegistration csrf={boot.csrf_token} reload={reload}/> : <Navigate to="/sign-in" replace/>}/>
     <Route path="/sign-in" element={authorized ? <Navigate to="/tenants" replace/> : pending ? <Navigate to="/complete-registration" replace/> : boot.user ? <AccessDenied/> : <Login/>}/>
     <Route element={authorized ? <Layout/> : pending ? <Navigate to="/complete-registration" replace/> : boot.user ? <AccessDenied/> : <Navigate to="/sign-in" replace/>}>
@@ -69,6 +83,7 @@ function AccessDenied() {
 
 function Login() {
   const {boot,reload} = useContext(Auth)
+  const signup = useLocation().state as { signupMessage?: string; email?: string } | null
   const [busy, setBusy] = useState(false), [error, setError] = useState('')
   return <div className="min-h-screen bg-orbit-bg flex">
     <aside className="hidden lg:flex w-1/2 flex-col justify-between p-12 border-r border-orbit-border relative"><Brand/>
@@ -79,10 +94,11 @@ function Login() {
     <main className="flex-1 grid place-items-center p-6 relative"><motion.div initial={{opacity: 0, y: 12}} animate={{opacity: 1, y: 0}} className="w-full max-w-sm">
       <div className="lg:hidden mb-10"><Brand/></div><h1 className="text-2xl font-semibold text-slate-100">Đăng nhập</h1><p className="text-slate-400 text-sm mt-2 mb-8">Truy cập tài khoản nền tảng của bạn.</p>
       <form className="space-y-5" onSubmit={async event => {event.preventDefault(); if (busy) return; const form = new FormData(event.currentTarget); setBusy(true); setError(''); try {await signIn(String(form.get('email')), String(form.get('password'))); await reload()} catch(err) {setError(message(err))} finally {setBusy(false)}}}>
-        <Input id="login-email" label="Email" name="email" type="email" autoComplete="username" required/>
+        {signup?.signupMessage&&<p role="status" className="rounded-lg border border-orbit-border px-4 py-3 text-sm text-slate-300">{signup.signupMessage}</p>}
+        <Input id="login-email" label="Email" name="email" type="email" autoComplete="username" defaultValue={signup?.email} required/>
         <Input id="login-password" label="Mật khẩu" name="password" type="password" autoComplete="current-password" required/>
         {error && <ErrorBox text={error}/>}<Button className="w-full" size="lg" loading={busy} type="submit" icon={<ArrowRight size={16}/>} iconPosition="right">Đăng nhập</Button>
-      </form><div className="text-sm mt-7 space-y-3">{boot.signup_available&&<p><Link className="text-orbit-primary-light" to="/sign-up">Chưa có tài khoản? Đăng ký doanh nghiệp</Link></p>}<p><a className="text-slate-400" href="/login#forgot">Quên mật khẩu?</a></p></div>
+      </form><div className="text-sm mt-7 space-y-3">{(boot.signup_available||boot.can_sign_up)&&<p>Chưa có tài khoản? <Link className="text-orbit-primary-light" to="/sign-up">Tạo tài khoản Console</Link></p>}<p><a className="text-slate-400" href="/login#forgot">Quên mật khẩu?</a></p></div>
     </motion.div></main>
   </div>
 }

@@ -50,6 +50,12 @@ There is no read revision precondition or invented HTTP stale/timeout success
 payload. Consumers can simulate a rejected fetch for timeout and replace a stored
 observation for stale UI testing. Native Frappe error envelopes remain unchanged.
 
+Khi đóng yêu cầu dịch vụ đã nghiệm thu, hold tại kho cấp được giải phóng trong
+giao dịch đóng. Hold có hàng đã chuyển kho tác nghiệp phải được đối soát qua
+lượng chuyển, dùng và trả. Lỗi `MATERIAL_RETURN_REQUIRED` yêu cầu ghi phiếu trả
+trước khi đóng. `MATERIAL_PLAN_CUSTODY` phân biệt việc sửa kế hoạch sau khi có
+lịch sử giữ vật tư. Đây là lỗi của các lệnh ghi; DTO đọc IC-02 v1/v2 giữ nguyên.
+
 ## Verification
 
 Offline provider and JSON Schema checks (Python with tzdata on Windows;

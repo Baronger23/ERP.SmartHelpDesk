@@ -96,3 +96,13 @@ không đổi DocPerm/native ERP permissions hoặc tenant site/database boundar
 Audit read-only, không tự sửa legacy grants. [FP01 review](final-hardening/fp01-customer-access-grant.md)
 ghi source, native regression và residual risks; Daybreak scan BLOCKED, chưa có
 fresh HTTP/browser/production signoff.
+
+### Customer Portal role in the WSL SaaS demo
+
+Install and migrate both reconcile `AIS Customer Portal.desk_access` to zero
+even when Frappe created the Role during DocType import. Saving the Role through
+Frappe recalculates affected user types and revokes sessions when a customer
+becomes a Website User. Staff Desk eligibility remains determined by the user's
+other roles. In the WSL demo, a fresh customer session opened its allowed Portal
+record and received HTTP 403 for Desk routes. Both tenant administrators opened
+Desk successfully. [Local regression](../evidence/runs/2026-12-11-saas-portal-desk-role-001/result.json)

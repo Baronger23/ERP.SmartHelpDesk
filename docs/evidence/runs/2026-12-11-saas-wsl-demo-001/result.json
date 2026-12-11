@@ -1,0 +1,151 @@
+{
+  "run_id": "2026-12-11-saas-wsl-demo-001",
+  "started_at": "2026-12-11T14:03:54.380+07:00",
+  "finished_at": "2026-12-11T14:07:55.714+07:00",
+  "task_ids": [
+    "SAAS-WSL-LOCAL-DEMO"
+  ],
+  "layer": "browser",
+  "code_ref": {
+    "branch": "origin/saas",
+    "sha": "bdff6af56f3528e852bb32e8197f51abc4d5fcdb",
+    "dirty": true,
+    "patch": "Local export changes only seed Bench and TLS CA paths in infra/deploy/platform_local.py",
+    "script_sha256": "4598f31956c7fd0ef0c4217533f133290b866c17e6deff9f37fb0042848a050e"
+  },
+  "environment": {
+    "type": "Windows Edge + Ubuntu WSL local synthetic",
+    "runtime": "/home/frappe/.local/share/shd-platform/wsl-demo",
+    "source": "/home/frappe/shd-saas-lab/repo",
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "node": "24.22.2",
+    "python": "3.14.10",
+    "control": "https://platform.p2-wsl-demo.localhost:8444/console/",
+    "tenant": "https://an-phat-demo.p2-wsl-demo.localhost:8445",
+    "windows_root_thumbprint": "64C340591FC3916834B6479B3398A56A7B1E7C0B",
+    "synthetic": true
+  },
+  "commands": [
+    {
+      "command": "npm ci; npm run typecheck; npm test; npm run build",
+      "exit_code": 0,
+      "result": "33 Node tests, typecheck and 4 bundles passed"
+    },
+    {
+      "command": "platform_local.py setup / stop / harden / start --run-id wsl-demo",
+      "exit_code": 0
+    },
+    {
+      "command": "Edge registration and approval, with screenshot steps",
+      "exit_code": 0
+    },
+    {
+      "command": "Native demo account, customer, asset, request, and assignment preparation",
+      "exit_code": 0
+    },
+    {
+      "command": "Edge authenticated tenant screens Desk, Ops, Portal, Tech",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "console-form-filled",
+      "status": "PASS",
+      "expected": "Tên và slug phù hợp dữ liệu tổng hợp.",
+      "actual": "Đã nhập An Phát Demo và slug an-phat-demo.",
+      "artifact": "screenshots/console-form-filled.png",
+      "document_ids": {}
+    },
+    {
+      "id": "console-requested",
+      "status": "PASS",
+      "expected": "Đơn Chờ xét duyệt và có tenant ID.",
+      "actual": "Console hiển thị Chờ xét duyệt.",
+      "artifact": "screenshots/console-requested.png",
+      "document_ids": {
+        "tenant_id": "85ccfefa-d7e6-4c8a-ba39-d3eb079639aa"
+      }
+    },
+    {
+      "id": "console-approval-filled",
+      "status": "PASS",
+      "expected": "Đúng tenant và có lý do phê duyệt.",
+      "actual": "Form duyệt An Phát Demo sẵn sàng.",
+      "artifact": "screenshots/console-approval-filled.png",
+      "document_ids": {
+        "tenant_id": "85ccfefa-d7e6-4c8a-ba39-d3eb079639aa"
+      }
+    },
+    {
+      "id": "console-active",
+      "status": "PASS",
+      "expected": "Active, có link Desk, Operations, Technician và Portal.",
+      "actual": "Console đã công bố các link vào tenant.",
+      "artifact": "screenshots/console-active.png",
+      "document_ids": {
+        "tenant_id": "85ccfefa-d7e6-4c8a-ba39-d3eb079639aa",
+        "slug": "an-phat-demo",
+        "operation_id": "16250bd5-9c8b-4593-a354-4fa5ccbf8da0",
+        "site_url": "https://an-phat-demo.p2-wsl-demo.localhost:8445",
+        "activate_operation_id": "b337e6c1-a246-4944-abb7-809632d7ae02"
+      }
+    },
+    {
+      "id": "tenant-desk",
+      "status": "PASS",
+      "expected": "Gói Demo hiện ở trạng thái Assigned.",
+      "actual": "Desk đã mở gói Demo và đọc đúng trạng thái.",
+      "artifact": "screenshots/tenant-desk.png",
+      "document_ids": {
+        "work_order_id": "idrabslp75"
+      }
+    },
+    {
+      "id": "tenant-ops",
+      "status": "PASS",
+      "expected": "Có quyền Ops và thấy yêu cầu demo.",
+      "actual": "Đã đọc cùng yêu cầu mẫu trong hàng đợi SLA.",
+      "artifact": "screenshots/tenant-ops.png",
+      "document_ids": {
+        "request_id": "idq8em4bhn"
+      }
+    },
+    {
+      "id": "tenant-portal",
+      "status": "PASS",
+      "expected": "Có quyền Portal và thấy nội dung yêu cầu thuộc phạm vi.",
+      "actual": "Đã mở yêu cầu demo trên Portal.",
+      "artifact": "screenshots/tenant-portal.png",
+      "document_ids": {
+        "request_id": "idq8em4bhn"
+      }
+    },
+    {
+      "id": "tenant-tech",
+      "status": "PASS",
+      "expected": "Có quyền Tech và thấy gói công việc được giao.",
+      "actual": "Tech đã hiển thị đúng gói công việc.",
+      "artifact": "screenshots/tenant-tech.png",
+      "document_ids": {
+        "work_order_id": "idrabslp75"
+      }
+    }
+  ],
+  "steps": "steps.json",
+  "tenant": {
+    "tenant_id": "85ccfefa-d7e6-4c8a-ba39-d3eb079639aa",
+    "slug": "an-phat-demo",
+    "operation_id": "16250bd5-9c8b-4593-a354-4fa5ccbf8da0",
+    "site_url": "https://an-phat-demo.p2-wsl-demo.localhost:8445",
+    "activate_operation_id": "b337e6c1-a246-4944-abb7-809632d7ae02"
+  },
+  "limitations": [
+    "Đây là kiểm tra local synthetic, gồm đăng ký/duyệt thực tế và đọc màn hình của một tenant.",
+    "Lần preflight dùng HTTP client ngoài browser bị lỗi trust; chuyển lời gọi đọc vào phiên trình duyệt đã xác minh TLS và thu hồi phiên Owner synthetic ban đầu. Ảnh preflight riêng không còn.",
+    "Console hiển thị Active ở đầu trang. Ô tiến độ cấp site ánh xạ Ready thành Chờ kích hoạt ngay cả khi job activate đã hoàn tất. Kết quả được đối chiếu hai job Succeeded và các route HTTPS.",
+    "Không mở rộng lần thử sang giao dịch kho, hạch toán hoặc model AI."
+  ],
+  "overall_status": "PASS"
+}

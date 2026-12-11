@@ -14,8 +14,10 @@ def plan_key(wo, item, warehouse):
 
 
 def declare_plan(wo, entries):
-    if frappe.db.exists("SHD Reservation", {"work_order": wo.name}) and data(wo.material_requirements) != entries:
-        frappe.throw("Material planning with custody history requires an explicit scope change")
+    if data(wo.material_requirements) != entries and frappe.db.get_value(
+        "SHD Reservation", {"work_order": wo.name}, for_update=True,
+    ):
+        frappe.throw("MATERIAL_PLAN_CUSTODY: Vật tư của gói đã có lịch sử giữ kho, cấp kho hoặc sử dụng. Muốn đổi kế hoạch, cần điều chỉnh phạm vi công việc có phê duyệt.")
     active = set()
     for row in entries:
         key = plan_key(wo, row["item"], row["warehouse"])
