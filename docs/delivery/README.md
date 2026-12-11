@@ -645,5 +645,11 @@ explicit AIS+BMS showcase. Additive code preserves existing dirty work and
 Minh Phát/dec09a data. [Role/access/local/demo guide](../saas/final-delivery/local-operation-and-demo.md)
 contains both 12–15-minute and 5-minute scripts. [Regression evidence](../saas/final-hardening/regression-results.md)
 distinguishes actual runs, retained failures and historical P7 outcomes.
-Browser connection is BLOCKED; comprehensive final acceptance remains open pending
-browser evidence and separately managed security review. No P8/cloud/paid services.
+Existing Edge browser execution is recorded in the [FP03 issue register](../saas/final-hardening/fp03-ui-ux-polish.md)
+and [FP05 journey](../saas/final-hardening/fp05-final-browser-journey.md): selected
+four-app UX regression, Applicant approval/provisioning, AIS repair to native
+invoice/payment settlement, separate purchase top-up and KPI reads. Raw failures
+and coverage limits remain explicit. Comprehensive final acceptance stays open
+pending the separately managed security review and remaining acceptance coverage.
+No P8/cloud/paid services. Git integration into develop is authorized by the user;
+it does not close these acceptance gates.

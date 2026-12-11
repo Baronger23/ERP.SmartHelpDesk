@@ -24,6 +24,7 @@ Preserved: existing user work/parallel FP01, original AIS/BMS/Minh Phát data,
 dec09a, P0–P7 history, stock/accounting/approval contracts and two-app CP/DP
 architecture. Current browser added synthetic Applicant/tenant/Request/Technician/
 purchase/ERP documents through authorized native/business workflows; no reset or
-direct ledger writes. No commit/push/merge, production/cloud, paid services,
+direct ledger writes. User subsequently authorized commit/push and integration
+into develop; Git integration does not imply final acceptance. No production/cloud, paid services,
 commercial plans/billing/gateway, new modules or new browser profile/window.
 Private credentials/mailbox/setup links/backups remain outside Git.
