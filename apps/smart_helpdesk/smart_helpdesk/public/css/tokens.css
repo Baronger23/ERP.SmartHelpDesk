@@ -1,0 +1,37 @@
+@font-face {
+  font-family: "SHD Inter";
+  src: url("/assets/frappe/css/fonts/inter/InterVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --shd-primary: #1d4ed8;
+  --shd-primary-hover: #1e40af;
+  --shd-on-primary: #fff;
+  --shd-ink: #10233e;
+  --shd-body: #334760;
+  --shd-muted: #4e627b;
+  --shd-canvas: #f3f6fb;
+  --shd-paper: #fff;
+  --shd-wash: #ecf2ff;
+  --shd-line: #dce4ef;
+  --shd-control-line: #7889a0;
+  --shd-nav: #10243f;
+  --shd-nav-highlight: #243e61;
+  --shd-nav-text: #d6e4f7;
+  --shd-focus: var(--shd-primary);
+  --shd-accent: #006b91;
+  --shd-ok: #096449;
+  --shd-ok-bg: #e8f6ee;
+  --shd-warn: #845008;
+  --shd-warn-bg: #fff3db;
+  --shd-danger: #a32635;
+  --shd-danger-bg: #fcecef;
+  --shd-font: "SHD Inter", Inter, system-ui, sans-serif;
+  --shd-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --shd-radius-control: 8px;
+  --shd-radius-panel: 14px;
+  --shd-shadow: 0 2px 3px rgb(16 35 62 / 4%), 0 8px 24px rgb(16 35 62 / 4%);
+}

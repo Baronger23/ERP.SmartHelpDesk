@@ -16,6 +16,11 @@ after_install = "smart_helpdesk.install.sync"
 after_migrate = "smart_helpdesk.install.sync"
 before_request = ["smart_helpdesk.tenant_boundary.before_request"]
 before_job = ["smart_helpdesk.tenant_boundary.before_job"]
+app_include_css = [
+    "/assets/smart_helpdesk/css/tokens.css?v=4.0",
+    "/assets/smart_helpdesk/css/desk.css?v=4.0",
+]
+app_include_js = ["/assets/smart_helpdesk/js/desk.js?v=4.0"]
 
 from smart_helpdesk.schema import SCHEMAS as _SCHEMAS
 

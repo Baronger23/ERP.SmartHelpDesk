@@ -271,7 +271,7 @@
   function commandDialog(options) {
     ensureWorkspaceStyles();
     const dialog = new frappe.ui.Dialog(options);
-    dialog.$wrapper.addClass('shd-workspace');
+    dialog.$wrapper.addClass('shd-workspace shd-command-dialog');
     const getValues = dialog.get_values.bind(dialog);
     dialog.get_values = (ignoreErrors, checkInvalid) => {
       const values = getValues(true, checkInvalid);

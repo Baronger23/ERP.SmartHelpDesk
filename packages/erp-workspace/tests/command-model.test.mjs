@@ -31,7 +31,7 @@ test('checklist preserves measured zero and every template key without coercing 
 })
 test('shipped legacy field metadata is pinned to the unchanged real command UI',()=>{
  const meta=JSON.parse(readFileSync(new URL('../../shd-contracts/src/legacy-ui.json',import.meta.url),'utf8'))
- const source=readFileSync(new URL('../../../apps/smart_helpdesk/smart_helpdesk/public/js/operations.js',import.meta.url))
+ const source=readFileSync(new URL('../../../apps/smart_helpdesk/smart_helpdesk/public/js/operations.js',import.meta.url),'utf8').replace(/\r\n/g,'\n')
  const expected=typeof meta.source==='string'?meta.source:meta.source.sha256
  assert.equal(createHash('sha256').update(source).digest('hex'),expected)
  assert.ok(meta.links.reservation==='SHD Reservation');assert.ok(meta.tables.requirements.every(x=>['item','warehouse','quantity'].includes(x.fieldname)))

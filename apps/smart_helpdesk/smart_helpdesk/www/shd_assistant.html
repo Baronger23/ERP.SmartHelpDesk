@@ -1,8 +1,10 @@
-{% extends "templates/web.html" %}
-{% block page_content %}
-<main class="shd-app">
-  <header><h1>Trợ lý kỹ thuật</h1><p>Tra SOP và lịch sử công việc theo thiết bị.</p></header>
+{% extends "templates/includes/shd_shell.html" %}
+{% set shd_page = "shd_assistant" %}
+{% block shd_content %}
+  <header class="shd-page-head"><h1>Trợ lý kỹ thuật</h1><p>Tra quy trình vận hành và lịch sử công việc theo mã thiết bị.</p></header>
+  <div class="shd-layout">
   <section class="shd-panel">
+    <div class="shd-panel-head"><h2>Tra cứu thiết bị</h2></div>
     <form id="question-form">
       <label>Mã thiết bị<input name="equipment_code" maxlength="140" required></label>
       <label>Câu hỏi<textarea name="question" maxlength="1000" required></textarea></label>
@@ -11,10 +13,9 @@
     <p id="ai-status" role="status" aria-live="polite"></p>
   </section>
   <section id="ai-result" class="shd-panel" hidden aria-live="polite"></section>
-</main>
+  </div>
 {% endblock %}
-{% block style %}<link rel="stylesheet" href="/assets/smart_helpdesk/css/customer.css?v={{ asset_version }}">{% endblock %}
-{% block script %}
+{% block script %}{{ super() }}
 <script>
 frappe.ready(() => {
   const form = document.querySelector('#question-form');
@@ -27,29 +28,39 @@ frappe.ready(() => {
     MODEL_UNAVAILABLE:'Chưa kết nối được model. Hãy thử lại sau.',
     SOURCES_CHANGED:'Nguồn đã thay đổi trong lúc xử lý. Hãy tra cứu lại.',
     ACCESS_CHANGED:'Quyền truy cập đã thay đổi. Hãy tải lại trang.'};
-  function paragraph(text) {const p=document.createElement('p');p.textContent=text;result.append(p);}
+  const ui = SHD;
   form.addEventListener('submit', async event => {
     event.preventDefault(); form.querySelector('button').disabled=true;
     status.textContent='Đang đọc nguồn và tổng hợp…'; result.hidden=true; result.replaceChildren();
     try {
       const values=Object.fromEntries(new FormData(form));
-      const {message:run}=await frappe.call({method:'smart_helpdesk.assistant.ask',type:'POST',args:values});
+      const run=await ui.call('smart_helpdesk.assistant.ask',values);
       if(run.status==='Failed') {status.textContent=errors[run.error_code] || 'Chưa xác minh được kết quả từ model. Hãy thử lại hoặc liên hệ quản lý.';return;}
       status.textContent=run.status==='Partial'?'Có thông tin cần xác minh thêm.':'Đã tổng hợp các nguồn được phép đọc.';
+      const heading=ui.el('h2','Kết quả tra cứu');
+      heading.tabIndex=-1;
+      result.append(heading);
       result.hidden=false;
       for(const claim of run.answer.claims) {
-        paragraph(claim.text);
-        const quote=document.createElement('blockquote');quote.textContent=claim.quote;result.append(quote);
+        const section=ui.el('section',null,'shd-claim');
+        section.append(ui.el('p',claim.text),ui.el('blockquote',claim.quote));
         const source=run.sources.find(item=>item.source_id===claim.source_id);
-        paragraph('Nguồn '+source.doctype+' / '+source.source_id+' / phiên bản '+source.revision+(source.document_version?' / tài liệu '+source.document_version:''));
-        if(source.source_reference) paragraph(source.source_reference);
-        const link=document.createElement('a');link.textContent='Mở hồ sơ nguồn';
-        link.href='/desk/'+source.doctype.toLowerCase().replaceAll(' ','-')+'/'+encodeURIComponent(source.source_id);
-        link.target='_blank';link.rel='noopener';result.append(link);
+        if(source){
+          section.append(ui.el('p','Nguồn '+source.doctype+' / '+source.source_id+' / phiên bản '+source.revision+
+            (source.document_version?' / tài liệu '+source.document_version:''),'shd-muted'));
+          if(source.source_reference)section.append(ui.el('p',source.source_reference,'shd-muted'));
+          const href='/desk/'+source.doctype.toLowerCase().replaceAll(' ','-')+'/'+encodeURIComponent(source.source_id);
+          const link=ui.link('Mở hồ sơ nguồn',href);
+          link.target='_blank';
+          link.rel='noopener';
+          section.append(link);
+        }
+        result.append(section);
       }
-      for(const text of run.answer.missing) paragraph('Cần bổ sung — '+text);
-      for(const text of run.answer.conflicts) paragraph('Nguồn mâu thuẫn — '+text);
-      paragraph('Mã lượt tra cứu '+run.run_id);
+      for(const text of run.answer.missing) result.append(ui.el('p','Cần bổ sung: '+text,'shd-notice'));
+      for(const text of run.answer.conflicts) result.append(ui.el('p','Nguồn mâu thuẫn: '+text,'shd-error'));
+      result.append(ui.el('p','Mã lượt tra cứu '+run.run_id,'shd-code shd-muted'));
+      ui.focus(heading);
     } catch(error) {status.textContent='Không đọc được dữ liệu. Kiểm tra quyền truy cập hoặc kết nối.';}
     finally {form.querySelector('button').disabled=false;}
   });

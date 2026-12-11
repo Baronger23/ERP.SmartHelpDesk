@@ -1,0 +1,42 @@
+{% extends "templates/web.html" %}
+{% set staff_links = [
+  ('shd_work', 'Công việc của tôi'),
+  ('shd_agent', 'Trợ lý nghiệp vụ'),
+  ('shd_knowledge', 'Tri thức kỹ thuật')
+] %}
+{% block title %}{{ title | striptags }} | Smart Helpdesk{% endblock %}
+{% block banner %}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block style %}
+<link rel="stylesheet" href="/assets/smart_helpdesk/css/tokens.css?v=4.0">
+<link rel="stylesheet" href="/assets/smart_helpdesk/css/customer.css?v=4.0">
+<link rel="stylesheet" href="/assets/smart_helpdesk/css/staff.css?v=4.0">
+{% endblock %}
+{% block content %}
+<div class="shd-shell{% if shd_page == 'shd_portal' %} shd-shell-customer{% endif %}" lang="vi">
+  <a class="shd-skip" href="#shd-main">Đến nội dung chính</a>
+  <header class="shd-rail">
+    <div class="shd-brand">
+      <span class="shd-brand-mark" aria-hidden="true">AIS</span>
+      <div><strong>Smart Helpdesk</strong><span>{{ 'Cổng dịch vụ khách hàng' if shd_page == 'shd_portal' else 'Vận hành dịch vụ' }}</span></div>
+    </div>
+    {% if shd_page != 'shd_portal' %}
+    <nav class="shd-nav" aria-label="Điều hướng nghiệp vụ">
+      {% for route, label in staff_links %}
+      <a href="/{{ route }}"{% if shd_page == route %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+      {% if shd_page == 'shd_assistant' %}<a href="/shd_assistant" aria-current="page">Trợ lý kỹ thuật</a>{% endif %}
+      <a class="shd-nav-desk" href="/desk/smart-helpdesk">Desk</a>
+    </nav>
+    {% endif %}
+    <button class="shd-signout" type="button" data-logout>Đăng xuất</button>
+  </header>
+  <main id="shd-main" tabindex="-1" class="shd-app" {% block shd_attributes %}{% endblock %}>
+    {% block shd_content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}
+{% block script %}
+<script src="/assets/smart_helpdesk/js/staff_common.js?v=4.0"></script>
+{% endblock %}

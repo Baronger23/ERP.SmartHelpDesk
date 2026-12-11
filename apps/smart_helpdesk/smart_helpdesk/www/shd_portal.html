@@ -1,20 +1,29 @@
-{% extends "templates/web.html" %}
-{% block page_content %}
-<main class="shd-app">
-  <header><h1>Dịch vụ bảo trì</h1><p>Gửi yêu cầu và theo dõi công việc tại thiết bị của bạn.</p></header>
-  <div role="status" id="shd-status" aria-live="polite"></div>
-  <section class="shd-panel">
-    <h2>Gửi yêu cầu</h2>
-    <form id="intake">
-      <label>Địa điểm<select name="site" required></select></label>
-      <label>Thiết bị<select name="equipment" required></select></label>
-      <label>Nội dung<textarea name="subject" maxlength="1000" required></textarea></label>
-      <button type="submit">Gửi yêu cầu</button>
-    </form>
-  </section>
-  <section class="shd-panel"><h2>Yêu cầu của bạn</h2><div id="requests"></div><button id="more" hidden>Xem thêm</button></section>
-  <section class="shd-panel" id="detail" hidden aria-live="polite"></section>
-</main>
+{% extends "templates/includes/shd_shell.html" %}
+{% set shd_page = "shd_portal" %}
+{% block shd_content %}
+  <header class="shd-page-head">
+    <h1>Dịch vụ bảo trì</h1>
+    <p>Báo sự cố thiết bị, theo dõi tiến độ và xác nhận kết quả bảo trì.</p>
+  </header>
+  <p role="status" id="shd-status" aria-live="polite"></p>
+  <div class="shd-layout shd-portal-columns">
+    <section class="shd-panel">
+      <div class="shd-panel-head"><div><h2>Gửi yêu cầu</h2><p class="shd-muted">Chọn thiết bị và mô tả tình trạng đang gặp.</p></div></div>
+      <form id="intake">
+        <label>Địa điểm<select name="site" required><option value="">Đang tải địa điểm…</option></select></label>
+        <label>Thiết bị<select name="equipment" required><option value="">Chọn địa điểm trước</option></select></label>
+        <label>Nội dung<textarea name="subject" maxlength="1000" required placeholder="Ví dụ: Máy nén khí rung mạnh khi khởi động."></textarea></label>
+        <button type="submit" disabled>Gửi yêu cầu</button>
+      </form>
+    </section>
+    <div class="shd-stack">
+      <section class="shd-panel">
+        <div class="shd-panel-head"><h2 tabindex="-1">Yêu cầu của bạn</h2></div>
+        <div id="requests" class="shd-request-list" aria-busy="true"><p class="shd-empty">Đang tải yêu cầu…</p></div>
+        <button id="more" type="button" class="shd-secondary" hidden>Xem thêm</button>
+      </section>
+      <section class="shd-panel" id="detail" hidden aria-labelledby="request-detail-title"></section>
+    </div>
+  </div>
 {% endblock %}
-{% block style %}<link rel="stylesheet" href="/assets/smart_helpdesk/css/customer.css?v={{ asset_version }}">{% endblock %}
-{% block script %}<script src="/assets/smart_helpdesk/js/customer_portal.js?v={{ asset_version }}"></script>{% endblock %}
+{% block script %}{{ super() }}<script src="/assets/smart_helpdesk/js/customer_portal.js?v=4.0"></script>{% endblock %}

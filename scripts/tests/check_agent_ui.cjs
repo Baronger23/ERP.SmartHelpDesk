@@ -175,7 +175,10 @@ async function knowledgeQa(tech){
   const reviewer=await login('reviewer');const page=reviewer.page;lastPage=page;
   for(const [file,pages] of [['qa-text.pdf',2],['qa-scan.pdf',1]]){
     console.log('UI source '+file);
-    await page.goto(base+'/shd_knowledge');await page.waitForFunction(()=>document.querySelector('[name=site]')?.options.length>0);
+    await page.goto(base+'/shd_knowledge');
+    await page.getByText('Chuẩn bị tài liệu mới',{exact:true}).click();
+    await page.locator('#knowledge-form button[type=submit]').waitFor({state:'visible'});
+    await page.waitForFunction(()=>Boolean(document.querySelector('[name=site]')?.value));
     const name='QA '+file+' '+Date.now();
     const site=await page.locator('[name=site] option').evaluateAll(rows=>rows.find(r=>r.textContent.includes('Bình Minh'))?.value||rows[0].value);
     await page.locator('[name=site]').selectOption(site);
@@ -204,7 +207,8 @@ async function knowledgeQa(tech){
     report.checks.push({check:file+' upload, real Titan index, page preview, publish, technician read, live revoke',pass:true,pages});
   }
   await page.goto(base+'/shd_knowledge');
-  await page.locator('[name=site] option').first().waitFor({state:'attached'});
+  await page.getByText('Chuẩn bị tài liệu mới',{exact:true}).click();
+  await page.waitForFunction(()=>Boolean(document.querySelector('[name=site]')?.value));
   const title='QA – chỉ dẫn không tin cậy '+Date.now();
   for(const [key,value] of Object.entries({
     title,model:'DEMO-AIR-15',document_version:'QA-guard',

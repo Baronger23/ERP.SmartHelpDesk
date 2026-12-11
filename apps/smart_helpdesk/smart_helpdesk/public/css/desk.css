@@ -1,0 +1,106 @@
+/* Preserve Frappe navigation, permissions, layout editor and document views. */
+.shd-desk-intro { display: none; }
+
+body[data-shd-desk] {
+  --shd-desk-paper: var(--shd-paper);
+  --shd-desk-ink: var(--shd-ink);
+  --shd-desk-line: var(--shd-line);
+  --shd-desk-hover: var(--shd-wash);
+  --shd-desk-link: var(--shd-primary);
+}
+
+[data-theme="dark"] body[data-shd-desk],
+body[data-theme="dark"][data-shd-desk] {
+  --shd-desk-paper: var(--card-bg);
+  --shd-desk-ink: var(--text-color);
+  --shd-desk-line: var(--border-color);
+  --shd-desk-hover: var(--control-bg);
+  --shd-desk-link: var(--text-color);
+}
+
+body[data-shd-desk="workspace"] .shd-desk-intro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(16px, 2.5vw, 30px);
+  margin: 0 0 16px;
+  border-radius: var(--shd-radius-panel);
+  background: radial-gradient(ellipse at 98% 10%, #254a7b 0%, transparent 65%), var(--shd-nav);
+  color: var(--shd-paper);
+  font: 400 14px/1.5 var(--shd-font);
+}
+.shd-desk-brand { display: flex; align-items: center; gap: 14px; }
+.shd-desk-brand > span {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 10px;
+  background: #bad6ff;
+  color: var(--shd-nav);
+  font-size: 15px;
+  font-weight: 850;
+  letter-spacing: -.055em;
+}
+.shd-desk-intro h2 { margin: 0 0 3px; font: 750 clamp(23px, 3vw, 34px)/1.15 var(--shd-font); letter-spacing: -.035em; color: var(--shd-paper); }
+.shd-desk-intro p { margin: 0; color: var(--shd-nav-text); }
+.shd-desk-intro nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.shd-desk-intro a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid #91abd0;
+  border-radius: var(--shd-radius-control);
+  color: var(--shd-paper);
+  font-weight: 620;
+}
+.shd-desk-intro a:hover { background: var(--shd-nav-highlight); color: var(--shd-paper); }
+.shd-desk-intro a:focus-visible { outline: 3px solid #a7ccff; outline-offset: 3px; }
+
+body[data-shd-desk="workspace"] .shortcut-widget-box {
+  min-height: 68px;
+  padding: 13px 12px;
+  border: 1px solid var(--shd-desk-line);
+  border-inline-start: 3px solid var(--shd-accent);
+  border-radius: 10px;
+  background: var(--shd-desk-paper);
+  box-shadow: 0 2px 3px rgb(16 35 62 / 4%);
+}
+body[data-shd-desk="workspace"] .shortcut-widget-box:hover { background: var(--shd-desk-hover); }
+body[data-shd-desk="workspace"] .shortcut-widget-box:focus-visible { outline: 3px solid var(--shd-focus); outline-offset: 2px; }
+body[data-shd-desk="workspace"] .shortcut-widget-box .widget-title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--shd-desk-ink);
+  font: 650 14px/1.35 var(--shd-font);
+}
+body[data-shd-desk="workspace"] .shortcut-widget-box .widget-head { align-items: center; }
+body[data-shd-desk="workspace"] .shortcut-widget-box .widget-label { min-width: 0; }
+body[data-shd-desk="workspace"] .shortcut-widget-box .widget-title .ellipsis { white-space: normal; }
+body[data-shd-desk="workspace"] .shortcut-widget-box .widget-control { flex-shrink: 0; }
+
+body[data-shd-desk="records"] .title-text {
+  color: var(--shd-desk-ink);
+  font: 740 clamp(20px, 2.2vw, 28px)/1.2 var(--shd-font);
+  letter-spacing: -.035em;
+}
+body[data-shd-desk="records"] :is(.list-row-head, .form-section .section-head) {
+  color: var(--shd-desk-ink);
+  font-weight: 640;
+}
+body[data-shd-desk="records"] .list-row-container:hover { background: var(--shd-desk-hover); }
+body[data-shd-desk="records"] .form-section .section-head { border-inline-start: 3px solid var(--shd-accent); padding-inline-start: 10px; }
+body[data-shd-desk="records"] :is(.primary-action, .inner-group-button) { border-radius: var(--shd-radius-control); }
+.shd-command-dialog .modal-content { border-radius: var(--shd-radius-panel); }
+.shd-command-dialog .modal-header { border-block-end: 1px solid var(--border-color); }
+.shd-command-dialog :is(.modal-title, .control-label) { font-family: var(--shd-font); font-weight: 680; }
+.shd-command-dialog .btn-primary { min-height: 44px; border-radius: var(--shd-radius-control); background: var(--shd-primary); color: var(--shd-on-primary); }
+.shd-command-dialog .btn-primary:hover { background: var(--shd-primary-hover); }
+.shd-command-dialog :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--shd-focus);
+  outline-offset: 2px;
+}
