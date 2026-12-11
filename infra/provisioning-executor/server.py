@@ -36,7 +36,8 @@ def validate_job(root, marker, payload, check_expiry=True):
     if (job.name != tenant.last_operation or job.desired_hash != digest(intent) or binding.site_key != expected_site or binding.tenant != tenant.name
         or intent["binding_id"] != binding.name or intent["site_key"] != expected_site or binding.pool != marker["pool"]
         or job.generation != tenant.generation or intent["generation"] != binding.generation
-        or intent["company"] != tenant.display_name or intent["owner_email"] != tenant.principal):
+        or intent["company"] != tenant.display_name or intent["owner_email"] != tenant.principal
+        or intent.get("activation_policy") != ("Approval" if tenant.activation_policy == "Approval" else None)):
         raise RuntimeError("OWNERSHIP_MISMATCH")
     if payload["verb"] not in STEPS[job.kind] or payload["verb"] != job.step:
         raise RuntimeError("INVALID_EXECUTOR_REQUEST")
@@ -50,6 +51,8 @@ def resource(root, marker, job, tenant, binding, intent, allocate=False):
     expected = {"tenant_id": tenant.name, "binding_id": binding.name, "generation": tenant.generation,
         "site_key": binding.site_key, "tenant_slug": tenant.slug, "profile": tenant.profile,
         "company": tenant.display_name, "owner_email": tenant.principal}
+    if tenant.activation_policy == "Approval":
+        expected["activation_policy"] = "Approval"
     if not path.exists():
         if not allocate: raise RuntimeError("SITE_NOT_ALLOCATED")
         broker = json.loads((root / "broker/db-broker.json").read_text())
@@ -138,6 +141,10 @@ def step(root, marker, request):
             if enabled:
                 try:
                     health(root, marker, binding.site_key, marker["data_port"], 200)
+                    if record.get("activation_policy") == "Approval":
+                        for surface_path in ("/portal/requests", "/ops/service", "/tech/schedule"):
+                            health(root, marker, binding.site_key, marker["data_port"], 200, path=surface_path)
+                        result["surface_health_checks"] = ["/portal/requests", "/ops/service", "/tech/schedule"]
                 except Exception:
                     # An unknown health outcome must not leave a newly enabled
                     # tenant serving requests while its operation is failed.

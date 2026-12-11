@@ -1,0 +1,643 @@
+{
+  "run_id": "2026-12-10-p3-security-001",
+  "started_at": "2026-12-09T18:40:28.081084+00:00",
+  "finished_at": "2026-12-09T18:42:11.243851+00:00",
+  "task_ids": [
+    "P3-T3",
+    "P2-admission-regression",
+    "R-SEC"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "P3 closeout source manifest"
+  },
+  "layer": "native/HTTPS",
+  "environment": {
+    "runtime": "P3 owned sites, dec09a"
+  },
+  "commands": [
+    {
+      "command": "portal_security.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "alpha-final-projection-requests",
+      "status": "PASS",
+      "expected": "alpha-final-projection-requests",
+      "actual": {
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "alpha-final-projection-equipment_list",
+      "status": "PASS",
+      "expected": "alpha-final-projection-equipment_list",
+      "actual": {
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "alpha-final-projection-dashboard",
+      "status": "PASS",
+      "expected": "alpha-final-projection-dashboard",
+      "actual": {
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "alpha-authority-positive-before-revoke",
+      "status": "PASS",
+      "expected": "alpha-authority-positive-before-revoke",
+      "actual": {
+        "request": "hileb2k1et",
+        "estimate": "hirp0fqk2o"
+      }
+    },
+    {
+      "test_id": "alpha-stale-version-denied",
+      "status": "PASS",
+      "expected": "alpha-stale-version-denied",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "alpha-timeline-real-supersession",
+      "status": "PASS",
+      "expected": "alpha-timeline-real-supersession",
+      "actual": {
+        "event_types": [
+          "EstimateProposed",
+          "EstimateSuperseded",
+          "Created",
+          "EstimateProposed",
+          "Created",
+          "IncidentRestorationProjected",
+          "Created",
+          "RequestTriaged",
+          "Created"
+        ]
+      }
+    },
+    {
+      "test_id": "alpha-raw-internal-event-denied",
+      "status": "PASS",
+      "expected": "alpha-raw-internal-event-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-reject-real-positive",
+      "status": "PASS",
+      "expected": "alpha-reject-real-positive",
+      "actual": {
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "alpha-role-revoked-bootstrap",
+      "status": "PASS",
+      "expected": "alpha-role-revoked-bootstrap",
+      "actual": {
+        "http": 200,
+        "capability": false
+      }
+    },
+    {
+      "test_id": "alpha-role-revoked-direct-query",
+      "status": "PASS",
+      "expected": "alpha-role-revoked-direct-query",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-role-native-restored",
+      "status": "PASS",
+      "expected": "alpha-role-native-restored",
+      "actual": {}
+    },
+    {
+      "test_id": "alpha-authority-revoked-between-read-write",
+      "status": "PASS",
+      "expected": "alpha-authority-revoked-between-read-write",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-capability-withdrawn",
+      "status": "PASS",
+      "expected": "alpha-capability-withdrawn",
+      "actual": {}
+    },
+    {
+      "test_id": "alpha-customer-staff-evidence-upload-denied",
+      "status": "PASS",
+      "expected": "alpha-customer-staff-evidence-upload-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-native-generic-write-denied",
+      "status": "PASS",
+      "expected": "alpha-native-generic-write-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-forged-upload-denied",
+      "status": "PASS",
+      "expected": "alpha-forged-upload-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-revoked-grant-request_detail",
+      "status": "PASS",
+      "expected": "alpha-revoked-grant-request_detail",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-revoked-grant-timeline",
+      "status": "PASS",
+      "expected": "alpha-revoked-grant-timeline",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-revoked-grant-files",
+      "status": "PASS",
+      "expected": "alpha-revoked-grant-files",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-revoked-grant-equipment_detail",
+      "status": "PASS",
+      "expected": "alpha-revoked-grant-equipment_detail",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-revoked-grant-command_outcome",
+      "status": "PASS",
+      "expected": "alpha-revoked-grant-command_outcome",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-revoked-grant-replay-denied",
+      "status": "PASS",
+      "expected": "alpha-revoked-grant-replay-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-revoked-grant-file-denied",
+      "status": "PASS",
+      "expected": "alpha-revoked-grant-file-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-expired-native-session",
+      "status": "PASS",
+      "expected": "alpha-expired-native-session",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-expired-session-direct-query",
+      "status": "PASS",
+      "expected": "alpha-expired-session-direct-query",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-logout-native-session",
+      "status": "PASS",
+      "expected": "alpha-logout-native-session",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-rollout-off-route",
+      "status": "PASS",
+      "expected": "alpha-rollout-off-route",
+      "actual": {
+        "http": 404
+      }
+    },
+    {
+      "test_id": "alpha-legacy-rollback-available",
+      "status": "PASS",
+      "expected": "alpha-legacy-rollback-available",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-Desk-continuity",
+      "status": "PASS",
+      "expected": "alpha-Desk-continuity",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-technician-legacy-continuity",
+      "status": "PASS",
+      "expected": "alpha-technician-legacy-continuity",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-final-projection-requests",
+      "status": "PASS",
+      "expected": "beta-final-projection-requests",
+      "actual": {
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "beta-final-projection-equipment_list",
+      "status": "PASS",
+      "expected": "beta-final-projection-equipment_list",
+      "actual": {
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "beta-final-projection-dashboard",
+      "status": "PASS",
+      "expected": "beta-final-projection-dashboard",
+      "actual": {
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "beta-authority-positive-before-revoke",
+      "status": "PASS",
+      "expected": "beta-authority-positive-before-revoke",
+      "actual": {
+        "request": "hpbvha74ae",
+        "estimate": "hpghn022ea"
+      }
+    },
+    {
+      "test_id": "beta-stale-version-denied",
+      "status": "PASS",
+      "expected": "beta-stale-version-denied",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "beta-timeline-real-supersession",
+      "status": "PASS",
+      "expected": "beta-timeline-real-supersession",
+      "actual": {
+        "event_types": [
+          "EstimateProposed",
+          "EstimateSuperseded",
+          "Created",
+          "EstimateProposed",
+          "Created",
+          "IncidentRestorationProjected",
+          "Created",
+          "RequestTriaged",
+          "Created"
+        ]
+      }
+    },
+    {
+      "test_id": "beta-raw-internal-event-denied",
+      "status": "PASS",
+      "expected": "beta-raw-internal-event-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-reject-real-positive",
+      "status": "PASS",
+      "expected": "beta-reject-real-positive",
+      "actual": {
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "beta-role-revoked-bootstrap",
+      "status": "PASS",
+      "expected": "beta-role-revoked-bootstrap",
+      "actual": {
+        "http": 200,
+        "capability": false
+      }
+    },
+    {
+      "test_id": "beta-role-revoked-direct-query",
+      "status": "PASS",
+      "expected": "beta-role-revoked-direct-query",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-role-native-restored",
+      "status": "PASS",
+      "expected": "beta-role-native-restored",
+      "actual": {}
+    },
+    {
+      "test_id": "beta-authority-revoked-between-read-write",
+      "status": "PASS",
+      "expected": "beta-authority-revoked-between-read-write",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-capability-withdrawn",
+      "status": "PASS",
+      "expected": "beta-capability-withdrawn",
+      "actual": {}
+    },
+    {
+      "test_id": "beta-customer-staff-evidence-upload-denied",
+      "status": "PASS",
+      "expected": "beta-customer-staff-evidence-upload-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-native-generic-write-denied",
+      "status": "PASS",
+      "expected": "beta-native-generic-write-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-forged-upload-denied",
+      "status": "PASS",
+      "expected": "beta-forged-upload-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-revoked-grant-request_detail",
+      "status": "PASS",
+      "expected": "beta-revoked-grant-request_detail",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-revoked-grant-timeline",
+      "status": "PASS",
+      "expected": "beta-revoked-grant-timeline",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-revoked-grant-files",
+      "status": "PASS",
+      "expected": "beta-revoked-grant-files",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-revoked-grant-equipment_detail",
+      "status": "PASS",
+      "expected": "beta-revoked-grant-equipment_detail",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-revoked-grant-command_outcome",
+      "status": "PASS",
+      "expected": "beta-revoked-grant-command_outcome",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-revoked-grant-replay-denied",
+      "status": "PASS",
+      "expected": "beta-revoked-grant-replay-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-revoked-grant-file-denied",
+      "status": "PASS",
+      "expected": "beta-revoked-grant-file-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-expired-native-session",
+      "status": "PASS",
+      "expected": "beta-expired-native-session",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-expired-session-direct-query",
+      "status": "PASS",
+      "expected": "beta-expired-session-direct-query",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-logout-native-session",
+      "status": "PASS",
+      "expected": "beta-logout-native-session",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-rollout-off-route",
+      "status": "PASS",
+      "expected": "beta-rollout-off-route",
+      "actual": {
+        "http": 404
+      }
+    },
+    {
+      "test_id": "beta-legacy-rollback-available",
+      "status": "PASS",
+      "expected": "beta-legacy-rollback-available",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-Desk-continuity",
+      "status": "PASS",
+      "expected": "beta-Desk-continuity",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-technician-legacy-continuity",
+      "status": "PASS",
+      "expected": "beta-technician-legacy-continuity",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "P3-suspended-denied-/portal/",
+      "status": "PASS",
+      "expected": "P3-suspended-denied-/portal/",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "P3-suspended-denied-/portal/requests/n3pjffepim",
+      "status": "PASS",
+      "expected": "P3-suspended-denied-/portal/requests/n3pjffepim",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "P3-suspended-denied-/api/method/smart_helpdesk.portal_workspace.bootstrap",
+      "status": "PASS",
+      "expected": "P3-suspended-denied-/api/method/smart_helpdesk.portal_workspace.bootstrap",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "P3-suspended-denied-/private/files/p3-report-A.txt",
+      "status": "PASS",
+      "expected": "P3-suspended-denied-/private/files/p3-report-A.txt",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "P3-suspend-other-tenant-continuity",
+      "status": "PASS",
+      "expected": "P3-suspend-other-tenant-continuity",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "P3-resume-old-session-revoked",
+      "status": "PASS",
+      "expected": "P3-resume-old-session-revoked",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "P3-expired-denied-/portal/",
+      "status": "PASS",
+      "expected": "P3-expired-denied-/portal/",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "P3-expired-denied-/api/method/smart_helpdesk.portal_workspace.bootstrap",
+      "status": "PASS",
+      "expected": "P3-expired-denied-/api/method/smart_helpdesk.portal_workspace.bootstrap",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "P3-expired-denied-/private/files/p3-report-A.txt",
+      "status": "PASS",
+      "expected": "P3-expired-denied-/private/files/p3-report-A.txt",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "P3-expiry-reconciled",
+      "status": "PASS",
+      "expected": "P3-expiry-reconciled",
+      "actual": {
+        "lifecycle": "Suspended",
+        "license": "Expired"
+      }
+    },
+    {
+      "test_id": "P3-quarantine-archived-denies-dong-tam-8a17337",
+      "status": "PASS",
+      "expected": "P3-quarantine-archived-denies-dong-tam-8a17337",
+      "actual": {
+        "http": 421
+      }
+    },
+    {
+      "test_id": "P3-quarantine-archived-denies-dong-tam-9499ce7",
+      "status": "PASS",
+      "expected": "P3-quarantine-archived-denies-dong-tam-9499ce7",
+      "actual": {
+        "http": 421
+      }
+    },
+    {
+      "test_id": "P3-P2-console-continuity",
+      "status": "PASS",
+      "expected": "P3-P2-console-continuity",
+      "actual": {
+        "http": 200
+      }
+    }
+  ],
+  "limitations": [
+    "Dedicated revokable users retain revoked audit history; no user demo tenants modified; expiry is synthetic license metadata, not a payment assertion"
+  ],
+  "overall_status": "PASS"
+}

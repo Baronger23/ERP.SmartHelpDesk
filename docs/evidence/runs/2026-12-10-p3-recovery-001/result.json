@@ -1,0 +1,126 @@
+{
+  "run_id": "2026-12-10-p3-recovery-001",
+  "started_at": "2026-12-09T19:46:56.913711+00:00",
+  "task_ids": [
+    "P3-T1",
+    "P3-T2",
+    "P3-T3",
+    "P3-T4"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "browser",
+  "environment": {
+    "browser": "Existing visible Microsoft Edge via task-scoped chrome-devtools MCP copy",
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "PortalBrowser native MCP actions, no API/DOM mocks",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "recovery01-unknown",
+      "status": "PASS",
+      "expected": [
+        "Còn lượt gửi đang chờ xác nhận",
+        "Kiểm tra lượt gửi"
+      ],
+      "actual": {
+        "snapshot": "snapshots/recovery01-unknown.txt",
+        "screenshot": "screenshots/recovery01-unknown.png",
+        "checks": {}
+      },
+      "explanation": "Fixture chỉ đặt opaque key/time/hash; backend thật trảUnknown, không coi là cancelled. Không mock session/API/response.",
+      "document_ids": []
+    },
+    {
+      "test_id": "recovery02-logout-retains-key",
+      "status": "PASS",
+      "expected": [
+        "Chào mừng trở lại"
+      ],
+      "actual": {
+        "snapshot": "snapshots/recovery02-logout-retains-key.txt",
+        "screenshot": "screenshots/recovery02-logout-retains-key.png",
+        "checks": {
+          "opaque_key_retained": true
+        }
+      },
+      "explanation": "Logout xóa dữ liệu phiên nhưng giữ khóa chưa biết kết quả để tra sau đăng nhập.",
+      "document_ids": []
+    },
+    {
+      "test_id": "recovery03-other-actor-hidden",
+      "status": "PASS",
+      "expected": [
+        "P3 Other"
+      ],
+      "actual": {
+        "snapshot": "snapshots/recovery03-other-actor-hidden.txt",
+        "screenshot": "screenshots/recovery03-other-actor-hidden.png",
+        "checks": {}
+      },
+      "explanation": "KháchB không được xem hoặc xóa receipt củaA.",
+      "document_ids": []
+    },
+    {
+      "test_id": "recovery04-owner-return",
+      "status": "PASS",
+      "expected": [
+        "P3 Approver",
+        "Còn lượt gửi đang chờ xác nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/recovery04-owner-return.txt",
+        "screenshot": "screenshots/recovery04-owner-return.png",
+        "checks": {}
+      },
+      "explanation": "A đăng nhập lại vẫn giữ cùng unresolved key; không sinh lệnh mới.",
+      "document_ids": []
+    },
+    {
+      "test_id": "recovery05-applied-receipt",
+      "status": "PASS",
+      "expected": [
+        "P3 recovery after logout",
+        "plf630qifl"
+      ],
+      "actual": {
+        "snapshot": "snapshots/recovery05-applied-receipt.txt",
+        "screenshot": "screenshots/recovery05-applied-receipt.png",
+        "checks": {
+          "pending_metadata_cleared": true
+        }
+      },
+      "explanation": "Tra receipt thật đưa khách về đúng hồ sơ, xóa opaque metadata đã giải quyết.",
+      "document_ids": []
+    },
+    {
+      "test_id": "recovery06-refresh-no-duplicate",
+      "status": "PASS",
+      "expected": [
+        "P3 recovery after logout",
+        "plf630qifl"
+      ],
+      "actual": {
+        "snapshot": "snapshots/recovery06-refresh-no-duplicate.txt",
+        "screenshot": "screenshots/recovery06-refresh-no-duplicate.png",
+        "checks": {}
+      },
+      "explanation": "Refresh chỉ đọc lại hồ sơ đã nhận, không gửi lệnh tạo khác.",
+      "document_ids": []
+    }
+  ],
+  "limitations": [
+    "Synthetic owned P3 sites; UI evidence does not replace native DB/concurrency tests"
+  ],
+  "finished_at": "2026-12-09T19:50:06.329524+00:00",
+  "overall_status": "PASS"
+}

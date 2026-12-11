@@ -1,6 +1,8 @@
 # Console Orbit và browser acceptance
 
-Status: Active | Scope: React SaaS Console P2 trên Edge thật | Updated: 2026-12-09
+Status: Reference | Scope: React SaaS Console P2 trên Edge thật | Updated: 2026-12-09
+
+Historical phase handover: giữ nguyên outcome/evidence tại mốc phase. Các kế hoạch/dependency tương lai trong snapshot đã superseded bởi [D20](../decisions.md) và [roadmap P0–P7 hiện hành](../implementation-roadmap.md); không là production prerequisite.
 
 Console dùng Orbit theme/layout/sidebar/topbar, bốn component UI cần dùng, responsive navigation, light/dark, Lucide/motion và Recharts từ dữ liệu thật. Auth mẫu, mock data và bearer localStorage của template không được dùng. React nghiệp vụ Portal/Ops/Technician chưa triển khai. [Frontend contract/build](../frontend-integration.md) · [Source/license](../../../packages/ui/orbit-source.json).
 

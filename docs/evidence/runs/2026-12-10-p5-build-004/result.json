@@ -1,0 +1,96 @@
+{
+  "run_id": "2026-12-10-p5-build-004",
+  "started_at": "2026-12-10T09:50:40.335168+00:00",
+  "finished_at": "2026-12-10T09:51:42.932743+00:00",
+  "task_ids": [
+    "P5-build"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "offline",
+  "environment": {
+    "runtime": "npm workspace"
+  },
+  "commands": [
+    {
+      "command": "npm.cmd run typecheck",
+      "exit_code": 0,
+      "log": "typecheck.txt"
+    },
+    {
+      "command": "npm.cmd test",
+      "exit_code": 0,
+      "log": "frontend-tests.txt"
+    },
+    {
+      "command": "npm.cmd run build",
+      "exit_code": 0,
+      "log": "production-build.txt"
+    },
+    {
+      "command": "npm.cmd audit --audit-level=high",
+      "exit_code": 0,
+      "log": "audit.txt"
+    },
+    {
+      "command": "C:\\Users\\ACER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe -m compileall -q apps/shd_platform infra/provisioning-executor scripts/tests/saas",
+      "exit_code": 0,
+      "log": "python-compile.txt"
+    }
+  ],
+  "results": [
+    {
+      "test_id": "typecheck",
+      "status": "PASS",
+      "expected": "Exit 0",
+      "actual": {
+        "exit_code": 0,
+        "log": "typecheck.txt"
+      }
+    },
+    {
+      "test_id": "frontend-tests",
+      "status": "PASS",
+      "expected": "Exit 0",
+      "actual": {
+        "exit_code": 0,
+        "log": "frontend-tests.txt"
+      }
+    },
+    {
+      "test_id": "production-build",
+      "status": "PASS",
+      "expected": "Exit 0",
+      "actual": {
+        "exit_code": 0,
+        "log": "production-build.txt"
+      }
+    },
+    {
+      "test_id": "audit",
+      "status": "PASS",
+      "expected": "Exit 0",
+      "actual": {
+        "exit_code": 0,
+        "log": "audit.txt"
+      }
+    },
+    {
+      "test_id": "python-compile",
+      "status": "PASS",
+      "expected": "Exit 0",
+      "actual": {
+        "exit_code": 0,
+        "log": "python-compile.txt"
+      }
+    }
+  ],
+  "limitations": [
+    "Offline checks do not prove native DB, permissions or browser acceptance."
+  ],
+  "overall_status": "PASS"
+}

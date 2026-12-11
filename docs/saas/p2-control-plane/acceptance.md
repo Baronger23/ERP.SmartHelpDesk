@@ -1,6 +1,8 @@
 # Acceptance và regression P2
 
-Status: Active | Scope: gate local synthetic theo roadmap P2 | Updated: 2026-12-09
+Status: Reference | Scope: gate local synthetic theo roadmap P2 | Updated: 2026-12-09
+
+Historical phase handover: giữ nguyên outcome/evidence tại mốc phase. Các kế hoạch/dependency tương lai trong snapshot đã superseded bởi [D20](../decisions.md) và [roadmap P0–P7 hiện hành](../implementation-roadmap.md); không là production prerequisite.
 
 Authority tiêu chí là [roadmap P2](../implementation-roadmap.md); bảng này ánh xạ tiêu chí sang source và run thật. Raw evidence có FAIL lịch sử được giữ nguyên. Một run có runner FAIL không được đổi thành PASS; chỉ các test ID có kết quả rõ và follow-up đã sửa được dùng cho gate tương ứng. Không có human payment approval, production sign-off hoặc GitHub CI run trong bằng chứng local.
 

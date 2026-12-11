@@ -1,0 +1,256 @@
+{
+  "run_id": "2026-12-10-p3-browser-006",
+  "started_at": "2026-12-09T19:30:21.884625+00:00",
+  "task_ids": [
+    "P3-T1",
+    "P3-T2",
+    "P3-T3",
+    "P3-T4"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "browser",
+  "environment": {
+    "browser": "Existing visible Microsoft Edge via task-scoped chrome-devtools MCP copy",
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "PortalBrowser native MCP actions, no API/DOM mocks",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "ux26-old-quote-confirm",
+      "status": "FAIL",
+      "expected": [
+        "Xác nhận duyệt chi phí",
+        "170000 VND"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux26-old-quote-confirm.txt",
+        "screenshot": "screenshots/ux26-old-quote-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Khách đang giữ dự toán cũ khi nhân viên chuẩn bị công bố phiên bản mới.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux27-stale-denied",
+      "status": "PASS",
+      "expected": [
+        "Dự toán đã thay đổi hoặc hết hạn.",
+        "170000.0 VND"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux27-stale-denied.txt",
+        "screenshot": "screenshots/ux27-stale-denied.png",
+        "checks": {}
+      },
+      "explanation": "Backend từ chối binding cũ; không ghi quyết định nhầm dự toán.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux28-reject-confirm",
+      "status": "PASS",
+      "expected": [
+        "Xác nhận từ chối dự toán",
+        "180000.0 VND"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux28-reject-confirm.txt",
+        "screenshot": "screenshots/ux28-reject-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Khách xác nhận từ chối đúng phiên bản180.000VND hiện tại.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux29-reject-recorded",
+      "status": "PASS",
+      "expected": [
+        "Đã ghi nhận quyết định từ máy chủ.",
+        "Đã từ chối"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux29-reject-recorded.txt",
+        "screenshot": "screenshots/ux29-reject-recorded.png",
+        "checks": {}
+      },
+      "explanation": "Quyết định từ chối được lưu và projection cập nhật.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux30-viewer-dashboard",
+      "status": "PASS",
+      "expected": [
+        "Xin chào",
+        "Yêu cầu gần đây"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux30-viewer-dashboard.txt",
+        "screenshot": "screenshots/ux30-viewer-dashboard.png",
+        "checks": {}
+      },
+      "explanation": "Tài khoản viewer nhận danh sách đúng quyền.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux31-viewer-readonly",
+      "status": "PASS",
+      "expected": [
+        "Tiến độ hiện tại"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux31-viewer-readonly.txt",
+        "screenshot": "screenshots/ux31-viewer-readonly.png",
+        "checks": {}
+      },
+      "explanation": "Người chỉ xem đọc hồ sơ; không có nút quyết định hoặc nghiệm thu.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux30-empty-dashboard",
+      "status": "PASS",
+      "expected": [
+        "Xin chào",
+        "Yêu cầu gần đây"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux30-empty-dashboard.txt",
+        "screenshot": "screenshots/ux30-empty-dashboard.png",
+        "checks": {}
+      },
+      "explanation": "Tài khoản empty nhận danh sách đúng quyền.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux32-empty-intake",
+      "status": "PASS",
+      "expected": [
+        "Chưa có địa điểm"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux32-empty-intake.txt",
+        "screenshot": "screenshots/ux32-empty-intake.png",
+        "checks": {}
+      },
+      "explanation": "Tài khoản chưa có grant thấy empty state và không chọn được địa điểm.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux33-session-expired",
+      "status": "PASS",
+      "expected": [
+        "Chào mừng trở lại"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux33-session-expired.txt",
+        "screenshot": "screenshots/ux33-session-expired.png",
+        "checks": {}
+      },
+      "explanation": "Phiên bị thu hồi ở server; lần đọc tiếp theo xóa nội dung và yêu cầu đăng nhập.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux34-expiry-back-private",
+      "status": "PASS",
+      "expected": [
+        "Chào mừng trở lại"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux34-expiry-back-private.txt",
+        "screenshot": "screenshots/ux34-expiry-back-private.png",
+        "checks": {}
+      },
+      "explanation": "Back sau khi hết phiên không phục hồi dữ liệu khách.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux35-two-tabs-before",
+      "status": "PASS",
+      "expected": [
+        "P3 alpha Pump A"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux35-two-tabs-before.txt",
+        "screenshot": "screenshots/ux35-two-tabs-before.png",
+        "checks": {}
+      },
+      "explanation": "Hai tab cùng origin đang đọc cùng phiênApproverA.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux36-broadcast-logout",
+      "status": "PASS",
+      "expected": [
+        "Chào mừng trở lại"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux36-broadcast-logout.txt",
+        "screenshot": "screenshots/ux36-broadcast-logout.png",
+        "checks": {}
+      },
+      "explanation": "Đăng xuất ở tab1 xóa dữ liệu ở tab2 qua thay đổi định danh cùng origin.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux37-switch-user-isolated",
+      "status": "PASS",
+      "expected": [
+        "P3 Other",
+        "P3 alpha scope B"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux37-switch-user-isolated.txt",
+        "screenshot": "screenshots/ux37-switch-user-isolated.png",
+        "checks": {}
+      },
+      "explanation": "Đăng nhập kháchB ở tab1 tự chuyển tab2 sang dashboardB; không còn hồ sơA.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux38-required-subject",
+      "status": "PASS",
+      "expected": [
+        "Hiện tượng / nội dung cần hỗ trợ"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux38-required-subject.txt",
+        "screenshot": "screenshots/ux38-required-subject.png",
+        "checks": {
+          "required": true,
+          "invalid": true,
+          "disabled": true,
+          "native_limit": true
+        }
+      },
+      "explanation": "Nội dung trống giữ nút gửi disabled; giới hạn140 ký tự lấy từ metadata.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux39-restore-approver",
+      "status": "PASS",
+      "expected": [
+        "Xin chào, P3 Approver"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux39-restore-approver.txt",
+        "screenshot": "screenshots/ux39-restore-approver.png",
+        "checks": {}
+      },
+      "explanation": "Khôi phục phiên demoApproverA sau kiểm thử đổi tài khoản.",
+      "document_ids": []
+    }
+  ],
+  "limitations": [
+    "Synthetic owned P3 sites; UI evidence does not replace native DB/concurrency tests"
+  ],
+  "finished_at": "2026-12-09T19:35:51.057074+00:00",
+  "overall_status": "FAIL"
+}

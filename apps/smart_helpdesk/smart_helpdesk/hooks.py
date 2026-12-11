@@ -7,6 +7,11 @@ app_license = "MIT"
 required_apps = ["erpnext"]
 role_home_page = {"AIS Customer Portal": "shd_portal", "AIS Field Technician": "shd_work"}
 get_website_user_home_page = "smart_helpdesk.staff_home.home"
+website_route_rules = [
+    {"from_route": "/portal/<path:app_path>", "to_route": "portal"},
+    {"from_route": "/ops/<path:app_path>", "to_route": "ops"},
+    {"from_route": "/tech/<path:app_path>", "to_route": "tech"},
+]
 after_install = "smart_helpdesk.install.sync"
 after_migrate = "smart_helpdesk.install.sync"
 before_request = ["smart_helpdesk.tenant_boundary.before_request"]

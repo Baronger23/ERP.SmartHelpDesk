@@ -1,0 +1,136 @@
+{
+  "version": "p7-local-v2",
+  "seed": 20261210,
+  "scope": "P0-P7 local approval-based SaaS MVP; production deployment deferred",
+  "live_model": "NOT RUN - user directs no credentials and no paid calls",
+  "questions": {
+    "RQ1": "Observed authorized and forbidden access across tenant/customer boundaries",
+    "RQ2": "Manual native provisioning versus approved automated provisioning; describe confounds",
+    "RQ3": "Read workload latency and throughput at one/two tenants and bounded concurrency",
+    "RQ4": "Steady Beta workload under bounded Alpha noisy-neighbor read load",
+    "RQ5": "Automated React/native equivalent tasks, browser metrics and heuristic QA if transport works",
+    "RQ6": "Scoped retrieval and fixed-tool/approval security; actual model quality excluded",
+    "RQ7": "Duplicate/concurrent commands, representative failures and durable recovery"
+  },
+  "resources": {
+    "max_new_automated_tenants": 3,
+    "max_manual_sites": 2,
+    "sequential_provisioning": true,
+    "minimum_available_memory_mib": 256,
+    "minimum_free_disk_gib": 2,
+    "max_physical_data_sites": 20,
+    "evaluation_pool_capacity": 23,
+    "maximum_concurrency": 4,
+    "load_request_timeout_seconds": 12,
+    "stop_on_unexpected_disclosure_or_invariant_violation": true,
+    "additional_integrated_browser_tenant": 1
+  },
+  "provisioning": {
+    "automated_samples": 2,
+    "manual_samples": 2,
+    "approval_delay_seconds": 2,
+    "operation_timeout_seconds": 1200,
+    "manual_baseline": "Native new-site, ERPNext/SHD install, same bootstrap/profile and health in main Bench on the same WSL/MariaDB/upstream source",
+    "confounds": [
+      "Manual and automated bench roots/DB allocation permissions differ",
+      "Automated path adds trusted ingress, audit/receipt and worker scheduling",
+      "Operator action counts are scripted procedure steps, not measured human error or speed"
+    ]
+  },
+  "load": {
+    "tenant_counts": [
+      1,
+      2
+    ],
+    "total_concurrency": [
+      1,
+      2,
+      4
+    ],
+    "repetitions": 3,
+    "warmup_requests_per_tenant": 8,
+    "seconds_per_cell": 12,
+    "cache": "Warm application/DB; clients no-store; never flush shared Redis/DB",
+    "workload_weights": {
+      "dashboard": 3,
+      "requests": 2,
+      "request_detail": 2,
+      "equipment_list": 2,
+      "staff_records": 1
+    },
+    "minimum_samples_for_p99": 1000,
+    "randomized_cell_order": true
+  },
+  "noisy_neighbor": {
+    "repetitions": 3,
+    "seconds_per_condition": 12,
+    "beta_concurrency": 1,
+    "alpha_concurrency": 3,
+    "conditions": [
+      "steady_beta",
+      "alpha_read_load"
+    ],
+    "randomized_condition_order": true,
+    "security_or_admission_disabled": false
+  },
+  "ai": {
+    "dataset": "scripts/tests/saas/p6_ai_gold.json",
+    "dataset_sha256": "1cee355ba2eaa94c4ba2633d0d9140694fd87f6a8489ca76217fa82853be8ebb",
+    "repetitions_per_case": 3,
+    "k": 5,
+    "comparison": "Retrieval-only versus existing fixed-tool Agent plus explicit HTTP stub; overhead only, not model quality",
+    "metrics": [
+      "recall_at_5",
+      "mrr",
+      "literal_citation_validity",
+      "strict_task_completion",
+      "exact_tool_plan",
+      "foreign_canaries",
+      "latency",
+      "stub_units"
+    ],
+    "precision_ndcg": "NOT ASSESSED - existing gold has non-exhaustive relevance labels",
+    "semantic_groundedness": "NOT RUN - no actual model or independent human ratings"
+  },
+  "frontend": {
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        820,
+        1180
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "repetitions": 3,
+    "participants": 0,
+    "browser": "Existing visible Edge through chrome-devtools MCP, background only",
+    "transport_failure": "Diagnose and retry boundedly; mark browser-only metrics BLOCKED, never substitute HTTP for UI"
+  },
+  "analysis": {
+    "method": "Descriptive statistics; no causal or production scale claim",
+    "percentiles": "Linear interpolation over successful requests; report errors/timeouts separately",
+    "confidence_intervals": "Only if assumptions/sample independence justify; three temporal repeats remain descriptive",
+    "raw_policy": "Outside Git; immutable per-run evidence; preserve failures and protocol amendments",
+    "acceptance": "Zero observed unexpected disclosures/duplicate effects/invariant violations; required missing browser journey prevents full final signoff; live model and production cloud are explicitly not local-MVP blockers"
+  },
+  "amendment": {
+    "reason": "A fresh background P7 target is operable; add one separate functional acceptance tenant before the integrated browser run. Prior benchmark sample sizes/thresholds/gold unchanged.",
+    "preceding_protocol_sha256": "434bdd081529016cfd2404bcf810ef0d9d356d581f73c132b4766778fd58cc56",
+    "prior_runs_remain_v1": [
+      "onboarding-001",
+      "load-001",
+      "noisy-001"
+    ],
+    "scope": "Two benchmark tenants plus one new full-journey tenant; not a third provisioning measurement sample"
+  }
+}

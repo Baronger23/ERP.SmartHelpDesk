@@ -1,0 +1,63 @@
+{
+  "run_id": "2026-12-10-p4-expiry-001",
+  "started_at": "2026-12-10T06:25:49.563290+00:00",
+  "task_ids": [
+    "P4-expiry-epoch"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "native-http",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "workspace_expiry.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "before-expiry",
+      "status": "PASS",
+      "expected": "New dedicated grant genuinely allows scoped read before expiry",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "epoch-expired",
+      "status": "PASS",
+      "expected": "Grant expiry changes route epoch without changing the role",
+      "actual": {
+        "epoch_changed": true
+      }
+    },
+    {
+      "test_id": "expired-direct-denied",
+      "status": "PASS",
+      "expected": "Known record denied under expired grant",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "expired-list-empty",
+      "status": "PASS",
+      "expected": "List reveals no expired-scope rows",
+      "actual": {
+        "http": 200,
+        "items": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Real wall-clock wait; no Windows/WSL clock adjustment. Dedicated expired synthetic grant retained as audit history."
+  ],
+  "finished_at": "2026-12-10T06:26:29.571997+00:00",
+  "overall_status": "PASS"
+}

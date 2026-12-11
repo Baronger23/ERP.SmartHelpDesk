@@ -1,0 +1,646 @@
+{
+  "labels": {
+    "register": "Tạo hồ sơ",
+    "activate": "Duyệt và công bố phiên bản",
+    "revoke": "Thu hồi hiệu lực",
+    "declare_materials": "Khai báo vật tư cần chuẩn bị",
+    "cancel_service_invoice": "Duyệt hủy hóa đơn dịch vụ",
+    "receive_request": "Tiếp nhận yêu cầu",
+    "triage": "Phân loại và xác nhận quyền lợi",
+    "acknowledge": "Ghi phản hồi khách",
+    "create_work_order": "Tạo gói công việc",
+    "assign": "Phân công kỹ thuật viên",
+    "start_visit": "Bắt đầu lượt tác nghiệp",
+    "finish_visit": "Kết thúc lượt tác nghiệp",
+    "log_time": "Ghi giờ công",
+    "restore": "Xác nhận khôi phục",
+    "accept_work": "Khách nghiệm thu",
+    "close_request": "Đóng yêu cầu",
+    "wait": "Ghi nhận chờ",
+    "end_wait": "Kết thúc chờ",
+    "classify_callback": "Phân loại tái phát",
+    "correct_restoration": "Đính chính kết quả khôi phục",
+    "generate_pm": "Sinh kỳ bảo trì",
+    "postpone_pm": "Duyệt hoãn bảo trì",
+    "complete_pm": "Ghi kết quả bảo trì",
+    "classify_finding": "Phân loại bất thường",
+    "search_knowledge": "Tra cứu tri thức đã duyệt",
+    "available_stock": "Kiểm tra tồn khả dụng",
+    "reserve": "Giữ chỗ vật tư",
+    "release_reservation": "Giải phóng vật tư",
+    "consume": "Ghi tiêu hao vật tư",
+    "transfer_reserved": "Bàn giao vật tư sang kho khác",
+    "return_unused_material": "Trả vật tư chưa dùng",
+    "prepare_stock_review": "Gửi kiểm kê để duyệt",
+    "review_stock_reconciliation": "Duyệt nội dung kiểm kê",
+    "abandon_draft_invoice": "Bỏ hóa đơn nháp",
+    "revise_stock_review": "Ghi kết quả đếm lại",
+    "refresh_purchase_decision": "Gửi lại nội dung đơn mua để duyệt",
+    "close_purchase_supply": "Kết thúc phần đơn mua còn mở",
+    "create_stock_count": "Lập nháp kiểm kê vật tư",
+    "allocate_demand_supply": "Phân bổ nguồn cho nhu cầu",
+    "update_demand_eta": "Cập nhật ETA cung ứng",
+    "prepare_supplementary_purchase": "Chuẩn bị mua bù",
+    "approve_supplementary_purchase": "Duyệt đơn mua bù",
+    "close_remaining_demand": "Kết thúc phần nhu cầu còn thiếu",
+    "return_rejected_purchase": "Trả hàng lỗi cho nhà cung cấp",
+    "create_demand": "Ghi nhu cầu vật tư",
+    "requisition": "Chuẩn bị đề nghị mua",
+    "prepare_purchase_order": "Chuẩn bị đơn mua",
+    "approve_purchase_order": "Duyệt đơn mua đúng nội dung",
+    "receive_purchase": "Nhận và kiểm tra hàng mua",
+    "propose_estimate": "Lập dự toán phát sinh",
+    "decide_estimate": "Khách quyết định dự toán",
+    "reconcile_charge": "Đối soát khoản phí",
+    "prepare_invoice": "Lập hóa đơn từ nguồn đã đối soát",
+    "snapshot_kpis": "Lập báo cáo theo kỳ"
+  },
+  "fieldLabels": {
+    "expected_revision": "Phiên bản đang xem",
+    "expected_modified": "Thời điểm sửa đang xem",
+    "review": "Hồ sơ duyệt kiểm kê",
+    "quantities": "Số lượng đếm lại theo dòng",
+    "counts": "Số lượng kiểm kê thực tế",
+    "reconciliation": "Phiếu kiểm kê",
+    "evidence_refs": "ID các file bằng chứng riêng tư",
+    "supply": "Nguồn mua bổ sung",
+    "purchase_order": "Đơn mua cần nhận",
+    "purchase_receipt": "Phiếu nhận hàng nguồn",
+    "requirements": "Vật tư cần chuẩn bị",
+    "invoice": "Hóa đơn dịch vụ",
+    "selling_price_list": "Bảng giá bán",
+    "auto_revision": "Tự nối với bản báo cáo trước",
+    "work_order_id": "Gói công việc",
+    "request": "Yêu cầu",
+    "response": "Nội dung phản hồi",
+    "origin_kind": "Loại nguồn việc",
+    "origin": "Nguồn việc",
+    "scope_text": "Phạm vi công việc",
+    "required_for_restoration": "Bắt buộc để khôi phục",
+    "package_key": "Mã gói việc",
+    "company": "Công ty",
+    "customer": "Khách hàng",
+    "site": "Địa điểm",
+    "equipment": "Thiết bị",
+    "subject": "Nội dung yêu cầu",
+    "reported_at": "Thời điểm khách báo",
+    "received_at": "Thời điểm đơn vị dịch vụ nhận",
+    "occurred_at": "Thời điểm thực tế",
+    "service_type": "Loại dịch vụ",
+    "reason": "Lý do / căn cứ",
+    "owner": "Người chịu trách nhiệm",
+    "priority": "Mức ưu tiên",
+    "agreement": "Phiên bản hợp đồng",
+    "incident": "Sự cố",
+    "technician": "Kỹ thuật viên",
+    "starts_at": "Bắt đầu lịch",
+    "ends_at": "Kết thúc lịch",
+    "required_skill": "Kỹ năng yêu cầu",
+    "visit": "Lượt tác nghiệp",
+    "outcome": "Kết quả",
+    "evidence": "Bằng chứng / ghi nhận",
+    "completed": "Lượt đã hoàn thành công việc",
+    "hours": "Giờ thực tế",
+    "billable_hours": "Giờ tính phí",
+    "work_kind": "Loại công",
+    "criteria": "Tiêu chí thử máy",
+    "measurements": "Thông số đo",
+    "interval": "Khoảng chờ",
+    "eta": "Dự kiến đáp ứng",
+    "original_incident": "Sự cố gốc",
+    "classification": "Phân loại",
+    "source_event": "Sự kiện cần đính chính",
+    "plan": "Kế hoạch PM",
+    "period_key": "Số kỳ (bắt đầu từ 0)",
+    "occurrence": "Kỳ bảo trì",
+    "new_due": "Hạn mới",
+    "findings": "Các bất thường",
+    "finding": "Bất thường",
+    "disposition": "Hướng xử lý",
+    "model": "Model máy",
+    "query": "Nội dung cần tìm",
+    "item": "Vật tư / dịch vụ",
+    "warehouse": "Kho",
+    "quantity": "Số lượng",
+    "expires_at": "Hết hiệu lực lúc",
+    "reservation": "Phiếu giữ chỗ",
+    "target_warehouse": "Kho nhận",
+    "needed_at": "Ngày cần hàng",
+    "demand": "Nhu cầu mua",
+    "supplier": "Nhà cung cấp",
+    "rate": "Đơn giá",
+    "delivery_date": "Ngày giao dự kiến",
+    "binding_hash": "Mã nội dung được duyệt",
+    "accepted_quantity": "Số lượng đạt",
+    "rejected_quantity": "Số lượng không đạt",
+    "rejected_warehouse": "Kho cách ly",
+    "lines": "Dòng dự toán",
+    "currency": "Tiền tệ",
+    "estimate": "Dự toán",
+    "approve": "Đồng ý nội dung này",
+    "source_type": "Loại nguồn phí",
+    "source_name": "Chứng từ nguồn",
+    "billing_policy": "Chính sách phí",
+    "labor_cost_rate": "Giá vốn giờ công",
+    "period_start": "Từ thời điểm",
+    "period_end": "Đến trước thời điểm",
+    "as_of": "Dữ liệu ghi nhận đến",
+    "supersedes": "Bản báo cáo trước",
+    "record_type": "Loại hồ sơ",
+    "name": "Mã hồ sơ",
+    "status": "Trạng thái",
+    "revision": "Phiên bản",
+    "details": "Chi tiết kỹ thuật",
+    "recorded_at": "Thời điểm ghi nhận",
+    "acknowledged_at": "Đã phản hồi lúc",
+    "response_due": "Hạn phản hồi",
+    "restoration_due": "Hạn khôi phục",
+    "restored_at": "Đã khôi phục lúc",
+    "accepted_at": "Đã nghiệm thu lúc",
+    "closed_at": "Đã đóng lúc",
+    "projection_events": "Sự kiện hệ thống",
+    "service_owner": "Người phụ trách",
+    "serial_number": "Số sê-ri",
+    "equipment_code": "Mã thiết bị",
+    "title": "Tiêu đề",
+    "description": "Mô tả",
+    "plan_version": "Phiên bản kế hoạch",
+    "due_original": "Hạn bảo trì gốc",
+    "due_adjusted": "Hạn đã điều chỉnh",
+    "completed_at": "Hoàn thành lúc",
+    "checklist": "Danh mục kiểm tra",
+    "observations": "Kết quả kiểm tra",
+    "interval_days": "Chu kỳ (ngày)",
+    "started_at": "Bắt đầu lúc",
+    "ended_at": "Kết thúc lúc",
+    "valid_from": "Hiệu lực từ",
+    "valid_until": "Hiệu lực đến",
+    "policy": "Chính sách",
+    "source": "Nguồn công việc",
+    "scope": "Phạm vi công việc",
+    "work_order": "Gói công việc",
+    "planned_start": "Bắt đầu dự kiến",
+    "planned_end": "Kết thúc dự kiến",
+    "consumed_quantity": "Số lượng đã dùng",
+    "entitlement": "Quyền lợi dịch vụ",
+    "scheduled_start": "Lịch bắt đầu",
+    "scheduled_end": "Lịch kết thúc",
+    "formula_version": "Phiên bản công thức",
+    "watermark": "Mốc sự kiện",
+    "metrics": "Chỉ số báo cáo",
+    "source_events": "Các sự kiện nguồn",
+    "generation_version": "Phiên bản sinh việc",
+    "restoration_evidence": "Bằng chứng khôi phục",
+    "material_requirements": "Vật tư cần chuẩn bị"
+  },
+  "links": {
+    "company": "Company",
+    "customer": "Customer",
+    "site": "SHD Site",
+    "equipment": "SHD Equipment",
+    "request": "SHD Request",
+    "incident": "SHD Incident",
+    "original_incident": "SHD Incident",
+    "agreement": "SHD Agreement",
+    "owner": "User",
+    "technician": "User",
+    "work_order_id": "SHD Work Order",
+    "visit": "SHD Visit",
+    "interval": "SHD Wait Interval",
+    "source_event": "SHD Event",
+    "plan": "SHD PM Plan",
+    "occurrence": "SHD PM Occurrence",
+    "finding": "SHD Finding",
+    "item": "Item",
+    "warehouse": "Warehouse",
+    "target_warehouse": "Warehouse",
+    "reservation": "SHD Reservation",
+    "demand": "SHD Demand",
+    "supplier": "Supplier",
+    "rejected_warehouse": "Warehouse",
+    "currency": "Currency",
+    "estimate": "SHD Estimate",
+    "supersedes": "SHD KPI Snapshot",
+    "invoice": "Sales Invoice",
+    "supply": "SHD Demand Supply",
+    "review": "SHD Stock Review",
+    "reconciliation": "Stock Reconciliation",
+    "purchase_order": "Purchase Order",
+    "purchase_receipt": "Purchase Receipt"
+  },
+  "actionsByType": {
+    "SHD Request": [
+      "receive_request",
+      "triage",
+      "acknowledge",
+      "create_work_order",
+      "wait",
+      "close_request"
+    ],
+    "SHD Incident": [
+      "create_work_order",
+      "classify_callback"
+    ],
+    "SHD Work Source": [
+      "create_work_order"
+    ],
+    "SHD Work Order": [
+      "declare_materials",
+      "reserve",
+      "assign",
+      "start_visit",
+      "propose_estimate",
+      "restore",
+      "accept_work",
+      "create_demand",
+      "prepare_invoice",
+      "correct_restoration",
+      "create_stock_count"
+    ],
+    "SHD Visit": [
+      "start_visit",
+      "finish_visit",
+      "log_time",
+      "consume"
+    ],
+    "SHD Time Log": [
+      "reconcile_charge"
+    ],
+    "SHD Material Use": [
+      "reconcile_charge"
+    ],
+    "SHD Wait Interval": [
+      "end_wait"
+    ],
+    "SHD Agreement": [
+      "activate",
+      "revoke"
+    ],
+    "SHD PM Plan": [
+      "activate",
+      "generate_pm",
+      "revoke"
+    ],
+    "SHD PM Occurrence": [
+      "generate_pm",
+      "complete_pm",
+      "postpone_pm"
+    ],
+    "SHD Finding": [
+      "classify_finding"
+    ],
+    "SHD Reservation": [
+      "available_stock",
+      "reserve",
+      "transfer_reserved",
+      "consume",
+      "release_reservation",
+      "return_unused_material"
+    ],
+    "SHD Demand": [
+      "create_demand",
+      "requisition",
+      "prepare_purchase_order",
+      "approve_purchase_order",
+      "receive_purchase",
+      "allocate_demand_supply",
+      "update_demand_eta",
+      "prepare_supplementary_purchase",
+      "close_remaining_demand",
+      "close_purchase_supply"
+    ],
+    "SHD Demand Supply": [
+      "approve_supplementary_purchase",
+      "refresh_purchase_decision"
+    ],
+    "SHD Stock Review": [
+      "review_stock_reconciliation",
+      "revise_stock_review"
+    ],
+    "Sales Invoice": [
+      "abandon_draft_invoice",
+      "cancel_service_invoice"
+    ],
+    "Purchase Receipt": [
+      "return_rejected_purchase"
+    ],
+    "Stock Reconciliation": [
+      "prepare_stock_review"
+    ],
+    "SHD Estimate": [
+      "propose_estimate",
+      "decide_estimate"
+    ],
+    "SHD Charge": [
+      "reconcile_charge",
+      "prepare_invoice",
+      "cancel_service_invoice"
+    ],
+    "SHD Knowledge": [
+      "activate",
+      "search_knowledge",
+      "revoke"
+    ],
+    "SHD KPI Snapshot": [
+      "snapshot_kpis"
+    ],
+    "SHD Access Grant": [
+      "revoke"
+    ],
+    "SHD Contact Authority": [
+      "revoke"
+    ],
+    "SHD Technician": [
+      "revoke"
+    ],
+    "SHD Equipment": [
+      "revoke"
+    ],
+    "SHD Compatibility": [
+      "revoke"
+    ]
+  },
+  "selects": {
+    "origin_kind": [
+      "INCIDENT",
+      "SERVICE_REQUEST",
+      "PM_OCCURRENCE"
+    ],
+    "service_type": [
+      "Repair",
+      "Consultation",
+      "PM"
+    ],
+    "priority": [
+      "Low",
+      "Medium",
+      "High",
+      "Urgent"
+    ],
+    "classification": [
+      "Callback",
+      "Related",
+      "New"
+    ],
+    "disposition": [
+      "Monitor",
+      "Repair",
+      "No fault"
+    ],
+    "work_kind": [
+      "Labor",
+      "Travel",
+      "Waiting"
+    ],
+    "source_type": [
+      "Material",
+      "Time"
+    ],
+    "billing_policy": [
+      "Warranty",
+      "Billable",
+      "Goodwill"
+    ]
+  },
+  "tables": {
+    "counts": [
+      {
+        "fieldname": "item",
+        "fieldtype": "Link",
+        "options": "Item",
+        "label": "Vật tư",
+        "reqd": 1,
+        "in_list_view": 1
+      },
+      {
+        "fieldname": "warehouse",
+        "fieldtype": "Link",
+        "options": "Warehouse",
+        "label": "Kho kiểm kê",
+        "reqd": 1,
+        "in_list_view": 1
+      },
+      {
+        "fieldname": "quantity",
+        "fieldtype": "Float",
+        "label": "Lượng thực tế",
+        "reqd": 1,
+        "in_list_view": 1
+      }
+    ],
+    "quantities": [
+      {
+        "fieldname": "row",
+        "fieldtype": "Data",
+        "label": "ID dòng kiểm kê",
+        "reqd": 1,
+        "in_list_view": 1
+      },
+      {
+        "fieldname": "quantity",
+        "fieldtype": "Float",
+        "label": "Lượng đếm thật",
+        "reqd": 1,
+        "in_list_view": 1
+      }
+    ],
+    "requirements": [
+      {
+        "fieldname": "item",
+        "fieldtype": "Link",
+        "options": "Item",
+        "label": "Vật tư",
+        "reqd": 1,
+        "in_list_view": 1
+      },
+      {
+        "fieldname": "warehouse",
+        "fieldtype": "Link",
+        "options": "Warehouse",
+        "label": "Kho",
+        "reqd": 1,
+        "in_list_view": 1
+      },
+      {
+        "fieldname": "quantity",
+        "fieldtype": "Float",
+        "label": "Số lượng",
+        "reqd": 1,
+        "in_list_view": 1
+      }
+    ],
+    "lines": [
+      {
+        "fieldname": "item",
+        "fieldtype": "Link",
+        "options": "Item",
+        "label": "Vật tư / dịch vụ",
+        "reqd": 1,
+        "in_list_view": 1
+      },
+      {
+        "fieldname": "quantity",
+        "fieldtype": "Float",
+        "label": "Số lượng",
+        "reqd": 1,
+        "in_list_view": 1
+      },
+      {
+        "fieldname": "rate",
+        "fieldtype": "Currency",
+        "label": "Đơn giá",
+        "reqd": 1,
+        "in_list_view": 1
+      }
+    ],
+    "measurements": [
+      {
+        "fieldname": "metric",
+        "fieldtype": "Data",
+        "label": "Chỉ tiêu",
+        "reqd": 1,
+        "in_list_view": 1
+      },
+      {
+        "fieldname": "value",
+        "fieldtype": "Float",
+        "label": "Giá trị",
+        "in_list_view": 1
+      },
+      {
+        "fieldname": "unit",
+        "fieldtype": "Data",
+        "label": "Đơn vị",
+        "reqd": 1,
+        "in_list_view": 1
+      }
+    ],
+    "observations": [
+      {
+        "fieldname": "key",
+        "fieldtype": "Data",
+        "label": "Mã checklist",
+        "reqd": 1,
+        "in_list_view": 1
+      },
+      {
+        "fieldname": "result",
+        "fieldtype": "Select",
+        "options": "Passed\nAbnormal\nNot applicable\nNot performed",
+        "label": "Kết quả",
+        "reqd": 1,
+        "in_list_view": 1,
+        "default": "Passed"
+      },
+      {
+        "fieldname": "value",
+        "fieldtype": "Float",
+        "label": "Giá trị",
+        "in_list_view": 1
+      },
+      {
+        "fieldname": "unit",
+        "fieldtype": "Data",
+        "label": "Đơn vị",
+        "in_list_view": 1
+      },
+      {
+        "fieldname": "reason",
+        "fieldtype": "Data",
+        "label": "Lý do"
+      }
+    ],
+    "findings": [
+      {
+        "fieldname": "description",
+        "fieldtype": "Data",
+        "label": "Bất thường",
+        "reqd": 1,
+        "in_list_view": 1
+      },
+      {
+        "fieldname": "severity",
+        "fieldtype": "Select",
+        "options": "Low\nMedium\nHigh\nUrgent",
+        "label": "Mức ảnh hưởng",
+        "reqd": 1,
+        "in_list_view": 1,
+        "default": "Medium"
+      },
+      {
+        "fieldname": "service_owner",
+        "fieldtype": "Link",
+        "options": "User",
+        "label": "Người theo tiếp",
+        "reqd": 1,
+        "in_list_view": 1
+      },
+      {
+        "fieldname": "due_at",
+        "fieldtype": "Datetime",
+        "label": "Hạn xử lý",
+        "reqd": 1
+      }
+    ]
+  },
+  "statusLabels": {
+    "Received": "Mới tiếp nhận",
+    "Triage": "Đang phân loại",
+    "Ready": "Đã phân loại",
+    "Active": "Đang xử lý",
+    "Planned": "Chờ phân công",
+    "Assigned": "Đã phân công",
+    "In progress": "Đang thực hiện",
+    "Restored": "Đã khôi phục",
+    "Accepted": "Đã nghiệm thu",
+    "Technically complete": "Hoàn tất kỹ thuật",
+    "Customer accepted": "Khách đã nghiệm thu",
+    "Closed": "Đã đóng",
+    "Cancelled": "Đã hủy",
+    "Rejected": "Đã từ chối",
+    "Started": "Đang tác nghiệp",
+    "Completed": "Đã hoàn thành",
+    "Incomplete": "Chưa hoàn thành",
+    "Scheduled": "Đã lên lịch",
+    "Open": "Mới phát hiện",
+    "Monitoring": "Đang theo dõi",
+    "Repair pending": "Chờ sửa chữa",
+    "Reviewed": "Đã xử lý",
+    "Revoked": "Đã thu hồi",
+    "Draft": "Bản nháp",
+    "Provisional": "Báo cáo tạm",
+    "Held": "Đang giữ chỗ",
+    "Consumed": "Đã xuất dùng",
+    "Passed": "Đạt",
+    "Abnormal": "Bất thường",
+    "Not applicable": "Không áp dụng",
+    "Not performed": "Chưa thực hiện",
+    "Urgent": "Khẩn cấp",
+    "High": "Cao",
+    "Medium": "Trung bình",
+    "Low": "Thấp",
+    "Repair": "Sửa chữa",
+    "Consultation": "Tư vấn",
+    "PM": "Bảo trì định kỳ",
+    "INCIDENT": "Sự cố",
+    "SERVICE_REQUEST": "Yêu cầu dịch vụ",
+    "PM_OCCURRENCE": "Kỳ bảo trì",
+    "Callback": "Tái phát",
+    "Related": "Có liên quan",
+    "New": "Sự cố mới",
+    "Monitor": "Theo dõi",
+    "No fault": "Không phát hiện lỗi",
+    "Labor": "Lao động",
+    "Travel": "Di chuyển",
+    "Waiting": "Chờ",
+    "Material": "Vật tư",
+    "Time": "Giờ công",
+    "Warranty": "Bảo hành",
+    "Billable": "Tính phí",
+    "Goodwill": "Hỗ trợ miễn phí"
+  },
+  "source": {
+    "path": "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js",
+    "sha256": "9b4e3019dfc865821ee414339ffdf3261cd390d1d57792001bbbf0592df009c4"
+  }
+}

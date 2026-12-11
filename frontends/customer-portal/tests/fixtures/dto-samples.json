@@ -1,0 +1,575 @@
+{
+  "bootstrap": {
+    "contract_version": "1.0",
+    "observed_at": "2026-12-09T19:30:23.189256+00:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "data": {
+      "user": "approver@p3.example.invalid",
+      "full_name": "P3 Approver",
+      "can_access": true,
+      "csrf_token": "fixture-redacted",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "customer_upload": false,
+      "subject_max_length": 140
+    }
+  },
+  "dashboard": {
+    "contract_version": "1.0",
+    "observed_at": "2026-12-09T19:30:23.198358+00:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "data": {
+      "counts": [
+        {
+          "status": "Active",
+          "total": 2
+        },
+        {
+          "status": "Accepted",
+          "total": 2
+        },
+        {
+          "status": "Received",
+          "total": 22
+        }
+      ],
+      "awaiting_estimates": 1,
+      "recent": [
+        {
+          "name": "emmquevrsp",
+          "subject": "P3 business quote expiry fixture",
+          "status": "Active",
+          "received_at": "2026-12-10T02:30:16.204050+07:00"
+        },
+        {
+          "name": "hileb2k1et",
+          "subject": "P3 revoke and stale fixture alpha",
+          "status": "Active",
+          "received_at": "2026-12-10T01:40:33.797792+07:00"
+        },
+        {
+          "name": "1hravamq02",
+          "subject": "P3 Browser — Bơm A rung bất thường cần kiểm tra áp suất",
+          "status": "Accepted",
+          "received_at": "2026-12-10T01:13:13.109930+07:00"
+        },
+        {
+          "name": "timtqkqol8",
+          "subject": "P3 HTTP concurrent intake fbbfad2e-ad22-458d-89d8-b47dfe124e6e",
+          "status": "Received",
+          "received_at": "2026-12-10T01:06:24.097444+07:00"
+        },
+        {
+          "name": "n3bn37b4eu",
+          "subject": "P3 alpha scope A — kiểm tra bơm 22",
+          "status": "Received",
+          "received_at": "2026-12-10T00:45:44.350765+07:00"
+        }
+      ]
+    },
+    "page": {
+      "offset": 0,
+      "limit": 5,
+      "has_more": true
+    }
+  },
+  "requests": {
+    "contract_version": "1.0",
+    "observed_at": "2026-12-09T19:30:23.205424+00:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "data": {
+      "items": [
+        {
+          "name": "emmquevrsp",
+          "subject": "P3 business quote expiry fixture",
+          "status": "Active",
+          "received_at": "2026-12-10T02:30:16.204050+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "hileb2k1et",
+          "subject": "P3 revoke and stale fixture alpha",
+          "status": "Active",
+          "received_at": "2026-12-10T01:40:33.797792+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "1hravamq02",
+          "subject": "P3 Browser — Bơm A rung bất thường cần kiểm tra áp suất",
+          "status": "Accepted",
+          "received_at": "2026-12-10T01:13:13.109930+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "timtqkqol8",
+          "subject": "P3 HTTP concurrent intake fbbfad2e-ad22-458d-89d8-b47dfe124e6e",
+          "status": "Received",
+          "received_at": "2026-12-10T01:06:24.097444+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "n3bn37b4eu",
+          "subject": "P3 alpha scope A — kiểm tra bơm 22",
+          "status": "Received",
+          "received_at": "2026-12-10T00:45:44.350765+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "n3asem5s9d",
+          "subject": "P3 alpha scope A — kiểm tra bơm 21",
+          "status": "Received",
+          "received_at": "2026-12-10T00:45:43.350765+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "n3a1k5kjpe",
+          "subject": "P3 alpha scope A — kiểm tra bơm 20",
+          "status": "Received",
+          "received_at": "2026-12-10T00:45:42.350765+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "n3apfjjafu",
+          "subject": "P3 alpha scope A — kiểm tra bơm 19",
+          "status": "Received",
+          "received_at": "2026-12-10T00:45:41.350765+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "n3as0bmjn9",
+          "subject": "P3 alpha scope A — kiểm tra bơm 18",
+          "status": "Received",
+          "received_at": "2026-12-10T00:45:40.350765+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "n3a48pt05c",
+          "subject": "P3 alpha scope A — kiểm tra bơm 17",
+          "status": "Received",
+          "received_at": "2026-12-10T00:45:39.350765+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "n3a2g5gbit",
+          "subject": "P3 alpha scope A — kiểm tra bơm 16",
+          "status": "Received",
+          "received_at": "2026-12-10T00:45:38.350765+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "n3a481vq3h",
+          "subject": "P3 alpha scope A — kiểm tra bơm 15",
+          "status": "Received",
+          "received_at": "2026-12-10T00:45:37.350765+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "n3a0ni13ka",
+          "subject": "P3 alpha scope A — kiểm tra bơm 14",
+          "status": "Received",
+          "received_at": "2026-12-10T00:45:36.350765+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "n39p013dk6",
+          "subject": "P3 alpha scope A — kiểm tra bơm 13",
+          "status": "Received",
+          "received_at": "2026-12-10T00:45:35.350765+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "n3925fi617",
+          "subject": "P3 alpha scope A — kiểm tra bơm 12",
+          "status": "Received",
+          "received_at": "2026-12-10T00:45:34.350765+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "n39r4f4sj8",
+          "subject": "P3 alpha scope A — kiểm tra bơm 11",
+          "status": "Received",
+          "received_at": "2026-12-10T00:45:33.350765+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "n39jrpsdd5",
+          "subject": "P3 alpha scope A — kiểm tra bơm 10",
+          "status": "Received",
+          "received_at": "2026-12-10T00:45:32.350765+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "n39l5lailq",
+          "subject": "P3 alpha scope A — kiểm tra bơm 09",
+          "status": "Received",
+          "received_at": "2026-12-10T00:45:31.350765+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "n39m1o1r49",
+          "subject": "P3 alpha scope A — kiểm tra bơm 08",
+          "status": "Received",
+          "received_at": "2026-12-10T00:45:30.350765+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        },
+        {
+          "name": "n39vffifhj",
+          "subject": "P3 alpha scope A — kiểm tra bơm 07",
+          "status": "Received",
+          "received_at": "2026-12-10T00:45:29.350765+07:00",
+          "equipment": "n35gugpn5s",
+          "site": "n34mqsoda1"
+        }
+      ]
+    },
+    "page": {
+      "offset": 0,
+      "limit": 20,
+      "has_more": true
+    }
+  },
+  "catalog": {
+    "contract_version": "1.0",
+    "observed_at": "2026-12-09T19:30:23.211782+00:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "data": {
+      "items": [
+        {
+          "name": "n34mqsoda1",
+          "title": "P3 alpha · Site A",
+          "company": "P3 An Phúc Synthetic",
+          "customer": "P3 Customer A"
+        }
+      ]
+    },
+    "page": {
+      "offset": 0,
+      "limit": 50,
+      "has_more": false
+    }
+  },
+  "equipment_list": {
+    "contract_version": "1.0",
+    "observed_at": "2026-12-09T19:30:23.219615+00:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "data": {
+      "items": [
+        {
+          "name": "n35gugpn5s",
+          "equipment_code": "P3-PUMP-A",
+          "model": "P3 alpha Pump A",
+          "serial_number": "P3-serial-A",
+          "status": "Active",
+          "site": "n34mqsoda1"
+        }
+      ]
+    },
+    "page": {
+      "offset": 0,
+      "limit": 20,
+      "has_more": false
+    }
+  },
+  "equipment_detail": {
+    "contract_version": "1.0",
+    "observed_at": "2026-12-09T19:30:23.228863+00:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "data": {
+      "source": {
+        "doctype": "SHD Equipment",
+        "name": "n35gugpn5s",
+        "revision": 1,
+        "modified": "2026-12-10T00:55:22.107574+07:00"
+      },
+      "equipment_code": "P3-PUMP-A",
+      "model": "P3 alpha Pump A",
+      "serial_number": "P3-serial-A",
+      "status": "Active",
+      "site": {
+        "name": "n34mqsoda1",
+        "title": "P3 alpha · Site A"
+      }
+    }
+  },
+  "request_detail": {
+    "contract_version": "1.0",
+    "observed_at": "2026-12-09T19:30:23.250954+00:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "data": {
+      "request": {
+        "source": {
+          "doctype": "SHD Request",
+          "name": "n38f8r3kvl",
+          "revision": 6,
+          "modified": "2026-12-10T01:06:26.034150+07:00"
+        },
+        "status": "Accepted",
+        "subject": "P3 alpha scope A — kiểm tra bơm 02",
+        "equipment": {
+          "doctype": "SHD Equipment",
+          "name": "n35gugpn5s",
+          "revision": 1,
+          "modified": "2026-12-10T00:55:22.107574+07:00"
+        },
+        "response_due": "2026-12-10T01:15:24.350765+07:00",
+        "restoration_due": "2026-12-10T04:45:24.350765+07:00",
+        "restored_at": "2026-12-10T01:06:25.624671+07:00",
+        "accepted_at": "2026-12-10T01:06:25.849058+07:00",
+        "site": {
+          "name": "n34mqsoda1",
+          "title": "P3 alpha · Site A"
+        },
+        "received_at": "2026-12-10T00:45:24.350765+07:00",
+        "acknowledged_at": "2026-12-10T01:03:22.606246+07:00",
+        "closed_at": null
+      },
+      "work_orders": [
+        {
+          "source": {
+            "doctype": "SHD Work Order",
+            "name": "rq02nb97km",
+            "revision": 6,
+            "modified": "2026-12-10T01:06:26.023211+07:00"
+          },
+          "status": "Customer accepted",
+          "scope": "P3 HTTP maintenance",
+          "can_accept": false
+        }
+      ],
+      "active_waits": [],
+      "estimate": {
+        "source": {
+          "doctype": "SHD Estimate",
+          "name": "ti9o87p35i",
+          "revision": 2,
+          "modified": "2026-12-10T01:06:25.399540+07:00"
+        },
+        "status": "Approved",
+        "work_order": "rq02nb97km",
+        "binding_hash": "c6ac6c1c9844a577e21ec6dcba622b9d47b656685070f93afa5725cc5a4fb25b",
+        "expires_at": "2026-12-11T01:06:24.863613+07:00",
+        "currency": "VND",
+        "amount": "125000.0",
+        "lines": [
+          {
+            "item": "P3-SERVICE",
+            "quantity": "1",
+            "rate": "125000"
+          }
+        ],
+        "can_decide": false
+      },
+      "estimates": [
+        {
+          "source": {
+            "doctype": "SHD Estimate",
+            "name": "ti9o87p35i",
+            "revision": 2,
+            "modified": "2026-12-10T01:06:25.399540+07:00"
+          },
+          "status": "Approved",
+          "work_order": "rq02nb97km",
+          "binding_hash": "c6ac6c1c9844a577e21ec6dcba622b9d47b656685070f93afa5725cc5a4fb25b",
+          "expires_at": "2026-12-11T01:06:24.863613+07:00",
+          "currency": "VND",
+          "amount": "125000.0",
+          "lines": [
+            {
+              "item": "P3-SERVICE",
+              "quantity": "1",
+              "rate": "125000"
+            }
+          ],
+          "can_decide": false
+        }
+      ],
+      "actions": {
+        "approve_estimate": false,
+        "reject_estimate": false,
+        "accept_work": false
+      }
+    }
+  },
+  "timeline": {
+    "contract_version": "1.0",
+    "observed_at": "2026-12-09T19:30:23.340827+00:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "data": {
+      "items": [
+        {
+          "name": "tikpn5t4jc",
+          "event_type": "IncidentRestorationProjected",
+          "aggregate_type": "SHD Request",
+          "aggregate_id": "n38f8r3kvl",
+          "aggregate_version": 6,
+          "occurred_at": "2026-12-10T01:06:26.038123+07:00"
+        },
+        {
+          "name": "tikg7vek61",
+          "event_type": "CustomerAcceptanceRecorded",
+          "aggregate_type": "SHD Work Order",
+          "aggregate_id": "rq02nb97km",
+          "aggregate_version": 6,
+          "occurred_at": "2026-12-10T01:06:25.849058+07:00"
+        },
+        {
+          "name": "tiiu7kdhi8",
+          "event_type": "IncidentRestorationProjected",
+          "aggregate_type": "SHD Request",
+          "aggregate_id": "n38f8r3kvl",
+          "aggregate_version": 5,
+          "occurred_at": "2026-12-10T01:06:25.798118+07:00"
+        },
+        {
+          "name": "tigq0kdct8",
+          "event_type": "Created",
+          "aggregate_type": "SHD Visit",
+          "aggregate_id": "tigtnt3896",
+          "aggregate_version": 1,
+          "occurred_at": "2026-12-10T01:06:25.678751+07:00"
+        },
+        {
+          "name": "tih7fl7ldb",
+          "event_type": "WorkOrderRestored",
+          "aggregate_type": "SHD Work Order",
+          "aggregate_id": "rq02nb97km",
+          "aggregate_version": 5,
+          "occurred_at": "2026-12-10T01:06:25.624671+07:00"
+        },
+        {
+          "name": "tiffeelq77",
+          "event_type": "WorkOrderAssigned",
+          "aggregate_type": "SHD Work Order",
+          "aggregate_id": "rq02nb97km",
+          "aggregate_version": 3,
+          "occurred_at": "2026-12-10T01:06:25.573721+07:00"
+        },
+        {
+          "name": "tie9p3jefj",
+          "event_type": "EstimateApproved",
+          "aggregate_type": "SHD Estimate",
+          "aggregate_id": "ti9o87p35i",
+          "aggregate_version": 2,
+          "occurred_at": "2026-12-10T01:06:25.404719+07:00"
+        },
+        {
+          "name": "tiak1amr96",
+          "event_type": "EstimateProposed",
+          "aggregate_type": "SHD Work Order",
+          "aggregate_id": "rq02nb97km",
+          "aggregate_version": 2,
+          "occurred_at": "2026-12-10T01:06:25.052003+07:00"
+        },
+        {
+          "name": "tiaq2po7rf",
+          "event_type": "Created",
+          "aggregate_type": "SHD Estimate",
+          "aggregate_id": "ti9o87p35i",
+          "aggregate_version": 1,
+          "occurred_at": "2026-12-10T01:06:24.984638+07:00"
+        },
+        {
+          "name": "tih944cvak",
+          "event_type": "VisitCompleted",
+          "aggregate_type": "SHD Visit",
+          "aggregate_id": "tigtnt3896",
+          "aggregate_version": 2,
+          "occurred_at": "2026-12-10T01:06:24.698640+07:00"
+        },
+        {
+          "name": "tigf6b3isv",
+          "event_type": "VisitStarted",
+          "aggregate_type": "SHD Work Order",
+          "aggregate_id": "rq02nb97km",
+          "aggregate_version": 4,
+          "occurred_at": "2026-12-10T01:06:23.582262+07:00"
+        },
+        {
+          "name": "rq0dpqf2e8",
+          "event_type": "IncidentRestorationProjected",
+          "aggregate_type": "SHD Request",
+          "aggregate_id": "n38f8r3kvl",
+          "aggregate_version": 4,
+          "occurred_at": "2026-12-10T01:03:24.897657+07:00"
+        },
+        {
+          "name": "rq0ol8sr4i",
+          "event_type": "Created",
+          "aggregate_type": "SHD Work Order",
+          "aggregate_id": "rq02nb97km",
+          "aggregate_version": 1,
+          "occurred_at": "2026-12-10T01:03:24.886658+07:00"
+        },
+        {
+          "name": "rptesucco6",
+          "event_type": "RequestTriaged",
+          "aggregate_type": "SHD Request",
+          "aggregate_id": "n38f8r3kvl",
+          "aggregate_version": 2,
+          "occurred_at": "2026-12-10T01:03:24.596332+07:00"
+        },
+        {
+          "name": "rpuv269lf2",
+          "event_type": "RequestAcknowledged",
+          "aggregate_type": "SHD Request",
+          "aggregate_id": "n38f8r3kvl",
+          "aggregate_version": 3,
+          "occurred_at": "2026-12-10T01:03:22.606246+07:00"
+        },
+        {
+          "name": "n38cidble8",
+          "event_type": "Created",
+          "aggregate_type": "SHD Request",
+          "aggregate_id": "n38f8r3kvl",
+          "aggregate_version": 1,
+          "occurred_at": "2026-12-10T00:55:22.469077+07:00"
+        }
+      ]
+    },
+    "page": {
+      "offset": 0,
+      "limit": 20,
+      "has_more": false
+    }
+  },
+  "files": {
+    "contract_version": "1.0",
+    "observed_at": "2026-12-09T19:30:23.363394+00:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "data": {
+      "items": [
+        {
+          "name": "c7e2807bb4",
+          "file_name": "p3-report-A.txt",
+          "file_url": "/private/files/p3-report-A.txt",
+          "file_size": 36,
+          "attached_to_doctype": "SHD Request",
+          "attached_to_name": "n38gnf90vo"
+        }
+      ]
+    },
+    "page": {
+      "offset": 0,
+      "limit": 20,
+      "has_more": false
+    }
+  }
+}

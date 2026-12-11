@@ -1,0 +1,78 @@
+{
+  "run_id": "2026-12-10-p4-recovery-browser-001",
+  "started_at": "2026-12-10T06:41:35.169486+00:00",
+  "task_ids": [
+    "P4-Operations",
+    "P4-Technician",
+    "P4-UAT"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "browser",
+  "environment": {
+    "browser": "Existing visible Microsoft Edge via task-scoped chrome-devtools MCP copy",
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "WorkspaceBrowser real native MCP actions",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "01-pending-metadata",
+      "status": "PASS",
+      "expected": [
+        "Còn lượt gửi chưa xác nhận",
+        "Kiểm tra lượt gửi"
+      ],
+      "actual": {
+        "snapshot": "snapshots/01-pending-metadata.txt",
+        "screenshot": "screenshots/01-pending-metadata.png",
+        "checks": {}
+      },
+      "explanation": "Fixture opaque metadata trỏ tới command đã commit và HTTP client đã bỏ body; không giả response API, không lưu payload.",
+      "document_ids": []
+    },
+    {
+      "test_id": "02-receipt-applied",
+      "status": "PASS",
+      "expected": [
+        "Đã khôi phục kết quả lượt gửi trước",
+        "n0je7509sd"
+      ],
+      "actual": {
+        "snapshot": "snapshots/02-receipt-applied.txt",
+        "screenshot": "screenshots/02-receipt-applied.png",
+        "checks": {}
+      },
+      "explanation": "UI gọi actor-bound receipt thật, khôi phục kết quả và xóa pending đã xác định.",
+      "document_ids": []
+    },
+    {
+      "test_id": "03-open-committed-result",
+      "status": "PASS",
+      "expected": [
+        "n0je7509sd",
+        "P4 actual committed TLS reply discarded"
+      ],
+      "actual": {
+        "snapshot": "snapshots/03-open-committed-result.txt",
+        "screenshot": "screenshots/03-open-committed-result.png",
+        "checks": {}
+      },
+      "explanation": "Điều hướng đến đúng Request đã commit một lần sau discarded reply/replay.",
+      "document_ids": []
+    }
+  ],
+  "limitations": [
+    "Owned local synthetic P4 sites; browser evidence is separate from native concurrency and ledger checks."
+  ],
+  "finished_at": "2026-12-10T06:41:41.205791+00:00",
+  "overall_status": "PASS"
+}

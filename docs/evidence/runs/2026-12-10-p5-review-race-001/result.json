@@ -1,0 +1,52 @@
+{
+  "run_id": "2026-12-10-p5-review-race-001",
+  "started_at": "2026-12-10T10:49:06.600255+00:00",
+  "task_ids": [
+    "P5-review-race"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "http/concurrency",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "python <private-temp>/p5-review-race.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "reject-approve-single-winner",
+      "status": "PASS",
+      "expected": "Concurrent reject/confirm same tenant/version has exactly one serialized winner",
+      "actual": {
+        "statuses": [
+          200,
+          409
+        ],
+        "tenant_id": "8b1b8af7-6e24-44c1-891d-6cd62c4df5b1"
+      }
+    },
+    {
+      "test_id": "rejected-race-no-provision",
+      "status": "PASS",
+      "expected": "Reject winner cannot leave provisioning intent or site URL",
+      "actual": {
+        "review": "Rejected",
+        "operation_id": null,
+        "site_url": null
+      }
+    }
+  ],
+  "limitations": [
+    "Two real HTTPS Admin sessions and MariaDB row locking. No forced race winner, fake state, clock or attempts."
+  ],
+  "finished_at": "2026-12-10T10:49:13.994150+00:00",
+  "overall_status": "PASS"
+}

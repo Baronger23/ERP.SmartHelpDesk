@@ -1,0 +1,117 @@
+{
+  "run_id": "2026-12-10-p5-recovery-001",
+  "started_at": "2026-12-10T08:36:11.601923+00:00",
+  "task_ids": [
+    "P5-T2",
+    "P5-T3"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "native/http/concurrency",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "onboarding_recovery.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "alpha-active-before-fault",
+      "status": "PASS",
+      "expected": "Fault drills wait until browser Alpha provisioning completes",
+      "actual": {
+        "tenant_id": "5ede7041-320a-47d1-9ab1-eb466cd54447",
+        "lifecycle": "Active"
+      }
+    },
+    {
+      "test_id": "beta-register",
+      "status": "PASS",
+      "expected": "Independent Beta owner requests an actual tenant",
+      "actual": {
+        "http": 201,
+        "tenant_id": "cb9fe040-2922-4388-a731-1656695cb112"
+      }
+    },
+    {
+      "test_id": "concurrent-approval",
+      "status": "PASS",
+      "expected": "Two real MariaDB HTTP approvals serialize to one winner",
+      "actual": {
+        "statuses": [
+          202,
+          409
+        ],
+        "codes": [
+          null,
+          "VERSION_CONFLICT"
+        ]
+      }
+    },
+    {
+      "test_id": "duplicate-approval",
+      "status": "PASS",
+      "expected": "Same approval key returns original operation despite changed version",
+      "actual": {
+        "http": 202,
+        "operation_id": "b1e19f81-a601-4742-83ac-b919549e24e5"
+      }
+    },
+    {
+      "test_id": "actual-worker-crash",
+      "status": "PASS",
+      "expected": "Worker exit97 occurs after real bootstrap effect, before DB acknowledgement; initial transient retry also observed",
+      "actual": {
+        "operation_id": "b1e19f81-a601-4742-83ac-b919549e24e5",
+        "status": "Running",
+        "step": "bootstrap",
+        "attempts": 2,
+        "completed_steps": [
+          "allocate",
+          "install"
+        ],
+        "worker_alive": false
+      }
+    },
+    {
+      "test_id": "one-bootstrap-effect",
+      "status": "PASS",
+      "expected": "Exactly one owned resource has completed bootstrap postcondition",
+      "actual": {
+        "resource_count": 1,
+        "bootstrap_checkpoint": true
+      }
+    },
+    {
+      "test_id": "automatic-recovery-active",
+      "status": "PASS",
+      "expected": "Restarted worker recovers same provision, reuses bootstrap and automatically activates",
+      "actual": {
+        "tenant_id": "cb9fe040-2922-4388-a731-1656695cb112",
+        "lifecycle": "Active",
+        "valid_until": null,
+        "activation_operation": "a1f9132b-6673-46d8-9a64-18fcc05a622b"
+      }
+    },
+    {
+      "test_id": "invitation-idempotent",
+      "status": "PASS",
+      "expected": "Replayed bootstrap preserves native invitation token/delivery rather than rotating it",
+      "actual": {
+        "private_outbox_unchanged": true
+      }
+    }
+  ],
+  "limitations": [
+    "Owned Beta only; synthetic fault protocol and explicit lease expiry do not alter system clock. Existing legacy/P3/P4 resources are not reset."
+  ],
+  "finished_at": "2026-12-10T08:38:36.445130+00:00",
+  "overall_status": "PASS"
+}

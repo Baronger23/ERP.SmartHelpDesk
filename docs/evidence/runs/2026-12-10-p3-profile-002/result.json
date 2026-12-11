@@ -1,0 +1,145 @@
+{
+  "run_id": "2026-12-10-p3-profile-002",
+  "started_at": "2026-12-09T19:24:11.856267+00:00",
+  "finished_at": "2026-12-09T19:25:43.038595+00:00",
+  "task_ids": [
+    "P3-bootstrap-regression",
+    "P2-admission"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "P3 closeout manifest"
+  },
+  "layer": "native/HTTP",
+  "environment": {
+    "pool": "dec09a owned new P3 canary"
+  },
+  "commands": [
+    {
+      "command": "portal_profile_canary.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P3-profile-register",
+      "status": "PASS",
+      "expected": "P3-profile-register",
+      "actual": {
+        "http": 201,
+        "error": null
+      }
+    },
+    {
+      "test_id": "P3-profile-confirm",
+      "status": "PASS",
+      "expected": "P3-profile-confirm",
+      "actual": {
+        "http": 202
+      }
+    },
+    {
+      "test_id": "P3-profile-fresh-bootstrap",
+      "status": "PASS",
+      "expected": "P3-profile-fresh-bootstrap",
+      "actual": {
+        "operation_id": "1ea55125-3e28-412c-bb36-75ac4ba56735",
+        "tenant_id": "cf987ad0-6926-4a57-a7f4-881b6b82e1b3",
+        "kind": "provision",
+        "status": "Succeeded",
+        "step": "complete",
+        "attempts": 1,
+        "error_code": null,
+        "next_retry_at": null,
+        "completed_steps": [
+          "allocate",
+          "install",
+          "bootstrap",
+          "verify"
+        ]
+      }
+    },
+    {
+      "test_id": "P3-profile-Pending-unpublished",
+      "status": "PASS",
+      "expected": "P3-profile-Pending-unpublished",
+      "actual": {
+        "lifecycle": "Ready",
+        "license": "Pending"
+      }
+    },
+    {
+      "test_id": "P3-profile-native-precision",
+      "status": "PASS",
+      "expected": "P3-profile-native-precision",
+      "actual": {
+        "version": "vnd-demo-1",
+        "currency": "VND",
+        "currency_precision": 0,
+        "rounding_method": "Banker's Rounding",
+        "tax_policy": "untaxed-demo",
+        "amount_precision": 0,
+        "rate_precision": 6,
+        "quantity_precision": 6
+      }
+    },
+    {
+      "test_id": "P3-profile-native-currency-display-default",
+      "status": "PASS",
+      "expected": "P3-profile-native-currency-display-default",
+      "actual": {
+        "currency": "VND"
+      }
+    },
+    {
+      "test_id": "P3-profile-no-business-seed",
+      "status": "PASS",
+      "expected": "P3-profile-no-business-seed",
+      "actual": {
+        "Customer": 0,
+        "SHD Equipment": 0,
+        "SHD Request": 0,
+        "SHD Estimate": 0,
+        "Sales Invoice": 0
+      }
+    },
+    {
+      "test_id": "P3-profile-Pending-denies-/portal/",
+      "status": "PASS",
+      "expected": "P3-profile-Pending-denies-/portal/",
+      "actual": {
+        "http": 421
+      }
+    },
+    {
+      "test_id": "P3-profile-Pending-denies-/portal/requests/x",
+      "status": "PASS",
+      "expected": "P3-profile-Pending-denies-/portal/requests/x",
+      "actual": {
+        "http": 421
+      }
+    },
+    {
+      "test_id": "P3-profile-Pending-denies-/api/method/smart_helpdesk.portal_workspace.bootstrap",
+      "status": "PASS",
+      "expected": "P3-profile-Pending-denies-/api/method/smart_helpdesk.portal_workspace.bootstrap",
+      "actual": {
+        "http": 421
+      }
+    },
+    {
+      "test_id": "P3-profile-Pending-denies-/private/files/x.txt",
+      "status": "PASS",
+      "expected": "P3-profile-Pending-denies-/private/files/x.txt",
+      "actual": {
+        "http": 421
+      }
+    }
+  ],
+  "limitations": [
+    "Canary intentionally stays Ready/Pending, no production migration"
+  ],
+  "overall_status": "PASS"
+}

@@ -1,0 +1,130 @@
+{
+  "run_id": "2026-12-10-p5-p1-transport-001",
+  "started_at": "2026-12-10T08:44:08.281548+00:00",
+  "finished_at": "2026-12-10T08:44:42.162522+00:00",
+  "task_ids": [
+    "P1"
+  ],
+  "layer": "http/realtime/queue",
+  "code_ref": {
+    "base_sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "dirty": true
+  },
+  "environment": {
+    "sites": [
+      "shd-test.p1-p5-regression-dec10-ais.localhost",
+      "shd-test.p1-p5-regression-dec10-bms.localhost"
+    ]
+  },
+  "commands": [
+    {
+      "command": "transport.py --run-id p5-regression-dec10",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P1-T1-AIS-csrf",
+      "status": "PASS",
+      "expected": "Actual boot session rejects bad CSRF and accepts correct CSRF",
+      "actual": {
+        "invalid": 400,
+        "valid": 200
+      }
+    },
+    {
+      "test_id": "P1-T2-AIS-same-native-id",
+      "status": "PASS",
+      "expected": "Same native stock entry ID contains tenant-specific Company and quantity",
+      "actual": {
+        "status": 200,
+        "company": "AIS Synthetic",
+        "qty": [
+          3.0
+        ]
+      }
+    },
+    {
+      "test_id": "P1-T2-AIS-run-sentinel",
+      "status": "PASS",
+      "expected": "Same persisted run ID resolves to own objective",
+      "actual": 200
+    },
+    {
+      "test_id": "P1-T1-BMS-csrf",
+      "status": "PASS",
+      "expected": "Actual boot session rejects bad CSRF and accepts correct CSRF",
+      "actual": {
+        "invalid": 400,
+        "valid": 200
+      }
+    },
+    {
+      "test_id": "P1-T2-BMS-same-native-id",
+      "status": "PASS",
+      "expected": "Same native stock entry ID contains tenant-specific Company and quantity",
+      "actual": {
+        "status": 200,
+        "company": "BMS Synthetic",
+        "qty": [
+          5.0
+        ]
+      }
+    },
+    {
+      "test_id": "P1-T2-BMS-run-sentinel",
+      "status": "PASS",
+      "expected": "Same persisted run ID resolves to own objective",
+      "actual": 200
+    },
+    {
+      "test_id": "P1-T2-realtime",
+      "status": "PASS",
+      "expected": "Both live sockets receive exactly their event, forged namespace refused",
+      "actual": {
+        "ready": 2,
+        "events": [
+          [
+            {
+              "site": "shd-test.p1-p5-regression-dec10-ais.localhost",
+              "tag": "AIS-ONLY-EVENT"
+            }
+          ],
+          [
+            {
+              "site": "shd-test.p1-p5-regression-dec10-bms.localhost",
+              "tag": "BMS-ONLY-EVENT"
+            }
+          ]
+        ],
+        "foreignConnected": false,
+        "errors": []
+      }
+    },
+    {
+      "test_id": "P1-T3-concurrent-job-ids",
+      "status": "PASS",
+      "expected": "Both same-ID jobs succeed in their own namespace",
+      "actual": [
+        {
+          "site": "shd-test.p1-p5-regression-dec10-ais.localhost",
+          "user": "service@p1.example.invalid",
+          "db": "_72199e610818f29a",
+          "pid": 7860,
+          "tag": "concurrent-shared"
+        },
+        {
+          "site": "shd-test.p1-p5-regression-dec10-bms.localhost",
+          "user": "service@p1.example.invalid",
+          "db": "_caa6ae90b09c3337",
+          "pid": 7860,
+          "tag": "concurrent-shared"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "AI runtime records are synthetic terminal fixtures; no model calls."
+  ],
+  "overall_status": "PASS"
+}

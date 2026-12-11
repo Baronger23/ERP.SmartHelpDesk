@@ -1,0 +1,67 @@
+{
+  "run_id": "2026-12-10-p5-legacy-contract-001",
+  "started_at": "2026-12-10T10:47:03.666522+00:00",
+  "task_ids": [
+    "P5-legacy-contract"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "http",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "python <private-temp>/p5-legacy-compat.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "legacy-four-field-registration",
+      "status": "PASS",
+      "expected": "Unmodified P2 request payload remains valid and manual",
+      "actual": {
+        "http": 201,
+        "tenant_id": "eda67b3e-8267-47b4-97d0-ccee83f5ba06",
+        "activation_policy": "Manual"
+      }
+    },
+    {
+      "test_id": "legacy-replay",
+      "status": "PASS",
+      "expected": "Legacy request receipt/body hash replays",
+      "actual": {
+        "http": 201
+      }
+    },
+    {
+      "test_id": "legacy-usage-shape",
+      "status": "PASS",
+      "expected": "Deprecated compatibility fields retained without billing behavior",
+      "actual": {
+        "http": 200,
+        "billing_mode": "manual_activation",
+        "price": null
+      }
+    },
+    {
+      "test_id": "legacy-review-no-resource",
+      "status": "PASS",
+      "expected": "Retain audit/slug, release reservation, never allocate legacy compatibility fixture",
+      "actual": {
+        "http": 200,
+        "review": "Rejected"
+      }
+    }
+  ],
+  "limitations": [
+    "No tenant site/database allocated; this compatibility request stays rejected with audit history."
+  ],
+  "finished_at": "2026-12-10T10:47:09.610350+00:00",
+  "overall_status": "PASS"
+}

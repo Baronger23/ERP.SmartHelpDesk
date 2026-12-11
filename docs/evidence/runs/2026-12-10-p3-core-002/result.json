@@ -1,0 +1,639 @@
+{
+  "run_id": "2026-12-10-p3-core-002",
+  "started_at": "2026-12-09T19:50:51.623851+00:00",
+  "task_ids": [
+    "P3-T1",
+    "P3-T2",
+    "P3-T3",
+    "P3-T4"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "browser",
+  "environment": {
+    "browser": "Existing visible Microsoft Edge via task-scoped chrome-devtools MCP copy",
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "PortalBrowser native MCP actions, no API/DOM mocks",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "core-01-login",
+      "status": "PASS",
+      "expected": [
+        "Chào mừng trở lại"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-01-login.txt",
+        "screenshot": "screenshots/core-01-login.png",
+        "checks": {}
+      },
+      "explanation": "Khách mở Portal Beta đúng canonical host trước đăng nhập.",
+      "document_ids": []
+    },
+    {
+      "test_id": "core-02-dashboard",
+      "status": "PASS",
+      "expected": [
+        "P3 beta",
+        "Yêu cầu gần đây"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-02-dashboard.txt",
+        "screenshot": "screenshots/core-02-dashboard.png",
+        "checks": {}
+      },
+      "explanation": "Khách thấy dashboard thật của Beta, độc lập tenant Alpha.",
+      "document_ids": []
+    },
+    {
+      "test_id": "core-03-intake-filled",
+      "status": "PASS",
+      "expected": [
+        "P3 FINAL 002 — kiểm tra và khôi phục bơm Beta",
+        "P3 beta Pump A",
+        "140 ký tự"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-03-intake-filled.txt",
+        "screenshot": "screenshots/core-03-intake-filled.png",
+        "checks": {}
+      },
+      "explanation": "Khách chọn thiết bị Beta và kiểm nội dung trong giới hạn schema140 ký tự.",
+      "document_ids": []
+    },
+    {
+      "test_id": "core-04-intake-confirm",
+      "status": "PASS",
+      "expected": [
+        "Gửi yêu cầu bảo trì?",
+        "P3 FINAL 002 — kiểm tra và khôi phục bơm Beta"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-04-intake-confirm.txt",
+        "screenshot": "screenshots/core-04-intake-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Khách xác nhận gửi yêu cầu; tiếp theo dùng double-click thật để kiểm busy guard.",
+      "document_ids": []
+    },
+    {
+      "test_id": "core-05-received",
+      "status": "PASS",
+      "expected": [
+        "qqfos43but",
+        "Đã tiếp nhận",
+        "Tiếp nhận yêu cầu"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-05-received.txt",
+        "screenshot": "screenshots/core-05-received.png",
+        "checks": {}
+      },
+      "explanation": "Double-click chỉ đưa tới một mã yêu cầu; timeline dùng sự kiện backend.",
+      "document_ids": [
+        "qqfos43but"
+      ]
+    },
+    {
+      "test_id": "core-06-staff-login",
+      "status": "PASS",
+      "expected": [
+        "Sign In"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-06-staff-login.txt",
+        "screenshot": "screenshots/core-06-staff-login.png",
+        "checks": {}
+      },
+      "explanation": "Nhân viên đăng nhập Desk trong context riêng, không proxy quyền cho khách.",
+      "document_ids": [
+        "qqfos43but"
+      ]
+    },
+    {
+      "test_id": "core-07-native-request",
+      "status": "PASS",
+      "expected": [
+        "P3 FINAL 002 — kiểm tra và khôi phục bơm Beta",
+        "qqfos43but"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-07-native-request.txt",
+        "screenshot": "screenshots/core-07-native-request.png",
+        "checks": {}
+      },
+      "explanation": "Desk nhận đúng yêu cầu khách vừa tạo trên React.",
+      "document_ids": [
+        "qqfos43but"
+      ]
+    },
+    {
+      "test_id": "core-08-triage-filled",
+      "status": "PASS",
+      "expected": [
+        "P3 final xác nhận",
+        "n3oh252m47"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-08-triage-filled.txt",
+        "screenshot": "screenshots/core-08-triage-filled.png",
+        "checks": {}
+      },
+      "explanation": "Nhân viên xác nhận hợp đồng, mức ưu tiên và người phụ trách trước ghi.",
+      "document_ids": [
+        "qqfos43but"
+      ]
+    },
+    {
+      "test_id": "core-09-triaged",
+      "status": "PASS",
+      "expected": [
+        "Đã phân loại",
+        "Hạn phản hồi",
+        "Hạn khôi phục"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-09-triaged.txt",
+        "screenshot": "screenshots/core-09-triaged.png",
+        "checks": {
+          "ready": true
+        }
+      },
+      "explanation": "Backend tính SLA và phân loại bằng command hiện tại.",
+      "document_ids": [
+        "qqfos43but"
+      ]
+    },
+    {
+      "test_id": "core-10-response-filled",
+      "status": "PASS",
+      "expected": [
+        "P3 final đã phản hồi",
+        "Thời điểm thực tế"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-10-response-filled.txt",
+        "screenshot": "screenshots/core-10-response-filled.png",
+        "checks": {}
+      },
+      "explanation": "Nhân viên ghi nội dung phản hồi cùng thời gian thực lấy từ server.",
+      "document_ids": [
+        "qqfos43but"
+      ]
+    },
+    {
+      "test_id": "core-11-response-recorded",
+      "status": "PASS",
+      "expected": [
+        "Đã phản hồi lúc"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-11-response-recorded.txt",
+        "screenshot": "screenshots/core-11-response-recorded.png",
+        "checks": {}
+      },
+      "explanation": "Lần phản hồi đầu tiên được lưu vào hồ sơ.",
+      "document_ids": [
+        "qqfos43but"
+      ]
+    },
+    {
+      "test_id": "core-12-package-filled",
+      "status": "PASS",
+      "expected": [
+        "P3 FINAL kiểm tra",
+        "Bắt buộc để khôi phục"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-12-package-filled.txt",
+        "screenshot": "screenshots/core-12-package-filled.png",
+        "checks": {}
+      },
+      "explanation": "Nhân viên lập gói bắt buộc cho nguồn incident của yêu cầu.",
+      "document_ids": [
+        "qqfos43but"
+      ]
+    },
+    {
+      "test_id": "core-13-package-created",
+      "status": "PASS",
+      "expected": [
+        "rl2c1mldi0"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-13-package-created.txt",
+        "screenshot": "screenshots/core-13-package-created.png",
+        "checks": {
+          "planned": true,
+          "required": true
+        }
+      },
+      "explanation": "Desk tạo đúng Work Order Planned và giữ nguồn.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0"
+      ]
+    },
+    {
+      "test_id": "core-14-quote-filled",
+      "status": "PASS",
+      "expected": [
+        "P3-SERVICE",
+        "125",
+        "VND"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-14-quote-filled.txt",
+        "screenshot": "screenshots/core-14-quote-filled.png",
+        "checks": {}
+      },
+      "explanation": "Nhân viên lập125.000 VND cho một dịch vụ và thời hạn tương lai.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0"
+      ]
+    },
+    {
+      "test_id": "core-15-quote-created",
+      "status": "PASS",
+      "expected": [
+        "s5sncehbbd",
+        "VND"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-15-quote-created.txt",
+        "screenshot": "screenshots/core-15-quote-created.png",
+        "checks": {
+          "awaiting": true
+        }
+      },
+      "explanation": "Dự toán chờ duyệt thật được tạo trong Desk.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd"
+      ]
+    },
+    {
+      "test_id": "core-16-customer-quote",
+      "status": "PASS",
+      "expected": [
+        "125.000",
+        "VND",
+        "s5sncehbbd",
+        "Duyệt chi phí"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-16-customer-quote.txt",
+        "screenshot": "screenshots/core-16-customer-quote.png",
+        "checks": {}
+      },
+      "explanation": "Khách nhận đúng dự toán, giá bán và capability server.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd"
+      ]
+    },
+    {
+      "test_id": "core-17-approve-confirm",
+      "status": "PASS",
+      "expected": [
+        "Xác nhận duyệt chi phí",
+        "P3 final đồng ý",
+        "checked"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-17-approve-confirm.txt",
+        "screenshot": "screenshots/core-17-approve-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Khách xác nhận nội dung và số tiền trước quyết định có binding hash.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd"
+      ]
+    },
+    {
+      "test_id": "core-18-approved",
+      "status": "PASS",
+      "expected": [
+        "Đã duyệt",
+        "Duyệt dự toán"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-18-approved.txt",
+        "screenshot": "screenshots/core-18-approved.png",
+        "checks": {}
+      },
+      "explanation": "Duyệt thành công và timeline ghi sự kiện thật.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd"
+      ]
+    },
+    {
+      "test_id": "core-19-desk-approved",
+      "status": "PASS",
+      "expected": [
+        "s5sncehbbd"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-19-desk-approved.txt",
+        "screenshot": "screenshots/core-19-desk-approved.png",
+        "checks": {
+          "approved": true
+        }
+      },
+      "explanation": "Desk đọc cùng quyết định do khách ghi qua React.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd"
+      ]
+    },
+    {
+      "test_id": "core-20-assignment-filled",
+      "status": "PASS",
+      "expected": [
+        "P3-maintenance",
+        "2026-12-12 10:00:00",
+        "2026-12-12 10:30:00"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-20-assignment-filled.txt",
+        "screenshot": "screenshots/core-20-assignment-filled.png",
+        "checks": {}
+      },
+      "explanation": "Lịch synthetic riêng không trùng; KTV có đúng kỹ năng và availability.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd"
+      ]
+    },
+    {
+      "test_id": "core-21-assigned",
+      "status": "PASS",
+      "expected": [
+        "rl2c1mldi0"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-21-assigned.txt",
+        "screenshot": "screenshots/core-21-assigned.png",
+        "checks": {
+          "assigned": true
+        }
+      },
+      "explanation": "Phân công giữ kiểm revision và kiểm lịch native.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd"
+      ]
+    },
+    {
+      "test_id": "core-22-start-filled",
+      "status": "PASS",
+      "expected": [
+        "Bắt đầu lượt tác nghiệp",
+        "Thời điểm thực tế"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-22-start-filled.txt",
+        "screenshot": "screenshots/core-22-start-filled.png",
+        "checks": {}
+      },
+      "explanation": "KTV bắt đầu lượt sau approval/material checks; thời điểm là server clock thật.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd"
+      ]
+    },
+    {
+      "test_id": "core-23-visit-started",
+      "status": "PASS",
+      "expected": [
+        "rl2c1mldi0"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-23-visit-started.txt",
+        "screenshot": "screenshots/core-23-visit-started.png",
+        "checks": {
+          "started": true
+        }
+      },
+      "explanation": "Backend tạo lượt thực hiện thật.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd",
+        "stmg4dj91n"
+      ]
+    },
+    {
+      "test_id": "core-24-finish-filled",
+      "status": "PASS",
+      "expected": [
+        "P3 FINAL kiểm tra bơm Beta hoàn tất",
+        "3 bar"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-24-finish-filled.txt",
+        "screenshot": "screenshots/core-24-finish-filled.png",
+        "checks": {}
+      },
+      "explanation": "KTV ghi kết quả và bằng chứng trước khi hoàn tất lượt.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd",
+        "stmg4dj91n"
+      ]
+    },
+    {
+      "test_id": "core-25-visit-completed",
+      "status": "PASS",
+      "expected": [
+        "stmg4dj91n"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-25-visit-completed.txt",
+        "screenshot": "screenshots/core-25-visit-completed.png",
+        "checks": {
+          "completed": true
+        }
+      },
+      "explanation": "Lượt hoàn tất trước xác nhận khôi phục.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd",
+        "stmg4dj91n"
+      ]
+    },
+    {
+      "test_id": "core-26-restore-filled",
+      "status": "PASS",
+      "expected": [
+        "P3 FINAL áp suất",
+        "P3 áp suất thử",
+        "bar"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-26-restore-filled.txt",
+        "screenshot": "screenshots/core-26-restore-filled.png",
+        "checks": {}
+      },
+      "explanation": "KTV kiểm tiêu chí và số đo trước khi khôi phục.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd",
+        "stmg4dj91n"
+      ]
+    },
+    {
+      "test_id": "core-27-restored",
+      "status": "PASS",
+      "expected": [
+        "rl2c1mldi0"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-27-restored.txt",
+        "screenshot": "screenshots/core-27-restored.png",
+        "checks": {
+          "technically_complete": true
+        }
+      },
+      "explanation": "Work Order hoàn tất kỹ thuật qua command và projection thực.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd",
+        "stmg4dj91n"
+      ]
+    },
+    {
+      "test_id": "core-28-customer-restored",
+      "status": "PASS",
+      "expected": [
+        "Đã khôi phục",
+        "Hoàn tất lượt thực hiện",
+        "Nghiệm thu công việc"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-28-customer-restored.txt",
+        "screenshot": "screenshots/core-28-customer-restored.png",
+        "checks": {}
+      },
+      "explanation": "Khách nhận tiến độ kỹ thuật và hành động nghiệm thu đúng quyền.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd",
+        "stmg4dj91n"
+      ]
+    },
+    {
+      "test_id": "core-29-accept-confirm",
+      "status": "PASS",
+      "expected": [
+        "Xác nhận nghiệm thu",
+        "P3 final đã kiểm tra",
+        "checked"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-29-accept-confirm.txt",
+        "screenshot": "screenshots/core-29-accept-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Khách ghi bằng chứng và xác nhận nghiệm thu.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd",
+        "stmg4dj91n"
+      ]
+    },
+    {
+      "test_id": "core-30-accepted",
+      "status": "PASS",
+      "expected": [
+        "Đã nghiệm thu",
+        "Khách đã nghiệm thu",
+        "Khách hàng nghiệm thu"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-30-accepted.txt",
+        "screenshot": "screenshots/core-30-accepted.png",
+        "checks": {}
+      },
+      "explanation": "Backend ghi acceptance; Portal tải lại trạng thái và timeline.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd",
+        "stmg4dj91n"
+      ]
+    },
+    {
+      "test_id": "core-31-desk-accepted",
+      "status": "PASS",
+      "expected": [
+        "rl2c1mldi0"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-31-desk-accepted.txt",
+        "screenshot": "screenshots/core-31-desk-accepted.png",
+        "checks": {
+          "accepted": true
+        }
+      },
+      "explanation": "Desk đọc cùng kết quả nghiệm thu của khách.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd",
+        "stmg4dj91n"
+      ]
+    },
+    {
+      "test_id": "core-32-history",
+      "status": "PASS",
+      "expected": [
+        "P3 FINAL 002 — kiểm tra và khôi phục bơm Beta",
+        "Đã nghiệm thu"
+      ],
+      "actual": {
+        "snapshot": "snapshots/core-32-history.txt",
+        "screenshot": "screenshots/core-32-history.png",
+        "checks": {}
+      },
+      "explanation": "Hồ sơ đã nghiệm thu nằm trong lịch sử dịch vụ scoped.",
+      "document_ids": [
+        "qqfos43but",
+        "rl2c1mldi0",
+        "s5sncehbbd",
+        "stmg4dj91n"
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic owned P3 sites; UI evidence does not replace native DB/concurrency tests"
+  ],
+  "finished_at": "2026-12-09T19:55:50.287806+00:00",
+  "overall_status": "PASS"
+}

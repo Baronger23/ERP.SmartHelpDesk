@@ -1,0 +1,57 @@
+{
+  "run_id": "2026-12-10-p3-audit-003",
+  "started_at": "2026-12-09T20:01:37.296363+00:00",
+  "finished_at": "2026-12-09T20:02:00.934663+00:00",
+  "task_ids": [
+    "P3-final-audit"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest.json"
+  },
+  "layer": "offline/native-read-only",
+  "environment": {
+    "runtime": "Owned dec09a, tracked/untracked textual tree, Orbit reference, upstream refs"
+  },
+  "commands": [
+    {
+      "command": "/home/viettrung1404/frappe-bench/env/bin/python /mnt/d/VS_Code/problems.Python/CSHTTT/ERP.SmartHelpDesk/scripts/tests/saas/platform_audit.py --runtime /home/viettrung1404/.local/share/shd-platform/dec09a --evidence /mnt/d/VS_Code/problems.Python/CSHTTT/ERP.SmartHelpDesk/docs/evidence/runs/2026-12-10-p3-audit-003 --label final",
+      "exit_code": 0,
+      "log": "audit-summary.txt"
+    }
+  ],
+  "results": [
+    {
+      "test_id": "known-runtime-secret-exact-scan",
+      "status": "PASS",
+      "expected": "PASS",
+      "actual": {
+        "artifact": "credential-scan-final.json",
+        "status": "PASS"
+      }
+    },
+    {
+      "test_id": "Orbit-reference-48-unchanged",
+      "status": "PASS",
+      "expected": "PASS",
+      "actual": {
+        "artifact": "orbit-reference-check-final.json",
+        "status": "PASS"
+      }
+    },
+    {
+      "test_id": "audit-command-exit",
+      "status": "PASS",
+      "expected": "exit0",
+      "actual": {
+        "exit_code": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Known-secret exact matching is not OCR/general detection. Generated Portal assets are separately scanned in Preservation001. Source fingerprints are shared-source observations, not an immutable release image."
+  ],
+  "overall_status": "PASS"
+}

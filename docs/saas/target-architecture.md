@@ -1,8 +1,8 @@
 # Kiến trúc mục tiêu
 
-Status: Active | Scope: P2 local thực thi và topology production P7 | Updated: 2026-12-09
+Status: Active | Scope: P2–P6 local theo layer và topology production (Deferred Future Work) | Updated: 2026-12-10
 
-P2 đã có Control site Frappe + `shd_platform`, React Console Orbit và Data pool site-per-database. Mỗi tenant có một sản phẩm đầy đủ M01–M10, provisioning state tách license state. Manual activation có audit; giá, tiền tệ thương mại, chu kỳ và trial chưa quyết định. Billing provider, fleet images, usage outbox từ ERP và HA trong sơ đồ là mở rộng P5/P7, chưa triển khai. Source và bằng chứng thực tại [Control Plane](control-plane.md) và [P2](p2-control-plane/README.md).
+P2 đã có Control site Frappe + shd_platform, Console Orbit và Data pool site-per-database; P3/P4 bổ sung các React surfaces. P5 đã verified local approval-based onboarding theo [D18](decisions.md): registration→Admin review→automatic provisioning→health→activation không bắt buộc expiry. Một sản phẩm M01–M10, AI theo operational policy, không SaaS billing/payment/subscription. Native M07 giữ nguyên. [Pack P5](p5-enterprise-onboarding/README.md) phân biệt implementation và runtime evidence; immutable images/HA/DR vẫn thuộc Future Work, chưa triển khai.
 
 ## Ranh giới triển khai và sở hữu
 
@@ -18,7 +18,6 @@ flowchart LR
         CPAPI --> Outbox["Durable jobs / outbox"]
         Outbox --> Prov["Provisioning reconciler"]
     end
-    Billing["P5: payment provider, not implemented"] -.-> CPedge
     Prov --> Executor["Pool executor with fenced operations"]
     Executor --> P1
     Executor --> P2
@@ -31,24 +30,24 @@ flowchart LR
         P2 --> DB2[("DB B + File namespace B")]
         Jobs["Pool scheduler and workers"] --> P1
         Jobs --> P2
-        P1 -.-> Meter["P5: usage outboxes, not implemented"]
-        P2 -.-> Meter
+        P1 --> UsageA["Tenant A usage in DB A"]
+        P2 --> UsageB["Tenant B usage in DB B"]
     end
     Meter -.->|"Future aggregate events"| CPAPI
 ~~~
 
 | Đối tượng | Authority | Ràng buộc |
 |---|---|---|
-| Tenant, canonical host/pool, lifecycle, license/validity, technical limits | Control Plane `shd_platform` | `tenant_uuid` bất biến; một binding cho site đang phục vụ. P2 dùng suffix local thuộc pool, không custom domain. Restore clone/generation cutover production thuộc P7. |
+| Tenant, canonical host/pool, lifecycle, license/validity, technical limits | Control Plane `shd_platform` | `tenant_uuid` bất biến; một binding cho site đang phục vụ. P2 dùng suffix local thuộc pool, không custom domain. Restore clone/generation cutover production thuộc Future Work. |
 | ERPNext Company, fiscal/tax/ledger và master data | Data Plane site của tenant | Có thể nhiều Company trong một tenant. Tiền tệ và quy trình chỉ trong profile đã có acceptance. |
 | Customer, SHD Site, Equipment, Agreement và SHD Entitlement | M01 trong site | Tham chiếu theo site context. Giữ scope Company/Customer/SHD Site. |
 | Roles, Access Grant, Contact Authority | ERPNext và M10 trong site | Cùng email ở hai tenant có hai User records và scope độc lập. |
 | Tác nghiệp, stock, mua, kế toán dịch vụ, KPI, tri thức, Agent | M02–M09 và runtime hiện hành | Cùng handler/DB transaction, idempotency, approval binding, ERP ledger và event semantics. |
-| License confirmation, manual reference và operation usage | Control Plane, theo [contract](control-plane.md) | P2 không charge/invoice provider. Native ledger M07 ở tenant. Commercial policy/provider và usage pipeline triển khai sau khi chốt quyết định P5. |
+| Approval, activation/admission và operation usage | Control Plane, theo [contract](control-plane.md) | P5 không commercial payment/billing; legacy manual/reference history giữ tương thích. Native ledger M07 ở tenant, technical AI usage thuộc P6. |
 
-P2 local dùng `site_key = slug + owned suffix`, slug không đổi sau registration; chưa có rename/custom domains. Production đề xuất DNS `<slug>.erp.example.com`, internal site name sinh từ ID bất biến và tách public host, suffix/keys riêng từng environment. Registry chỉ xuất mapping đã xác nhận host/tenant/site/pool/generation/state. Ingress cấp trusted context cho web, realtime và file. Pool dùng chung bản code, DB/account riêng từng tenant; scale qua cohort/region/capacity ở P7. Console và executor tách quyền/deployment. [Frappe Sites](https://docs.frappe.io/framework/user/en/basics/sites) · [Frappe multi-tenancy](https://docs.frappe.io/framework/user/en/bench/guides/setup-multitenancy)
+P2 local dùng `site_key = slug + owned suffix`, slug không đổi sau registration; chưa có rename/custom domains. Production đề xuất DNS `<slug>.erp.example.com`, internal site name sinh từ ID bất biến và tách public host, suffix/keys riêng từng environment. Registry chỉ xuất mapping đã xác nhận host/tenant/site/pool/generation/state. Ingress cấp trusted context cho web, realtime và file. Pool dùng chung bản code, DB/account riêng từng tenant; scale qua cohort/region/capacity ở Future Work. Console và executor tách quyền/deployment. [Frappe Sites](https://docs.frappe.io/framework/user/en/basics/sites) · [Frappe multi-tenancy](https://docs.frappe.io/framework/user/en/bench/guides/setup-multitenancy)
 
-Luồng nghiệp vụ tenant chạy trực tiếp khi Control Plane tạm gián đoạn, dựa vào registry đã xác thực và license policy local. Enrollment, renewal và provisioning cần Control Plane. Expiry UTC được Data Plane kiểm mà không gọi CP. Suspend hoàn tất khi local policy, sessions và ingress đã hội tụ; queued job kiểm policy trước admission, job đã admission được hoàn tất. P2 dùng UDS web/realtime, bốn Redis endpoint tách hai plane, UID web/worker/executor và bounded DB allocator. Đây là local synthetic deployment, chưa immutable/container RCE isolation hoặc HA. [Chi tiết](control-plane.md) · [Security](security.md)
+Luồng nghiệp vụ tenant chạy trực tiếp khi Control Plane tạm gián đoạn, dựa vào registry đã xác thực và license policy local. Enrollment, review, lifecycle và provisioning cần Control Plane; legacy renew API tiếp tục tương thích. Expiry UTC được Data Plane kiểm mà không gọi CP. Suspend hoàn tất khi local policy, sessions và ingress đã hội tụ; queued job kiểm policy trước admission, job đã admission được hoàn tất. P2 dùng UDS web/realtime, bốn Redis endpoint tách hai plane, UID web/worker/executor và bounded DB allocator. Đây là local synthetic deployment, chưa immutable/container RCE isolation hoặc HA. [Chi tiết](control-plane.md) · [Security](security.md)
 
 ## API trong Data Plane
 
@@ -65,4 +64,12 @@ Frappe whitelist giữ method, tham số, envelope `message`, exception và quy�
 
 ## Nguồn ngoài repo
 
-Đối chiếu ngày 2026-12-09. Thiết lập site/header và worker được kiểm với Frappe ghim ở baseline. Tài liệu Framework dùng để hiểu mô hình được hỗ trợ. Hành vi ở môi trường phát hành do test P1/P7 xác minh. [Frappe app.py v16.33.1](https://github.com/frappe/frappe/blob/v16.33.1/frappe/app.py) · [Frappe Background Jobs](https://docs.frappe.io/framework/user/en/api/background_jobs)
+Đối chiếu ngày 2026-12-09. Thiết lập site/header và worker được kiểm với Frappe ghim ở baseline. Tài liệu Framework dùng để hiểu mô hình được hỗ trợ. Hành vi ở môi trường phát hành do test P1/Future Work xác minh. [Frappe app.py v16.33.1](https://github.com/frappe/frappe/blob/v16.33.1/frappe/app.py) · [Frappe Background Jobs](https://docs.frappe.io/framework/user/en/api/background_jobs)
+
+## P6 implementation boundary
+
+[P6](p6-ai-multi-tenancy/architecture.md) giữ durable Agent và site-local SQL RAG, thêm trusted provider namespace/reservation. Không shared vector service/global model credentials; CP chỉ quản tenant metadata. Native checks và stub evaluation tách live model/browser gate; topology production/DR vẫn planned Future Work.
+
+## Final evaluation theo D20
+
+Tám phase chính thức P0–P7; P7 là [Experimental Evaluation & Final Acceptance](p7-experimental-evaluation/README.md). Production cloud/HA/CI-CD/advanced monitoring/DR là Deferred Future Work, không prerequisite local MVP. Model thật NOT RUN theo người dùng. [Final delivery](final-delivery/README.md) dẫn current source/acceptance; historical reports không thay fresh tests.

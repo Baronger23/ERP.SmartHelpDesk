@@ -1,0 +1,2674 @@
+[
+  {
+    "case_id": "P4",
+    "step_id": "01-intake-filled",
+    "at": "2026-12-10T06:28:03.599397+00:00",
+    "actor": "Customer approver / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/portal/requests/new",
+    "purpose": "Khách chọn Site A và bơm A, tạo yêu cầu mới cho lượt chốt source006.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4 FINAL003 — bơm rung, ba chi tiết, mua bù và nghiệm thu",
+      "P4-PUMP-A"
+    ],
+    "actual": {
+      "snapshot": "snapshots/01-intake-filled.txt",
+      "screenshot": "screenshots/01-intake-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/01-intake-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "02-intake-confirm",
+    "at": "2026-12-10T06:28:05.348602+00:00",
+    "actor": "Customer approver / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/portal/requests/new",
+    "purpose": "Xác nhận đúng yêu cầu; thử double-click submit, giữ một intent.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Gửi yêu cầu bảo trì?",
+      "P4 FINAL003 — bơm rung, ba chi tiết, mua bù và nghiệm thu"
+    ],
+    "actual": {
+      "snapshot": "snapshots/02-intake-confirm.txt",
+      "screenshot": "screenshots/02-intake-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/02-intake-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "03-request-received",
+    "at": "2026-12-10T06:28:07.360967+00:00",
+    "actor": "Customer approver / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/portal/requests/g4o8p9ep21",
+    "purpose": "Double-click tạo một Request; backend idempotency giữ authority.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "g4o8p9ep21",
+      "P4 FINAL003 — bơm rung, ba chi tiết, mua bù và nghiệm thu"
+    ],
+    "actual": {
+      "snapshot": "snapshots/03-request-received.txt",
+      "screenshot": "screenshots/03-request-received.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/03-request-received.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "04-ops-request",
+    "at": "2026-12-10T06:28:09.788734+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/g4o8p9ep21",
+    "purpose": "Điều phối mở chính Request khách vừa gửi, cùng dữ liệu backend.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "g4o8p9ep21",
+      "P4 Customer A"
+    ],
+    "actual": {
+      "snapshot": "snapshots/04-ops-request.txt",
+      "screenshot": "screenshots/04-ops-request.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/04-ops-request.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "05-triage-filled",
+    "at": "2026-12-10T06:28:12.174499+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/g4o8p9ep21",
+    "purpose": "Triage áp dụng entitlement và SLA hiện tại.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "84506dn1dd"
+    ],
+    "actual": {
+      "snapshot": "snapshots/05-triage-filled.txt",
+      "screenshot": "screenshots/05-triage-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21"
+    ],
+    "screenshot": "screenshots/05-triage-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "05-triage-confirm",
+    "at": "2026-12-10T06:28:13.667763+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/g4o8p9ep21",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Triage áp dụng entitlement và SLA hiện tại.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/05-triage-confirm.txt",
+      "screenshot": "screenshots/05-triage-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21"
+    ],
+    "screenshot": "screenshots/05-triage-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "06-triaged",
+    "at": "2026-12-10T06:28:15.734961+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/g4o8p9ep21",
+    "purpose": "Incident và hạn SLA được đọc lại từ backend.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Hạn phản hồi",
+      "Hạn khôi phục"
+    ],
+    "actual": {
+      "snapshot": "snapshots/06-triaged.txt",
+      "screenshot": "screenshots/06-triaged.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/06-triaged.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "07-response-filled",
+    "at": "2026-12-10T06:28:17.403695+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/g4o8p9ep21",
+    "purpose": "Phản hồi đầu tiên dùng server timestamp, intent giữ nguyên.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4 FINAL003"
+    ],
+    "actual": {
+      "snapshot": "snapshots/07-response-filled.txt",
+      "screenshot": "screenshots/07-response-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21"
+    ],
+    "screenshot": "screenshots/07-response-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "07-response-confirm",
+    "at": "2026-12-10T06:28:19.470627+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/g4o8p9ep21",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Phản hồi đầu tiên dùng server timestamp, intent giữ nguyên.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/07-response-confirm.txt",
+      "screenshot": "screenshots/07-response-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21"
+    ],
+    "screenshot": "screenshots/07-response-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "08-responded",
+    "at": "2026-12-10T06:28:21.063103+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/g4o8p9ep21",
+    "purpose": "Hồ sơ có mốc phản hồi thật và timeline.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Đã phản hồi lúc"
+    ],
+    "actual": {
+      "snapshot": "snapshots/08-responded.txt",
+      "screenshot": "screenshots/08-responded.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/08-responded.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "09-work-filled",
+    "at": "2026-12-10T06:28:22.256341+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/g4o8p9ep21",
+    "purpose": "Tạo gói bắt buộc đúng nguồn Incident.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4 FINAL003 kiểm bơm"
+    ],
+    "actual": {
+      "snapshot": "snapshots/09-work-filled.txt",
+      "screenshot": "screenshots/09-work-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21"
+    ],
+    "screenshot": "screenshots/09-work-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "09-work-confirm",
+    "at": "2026-12-10T06:28:23.967129+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/g4o8p9ep21",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Tạo gói bắt buộc đúng nguồn Incident.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/09-work-confirm.txt",
+      "screenshot": "screenshots/09-work-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21"
+    ],
+    "screenshot": "screenshots/09-work-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "10-work-planned",
+    "at": "2026-12-10T06:28:26.425563+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Work%20Order/gai9jf9vam",
+    "purpose": "WO mới Planned, chưa giả định đủ vật tư.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "gai9jf9vam",
+      "Chờ phân công"
+    ],
+    "actual": {
+      "snapshot": "snapshots/10-work-planned.txt",
+      "screenshot": "screenshots/10-work-planned.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/10-work-planned.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "11-material-plan-filled",
+    "at": "2026-12-10T06:28:28.308675+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Work%20Order/gai9jf9vam",
+    "purpose": "Khai báo ba chi tiết; row-add không tự submit form.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4-FINAL3-PART",
+      "3"
+    ],
+    "actual": {
+      "snapshot": "snapshots/11-material-plan-filled.txt",
+      "screenshot": "screenshots/11-material-plan-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam"
+    ],
+    "screenshot": "screenshots/11-material-plan-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "11-material-plan-confirm",
+    "at": "2026-12-10T06:28:29.984180+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Work%20Order/gai9jf9vam",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Khai báo ba chi tiết; row-add không tự submit form.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/11-material-plan-confirm.txt",
+      "screenshot": "screenshots/11-material-plan-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam"
+    ],
+    "screenshot": "screenshots/11-material-plan-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "12-material-planned",
+    "at": "2026-12-10T06:28:32.005834+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Work%20Order/gai9jf9vam",
+    "purpose": "Plan line ghi qua handler hiện tại, không tự trừ tồn UI.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4-FINAL3-PART"
+    ],
+    "actual": {
+      "snapshot": "snapshots/12-material-planned.txt",
+      "screenshot": "screenshots/12-material-planned.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/12-material-planned.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "13-estimate-filled",
+    "at": "2026-12-10T06:28:34.153430+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Work%20Order/gai9jf9vam",
+    "purpose": "Dự toán375000 VND và hạn đầy đủ ngày giờ; currency từ Company nguồn.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4-FINAL3-PART",
+      "125000",
+      "2026-12-14T23:00"
+    ],
+    "actual": {
+      "snapshot": "snapshots/13-estimate-filled.txt",
+      "screenshot": "screenshots/13-estimate-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam"
+    ],
+    "screenshot": "screenshots/13-estimate-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "13-estimate-confirm",
+    "at": "2026-12-10T06:28:35.286541+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Work%20Order/gai9jf9vam",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Dự toán375000 VND và hạn đầy đủ ngày giờ; currency từ Company nguồn.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/13-estimate-confirm.txt",
+      "screenshot": "screenshots/13-estimate-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam"
+    ],
+    "screenshot": "screenshots/13-estimate-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "14-estimate-published",
+    "at": "2026-12-10T06:28:37.289223+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Estimate/ge3s3anllv",
+    "purpose": "Dự toán chờ khách duyệt thực.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "ge3s3anllv",
+      "375.000"
+    ],
+    "actual": {
+      "snapshot": "snapshots/14-estimate-published.txt",
+      "screenshot": "screenshots/14-estimate-published.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/14-estimate-published.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "15-customer-quote",
+    "at": "2026-12-10T06:28:38.490565+00:00",
+    "actor": "Customer approver / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/portal/requests/g4o8p9ep21",
+    "purpose": "Khách đọc cùng dự toán375000 và Contact Authority hiện hành.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "ge3s3anllv",
+      "375.000"
+    ],
+    "actual": {
+      "snapshot": "snapshots/15-customer-quote.txt",
+      "screenshot": "screenshots/15-customer-quote.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/15-customer-quote.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "16-quote-confirm",
+    "at": "2026-12-10T06:28:39.967683+00:00",
+    "actor": "Customer approver / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/portal/requests/g4o8p9ep21",
+    "purpose": "Xác nhận dự toán hiện hành trước gửi quyết định.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Xác nhận duyệt chi phí",
+      "checked"
+    ],
+    "actual": {
+      "snapshot": "snapshots/16-quote-confirm.txt",
+      "screenshot": "screenshots/16-quote-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/16-quote-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "17-quote-approved",
+    "at": "2026-12-10T06:28:41.384088+00:00",
+    "actor": "Customer approver / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/portal/requests/g4o8p9ep21",
+    "purpose": "Binding estimate được backend kiểm và lưu quyết định.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Đã duyệt"
+    ],
+    "actual": {
+      "snapshot": "snapshots/17-quote-approved.txt",
+      "screenshot": "screenshots/17-quote-approved.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/17-quote-approved.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "18-date-contract",
+    "at": "2026-12-10T06:29:22.553677+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Work%20Order/gai9jf9vam",
+    "purpose": "Ngày cần hàng là Date đúng schema/handler, không hứa lưu giờ.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "2026-12-11"
+    ],
+    "actual": {
+      "snapshot": "snapshots/18-date-contract.txt",
+      "screenshot": "screenshots/18-date-contract.png",
+      "checks": {
+        "date_type": true
+      }
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/18-date-contract.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "18b-demand-filled",
+    "at": "2026-12-10T06:29:23.766464+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Work%20Order/gai9jf9vam",
+    "purpose": "Demand3 chi tiết gắn WO/kho đúng scope, cần ngày11/12.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4-FINAL3-PART",
+      "3"
+    ],
+    "actual": {
+      "snapshot": "snapshots/18b-demand-filled.txt",
+      "screenshot": "screenshots/18b-demand-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv"
+    ],
+    "screenshot": "screenshots/18b-demand-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "18b-demand-confirm",
+    "at": "2026-12-10T06:29:25.357776+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Work%20Order/gai9jf9vam",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Demand3 chi tiết gắn WO/kho đúng scope, cần ngày11/12.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/18b-demand-confirm.txt",
+      "screenshot": "screenshots/18b-demand-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv"
+    ],
+    "screenshot": "screenshots/18b-demand-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "19-purchasing-demand",
+    "at": "2026-12-10T06:29:27.417386+00:00",
+    "actor": "Purchasing / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand/gtohfutn5s",
+    "purpose": "Purchasing đọc cùng nhu cầu, không có nút tự approve PO.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "gtohfutn5s",
+      "P4-FINAL3-PART"
+    ],
+    "actual": {
+      "snapshot": "snapshots/19-purchasing-demand.txt",
+      "screenshot": "screenshots/19-purchasing-demand.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/19-purchasing-demand.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "20-requisition-filled",
+    "at": "2026-12-10T06:29:28.184245+00:00",
+    "actor": "Purchasing / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand/gtohfutn5s",
+    "purpose": "Allocation tồn đầu1 và MR phần thiếu ròng2.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4-FINAL3-PART"
+    ],
+    "actual": {
+      "snapshot": "snapshots/20-requisition-filled.txt",
+      "screenshot": "screenshots/20-requisition-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/20-requisition-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "20-requisition-confirm",
+    "at": "2026-12-10T06:29:29.833167+00:00",
+    "actor": "Purchasing / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand/gtohfutn5s",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Allocation tồn đầu1 và MR phần thiếu ròng2.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/20-requisition-confirm.txt",
+      "screenshot": "screenshots/20-requisition-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/20-requisition-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "21-requisition",
+    "at": "2026-12-10T06:29:31.603154+00:00",
+    "actor": "Purchasing / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand/gtohfutn5s",
+    "purpose": "Native MR và source allocation hiện hành.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Material Request"
+    ],
+    "actual": {
+      "snapshot": "snapshots/21-requisition.txt",
+      "screenshot": "screenshots/21-requisition.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/21-requisition.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "22-primary-po-filled",
+    "at": "2026-12-10T06:29:33.526756+00:00",
+    "actor": "Purchasing / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand/gtohfutn5s",
+    "purpose": "Lập PO nháp cho thiếu ròng, chưa tự duyệt.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4 Supplier alpha",
+      "50000"
+    ],
+    "actual": {
+      "snapshot": "snapshots/22-primary-po-filled.txt",
+      "screenshot": "screenshots/22-primary-po-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/22-primary-po-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "22-primary-po-confirm",
+    "at": "2026-12-10T06:29:34.650550+00:00",
+    "actor": "Purchasing / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand/gtohfutn5s",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Lập PO nháp cho thiếu ròng, chưa tự duyệt.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/22-primary-po-confirm.txt",
+      "screenshot": "screenshots/22-primary-po-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/22-primary-po-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "23-po-draft",
+    "at": "2026-12-10T06:29:36.632425+00:00",
+    "actor": "Purchasing / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand/gtohfutn5s",
+    "purpose": "PO draft native có binding, maker không được approve.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "PUR-ORD"
+    ],
+    "actual": {
+      "snapshot": "snapshots/23-po-draft.txt",
+      "screenshot": "screenshots/23-po-draft.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/23-po-draft.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "24-primary-approve-filled",
+    "at": "2026-12-10T06:29:38.589914+00:00",
+    "actor": "Manager / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand/gtohfutn5s",
+    "purpose": "Manager khác người lập kiểm current native binding.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4 FINAL003 duyệt"
+    ],
+    "actual": {
+      "snapshot": "snapshots/24-primary-approve-filled.txt",
+      "screenshot": "screenshots/24-primary-approve-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/24-primary-approve-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "24-primary-approve-confirm",
+    "at": "2026-12-10T06:29:40.141128+00:00",
+    "actor": "Manager / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand/gtohfutn5s",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Manager khác người lập kiểm current native binding.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/24-primary-approve-confirm.txt",
+      "screenshot": "screenshots/24-primary-approve-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/24-primary-approve-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "25-primary-ordered",
+    "at": "2026-12-10T06:29:41.260221+00:00",
+    "actor": "Manager / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand/gtohfutn5s",
+    "purpose": "PO submit giữ maker/checker và Demand Ordered.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Đã đặt hàng"
+    ],
+    "actual": {
+      "snapshot": "snapshots/25-primary-ordered.txt",
+      "screenshot": "screenshots/25-primary-ordered.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/25-primary-ordered.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "25b-real-shortage",
+    "at": "2026-12-10T06:29:43.647976+00:00",
+    "actor": "Manager / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/inventory?work_order=gai9jf9vam",
+    "purpose": "Readiness phân biệt đã đặt mua và vật tư thực sự giữ: planned3,held1,short2.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4-FINAL3-PART",
+      "Chưa giữ đủ vật tư"
+    ],
+    "actual": {
+      "snapshot": "snapshots/25b-real-shortage.txt",
+      "screenshot": "screenshots/25b-real-shortage.png",
+      "checks": {
+        "planned3_held1_short2": false
+      }
+    },
+    "status": "FAIL",
+    "document_ids": [],
+    "screenshot": "screenshots/25b-real-shortage.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "26-primary-receipt-filled",
+    "at": "2026-12-10T06:29:56.064127+00:00",
+    "actor": "Warehouse / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand/gtohfutn5s",
+    "purpose": "Nhận1 đạt,1 không đạt vào kho cách ly; không dùng hàng reject.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "1",
+      "P4 A rejected - T6C5E905"
+    ],
+    "actual": {
+      "snapshot": "snapshots/26-primary-receipt-filled.txt",
+      "screenshot": "screenshots/26-primary-receipt-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/26-primary-receipt-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "26-primary-receipt-confirm",
+    "at": "2026-12-10T06:29:57.580641+00:00",
+    "actor": "Warehouse / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand/gtohfutn5s",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Nhận1 đạt,1 không đạt vào kho cách ly; không dùng hàng reject.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/26-primary-receipt-confirm.txt",
+      "screenshot": "screenshots/26-primary-receipt-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/26-primary-receipt-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "27-primary-partial",
+    "at": "2026-12-10T06:30:00.056000+00:00",
+    "actor": "Warehouse / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand/gtohfutn5s",
+    "purpose": "Demand còn thiếu1 sau native receipt.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Đáp ứng một phần"
+    ],
+    "actual": {
+      "snapshot": "snapshots/27-primary-partial.txt",
+      "screenshot": "screenshots/27-primary-partial.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/27-primary-partial.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "28-supplement-filled",
+    "at": "2026-12-10T06:30:03.169317+00:00",
+    "actor": "Purchasing / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand/gtohfutn5s",
+    "purpose": "Đề xuất mua bù phần thiếu sau kiểm nhận.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4 Supplier alpha",
+      "50000"
+    ],
+    "actual": {
+      "snapshot": "snapshots/28-supplement-filled.txt",
+      "screenshot": "screenshots/28-supplement-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/28-supplement-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "28-supplement-confirm",
+    "at": "2026-12-10T06:30:04.832130+00:00",
+    "actor": "Purchasing / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand/gtohfutn5s",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Đề xuất mua bù phần thiếu sau kiểm nhận.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/28-supplement-confirm.txt",
+      "screenshot": "screenshots/28-supplement-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/28-supplement-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "29-supplement-draft",
+    "at": "2026-12-10T06:30:06.650183+00:00",
+    "actor": "Purchasing / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand%20Supply/ha2ibhn45m",
+    "purpose": "Nguồn mua bù có PO/binding riêng.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "ha2ibhn45m",
+      "PUR-ORD"
+    ],
+    "actual": {
+      "snapshot": "snapshots/29-supplement-draft.txt",
+      "screenshot": "screenshots/29-supplement-draft.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/29-supplement-draft.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "30-supplement-approve-filled",
+    "at": "2026-12-10T06:30:08.950934+00:00",
+    "actor": "Manager / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand%20Supply/ha2ibhn45m",
+    "purpose": "Kiểm revision/binding và maker/checker nguồn mua bù.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4 FINAL003 duyệt"
+    ],
+    "actual": {
+      "snapshot": "snapshots/30-supplement-approve-filled.txt",
+      "screenshot": "screenshots/30-supplement-approve-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/30-supplement-approve-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "30-supplement-approve-confirm",
+    "at": "2026-12-10T06:30:11.099456+00:00",
+    "actor": "Manager / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand%20Supply/ha2ibhn45m",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Kiểm revision/binding và maker/checker nguồn mua bù.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/30-supplement-approve-confirm.txt",
+      "screenshot": "screenshots/30-supplement-approve-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/30-supplement-approve-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "31-supplement-ordered",
+    "at": "2026-12-10T06:30:12.814755+00:00",
+    "actor": "Manager / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand%20Supply/ha2ibhn45m",
+    "purpose": "PO mua bù submit qua native adapter.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Đã đặt hàng"
+    ],
+    "actual": {
+      "snapshot": "snapshots/31-supplement-ordered.txt",
+      "screenshot": "screenshots/31-supplement-ordered.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/31-supplement-ordered.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "32-supplement-receipt-filled",
+    "at": "2026-12-10T06:30:14.956683+00:00",
+    "actor": "Warehouse / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand%20Supply/ha2ibhn45m",
+    "purpose": "Nhận đúng nguồn mua bù; demand/PO cố định trong ngữ cảnh.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "1",
+      "0"
+    ],
+    "actual": {
+      "snapshot": "snapshots/32-supplement-receipt-filled.txt",
+      "screenshot": "screenshots/32-supplement-receipt-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/32-supplement-receipt-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "32-supplement-receipt-confirm",
+    "at": "2026-12-10T06:30:16.639134+00:00",
+    "actor": "Warehouse / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand%20Supply/ha2ibhn45m",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Nhận đúng nguồn mua bù; demand/PO cố định trong ngữ cảnh.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/32-supplement-receipt-confirm.txt",
+      "screenshot": "screenshots/32-supplement-receipt-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/32-supplement-receipt-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "33-demand-fulfilled",
+    "at": "2026-12-10T06:30:18.526426+00:00",
+    "actor": "Warehouse / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Demand/gtohfutn5s",
+    "purpose": "Đủ3 từ tồn1 + đạt1 + mua bù1; hàng reject không tính sẵn sàng.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Fulfilled"
+    ],
+    "actual": {
+      "snapshot": "snapshots/33-demand-fulfilled.txt",
+      "screenshot": "screenshots/33-demand-fulfilled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/33-demand-fulfilled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "34-dispatch-window",
+    "at": "2026-12-10T06:31:35.839889+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/dispatch",
+    "purpose": "Điều phối chọn lịch18:00–18:30 và kỹ năng, khác lịch đã dùng trước.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "2026-12-11T18:00",
+      "2026-12-11T18:30"
+    ],
+    "actual": {
+      "snapshot": "snapshots/34-dispatch-window.txt",
+      "screenshot": "screenshots/34-dispatch-window.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/34-dispatch-window.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "35-candidates",
+    "at": "2026-12-10T06:31:37.273044+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/dispatch",
+    "purpose": "Native candidate query kiểm availability, skill, booking và vật tư.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4 fieldtech",
+      "Chọn kỹ thuật viên"
+    ],
+    "actual": {
+      "snapshot": "snapshots/35-candidates.txt",
+      "screenshot": "screenshots/35-candidates.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/35-candidates.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "36-assign-filled",
+    "at": "2026-12-10T06:31:37.928662+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/dispatch",
+    "purpose": "Command assign giữ revision và kiểm shared resource locks.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "fieldtech@p4.example.invalid",
+      "P4-pump"
+    ],
+    "actual": {
+      "snapshot": "snapshots/36-assign-filled.txt",
+      "screenshot": "screenshots/36-assign-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/36-assign-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "36-assign-confirm",
+    "at": "2026-12-10T06:31:40.072946+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/dispatch",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Command assign giữ revision và kiểm shared resource locks.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/36-assign-confirm.txt",
+      "screenshot": "screenshots/36-assign-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/36-assign-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "37-assigned",
+    "at": "2026-12-10T06:31:42.100244+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/dispatch",
+    "purpose": "Lịch native cập nhật cùng Work Order nguồn.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4 FINAL003 kiểm bơm"
+    ],
+    "actual": {
+      "snapshot": "snapshots/37-assigned.txt",
+      "screenshot": "screenshots/37-assigned.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/37-assigned.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "38-mobile-jobs",
+    "at": "2026-12-10T06:31:43.393881+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/",
+    "purpose": "KTV390px nhận công việc thật được giao.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4 FINAL003 kiểm bơm"
+    ],
+    "actual": {
+      "snapshot": "snapshots/38-mobile-jobs.txt",
+      "screenshot": "screenshots/38-mobile-jobs.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/38-mobile-jobs.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "39-preparation",
+    "at": "2026-12-10T06:31:44.578267+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "KTV kiểm thiết bị, approval và reservations đã đủ3.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4-FINAL3-PART",
+      "Bắt đầu lượt thực hiện"
+    ],
+    "actual": {
+      "snapshot": "snapshots/39-preparation.txt",
+      "screenshot": "screenshots/39-preparation.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/39-preparation.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "40-start-filled",
+    "at": "2026-12-10T06:31:46.384444+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Bắt đầu visit với server timestamp, assignment và native gate.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Bắt đầu lượt"
+    ],
+    "actual": {
+      "snapshot": "snapshots/40-start-filled.txt",
+      "screenshot": "screenshots/40-start-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/40-start-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "40-start-confirm",
+    "at": "2026-12-10T06:31:48.397474+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Bắt đầu visit với server timestamp, assignment và native gate.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/40-start-confirm.txt",
+      "screenshot": "screenshots/40-start-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/40-start-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "41-started",
+    "at": "2026-12-10T06:31:50.406877+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Visit đang mở mới cho phép xuất dùng.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Ghi xuất dùng P4-FINAL3-PART"
+    ],
+    "actual": {
+      "snapshot": "snapshots/41-started.txt",
+      "screenshot": "screenshots/41-started.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/41-started.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "42-consume-1-filled",
+    "at": "2026-12-10T06:31:51.321393+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Xuất dùng1 từ reservation thuộc visit, backend tạo native issue.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "1"
+    ],
+    "actual": {
+      "snapshot": "snapshots/42-consume-1-filled.txt",
+      "screenshot": "screenshots/42-consume-1-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/42-consume-1-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "42-consume-1-confirm",
+    "at": "2026-12-10T06:31:52.957886+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Xuất dùng1 từ reservation thuộc visit, backend tạo native issue.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/42-consume-1-confirm.txt",
+      "screenshot": "screenshots/42-consume-1-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/42-consume-1-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "43-consumed-1",
+    "at": "2026-12-10T06:31:55.353478+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "UI đọc lại tồn/giữ, không tự cập nhật ledger.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4-FINAL3-PART"
+    ],
+    "actual": {
+      "snapshot": "snapshots/43-consumed-1.txt",
+      "screenshot": "screenshots/43-consumed-1.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/43-consumed-1.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "42-consume-2-filled",
+    "at": "2026-12-10T06:31:56.250670+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Xuất dùng1 từ reservation thuộc visit, backend tạo native issue.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "1"
+    ],
+    "actual": {
+      "snapshot": "snapshots/42-consume-2-filled.txt",
+      "screenshot": "screenshots/42-consume-2-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/42-consume-2-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "42-consume-2-confirm",
+    "at": "2026-12-10T06:31:58.477357+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Xuất dùng1 từ reservation thuộc visit, backend tạo native issue.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/42-consume-2-confirm.txt",
+      "screenshot": "screenshots/42-consume-2-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/42-consume-2-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "43-consumed-2",
+    "at": "2026-12-10T06:32:00.180722+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "UI đọc lại tồn/giữ, không tự cập nhật ledger.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4-FINAL3-PART"
+    ],
+    "actual": {
+      "snapshot": "snapshots/43-consumed-2.txt",
+      "screenshot": "screenshots/43-consumed-2.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/43-consumed-2.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "42-consume-3-filled",
+    "at": "2026-12-10T06:32:01.112098+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Xuất dùng1 từ reservation thuộc visit, backend tạo native issue.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "1"
+    ],
+    "actual": {
+      "snapshot": "snapshots/42-consume-3-filled.txt",
+      "screenshot": "screenshots/42-consume-3-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/42-consume-3-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "42-consume-3-confirm",
+    "at": "2026-12-10T06:32:03.516302+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Xuất dùng1 từ reservation thuộc visit, backend tạo native issue.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/42-consume-3-confirm.txt",
+      "screenshot": "screenshots/42-consume-3-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/42-consume-3-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "43-consumed-3",
+    "at": "2026-12-10T06:32:05.542237+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "UI đọc lại tồn/giữ, không tự cập nhật ledger.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4-FINAL3-PART"
+    ],
+    "actual": {
+      "snapshot": "snapshots/43-consumed-3.txt",
+      "screenshot": "screenshots/43-consumed-3.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/43-consumed-3.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "44-file-selected",
+    "at": "2026-12-10T06:32:06.757234+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "PNG ảnh UI synthetic thực, không phải ảnh sửa máy công nghiệp.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "38-mobile-jobs.png"
+    ],
+    "actual": {
+      "snapshot": "snapshots/44-file-selected.txt",
+      "screenshot": "screenshots/44-file-selected.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/44-file-selected.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "45-private-upload",
+    "at": "2026-12-10T06:32:08.305917+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Tệp gắn visit hiện hành, private authorization native.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "2026-12-10-p4-final-003-38-mobile-jobs.png",
+      "Tải bằng chứng riêng tư"
+    ],
+    "actual": {
+      "snapshot": "snapshots/45-private-upload.txt",
+      "screenshot": "screenshots/45-private-upload.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/45-private-upload.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "46-preview",
+    "at": "2026-12-10T06:32:10.599080+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "KTV chọn preview private PNG qua native File ACL.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Ẩn ảnh"
+    ],
+    "actual": {
+      "snapshot": "snapshots/46-preview.txt",
+      "screenshot": "screenshots/46-preview.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/46-preview.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "47-incomplete-filled",
+    "at": "2026-12-10T06:32:13.427617+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Lượt1 chưa hoàn tất; giữ history và chưa restore/accept.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4 FINAL003 thay"
+    ],
+    "actual": {
+      "snapshot": "snapshots/47-incomplete-filled.txt",
+      "screenshot": "screenshots/47-incomplete-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/47-incomplete-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "47-incomplete-confirm",
+    "at": "2026-12-10T06:32:15.662252+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Lượt1 chưa hoàn tất; giữ history và chưa restore/accept.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/47-incomplete-confirm.txt",
+      "screenshot": "screenshots/47-incomplete-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/47-incomplete-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "48-incomplete",
+    "at": "2026-12-10T06:32:17.687335+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "WO còn In progress, lượt1 Incomplete.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Chưa hoàn thành"
+    ],
+    "actual": {
+      "snapshot": "snapshots/48-incomplete.txt",
+      "screenshot": "screenshots/48-incomplete.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/48-incomplete.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "49-time-filled",
+    "at": "2026-12-10T06:32:19.403225+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Ghi0.01 actual/0 billable trong duration thật, không backdate.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "0.01",
+      "0"
+    ],
+    "actual": {
+      "snapshot": "snapshots/49-time-filled.txt",
+      "screenshot": "screenshots/49-time-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/49-time-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "49-time-confirm",
+    "at": "2026-12-10T06:32:21.724019+00:00",
+    "actor": "Field technician / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Ghi0.01 actual/0 billable trong duration thật, không backdate.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/49-time-confirm.txt",
+      "screenshot": "screenshots/49-time-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/49-time-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "49a-duration-guard",
+    "at": "2026-12-10T06:33:12.419005+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Bảo vệ thời lượng:0.01 giờ vượt duration lượt chạy nhanh nên backend417 rollback; không nới invariant.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "alert"
+    ],
+    "actual": {
+      "snapshot": "snapshots/49a-duration-guard.txt",
+      "screenshot": "screenshots/49a-duration-guard.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/49a-duration-guard.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "49b-time-within-duration-filled",
+    "at": "2026-12-10T06:33:13.378533+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Ghi0.001 giờ thực tế hợp lệ (3.6 giây),0 billable; sửa sau417 xác định rollback.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "0.001",
+      "0"
+    ],
+    "actual": {
+      "snapshot": "snapshots/49b-time-within-duration-filled.txt",
+      "screenshot": "screenshots/49b-time-within-duration-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/49b-time-within-duration-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "49b-time-within-duration-confirm",
+    "at": "2026-12-10T06:33:15.982138+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Ghi0.001 giờ thực tế hợp lệ (3.6 giây),0 billable; sửa sau417 xác định rollback.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/49b-time-within-duration-confirm.txt",
+      "screenshot": "screenshots/49b-time-within-duration-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/49b-time-within-duration-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "50-time-recorded",
+    "at": "2026-12-10T06:33:18.012528+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Time Log thật nằm trong duration; không backdate hay làm tròn để vượt gate.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "0.001"
+    ],
+    "actual": {
+      "snapshot": "snapshots/50-time-recorded.txt",
+      "screenshot": "screenshots/50-time-recorded.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/50-time-recorded.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "51-second-start-filled",
+    "at": "2026-12-10T06:33:20.024722+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Bắt đầu visit2 và giữ history visit1/native issues.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Bắt đầu lượt"
+    ],
+    "actual": {
+      "snapshot": "snapshots/51-second-start-filled.txt",
+      "screenshot": "screenshots/51-second-start-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/51-second-start-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "51-second-start-confirm",
+    "at": "2026-12-10T06:33:22.050953+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Bắt đầu visit2 và giữ history visit1/native issues.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/51-second-start-confirm.txt",
+      "screenshot": "screenshots/51-second-start-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/51-second-start-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "52-second-active",
+    "at": "2026-12-10T06:33:24.073850+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Visit2 active, vật tư đã tiêu thụ không được xuất lần hai.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Lượt 2"
+    ],
+    "actual": {
+      "snapshot": "snapshots/52-second-active.txt",
+      "screenshot": "screenshots/52-second-active.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/52-second-active.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "53-second-finish-filled",
+    "at": "2026-12-10T06:33:25.612829+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Lượt2 Completed với outcome và evidence.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4 FINAL003 thử áp"
+    ],
+    "actual": {
+      "snapshot": "snapshots/53-second-finish-filled.txt",
+      "screenshot": "screenshots/53-second-finish-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/53-second-finish-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "53-second-finish-confirm",
+    "at": "2026-12-10T06:33:28.119723+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Lượt2 Completed với outcome và evidence.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/53-second-finish-confirm.txt",
+      "screenshot": "screenshots/53-second-finish-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/53-second-finish-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "54-second-complete",
+    "at": "2026-12-10T06:33:30.143631+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Hai visits giữ history; lượt2 Completed.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Lượt 2",
+      "Đã hoàn thành"
+    ],
+    "actual": {
+      "snapshot": "snapshots/54-second-complete.txt",
+      "screenshot": "screenshots/54-second-complete.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/54-second-complete.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "55-restore-filled",
+    "at": "2026-12-10T06:33:32.291828+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Hoàn tất kỹ thuật cần tiêu chí và số đo, backend authority.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Áp suất thử synthetic",
+      "bar"
+    ],
+    "actual": {
+      "snapshot": "snapshots/55-restore-filled.txt",
+      "screenshot": "screenshots/55-restore-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/55-restore-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "55-restore-confirm",
+    "at": "2026-12-10T06:33:34.144044+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Hoàn tất kỹ thuật cần tiêu chí và số đo, backend authority.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/55-restore-confirm.txt",
+      "screenshot": "screenshots/55-restore-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/55-restore-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "56-technical",
+    "at": "2026-12-10T06:33:36.178898+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/gai9jf9vam",
+    "purpose": "WO hoàn tất kỹ thuật, còn chờ khách nghiệm thu.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Hoàn tất kỹ thuật"
+    ],
+    "actual": {
+      "snapshot": "snapshots/56-technical.txt",
+      "screenshot": "screenshots/56-technical.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/56-technical.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "57-customer-restored",
+    "at": "2026-12-10T06:33:37.391576+00:00",
+    "actor": "Customer approver / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/portal/requests/g4o8p9ep21",
+    "purpose": "Khách đọc cùng tiến độ và action theo thẩm quyền.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Nghiệm thu công việc",
+      "Đã khôi phục"
+    ],
+    "actual": {
+      "snapshot": "snapshots/57-customer-restored.txt",
+      "screenshot": "screenshots/57-customer-restored.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/57-customer-restored.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "58-accept-confirm",
+    "at": "2026-12-10T06:33:39.002482+00:00",
+    "actor": "Customer approver / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/portal/requests/g4o8p9ep21",
+    "purpose": "Contact Authority xác nhận đúng gói và evidence.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Xác nhận nghiệm thu",
+      "checked"
+    ],
+    "actual": {
+      "snapshot": "snapshots/58-accept-confirm.txt",
+      "screenshot": "screenshots/58-accept-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/58-accept-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "59-accepted",
+    "at": "2026-12-10T06:33:41.228711+00:00",
+    "actor": "Customer approver / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/portal/requests/g4o8p9ep21",
+    "purpose": "Acceptance thật cập nhật Request và WO.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Khách đã nghiệm thu"
+    ],
+    "actual": {
+      "snapshot": "snapshots/59-accepted.txt",
+      "screenshot": "screenshots/59-accepted.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/59-accepted.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "60-finance-sources",
+    "at": "2026-12-10T06:34:33.661639+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/finance?work_order=gai9jf9vam",
+    "purpose": "Kế toán thấy WO đã nghiệm thu,3 Material Use và time billable0 không lập phí.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Nguồn vật tư để đối soát",
+      "Không có giờ tính phí"
+    ],
+    "actual": {
+      "snapshot": "snapshots/60-finance-sources.txt",
+      "screenshot": "screenshots/60-finance-sources.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/60-finance-sources.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "61-reconcile-1-filled",
+    "at": "2026-12-10T06:34:34.622943+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/finance?work_order=gai9jf9vam",
+    "purpose": "Đối soát nguồn vật tư thật theo đơn giá dự toán.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "125000",
+      "P4-FINAL3-PART"
+    ],
+    "actual": {
+      "snapshot": "snapshots/61-reconcile-1-filled.txt",
+      "screenshot": "screenshots/61-reconcile-1-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/61-reconcile-1-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "61-reconcile-1-confirm",
+    "at": "2026-12-10T06:34:36.280663+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/finance?work_order=gai9jf9vam",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Đối soát nguồn vật tư thật theo đơn giá dự toán.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/61-reconcile-1-confirm.txt",
+      "screenshot": "screenshots/61-reconcile-1-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/61-reconcile-1-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "62-charge-1",
+    "at": "2026-12-10T06:34:38.588671+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/finance?work_order=gai9jf9vam",
+    "purpose": "Nguồn đã đối soát bị khóa để tránh phí lần hai.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Đã đối soát"
+    ],
+    "actual": {
+      "snapshot": "snapshots/62-charge-1.txt",
+      "screenshot": "screenshots/62-charge-1.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/62-charge-1.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "61-reconcile-2-filled",
+    "at": "2026-12-10T06:34:39.533304+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/finance?work_order=gai9jf9vam",
+    "purpose": "Đối soát nguồn vật tư thật theo đơn giá dự toán.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "125000",
+      "P4-FINAL3-PART"
+    ],
+    "actual": {
+      "snapshot": "snapshots/61-reconcile-2-filled.txt",
+      "screenshot": "screenshots/61-reconcile-2-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/61-reconcile-2-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "61-reconcile-2-confirm",
+    "at": "2026-12-10T06:34:41.722456+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/finance?work_order=gai9jf9vam",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Đối soát nguồn vật tư thật theo đơn giá dự toán.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/61-reconcile-2-confirm.txt",
+      "screenshot": "screenshots/61-reconcile-2-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/61-reconcile-2-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "62-charge-2",
+    "at": "2026-12-10T06:34:43.351490+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/finance?work_order=gai9jf9vam",
+    "purpose": "Nguồn đã đối soát bị khóa để tránh phí lần hai.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Đã đối soát"
+    ],
+    "actual": {
+      "snapshot": "snapshots/62-charge-2.txt",
+      "screenshot": "screenshots/62-charge-2.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/62-charge-2.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "61-reconcile-3-filled",
+    "at": "2026-12-10T06:34:44.805835+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/finance?work_order=gai9jf9vam",
+    "purpose": "Đối soát nguồn vật tư thật theo đơn giá dự toán.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "125000",
+      "P4-FINAL3-PART"
+    ],
+    "actual": {
+      "snapshot": "snapshots/61-reconcile-3-filled.txt",
+      "screenshot": "screenshots/61-reconcile-3-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/61-reconcile-3-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "61-reconcile-3-confirm",
+    "at": "2026-12-10T06:34:47.590959+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/finance?work_order=gai9jf9vam",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Đối soát nguồn vật tư thật theo đơn giá dự toán.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/61-reconcile-3-confirm.txt",
+      "screenshot": "screenshots/61-reconcile-3-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/61-reconcile-3-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "62-charge-3",
+    "at": "2026-12-10T06:34:49.688655+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/finance?work_order=gai9jf9vam",
+    "purpose": "Nguồn đã đối soát bị khóa để tránh phí lần hai.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Đã đối soát"
+    ],
+    "actual": {
+      "snapshot": "snapshots/62-charge-3.txt",
+      "screenshot": "screenshots/62-charge-3.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/62-charge-3.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "63-invoice-filled",
+    "at": "2026-12-10T06:34:51.195535+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/finance?work_order=gai9jf9vam",
+    "purpose": "Lập SI nháp từ3 nguồn sau acceptance, không xuất kho lần hai.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4 Selling VND"
+    ],
+    "actual": {
+      "snapshot": "snapshots/63-invoice-filled.txt",
+      "screenshot": "screenshots/63-invoice-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/63-invoice-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "63-invoice-confirm",
+    "at": "2026-12-10T06:34:53.422467+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/finance?work_order=gai9jf9vam",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Lập SI nháp từ3 nguồn sau acceptance, không xuất kho lần hai.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/63-invoice-confirm.txt",
+      "screenshot": "screenshots/63-invoice-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/63-invoice-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "64-invoice-linked",
+    "at": "2026-12-10T06:34:55.352222+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/finance?work_order=gai9jf9vam",
+    "purpose": "React đọc SI native375000 và deep link đúng nguồn.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "375.000",
+      "Kiểm tra và submit hóa đơn trong Desk"
+    ],
+    "actual": {
+      "snapshot": "snapshots/64-invoice-linked.txt",
+      "screenshot": "screenshots/64-invoice-linked.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/64-invoice-linked.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "65-native-invoice",
+    "at": "2026-12-10T06:35:00.430437+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/desk/sales-invoice/ACC-SINV-2026-00003",
+    "purpose": "Native Desk nháp đúng SI, update_stock0 và tổng375000.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "ACC-SINV-2026-00003",
+      "P4 Customer A"
+    ],
+    "actual": {
+      "snapshot": "snapshots/65-native-invoice.txt",
+      "screenshot": "screenshots/65-native-invoice.png",
+      "checks": {
+        "draft": true,
+        "no_stock": true,
+        "total": true
+      }
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/65-native-invoice.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "66-native-submit-confirm",
+    "at": "2026-12-10T06:35:01.568291+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/desk/sales-invoice/ACC-SINV-2026-00003",
+    "purpose": "Kế toán xác nhận submit native SI synthetic.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Permanently Submit ACC-SINV-2026-00003"
+    ],
+    "actual": {
+      "snapshot": "snapshots/66-native-submit-confirm.txt",
+      "screenshot": "screenshots/66-native-submit-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/66-native-submit-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "67-native-submitted",
+    "at": "2026-12-10T06:35:03.524562+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/desk/sales-invoice/ACC-SINV-2026-00003",
+    "purpose": "SI submit giữ SHD binding và không issue kho lần hai.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "ACC-SINV-2026-00003",
+      "Submitted"
+    ],
+    "actual": {
+      "snapshot": "snapshots/67-native-submitted.txt",
+      "screenshot": "screenshots/67-native-submitted.png",
+      "checks": {
+        "submitted": true,
+        "no_stock": true
+      }
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/67-native-submitted.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "68-payment-filled",
+    "at": "2026-12-10T06:35:06.862282+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/desk/payment-entry/new-payment-entry-ancxyesnel",
+    "purpose": "PE native nhận375000 vào Cash; không chuyển ngân hàng/gateway.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4-SYNTHETIC-NO-REAL-TRANSFER"
+    ],
+    "actual": {
+      "snapshot": "snapshots/68-payment-filled.txt",
+      "screenshot": "screenshots/68-payment-filled.png",
+      "checks": {
+        "amount": true,
+        "cash": true
+      }
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/68-payment-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "69-payment-draft",
+    "at": "2026-12-10T06:35:08.973520+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/desk/payment-entry/ACC-PAY-2026-00003",
+    "purpose": "PE nháp tham chiếu đúng SI và phân bổ375000.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "ACC-PAY-2026-00003"
+    ],
+    "actual": {
+      "snapshot": "snapshots/69-payment-draft.txt",
+      "screenshot": "screenshots/69-payment-draft.png",
+      "checks": {
+        "draft": true,
+        "allocated": true
+      }
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/69-payment-draft.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "70-payment-confirm",
+    "at": "2026-12-10T06:35:10.233376+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/desk/payment-entry/ACC-PAY-2026-00003",
+    "purpose": "Xác nhận submit PE synthetic theo workflow native.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Permanently Submit ACC-PAY-2026-00003"
+    ],
+    "actual": {
+      "snapshot": "snapshots/70-payment-confirm.txt",
+      "screenshot": "screenshots/70-payment-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/70-payment-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "71-payment-submitted",
+    "at": "2026-12-10T06:35:11.775594+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/desk/payment-entry/ACC-PAY-2026-00003",
+    "purpose": "PE submit tạo native allocations và GL.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "ACC-PAY-2026-00003",
+      "Submitted"
+    ],
+    "actual": {
+      "snapshot": "snapshots/71-payment-submitted.txt",
+      "screenshot": "screenshots/71-payment-submitted.png",
+      "checks": {
+        "submitted": true
+      }
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/71-payment-submitted.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "72-payment-reflected",
+    "at": "2026-12-10T06:35:13.041948+00:00",
+    "actor": "Accountant / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/finance?work_order=gai9jf9vam",
+    "purpose": "React đọc lại payment native:375000 đã thu, còn phải thu0.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "ACC-PAY-2026-00003",
+      "375.000",
+      "Còn phải thu"
+    ],
+    "actual": {
+      "snapshot": "snapshots/72-payment-reflected.txt",
+      "screenshot": "screenshots/72-payment-reflected.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/72-payment-reflected.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "73-close-filled",
+    "at": "2026-12-10T06:35:15.889173+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/g4o8p9ep21",
+    "purpose": "Đóng sau acceptance, giữ các visits/ledger/audit.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4 FINAL003"
+    ],
+    "actual": {
+      "snapshot": "snapshots/73-close-filled.txt",
+      "screenshot": "screenshots/73-close-filled.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/73-close-filled.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "73-close-confirm",
+    "at": "2026-12-10T06:35:17.787072+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/g4o8p9ep21",
+    "purpose": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Đóng sau acceptance, giữ các visits/ledger/audit.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "checked",
+      "Xác nhận ghi nhận"
+    ],
+    "actual": {
+      "snapshot": "snapshots/73-close-confirm.txt",
+      "screenshot": "screenshots/73-close-confirm.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "g4o8p9ep21",
+      "gai9jf9vam",
+      "ge3s3anllv",
+      "gtohfutn5s"
+    ],
+    "screenshot": "screenshots/73-close-confirm.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "74-closed",
+    "at": "2026-12-10T06:35:19.335338+00:00",
+    "actor": "Dispatcher / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/g4o8p9ep21",
+    "purpose": "Request Closed từ command hiện tại.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Đã đóng"
+    ],
+    "actual": {
+      "snapshot": "snapshots/74-closed.txt",
+      "screenshot": "screenshots/74-closed.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/74-closed.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "75-customer-final",
+    "at": "2026-12-10T06:35:20.567533+00:00",
+    "actor": "Customer approver / alpha",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/portal/requests/g4o8p9ep21",
+    "purpose": "Khách đọc cùng kết quả đóng sau toàn bộ chuỗi Customer→Ops→Tech→Customer→native ERP.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "g4o8p9ep21",
+      "Đã đóng"
+    ],
+    "actual": {
+      "snapshot": "snapshots/75-customer-final.txt",
+      "screenshot": "screenshots/75-customer-final.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/75-customer-final.png"
+  }
+]

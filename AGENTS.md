@@ -27,6 +27,9 @@
 - Keep one maintained source per topic. Update the canonical document in place;
   do not create another dated plan/report to restate current state. Old reports
   and redirect pages are historical references, not implementation instructions.
+- Keep changes small: reuse existing code and docs, remove unused scaffolding,
+  and publish only evidence needed by acceptance. Store intermediate screenshots,
+  logs and repeated manifests outside Git; retain a verified archive reference.
 - For browser regression, follow [browser testing](docs/governance/testing.md).
   Codex directly executes browser tests by default; use Muse only when the user
   requests it. Verify the actual browser/site connection before writing. Capture

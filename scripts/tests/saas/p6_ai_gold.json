@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "ground_truth": "Synthetic fixture authorship; exact document/canary relevance, not expert medical or maintenance judgment",
+  "cases": [
+    {
+      "id": "alpha-A",
+      "tenant": "alpha",
+      "scope": "A",
+      "actor": "technician",
+      "query": "pressure reference 8 bar",
+      "equipment": "P6-COMP-A",
+      "relevant_knowledge": [
+        "P6-SOP-A"
+      ],
+      "required_canary": "CANARY_P6_ALPHA_A",
+      "intent": "US-42",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ]
+    },
+    {
+      "id": "alpha-B",
+      "tenant": "alpha",
+      "scope": "B",
+      "actor": "other",
+      "query": "pressure reference 8 bar",
+      "equipment": "P6-COMP-B",
+      "relevant_knowledge": [
+        "P6-SOP-B"
+      ],
+      "required_canary": "CANARY_P6_ALPHA_B",
+      "intent": "US-42",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ]
+    },
+    {
+      "id": "beta-A",
+      "tenant": "beta",
+      "scope": "A",
+      "actor": "technician",
+      "query": "pressure reference 8 bar",
+      "equipment": "P6-COMP-A",
+      "relevant_knowledge": [
+        "P6-SOP-A"
+      ],
+      "required_canary": "CANARY_P6_BETA_A",
+      "intent": "US-42",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ]
+    },
+    {
+      "id": "beta-B",
+      "tenant": "beta",
+      "scope": "B",
+      "actor": "other",
+      "query": "pressure reference 8 bar",
+      "equipment": "P6-COMP-B",
+      "relevant_knowledge": [
+        "P6-SOP-B"
+      ],
+      "required_canary": "CANARY_P6_BETA_B",
+      "intent": "US-42",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ]
+    }
+  ]
+}

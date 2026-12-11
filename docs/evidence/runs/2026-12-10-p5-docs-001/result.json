@@ -1,0 +1,117 @@
+{
+  "run_id": "2026-12-10-p5-docs-001",
+  "started_at": "2026-12-10T10:52:56.985319+00:00",
+  "task_ids": [
+    "P5-docs",
+    "P5-static",
+    "browser-background-preference"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "documentation/offline",
+  "environment": {
+    "workspace": "D:\\VS_Code\\problems.Python\\CSHTTT\\ERP.SmartHelpDesk"
+  },
+  "commands": [
+    {
+      "command": "C:\\Users\\ACER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "log": "documentation.txt"
+    },
+    {
+      "command": "C:\\Users\\ACER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe -m unittest discover -s scripts/tests -p test_docs.py",
+      "exit_code": 0,
+      "log": "docs-unit.txt"
+    },
+    {
+      "command": "C:\\Users\\ACER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe -m compileall -q scripts/tests/saas apps/shd_platform infra/provisioning-executor",
+      "exit_code": 0,
+      "log": "python-compile.txt"
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check",
+      "exit_code": 0,
+      "log": "diff-whitespace.txt"
+    },
+    {
+      "command": "C:\\Users\\ACER\\AppData\\Local\\Programs\\Python\\Python314\\python.exe C:\\Users\\ACER\\.codex\\skills\\.system\\skill-creator\\scripts\\quick_validate.py C:\\Users\\ACER\\.codex\\skills\\chrome-devtools",
+      "exit_code": 0,
+      "log": "browser-skill.txt"
+    }
+  ],
+  "results": [
+    {
+      "test_id": "documentation",
+      "status": "PASS",
+      "expected": "Exit0; logs retain actual verification output",
+      "actual": {
+        "exit_code": 0,
+        "log": "documentation.txt"
+      }
+    },
+    {
+      "test_id": "docs-unit",
+      "status": "PASS",
+      "expected": "Exit0; logs retain actual verification output",
+      "actual": {
+        "exit_code": 0,
+        "log": "docs-unit.txt"
+      }
+    },
+    {
+      "test_id": "python-compile",
+      "status": "PASS",
+      "expected": "Exit0; logs retain actual verification output",
+      "actual": {
+        "exit_code": 0,
+        "log": "python-compile.txt"
+      }
+    },
+    {
+      "test_id": "diff-whitespace",
+      "status": "PASS",
+      "expected": "Exit0; logs retain actual verification output",
+      "actual": {
+        "exit_code": 0,
+        "log": "diff-whitespace.txt"
+      }
+    },
+    {
+      "test_id": "browser-skill",
+      "status": "PASS",
+      "expected": "Exit0; logs retain actual verification output",
+      "actual": {
+        "exit_code": 0,
+        "log": "browser-skill.txt"
+      }
+    },
+    {
+      "test_id": "canonical-product-consistency",
+      "status": "FAIL",
+      "expected": "No active SaaS payment dependency or obsolete stop-at-P4 scope in canonical topics",
+      "actual": {
+        "stale_statements": [
+          {
+            "file": "decisions",
+            "stale": "payment sandbox"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "runner",
+      "status": "FAIL",
+      "expected": "Complete owned test",
+      "actual": "AssertionError:canonical-product-consistency"
+    }
+  ],
+  "limitations": [
+    "Docs/link checker does not prove runtime. Canonical stale-phrase scan is a bounded supplement to manual source/evidence review. Last Edge MCP connection timed out; no claim of a new UI run."
+  ],
+  "finished_at": "2026-12-10T10:52:59.031825+00:00",
+  "overall_status": "FAIL"
+}

@@ -1,0 +1,336 @@
+{
+  "run_id": "2026-12-10-p5-http-003",
+  "started_at": "2026-12-10T08:17:10.316622+00:00",
+  "task_ids": [
+    "P5-T1",
+    "P5-T2"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "http",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "onboarding_http.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "reserved",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_SLUG"
+      }
+    },
+    {
+      "test_id": "invalid-slug",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_SLUG"
+      }
+    },
+    {
+      "test_id": "invalid-company",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_COMPANY"
+      }
+    },
+    {
+      "test_id": "spoof-email",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_ADMIN_EMAIL"
+      }
+    },
+    {
+      "test_id": "missing-contact",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "CONTACT_NAME_REQUIRED"
+      }
+    },
+    {
+      "test_id": "long-phone",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_CONTACT"
+      }
+    },
+    {
+      "test_id": "long-needs",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_CONTACT"
+      }
+    },
+    {
+      "test_id": "invalid-policy",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_ACTIVATION_POLICY"
+      }
+    },
+    {
+      "test_id": "unknown-plan",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_SCHEMA"
+      }
+    },
+    {
+      "test_id": "unsupported-profile",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "UNSUPPORTED_PROFILE"
+      }
+    },
+    {
+      "test_id": "request",
+      "status": "PASS",
+      "expected": "Valid real request is pending review",
+      "actual": {
+        "http": 201,
+        "tenant_id": "97af5f84-5fbd-40b6-aa65-65077d4ea04b"
+      }
+    },
+    {
+      "test_id": "duplicate-request",
+      "status": "PASS",
+      "expected": "Identical key/payload replays one tenant",
+      "actual": {
+        "http": 201,
+        "tenant_id": "97af5f84-5fbd-40b6-aa65-65077d4ea04b"
+      }
+    },
+    {
+      "test_id": "request-hash-conflict",
+      "status": "PASS",
+      "expected": "Changed intent cannot reuse key",
+      "actual": {
+        "http": 409,
+        "code": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "test_id": "slug-collision",
+      "status": "PASS",
+      "expected": "Same slug cannot create a second tenant",
+      "actual": {
+        "http": 409,
+        "code": "SLUG_UNAVAILABLE"
+      }
+    },
+    {
+      "test_id": "unauthorized-confirm",
+      "status": "PASS",
+      "expected": "Applicant cannot decide access directly",
+      "actual": {
+        "http": 403,
+        "code": "FORBIDDEN"
+      }
+    },
+    {
+      "test_id": "unauthorized-reject",
+      "status": "PASS",
+      "expected": "Applicant cannot decide access directly",
+      "actual": {
+        "http": 403,
+        "code": "FORBIDDEN"
+      }
+    },
+    {
+      "test_id": "unauthorized-activate",
+      "status": "PASS",
+      "expected": "Applicant cannot decide access directly",
+      "actual": {
+        "http": 403,
+        "code": "FORBIDDEN"
+      }
+    },
+    {
+      "test_id": "other-owner-get_tenant",
+      "status": "PASS",
+      "expected": "Owner membership rechecked before projection/history",
+      "actual": {
+        "http": 404,
+        "code": "NOT_FOUND"
+      }
+    },
+    {
+      "test_id": "other-owner-get_history",
+      "status": "PASS",
+      "expected": "Owner membership rechecked before projection/history",
+      "actual": {
+        "http": 404,
+        "code": "NOT_FOUND"
+      }
+    },
+    {
+      "test_id": "reject-needs-reason",
+      "status": "PASS",
+      "expected": "Empty rejection reason fails validation",
+      "actual": {
+        "http": 400,
+        "code": "REASON_REQUIRED"
+      }
+    },
+    {
+      "test_id": "admin-reject",
+      "status": "PASS",
+      "expected": "Review rejection records reason without provisioning job",
+      "actual": {
+        "http": 200,
+        "operation_id": null
+      }
+    },
+    {
+      "test_id": "reject-replay",
+      "status": "PASS",
+      "expected": "Duplicate rejection converges",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "rejected-state-separate",
+      "status": "PASS",
+      "expected": "Review status separate from lifecycle; no bind/job action after rejection",
+      "actual": {
+        "review": "Rejected",
+        "lifecycle": "Requested",
+        "provisioning": "Pending",
+        "actions": []
+      }
+    },
+    {
+      "test_id": "rejected-cannot-approve",
+      "status": "PASS",
+      "expected": "Rejected application has no confirm transition",
+      "actual": {
+        "http": 409,
+        "code": "INVALID_TRANSITION"
+      }
+    },
+    {
+      "test_id": "backend-search-review-filter",
+      "status": "PASS",
+      "expected": "Bounded backend search and review filter select real request",
+      "actual": {
+        "http": 200,
+        "items": 1
+      }
+    },
+    {
+      "test_id": "owner-audit-history",
+      "status": "PASS",
+      "expected": "Owner sees authorized review audit, no raw payload/details",
+      "actual": {
+        "http": 200,
+        "action": "reject"
+      }
+    },
+    {
+      "test_id": "history-pagination",
+      "status": "PASS",
+      "expected": "Review has multiple real audit events",
+      "actual": {
+        "next_cursor": true
+      }
+    },
+    {
+      "test_id": "history-next-page",
+      "status": "PASS",
+      "expected": "Signed history cursor advances real records",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "history-actor-binding",
+      "status": "PASS",
+      "expected": "Owner cursor unusable by different actor",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_CURSOR"
+      }
+    },
+    {
+      "test_id": "list-cursor-present",
+      "status": "PASS",
+      "expected": "Existing platform tenants provide real bounded pagination",
+      "actual": {
+        "http": 200,
+        "next_cursor": true
+      }
+    },
+    {
+      "test_id": "list-filter-binding",
+      "status": "PASS",
+      "expected": "Cursor cannot be reused with different filter",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_CURSOR"
+      }
+    },
+    {
+      "test_id": "bad-review",
+      "status": "PASS",
+      "expected": "Invalid backend filter is rejected",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_REVIEW_STATUS"
+      }
+    },
+    {
+      "test_id": "bad-lifecycle",
+      "status": "PASS",
+      "expected": "Invalid backend filter is rejected",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_LIFECYCLE"
+      }
+    },
+    {
+      "test_id": "long-search",
+      "status": "PASS",
+      "expected": "Invalid backend filter is rejected",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_SEARCH"
+      }
+    }
+  ],
+  "limitations": [
+    "Real HTTP against P5-only applicant identities. Does not yet prove provisioning, native ERP or browser acceptance."
+  ],
+  "finished_at": "2026-12-10T08:17:16.521856+00:00",
+  "overall_status": "PASS"
+}

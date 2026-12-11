@@ -1,0 +1,68 @@
+[
+  {
+    "case_id": "P4",
+    "step_id": "01-knowledge-native-catalog",
+    "at": "2026-12-10T06:27:07.981101+00:00",
+    "actor": "P4",
+    "screen": "https://p4-beta-c01fa6.p2-dec09a.localhost:8445/ops/knowledge",
+    "purpose": "Catalog tri thức Beta đã phát hành, theo model và publication policy; không gọi AI provider.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Tri thức dịch vụ",
+      "P4 beta"
+    ],
+    "actual": {
+      "snapshot": "snapshots/01-knowledge-native-catalog.txt",
+      "screenshot": "screenshots/01-knowledge-native-catalog.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/01-knowledge-native-catalog.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "02-administration",
+    "at": "2026-12-10T06:27:09.195941+00:00",
+    "actor": "P4",
+    "screen": "https://p4-beta-c01fa6.p2-dec09a.localhost:8445/ops/administration",
+    "purpose": "Manager xem grants/authorities/technicians trong site; Users/Roles và audit mở native Desk.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Access Grant",
+      "Contact Authority",
+      "Kỹ thuật viên"
+    ],
+    "actual": {
+      "snapshot": "snapshots/02-administration.txt",
+      "screenshot": "screenshots/02-administration.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/02-administration.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "03-master-fallback",
+    "at": "2026-12-10T06:27:10.390758+00:00",
+    "actor": "P4",
+    "screen": "https://p4-beta-c01fa6.p2-dec09a.localhost:8445/ops/customers",
+    "purpose": "Khách hàng/hợp đồng theo quyền native, có link Desk quản lý thực.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Khách hàng",
+      "Địa điểm",
+      "Hợp đồng",
+      "Quản lý trong Desk"
+    ],
+    "actual": {
+      "snapshot": "snapshots/03-master-fallback.txt",
+      "screenshot": "screenshots/03-master-fallback.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/03-master-fallback.png"
+  }
+]

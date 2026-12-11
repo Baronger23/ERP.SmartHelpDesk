@@ -1,0 +1,65 @@
+{
+  "run_id": "2026-12-10-p4-docs-001",
+  "started_at": "2026-12-10T06:56:31.179660+00:00",
+  "task_ids": [
+    "P4-documentation",
+    "P4-final-static"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "offline",
+  "environment": {
+    "workspace": "Windows"
+  },
+  "commands": [
+    {
+      "command": "docs checker / docs unit9 / legacy dialog14 / Python compile",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "docs",
+      "status": "PASS",
+      "expected": "Required final check exits0",
+      "actual": {
+        "exit_code": 0,
+        "log": "docs.txt"
+      }
+    },
+    {
+      "test_id": "docs-tests",
+      "status": "PASS",
+      "expected": "Required final check exits0",
+      "actual": {
+        "exit_code": 0,
+        "log": "docs-tests.txt"
+      }
+    },
+    {
+      "test_id": "legacy-dialog",
+      "status": "PASS",
+      "expected": "Required final check exits0",
+      "actual": {
+        "exit_code": 0,
+        "log": "legacy-dialog.txt"
+      }
+    },
+    {
+      "test_id": "python-compile",
+      "status": "PASS",
+      "expected": "Required final check exits0",
+      "actual": {
+        "exit_code": 0,
+        "log": "python-compile.txt"
+      }
+    }
+  ],
+  "limitations": [],
+  "finished_at": "2026-12-10T06:56:32.732574+00:00",
+  "overall_status": "PASS"
+}

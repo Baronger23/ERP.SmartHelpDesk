@@ -1,0 +1,179 @@
+{
+  "run_id": "2026-12-10-p5-final-001",
+  "started_at": "2026-12-10T10:39:45.313710+00:00",
+  "task_ids": [
+    "P5-terminal-retry",
+    "P5-fresh-publication",
+    "P5-archive"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "http/native",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "onboarding_final.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "gamma-registration",
+      "status": "PASS",
+      "expected": "New owned enterprise waits for actual Admin review",
+      "actual": {
+        "http": 201,
+        "tenant_id": "4fd69e3e-f7fd-47fa-abf5-8176bea730a4"
+      }
+    },
+    {
+      "test_id": "approval-with-unavailable-executor",
+      "status": "PASS",
+      "expected": "Approval persists durable intent independently of executor availability",
+      "actual": {
+        "http": 202,
+        "operation_id": "6a6d1c2c-71a2-46cb-aa3a-5f9328737fd4"
+      }
+    },
+    {
+      "test_id": "actual-terminal-failure",
+      "status": "PASS",
+      "expected": "Five real transport attempts reach Failed without exposing a tenant URL",
+      "actual": {
+        "status": "Failed",
+        "attempts": 5,
+        "tenant_lifecycle": "Failed",
+        "site_url": null
+      }
+    },
+    {
+      "test_id": "admin-explicit-retry",
+      "status": "PASS",
+      "expected": "Admin retry keeps original failed operation and ownership",
+      "actual": {
+        "http": 202,
+        "operation_id": "6a6d1c2c-71a2-46cb-aa3a-5f9328737fd4"
+      }
+    },
+    {
+      "test_id": "fresh-automatic-active",
+      "status": "PASS",
+      "expected": "Fresh site automatically activates after final health gates with no operator hook repair/manual activate",
+      "actual": {
+        "tenant_id": "4fd69e3e-f7fd-47fa-abf5-8176bea730a4",
+        "lifecycle": "Active",
+        "valid_until": null
+      }
+    },
+    {
+      "test_id": "fresh-shell-/portal/requests",
+      "status": "PASS",
+      "expected": "Native hard-refresh deep route serves actual React shell",
+      "actual": {
+        "http": 200,
+        "route": "/portal/requests"
+      }
+    },
+    {
+      "test_id": "fresh-shell-/ops/service",
+      "status": "PASS",
+      "expected": "Native hard-refresh deep route serves actual React shell",
+      "actual": {
+        "http": 200,
+        "route": "/ops/service"
+      }
+    },
+    {
+      "test_id": "fresh-shell-/tech/schedule",
+      "status": "PASS",
+      "expected": "Native hard-refresh deep route serves actual React shell",
+      "actual": {
+        "http": 200,
+        "route": "/tech/schedule"
+      }
+    },
+    {
+      "test_id": "native-http-account-setup",
+      "status": "PASS",
+      "expected": "Gamma uses real native one-time setup via HTTPS, distinct from Alpha browser evidence",
+      "actual": {
+        "http": 200,
+        "delivery": "synthetic-private-mailbox"
+      }
+    },
+    {
+      "test_id": "native-new-password-login",
+      "status": "PASS",
+      "expected": "New password creates native tenant session",
+      "actual": {
+        "http": 200,
+        "user": "p5-outsider@p5.example.invalid"
+      }
+    },
+    {
+      "test_id": "native-token-one-time",
+      "status": "PASS",
+      "expected": "Consumed native setup key cannot be replayed",
+      "actual": {
+        "http": 410
+      }
+    },
+    {
+      "test_id": "archive-admin-request",
+      "status": "PASS",
+      "expected": "Archive follows existing durable lifecycle, never database/file deletion",
+      "actual": {
+        "http": 202
+      }
+    },
+    {
+      "test_id": "archive-retains-data",
+      "status": "PASS",
+      "expected": "Archived enterprise keeps Company/users/private file and bytes",
+      "actual": {
+        "before": {
+          "company_exists": true,
+          "file_exists": true,
+          "sha256": "04cef037110213500d2f737c35b4710eba932137dcee5bb46b74b1b568aad347",
+          "users": 4
+        },
+        "after": {
+          "company_exists": true,
+          "file_exists": true,
+          "sha256": "04cef037110213500d2f737c35b4710eba932137dcee5bb46b74b1b568aad347",
+          "users": 4
+        },
+        "lifecycle": "Archived"
+      }
+    },
+    {
+      "test_id": "archive-unpublishes-session-files",
+      "status": "PASS",
+      "expected": "Archived ingress rejects even an authenticated pre-archive session/private URL",
+      "actual": {
+        "http": 421
+      }
+    },
+    {
+      "test_id": "config-retained",
+      "status": "PASS",
+      "expected": "Site configuration retained; license disable changes expected policy fields",
+      "actual": {
+        "config_retained": true,
+        "before_sha256": "fdef609cf2057a0f3ac98e1e7a4f5f98c2bec08e54a8ce4e631ae1047ed12119",
+        "after_sha256": "1a7361817cf5d1097bce48892ed834c9cbe9fa12f91326766167efbe67478ebe"
+      }
+    }
+  ],
+  "limitations": [
+    "HTTP/native only: Edge MCP protocol timed out after a bounded reconnect. Alpha prior browser registration/review/setup/login evidence retained. No database/site purge. Gamma kept as an archived retention fixture if completed."
+  ],
+  "finished_at": "2026-12-10T10:42:46.327484+00:00",
+  "overall_status": "PASS"
+}

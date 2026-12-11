@@ -27,7 +27,9 @@ def _as(user,fn,*args,**kwargs):
         frappe.set_user("Administrator")
 
 
-def _answer(question,sources):
+def _answer(question,sources,**kwargs):
+    if kwargs.get("before_dispatch"):
+        kwargs["before_dispatch"]()
     first=sources[0]
     return {"claims":[{"text":"Ghi nhận từ nguồn kiểm thử.","source_id":first["source_id"],"quote":first["text"]}],"missing":[],"conflicts":[]},42
 
@@ -204,7 +206,9 @@ def run():
         assert data(resumed.counters)["steps"]>=before["steps"]
         checks["checkpoint_fenced_recovery_preserves_counters"]=True
 
-        def bad_once(question, sources):
+        def bad_once(question, sources, before_dispatch=None):
+            if before_dispatch:
+                before_dispatch()
             if len(attempts) == 0:
                 attempts.append("bad")
                 raise ValueError("MODEL_INVALID_OUTPUT")
@@ -313,6 +317,7 @@ def run():
         with patch.object(frappe,"enqueue") as enqueue:
             _as(acc.MANAGER,agent_proposals.decide,queued_proposal.name,queued_proposal.binding_hash,"Approve","QA queued")
             enqueue.assert_called_once_with("smart_helpdesk.agent_runtime.worker", run_id=queued.name,
+                                            tenant_namespace=agent_runtime.ai_governance.namespace(),
                                             enqueue_after_commit=True, timeout=120)
         frappe.db.commit()
         assert not frappe.db.exists("SHD Agent Receipt", {"run":queued.name})

@@ -4,6 +4,8 @@
 [Rule cho agent](AGENTS.md) · [Trạng thái triển khai](docs/delivery/README.md).
 README này giữ hướng dẫn dựng/chạy nền; quyết định và task hiện hành đi từ docs home.
 
+Baseline SaaS local P0–P5: [Operations/Technician và evidence](docs/saas/p4-operations-technician/README.md), [khởi động/URLs](docs/saas/p4-operations-technician/operations.md). P4_COMPLETE=YES trong profile synthetic; P5_COMPLETE=YES trong scope local synthetic: Enterprise Onboarding đã kiểm theo yêu cầu mới tại [pack P5](docs/saas/p5-enterprise-onboarding/README.md). Chưa triển khai P6/P7. M07 ERP native giữ nguyên.
+
 Hệ thống dịch vụ bảo trì công nghiệp B2B trên ERPNext/Frappe. Custom app `apps/smart_helpdesk` hiện thực lõi nghiệp vụ theo bộ thiết kế v3, [API đọc ngữ cảnh ERP](docs/implementation/ai1_erp_context.md) và trợ lý KTV gọi model có dẫn nguồn. AI v3 hiện có tám workflow US-41–48, Hybrid RAG với Titan embedding, checkpoint/resume và tạo nháp sau phê duyệt; xem [cách chạy và demo UI](docs/implementation/huong_dan_chay_va_demo_ai_v3.md) cùng [bằng chứng và giới hạn](docs/implementation/ai_v3_progress.md).
 
 Bản `0.2.0` thêm portal khách `/shd_portal`, trợ lý KTV `/shd_assistant` dùng Amazon Bedrock Converse, cấu hình staging, bảo vệ scope chứng từ native và kiểm thử phục hồi. [Hướng dẫn bàn giao phần người 1](docs/implementation/owner_tasks_delivery.md) ghi cách cấu hình AWS credentials, region, model, quyền, CI và phạm vi đã kiểm chứng.
@@ -103,3 +105,9 @@ data/                        Bằng chứng kiểm thử và snapshot demo theo 
 
 [Tổng quan](docs/design/00_tong_quan_he_thong.md) · [Yêu cầu](docs/design/01_phan_tich_doanh_nghiep_va_yeu_cau.md) · [10 module](docs/design/readme.md) · [Domain/workflow](docs/design/05_domain_workflow_contracts.md) · [Deployment mục tiêu](docs/design/07_kien_truc_trien_khai.md) · [Sổ sơ đồ](docs/design/diagrams/index.html).
 
+
+## Local SaaS MVP final scope
+
+Roadmap chính thức gồm tám phase P0–P7; P7 là Experimental Evaluation & Final Acceptance. Production/cloud/HA/advanced DR là Future Work; giữ infrastructure/Docker/runtime hiện có. Model thật NOT RUN khi thiếu credential, không gọi paid service. [SaaS index](docs/saas/README.md), [P7 evaluation](docs/saas/p7-experimental-evaluation/README.md), [final delivery](docs/saas/final-delivery/README.md). Không coi historical COMPLETE là current runtime verification.
+
+P7 final local verification: [consolidated acceptance](docs/saas/p7-experimental-evaluation/acceptance.md) giữ23/23native groups, actual browser/native ledger, bounded experiments và raw failures; model thật NOT RUN. Production cloud/HA/advanced DR là Future Work, không prerequisite.

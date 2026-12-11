@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <title>Dịch vụ bảo trì · Smart HelpDesk</title>
+  {% for file in css %}<link rel="stylesheet" href="{{ file }}">{% endfor %}
+</head>
+<body>
+  {% if script %}<div id="root"></div><script type="module" src="{{ script }}"></script>
+  {% else %}<main><h1>Dịch vụ bảo trì</h1><p>Giao diện chưa sẵn sàng.</p><a href="/shd_portal">Mở cổng dịch vụ hiện tại</a></main>{% endif %}
+</body>
+</html>

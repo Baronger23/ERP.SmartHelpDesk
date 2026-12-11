@@ -1,0 +1,452 @@
+[
+  {
+    "case_id": "P4",
+    "step_id": "01-contrast-light",
+    "at": "2026-12-10T06:05:12.109910+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/notifications",
+    "purpose": "Kiểm tương phản chữ đang hiển thị light bằng màu sRGB từ canvas (hỗ trợ cả CSS oklch), không gồm trạng thái disabled.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Cảnh báo của tôi"
+    ],
+    "actual": {
+      "snapshot": "snapshots/01-contrast-light.txt",
+      "screenshot": "screenshots/01-contrast-light.png",
+      "checks": {
+        "contrast": true
+      }
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/01-contrast-light.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "01-contrast-dark",
+    "at": "2026-12-10T06:05:12.969240+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/notifications",
+    "purpose": "Kiểm tương phản chữ đang hiển thị dark bằng màu sRGB từ canvas (hỗ trợ cả CSS oklch), không gồm trạng thái disabled.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Cảnh báo của tôi"
+    ],
+    "actual": {
+      "snapshot": "snapshots/01-contrast-dark.txt",
+      "screenshot": "screenshots/01-contrast-dark.png",
+      "checks": {
+        "contrast": true
+      }
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/01-contrast-dark.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "02-list-page1",
+    "at": "2026-12-10T06:05:27.009050+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request",
+    "purpose": "Manager xem danh sách yêu cầu thật phân trang20 hồ sơ.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Yêu cầu dịch vụ",
+      "Trang tiếp"
+    ],
+    "actual": {
+      "snapshot": "snapshots/02-list-page1.txt",
+      "screenshot": "screenshots/02-list-page1.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/02-list-page1.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "03-list-page2",
+    "at": "2026-12-10T06:05:28.459867+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request?page=2",
+    "purpose": "Trang2 đọc offset mới từ backend; không tải toàn bộ dữ liệu vào trình duyệt.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Trang ",
+      "2"
+    ],
+    "actual": {
+      "snapshot": "snapshots/03-list-page2.txt",
+      "screenshot": "screenshots/03-list-page2.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/03-list-page2.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "04-empty",
+    "at": "2026-12-10T06:05:30.223174+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request?page=1",
+    "purpose": "Bộ lọc không có kết quả hiển thị empty state, không dựng dữ liệu mẫu.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Chưa có hồ sơ trong phạm vi này."
+    ],
+    "actual": {
+      "snapshot": "snapshots/04-empty.txt",
+      "screenshot": "screenshots/04-empty.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/04-empty.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "05-tablet",
+    "at": "2026-12-10T06:05:32.061198+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request?page=1",
+    "purpose": "Tablet768px, form và paging co lại, không tràn ngang.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Yêu cầu dịch vụ"
+    ],
+    "actual": {
+      "snapshot": "snapshots/05-tablet.txt",
+      "screenshot": "screenshots/05-tablet.png",
+      "checks": {
+        "no_horizontal_overflow": true
+      }
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/05-tablet.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "06-mobile-nav",
+    "at": "2026-12-10T06:06:10.255554+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request?page=1",
+    "purpose": "Drawer390px mở bằng nút; nền inert khi menu mở.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Điều hướng tác nghiệp"
+    ],
+    "actual": {
+      "snapshot": "snapshots/06-mobile-nav.txt",
+      "screenshot": "screenshots/06-mobile-nav.png",
+      "checks": {
+        "background_inert": true
+      }
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/06-mobile-nav.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "07-drawer-focus",
+    "at": "2026-12-10T06:06:11.589964+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request?page=1",
+    "purpose": "Escape đóng menu, trả focus về nút mở.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Mở điều hướng"
+    ],
+    "actual": {
+      "snapshot": "snapshots/07-drawer-focus.txt",
+      "screenshot": "screenshots/07-drawer-focus.png",
+      "checks": {
+        "focus_restored": true,
+        "background_active": true
+      }
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/07-drawer-focus.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "08-modal-mobile",
+    "at": "2026-12-10T06:06:46.247870+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/84khngr5sq",
+    "purpose": "Modal nghiệp vụ390px vừa màn hình; focus trong form.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "dialog \"Phân loại và xác nhận quyền lợi\""
+    ],
+    "actual": {
+      "snapshot": "snapshots/08-modal-mobile.txt",
+      "screenshot": "screenshots/08-modal-mobile.png",
+      "checks": {
+        "focus_inside": true,
+        "fits": true
+      }
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/08-modal-mobile.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "09-modal-keyboard",
+    "at": "2026-12-10T06:06:50.525733+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/84khngr5sq",
+    "purpose": "Tab giữ trong modal, không thao tác được nền.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "dialog \"Phân loại và xác nhận quyền lợi\""
+    ],
+    "actual": {
+      "snapshot": "snapshots/09-modal-keyboard.txt",
+      "screenshot": "screenshots/09-modal-keyboard.png",
+      "checks": {
+        "tab_trapped": true
+      }
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/09-modal-keyboard.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "10-modal-cancel",
+    "at": "2026-12-10T06:06:51.906594+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/84khngr5sq",
+    "purpose": "Escape đóng form chưa gửi và trả focus về nút mở.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Phân loại và xác nhận quyền lợi"
+    ],
+    "actual": {
+      "snapshot": "snapshots/10-modal-cancel.txt",
+      "screenshot": "screenshots/10-modal-cancel.png",
+      "checks": {
+        "no_dialog": true,
+        "focus_restored": true
+      }
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/10-modal-cancel.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "11-slow-loading",
+    "at": "2026-12-10T06:07:05.067103+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/84khngr5sq",
+    "purpose": "Mạng Slow3G: hiển thị loading thật khi đọc lại, không giữ hồ sơ cũ như vừa đồng bộ.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Đang tải dữ liệu"
+    ],
+    "actual": {
+      "snapshot": "snapshots/11-slow-loading.txt",
+      "screenshot": "screenshots/11-slow-loading.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/11-slow-loading.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "12-slow-read-complete",
+    "at": "2026-12-10T06:07:23.349418+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/84khngr5sq",
+    "purpose": "Mạng Slow3G: nhận hồ sơ thật và mở lại action khi đọc thành công.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Phân loại và xác nhận quyền lợi"
+    ],
+    "actual": {
+      "snapshot": "snapshots/12-slow-read-complete.txt",
+      "screenshot": "screenshots/12-slow-read-complete.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/12-slow-read-complete.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "13-offline-read-error",
+    "at": "2026-12-10T06:07:25.539895+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/84khngr5sq",
+    "purpose": "Mất mạng: báo lỗi và retry rõ ràng, không dựng kết quả hoặc lưu nghiệp vụ offline.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Thử lại",
+      "alert"
+    ],
+    "actual": {
+      "snapshot": "snapshots/13-offline-read-error.txt",
+      "screenshot": "screenshots/13-offline-read-error.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/13-offline-read-error.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "14-read-recovered",
+    "at": "2026-12-10T06:07:27.552573+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/records/SHD%20Request/84khngr5sq",
+    "purpose": "Có mạng trở lại: đọc lại hồ sơ hiện hành, không tạo transaction.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Phân loại và xác nhận quyền lợi"
+    ],
+    "actual": {
+      "snapshot": "snapshots/14-read-recovered.txt",
+      "screenshot": "screenshots/14-read-recovered.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/14-read-recovered.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "15-mobile-tech-pm-final",
+    "at": "2026-12-10T06:07:30.571010+00:00",
+    "actor": "P4",
+    "screen": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/work/sibvdk0irs",
+    "purpose": "Technician390px hiển thị WO PM đã hoàn tất, không còn nút ghi checklist lần hai.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Hoàn tất kỹ thuật"
+    ],
+    "actual": {
+      "snapshot": "snapshots/15-mobile-tech-pm-final.txt",
+      "screenshot": "screenshots/15-mobile-tech-pm-final.png",
+      "checks": {
+        "no_horizontal_overflow": true
+      }
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/15-mobile-tech-pm-final.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "16-beta-manager",
+    "at": "2026-12-10T06:12:22.524536+00:00",
+    "actor": "manager / beta",
+    "screen": "https://p4-beta-c01fa6.p2-dec09a.localhost:8445/ops",
+    "purpose": "Manager Beta đăng nhập realm tenant riêng, branding và dashboard từ dữ liệu Beta.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4 Tây Sơn Synthetic",
+      "Tổng quan"
+    ],
+    "actual": {
+      "snapshot": "snapshots/16-beta-manager.txt",
+      "screenshot": "screenshots/16-beta-manager.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/16-beta-manager.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "17-beta-repeated-equipment",
+    "at": "2026-12-10T06:12:24.648300+00:00",
+    "actor": "manager / beta",
+    "screen": "https://p4-beta-c01fa6.p2-dec09a.localhost:8445/ops/records/SHD%20Equipment/85jqma5j84",
+    "purpose": "Mã thiết bị lặp P4-PUMP-A nhưng serial và database thuộc Beta.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "P4-PUMP-A",
+      "P4-beta-A",
+      "P4 Tây Sơn Synthetic"
+    ],
+    "actual": {
+      "snapshot": "snapshots/17-beta-repeated-equipment.txt",
+      "screenshot": "screenshots/17-beta-repeated-equipment.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/17-beta-repeated-equipment.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "18-beta-technician",
+    "at": "2026-12-10T06:12:42.376579+00:00",
+    "actor": "racefieldtech / beta",
+    "screen": "https://p4-beta-c01fa6.p2-dec09a.localhost:8445/tech",
+    "purpose": "KTV Beta390px chỉ thấy các gói Beta được giao.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Công việc hiện trường",
+      "P4 Tây Sơn Synthetic"
+    ],
+    "actual": {
+      "snapshot": "snapshots/18-beta-technician.txt",
+      "screenshot": "screenshots/18-beta-technician.png",
+      "checks": {}
+    },
+    "status": "FAIL",
+    "document_ids": [],
+    "screenshot": "screenshots/18-beta-technician.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "18b-beta-technician-scope",
+    "at": "2026-12-10T06:13:07.013859+00:00",
+    "actor": "P4",
+    "screen": "https://p4-beta-c01fa6.p2-dec09a.localhost:8445/tech",
+    "purpose": "KTV Beta390px, Root URL đúng tenant và danh sách có gói Beta được giao; branding nằm trong drawer đóng.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "Công việc hiện trường",
+      "P4 beta race work 0"
+    ],
+    "actual": {
+      "snapshot": "snapshots/18b-beta-technician-scope.txt",
+      "screenshot": "screenshots/18b-beta-technician-scope.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/18b-beta-technician-scope.png"
+  },
+  {
+    "case_id": "P4",
+    "step_id": "19-beta-work-private-file",
+    "at": "2026-12-10T06:13:21.324547+00:00",
+    "actor": "P4",
+    "screen": "https://p4-beta-c01fa6.p2-dec09a.localhost:8445/tech/work/o772ptosqt",
+    "purpose": "Deep link B04 Beta đọc evidence riêng của site và assigned WO.",
+    "action": "Real MCP interaction and capture",
+    "expected": [
+      "p4-shared-evidence.txt",
+      "P4 beta race work 0"
+    ],
+    "actual": {
+      "snapshot": "snapshots/19-beta-work-private-file.txt",
+      "screenshot": "screenshots/19-beta-work-private-file.png",
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/19-beta-work-private-file.png"
+  }
+]

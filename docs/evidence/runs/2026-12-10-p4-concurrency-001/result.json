@@ -1,0 +1,421 @@
+{
+  "run_id": "2026-12-10-p4-concurrency-001",
+  "started_at": "2026-12-10T05:50:20.118381+00:00",
+  "task_ids": [
+    "P4-concurrency",
+    "P4-custody"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "native-http",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "workspace_concurrency.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "alpha-triage-4",
+      "status": "PASS",
+      "expected": "Native command commits once",
+      "actual": {
+        "http": 200,
+        "result": {
+          "doctype": "SHD Request",
+          "name": "84ken8p1b5",
+          "status": "Ready",
+          "revision": 2
+        },
+        "error": null
+      }
+    },
+    {
+      "test_id": "alpha-work-4",
+      "status": "PASS",
+      "expected": "Native command commits once",
+      "actual": {
+        "http": 200,
+        "result": {
+          "doctype": "SHD Work Order",
+          "name": "q1gi0ruabu",
+          "status": "Planned",
+          "revision": 1
+        },
+        "error": null
+      }
+    },
+    {
+      "test_id": "alpha-triage-5",
+      "status": "PASS",
+      "expected": "Native command commits once",
+      "actual": {
+        "http": 200,
+        "result": {
+          "doctype": "SHD Request",
+          "name": "84ksvcsshk",
+          "status": "Ready",
+          "revision": 2
+        },
+        "error": null
+      }
+    },
+    {
+      "test_id": "alpha-work-5",
+      "status": "PASS",
+      "expected": "Native command commits once",
+      "actual": {
+        "http": 200,
+        "result": {
+          "doctype": "SHD Work Order",
+          "name": "q1i7ritlt3",
+          "status": "Planned",
+          "revision": 1
+        },
+        "error": null
+      }
+    },
+    {
+      "test_id": "alpha-assign-distinct-actors",
+      "status": "PASS",
+      "expected": "Different User rows: exactly one winner at shared resource",
+      "actual": [
+        {
+          "actor": "dispatcher",
+          "index": 0,
+          "http": 200,
+          "result": {
+            "doctype": "SHD Work Order",
+            "name": "q1gi0ruabu",
+            "status": "Assigned",
+            "revision": 2
+          },
+          "error": null
+        },
+        {
+          "actor": "manager",
+          "index": 1,
+          "http": 417,
+          "result": null,
+          "error": "ValidationError"
+        }
+      ]
+    },
+    {
+      "test_id": "alpha-reserve-distinct-actors",
+      "status": "PASS",
+      "expected": "Different User rows: exactly one winner at shared resource",
+      "actual": [
+        {
+          "actor": "warehouse",
+          "index": 0,
+          "http": 417,
+          "result": null,
+          "error": "ValidationError"
+        },
+        {
+          "actor": "manager",
+          "index": 1,
+          "http": 200,
+          "result": {
+            "doctype": "SHD Reservation",
+            "name": "q1qrk8gbe0",
+            "status": "Held",
+            "revision": 1
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "test_id": "alpha-transfer",
+      "status": "PASS",
+      "expected": "Native command commits once",
+      "actual": {
+        "http": 200,
+        "result": {
+          "doctype": "SHD Reservation",
+          "name": "q2056k7qv3",
+          "status": "Held",
+          "revision": 1,
+          "stock_entry": "MAT-STE-2026-00008"
+        },
+        "error": null
+      }
+    },
+    {
+      "test_id": "alpha-return",
+      "status": "PASS",
+      "expected": "Native command commits once",
+      "actual": {
+        "http": 200,
+        "result": {
+          "doctype": "SHD Material Return",
+          "name": "q22gahaftl",
+          "status": "Returned",
+          "revision": 1,
+          "stock_entry": "MAT-STE-2026-00009"
+        },
+        "error": null
+      }
+    },
+    {
+      "test_id": "alpha-return-replay",
+      "status": "PASS",
+      "expected": "Same key returns same native transfer, no second ledger movement",
+      "actual": {
+        "http": 200,
+        "result": {
+          "doctype": "SHD Material Return",
+          "name": "q22gahaftl",
+          "revision": 1,
+          "status": "Returned",
+          "stock_entry": "MAT-STE-2026-00009"
+        }
+      }
+    },
+    {
+      "test_id": "alpha-return-stale",
+      "status": "PASS",
+      "expected": "Old revision cannot return twice",
+      "actual": {
+        "http": 417,
+        "error": "ValidationError"
+      }
+    },
+    {
+      "test_id": "alpha-custody-balances",
+      "status": "PASS",
+      "expected": "Native Bin returns to 1 in race warehouse / 0 on van",
+      "actual": [
+        {
+          "warehouse": "P4 A race - T6C5E905",
+          "actual_qty": 1.0
+        },
+        {
+          "warehouse": "P4 A van - T6C5E905",
+          "actual_qty": 0.0
+        }
+      ]
+    },
+    {
+      "test_id": "alpha-two-native-transfers",
+      "status": "PASS",
+      "expected": "One outbound and one return native voucher; four SLE rows",
+      "actual": {
+        "vouchers": [
+          "MAT-STE-2026-00009",
+          "MAT-STE-2026-00008"
+        ],
+        "sle_rows": 4
+      }
+    },
+    {
+      "test_id": "beta-triage-4",
+      "status": "PASS",
+      "expected": "Native command commits once",
+      "actual": {
+        "http": 200,
+        "result": {
+          "doctype": "SHD Request",
+          "name": "85s4a3jtj6",
+          "status": "Ready",
+          "revision": 2
+        },
+        "error": null
+      }
+    },
+    {
+      "test_id": "beta-work-4",
+      "status": "PASS",
+      "expected": "Native command commits once",
+      "actual": {
+        "http": 200,
+        "result": {
+          "doctype": "SHD Work Order",
+          "name": "q3o2thg9ib",
+          "status": "Planned",
+          "revision": 1
+        },
+        "error": null
+      }
+    },
+    {
+      "test_id": "beta-triage-5",
+      "status": "PASS",
+      "expected": "Native command commits once",
+      "actual": {
+        "http": 200,
+        "result": {
+          "doctype": "SHD Request",
+          "name": "85snp7vb2n",
+          "status": "Ready",
+          "revision": 2
+        },
+        "error": null
+      }
+    },
+    {
+      "test_id": "beta-work-5",
+      "status": "PASS",
+      "expected": "Native command commits once",
+      "actual": {
+        "http": 200,
+        "result": {
+          "doctype": "SHD Work Order",
+          "name": "q3qt9cg5d3",
+          "status": "Planned",
+          "revision": 1
+        },
+        "error": null
+      }
+    },
+    {
+      "test_id": "beta-assign-distinct-actors",
+      "status": "PASS",
+      "expected": "Different User rows: exactly one winner at shared resource",
+      "actual": [
+        {
+          "actor": "dispatcher",
+          "index": 0,
+          "http": 417,
+          "result": null,
+          "error": "ValidationError"
+        },
+        {
+          "actor": "manager",
+          "index": 1,
+          "http": 200,
+          "result": {
+            "doctype": "SHD Work Order",
+            "name": "q3qt9cg5d3",
+            "status": "Assigned",
+            "revision": 2
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "test_id": "beta-reserve-distinct-actors",
+      "status": "PASS",
+      "expected": "Different User rows: exactly one winner at shared resource",
+      "actual": [
+        {
+          "actor": "warehouse",
+          "index": 0,
+          "http": 200,
+          "result": {
+            "doctype": "SHD Reservation",
+            "name": "q3u68lt9j3",
+            "status": "Held",
+            "revision": 1
+          },
+          "error": null
+        },
+        {
+          "actor": "manager",
+          "index": 1,
+          "http": 417,
+          "result": null,
+          "error": "ValidationError"
+        }
+      ]
+    },
+    {
+      "test_id": "beta-transfer",
+      "status": "PASS",
+      "expected": "Native command commits once",
+      "actual": {
+        "http": 200,
+        "result": {
+          "doctype": "SHD Reservation",
+          "name": "q437dl7rif",
+          "status": "Held",
+          "revision": 1,
+          "stock_entry": "MAT-STE-2026-00005"
+        },
+        "error": null
+      }
+    },
+    {
+      "test_id": "beta-return",
+      "status": "PASS",
+      "expected": "Native command commits once",
+      "actual": {
+        "http": 200,
+        "result": {
+          "doctype": "SHD Material Return",
+          "name": "q45rmplro5",
+          "status": "Returned",
+          "revision": 1,
+          "stock_entry": "MAT-STE-2026-00006"
+        },
+        "error": null
+      }
+    },
+    {
+      "test_id": "beta-return-replay",
+      "status": "PASS",
+      "expected": "Same key returns same native transfer, no second ledger movement",
+      "actual": {
+        "http": 200,
+        "result": {
+          "doctype": "SHD Material Return",
+          "name": "q45rmplro5",
+          "revision": 1,
+          "status": "Returned",
+          "stock_entry": "MAT-STE-2026-00006"
+        }
+      }
+    },
+    {
+      "test_id": "beta-return-stale",
+      "status": "PASS",
+      "expected": "Old revision cannot return twice",
+      "actual": {
+        "http": 417,
+        "error": "ValidationError"
+      }
+    },
+    {
+      "test_id": "beta-custody-balances",
+      "status": "PASS",
+      "expected": "Native Bin returns to 1 in race warehouse / 0 on van",
+      "actual": [
+        {
+          "warehouse": "P4 A race - T9245190",
+          "actual_qty": 1.0
+        },
+        {
+          "warehouse": "P4 A van - T9245190",
+          "actual_qty": 0.0
+        }
+      ]
+    },
+    {
+      "test_id": "beta-two-native-transfers",
+      "status": "PASS",
+      "expected": "One outbound and one return native voucher; four SLE rows",
+      "actual": {
+        "vouchers": [
+          "MAT-STE-2026-00006",
+          "MAT-STE-2026-00005"
+        ],
+        "sle_rows": 4
+      }
+    }
+  ],
+  "limitations": [
+    "Real distinct actor HTTPS races. No database resets or cancelled custody history."
+  ],
+  "finished_at": "2026-12-10T05:50:40.782780+00:00",
+  "overall_status": "PASS"
+}

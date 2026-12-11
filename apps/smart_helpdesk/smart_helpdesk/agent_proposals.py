@@ -10,10 +10,12 @@ from smart_helpdesk.agent_storage import insert, save, preserve_identity
 from smart_helpdesk.agent_tools import Context, revalidate, validate_contract
 from smart_helpdesk.core import data, digest, number, scope
 from smart_helpdesk.security import require, roles
+from smart_helpdesk import ai_governance
 
 
 def binding(proposal):
-    return digest({"actor":proposal.actor,"scope":scope(proposal),"run":proposal.run,
+    tenant = (data(proposal.details) or {}).get("tenant_namespace")
+    return digest({**({"tenant_namespace":tenant} if tenant else {}), "actor":proposal.actor,"scope":scope(proposal),"run":proposal.run,
         "command_type":proposal.command_type,"target_domain":proposal.target_domain,
         "payload":data(proposal.payload),"versions":data(proposal.expected_versions),
         "evidence":data(proposal.evidence_refs),"execution":(data(proposal.details) or {}).get("execution"),
@@ -99,7 +101,7 @@ def prepare(run,ctx):
         return frappe.get_doc("SHD Agent Proposal",existing)
     proposal=insert("SHD Agent Proposal",scope(run),{"actor":run.actor,"run":run.name,**args,
         "binding_hash":"pending","expires_at":now_datetime()+timedelta(seconds=REGISTRY["approval_ttl_seconds"]),
-        "details":{"execution":execution},"status":"Pending"})
+        "details":{"execution":execution,"tenant_namespace":ai_governance.namespace()},"status":"Pending"})
     save(proposal,{"binding_hash":binding(proposal)})
     insert("SHD Agent Approval",scope(run),{"actor":run.actor,"run":run.name,"proposal":proposal.name,
         "binding_hash":proposal.binding_hash,"expires_at":proposal.expires_at,"status":"Pending","consumed":0})
@@ -110,6 +112,9 @@ def actor_revalidation(run,proposal,lock=False):
     restore_identity=preserve_identity()
     try:
         frappe.set_user(run.actor)
+        ai_governance.guard_run(run)
+        if (data(proposal.details) or {}).get("tenant_namespace") not in (None, ai_governance.namespace()):
+            raise ValueError("AI_CONTEXT_MISMATCH")
         account=frappe.get_doc("User",run.actor,for_update=lock)
         from smart_helpdesk.agent_policy import intents_for
         if not account.enabled or run.intent not in intents_for(roles()):
@@ -125,6 +130,9 @@ def actor_revalidation(run,proposal,lock=False):
 
 @frappe.whitelist(methods=["POST"])
 def decide(proposal_id,binding_hash,decision,reason):
+    if decision != "Revoke":
+        from smart_helpdesk.tenant_boundary import require_ai_enabled
+        require_ai_enabled()
     if frappe.session.user=="Administrator" or "AIS Service Manager" not in roles():
         frappe.throw("Named service manager approval required",frappe.PermissionError)
     proposal=frappe.get_doc("SHD Agent Proposal",proposal_id)
@@ -153,7 +161,7 @@ def decide(proposal_id,binding_hash,decision,reason):
     # Manual plans still continue only when the requester clicks the next step.
     if (data(run.context) or {}).get("execution_mode", "queued") == "queued":
         frappe.enqueue("smart_helpdesk.agent_runtime.worker", run_id=run.name,
-                       enqueue_after_commit=True, timeout=120)
+                       tenant_namespace=ai_governance.namespace(),enqueue_after_commit=True, timeout=120)
     return {"proposal":proposal_id,"status":target,"run":run.name}
 
 
@@ -172,6 +180,7 @@ def commit(run,proposal_id,approval_id,idempotency_key):
             raise ValueError("IDEMPOTENCY_CONFLICT")
         require(receipt,"read")
         return data(receipt.result)
+    ai_governance.guard_run(run)
     approval=frappe.get_doc("SHD Agent Approval",approval_id,for_update=True)
     if approval.proposal!=proposal.name or approval.binding_hash!=proposal.binding_hash or approval.status!="Approved" or approval.consumed:
         raise ValueError("APPROVAL_REQUIRED")

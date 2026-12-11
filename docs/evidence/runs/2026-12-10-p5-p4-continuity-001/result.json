@@ -1,0 +1,73 @@
+{
+  "run_id": "2026-12-10-p5-p4-continuity-001",
+  "started_at": "2026-12-10T09:31:00.627202+00:00",
+  "task_ids": [
+    "P4-assets",
+    "P2-continuity",
+    "P3-continuity",
+    "P4-role-matrix"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "native-http",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "workspace_surface_checks.py",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "alpha-catalogs",
+      "status": "PASS",
+      "expected": "Live native role catalog; actual grant/assignment/native permissions still checked on use",
+      "actual": {
+        "personas": [
+          "manager",
+          "dispatcher",
+          "warehouse",
+          "purchasing",
+          "accountant",
+          "reviewer",
+          "fieldtech",
+          "readonly",
+          "approver"
+        ]
+      }
+    },
+    {
+      "test_id": "alpha-shell-/ops/",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-shell-/ops/service",
+      "status": "FAIL",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 404
+      }
+    },
+    {
+      "test_id": "runner",
+      "status": "FAIL",
+      "expected": "Complete owned test",
+      "actual": "AssertionError:alpha-shell-/ops/service"
+    }
+  ],
+  "limitations": [
+    "Read-only P3 continuity; does not undo prior revoked grants or rerun P3 destructive fixtures. Old P4 hashed assets retained, no cleanup performed."
+  ],
+  "finished_at": "2026-12-10T09:31:09.778794+00:00",
+  "overall_status": "FAIL"
+}

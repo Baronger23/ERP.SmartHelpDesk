@@ -8,9 +8,13 @@ export interface Bootstrap {
   region: 'local'
   single_product: true
 }
-export type Action = 'confirm' | 'activate' | 'suspend' | 'resume' | 'retry' | 'renew' | 'decommission' | 'inspect' | 'adopt'
+export type Action = 'confirm' | 'reject' | 'activate' | 'suspend' | 'resume' | 'retry' | 'renew' | 'decommission' | 'inspect' | 'adopt'
 export interface Tenant {
   tenant_id: string; slug: string; display_name: string; owner: string
+  activation_policy: 'Manual' | 'Approval'; registered_at: string | null; activated_at: string | null
+  onboarding: {status: 'Requested' | 'Verified' | 'Rejected'; admin_email: string; contact_name: string | null;
+    contact_phone: string | null; requirements: string | null; review_reason: string | null;
+    reviewed_by: string | null; reviewed_at: string | null}
   lifecycle: string; provisioning_state: string; license_state: string
   valid_until: string | null; version: number; generation: number
   product: 'Smart HelpDesk'; modules: string[]; actions: Action[]
@@ -23,3 +27,5 @@ export interface Operation {
 }
 export interface TenantList { items: Tenant[]; next_cursor: string | null }
 export interface MutationResult { tenant_id: string; operation_id?: string | null; tenant: Tenant }
+export interface AuditList { items: {name: string; principal: string; operation: string | null; action: string;
+  outcome: string; reason: string | null; recorded_at: string}[]; next_cursor: string | null }

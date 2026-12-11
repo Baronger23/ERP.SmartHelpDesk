@@ -3,14 +3,17 @@ on:
   pull_request:
     paths:
       - 'apps/shd_platform/**'
-      - 'apps/smart_helpdesk/smart_helpdesk/platform_bridge/**'
-      - 'apps/smart_helpdesk/smart_helpdesk/tenant_boundary.py'
+      - 'apps/smart_helpdesk/**'
       - 'frontends/**'
       - 'packages/**'
       - 'package*.json'
       - 'infra/provisioning-executor/**'
       - 'infra/deploy/platform_local.py'
       - 'scripts/tests/saas/platform_*.py'
+      - 'scripts/tests/saas/portal_*.py'
+      - 'scripts/tests/saas/workspace_*.py'
+      - 'scripts/tests/saas/onboarding_*.py'
+      - 'scripts/tests/saas/ai_*.py'
       - 'docs/saas/**'
       - '.github/workflows/platform-checks.yml'
   workflow_dispatch:
@@ -28,10 +31,11 @@ jobs:
       - run: npm install --global npm@10.9.2
       - run: npm ci
       - run: npm run typecheck
+      - run: npm test
       - run: npm run build
       - run: npm audit --audit-level=high
       - name: Compile platform Python sources without importing Frappe
-        run: python -m compileall -q apps/shd_platform apps/smart_helpdesk/smart_helpdesk/platform_bridge infra/provisioning-executor scripts/tests/saas
+        run: python -m compileall -q apps/shd_platform apps/smart_helpdesk/smart_helpdesk infra/provisioning-executor scripts/tests/saas
       - run: python scripts/docs/check_docs.py
       # Native MariaDB/RQ/TLS/browser gates require the owned isolated runtime.
       # A green source job does not replace their published acceptance evidence.

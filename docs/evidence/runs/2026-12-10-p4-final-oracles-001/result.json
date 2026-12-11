@@ -1,0 +1,218 @@
+{
+  "run_id": "2026-12-10-p4-final-oracles-001",
+  "started_at": "2026-12-10T06:39:03.960343+00:00",
+  "task_ids": [
+    "P4-final-native-oracles"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "native-read-only",
+  "environment": {
+    "site": "p4-alpha-394203.p2-dec09a.localhost",
+    "work_order": "gai9jf9vam"
+  },
+  "commands": [
+    {
+      "command": "python <private-temp>/p4-final-extras.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "double-click-single-request",
+      "status": "PASS",
+      "expected": "Real double-click intake produces one closed request",
+      "actual": {
+        "requests": [
+          {
+            "name": "g4o8p9ep21",
+            "status": "Closed",
+            "subject": "P4 FINAL003 — bơm rung, ba chi tiết, mua bù và nghiệm thu"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "two-visit-history",
+      "status": "PASS",
+      "expected": "Two visits retain distinct outcomes and assigned actor",
+      "actual": [
+        {
+          "name": "iae02dl3qa",
+          "status": "Incomplete",
+          "technician": "fieldtech@p4.example.invalid",
+          "started_at": "2026-12-10 13:31:48.468474",
+          "ended_at": "2026-12-10 13:32:15.751876"
+        },
+        {
+          "name": "j7m99e964u",
+          "status": "Completed",
+          "technician": "fieldtech@p4.example.invalid",
+          "started_at": "2026-12-10 13:33:22.140186",
+          "ended_at": "2026-12-10 13:33:28.220974"
+        }
+      ]
+    },
+    {
+      "test_id": "time-duration-no-duplicate",
+      "status": "PASS",
+      "expected": "Invalid0.01 rollback created no row; valid0.001 lies within actual visit duration",
+      "actual": {
+        "logs": [
+          {
+            "name": "j5pqg32e1i",
+            "visit": "iae02dl3qa",
+            "hours": 0.001,
+            "billable_hours": 0.0,
+            "work_kind": "Labor"
+          }
+        ],
+        "duration_hours": "0.007578722777777777777777777778"
+      }
+    },
+    {
+      "test_id": "reservations-consumed",
+      "status": "PASS",
+      "expected": "All three custody reservations consumed once",
+      "actual": [
+        {
+          "name": "gv4iq0re2n",
+          "quantity": 1.0,
+          "remaining_qty": 0.0,
+          "status": "Consumed"
+        },
+        {
+          "name": "h81tj29f7q",
+          "quantity": 1.0,
+          "remaining_qty": 0.0,
+          "status": "Consumed"
+        },
+        {
+          "name": "hdqnoo7ii0",
+          "quantity": 1.0,
+          "remaining_qty": 0.0,
+          "status": "Consumed"
+        }
+      ]
+    },
+    {
+      "test_id": "rejected-stock-isolated",
+      "status": "PASS",
+      "expected": "Final main0 / quarantine1: rejected unit never consumed",
+      "actual": [
+        {
+          "warehouse": "P4 A main - T6C5E905",
+          "actual_qty": 0.0
+        },
+        {
+          "warehouse": "P4 A rejected - T6C5E905",
+          "actual_qty": 1.0
+        }
+      ]
+    },
+    {
+      "test_id": "net-supply-native",
+      "status": "PASS",
+      "expected": "Opening1 plus accepted2 fulfils3; reject1 excluded",
+      "actual": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "gtohfutn5s",
+          "revision": 9,
+          "modified": "2026-12-10T13:30:17.042195+07:00"
+        },
+        "status": "Fulfilled",
+        "item": "P4-FINAL3-PART",
+        "warehouse": "P4 A main - T6C5E905",
+        "uom": "Nos",
+        "requested_qty": "3.0",
+        "ordered_qty": "3.0",
+        "accepted_qty": "2.0",
+        "rejected_qty": "1.0",
+        "usable_allocated_qty": "3.0",
+        "remaining_to_fulfil_qty": "0",
+        "eta": "2026-12-11",
+        "documents": [
+          {
+            "doctype": "SHD Demand Supply",
+            "name": "ha2ibhn45m",
+            "revision": 2,
+            "modified": "2026-12-10T13:30:11.371834+07:00"
+          },
+          {
+            "doctype": "SHD Demand Supply",
+            "name": "h0o7te20rm",
+            "revision": 2,
+            "modified": "2026-12-10T13:29:40.379544+07:00"
+          },
+          {
+            "doctype": "Purchase Order",
+            "name": "PUR-ORD-2026-00006",
+            "revision": null,
+            "modified": "2026-12-10T13:30:16.881357+07:00"
+          },
+          {
+            "doctype": "Purchase Order",
+            "name": "PUR-ORD-2026-00005",
+            "revision": null,
+            "modified": "2026-12-10T13:29:57.887987+07:00"
+          },
+          {
+            "doctype": "Purchase Receipt",
+            "name": "MAT-PRE-2026-00006",
+            "revision": null,
+            "modified": "2026-12-10T13:30:16.842008+07:00"
+          },
+          {
+            "doctype": "Purchase Receipt",
+            "name": "MAT-PRE-2026-00005",
+            "revision": null,
+            "modified": "2026-12-10T13:29:57.841399+07:00"
+          },
+          {
+            "doctype": "Material Request",
+            "name": "MAT-MR-2026-00006",
+            "revision": null,
+            "modified": "2026-12-10T13:30:16.889606+07:00"
+          },
+          {
+            "doctype": "Material Request",
+            "name": "MAT-MR-2026-00005",
+            "revision": null,
+            "modified": "2026-12-10T13:29:57.896115+07:00"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "all-vouchers-posted",
+      "status": "PASS",
+      "expected": "All3 issues + SI + PE have native GL, none silently omitted",
+      "actual": {
+        "expected": [
+          "ACC-PAY-2026-00003",
+          "ACC-SINV-2026-00003",
+          "MAT-STE-2026-00015",
+          "MAT-STE-2026-00016",
+          "MAT-STE-2026-00017"
+        ],
+        "actual": [
+          "ACC-PAY-2026-00003",
+          "ACC-SINV-2026-00003",
+          "MAT-STE-2026-00015",
+          "MAT-STE-2026-00016",
+          "MAT-STE-2026-00017"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Read-only independent state checks after the frozen browser journey; no historical rows edited."
+  ],
+  "finished_at": "2026-12-10T06:39:18.144920+00:00",
+  "overall_status": "PASS"
+}

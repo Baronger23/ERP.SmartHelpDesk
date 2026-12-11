@@ -1,0 +1,84 @@
+{
+  "run_id": "2026-12-10-p5-route-publication-002",
+  "started_at": "2026-12-10T09:32:26.137204+00:00",
+  "task_ids": [
+    "P4-continuity-regression"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "native",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "P4 owned native cache publication after read-only regression found stale hooks",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "alpha-legacy-routes-preserved-data",
+      "status": "PASS",
+      "expected": "Restore source-defined routes with native cache publication, preserve P4 request/work/SLE/GL counts",
+      "actual": {
+        "before_routes": [
+          "/portal/<path:app_path>"
+        ],
+        "after_routes": [
+          "/portal/<path:app_path>",
+          "/ops/<path:app_path>",
+          "/tech/<path:app_path>"
+        ],
+        "before_counts": {
+          "SHD Request": 31,
+          "SHD Work Order": 9,
+          "Stock Ledger Entry": 28,
+          "GL Entry": 54
+        },
+        "after_counts": {
+          "SHD Request": 31,
+          "SHD Work Order": 9,
+          "Stock Ledger Entry": 28,
+          "GL Entry": 54
+        }
+      }
+    },
+    {
+      "test_id": "beta-legacy-routes-preserved-data",
+      "status": "PASS",
+      "expected": "Restore source-defined routes with native cache publication, preserve P4 request/work/SLE/GL counts",
+      "actual": {
+        "before_routes": [
+          "/portal/<path:app_path>"
+        ],
+        "after_routes": [
+          "/portal/<path:app_path>",
+          "/ops/<path:app_path>",
+          "/tech/<path:app_path>"
+        ],
+        "before_counts": {
+          "SHD Request": 26,
+          "SHD Work Order": 4,
+          "Stock Ledger Entry": 10,
+          "GL Entry": 12
+        },
+        "after_counts": {
+          "SHD Request": 26,
+          "SHD Work Order": 4,
+          "Stock Ledger Entry": 10,
+          "GL Entry": 12
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "No business writes/reset, no core edit, no privilege or schema change, no web process restart. Initial P5 baseline did not exercise these deep URLs, so original cache writer/time is not claimed."
+  ],
+  "finished_at": "2026-12-10T09:32:33.763009+00:00",
+  "overall_status": "PASS"
+}

@@ -1,0 +1,44 @@
+{
+  "run_id": "2026-12-10-p5-alpha-provision-001",
+  "started_at": "2026-12-10T08:25:16.352803+00:00",
+  "task_ids": [
+    "P5-automatic-provisioning"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "http",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a",
+    "tenant_id": "5ede7041-320a-47d1-9ab1-eb466cd54447"
+  },
+  "commands": [
+    {
+      "command": "p5-alpha-monitor.py read-only API polling",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "automatic-active",
+      "status": "PASS",
+      "expected": "Admin approval automatically reaches verified Active with no expiry/payment/manual second activation",
+      "actual": {
+        "tenant_id": "5ede7041-320a-47d1-9ab1-eb466cd54447",
+        "lifecycle": "Active",
+        "valid_until": null,
+        "activated_at": "2026-12-10 08:26:29.989039",
+        "operation_id": "5a747821-eba6-4d25-816a-bfe422239909",
+        "site_url": "https://p5-alpha-1e94df.p2-dec09a.localhost:8445"
+      }
+    }
+  ],
+  "limitations": [
+    "Real new-site provisioning after browser approval. No API activate was invoked by this observer."
+  ],
+  "finished_at": "2026-12-10T08:26:36.629124+00:00",
+  "overall_status": "PASS"
+}

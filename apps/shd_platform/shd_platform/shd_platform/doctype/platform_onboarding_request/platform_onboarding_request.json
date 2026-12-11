@@ -12,7 +12,12 @@
     "status",
     "request_hash",
     "confirmed_by",
-    "confirmed_at"
+    "confirmed_at",
+    "admin_email",
+    "contact_name",
+    "contact_phone",
+    "requirements",
+    "review_reason"
   ],
   "fields": [
     {
@@ -54,6 +59,31 @@
       "fieldname": "confirmed_at",
       "label": "Confirmed At",
       "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "admin_email",
+      "label": "Admin Email",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "contact_name",
+      "label": "Contact Name",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "contact_phone",
+      "label": "Contact Phone",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "requirements",
+      "label": "Requirements",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "review_reason",
+      "label": "Review Reason",
+      "fieldtype": "Small Text"
     }
   ],
   "permissions": [

@@ -1,0 +1,103 @@
+{
+  "run_id": "2026-12-10-p5-fixtures-001",
+  "started_at": "2026-12-10T08:47:46.655047+00:00",
+  "task_ids": [
+    "P5-surfaces",
+    "P5-isolation-fixtures"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "native",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "onboarding_fixtures.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "alpha-clean-bootstrap",
+      "status": "PASS",
+      "expected": "Automatic provisioning creates no demo Customer/Equipment/Request",
+      "actual": {
+        "Customer": 0,
+        "SHD Site": 0,
+        "SHD Equipment": 0,
+        "SHD Request": 0
+      }
+    },
+    {
+      "test_id": "alpha-react-flags",
+      "status": "PASS",
+      "expected": "All three surface flags and branding provisioned automatically",
+      "actual": {
+        "brand": "P5 Đông Hải Synthetic",
+        "flags_enabled": true
+      }
+    },
+    {
+      "test_id": "alpha-role-fixtures",
+      "status": "PASS",
+      "expected": "Scoped native users and SHD master records created only after clean bootstrap verified",
+      "actual": {
+        "site": "p5-alpha-1e94df.p2-dec09a.localhost",
+        "customer": "P5 Customer",
+        "equipment_code": "P5-PUMP",
+        "serial": "P5-alpha-SERIAL",
+        "roles": [
+          "customer",
+          "technician"
+        ],
+        "file_url": "/private/files/p5-report.txt"
+      }
+    },
+    {
+      "test_id": "beta-clean-bootstrap",
+      "status": "PASS",
+      "expected": "Automatic provisioning creates no demo Customer/Equipment/Request",
+      "actual": {
+        "Customer": 0,
+        "SHD Site": 0,
+        "SHD Equipment": 0,
+        "SHD Request": 0
+      }
+    },
+    {
+      "test_id": "beta-react-flags",
+      "status": "PASS",
+      "expected": "All three surface flags and branding provisioned automatically",
+      "actual": {
+        "brand": "P5 Tây Hải Synthetic",
+        "flags_enabled": true
+      }
+    },
+    {
+      "test_id": "beta-role-fixtures",
+      "status": "PASS",
+      "expected": "Scoped native users and SHD master records created only after clean bootstrap verified",
+      "actual": {
+        "site": "p5-beta-8334f6.p2-dec09a.localhost",
+        "customer": "P5 Customer",
+        "equipment_code": "P5-PUMP",
+        "serial": "P5-beta-SERIAL",
+        "roles": [
+          "customer",
+          "technician"
+        ],
+        "file_url": "/private/files/p5-report.txt"
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic role/scope fixtures are separate from provisioning: initial clean counts verified before seeding. No existing P2/P3/P4 records or business handlers modified."
+  ],
+  "finished_at": "2026-12-10T08:48:02.512978+00:00",
+  "overall_status": "PASS"
+}

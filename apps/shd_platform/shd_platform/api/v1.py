@@ -12,15 +12,17 @@ from shd_platform import service
 from shd_platform.security import is_admin
 
 
-def cursor_token(after):
+def cursor_token(after, filters=None):
     from frappe.utils.password import get_encryption_key
-    body = base64.urlsafe_b64encode(json.dumps({"after": after, "actor": frappe.session.user,
-        "admin": is_admin(), "exp": int(time.time()) + 900}, sort_keys=True, separators=(",", ":")).encode()).decode().rstrip("=")
+    value = {"after": after, "actor": frappe.session.user, "admin": is_admin(), "exp": int(time.time()) + 900}
+    if filters:
+        value["filters"] = service.digest(filters)
+    body = base64.urlsafe_b64encode(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).decode().rstrip("=")
     signature = hmac.new(get_encryption_key().encode(), body.encode(), hashlib.sha256).hexdigest()
     return body + "." + signature
 
 
-def cursor_after(token):
+def cursor_after(token, filters=None):
     from frappe.utils.password import get_encryption_key
     try:
         if not isinstance(token, str) or len(token) > 1400: raise ValueError()
@@ -28,7 +30,10 @@ def cursor_after(token):
         expected = hmac.new(get_encryption_key().encode(), body.encode(), hashlib.sha256).hexdigest()
         if not hmac.compare_digest(signature, expected): raise ValueError()
         value = json.loads(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4)))
-        if set(value) != {"after", "actor", "admin", "exp"} or value["actor"] != frappe.session.user or value["admin"] != is_admin() or value["exp"] < time.time() or not isinstance(value["after"], str): raise ValueError()
+        keys = {"after", "actor", "admin", "exp"} | ({"filters"} if filters else set())
+        if (set(value) != keys or value["actor"] != frappe.session.user or value["admin"] != is_admin()
+            or value["exp"] < time.time() or not isinstance(value["after"], str)
+            or (filters and value.get("filters") != service.digest(filters))): raise ValueError()
         return value["after"]
     except (ValueError, TypeError, KeyError):
         raise service.PlatformError("INVALID_CURSOR")
@@ -89,7 +94,7 @@ def get_tenant(tenant_id):
 
 @frappe.whitelist(methods=["GET"])
 @endpoint
-def list_tenants(limit=50, cursor=None):
+def list_tenants(limit=50, cursor=None, search=None, review_status=None, lifecycle=None):
     service.principal()
     try:
         limit = int(limit)
@@ -100,12 +105,55 @@ def list_tenants(limit=50, cursor=None):
     from shd_platform.security import conditions
     condition = conditions("Platform Tenant") or "1=1"
     args = []
+    filters = {}
+    if search:
+        if not isinstance(search, str) or len(search) > 100:
+            raise service.PlatformError("INVALID_SEARCH")
+        search = search.strip().casefold()
+        if search:
+            filters["search"] = search
+            condition += " AND LOCATE(%s,LOWER(CONCAT_WS(' ',`tabPlatform Tenant`.slug,`tabPlatform Tenant`.display_name,`tabPlatform Tenant`.principal)))>0"
+            args.append(search)
+    if review_status:
+        if review_status not in {"Requested", "Verified", "Rejected"}:
+            raise service.PlatformError("INVALID_REVIEW_STATUS")
+        filters["review_status"] = review_status
+        condition += " AND review.status=%s"
+        args.append(review_status)
+    if lifecycle:
+        if lifecycle not in {"Requested", "Verified", "Provisioning", "Ready", "Active", "Failed", "Suspended", "Decommissioning", "Archived"}:
+            raise service.PlatformError("INVALID_LIFECYCLE")
+        filters["lifecycle"] = lifecycle
+        condition += " AND `tabPlatform Tenant`.lifecycle=%s"
+        args.append(lifecycle)
     if cursor:
         condition += " AND `tabPlatform Tenant`.name>%s"
-        args.append(cursor_after(cursor))
-    rows = frappe.db.sql("SELECT name FROM `tabPlatform Tenant` WHERE " + condition + " ORDER BY name LIMIT %s", [*args, limit + 1])
+        args.append(cursor_after(cursor, filters))
+    rows = frappe.db.sql("SELECT `tabPlatform Tenant`.name FROM `tabPlatform Tenant` LEFT JOIN `tabPlatform Onboarding Request` review ON review.tenant=`tabPlatform Tenant`.name WHERE " + condition + " ORDER BY `tabPlatform Tenant`.name LIMIT %s", [*args, limit + 1])
     items = [service.tenant_dto(frappe.get_doc("Platform Tenant", row[0])) for row in rows[:limit]]
-    return {"items": items, "next_cursor": cursor_token(items[-1]["tenant_id"]) if len(rows) > limit else None}, 200
+    return {"items": items, "next_cursor": cursor_token(items[-1]["tenant_id"], filters) if len(rows) > limit else None}, 200
+
+
+@frappe.whitelist(methods=["GET"])
+@endpoint
+def get_history(tenant_id, limit=50, cursor=None):
+    service.owned_tenant(tenant_id)
+    try:
+        limit = int(limit)
+    except (TypeError, ValueError):
+        raise service.PlatformError("INVALID_LIMIT")
+    if not 1 <= limit <= 100:
+        raise service.PlatformError("INVALID_LIMIT")
+    filters = {"history_tenant": tenant_id}
+    condition = "tenant=%s"
+    args = [tenant_id]
+    if cursor:
+        before, name = json.loads(cursor_after(cursor, filters))
+        condition += " AND (recorded_at<%s OR (recorded_at=%s AND name<%s))"
+        args.extend([before, before, name])
+    rows = frappe.db.sql("SELECT name,principal,operation,action,outcome,reason,recorded_at FROM `tabPlatform Audit Log` WHERE " + condition + " ORDER BY recorded_at DESC,name DESC LIMIT %s", [*args, limit+1], as_dict=True)
+    return {"items": [{**row, "recorded_at": str(row.recorded_at)} for row in rows[:limit]],
+        "next_cursor": cursor_token(json.dumps([str(rows[limit-1].recorded_at), rows[limit-1].name]), filters) if len(rows)>limit else None}, 200
 
 
 @frappe.whitelist(methods=["GET"])

@@ -1,6 +1,8 @@
 # P0/P1 — Multi-tenancy Foundation
 
-Status: Active | Scope: P0/P1 local synthetic delivery | Updated: 2026-12-09
+Status: Reference | Scope: P0/P1 local synthetic delivery | Updated: 2026-12-09
+
+Historical phase handover: giữ nguyên outcome/evidence tại mốc phase. Các kế hoạch/dependency tương lai trong snapshot đã superseded bởi [D20](../decisions.md) và [roadmap P0–P7 hiện hành](../implementation-roadmap.md); không là production prerequisite.
 
 Hai tenant dùng chung Frappe/ERPNext/Smart HelpDesk code và Python environment đã ghim, cùng hai Gunicorn worker processes, một RQ SimpleWorker và một Node realtime service. Pool có sites directory, Redis, build manifests và tiến trình riêng tại `~/.local/share/shd-saas/dec09a`. Baseline Git là `2bbbc4add8deafebc63fed6a97c3a553b5b404b5` trên nhánh `codex/develop-local-ui-ci`, có các thay đổi của người dùng và bản vá P0/P1 trong working tree.
 

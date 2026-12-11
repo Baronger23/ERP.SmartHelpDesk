@@ -20,6 +20,7 @@ from smart_helpdesk.agent_storage import insert, save, preserve_identity
 from smart_helpdesk.core import data, digest, scope
 from smart_helpdesk.query_contract import timestamp
 from smart_helpdesk.security import require, roles
+from smart_helpdesk import ai_governance
 
 DEFINITION_VERSION="ais-frappe-v3.1"
 REQUIRED_FIELDS = {
@@ -34,10 +35,12 @@ REQUIRED_FIELDS = {
 }
 
 
-def authorized(intent):
+def authorized(intent, admission=True):
     if (not isinstance(intent, str) or frappe.session.user in {"Administrator","Guest"}
             or intent not in intents_for(roles())):
         frappe.throw("Use a named staff account with the required role",frappe.PermissionError)
+    if admission:
+        ai_governance.admit()
 
 
 def prepare_context(intent,objective,inputs):
@@ -143,6 +146,16 @@ def checkpoint(run,reason):
 @frappe.whitelist(methods=["POST"])
 def start_run(intent,objective,inputs,request_key,mode="queued"):
     authorized(intent)
+    lock = frappe.cache.lock(frappe.cache.make_key("shd-agent-create:"+digest({"actor":frappe.session.user,"key":request_key})), timeout=30, blocking_timeout=5)
+    with lock:
+        frappe.db.commit()
+        result = _start_run(intent,objective,inputs,request_key,mode)
+        frappe.db.commit()
+        return result
+
+
+def _start_run(intent,objective,inputs,request_key,mode="queued"):
+    authorized(intent)
     if not isinstance(request_key,str) or not re.fullmatch(r"[A-Za-z0-9_.:-]{8,128}", request_key) or mode not in ("queued","manual"):
         frappe.throw("Stable request key and valid execution mode required")
     if isinstance(inputs, str) and len(inputs) > 4000:
@@ -175,12 +188,13 @@ def start_run(intent,objective,inputs,request_key,mode="queued"):
         "answer":None,"counters":{"steps":0,"tool_attempts":0,"model_turns":0,"tokens":0,"embedding_tokens":0,"active_ms":0},
         "state_version":0,"next_step":0,"resumes":0,"status":"CREATED","request_key":key,
         "registry_version":REGISTRY["registry_version"],"model":frappe.conf.get("shd_ai_model") or "unconfigured",
-        "details":{"definition_version":DEFINITION_VERSION,"registry_hash":digest(REGISTRY),"flags":{}},"started_at":now_datetime()})
+        "details":{"definition_version":DEFINITION_VERSION,"registry_hash":digest(REGISTRY),"flags":{},
+            "tenant_namespace":ai_governance.namespace(),"provider_policy_hash":ai_governance.policy()["hash"]},"started_at":now_datetime()})
     # The persisted name is the run identity used by the validated plan.
     save(run,{"plan":plan(intent,run.name,bool(values.get("create_proposal")))})
     checkpoint(run,"created")
     if mode=="queued":
-        frappe.enqueue("smart_helpdesk.agent_runtime.worker",run_id=run.name,enqueue_after_commit=True,timeout=120)
+        frappe.enqueue("smart_helpdesk.agent_runtime.worker",run_id=run.name,tenant_namespace=ai_governance.namespace(),enqueue_after_commit=True,timeout=120)
     return {"run_id":run.name,"status":run.status}
 
 
@@ -204,6 +218,7 @@ def _leased(run_id,token):
     if run.status in TERMINAL or run.lease_token!=token:
         raise LeaseLost()
     authorized(run.intent)
+    ai_governance.guard_run(run)
     require(run,"operate")
     if run.actor!=frappe.session.user:
         frappe.throw("Task actor mismatch",frappe.PermissionError)
@@ -270,6 +285,7 @@ def _read_step(run_id,token,entry):
     started=time.monotonic()
     specific=None
     frappe.flags.shd_embedding_usage=[]
+    frappe.flags.shd_embedding_usage_unknown=False
     try:
         result=agent_tools.dispatch(ctx,tool,args)
         if (time.monotonic()-started)*1000>TOOLS[tool]["timeout_ms"]:
@@ -284,7 +300,7 @@ def _read_step(run_id,token,entry):
     counters["active_ms"]+=elapsed
     embedding_tokens=sum(frappe.flags.shd_embedding_usage or [])
     counters["embedding_tokens"]+=embedding_tokens
-    if result["status"]=="ok" or frappe.flags.shd_embedding_usage:
+    if not frappe.flags.shd_embedding_usage_unknown and (result["status"]=="ok" or frappe.flags.shd_embedding_usage):
         counters["tokens"]+=embedding_tokens-embedding_reserve
     step=frappe.get_doc("SHD Agent Step",step.name,for_update=True)
     retry=result["status"]=="error" and result["retryable"] and step.attempts<TOOLS[tool]["max_attempts"]
@@ -344,7 +360,13 @@ def _finalize(run_id,token):
     started=time.monotonic()
     if model_sources:
         try:
-            answer,used=assistant.generate_cited("["+run.intent+" — "+INTENTS[run.intent][0]+"] "+run.objective,model_sources)
+            def recheck():
+                current = frappe.get_doc("SHD Agent Run", run_id)
+                if current.lease_token != token or current.status != "RUNNING":
+                    raise ValueError("TASK_CANCELLED_OR_CHANGED")
+                ai_governance.guard_run(current)
+                agent_tools.revalidate(agent_tools.Context(data(current.context)),data(current.versions))
+            answer,used=assistant.generate_cited("["+run.intent+" — "+INTENTS[run.intent][0]+"] "+run.objective,model_sources,before_dispatch=recheck)
         except ValueError as error:
             if step.attempts != 1 or str(error) != "MODEL_INVALID_OUTPUT":
                 raise
@@ -392,7 +414,9 @@ def _finalize(run_id,token):
     answer["missing"]=list(dict.fromkeys(answer["missing"]))[:8]
     answer["conflicts"]=list(dict.fromkeys(answer["conflicts"]))[:8]
     counters=data(run.counters)
-    counters["tokens"]=counters["tokens"]-reserve+used
+    if not frappe.flags.shd_ai_last_usage_unknown:
+        counters["tokens"]=counters["tokens"]-reserve+used
+    counters["token_usage_basis"]="reservation" if frappe.flags.shd_ai_last_usage_unknown else "reported"
     counters["active_ms"]+=int((time.monotonic()-started)*1000)
     _budget(counters)
     save(step,{"status":"Completed","error_code":None,"observation":{"token_count":used,"claim_count":len(answer["claims"])}})
@@ -404,6 +428,7 @@ def _finalize(run_id,token):
 def execute_run(run_id,max_steps=12):
     run=frappe.get_doc("SHD Agent Run",run_id,for_update=True)
     authorized(run.intent)
+    ai_governance.guard_run(run)
     require(run,"operate")
     if run.actor!=frappe.session.user:
         frappe.throw("Only the initiating actor may continue the task",frappe.PermissionError)
@@ -510,19 +535,22 @@ def execute_run(run_id,max_steps=12):
     return {"run_id":run.name,"status":run.status,"state_version":run.state_version}
 
 
-def worker(run_id):
+def worker(run_id, tenant_namespace=None):
+    if tenant_namespace is not None and tenant_namespace != ai_governance.namespace():
+        raise ValueError("AI_CONTEXT_MISMATCH")
     run=frappe.get_doc("SHD Agent Run",run_id)
     restore_identity=preserve_identity()
     try:
         frappe.set_user(run.actor)
         execute_run(run_id)
-    except frappe.PermissionError:
+    except (frappe.PermissionError, ValueError) as failure:
         # A queued actor may lose their role, grant or account before the
         # worker starts. Record a terminal stop rather than retrying forever.
         frappe.db.rollback()
         run=frappe.get_doc("SHD Agent Run",run_id,for_update=True)
         if run.status not in TERMINAL:
-            save(run,{"status":"BLOCKED","error_code":"ACCESS_CHANGED","answer":None,
+            code = str(failure) if isinstance(failure,ValueError) and str(failure) in {"AI_DISABLED_FOR_SITE","AI_POLICY_CHANGED","AI_CONTEXT_MISMATCH"} else "ACCESS_CHANGED"
+            save(run,{"status":"BLOCKED","error_code":code,"answer":None,
                       "lease_token":None,"lease_until":None,"ended_at":now_datetime()})
             checkpoint(run,"stopped:ACCESS_CHANGED")
         frappe.db.commit()
@@ -555,7 +583,7 @@ def cancel_run(run_id,state_version):
     if not re.fullmatch(r"[1-9][0-9]*", str(state_version)):
         frappe.throw("Invalid checkpoint")
     run=frappe.get_doc("SHD Agent Run",run_id,for_update=True)
-    authorized(run.intent)
+    authorized(run.intent, admission=False)
     require(run,"operate")
     if run.actor!=frappe.session.user or int(state_version)!=int(run.state_version):
         frappe.throw("Task actor or state changed",frappe.PermissionError)
@@ -569,6 +597,11 @@ def cancel_run(run_id,state_version):
 
 def recover_runs():
     """Poll durable pending work; no callback text carries authority."""
+    from smart_helpdesk.tenant_boundary import require_ai_enabled
+    try:
+        require_ai_enabled()
+    except (ValueError,frappe.PermissionError):
+        return
     rows=frappe.get_all("SHD Agent Run",filters={"status":["in",["CREATED","RUNNING","WAITING_APPROVAL"]]},fields=["name","status","lease_until"],limit_page_length=30)
     for row in rows:
         values=data(frappe.db.get_value("SHD Agent Run",row.name,"context")) or {}
@@ -582,4 +615,4 @@ def recover_runs():
                 expiry=frappe.db.get_value("SHD Agent Approval",{"run":row.name},"expires_at")
                 if expiry and get_datetime(expiry)>now_datetime():
                     continue
-        frappe.enqueue("smart_helpdesk.agent_runtime.worker",run_id=row.name,job_id="shd-recover:"+row.name,timeout=120)
+        frappe.enqueue("smart_helpdesk.agent_runtime.worker",run_id=row.name,tenant_namespace=ai_governance.namespace(),job_id="shd-recover:"+row.name,timeout=120)

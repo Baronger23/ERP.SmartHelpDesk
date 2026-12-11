@@ -1,0 +1,31 @@
+{
+  "reviewed_at": "2026-12-10T06:35:14.121560+00:00",
+  "reviewer": "Codex independent Decimal oracle review; no human signoff claimed",
+  "case_id": "25b-real-shortage",
+  "raw_status_preserved": "FAIL",
+  "review_status": "PASS",
+  "cause": "Driver compared exact text3/1/2 against native decimal strings3.0/1.0/2.0",
+  "source_snapshot": "snapshots/25b-real-shortage.txt",
+  "snapshot_sha256": "c42725f05f2c55125c472a6584bfc87ecf49cd72cf03d1592136ed3c888759d1",
+  "source_screenshot": "screenshots/25b-real-shortage.png",
+  "screenshot_sha256": "3a53fb2b3ab8d0f9968981a5573f977a4ff76ec8e36a40558c31f378efd87c62",
+  "observed_row": {
+    "item": "P4-FINAL3-PART",
+    "warehouse": "P4 A main - T6C5E905",
+    "planned": "3.0",
+    "consumed": "0",
+    "remaining": "3.0",
+    "held": "1.0",
+    "shortage": "2.0"
+  },
+  "expected_decimal_values": {
+    "planned": "3",
+    "consumed": "0",
+    "remaining": "3",
+    "held": "1",
+    "shortage": "2"
+  },
+  "limitations": [
+    "Review uses original same-run snapshot and screenshot; no re-execution or replacement images, no response mock. Raw result.json retains FAIL."
+  ]
+}

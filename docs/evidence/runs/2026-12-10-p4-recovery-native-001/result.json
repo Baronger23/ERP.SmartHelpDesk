@@ -1,0 +1,88 @@
+{
+  "run_id": "2026-12-10-p4-recovery-native-001",
+  "started_at": "2026-12-10T06:39:48.907926+00:00",
+  "task_ids": [
+    "P4-committed-response-loss"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "native-http",
+  "environment": {
+    "site": "p4-alpha-394203.p2-dec09a.localhost"
+  },
+  "commands": [
+    {
+      "command": "python <private-temp>/p4-recovery-native.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "discard-native-body",
+      "status": "PASS",
+      "expected": "Real TLS command commits; client closes without reading response body",
+      "actual": {
+        "http": 200,
+        "body_read_by_application": false
+      }
+    },
+    {
+      "test_id": "receipt-applied",
+      "status": "PASS",
+      "expected": "Current actor recovers real committed receipt",
+      "actual": {
+        "http": 200,
+        "outcome": {
+          "contract_version": "1.0",
+          "observed_at": "2026-12-10T06:39:49.207991+00:00",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "data": {
+            "status": "Applied",
+            "result": {
+              "doctype": "SHD Request",
+              "name": "n0je7509sd",
+              "revision": 1,
+              "status": "Received"
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "replay-same-result",
+      "status": "PASS",
+      "expected": "Exact immutable key/payload does not create another request",
+      "actual": {
+        "http": 200,
+        "result": {
+          "doctype": "SHD Request",
+          "name": "n0je7509sd",
+          "revision": 1,
+          "status": "Received"
+        }
+      }
+    },
+    {
+      "test_id": "one-committed-row",
+      "status": "PASS",
+      "expected": "Discard and replay leaves one durable native row",
+      "actual": {
+        "rows": [
+          {
+            "name": "n0je7509sd",
+            "subject": "P4 actual committed TLS reply discarded — recovery fixture"
+          }
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "HTTP client application discarded a real response body; OS/TLS buffering is not excluded. Browser recovery uses this opaque metadata fixture, not an assertion that browser packet loss itself was injected."
+  ],
+  "finished_at": "2026-12-10T06:39:56.610694+00:00",
+  "overall_status": "PASS"
+}

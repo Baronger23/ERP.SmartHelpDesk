@@ -1,0 +1,336 @@
+{
+  "run_id": "2026-12-10-p5-admission-002",
+  "started_at": "2026-12-10T09:13:28.208763+00:00",
+  "task_ids": [
+    "P5-T5",
+    "P1-P4-regression"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "http/native-rq/scheduler",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "onboarding_admission.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "alpha-open-ended-active",
+      "status": "PASS",
+      "expected": "Approved site is actually active without expiry/payment",
+      "actual": {
+        "tenant_id": "5ede7041-320a-47d1-9ab1-eb466cd54447",
+        "valid_until": null
+      }
+    },
+    {
+      "test_id": "alpha-technician-capability",
+      "status": "PASS",
+      "expected": "Native technician can use Tech, not Operations",
+      "actual": {
+        "http": 200,
+        "can_tech": true,
+        "can_ops": false
+      }
+    },
+    {
+      "test_id": "alpha-customer-not-staff",
+      "status": "PASS",
+      "expected": "Website customer has no staff capabilities despite all surfaces enabled",
+      "actual": {
+        "http": 200,
+        "can_ops": false,
+        "can_tech": false
+      }
+    },
+    {
+      "test_id": "alpha-direct-staff-denied",
+      "status": "PASS",
+      "expected": "Backend denies direct staff API independently of route UX",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-private-file-positive",
+      "status": "PASS",
+      "expected": "Authorized same-filename private file matches this tenant bytes",
+      "actual": {
+        "http": 200,
+        "sha256": "9b760afa20a70a1be4c73c20c756da3152a019219a2f5f3c151df8f57968c857"
+      }
+    },
+    {
+      "test_id": "beta-open-ended-active",
+      "status": "PASS",
+      "expected": "Approved site is actually active without expiry/payment",
+      "actual": {
+        "tenant_id": "cb9fe040-2922-4388-a731-1656695cb112",
+        "valid_until": null
+      }
+    },
+    {
+      "test_id": "beta-technician-capability",
+      "status": "PASS",
+      "expected": "Native technician can use Tech, not Operations",
+      "actual": {
+        "http": 200,
+        "can_tech": true,
+        "can_ops": false
+      }
+    },
+    {
+      "test_id": "beta-customer-not-staff",
+      "status": "PASS",
+      "expected": "Website customer has no staff capabilities despite all surfaces enabled",
+      "actual": {
+        "http": 200,
+        "can_ops": false,
+        "can_tech": false
+      }
+    },
+    {
+      "test_id": "beta-direct-staff-denied",
+      "status": "PASS",
+      "expected": "Backend denies direct staff API independently of route UX",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-private-file-positive",
+      "status": "PASS",
+      "expected": "Authorized same-filename private file matches this tenant bytes",
+      "actual": {
+        "http": 200,
+        "sha256": "ab087dc28798f0df585b362017c2b0acf4a8e35e89269be8c13c773f0499e0d8"
+      }
+    },
+    {
+      "test_id": "same-file-path-distinct-data",
+      "status": "PASS",
+      "expected": "Same filename/path isolated by tenant namespace",
+      "actual": {
+        "relative_url": "/private/files/p5-report.txt",
+        "different_hashes": true
+      }
+    },
+    {
+      "test_id": "cp-owner-to-alpha",
+      "status": "PASS",
+      "expected": "Foreign realm/site SID cannot authenticate even with same email",
+      "actual": {
+        "http": 200,
+        "user": null,
+        "can_ops": false
+      }
+    },
+    {
+      "test_id": "cp-admin-to-alpha",
+      "status": "PASS",
+      "expected": "Foreign realm/site SID cannot authenticate even with same email",
+      "actual": {
+        "http": 200,
+        "user": null,
+        "can_ops": false
+      }
+    },
+    {
+      "test_id": "alpha-customer-to-beta",
+      "status": "PASS",
+      "expected": "Foreign realm/site SID cannot authenticate even with same email",
+      "actual": {
+        "http": 200,
+        "user": null,
+        "can_ops": false
+      }
+    },
+    {
+      "test_id": "same-email-wrong-tenant-password",
+      "status": "PASS",
+      "expected": "Same customer email has a different credential in independent tenant DB",
+      "actual": {
+        "http": 401
+      }
+    },
+    {
+      "test_id": "search-literal",
+      "status": "PASS",
+      "expected": "Search stays a bound literal, not SQL/wildcard injection",
+      "actual": {
+        "http": 200,
+        "items": 0
+      }
+    },
+    {
+      "test_id": "job-admitted-before-suspend",
+      "status": "PASS",
+      "expected": "Real native RQ job admitted before suspension",
+      "actual": {
+        "status": "started",
+        "stage": "started",
+        "site": "p5-alpha-1e94df.p2-dec09a.localhost",
+        "result": null
+      }
+    },
+    {
+      "test_id": "paused-/ops/",
+      "status": "PASS",
+      "expected": "Suspended tenant is blocked at actual HTTP/file ingress",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "paused-/tech/",
+      "status": "PASS",
+      "expected": "Suspended tenant is blocked at actual HTTP/file ingress",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "paused-/portal/",
+      "status": "PASS",
+      "expected": "Suspended tenant is blocked at actual HTTP/file ingress",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "paused-/private/files/p5-report.txt",
+      "status": "PASS",
+      "expected": "Suspended tenant is blocked at actual HTTP/file ingress",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "already-admitted-job-finishes",
+      "status": "PASS",
+      "expected": "Existing native admitted job completes; transaction is not killed",
+      "actual": {
+        "status": "finished",
+        "stage": "finished",
+        "site": "p5-alpha-1e94df.p2-dec09a.localhost",
+        "result": {
+          "site": "p5-alpha-1e94df.p2-dec09a.localhost",
+          "key": "p2-probe-d7c4271b333236fa"
+        }
+      }
+    },
+    {
+      "test_id": "queued-job-denied",
+      "status": "PASS",
+      "expected": "Native before_job rejects new queued job after policy pause",
+      "actual": {
+        "status": "failed",
+        "stage": null,
+        "site": "p5-alpha-1e94df.p2-dec09a.localhost",
+        "result": null
+      }
+    },
+    {
+      "test_id": "other-site-job-continues",
+      "status": "PASS",
+      "expected": "Beta worker path stays usable after Alpha denial",
+      "actual": {
+        "status": "finished",
+        "stage": "finished",
+        "site": "p5-beta-8334f6.p2-dec09a.localhost",
+        "result": {
+          "site": "p5-beta-8334f6.p2-dec09a.localhost",
+          "key": "p2-probe-0c5841f1fedfc20b"
+        }
+      }
+    },
+    {
+      "test_id": "scheduler-suspended-boundary",
+      "status": "PASS",
+      "expected": "Live scheduler excludes Alpha only",
+      "actual": {
+        "native_running": true,
+        "at": "2026-12-10T09:13:57.673645+00:00",
+        "alpha_admitted": false,
+        "beta_admitted": true
+      }
+    },
+    {
+      "test_id": "suspend-retains-data",
+      "status": "PASS",
+      "expected": "Suspend retains database/company/customer rows",
+      "actual": {
+        "before": {
+          "site": "p5-alpha-1e94df.p2-dec09a.localhost",
+          "paused": false,
+          "license": "Active",
+          "sessions": 6,
+          "customer_count": 1,
+          "db_exists": true,
+          "home": "workspace",
+          "setup_complete": true,
+          "company_exists": true,
+          "owner_enabled": true,
+          "bootstrap": true,
+          "ai_disabled": true
+        },
+        "after": {
+          "site": "p5-alpha-1e94df.p2-dec09a.localhost",
+          "paused": true,
+          "license": "Suspended",
+          "sessions": 0,
+          "customer_count": 1,
+          "db_exists": true,
+          "home": "workspace",
+          "setup_complete": true,
+          "company_exists": true,
+          "owner_enabled": true,
+          "bootstrap": true,
+          "ai_disabled": true
+        }
+      }
+    },
+    {
+      "test_id": "old-session-revoked",
+      "status": "PASS",
+      "expected": "Resume does not resurrect the cleared native SID",
+      "actual": {
+        "http": 200,
+        "user": null
+      }
+    },
+    {
+      "test_id": "fresh-login-after-resume",
+      "status": "PASS",
+      "expected": "New login and retained private file work after resume",
+      "actual": {
+        "http": 200,
+        "hash_matches": true
+      }
+    },
+    {
+      "test_id": "scheduler-resumed",
+      "status": "PASS",
+      "expected": "Both sites return to scheduler admission",
+      "actual": {
+        "native_running": true,
+        "at": "2026-12-10T09:14:27.949989+00:00",
+        "alpha_admitted": true,
+        "beta_admitted": true
+      }
+    }
+  ],
+  "limitations": [
+    "Actual native RQ and scheduler boundaries; no ERP transaction modified by the probe. No source/credentials/policy weakening."
+  ],
+  "finished_at": "2026-12-10T09:14:36.272940+00:00",
+  "overall_status": "PASS"
+}

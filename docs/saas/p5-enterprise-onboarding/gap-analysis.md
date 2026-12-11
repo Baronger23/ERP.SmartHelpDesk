@@ -1,0 +1,23 @@
+# P5 gap analysis trước implementation
+
+Status: Reference | Scope: source inspection before P5 edits | Updated: 2026-12-10
+
+Historical phase handover: giữ nguyên outcome/evidence tại mốc phase. Các kế hoạch/dependency tương lai trong snapshot đã superseded bởi [D20](../decisions.md) và [roadmap P0–P7 hiện hành](../implementation-roadmap.md); không là production prerequisite.
+
+| Nhu cầu | Source hiện có | Đánh giá trước P5 | Thay đổi tối thiểu được chọn |
+|---|---|---|---|
+| Đăng ký và tenant identity | service.request_tenant, atomic_intent, schema Platform Tenant/Membership/Onboarding Request | Có tên/slug/profile, membership, slug unique, pool lock, durable actor+key receipt; thiếu liên hệ và nhu cầu | Mở rộng fields optional trên model/API hiện có, profile approval opt-in; email quản trị phải là CP actor được xác thực |
+| Xét duyệt | service.lifecycle confirm; Onboarding status Requested/Verified/Rejected | Confirm Admin-only có revision/key/reason, nhưng chưa có reject command/lý do lưu trên request | Thêm reject vào lifecycle hiện có, giữ Requested/Verified/Rejected và không tạo state machine mới |
+| Tự provisioning | jobs.claim/finish_step/complete/fail; executor server.validate_job/step | Fenced lease, bounded retry, ownership, native installer, Company/Admin, verify và signed ingress đã có P2 evidence | Tái sử dụng nguyên protocol/verbs; Approval mode tự enqueue activate trong transaction hoàn tất provision, không cần thao tác Admin lần hai |
+| Open-ended access | service.lifecycle until optional; tenant_boundary.require_platform_license; server.step enable; jobs.reconcile_expiry | NULL valid_until đã hợp lệ trên cả CP/HTTP/jobs; expiry query không chọn NULL | Không nới admission hoặc tạo expiry/payment giả; chứng minh NULL chạy thực. Giữ compatibility cho tenant legacy bounded/manual |
+| Owner account setup | platform_bridge.bootstrap.apply tạo Tenant Admin, synthetic password ở private broker; site_action.bootstrap | Chưa có delivery/setup flow, welcome email tắt | Dùng native User._reset_password/update-password, private synthetic mailbox outbox được executor tạo idempotently; token không qua CP API/audit. SMTP production chưa cấu hình phải ghi NOT RUN |
+| React surfaces site mới | workspace_shell/portal shell opt-in flags; P4 fixtures bật thủ công | P2 site chưa bật mặc định ba React flags | Executor bật flags và branding cho Approval-mode site mới; giữ legacy site config và rollback riêng surface |
+| Console quản trị | App Register/Tenants/Detail, platform-contracts, api.v1.list_tenants/get_operation | Có real auth/CSRF/polling/operations; thiếu contact, review status, reject, backend search/filter, activation time/audit; vẫn có renew UI | Mở rộng màn hình/API đang có; loại renewal/payment controls; request/job/tenant tách trục; bounded signed pagination và audit projection |
+| Suspend/resume/archive | service/jobs + executor policy, tenant_boundary HTTP/before_job, data_runtime scheduler | Có revoke session, deny queued jobs, scheduler projection; archive retain DB/files | Giữ contract, test trên site P5; không xóa dữ liệu hoặc kill transaction đã admitted |
+| Isolation/M07 | P1–P4 evidence; security.py owner membership; native ERP in DP | CP Admin không tự được ERP session/role; DB principal/file namespace tách; M07 không thuộc billing SaaS | Không đổi native business/security/schema; chạy regression phù hợp và đối chiếu preservation |
+
+Các source ở apps/shd_platform/shd_platform/{service,jobs,schema,security,api/v1}.py và infra/provisioning-executor/{server,site_action,data_runtime}.py đã được đọc trực tiếp. Native password reset source của Frappe16.33.1 lưu hash SHA256, key dùng một lần và có expiry; không triển khai auth engine mới. Đây là source analysis, chưa chứng minh runtime P5.
+
+Account CP của người đăng ký tiếp tục mô hình P2: Frappe identity được cấp quyền SHD Tenant Owner, không thêm public anonymous signup/identity verification vào P5. Browser acceptance dùng synthetic applicant chuẩn bị riêng và native tenant password setup qua local mailbox; không giả rằng đã giao thư SMTP ngoài hệ thống. Lý do: yêu cầu tái sử dụng P2, giới hạn local và không tạo email service/public account policy mới. Chỉ active membership được đọc request/history; Platform Admin chỉ metadata.
+
+Rủi ro cần kiểm: auto-activation crash giữa parent completion/child enqueue; hai approval khác key; reject/approve race; mất mailbox giữa native DB commit/file publication; stale cursor sau thay filter; legacy NULL activation_policy và existing manual activation. Rollback: drain jobs, dừng nhận Approval requests, giữ metadata/job/audit; phục hồi Console/worker tương thích thay vì xóa cột/dữ liệu.

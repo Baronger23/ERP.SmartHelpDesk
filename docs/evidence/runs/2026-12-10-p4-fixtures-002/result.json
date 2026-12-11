@@ -1,0 +1,100 @@
+{
+  "run_id": "2026-12-10-p4-fixtures-002",
+  "started_at": "2026-12-10T04:25:06.803301+00:00",
+  "task_ids": [
+    "P4-fixtures"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "native",
+  "environment": {
+    "pool": "local-dec09a"
+  },
+  "commands": [
+    {
+      "command": "workspace_fixtures.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "alpha-empty",
+      "status": "PASS",
+      "expected": "New P4 bootstrap contains no business fixtures",
+      "actual": {
+        "customers": 0,
+        "requests": 0
+      }
+    },
+    {
+      "test_id": "alpha-seeded",
+      "status": "PASS",
+      "expected": "Owned native masters/opening ledgers and SHD commands seeded",
+      "actual": {
+        "site": "p4-alpha-394203.p2-dec09a.localhost",
+        "roles": [
+          "manager",
+          "dispatcher",
+          "warehouse",
+          "purchasing",
+          "accountant",
+          "reviewer",
+          "technician",
+          "othertech",
+          "racetech",
+          "readonly",
+          "revokable",
+          "approver",
+          "viewer",
+          "other"
+        ],
+        "customer_scopes": 2,
+        "requests": 24
+      }
+    },
+    {
+      "test_id": "beta-empty",
+      "status": "PASS",
+      "expected": "New P4 bootstrap contains no business fixtures",
+      "actual": {
+        "customers": 0,
+        "requests": 0
+      }
+    },
+    {
+      "test_id": "beta-seeded",
+      "status": "PASS",
+      "expected": "Owned native masters/opening ledgers and SHD commands seeded",
+      "actual": {
+        "site": "p4-beta-c01fa6.p2-dec09a.localhost",
+        "roles": [
+          "manager",
+          "dispatcher",
+          "warehouse",
+          "purchasing",
+          "accountant",
+          "reviewer",
+          "technician",
+          "othertech",
+          "racetech",
+          "readonly",
+          "revokable",
+          "approver",
+          "viewer",
+          "other"
+        ],
+        "customer_scopes": 2,
+        "requests": 24
+      }
+    }
+  ],
+  "limitations": [
+    "Only new P4 owned sites. Native master/opening stock setup; SHD state through existing commands. No provider AI, gateway, reset or shared-site mutation."
+  ],
+  "finished_at": "2026-12-10T04:25:23.097514+00:00",
+  "overall_status": "PASS"
+}

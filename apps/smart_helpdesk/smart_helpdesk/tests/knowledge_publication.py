@@ -21,6 +21,10 @@ class KnowledgePublication(unittest.TestCase):
     def test_consumer_reads_current_publication(self):
         self.assertTrue(_knowledge_read_allowed(self.doc,self.consumer))
 
+    def test_customer_role_does_not_grant_internal_knowledge_access(self):
+        self.assertFalse(_knowledge_read_allowed(self.doc, {"AIS Customer Portal"}))
+        self.assertFalse(_knowledge_read_allowed(self.doc, {"System Manager"}))
+
     def test_consumer_cannot_read_draft_or_revoked(self):
         for status in ("Draft","Revoked","Cancelled",None):
             with self.subTest(status=status):

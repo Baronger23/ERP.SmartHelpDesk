@@ -1,6 +1,8 @@
 # P0 readiness và supported profiles
 
-Status: Active | Scope: P0 configuration and baseline | Updated: 2026-12-09
+Status: Reference | Scope: P0 configuration and baseline | Updated: 2026-12-09
+
+Historical phase handover: giữ nguyên outcome/evidence tại mốc phase. Các kế hoạch/dependency tương lai trong snapshot đã superseded bởi [D20](../decisions.md) và [roadmap P0–P7 hiện hành](../implementation-roadmap.md); không là production prerequisite.
 
 [Measurement và phiên bản](../../evidence/runs/2026-12-09-p0-readiness-003/baseline-measurement.json) ghi Frappe 16.33.1, ERPNext 16.34.2, Python 3.14.10, Node v24.22.2, MariaDB server 10.11.14, Redis 7.0.15 và Nginx 1.24.0. Mỗi tenant có 5 lượt warm-up và 30 lượt đo cho từng query `portal_queries.get_request` và `service_queries.get_kpi_dashboard` qua TLS, concurrency1. Raw samples và p95 nằm trong artifact. Đây là local baseline sequential trên pool hai site hiện tại; P8 cần workload/transport được kiểm soát khi so sánh topology khác. [Source fingerprint](../../evidence/runs/2026-12-09-p0-readiness-003/source-manifest.json)
 

@@ -12,6 +12,8 @@
     "principal",
     "region",
     "profile",
+    "activation_policy",
+    "activated_at",
     "lifecycle",
     "provisioning_state",
     "license_state",
@@ -56,6 +58,18 @@
       "label": "Profile",
       "fieldtype": "Data",
       "reqd": 1
+    },
+    {
+      "fieldname": "activation_policy",
+      "label": "Activation Policy",
+      "fieldtype": "Select",
+      "default": "Manual",
+      "options": "Manual\nApproval"
+    },
+    {
+      "fieldname": "activated_at",
+      "label": "Activated At",
+      "fieldtype": "Datetime"
     },
     {
       "fieldname": "lifecycle",

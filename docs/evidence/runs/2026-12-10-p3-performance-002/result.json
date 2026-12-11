@@ -1,0 +1,79 @@
+{
+  "run_id": "2026-12-10-p3-performance-002",
+  "started_at": "2026-12-09T19:50:34.293204+00:00",
+  "task_ids": [
+    "P3-T1",
+    "P3-T2",
+    "P3-T3",
+    "P3-T4"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "browser",
+  "environment": {
+    "browser": "Existing visible Microsoft Edge via task-scoped chrome-devtools MCP copy",
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "PortalBrowser native MCP actions, no API/DOM mocks",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "perf-react-list",
+      "status": "PASS",
+      "expected": [
+        "Yêu cầu dịch vụ",
+        "P3 alpha scope A"
+      ],
+      "actual": {
+        "snapshot": "snapshots/perf-react-list.txt",
+        "screenshot": "screenshots/perf-react-list.png",
+        "checks": {}
+      },
+      "explanation": "Cùng ApproverA, tenantAlpha,20 hồ sơ/trang,desktop1440 và network mặc định.",
+      "document_ids": []
+    },
+    {
+      "test_id": "perf-legacy-list",
+      "status": "PASS",
+      "expected": [
+        "Yêu cầu của bạn",
+        "P3 alpha scope A"
+      ],
+      "actual": {
+        "snapshot": "snapshots/perf-legacy-list.txt",
+        "screenshot": "screenshots/perf-legacy-list.png",
+        "checks": {}
+      },
+      "explanation": "Cùng ApproverA, tenantAlpha,20 hồ sơ/trang,desktop1440 và network mặc định.",
+      "document_ids": []
+    },
+    {
+      "test_id": "perf-react-detail",
+      "status": "PASS",
+      "expected": [
+        "Tiến độ hiện tại",
+        "Lịch sử tiến độ"
+      ],
+      "actual": {
+        "snapshot": "snapshots/perf-react-detail.txt",
+        "screenshot": "screenshots/perf-react-detail.png",
+        "checks": {}
+      },
+      "explanation": "Điều hướng client tải chunk chi tiết và ba projection độc lập; số đo task gồm độ trễ MCP.",
+      "document_ids": []
+    }
+  ],
+  "limitations": [
+    "Synthetic owned P3 sites; UI evidence does not replace native DB/concurrency tests"
+  ],
+  "finished_at": "2026-12-09T19:50:43.609983+00:00",
+  "overall_status": "PASS"
+}

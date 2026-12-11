@@ -135,6 +135,8 @@ def complete(operation_id, fence):
             pass  # Read-only inspection never activates or marks a site ready.
         elif job.kind in {"activate", "resume", "renew"}:
             tenant.lifecycle, binding.status = "Active", "Published"
+            if job.kind == "activate" and not tenant.activated_at:
+                tenant.activated_at = db_now()
         elif job.kind in {"suspend", "expire"}:
             tenant.lifecycle = "Suspended"
         else:
@@ -148,6 +150,19 @@ def complete(operation_id, fence):
         attempt.status, attempt.finished_at = "Succeeded", db_now()
         attempt.save(ignore_permissions=True)
         audit("complete_" + job.kind, job.tenant, job.name, details={"fence": fence})
+        if job.kind in {"provision", "adopt"} and tenant.activation_policy == "Approval":
+            request = frappe.get_doc("Platform Onboarding Request", {"tenant": tenant.name})
+            if request.status != "Verified" or not request.confirmed_by:
+                raise RuntimeError("APPROVAL_REQUIRED")
+            reason = "Automatic activation after approved onboarding and verified provisioning"
+            insert("Platform License Event", {"tenant": tenant.name, "action": "activate",
+                "before_state": tenant.license_state, "after_state": "Active", "effective_at": db_now(),
+                "reason": reason, "confirmed_by": request.confirmed_by})
+            tenant.license_state, tenant.valid_until = "Active", None
+            # Parent success and child intent commit together. Recovery before
+            # commit repeats both; after commit the durable child is claimable.
+            enqueue(tenant, "activate", reason)
+            tenant.save(ignore_permissions=True)
         frappe.db.commit()
 
 

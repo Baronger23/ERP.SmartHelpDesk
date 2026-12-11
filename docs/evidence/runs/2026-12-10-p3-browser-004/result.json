@@ -1,0 +1,97 @@
+{
+  "run_id": "2026-12-10-p3-browser-004",
+  "started_at": "2026-12-09T18:56:44.382760+00:00",
+  "task_ids": [
+    "P3-T1",
+    "P3-T2",
+    "P3-T3",
+    "P3-T4"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "browser",
+  "environment": {
+    "browser": "Existing visible Microsoft Edge via task-scoped chrome-devtools MCP copy",
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "PortalBrowser native MCP actions, no API/DOM mocks",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "ux-08-desktop-ready",
+      "status": "PASS",
+      "expected": [
+        "Bơm A rung bất thường"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-08-desktop-ready.txt",
+        "screenshot": "screenshots/ux-08-desktop-ready.png",
+        "checks": {
+          "width1440": true
+        }
+      },
+      "explanation": "Sau khi viewport chuyển từ mobile và tải lại, danh sách desktop đã nhận dữ liệu thật.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-09-equipment-directory",
+      "status": "PASS",
+      "expected": [
+        "P3-PUMP-A",
+        "P3 alpha Pump A"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-09-equipment-directory.txt",
+        "screenshot": "screenshots/ux-09-equipment-directory.png",
+        "checks": {}
+      },
+      "explanation": "Khách chỉ thấy thiết bị A thuộc scope; không có thiết bị B.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-10-equipment-detail",
+      "status": "PASS",
+      "expected": [
+        "P3-serial-A",
+        "P3 alpha · Site A",
+        "Lịch sử yêu cầu thiết bị"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-10-equipment-detail.txt",
+        "screenshot": "screenshots/ux-10-equipment-detail.png",
+        "checks": {}
+      },
+      "explanation": "Thông tin serial/địa điểm và lịch sử yêu cầu gắn đúng thiết bị A.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-11-account",
+      "status": "PASS",
+      "expected": [
+        "P3 Approver",
+        "approver@p3.example.invalid",
+        "Asia/Ho_Chi_Minh"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-11-account.txt",
+        "screenshot": "screenshots/ux-11-account.png",
+        "checks": {}
+      },
+      "explanation": "Khách chỉ xem thông tin tài khoản của chính mình và múi giờ site.",
+      "document_ids": []
+    }
+  ],
+  "limitations": [
+    "Synthetic owned P3 sites; UI evidence does not replace native DB/concurrency tests"
+  ],
+  "finished_at": "2026-12-09T18:56:49.426422+00:00",
+  "overall_status": "PASS"
+}

@@ -18,6 +18,7 @@ from botocore.exceptions import (
 from smart_helpdesk.ai_context import get_context
 from smart_helpdesk.agent_guard import contains_control_instruction
 from smart_helpdesk.core import command_context, digest, scope
+from smart_helpdesk import ai_governance
 
 PROMPT_VERSION = "us42-v1"
 INSTRUCTIONS = """Bạn là trợ lý tra cứu bảo trì. Trả lời tiếng Việt dựa trên evidence đã cung cấp.
@@ -60,21 +61,23 @@ def evidence(context):
     return sources
 
 
-def generate(question, sources, max_tokens=2048, temperature=None, output_schema=None, instructions=None):
-    from smart_helpdesk.tenant_boundary import require_ai_enabled
-    require_ai_enabled()
+def generate(question, sources, max_tokens=2048, temperature=None, output_schema=None, instructions=None, before_dispatch=None):
+    settings = ai_governance.admit()
+    conf = settings["conf"]
     if contains_control_instruction(question) or any(contains_control_instruction(source["text"]) for source in sources):
         raise ValueError("UNTRUSTED_MODEL_INPUT")
-    model = frappe.conf.get("shd_ai_model") or os.environ.get("BEDROCK_MODEL_ID")
-    region = frappe.conf.get("shd_bedrock_region") or os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION")
+    model = conf.get("shd_ai_model") or os.environ.get("BEDROCK_MODEL_ID")
+    region = conf.get("shd_bedrock_region") or os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION")
+    if settings["provider"] == "local_stub":
+        model, region = model or "shd-local-fixture-v1", "local"
     if not model or not region:
         raise ValueError("MODEL_NOT_CONFIGURED")
     # Converse accepts model IDs, cross-region inference profile IDs and ARNs.
     if not re.fullmatch(r"[a-zA-Z0-9:/._-]{1,2048}", model):
         raise ValueError("MODEL_NOT_CONFIGURED")
-    access_key = frappe.conf.get("shd_bedrock_access_key_id")
-    secret_key = frappe.conf.get("shd_bedrock_secret_access_key")
-    session_token = frappe.conf.get("shd_bedrock_session_token")
+    access_key = conf.get("shd_bedrock_access_key_id")
+    secret_key = conf.get("shd_bedrock_secret_access_key")
+    session_token = conf.get("shd_bedrock_session_token")
     if bool(access_key) != bool(secret_key) or (session_token and not access_key):
         raise ValueError("MODEL_NOT_CONFIGURED")
     credentials = {}
@@ -83,23 +86,36 @@ def generate(question, sources, max_tokens=2048, temperature=None, output_schema
         if session_token:
             credentials["aws_session_token"] = session_token
     format_schema=output_schema or OUTPUT_SCHEMA
+    aliases = {} if output_schema else {"S"+str(i+1): source["source_id"] for i, source in enumerate(sources)}
+    public = []
+    for i, source in enumerate(sources):
+        text = source["text"]
+        try:
+            structured = json.loads(text)
+            text = json.dumps(ai_governance.scrub(structured, conf), ensure_ascii=False)
+        except (ValueError, TypeError):
+            text = ai_governance.scrub(text, conf)
+        public.append({"source_id": "S"+str(i+1) if aliases else source["source_id"], "text": text,
+            **({"kind":source["kind"]} if "kind" in source else {})})
     payload = {"modelId": model,
         "system": [{"text": (instructions or INSTRUCTIONS) + "\nJSON Schema:\n" + json.dumps(format_schema)}],
         "messages": [{"role": "user", "content": [{"text": json.dumps(
-            {"question": question, "evidence": sources}, ensure_ascii=False)}]}],
-        "inferenceConfig": {"maxTokens": min(2048, max_tokens)}}
-    if frappe.conf.get("shd_bedrock_structured_output"):
+            {"question": ai_governance.scrub(question, conf), "evidence": public}, ensure_ascii=False)}]}],
+        "inferenceConfig": {"maxTokens": min(settings["limits"]["max_output_tokens"], max_tokens)}}
+    if conf.get("shd_bedrock_structured_output"):
         payload["outputConfig"] = {"textFormat": {"type": "json_schema", "structure": {
             "jsonSchema": {"name": "us42_answer", "schema": json.dumps(format_schema)}}}}
     if temperature is not None:
         payload["inferenceConfig"]["temperature"] = temperature
-    try:
+    def invoke(_settings):
         # Omit explicit credentials to use the standard AWS credential chain
-        # (environment, profile or IAM role). One dispatch preserves the budget.
+        # only on legacy sites. Managed sites require explicit local settings.
         with closing(boto3.Session().client("bedrock-runtime", region_name=region, **credentials,
-                config=Config(connect_timeout=5, read_timeout=30,
+                config=Config(connect_timeout=5, read_timeout=settings["limits"]["timeout_seconds"],
                               retries={"total_max_attempts": 1, "mode": "standard"}))) as client:
-            result = client.converse(**payload)
+            return client.converse(**payload)
+    try:
+        result = ai_governance.call("Inference", payload, invoke, expected_policy=settings["hash"], before_dispatch=before_dispatch)
     except (NoCredentialsError, PartialCredentialsError):
         raise ValueError("MODEL_NOT_CONFIGURED") from None
     except ClientError as error:
@@ -131,10 +147,17 @@ def generate(question, sources, max_tokens=2048, temperature=None, output_schema
         answer = json.loads(fenced.group(1) if fenced else text)
     except ValueError:
         raise ValueError("MODEL_INVALID_OUTPUT") from None
-    return answer, int(result.get("usage", {}).get("totalTokens", 0))
+    if aliases and isinstance(answer, dict) and isinstance(answer.get("claims"), list):
+        for claim in answer["claims"]:
+            if isinstance(claim, dict):
+                claim["source_id"] = aliases.get(claim.get("source_id"), claim.get("source_id"))
+    tokens = (result.get("usage") or {}).get("totalTokens")
+    known = type(tokens) is int and 0 <= tokens <= 1000000000
+    frappe.flags.shd_ai_last_usage_unknown = not known
+    return answer, tokens if known else 0  # Legacy count; usage journal marks Unknown.
 
 
-def generate_cited(question,sources):
+def generate_cited(question,sources,before_dispatch=None):
     """The model selects immutable excerpts; the server renders literal quotes.
 
     Citation IDs avoid asking the model to retype JSON/units/Unicode verbatim.
@@ -167,7 +190,7 @@ Chỉ xuất JSON theo schema."""
         "source_id":key, "text":source["text"],
         "kind":"approved_knowledge" if source.get("doctype")=="SHD Knowledge Chunk" else "business_observation",
     } for key,source in excerpts.items()],
-                           temperature=0,output_schema=schema,instructions=prompt)
+                           temperature=0,output_schema=schema,instructions=prompt,before_dispatch=before_dispatch)
     try:
         Draft202012Validator(schema).validate(answer)
     except Exception:
@@ -228,6 +251,7 @@ def verify(answer, sources):
 
 @frappe.whitelist(methods=["POST"])
 def ask(equipment_code: str, question: str):
+    ai_governance.admit()
     context = get_context(equipment_code, question)
     if frappe.request:
         key = frappe.cache.make_key(f"shd-ai:{frappe.session.user}:{int(time.time() // 60)}")
@@ -241,13 +265,18 @@ def ask(equipment_code: str, question: str):
     started = time.monotonic()
     run_id = frappe.generate_hash(length=20)
     status, error, tokens = "Completed", None, 0
+    frappe.flags.shd_ai_last_call_dispatched = False
+    frappe.flags.shd_ai_last_usage_name = None
     answer = {"claims": [], "missing": ["Chưa có bằng chứng phù hợp trong phạm vi truy cập."], "conflicts": []}
     # End the read snapshot before waiting on an external model so revocation
     # can be observed in a fresh transaction at finalization.
     frappe.db.commit()
     try:
         if sources:
-            answer, tokens = generate(context["question"], sources)
+            def recheck():
+                if digest(evidence(get_context(equipment_code, question))) != digest(sources):
+                    raise ValueError("SOURCES_CHANGED")
+            answer, tokens = generate(context["question"], sources, before_dispatch=recheck)
             verify(answer, sources)
             if not frappe.db.get_value("User", frappe.session.user, "enabled"):
                 raise ValueError("ACCESS_CHANGED")
@@ -265,7 +294,8 @@ def ask(equipment_code: str, question: str):
         error = str(failure) if isinstance(failure, ValueError) else "ACCESS_CHANGED"
         if error not in {"MODEL_NOT_CONFIGURED", "MODEL_AUTH_FAILED", "MODEL_CONTENT_BLOCKED", "MODEL_RATE_LIMIT", "MODEL_UNAVAILABLE", "MODEL_INCOMPLETE",
                          "MODEL_INVALID_OUTPUT", "UNSUPPORTED_CITATION", "SOURCES_CHANGED", "ACCESS_CHANGED",
-                         "UNTRUSTED_MODEL_INPUT", "MODEL_TOOL_NOT_ALLOWED"}:
+                         "UNTRUSTED_MODEL_INPUT", "MODEL_TOOL_NOT_ALLOWED", "AI_DISABLED_FOR_SITE",
+                         "AI_BUDGET_EXCEEDED", "AI_CONCURRENCY_LIMIT", "AI_RATE_LIMIT", "AI_CIRCUIT_OPEN", "AI_POLICY_CHANGED", "AI_INPUT_LIMIT"}:
             error = "MODEL_INVALID_OUTPUT"
         status = "Failed"
         answer = {"claims": [], "missing": [], "conflicts": []}
@@ -277,5 +307,10 @@ def ask(equipment_code: str, question: str):
             "prompt_version": PROMPT_VERSION, "question_hash": digest(question), "duration_ms": elapsed,
             "token_count": tokens, "error_code": error, "source_refs": [
                 {key: value for key, value in item.items() if key != "text"} for item in sources]}).insert(ignore_permissions=True, set_name=run_id)
+    metered = frappe.db.get_value("SHD AI Usage", frappe.flags.shd_ai_last_usage_name,
+        ["usage_source", "reported_tokens"], as_dict=True) if frappe.flags.shd_ai_last_usage_name else None
+    basis = metered.usage_source if metered and frappe.flags.shd_ai_last_call_dispatched else "NotDispatched"
+    reported = metered.reported_tokens if metered and basis in {"Provider", "Stub"} else None
     return {"contract_version": "1.0", "run_id": run_id, "status": status, "error_code": error,
-            "answer": answer, "sources": sources, "duration_ms": elapsed, "token_count": tokens}
+            "answer": answer, "sources": sources, "duration_ms": elapsed, "token_count": tokens,
+            "usage_source": basis, "reported_tokens":reported, "actual_tokens":reported if basis=="Provider" else None}

@@ -1,0 +1,40 @@
+{
+  "run_id": "2026-12-10-p3-docs-001",
+  "started_at": "2026-12-09T20:03:59.151571+00:00",
+  "finished_at": "2026-12-09T20:03:59.705243+00:00",
+  "task_ids": [
+    "P3-documentation"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "../2026-12-10-p3-audit-003/source-manifest.json"
+  },
+  "layer": "documentation",
+  "environment": {
+    "runtime": "WindowsPython, final52 managed documents"
+  },
+  "commands": [
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "log": "check-docs.txt"
+    }
+  ],
+  "results": [
+    {
+      "test_id": "canonical-documentation-consistency",
+      "status": "PASS",
+      "expected": "Manifest/local paths/authorities/redirects valid",
+      "actual": {
+        "exit_code": 0,
+        "log": "check-docs.txt"
+      }
+    }
+  ],
+  "limitations": [
+    "Checker does not validate remote URLs, heading anchors or runtime. Runtime/source/bundle verification is separately linked."
+  ],
+  "overall_status": "PASS"
+}

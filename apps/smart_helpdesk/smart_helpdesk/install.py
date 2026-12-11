@@ -36,6 +36,7 @@ def sync():
         if old_indexes:
             frappe.db.sql_ddl("ALTER TABLE `tabSHD Compatibility` DROP INDEX `unique_company_model_item`")
         frappe.db.add_index("SHD Reservation", ["item", "warehouse", "status"], "shd_reservation_balance")
+        frappe.db.add_index("SHD AI Usage", ["window_date", "status", "expires_at"], "shd_ai_admission")
         constraint = frappe.db.sql("""SELECT CONSTRAINT_NAME FROM information_schema.TABLE_CONSTRAINTS
             WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tabSHD Work Source' AND CONSTRAINT_NAME='shd_source_xor'""")
         if not constraint:

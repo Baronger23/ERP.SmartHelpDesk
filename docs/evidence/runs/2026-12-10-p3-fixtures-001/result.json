@@ -1,0 +1,91 @@
+{
+  "run_id": "2026-12-10-p3-fixtures-001",
+  "started_at": "2026-12-09T17:55:19.637425+00:00",
+  "finished_at": "2026-12-09T17:55:25.383051+00:00",
+  "task_ids": [
+    "P3-fixtures"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "P3 closeout source manifest"
+  },
+  "layer": "native",
+  "environment": {
+    "runtime": "Owned P3 sites in dec09a"
+  },
+  "commands": [
+    {
+      "command": "portal_fixtures.py",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P3-empty-bootstrap-alpha",
+      "status": "PASS",
+      "expected": "Owned synthetic fixtures via valid native/command boundaries",
+      "actual": {
+        "customers": 0,
+        "requests": 0
+      }
+    },
+    {
+      "test_id": "P3-scope-fixtures-alpha",
+      "status": "PASS",
+      "expected": "Owned synthetic fixtures via valid native/command boundaries",
+      "actual": {
+        "site": "p3-alpha-6e73e4.p2-dec09a.localhost",
+        "customers": 2,
+        "requests": 44,
+        "same_user_emails_across_sites": true,
+        "accounts": [
+          "approver",
+          "viewer",
+          "other",
+          "expired",
+          "empty",
+          "staff"
+        ]
+      }
+    },
+    {
+      "test_id": "P3-empty-bootstrap-beta",
+      "status": "PASS",
+      "expected": "Owned synthetic fixtures via valid native/command boundaries",
+      "actual": {
+        "customers": 0,
+        "requests": 0
+      }
+    },
+    {
+      "test_id": "P3-scope-fixtures-beta",
+      "status": "PASS",
+      "expected": "Owned synthetic fixtures via valid native/command boundaries",
+      "actual": {
+        "site": "p3-beta-042ce0.p2-dec09a.localhost",
+        "customers": 2,
+        "requests": 44,
+        "same_user_emails_across_sites": true,
+        "accounts": [
+          "approver",
+          "viewer",
+          "other",
+          "expired",
+          "empty",
+          "staff"
+        ]
+      }
+    },
+    {
+      "test_id": "runner",
+      "status": "FAIL",
+      "actual": "RuntimeError: Owned data web PID mismatch"
+    }
+  ],
+  "limitations": [
+    "Initial fixture native setup, not browser acceptance; private credentials stay in operator/p3-fixtures.json"
+  ],
+  "overall_status": "FAIL"
+}

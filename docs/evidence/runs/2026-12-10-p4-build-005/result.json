@@ -1,0 +1,96 @@
+{
+  "run_id": "2026-12-10-p4-build-005",
+  "started_at": "2026-12-10T06:11:32.702627+00:00",
+  "finished_at": "2026-12-10T06:12:52.312953+00:00",
+  "task_ids": [
+    "P4-build"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "offline",
+  "environment": {
+    "runtime": "Windows npm workspace"
+  },
+  "commands": [
+    {
+      "command": "npm.cmd ci",
+      "exit_code": 0,
+      "log": "clean-install.txt"
+    },
+    {
+      "command": "npm.cmd run typecheck",
+      "exit_code": 0,
+      "log": "typecheck.txt"
+    },
+    {
+      "command": "npm.cmd test",
+      "exit_code": 0,
+      "log": "unit-contracts.txt"
+    },
+    {
+      "command": "npm.cmd run build",
+      "exit_code": 0,
+      "log": "production-build.txt"
+    },
+    {
+      "command": "npm.cmd audit --audit-level=high",
+      "exit_code": 0,
+      "log": "dependency-audit.txt"
+    }
+  ],
+  "results": [
+    {
+      "test_id": "clean-install",
+      "status": "PASS",
+      "expected": "exit 0",
+      "actual": {
+        "exit_code": 0,
+        "log": "clean-install.txt"
+      }
+    },
+    {
+      "test_id": "typecheck",
+      "status": "PASS",
+      "expected": "exit 0",
+      "actual": {
+        "exit_code": 0,
+        "log": "typecheck.txt"
+      }
+    },
+    {
+      "test_id": "unit-contracts",
+      "status": "PASS",
+      "expected": "exit 0",
+      "actual": {
+        "exit_code": 0,
+        "log": "unit-contracts.txt"
+      }
+    },
+    {
+      "test_id": "production-build",
+      "status": "PASS",
+      "expected": "exit 0",
+      "actual": {
+        "exit_code": 0,
+        "log": "production-build.txt"
+      }
+    },
+    {
+      "test_id": "dependency-audit",
+      "status": "PASS",
+      "expected": "exit 0",
+      "actual": {
+        "exit_code": 0,
+        "log": "dependency-audit.txt"
+      }
+    }
+  ],
+  "limitations": [
+    "Transport unit tests use controlled fetch for error/epoch semantics; actual HTTPS DTO samples and separate native/browser runs supply runtime evidence. No lint configuration exists."
+  ],
+  "overall_status": "PASS"
+}

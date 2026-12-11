@@ -1,0 +1,81 @@
+{
+  "run_id": "2026-12-10-p4-ux-004",
+  "started_at": "2026-12-10T06:27:06.108387+00:00",
+  "task_ids": [
+    "P4-Operations",
+    "P4-Technician",
+    "P4-UAT"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "browser",
+  "environment": {
+    "browser": "Existing visible Microsoft Edge via task-scoped chrome-devtools MCP copy",
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "WorkspaceBrowser real native MCP actions",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "01-knowledge-native-catalog",
+      "status": "PASS",
+      "expected": [
+        "Tri thức dịch vụ",
+        "P4 beta"
+      ],
+      "actual": {
+        "snapshot": "snapshots/01-knowledge-native-catalog.txt",
+        "screenshot": "screenshots/01-knowledge-native-catalog.png",
+        "checks": {}
+      },
+      "explanation": "Catalog tri thức Beta đã phát hành, theo model và publication policy; không gọi AI provider.",
+      "document_ids": []
+    },
+    {
+      "test_id": "02-administration",
+      "status": "PASS",
+      "expected": [
+        "Access Grant",
+        "Contact Authority",
+        "Kỹ thuật viên"
+      ],
+      "actual": {
+        "snapshot": "snapshots/02-administration.txt",
+        "screenshot": "screenshots/02-administration.png",
+        "checks": {}
+      },
+      "explanation": "Manager xem grants/authorities/technicians trong site; Users/Roles và audit mở native Desk.",
+      "document_ids": []
+    },
+    {
+      "test_id": "03-master-fallback",
+      "status": "PASS",
+      "expected": [
+        "Khách hàng",
+        "Địa điểm",
+        "Hợp đồng",
+        "Quản lý trong Desk"
+      ],
+      "actual": {
+        "snapshot": "snapshots/03-master-fallback.txt",
+        "screenshot": "screenshots/03-master-fallback.png",
+        "checks": {}
+      },
+      "explanation": "Khách hàng/hợp đồng theo quyền native, có link Desk quản lý thực.",
+      "document_ids": []
+    }
+  ],
+  "limitations": [
+    "Owned local synthetic P4 sites; browser evidence is separate from native concurrency and ledger checks."
+  ],
+  "finished_at": "2026-12-10T06:27:10.390758+00:00",
+  "overall_status": "PASS"
+}

@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "raw_directory": "../ERP.SmartHelpDesk-artifacts/p6",
+  "baseline_files": 2821,
+  "runs": [
+    {
+      "run": "provision-001",
+      "status": "PASS",
+      "assertions": 6,
+      "result_sha256": "25699863637ba1b1494b093b5abb4a64571afdebfebc8a4cd4205ac6466b354d"
+    },
+    {
+      "run": "seed-001",
+      "status": "PASS",
+      "assertions": 6,
+      "result_sha256": "e7dc619b2f323cf0aecc80c4f8c2ae032701908c5788f738e245e140615e4c0a"
+    },
+    {
+      "run": "smoke-001",
+      "status": "PASS",
+      "assertions": 16,
+      "result_sha256": "440053658a0306547e88a7e91d16409dad6de2f4302f9a7634cc45240b2a6be3"
+    },
+    {
+      "run": "security-001",
+      "status": "PASS",
+      "assertions": 19,
+      "result_sha256": "e1b5a7de81f077c545e6696b5097bdd5a9851eb2462fe1b73c69eeff939e7ce0"
+    },
+    {
+      "run": "governance-003",
+      "status": "PASS",
+      "assertions": 17,
+      "result_sha256": "35bdd87f0f6785cfb26c156104cf0d6044775d477782bcbc1ad6146dd1021bf4"
+    },
+    {
+      "run": "revocation-001",
+      "status": "PASS",
+      "assertions": 12,
+      "result_sha256": "f7b7350225efbd7a35beca1912f3b2ea676ed5235396199a62f1464c5d40b235"
+    },
+    {
+      "run": "persistence-001",
+      "status": "PASS",
+      "assertions": 8,
+      "result_sha256": "6e954d40fe943fbbc8582aff772c48bda86151ac92894883253dfbebb41bef25"
+    },
+    {
+      "run": "approvals-001",
+      "status": "PASS",
+      "assertions": 7,
+      "result_sha256": "eb83a82ea30093b3eb0ef1c389c4de927060ce1c04b756ccf999ee4ce7c638e0"
+    },
+    {
+      "run": "concurrency-004",
+      "status": "PASS",
+      "assertions": 6,
+      "result_sha256": "590b67010905abb10a7e87af0de8fafb283305df4d86a41a45f8b53e804b3af1"
+    },
+    {
+      "run": "lifecycle-002",
+      "status": "PASS",
+      "assertions": 10,
+      "result_sha256": "e56ce07ea37111b8613928e8ae78f222ac4e1a532390570b6067e7eab977d78c"
+    },
+    {
+      "run": "resume-recovery-001",
+      "status": "PASS",
+      "assertions": 3,
+      "result_sha256": "0ddcd4d1f2de1dad02f6294377c7a1619acead7cffb5bd36ef858e252d256b08"
+    },
+    {
+      "run": "evaluation-001",
+      "status": "PASS",
+      "assertions": 4,
+      "result_sha256": "ea5ffa3fdc97cefae4e6b4e679c4366d229dd85559e89b4b348000e00d422bfd"
+    },
+    {
+      "run": "adversarial-003",
+      "status": "PASS",
+      "assertions": 17,
+      "result_sha256": "eb22c0076bacb1804e2c625241a32621398f152692a5ac18ab030e71912c00ce"
+    },
+    {
+      "run": "contracts-001",
+      "status": "PASS",
+      "assertions": 8,
+      "result_sha256": "46aedefd02f66bc9f4afa57cd731b667cab493a1be19649ccdef7f4adf458f85"
+    },
+    {
+      "run": "final-runtime-001",
+      "status": "PASS",
+      "assertions": 4,
+      "result_sha256": "5e80e246e7a5890decfdb64ac97f4fb26b16145099c2c7ca6883eb7ebef06dd6"
+    },
+    {
+      "run": "legacy-assistant-001",
+      "status": "PASS",
+      "assertions": 2,
+      "result_sha256": "430c13bc05118e07e027de30e77c049f41212f076b8cf1b7f6721498af8925a3"
+    },
+    {
+      "run": "final-http-001",
+      "status": "PASS",
+      "assertions": 4,
+      "result_sha256": "de87958fb2d0ca370965a04cebc7b485991c23c6fdd921a23a3d5a49bba24d31"
+    }
+  ],
+  "browser": "BLOCKED",
+  "live_model": "NOT RUN",
+  "model_cost": null,
+  "checks": {
+    "bench-005/business_validation.json": "7a14cda8f7de276965f24e487b19b4a60436a0b51e71550d8ec7e8536ad7e940",
+    "python-unit-004.txt": "8f27d1bb2406e1fb5a8d77f63c4e247eb9bdbb3e3adb9b8a1d297bcd4780b322",
+    "node-tests-003.txt": "6b9f6c09410cefd66b97690d8d75ddf04bac22bc01c39d947ec2d17dd5c3433c",
+    "build-002.txt": "213de313e5921f8dac304f0a5db117411c873ffc9b7de086951ee8c3008ac5cf",
+    "contracts-001/client-validation.json": "b60d2a6d8e67e6cf90964a0e1544dd3ba4ebaf5a4ecdab72399945ed4ce0dcaf",
+    "evaluation-001/settings.json": "738aea3465079abf2a3df45d3a96d7d4eb7151b79ef932da189dfd00b8c595c0",
+    "evaluation-001/metrics.json": "94417d6b2212d8906de6c612ad04d15dd79c32d15e86d8b00f1e9708dcfe7576",
+    "docs-unit-001.txt": "2d7e5d478152988b58731da0afc9aabe5d2f762100874dafb4c9a5f0920310a7",
+    "browser-blocked.json": "c1f830003af1708816494f7102ecacf72bc5678d362aac9e65f2afdc984c4f29",
+    "secrets-and-core-audit.json": "60edeb44fdd87cfbd9bd2a55e306d5a640dcf845db87f55f11e461f6dfed319c",
+    "preservation-final.json": "9d235680094f9d80bdd10bb03358036faffa11a2e4d6b457f40929e78024df96",
+    "docs-check-final.txt": "a0bd2e2508aa1cb5d25d757834913111f636a4a34d70f140b1e35bd4057b3974",
+    "python-syntax.json": "4a9ae93c56ef97d71044bf7e0e04f0cd2d5c25def40e00122e9ef70b2fae2169",
+    "source-manifest-final.json": "7c300914aede11ad262f1c5edb270289c89ad4300ffae4f2ba9400caf7cf1ae0",
+    "final-state.json": "e1a3952a416331bfcafb75d6046ae84993a874ec37f9744b641b626dc417483f"
+  }
+}

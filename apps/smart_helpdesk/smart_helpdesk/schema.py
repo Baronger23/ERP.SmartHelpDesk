@@ -152,7 +152,7 @@ ROLES = ["AIS Service Manager", "AIS Dispatcher", "AIS Field Technician", "AIS W
          "AIS Purchasing", "AIS Billing Accountant", "AIS Customer Portal", "AIS Knowledge Reviewer"]
 
 SENSITIVE = {"SHD Charge", "SHD KPI Snapshot"}
-INTERNAL = {"SHD Access Grant", "SHD Event", "SHD Command", "SHD Contact Authority", "SHD Technician"}
+INTERNAL = {"SHD Access Grant", "SHD Event", "SHD Command", "SHD Contact Authority", "SHD Technician", "SHD AI Usage"}
 
 # Runtime records are separate from source-of-truth business documents.
 SCHEMAS.update({
@@ -200,3 +200,13 @@ SCHEMAS.update({
 
 AGENT_RECORDS = {name for name in SCHEMAS if name.startswith("SHD Agent ")}
 KNOWLEDGE_INDEX_RECORDS = {"SHD Knowledge Generation", "SHD Knowledge Chunk"}
+
+# Technical per-site reservation journal; not a commercial billing ledger.
+SCHEMAS["SHD AI Usage"] = [
+    link("actor", "User", True), field("request_key", required=True, unique=True),
+    field("kind", "Select", "Window\nInference\nEmbedding", True), field("window_date", "Date", required=True),
+    field("namespace", required=True), field("policy_hash", required=True), field("provider", required=True),
+    field("model", required=True), field("reserved_tokens", "Int"), field("used_tokens", "Int"), field("reported_tokens", "Int"),
+    field("requests", "Int"), field("usage_source", "Select", "Unknown\nProvider\nStub", True),
+    field("expires_at", "Datetime"), field("duration_ms", "Int"), field("error_code"),
+]

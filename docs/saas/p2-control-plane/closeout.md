@@ -1,6 +1,8 @@
 # P2 closeout
 
-Status: Active | Scope: bàn giao local synthetic | Updated: 2026-12-10
+Status: Reference | Scope: bàn giao local synthetic | Updated: 2026-12-10
+
+Historical phase handover: giữ nguyên outcome/evidence tại mốc phase. Các kế hoạch/dependency tương lai trong snapshot đã superseded bởi [D20](../decisions.md) và [roadmap P0–P7 hiện hành](../implementation-roadmap.md); không là production prerequisite.
 
 **P2_COMPLETE=YES — P3_READY=YES trong local synthetic runtime.** [Acceptance](acceptance.md) map các gate P2, [aggregate JSON](../../evidence/runs/2026-12-09-p2-closeout-001/result.json) giữ từng assertion/run. P3–P8 chưa hoàn thành. Snapshot nghiệm thu dùng HEAD `e2379c1` cùng working tree P2. Ngày2026-12-10 người dùng yêu cầu commit toàn bộ thay đổi hiện tại với message `implement p2` trên nhánh `saas`; chưa push/merge. Source fingerprints và raw evidence tiếp tục mô tả đúng snapshot đã kiểm. Không sửa core Frappe/ERPNext hoặc schema production.
 

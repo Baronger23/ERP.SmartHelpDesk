@@ -1,7 +1,13 @@
 {
+  "shd_disable_ai": true,
+  "shd_ai_provider": "bedrock",
+  "shd_ai_allow_external_data": false,
   "shd_bedrock_region": "<AWS_REGION>",
   "shd_ai_model": "<MODEL_ID_OR_INFERENCE_PROFILE_ID_OR_ARN>",
+  "shd_embedding_model": "amazon.titan-embed-text-v2:0",
+  "shd_ai_allowed_models": ["<MODEL_ID_OR_INFERENCE_PROFILE_ID_OR_ARN>", "amazon.titan-embed-text-v2:0"],
   "shd_bedrock_access_key_id": "<AWS_ACCESS_KEY_ID>",
   "shd_bedrock_secret_access_key": "<AWS_SECRET_ACCESS_KEY>",
-  "shd_bedrock_structured_output": false
+  "shd_bedrock_structured_output": false,
+  "shd_ai_limits": {"requests_per_minute": 12, "requests_per_day": 500, "tokens_per_day": 500000, "concurrency": 2}
 }

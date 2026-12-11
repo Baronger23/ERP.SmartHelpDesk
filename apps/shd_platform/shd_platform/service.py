@@ -122,8 +122,14 @@ def tenant_dto(doc):
     admin = is_admin()
     state = doc.lifecycle
     actions = []
+    request = frappe.get_doc("Platform Onboarding Request", {"tenant": doc.name})
+    # Frappe creation uses the Control site's local timezone, whereas audit
+    # recorded_at is written with DB UTC. Use that authoritative registration
+    # event rather than relabelling a naive local creation value as UTC.
+    registered_at = frappe.db.get_value("Platform Audit Log", {"tenant": doc.name, "action": "request_tenant"}, "recorded_at")
+    activated_at = doc.activated_at or frappe.db.get_value("Platform Audit Log", {"tenant": doc.name, "action": "complete_activate"}, "recorded_at")
     if admin:
-        if state == "Requested": actions.append("confirm")
+        if state == "Requested" and request.status == "Requested": actions.extend(["confirm", "reject"])
         if state == "Ready": actions.append("activate")
         if state == "Active": actions.append("suspend")
         if state == "Suspended": actions.append("resume")
@@ -134,8 +140,14 @@ def tenant_dto(doc):
                 last = frappe.db.get_value("Platform Provisioning Job", doc.last_operation, ["kind", "status"])
                 if last == ("inspect", "Succeeded"): actions.append("adopt")
         if state in {"Ready", "Active", "Suspended", "Failed"}: actions.append("decommission")
-        if state == "Active": actions.append("renew")
+        if state == "Active" and doc.activation_policy != "Approval": actions.append("renew")
     return {"tenant_id": doc.name, "slug": doc.slug, "display_name": doc.display_name,
+            "activation_policy": doc.activation_policy or "Manual",
+            "registered_at": str(registered_at) if registered_at else None, "activated_at": str(activated_at) if activated_at else None,
+            "onboarding": {"status": request.status, "admin_email": request.admin_email or doc.principal,
+                "contact_name": request.contact_name, "contact_phone": request.contact_phone,
+                "requirements": request.requirements, "review_reason": request.review_reason,
+                "reviewed_by": request.confirmed_by, "reviewed_at": str(request.confirmed_at) if request.confirmed_at else None},
             "owner": doc.principal, "lifecycle": state, "provisioning_state": doc.provisioning_state,
             "license_state": doc.license_state, "valid_until": str(doc.valid_until) if doc.valid_until else None,
             "version": doc.version, "generation": doc.generation, "product": "Smart HelpDesk",
@@ -145,7 +157,8 @@ def tenant_dto(doc):
 
 
 def request_tenant(payload, key):
-    payload = object_payload(payload, ["slug", "display_name", "region", "profile"])
+    payload = object_payload(payload, ["slug", "display_name", "region", "profile"],
+        ["activation_policy", "admin_email", "contact_name", "contact_phone", "requirements"])
     slug = payload["slug"]
     if not isinstance(slug, str) or not SLUG.fullmatch(slug) or slug in RESERVED or slug.endswith("-"):
         raise PlatformError("INVALID_SLUG")
@@ -153,12 +166,32 @@ def request_tenant(payload, key):
         raise PlatformError("INVALID_COMPANY")
     if payload["region"] != "local" or payload["profile"] != PROFILE:
         raise PlatformError("UNSUPPORTED_PROFILE")
+    policy = payload.get("activation_policy", "Manual")
+    if not isinstance(policy, str) or policy not in {"Manual", "Approval"}:
+        raise PlatformError("INVALID_ACTIVATION_POLICY")
+    contact = {}
+    for field, maximum in (("admin_email", 140), ("contact_name", 100), ("contact_phone", 40), ("requirements", 2000)):
+        value = payload.get(field, "")
+        if not isinstance(value, str) or len(value) > maximum or any(ord(char) < 32 and char not in "\n\t" for char in value):
+            raise PlatformError("INVALID_CONTACT")
+        contact[field] = value.strip()
+    if policy == "Approval":
+        from frappe.utils import validate_email_address
+        email = contact["admin_email"]
+        if not email or email.casefold() != principal().casefold() or not validate_email_address(email, throw=False):
+            raise PlatformError("INVALID_ADMIN_EMAIL")
+        if len(contact["contact_name"]) < 2:
+            raise PlatformError("CONTACT_NAME_REQUIRED")
 
     def create():
         rows = frappe.db.sql("SELECT capacity,status FROM `tabPlatform Pool` WHERE name=%s FOR UPDATE", frappe.conf.shd_platform_pool)
         if not rows or rows[0][1] != "Enabled":
             raise PlatformError("POOL_UNAVAILABLE", 503, True)
-        reservations = frappe.db.sql("SELECT slug FROM `tabPlatform Tenant` WHERE lifecycle!='Archived' FOR UPDATE", pluck=True)
+        if frappe.db.exists("Platform Tenant", {"slug": slug}):
+            raise PlatformError("SLUG_UNAVAILABLE", 409)
+        reservations = frappe.db.sql("""SELECT t.slug FROM `tabPlatform Tenant` t
+            LEFT JOIN `tabPlatform Onboarding Request` r ON r.tenant=t.name
+            WHERE t.lifecycle!='Archived' AND (r.status IS NULL OR r.status!='Rejected') FOR UPDATE""", pluck=True)
         if len(reservations) >= rows[0][0]:
             raise PlatformError("POOL_CAPACITY_REACHED", 429)
         if slug in reservations:
@@ -166,6 +199,7 @@ def request_tenant(payload, key):
         try:
             doc = insert("Platform Tenant", {"slug": slug, "display_name": payload["display_name"].strip(),
                 "principal": frappe.session.user, "region": "local", "profile": PROFILE, "lifecycle": "Requested",
+                "activation_policy": policy,
                 "provisioning_state": "Pending", "license_state": "Pending", "version": 1, "generation": 1,
                 "canonical_host": slug + "." + frappe.conf.shd_platform_domain_suffix})
         except frappe.DuplicateEntryError:
@@ -173,7 +207,7 @@ def request_tenant(payload, key):
         insert("Platform Membership", {"tenant": doc.name, "principal": frappe.session.user,
                "membership_role": "Owner", "status": "Active"})
         insert("Platform Onboarding Request", {"tenant": doc.name, "principal": frappe.session.user,
-               "status": "Requested", "request_hash": digest(payload)})
+               "status": "Requested", "request_hash": digest(payload), **contact})
         audit("request_tenant", doc.name, details={"profile": PROFILE})
         return {"tenant_id": doc.name, "tenant": tenant_dto(doc)}, 201
     return atomic_intent("request_tenant", key, payload, create)
@@ -188,6 +222,8 @@ def enqueue(doc, kind, reason, extra=None):
     payload = {"tenant_id": doc.name, "binding_id": binding.name, "site_key": binding.site_key,
                "generation": doc.generation, "profile": doc.profile, "company": doc.display_name,
                "owner_email": doc.principal, "pool": binding.pool, "kind": kind}
+    if doc.activation_policy == "Approval":
+        payload["activation_policy"] = "Approval"
     if extra: payload.update(extra)
     job = insert("Platform Provisioning Job", {"tenant": doc.name, "kind": kind, "status": "Queued",
         "step": STEPS[kind][0], "desired_hash": digest(payload), "payload": payload,
@@ -201,7 +237,7 @@ def lifecycle(payload, key):
     payload = object_payload(payload, ["tenant_id", "kind", "expected_version", "reason"], ["valid_until", "reference", "adoption_hash"])
     require_admin()
     kind = payload["kind"]
-    if kind not in {"confirm", "activate", "suspend", "resume", "retry", "renew", "decommission", "inspect", "adopt"}:
+    if kind not in {"confirm", "reject", "activate", "suspend", "resume", "retry", "renew", "decommission", "inspect", "adopt"}:
         raise PlatformError("INVALID_OPERATION")
     if not isinstance(payload["reason"], str) or not 5 <= len(payload["reason"].strip()) <= 500:
         raise PlatformError("REASON_REQUIRED")
@@ -228,14 +264,21 @@ def lifecycle(payload, key):
         else:
             until = doc.valid_until
         job = None
-        if kind == "confirm":
+        if kind in {"confirm", "reject"}:
+            onboarding = frappe.get_doc("Platform Onboarding Request", {"tenant": doc.name})
+            if onboarding.status != "Requested":
+                raise PlatformError("INVALID_TRANSITION", 409)
+            onboarding.status = "Rejected" if kind == "reject" else "Verified"
+            onboarding.confirmed_by, onboarding.confirmed_at = frappe.session.user, db_now()
+            onboarding.review_reason = reason
+            onboarding.save(ignore_permissions=True)
+        if kind == "reject":
+            pass  # Review is separate from tenant lifecycle; no binding/job created.
+        elif kind == "confirm":
             binding = insert("Platform Site Binding", {"tenant": doc.name, "pool": frappe.conf.shd_platform_pool,
                 "generation": doc.generation, "site_key": doc.canonical_host,
                 "resource_ref": "tenant:" + doc.name, "status": "Allocated"})
             doc.binding = binding.name
-            onboarding = frappe.get_doc("Platform Onboarding Request", {"tenant": doc.name})
-            onboarding.status, onboarding.confirmed_by, onboarding.confirmed_at = "Verified", frappe.session.user, db_now()
-            onboarding.save(ignore_permissions=True)
             doc.lifecycle, doc.provisioning_state = "Verified", "Queued"
             job = enqueue(doc, "provision", reason)
         elif kind == "retry":

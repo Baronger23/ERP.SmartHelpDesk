@@ -1,0 +1,871 @@
+{
+  "run_id": "2026-12-10-p3-http-005",
+  "started_at": "2026-12-09T18:06:22.675852+00:00",
+  "finished_at": "2026-12-09T18:06:29.096332+00:00",
+  "task_ids": [
+    "P3-T1",
+    "P3-T2",
+    "P3-T3",
+    "R-SEC",
+    "R-DOM"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "P3 closeout source manifest"
+  },
+  "layer": "real-HTTPS/native-MariaDB",
+  "environment": {
+    "sites": [
+      "p3-alpha-6e73e4.p2-dec09a.localhost",
+      "p3-beta-042ce0.p2-dec09a.localhost"
+    ]
+  },
+  "commands": [
+    {
+      "command": "portal_http.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "alpha-SPA-deep-link-shell",
+      "status": "PASS",
+      "expected": "alpha-SPA-deep-link-shell",
+      "actual": {
+        "http": 200,
+        "cache_control": "no-store,no-cache,must-revalidate,max-age=0, private, no-store"
+      }
+    },
+    {
+      "test_id": "alpha-dashboard-scoped-count",
+      "status": "PASS",
+      "expected": "alpha-dashboard-scoped-count",
+      "actual": {
+        "http": 200,
+        "error": null,
+        "counts": [
+          {
+            "status": "Active",
+            "total": 1
+          },
+          {
+            "status": "Received",
+            "total": 21
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "alpha-list-page1",
+      "status": "PASS",
+      "expected": "alpha-list-page1",
+      "actual": {
+        "http": 200,
+        "error": null
+      }
+    },
+    {
+      "test_id": "alpha-list-page2-no-duplicates",
+      "status": "PASS",
+      "expected": "alpha-list-page2-no-duplicates",
+      "actual": {
+        "second_count": 2
+      }
+    },
+    {
+      "test_id": "alpha-legacy-list-parity",
+      "status": "PASS",
+      "expected": "alpha-legacy-list-parity",
+      "actual": {}
+    },
+    {
+      "test_id": "alpha-detail-positive",
+      "status": "PASS",
+      "expected": "alpha-detail-positive",
+      "actual": {
+        "http": 200,
+        "error": null
+      }
+    },
+    {
+      "test_id": "alpha-legacy-detail-parity",
+      "status": "PASS",
+      "expected": "alpha-legacy-detail-parity",
+      "actual": {}
+    },
+    {
+      "test_id": "alpha-cross-customer-request_detail-n3bmdc",
+      "status": "PASS",
+      "expected": "alpha-cross-customer-request_detail-n3bmdc",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-cross-customer-timeline-n3bmdc",
+      "status": "PASS",
+      "expected": "alpha-cross-customer-timeline-n3bmdc",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-cross-customer-files-n3bmdc",
+      "status": "PASS",
+      "expected": "alpha-cross-customer-files-n3bmdc",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-cross-customer-equipment_detail-n3bb1l",
+      "status": "PASS",
+      "expected": "alpha-cross-customer-equipment_detail-n3bb1l",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-cross-customer-request_detail-nonexi",
+      "status": "PASS",
+      "expected": "alpha-cross-customer-request_detail-nonexi",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-equipment-scoped",
+      "status": "PASS",
+      "expected": "alpha-equipment-scoped",
+      "actual": {
+        "http": 200,
+        "error": null
+      }
+    },
+    {
+      "test_id": "alpha-real-timeline-metadata",
+      "status": "PASS",
+      "expected": "alpha-real-timeline-metadata",
+      "actual": {
+        "http": 200,
+        "event_ids": [
+          "n38jcqo0pf"
+        ]
+      }
+    },
+    {
+      "test_id": "alpha-private-files-list",
+      "status": "PASS",
+      "expected": "alpha-private-files-list",
+      "actual": {
+        "http": 200,
+        "error": null
+      }
+    },
+    {
+      "test_id": "alpha-private-file-download",
+      "status": "PASS",
+      "expected": "alpha-private-file-download",
+      "actual": {
+        "http": 200,
+        "sha256": "d990ccbb63ef9abe1ec68e947c8f8e39e041c554979e541bbfd2bb7efafffb7c",
+        "cache_control": "no-cache, private, no-store"
+      }
+    },
+    {
+      "test_id": "alpha-private-file-cross-customer-denied",
+      "status": "PASS",
+      "expected": "alpha-private-file-cross-customer-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-empty-dashboard",
+      "status": "PASS",
+      "expected": "alpha-empty-dashboard",
+      "actual": {
+        "http": 200,
+        "error": null
+      }
+    },
+    {
+      "test_id": "alpha-empty-requests",
+      "status": "PASS",
+      "expected": "alpha-empty-requests",
+      "actual": {
+        "http": 200,
+        "error": null
+      }
+    },
+    {
+      "test_id": "alpha-empty-equipment_list",
+      "status": "PASS",
+      "expected": "alpha-empty-equipment_list",
+      "actual": {
+        "http": 200,
+        "error": null
+      }
+    },
+    {
+      "test_id": "alpha-CSRF-required",
+      "status": "PASS",
+      "expected": "alpha-CSRF-required",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "test_id": "alpha-forged-query-21",
+      "status": "PASS",
+      "expected": "alpha-forged-query-21",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "alpha-forged-query-22",
+      "status": "PASS",
+      "expected": "alpha-forged-query-22",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "alpha-forged-query-23",
+      "status": "PASS",
+      "expected": "alpha-forged-query-23",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "alpha-forged-query-24",
+      "status": "PASS",
+      "expected": "alpha-forged-query-24",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-native-internal-denied-Company",
+      "status": "PASS",
+      "expected": "alpha-native-internal-denied-Company",
+      "actual": {
+        "http": 403,
+        "empty_list": false
+      }
+    },
+    {
+      "test_id": "alpha-native-internal-denied-Sales Invoice",
+      "status": "PASS",
+      "expected": "alpha-native-internal-denied-Sales Invoice",
+      "actual": {
+        "http": 403,
+        "empty_list": false
+      }
+    },
+    {
+      "test_id": "alpha-native-internal-denied-Stock Entry",
+      "status": "PASS",
+      "expected": "alpha-native-internal-denied-Stock Entry",
+      "actual": {
+        "http": 403,
+        "empty_list": false
+      }
+    },
+    {
+      "test_id": "alpha-native-internal-denied-SHD Event",
+      "status": "PASS",
+      "expected": "alpha-native-internal-denied-SHD Event",
+      "actual": {
+        "http": 200,
+        "empty_list": true
+      }
+    },
+    {
+      "test_id": "alpha-native-internal-denied-SHD Command",
+      "status": "PASS",
+      "expected": "alpha-native-internal-denied-SHD Command",
+      "actual": {
+        "http": 200,
+        "empty_list": true
+      }
+    },
+    {
+      "test_id": "alpha-native-internal-denied-SHD Contact Authority",
+      "status": "PASS",
+      "expected": "alpha-native-internal-denied-SHD Contact Authority",
+      "actual": {
+        "http": 200,
+        "empty_list": true
+      }
+    },
+    {
+      "test_id": "alpha-forged-intake-denied",
+      "status": "PASS",
+      "expected": "alpha-forged-intake-denied",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-estimate-capability",
+      "status": "PASS",
+      "expected": "alpha-estimate-capability",
+      "actual": {
+        "can_decide": true,
+        "amount": "125000.0"
+      }
+    },
+    {
+      "test_id": "alpha-viewer-authority-denied",
+      "status": "PASS",
+      "expected": "alpha-viewer-authority-denied",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-expired-authority-denied",
+      "status": "PASS",
+      "expected": "alpha-expired-authority-denied",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-approve-positive",
+      "status": "PASS",
+      "expected": "alpha-approve-positive",
+      "actual": {
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "alpha-decision-replay-same-result",
+      "status": "PASS",
+      "expected": "alpha-decision-replay-same-result",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-reload-receipt-recovery",
+      "status": "PASS",
+      "expected": "alpha-reload-receipt-recovery",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-key-content-conflict",
+      "status": "PASS",
+      "expected": "alpha-key-content-conflict",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "alpha-accept-no-authority-denied",
+      "status": "PASS",
+      "expected": "alpha-accept-no-authority-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-accept-positive",
+      "status": "PASS",
+      "expected": "alpha-accept-positive",
+      "actual": {
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "alpha-accept-replay",
+      "status": "PASS",
+      "expected": "alpha-accept-replay",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-native-projection-synced",
+      "status": "PASS",
+      "expected": "alpha-native-projection-synced",
+      "actual": {
+        "status": "Accepted"
+      }
+    },
+    {
+      "test_id": "alpha-completed-history",
+      "status": "PASS",
+      "expected": "alpha-completed-history",
+      "actual": {}
+    },
+    {
+      "test_id": "alpha-concurrent-intake-one-result",
+      "status": "PASS",
+      "expected": "alpha-concurrent-intake-one-result",
+      "actual": {
+        "http": [
+          200,
+          200
+        ],
+        "result_names": [
+          "timtqkqol8",
+          "timtqkqol8"
+        ]
+      }
+    },
+    {
+      "test_id": "beta-SPA-deep-link-shell",
+      "status": "PASS",
+      "expected": "beta-SPA-deep-link-shell",
+      "actual": {
+        "http": 200,
+        "cache_control": "no-store,no-cache,must-revalidate,max-age=0, private, no-store"
+      }
+    },
+    {
+      "test_id": "beta-dashboard-scoped-count",
+      "status": "PASS",
+      "expected": "beta-dashboard-scoped-count",
+      "actual": {
+        "http": 200,
+        "error": null,
+        "counts": [
+          {
+            "status": "Received",
+            "total": 22
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "beta-list-page1",
+      "status": "PASS",
+      "expected": "beta-list-page1",
+      "actual": {
+        "http": 200,
+        "error": null
+      }
+    },
+    {
+      "test_id": "beta-list-page2-no-duplicates",
+      "status": "PASS",
+      "expected": "beta-list-page2-no-duplicates",
+      "actual": {
+        "second_count": 2
+      }
+    },
+    {
+      "test_id": "beta-legacy-list-parity",
+      "status": "PASS",
+      "expected": "beta-legacy-list-parity",
+      "actual": {}
+    },
+    {
+      "test_id": "beta-detail-positive",
+      "status": "PASS",
+      "expected": "beta-detail-positive",
+      "actual": {
+        "http": 200,
+        "error": null
+      }
+    },
+    {
+      "test_id": "beta-legacy-detail-parity",
+      "status": "PASS",
+      "expected": "beta-legacy-detail-parity",
+      "actual": {}
+    },
+    {
+      "test_id": "beta-cross-customer-request_detail-n3tien",
+      "status": "PASS",
+      "expected": "beta-cross-customer-request_detail-n3tien",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-cross-customer-timeline-n3tien",
+      "status": "PASS",
+      "expected": "beta-cross-customer-timeline-n3tien",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-cross-customer-files-n3tien",
+      "status": "PASS",
+      "expected": "beta-cross-customer-files-n3tien",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-cross-customer-equipment_detail-n3to1d",
+      "status": "PASS",
+      "expected": "beta-cross-customer-equipment_detail-n3to1d",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-cross-customer-request_detail-nonexi",
+      "status": "PASS",
+      "expected": "beta-cross-customer-request_detail-nonexi",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-equipment-scoped",
+      "status": "PASS",
+      "expected": "beta-equipment-scoped",
+      "actual": {
+        "http": 200,
+        "error": null
+      }
+    },
+    {
+      "test_id": "beta-real-timeline-metadata",
+      "status": "PASS",
+      "expected": "beta-real-timeline-metadata",
+      "actual": {
+        "http": 200,
+        "event_ids": [
+          "n3pnikidns"
+        ]
+      }
+    },
+    {
+      "test_id": "beta-private-files-list",
+      "status": "PASS",
+      "expected": "beta-private-files-list",
+      "actual": {
+        "http": 200,
+        "error": null
+      }
+    },
+    {
+      "test_id": "beta-private-file-download",
+      "status": "PASS",
+      "expected": "beta-private-file-download",
+      "actual": {
+        "http": 200,
+        "sha256": "0d4916f93b290dc3eb374fb03d9c3b1c81abef2e64c08030546c4c6c5aa33d40",
+        "cache_control": "no-cache, private, no-store"
+      }
+    },
+    {
+      "test_id": "beta-private-file-cross-customer-denied",
+      "status": "PASS",
+      "expected": "beta-private-file-cross-customer-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-empty-dashboard",
+      "status": "PASS",
+      "expected": "beta-empty-dashboard",
+      "actual": {
+        "http": 200,
+        "error": null
+      }
+    },
+    {
+      "test_id": "beta-empty-requests",
+      "status": "PASS",
+      "expected": "beta-empty-requests",
+      "actual": {
+        "http": 200,
+        "error": null
+      }
+    },
+    {
+      "test_id": "beta-empty-equipment_list",
+      "status": "PASS",
+      "expected": "beta-empty-equipment_list",
+      "actual": {
+        "http": 200,
+        "error": null
+      }
+    },
+    {
+      "test_id": "beta-CSRF-required",
+      "status": "PASS",
+      "expected": "beta-CSRF-required",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "test_id": "beta-forged-query-66",
+      "status": "PASS",
+      "expected": "beta-forged-query-66",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "beta-forged-query-67",
+      "status": "PASS",
+      "expected": "beta-forged-query-67",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "beta-forged-query-68",
+      "status": "PASS",
+      "expected": "beta-forged-query-68",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "beta-forged-query-69",
+      "status": "PASS",
+      "expected": "beta-forged-query-69",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-native-internal-denied-Company",
+      "status": "PASS",
+      "expected": "beta-native-internal-denied-Company",
+      "actual": {
+        "http": 403,
+        "empty_list": false
+      }
+    },
+    {
+      "test_id": "beta-native-internal-denied-Sales Invoice",
+      "status": "PASS",
+      "expected": "beta-native-internal-denied-Sales Invoice",
+      "actual": {
+        "http": 403,
+        "empty_list": false
+      }
+    },
+    {
+      "test_id": "beta-native-internal-denied-Stock Entry",
+      "status": "PASS",
+      "expected": "beta-native-internal-denied-Stock Entry",
+      "actual": {
+        "http": 403,
+        "empty_list": false
+      }
+    },
+    {
+      "test_id": "beta-native-internal-denied-SHD Event",
+      "status": "PASS",
+      "expected": "beta-native-internal-denied-SHD Event",
+      "actual": {
+        "http": 200,
+        "empty_list": true
+      }
+    },
+    {
+      "test_id": "beta-native-internal-denied-SHD Command",
+      "status": "PASS",
+      "expected": "beta-native-internal-denied-SHD Command",
+      "actual": {
+        "http": 200,
+        "empty_list": true
+      }
+    },
+    {
+      "test_id": "beta-native-internal-denied-SHD Contact Authority",
+      "status": "PASS",
+      "expected": "beta-native-internal-denied-SHD Contact Authority",
+      "actual": {
+        "http": 200,
+        "empty_list": true
+      }
+    },
+    {
+      "test_id": "beta-forged-intake-denied",
+      "status": "PASS",
+      "expected": "beta-forged-intake-denied",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-estimate-capability",
+      "status": "PASS",
+      "expected": "beta-estimate-capability",
+      "actual": {
+        "can_decide": true,
+        "amount": "125000.0"
+      }
+    },
+    {
+      "test_id": "beta-viewer-authority-denied",
+      "status": "PASS",
+      "expected": "beta-viewer-authority-denied",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-expired-authority-denied",
+      "status": "PASS",
+      "expected": "beta-expired-authority-denied",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-approve-positive",
+      "status": "PASS",
+      "expected": "beta-approve-positive",
+      "actual": {
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "beta-decision-replay-same-result",
+      "status": "PASS",
+      "expected": "beta-decision-replay-same-result",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-reload-receipt-recovery",
+      "status": "PASS",
+      "expected": "beta-reload-receipt-recovery",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-key-content-conflict",
+      "status": "PASS",
+      "expected": "beta-key-content-conflict",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "beta-accept-no-authority-denied",
+      "status": "PASS",
+      "expected": "beta-accept-no-authority-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-accept-positive",
+      "status": "PASS",
+      "expected": "beta-accept-positive",
+      "actual": {
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "beta-accept-replay",
+      "status": "PASS",
+      "expected": "beta-accept-replay",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-native-projection-synced",
+      "status": "PASS",
+      "expected": "beta-native-projection-synced",
+      "actual": {
+        "status": "Accepted"
+      }
+    },
+    {
+      "test_id": "beta-completed-history",
+      "status": "PASS",
+      "expected": "beta-completed-history",
+      "actual": {}
+    },
+    {
+      "test_id": "beta-concurrent-intake-one-result",
+      "status": "PASS",
+      "expected": "beta-concurrent-intake-one-result",
+      "actual": {
+        "http": [
+          200,
+          200
+        ],
+        "result_names": [
+          "tjg2jj77bg",
+          "tjg2jj77bg"
+        ]
+      }
+    },
+    {
+      "test_id": "cross-tenant-forged-ID",
+      "status": "PASS",
+      "expected": "cross-tenant-forged-ID",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "cross-tenant-SID-same-email-denied",
+      "status": "PASS",
+      "expected": "cross-tenant-SID-same-email-denied",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "same-filename-other-tenant-hash",
+      "status": "PASS",
+      "expected": "same-filename-other-tenant-hash",
+      "actual": {
+        "http": 200
+      }
+    }
+  ],
+  "limitations": [
+    "Browser, revoked grant/session/admission tested separately; no mock replaces native permissions"
+  ],
+  "overall_status": "PASS"
+}

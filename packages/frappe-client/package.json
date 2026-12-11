@@ -1,1 +1,17 @@
-{"name":"@shd/frappe-client","version":"0.1.0","private":true,"type":"module","exports":"./src/index.ts"}
+{
+  "name": "@shd/frappe-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tenant": "./src/tenant.ts",
+    "./intent": "./src/intent.ts",
+    "./format": "./src/format.ts",
+    "./staff": "./src/staff.ts",
+    "./ai": "./src/ai.ts"
+  },
+  "dependencies": {
+    "@shd/contracts": "*"
+  }
+}

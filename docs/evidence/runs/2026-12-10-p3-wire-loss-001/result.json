@@ -1,0 +1,47 @@
+{
+  "run_id": "2026-12-10-p3-wire-loss-001",
+  "started_at": "2026-12-09T19:52:18.805646+00:00",
+  "finished_at": "2026-12-09T19:52:19.025572+00:00",
+  "task_ids": [
+    "P3-T2"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "../2026-12-10-p3-core-002/source-manifest-start.json"
+  },
+  "layer": "native/HTTPS/transport",
+  "environment": {
+    "runtime": "OwnedAlpha, real Customer session, trusted TLS"
+  },
+  "commands": [
+    {
+      "command": "Raw TLS POST actual command; zero recv/read; observe committed receipt in second authorized request; close first connection; retry exact key; scoped duplicate count",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "committed-command-response-lost-replay",
+      "status": "PASS",
+      "expected": "Real command commits; application reads zero response bytes; retry same immutable key/payload returns same ID; one scoped request",
+      "actual": {
+        "response_bytes_read": 0,
+        "commit_observed_through_authorized_receipt": true,
+        "connection_closed_before_application_receives_reply": true,
+        "retry_http": 200,
+        "same_result": true,
+        "scoped_request_rows": [
+          {
+            "name": "rjt18scehm"
+          }
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Client-discarded response at real TLS transport, not a browser packet-loss emulator. No endpoint/auth/response mocks. The OS may have buffered bytes; application reads none. Browser recovery fixture is a separate gate."
+  ],
+  "overall_status": "PASS"
+}

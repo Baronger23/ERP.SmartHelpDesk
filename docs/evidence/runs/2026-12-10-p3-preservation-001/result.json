@@ -1,0 +1,84 @@
+{
+  "run_id": "2026-12-10-p3-preservation-001",
+  "started_at": "2026-12-09T19:59:31.761155+00:00",
+  "finished_at": "2026-12-09T19:59:58.716007+00:00",
+  "task_ids": [
+    "P3-preservation"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "../2026-12-10-p3-core-002/source-manifest-end.json"
+  },
+  "layer": "offline",
+  "environment": {
+    "runtime": "Owned dec09a/WSL, read-only hashes/Git"
+  },
+  "commands": [
+    {
+      "command": "Exact known-secret scan of generated Portal + P2 fingerprint delta + protected Git paths + current final-core fingerprints",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "generated-Portal-known-secrets",
+      "status": "PASS",
+      "expected": "No known runtime credential/key encodings in built Portal assets",
+      "actual": {
+        "files_scanned": 9,
+        "matches": []
+      }
+    },
+    {
+      "test_id": "P2-source-delta-accounted",
+      "status": "PASS",
+      "expected": "Only documented additive-integration existing paths differ",
+      "actual": {
+        "changed": [
+          ".github/workflows/platform-checks.yml",
+          "apps/smart_helpdesk/smart_helpdesk/hooks.py",
+          "apps/smart_helpdesk/smart_helpdesk/platform_bridge/bootstrap.py",
+          "apps/smart_helpdesk/smart_helpdesk/staff_home.py",
+          "infra/provisioning-executor/ingress.py",
+          "package-lock.json",
+          "package.json",
+          "packages/frappe-client/package.json",
+          "packages/ui/src/components/Button.tsx",
+          "packages/ui/src/index.ts"
+        ],
+        "unexpected": []
+      }
+    },
+    {
+      "test_id": "Console-bundle-preserved",
+      "status": "PASS",
+      "expected": "All P2 Console built files hash-identical",
+      "actual": {
+        "changed": []
+      }
+    },
+    {
+      "test_id": "business-security-schema-legacy-protected",
+      "status": "PASS",
+      "expected": "Existing domain/security/AI/provision/schema/legacy files unchanged from HEAD",
+      "actual": {
+        "changed": []
+      }
+    },
+    {
+      "test_id": "final-core-source-bundle-still-current",
+      "status": "PASS",
+      "expected": "Current product/test source and both bundles match final journey end",
+      "actual": {
+        "changed_source": [],
+        "changed_bundle": []
+      }
+    }
+  ],
+  "limitations": [
+    "Known-secret exact matching is not a general detector/OCR. Protected path diff compares the current HEAD; old P2 evidence itself is preserved. Browser screenshot field guards and selected image review are separate."
+  ],
+  "overall_status": "PASS"
+}

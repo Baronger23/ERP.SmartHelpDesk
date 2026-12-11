@@ -1,0 +1,214 @@
+{
+  "run_id": "2026-12-10-p3-smoke-003",
+  "started_at": "2026-12-09T19:56:46.294701+00:00",
+  "finished_at": "2026-12-09T19:56:47.367340+00:00",
+  "task_ids": [
+    "P3-final-smoke",
+    "P2-continuity"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "../2026-12-10-p3-core-002/source-manifest-end.json"
+  },
+  "layer": "native/HTTPS",
+  "environment": {
+    "runtime": "Owned dec09a, read-only"
+  },
+  "commands": [
+    {
+      "command": "Final scoped projections/files/deep route/count, P2 published/unpublished health, private buffers and upstream Git status",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "alpha-native-file-list",
+      "status": "PASS",
+      "expected": "alpha-native-file-list",
+      "actual": {
+        "http": 200,
+        "count": 1
+      }
+    },
+    {
+      "test_id": "alpha-private-file",
+      "status": "PASS",
+      "expected": "alpha-private-file",
+      "actual": {
+        "http": 200,
+        "sha256": "d990ccbb63ef9abe1ec68e947c8f8e39e041c554979e541bbfd2bb7efafffb7c"
+      }
+    },
+    {
+      "test_id": "alpha-other-customer-file-denied",
+      "status": "PASS",
+      "expected": "alpha-other-customer-file-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-bound51-rejected",
+      "status": "PASS",
+      "expected": "alpha-bound51-rejected",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "alpha-final-deep-shell",
+      "status": "PASS",
+      "expected": "alpha-final-deep-shell",
+      "actual": {
+        "http": 200,
+        "entry": "/assets/smart_helpdesk/portal/assets/index-CumMwgbq.js",
+        "no_store": true
+      }
+    },
+    {
+      "test_id": "beta-native-file-list",
+      "status": "PASS",
+      "expected": "beta-native-file-list",
+      "actual": {
+        "http": 200,
+        "count": 1
+      }
+    },
+    {
+      "test_id": "beta-private-file",
+      "status": "PASS",
+      "expected": "beta-private-file",
+      "actual": {
+        "http": 200,
+        "sha256": "0d4916f93b290dc3eb374fb03d9c3b1c81abef2e64c08030546c4c6c5aa33d40"
+      }
+    },
+    {
+      "test_id": "beta-other-customer-file-denied",
+      "status": "PASS",
+      "expected": "beta-other-customer-file-denied",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-bound51-rejected",
+      "status": "PASS",
+      "expected": "beta-bound51-rejected",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "beta-final-deep-shell",
+      "status": "PASS",
+      "expected": "beta-final-deep-shell",
+      "actual": {
+        "http": 200,
+        "entry": "/assets/smart_helpdesk/portal/assets/index-CumMwgbq.js",
+        "no_store": true
+      }
+    },
+    {
+      "test_id": "final-core-doubleclick-one-accepted",
+      "status": "PASS",
+      "expected": "final-core-doubleclick-one-accepted",
+      "actual": {
+        "http": 200,
+        "rows": [
+          {
+            "name": "qqfos43but",
+            "status": "Accepted"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "P2-minh-an-2b794ec",
+      "status": "PASS",
+      "expected": "P2-minh-an-2b794ec",
+      "actual": {
+        "expected_http": 200,
+        "actual_http": 200
+      }
+    },
+    {
+      "test_id": "P2-hung-phat-ui-9e507f",
+      "status": "PASS",
+      "expected": "P2-hung-phat-ui-9e507f",
+      "actual": {
+        "expected_http": 200,
+        "actual_http": 200
+      }
+    },
+    {
+      "test_id": "P2-dong-tam-5d51215",
+      "status": "PASS",
+      "expected": "P2-dong-tam-5d51215",
+      "actual": {
+        "expected_http": 421,
+        "actual_http": 421
+      }
+    },
+    {
+      "test_id": "P2-dong-tam-8a17337",
+      "status": "PASS",
+      "expected": "P2-dong-tam-8a17337",
+      "actual": {
+        "expected_http": 421,
+        "actual_http": 421
+      }
+    },
+    {
+      "test_id": "P2-dong-tam-9499ce7",
+      "status": "PASS",
+      "expected": "P2-dong-tam-9499ce7",
+      "actual": {
+        "expected_http": 421,
+        "actual_http": 421
+      }
+    },
+    {
+      "test_id": "private-buffer-client",
+      "status": "PASS",
+      "expected": "private-buffer-client",
+      "actual": {
+        "mode": "0o700",
+        "executor_owned": true
+      }
+    },
+    {
+      "test_id": "private-buffer-proxy",
+      "status": "PASS",
+      "expected": "private-buffer-proxy",
+      "actual": {
+        "mode": "0o700",
+        "executor_owned": true
+      }
+    },
+    {
+      "test_id": "upstream-frappe-clean",
+      "status": "PASS",
+      "expected": "upstream-frappe-clean",
+      "actual": {
+        "dirty_paths_count": 0
+      }
+    },
+    {
+      "test_id": "upstream-erpnext-clean",
+      "status": "PASS",
+      "expected": "upstream-erpnext-clean",
+      "actual": {
+        "dirty_paths_count": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Unpublished P2 routes default421, verified against signed registry in Smoke002. Full P2 fault-injection suite not repeated. No data reset or business writes."
+  ],
+  "overall_status": "PASS"
+}

@@ -1,0 +1,973 @@
+{
+  "run_id": "2026-12-10-p4-http-003",
+  "started_at": "2026-12-10T04:52:32.860366+00:00",
+  "task_ids": [
+    "P4-T1",
+    "P4-T2",
+    "P4-T3",
+    "P4-T4"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "native-http",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a",
+    "tenants": [
+      "p4-alpha-394203.p2-dec09a.localhost",
+      "p4-beta-c01fa6.p2-dec09a.localhost"
+    ]
+  },
+  "commands": [
+    {
+      "command": "workspace_http.py --runtime <owned> --evidence /mnt/d/VS_Code/problems.Python/CSHTTT/ERP.SmartHelpDesk/docs/evidence/runs/2026-12-10-p4-http-003",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "alpha-record-ref-0",
+      "status": "PASS",
+      "expected": "Actual source revision and modified timestamp",
+      "actual": {
+        "doctype": "SHD Work Order",
+        "name": "mk3lguebc2",
+        "revision": 1,
+        "modified": "2026-12-10T11:49:55.565594+07:00"
+      }
+    },
+    {
+      "test_id": "alpha-record-ref-1",
+      "status": "PASS",
+      "expected": "Actual source revision and modified timestamp",
+      "actual": {
+        "doctype": "SHD Work Order",
+        "name": "mk5805jnvd",
+        "revision": 1,
+        "modified": "2026-12-10T11:49:55.732999+07:00"
+      }
+    },
+    {
+      "test_id": "alpha-technician-ops-denied",
+      "status": "PASS",
+      "expected": "Direct ops adapter denied",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-othertech-ops-denied",
+      "status": "PASS",
+      "expected": "Direct ops adapter denied",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-approver-ops-denied",
+      "status": "PASS",
+      "expected": "Direct ops adapter denied",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-dispatcher-outside-SHD Request",
+      "status": "PASS",
+      "expected": "No foreign customer/unassigned work detail",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-technician-outside-SHD Work Order",
+      "status": "PASS",
+      "expected": "No foreign customer/unassigned work detail",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-othertech-outside-SHD Work Order",
+      "status": "PASS",
+      "expected": "No foreign customer/unassigned work detail",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-type-denied-SHD Event",
+      "status": "PASS",
+      "expected": "No generic internal data projection",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-type-denied-SHD Command",
+      "status": "PASS",
+      "expected": "No generic internal data projection",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-type-denied-SHD Agent Run",
+      "status": "PASS",
+      "expected": "No generic internal data projection",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-type-denied-User",
+      "status": "PASS",
+      "expected": "No generic internal data projection",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-strict-12",
+      "status": "PASS",
+      "expected": "Reject uncompiled scope/pagination/operator arguments",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "alpha-strict-13",
+      "status": "PASS",
+      "expected": "Reject uncompiled scope/pagination/operator arguments",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "alpha-strict-14",
+      "status": "PASS",
+      "expected": "Reject uncompiled scope/pagination/operator arguments",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "alpha-strict-15",
+      "status": "PASS",
+      "expected": "Reject uncompiled scope/pagination/operator arguments",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "alpha-dispatcher-customer-lookup",
+      "status": "PASS",
+      "expected": "Native Customer permission remains required; scoped Site is dispatcher surface",
+      "actual": {
+        "result": null,
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "alpha-manager-customer-lookup",
+      "status": "PASS",
+      "expected": "Native Customer permission remains required; scoped Site is dispatcher surface",
+      "actual": {
+        "result": {
+          "contract_version": "1.0",
+          "observed_at": "2026-12-10T04:52:34.551021+00:00",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "data": {
+            "items": [
+              {
+                "name": "P4 Customer A",
+                "label": "P4 Customer A"
+              },
+              {
+                "name": "P4 Customer B",
+                "label": "P4 Customer B"
+              }
+            ]
+          },
+          "page": {
+            "offset": 0,
+            "limit": 20,
+            "has_more": false
+          }
+        },
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "alpha-warehouse-lookup",
+      "status": "PASS",
+      "expected": "Only granted warehouses in parent customer/site",
+      "actual": {
+        "contract_version": "1.0",
+        "observed_at": "2026-12-10T04:52:34.565708+00:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "data": {
+          "items": [
+            {
+              "name": "P4 A main - T6C5E905",
+              "label": "P4 A main"
+            },
+            {
+              "name": "P4 A race - T6C5E905",
+              "label": "P4 A race"
+            },
+            {
+              "name": "P4 A rejected - T6C5E905",
+              "label": "P4 A rejected"
+            },
+            {
+              "name": "P4 A van - T6C5E905",
+              "label": "P4 A van"
+            }
+          ]
+        },
+        "page": {
+          "offset": 0,
+          "limit": 20,
+          "has_more": false
+        }
+      }
+    },
+    {
+      "test_id": "alpha-read-only-grant-write",
+      "status": "PASS",
+      "expected": "Read-only grant cannot operate",
+      "actual": {
+        "http": 403,
+        "category": "outside your operational scope"
+      }
+    },
+    {
+      "test_id": "alpha-warehouse-cross-scope-write",
+      "status": "PASS",
+      "expected": "Foreign customer warehouse denied",
+      "actual": {
+        "http": 403,
+        "category": "outside your operational scope"
+      }
+    },
+    {
+      "test_id": "alpha-same-key-replay",
+      "status": "PASS",
+      "expected": "Same receipt, no second triage",
+      "actual": {
+        "result": {
+          "doctype": "SHD Request",
+          "name": "84j7gt5occ",
+          "revision": 2,
+          "status": "Ready"
+        },
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "alpha-lost-reply-receipt",
+      "status": "PASS",
+      "expected": "Actor-bound receipt recovers actual committed result",
+      "actual": {
+        "contract_version": "1.0",
+        "observed_at": "2026-12-10T04:52:34.646073+00:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "data": {
+          "status": "Applied",
+          "result": {
+            "doctype": "SHD Request",
+            "name": "84j7gt5occ",
+            "revision": 2,
+            "status": "Ready"
+          }
+        }
+      }
+    },
+    {
+      "test_id": "alpha-receipt-other-actor",
+      "status": "PASS",
+      "expected": "Same key under other actor reveals no result",
+      "actual": {
+        "contract_version": "1.0",
+        "observed_at": "2026-12-10T04:52:34.655793+00:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "data": {
+          "status": "Unknown",
+          "result": null
+        }
+      }
+    },
+    {
+      "test_id": "alpha-key-payload-conflict",
+      "status": "PASS",
+      "expected": "Reusing key with other contents fails",
+      "actual": {
+        "http": 417,
+        "category": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "test_id": "alpha-dispatch-concurrency",
+      "status": "PASS",
+      "expected": "Exactly one committed winner; other conflicts/rolls back",
+      "actual": [
+        {
+          "index": 0,
+          "result": {
+            "doctype": "SHD Work Order",
+            "name": "mk3lguebc2",
+            "status": "Assigned",
+            "revision": 2
+          },
+          "http": 200,
+          "category": null
+        },
+        {
+          "index": 1,
+          "result": null,
+          "http": 417,
+          "category": "already booked"
+        }
+      ]
+    },
+    {
+      "test_id": "alpha-reservation-concurrency",
+      "status": "PASS",
+      "expected": "Exactly one committed winner; other conflicts/rolls back",
+      "actual": [
+        {
+          "index": 0,
+          "result": null,
+          "http": 417,
+          "category": "INSUFFICIENT_STOCK"
+        },
+        {
+          "index": 1,
+          "result": {
+            "doctype": "SHD Reservation",
+            "name": "o62vog18lc",
+            "status": "Held",
+            "revision": 1
+          },
+          "http": 200,
+          "category": null
+        }
+      ]
+    },
+    {
+      "test_id": "alpha-technician-cost-link-mask",
+      "status": "PASS",
+      "expected": "Assigned technician sees execution context without finance links",
+      "actual": {
+        "fields": [
+          "company",
+          "status",
+          "package_key",
+          "generation_version",
+          "scope",
+          "required_for_restoration",
+          "technician",
+          "required_skill",
+          "scheduled_start",
+          "scheduled_end"
+        ],
+        "related": []
+      }
+    },
+    {
+      "test_id": "alpha-assigned-execution",
+      "status": "PASS",
+      "expected": "Actual bounded native B04 execution projection",
+      "actual": {
+        "http": 200,
+        "keys": [
+          "work_order",
+          "estimate_gate",
+          "visits",
+          "reservations",
+          "inventory_scope_restricted",
+          "wo_attachments",
+          "workflow_state"
+        ]
+      }
+    },
+    {
+      "test_id": "alpha-stale-booking",
+      "status": "PASS",
+      "expected": "Stale revision cannot change booking",
+      "actual": {
+        "http": 417,
+        "category": "STALE_VERSION"
+      }
+    },
+    {
+      "test_id": "alpha-release-race",
+      "status": "PASS",
+      "expected": "Existing command applies",
+      "actual": {
+        "result": {
+          "doctype": "SHD Reservation",
+          "name": "o62vog18lc",
+          "status": "Released",
+          "revision": 2
+        },
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "alpha-race-ledger-unchanged",
+      "status": "PASS",
+      "expected": "Hold/release did not post stock ledger movement",
+      "actual": [
+        {
+          "item_code": "P4-RACE",
+          "warehouse": "P4 A race - T6C5E905",
+          "actual_qty": 1.0
+        }
+      ]
+    },
+    {
+      "test_id": "beta-triage-0",
+      "status": "PASS",
+      "expected": "Existing command applies",
+      "actual": {
+        "result": {
+          "doctype": "SHD Request",
+          "name": "85r1r73oe6",
+          "status": "Ready",
+          "revision": 2
+        },
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "beta-ack-0",
+      "status": "PASS",
+      "expected": "Existing command applies",
+      "actual": {
+        "result": {
+          "doctype": "SHD Request",
+          "name": "85r1r73oe6",
+          "status": "Ready",
+          "revision": 3
+        },
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "beta-work-0",
+      "status": "PASS",
+      "expected": "Existing command applies",
+      "actual": {
+        "result": {
+          "doctype": "SHD Work Order",
+          "name": "o772ptosqt",
+          "status": "Planned",
+          "revision": 1
+        },
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "beta-triage-1",
+      "status": "PASS",
+      "expected": "Existing command applies",
+      "actual": {
+        "result": {
+          "doctype": "SHD Request",
+          "name": "85rte7qlqt",
+          "status": "Ready",
+          "revision": 2
+        },
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "beta-ack-1",
+      "status": "PASS",
+      "expected": "Existing command applies",
+      "actual": {
+        "result": {
+          "doctype": "SHD Request",
+          "name": "85rte7qlqt",
+          "status": "Ready",
+          "revision": 3
+        },
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "beta-work-1",
+      "status": "PASS",
+      "expected": "Existing command applies",
+      "actual": {
+        "result": {
+          "doctype": "SHD Work Order",
+          "name": "o788pg6aj4",
+          "status": "Planned",
+          "revision": 1
+        },
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "beta-record-ref-0",
+      "status": "PASS",
+      "expected": "Actual source revision and modified timestamp",
+      "actual": {
+        "doctype": "SHD Work Order",
+        "name": "o772ptosqt",
+        "revision": 1,
+        "modified": "2026-12-10T11:52:39.105809+07:00"
+      }
+    },
+    {
+      "test_id": "beta-record-ref-1",
+      "status": "PASS",
+      "expected": "Actual source revision and modified timestamp",
+      "actual": {
+        "doctype": "SHD Work Order",
+        "name": "o788pg6aj4",
+        "revision": 1,
+        "modified": "2026-12-10T11:52:39.255894+07:00"
+      }
+    },
+    {
+      "test_id": "beta-technician-ops-denied",
+      "status": "PASS",
+      "expected": "Direct ops adapter denied",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-othertech-ops-denied",
+      "status": "PASS",
+      "expected": "Direct ops adapter denied",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-approver-ops-denied",
+      "status": "PASS",
+      "expected": "Direct ops adapter denied",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-dispatcher-outside-SHD Request",
+      "status": "PASS",
+      "expected": "No foreign customer/unassigned work detail",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-technician-outside-SHD Work Order",
+      "status": "PASS",
+      "expected": "No foreign customer/unassigned work detail",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-othertech-outside-SHD Work Order",
+      "status": "PASS",
+      "expected": "No foreign customer/unassigned work detail",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-type-denied-SHD Event",
+      "status": "PASS",
+      "expected": "No generic internal data projection",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-type-denied-SHD Command",
+      "status": "PASS",
+      "expected": "No generic internal data projection",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-type-denied-SHD Agent Run",
+      "status": "PASS",
+      "expected": "No generic internal data projection",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-type-denied-User",
+      "status": "PASS",
+      "expected": "No generic internal data projection",
+      "actual": {
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-strict-50",
+      "status": "PASS",
+      "expected": "Reject uncompiled scope/pagination/operator arguments",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "beta-strict-51",
+      "status": "PASS",
+      "expected": "Reject uncompiled scope/pagination/operator arguments",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "beta-strict-52",
+      "status": "PASS",
+      "expected": "Reject uncompiled scope/pagination/operator arguments",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "beta-strict-53",
+      "status": "PASS",
+      "expected": "Reject uncompiled scope/pagination/operator arguments",
+      "actual": {
+        "http": 417,
+        "category": "ValidationError"
+      }
+    },
+    {
+      "test_id": "beta-dispatcher-customer-lookup",
+      "status": "PASS",
+      "expected": "Native Customer permission remains required; scoped Site is dispatcher surface",
+      "actual": {
+        "result": null,
+        "http": 403,
+        "category": "PermissionError"
+      }
+    },
+    {
+      "test_id": "beta-manager-customer-lookup",
+      "status": "PASS",
+      "expected": "Native Customer permission remains required; scoped Site is dispatcher surface",
+      "actual": {
+        "result": {
+          "contract_version": "1.0",
+          "observed_at": "2026-12-10T04:52:39.668256+00:00",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "data": {
+            "items": [
+              {
+                "name": "P4 Customer A",
+                "label": "P4 Customer A"
+              },
+              {
+                "name": "P4 Customer B",
+                "label": "P4 Customer B"
+              }
+            ]
+          },
+          "page": {
+            "offset": 0,
+            "limit": 20,
+            "has_more": false
+          }
+        },
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "beta-warehouse-lookup",
+      "status": "PASS",
+      "expected": "Only granted warehouses in parent customer/site",
+      "actual": {
+        "contract_version": "1.0",
+        "observed_at": "2026-12-10T04:52:39.686680+00:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "data": {
+          "items": [
+            {
+              "name": "P4 A main - T9245190",
+              "label": "P4 A main"
+            },
+            {
+              "name": "P4 A race - T9245190",
+              "label": "P4 A race"
+            },
+            {
+              "name": "P4 A rejected - T9245190",
+              "label": "P4 A rejected"
+            },
+            {
+              "name": "P4 A van - T9245190",
+              "label": "P4 A van"
+            }
+          ]
+        },
+        "page": {
+          "offset": 0,
+          "limit": 20,
+          "has_more": false
+        }
+      }
+    },
+    {
+      "test_id": "beta-read-only-grant-write",
+      "status": "PASS",
+      "expected": "Read-only grant cannot operate",
+      "actual": {
+        "http": 403,
+        "category": "outside your operational scope"
+      }
+    },
+    {
+      "test_id": "beta-warehouse-cross-scope-write",
+      "status": "PASS",
+      "expected": "Foreign customer warehouse denied",
+      "actual": {
+        "http": 403,
+        "category": "outside your operational scope"
+      }
+    },
+    {
+      "test_id": "beta-same-key-replay",
+      "status": "PASS",
+      "expected": "Same receipt, no second triage",
+      "actual": {
+        "result": {
+          "doctype": "SHD Request",
+          "name": "85r1r73oe6",
+          "revision": 2,
+          "status": "Ready"
+        },
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "beta-lost-reply-receipt",
+      "status": "PASS",
+      "expected": "Actor-bound receipt recovers actual committed result",
+      "actual": {
+        "contract_version": "1.0",
+        "observed_at": "2026-12-10T04:52:39.767687+00:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "data": {
+          "status": "Applied",
+          "result": {
+            "doctype": "SHD Request",
+            "name": "85r1r73oe6",
+            "revision": 2,
+            "status": "Ready"
+          }
+        }
+      }
+    },
+    {
+      "test_id": "beta-receipt-other-actor",
+      "status": "PASS",
+      "expected": "Same key under other actor reveals no result",
+      "actual": {
+        "contract_version": "1.0",
+        "observed_at": "2026-12-10T04:52:39.777302+00:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "data": {
+          "status": "Unknown",
+          "result": null
+        }
+      }
+    },
+    {
+      "test_id": "beta-key-payload-conflict",
+      "status": "PASS",
+      "expected": "Reusing key with other contents fails",
+      "actual": {
+        "http": 417,
+        "category": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "test_id": "beta-dispatch-concurrency",
+      "status": "PASS",
+      "expected": "Exactly one committed winner; other conflicts/rolls back",
+      "actual": [
+        {
+          "index": 0,
+          "result": {
+            "doctype": "SHD Work Order",
+            "name": "o772ptosqt",
+            "status": "Assigned",
+            "revision": 2
+          },
+          "http": 200,
+          "category": null
+        },
+        {
+          "index": 1,
+          "result": null,
+          "http": 417,
+          "category": "already booked"
+        }
+      ]
+    },
+    {
+      "test_id": "beta-reservation-concurrency",
+      "status": "PASS",
+      "expected": "Exactly one committed winner; other conflicts/rolls back",
+      "actual": [
+        {
+          "index": 0,
+          "result": {
+            "doctype": "SHD Reservation",
+            "name": "o7kn9qp716",
+            "status": "Held",
+            "revision": 1
+          },
+          "http": 200,
+          "category": null
+        },
+        {
+          "index": 1,
+          "result": null,
+          "http": 417,
+          "category": "INSUFFICIENT_STOCK"
+        }
+      ]
+    },
+    {
+      "test_id": "beta-technician-cost-link-mask",
+      "status": "PASS",
+      "expected": "Assigned technician sees execution context without finance links",
+      "actual": {
+        "fields": [
+          "company",
+          "status",
+          "package_key",
+          "generation_version",
+          "scope",
+          "required_for_restoration",
+          "technician",
+          "required_skill",
+          "scheduled_start",
+          "scheduled_end"
+        ],
+        "related": [
+          {
+            "doctype": "SHD Reservation",
+            "name": "o7kn9qp716",
+            "label": "Reservation"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "beta-assigned-execution",
+      "status": "PASS",
+      "expected": "Actual bounded native B04 execution projection",
+      "actual": {
+        "http": 200,
+        "keys": [
+          "work_order",
+          "estimate_gate",
+          "visits",
+          "reservations",
+          "inventory_scope_restricted",
+          "wo_attachments",
+          "workflow_state"
+        ]
+      }
+    },
+    {
+      "test_id": "beta-stale-booking",
+      "status": "PASS",
+      "expected": "Stale revision cannot change booking",
+      "actual": {
+        "http": 417,
+        "category": "STALE_VERSION"
+      }
+    },
+    {
+      "test_id": "beta-release-race",
+      "status": "PASS",
+      "expected": "Existing command applies",
+      "actual": {
+        "result": {
+          "doctype": "SHD Reservation",
+          "name": "o7kn9qp716",
+          "status": "Released",
+          "revision": 2
+        },
+        "http": 200,
+        "category": null
+      }
+    },
+    {
+      "test_id": "beta-race-ledger-unchanged",
+      "status": "PASS",
+      "expected": "Hold/release did not post stock ledger movement",
+      "actual": [
+        {
+          "item_code": "P4-RACE",
+          "warehouse": "P4 A race - T9245190",
+          "actual_qty": 1.0
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Real HTTPS/native MariaDB. Completed durable races are not re-executed on resume. Discarded reply recovery is separate from browser/TLS fault injection. P4-PART stock preserved for browser journey."
+  ],
+  "finished_at": "2026-12-10T04:52:46.386243+00:00",
+  "overall_status": "PASS"
+}

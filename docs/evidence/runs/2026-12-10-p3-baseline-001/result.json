@@ -1,0 +1,39 @@
+{
+  "run_id": "2026-12-10-p3-baseline-001",
+  "started_at": "2026-12-09T17:41:05.191388+00:00",
+  "finished_at": "2026-12-09T17:41:05.191411+00:00",
+  "task_ids": [
+    "P3-baseline"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": false
+  },
+  "layer": "offline",
+  "environment": {
+    "kind": "Windows workspace"
+  },
+  "commands": [
+    {
+      "command": "Compare P2 final SHA256 manifests against current source and bundle",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P3-BASELINE",
+      "status": "PASS",
+      "expected": "P2 source and built Console unchanged",
+      "actual": {
+        "source_count": 387,
+        "changed": [],
+        "bundle_changed": []
+      }
+    }
+  ],
+  "limitations": [
+    "Runtime health verified separately"
+  ],
+  "overall_status": "PASS"
+}

@@ -1,0 +1,301 @@
+{
+  "run_id": "2026-12-10-p5-p4-continuity-002",
+  "started_at": "2026-12-10T09:32:36.152789+00:00",
+  "task_ids": [
+    "P4-assets",
+    "P2-continuity",
+    "P3-continuity",
+    "P4-role-matrix"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "native-http",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "workspace_surface_checks.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "alpha-catalogs",
+      "status": "PASS",
+      "expected": "Live native role catalog; actual grant/assignment/native permissions still checked on use",
+      "actual": {
+        "personas": [
+          "manager",
+          "dispatcher",
+          "warehouse",
+          "purchasing",
+          "accountant",
+          "reviewer",
+          "fieldtech",
+          "readonly",
+          "approver"
+        ]
+      }
+    },
+    {
+      "test_id": "alpha-shell-/ops/",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-shell-/ops/service",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-shell-/ops/dispatch",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-shell-/ops/records/SHD%20Work%20Order",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-shell-/tech/",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-shell-/tech/schedule",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-shell-/tech/work/t4nbbsj8oa",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-shell-/portal/",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-shell-/desk/",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-shell-/shd_work",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-shell-/desk/smart-helpdesk",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-retained-assets",
+      "status": "PASS",
+      "expected": "Old hashed lazy chunks remain byte-identical after newer build",
+      "actual": {
+        "verified_files": 46
+      }
+    },
+    {
+      "test_id": "beta-catalogs",
+      "status": "PASS",
+      "expected": "Live native role catalog; actual grant/assignment/native permissions still checked on use",
+      "actual": {
+        "personas": [
+          "manager",
+          "dispatcher",
+          "warehouse",
+          "purchasing",
+          "accountant",
+          "reviewer",
+          "fieldtech",
+          "readonly",
+          "approver"
+        ]
+      }
+    },
+    {
+      "test_id": "beta-shell-/ops/",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-shell-/ops/service",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-shell-/ops/dispatch",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-shell-/ops/records/SHD%20Work%20Order",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-shell-/tech/",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-shell-/tech/schedule",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-shell-/tech/knowledge",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-shell-/portal/",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-shell-/desk/",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-shell-/shd_work",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-shell-/desk/smart-helpdesk",
+      "status": "PASS",
+      "expected": "Enabled same-origin deep shell / preserved native fallback",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-retained-assets",
+      "status": "PASS",
+      "expected": "Old hashed lazy chunks remain byte-identical after newer build",
+      "actual": {
+        "verified_files": 46
+      }
+    },
+    {
+      "test_id": "p3-alpha-requests",
+      "status": "PASS",
+      "expected": "Existing P3 account/site still reads current scoped projection without reset",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "p3-alpha-shell",
+      "status": "PASS",
+      "expected": "Existing P3 shell still serves current bundle",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "p3-beta-requests",
+      "status": "PASS",
+      "expected": "Existing P3 account/site still reads current scoped projection without reset",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "p3-beta-shell",
+      "status": "PASS",
+      "expected": "Existing P3 shell still serves current bundle",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "p2-console",
+      "status": "PASS",
+      "expected": "Control Plane Console retained independently",
+      "actual": {
+        "http": 200
+      }
+    }
+  ],
+  "limitations": [
+    "Read-only P3 continuity; does not undo prior revoked grants or rerun P3 destructive fixtures. Old P4 hashed assets retained, no cleanup performed."
+  ],
+  "finished_at": "2026-12-10T09:32:58.560158+00:00",
+  "overall_status": "PASS"
+}

@@ -1,0 +1,255 @@
+{
+  "run_id": "2026-12-10-p3-browser-005",
+  "started_at": "2026-12-09T19:04:35.699727+00:00",
+  "task_ids": [
+    "P3-T1",
+    "P3-T2",
+    "P3-T3",
+    "P3-T4"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "browser",
+  "environment": {
+    "browser": "Existing visible Microsoft Edge via task-scoped chrome-devtools MCP copy",
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "PortalBrowser native MCP actions, no API/DOM mocks",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "ux-12-private-file",
+      "status": "PASS",
+      "expected": [
+        "p3-report-A.txt"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-12-private-file.txt",
+        "screenshot": "screenshots/ux-12-private-file.png",
+        "checks": {
+          "native_private_link": true
+        }
+      },
+      "explanation": "Khách xem tệp private thuộc yêu cầu A; link tải giữ nguyên quyền native.",
+      "document_ids": [
+        "n38gnf90vo",
+        "c7e2807bb4"
+      ]
+    },
+    {
+      "test_id": "ux-13-download-action",
+      "status": "PASS",
+      "expected": [
+        "p3-report-A.txt"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-13-download-action.txt",
+        "screenshot": "screenshots/ux-13-download-action.png",
+        "checks": {
+          "portal_preserved": true
+        }
+      },
+      "explanation": "Khách bấm tải tệp bằng native URL, Portal vẫn giữ hồ sơ. Nội dung/hash được kiểm độc lập qua HTTPS.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-14-page-one",
+      "status": "PASS",
+      "expected": [
+        "Trang tiếp"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-14-page-one.txt",
+        "screenshot": "screenshots/ux-14-page-one.png",
+        "checks": {
+          "twenty": true
+        }
+      },
+      "explanation": "Trang đầu có tối đa20 hồ sơ thuộc đúng phạm vi.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-15-page-two",
+      "status": "PASS",
+      "expected": [
+        "Trang trước"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-15-page-two.txt",
+        "screenshot": "screenshots/ux-15-page-two.png",
+        "checks": {
+          "nonempty": true,
+          "no_duplicates": true,
+          "query_page2": true
+        }
+      },
+      "explanation": "Trang sau không lặp mã và URL giữ số trang.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-16-page-two-detail",
+      "status": "PASS",
+      "expected": [
+        "Tiến độ hiện tại",
+        "n38t48r17o"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-16-page-two-detail.txt",
+        "screenshot": "screenshots/ux-16-page-two-detail.png",
+        "checks": {}
+      },
+      "explanation": "Mở hồ sơ từ trang hai qua API có scope.",
+      "document_ids": [
+        "n38t48r17o"
+      ]
+    },
+    {
+      "test_id": "ux-17-back-keeps-page",
+      "status": "PASS",
+      "expected": [
+        "Trang trước"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-17-back-keeps-page.txt",
+        "screenshot": "screenshots/ux-17-back-keeps-page.png",
+        "checks": {
+          "same_page": true,
+          "query": true
+        }
+      },
+      "explanation": "Back giữ đúng trang hai và tập mã.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-18-refresh-keeps-page",
+      "status": "PASS",
+      "expected": [
+        "Trang trước"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-18-refresh-keeps-page.txt",
+        "screenshot": "screenshots/ux-18-refresh-keeps-page.png",
+        "checks": {
+          "same_page": true
+        }
+      },
+      "explanation": "Refresh route sâu giữ số trang và dữ liệu scoped.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-19-forward-detail",
+      "status": "PASS",
+      "expected": [
+        "Tiến độ hiện tại",
+        "n38t48r17o"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-19-forward-detail.txt",
+        "screenshot": "screenshots/ux-19-forward-detail.png",
+        "checks": {}
+      },
+      "explanation": "Forward mở lại đúng hồ sơ đã chọn, dữ liệu vẫn phải qua API scoped.",
+      "document_ids": [
+        "n38t48r17o"
+      ]
+    },
+    {
+      "test_id": "ux-20-forbidden-detail",
+      "status": "PASS",
+      "expected": [
+        "Bạn không có quyền"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-20-forbidden-detail.txt",
+        "screenshot": "screenshots/ux-20-forbidden-detail.png",
+        "checks": {}
+      },
+      "explanation": "Đường dẫn biết trước của customer B bị backend chặn, không hiển thị dữ liệu cũ.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-21-slow-network-loading",
+      "status": "PASS",
+      "expected": [
+        "Đang tải dữ liệu"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-21-slow-network-loading.txt",
+        "screenshot": "screenshots/ux-21-slow-network-loading.png",
+        "checks": {}
+      },
+      "explanation": "Mạng Slow3G thật làm query chậm; danh sách chuyển sang skeleton thay vì giữ dữ liệu như thể đã tải xong.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-22-slow-network-ready",
+      "status": "PASS",
+      "expected": [
+        "Bơm A rung bất thường"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-22-slow-network-ready.txt",
+        "screenshot": "screenshots/ux-22-slow-network-ready.png",
+        "checks": {}
+      },
+      "explanation": "Khi phản hồi thật tới, danh sách hiển thị lại các hồ sơ scoped.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-23-offline-error",
+      "status": "PASS",
+      "expected": [
+        "Chưa xác nhận được kết quả",
+        "Thử lại"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-23-offline-error.txt",
+        "screenshot": "screenshots/ux-23-offline-error.png",
+        "checks": {}
+      },
+      "explanation": "Mất mạng thật: UI báo chưa xác nhận kết quả và có nút thử lại, không giả thành công.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-24-online-retry",
+      "status": "PASS",
+      "expected": [
+        "Bơm A rung bất thường"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-24-online-retry.txt",
+        "screenshot": "screenshots/ux-24-online-retry.png",
+        "checks": {}
+      },
+      "explanation": "Mạng khôi phục; retry đọc lại dữ liệu thật thành công.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-25-query-cannot-select-tenant",
+      "status": "PASS",
+      "expected": [
+        "P3 alpha Pump A"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-25-query-cannot-select-tenant.txt",
+        "screenshot": "screenshots/ux-25-query-cannot-select-tenant.png",
+        "checks": {}
+      },
+      "explanation": "Query tenant do người dùng nhập không thay tenant lấy từ canonical hostname.",
+      "document_ids": []
+    }
+  ],
+  "limitations": [
+    "Synthetic owned P3 sites; UI evidence does not replace native DB/concurrency tests"
+  ],
+  "finished_at": "2026-12-09T19:06:38.310136+00:00",
+  "overall_status": "PASS"
+}

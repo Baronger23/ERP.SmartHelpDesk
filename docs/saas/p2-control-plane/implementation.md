@@ -1,6 +1,8 @@
 # P2 implementation và compatibility
 
-Status: Active | Scope: local synthetic Control Plane | Updated: 2026-12-09
+Status: Reference | Scope: local synthetic Control Plane | Updated: 2026-12-09
+
+Historical phase handover: giữ nguyên outcome/evidence tại mốc phase. Các kế hoạch/dependency tương lai trong snapshot đã superseded bởi [D20](../decisions.md) và [roadmap P0–P7 hiện hành](../implementation-roadmap.md); không là production prerequisite.
 
 P2 được triển khai trên nhánh `saas`, baseline P1 `e2379c1`. Chưa push/merge. Mọi test dùng pool owned riêng, giữ site demo P1 và Bench gốc. Đây là source/runtime local, chưa production deployment.
 

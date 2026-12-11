@@ -1,6 +1,8 @@
 # Chạy, kiểm lại và rollback P1
 
-Status: Active | Scope: owned local synthetic pool | Updated: 2026-12-09
+Status: Reference | Scope: owned local synthetic pool | Updated: 2026-12-09
+
+Historical phase handover: giữ nguyên outcome/evidence tại mốc phase. Các kế hoạch/dependency tương lai trong snapshot đã superseded bởi [D20](../decisions.md) và [roadmap P0–P7 hiện hành](../implementation-roadmap.md); không là production prerequisite.
 
 ## Khởi động và tài khoản demo
 

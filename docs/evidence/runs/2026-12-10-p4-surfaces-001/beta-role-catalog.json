@@ -1,0 +1,3532 @@
+{
+  "manager": {
+    "roles": [
+      "AIS Service Manager",
+      "Accounts Manager",
+      "All",
+      "Desk User",
+      "Guest",
+      "Purchase Manager",
+      "Stock Manager"
+    ],
+    "can_ops": true,
+    "can_tech": true,
+    "capabilities": [
+      "service",
+      "dispatch",
+      "inventory",
+      "procurement",
+      "finance",
+      "kpi",
+      "knowledge",
+      "masters",
+      "administration"
+    ],
+    "native_read_types": [
+      "Customer"
+    ],
+    "commands": [
+      {
+        "command": "abandon_draft_invoice",
+        "arguments": [
+          {
+            "name": "invoice",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_modified",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "accept_work",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "evidence",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "acknowledge",
+        "arguments": [
+          {
+            "name": "request",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "response",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "activate",
+        "arguments": [
+          {
+            "name": "record_type",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "name",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "allocate_demand_supply",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reservation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "approve_purchase_order",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "binding_hash",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "approve_supplementary_purchase",
+        "arguments": [
+          {
+            "name": "supply",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "binding_hash",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "assign",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "technician",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "starts_at",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "ends_at",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "required_skill",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "available_stock",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "item",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "warehouse",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "cancel_service_invoice",
+        "arguments": [
+          {
+            "name": "invoice",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "classify_callback",
+        "arguments": [
+          {
+            "name": "incident",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "original_incident",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "classification",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "classify_finding",
+        "arguments": [
+          {
+            "name": "finding",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "disposition",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "close_purchase_supply",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "purchase_order",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "close_remaining_demand",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "close_request",
+        "arguments": [
+          {
+            "name": "request",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "complete_pm",
+        "arguments": [
+          {
+            "name": "occurrence",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "observations",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "findings",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "consume",
+        "arguments": [
+          {
+            "name": "reservation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "visit",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "correct_restoration",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "source_event",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "create_demand",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "item",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "warehouse",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "needed_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "create_stock_count",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "counts",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "create_work_order",
+        "arguments": [
+          {
+            "name": "origin_kind",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "origin",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "scope_text",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "package_key",
+            "required": false,
+            "default": "MAIN"
+          },
+          {
+            "name": "required_for_restoration",
+            "required": false,
+            "default": true
+          }
+        ]
+      },
+      {
+        "command": "decide_estimate",
+        "arguments": [
+          {
+            "name": "estimate",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "binding_hash",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "approve",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "declare_materials",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "requirements",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "end_wait",
+        "arguments": [
+          {
+            "name": "interval",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "finish_visit",
+        "arguments": [
+          {
+            "name": "visit",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "outcome",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "evidence",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "completed",
+            "required": false,
+            "default": true
+          }
+        ]
+      },
+      {
+        "command": "generate_pm",
+        "arguments": [
+          {
+            "name": "plan",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "period_key",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "log_time",
+        "arguments": [
+          {
+            "name": "visit",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "hours",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "billable_hours",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "work_kind",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "postpone_pm",
+        "arguments": [
+          {
+            "name": "occurrence",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "new_due",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "prepare_invoice",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "selling_price_list",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "prepare_purchase_order",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "supplier",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "rate",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "delivery_date",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "prepare_stock_review",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reconciliation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "evidence_refs",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "prepare_supplementary_purchase",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "supplier",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "rate",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "delivery_date",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "propose_estimate",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "lines",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "currency",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expires_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "receive_purchase",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "accepted_quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "rejected_quantity",
+            "required": false,
+            "default": "0"
+          },
+          {
+            "name": "rejected_warehouse",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "purchase_order",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "receive_request",
+        "arguments": [
+          {
+            "name": "company",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "customer",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "site",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "subject",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reported_at",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "received_at",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "service_type",
+            "required": false,
+            "default": "Repair"
+          },
+          {
+            "name": "equipment",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "reconcile_charge",
+        "arguments": [
+          {
+            "name": "source_type",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "source_name",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "item",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "rate",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "billing_policy",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "labor_cost_rate",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "refresh_purchase_decision",
+        "arguments": [
+          {
+            "name": "supply",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_modified",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "register",
+        "arguments": [
+          {
+            "name": "record_type",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "values",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "release_reservation",
+        "arguments": [
+          {
+            "name": "reservation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "requisition",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "reserve",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "item",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "warehouse",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expires_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "restore",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "criteria",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "measurements",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "return_rejected_purchase",
+        "arguments": [
+          {
+            "name": "purchase_receipt",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "return_unused_material",
+        "arguments": [
+          {
+            "name": "reservation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "target_warehouse",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "review_stock_reconciliation",
+        "arguments": [
+          {
+            "name": "reconciliation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_modified",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "binding_hash",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "evidence_refs",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "revise_stock_review",
+        "arguments": [
+          {
+            "name": "review",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_modified",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantities",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "evidence_refs",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "revoke",
+        "arguments": [
+          {
+            "name": "record_type",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "name",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "search_knowledge",
+        "arguments": [
+          {
+            "name": "company",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "model",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "query",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "customer",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "site",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "snapshot_kpis",
+        "arguments": [
+          {
+            "name": "company",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "period_start",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "period_end",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "customer",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "site",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "as_of",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "supersedes",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "auto_revision",
+            "required": false,
+            "default": false
+          }
+        ]
+      },
+      {
+        "command": "start_visit",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "transfer_reserved",
+        "arguments": [
+          {
+            "name": "reservation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "target_warehouse",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "triage",
+        "arguments": [
+          {
+            "name": "request",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "priority",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "owner",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "agreement",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "incident",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "update_demand_eta",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "eta",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "wait",
+        "arguments": [
+          {
+            "name": "request",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "owner",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "eta",
+            "required": true,
+            "default": null
+          }
+        ]
+      }
+    ]
+  },
+  "dispatcher": {
+    "roles": [
+      "AIS Dispatcher",
+      "All",
+      "Desk User",
+      "Guest"
+    ],
+    "can_ops": true,
+    "can_tech": false,
+    "capabilities": [
+      "service",
+      "dispatch",
+      "inventory",
+      "kpi",
+      "knowledge",
+      "masters"
+    ],
+    "native_read_types": [],
+    "commands": [
+      {
+        "command": "accept_work",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "evidence",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "acknowledge",
+        "arguments": [
+          {
+            "name": "request",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "response",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "allocate_demand_supply",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reservation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "assign",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "technician",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "starts_at",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "ends_at",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "required_skill",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "available_stock",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "item",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "warehouse",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "classify_callback",
+        "arguments": [
+          {
+            "name": "incident",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "original_incident",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "classification",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "classify_finding",
+        "arguments": [
+          {
+            "name": "finding",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "disposition",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "close_request",
+        "arguments": [
+          {
+            "name": "request",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "complete_pm",
+        "arguments": [
+          {
+            "name": "occurrence",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "observations",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "findings",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "correct_restoration",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "source_event",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "create_demand",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "item",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "warehouse",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "needed_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "create_work_order",
+        "arguments": [
+          {
+            "name": "origin_kind",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "origin",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "scope_text",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "package_key",
+            "required": false,
+            "default": "MAIN"
+          },
+          {
+            "name": "required_for_restoration",
+            "required": false,
+            "default": true
+          }
+        ]
+      },
+      {
+        "command": "declare_materials",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "requirements",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "end_wait",
+        "arguments": [
+          {
+            "name": "interval",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "generate_pm",
+        "arguments": [
+          {
+            "name": "plan",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "period_key",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "postpone_pm",
+        "arguments": [
+          {
+            "name": "occurrence",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "new_due",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "propose_estimate",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "lines",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "currency",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expires_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "receive_request",
+        "arguments": [
+          {
+            "name": "company",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "customer",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "site",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "subject",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reported_at",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "received_at",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "service_type",
+            "required": false,
+            "default": "Repair"
+          },
+          {
+            "name": "equipment",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "register",
+        "arguments": [
+          {
+            "name": "record_type",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "values",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "release_reservation",
+        "arguments": [
+          {
+            "name": "reservation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "reserve",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "item",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "warehouse",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expires_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "search_knowledge",
+        "arguments": [
+          {
+            "name": "company",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "model",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "query",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "customer",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "site",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "start_visit",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "triage",
+        "arguments": [
+          {
+            "name": "request",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "priority",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "owner",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "agreement",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "incident",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "wait",
+        "arguments": [
+          {
+            "name": "request",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "owner",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "eta",
+            "required": true,
+            "default": null
+          }
+        ]
+      }
+    ]
+  },
+  "warehouse": {
+    "roles": [
+      "AIS Warehouse Keeper",
+      "All",
+      "Desk User",
+      "Guest",
+      "Stock User"
+    ],
+    "can_ops": true,
+    "can_tech": false,
+    "capabilities": [
+      "inventory",
+      "procurement"
+    ],
+    "native_read_types": [
+      "Customer"
+    ],
+    "commands": [
+      {
+        "command": "allocate_demand_supply",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reservation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "available_stock",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "item",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "warehouse",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "consume",
+        "arguments": [
+          {
+            "name": "reservation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "visit",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "create_stock_count",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "counts",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "prepare_stock_review",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reconciliation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "evidence_refs",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "receive_purchase",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "accepted_quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "rejected_quantity",
+            "required": false,
+            "default": "0"
+          },
+          {
+            "name": "rejected_warehouse",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "purchase_order",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "release_reservation",
+        "arguments": [
+          {
+            "name": "reservation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "reserve",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "item",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "warehouse",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expires_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "return_rejected_purchase",
+        "arguments": [
+          {
+            "name": "purchase_receipt",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "return_unused_material",
+        "arguments": [
+          {
+            "name": "reservation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "target_warehouse",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "transfer_reserved",
+        "arguments": [
+          {
+            "name": "reservation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "target_warehouse",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          }
+        ]
+      }
+    ]
+  },
+  "purchasing": {
+    "roles": [
+      "AIS Purchasing",
+      "All",
+      "Desk User",
+      "Guest",
+      "Purchase User"
+    ],
+    "can_ops": true,
+    "can_tech": false,
+    "capabilities": [
+      "inventory",
+      "procurement"
+    ],
+    "native_read_types": [],
+    "commands": [
+      {
+        "command": "allocate_demand_supply",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reservation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "create_demand",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "item",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "warehouse",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "needed_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "prepare_purchase_order",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "supplier",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "rate",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "delivery_date",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "prepare_supplementary_purchase",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "supplier",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "rate",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "delivery_date",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "refresh_purchase_decision",
+        "arguments": [
+          {
+            "name": "supply",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_modified",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "requisition",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "update_demand_eta",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "eta",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      }
+    ]
+  },
+  "accountant": {
+    "roles": [
+      "AIS Billing Accountant",
+      "Accounts User",
+      "All",
+      "Desk User",
+      "Guest"
+    ],
+    "can_ops": true,
+    "can_tech": false,
+    "capabilities": [
+      "finance",
+      "kpi"
+    ],
+    "native_read_types": [
+      "Customer"
+    ],
+    "commands": [
+      {
+        "command": "abandon_draft_invoice",
+        "arguments": [
+          {
+            "name": "invoice",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_modified",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "prepare_invoice",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "selling_price_list",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "propose_estimate",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "lines",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "currency",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expires_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "reconcile_charge",
+        "arguments": [
+          {
+            "name": "source_type",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "source_name",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "item",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "rate",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "billing_policy",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "labor_cost_rate",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "snapshot_kpis",
+        "arguments": [
+          {
+            "name": "company",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "period_start",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "period_end",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "customer",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "site",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "as_of",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "supersedes",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "auto_revision",
+            "required": false,
+            "default": false
+          }
+        ]
+      }
+    ]
+  },
+  "reviewer": {
+    "roles": [
+      "AIS Knowledge Reviewer",
+      "All",
+      "Desk User",
+      "Guest"
+    ],
+    "can_ops": true,
+    "can_tech": false,
+    "capabilities": [
+      "knowledge"
+    ],
+    "native_read_types": [],
+    "commands": [
+      {
+        "command": "activate",
+        "arguments": [
+          {
+            "name": "record_type",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "name",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "register",
+        "arguments": [
+          {
+            "name": "record_type",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "values",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "revoke",
+        "arguments": [
+          {
+            "name": "record_type",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "name",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "search_knowledge",
+        "arguments": [
+          {
+            "name": "company",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "model",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "query",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "customer",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "site",
+            "required": false,
+            "default": null
+          }
+        ]
+      }
+    ]
+  },
+  "fieldtech": {
+    "roles": [
+      "AIS Field Technician",
+      "All",
+      "Desk User",
+      "Guest"
+    ],
+    "can_ops": false,
+    "can_tech": true,
+    "capabilities": [
+      "inventory",
+      "knowledge"
+    ],
+    "native_read_types": [],
+    "commands": [
+      {
+        "command": "available_stock",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "item",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "warehouse",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "complete_pm",
+        "arguments": [
+          {
+            "name": "occurrence",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "observations",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "findings",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "consume",
+        "arguments": [
+          {
+            "name": "reservation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "visit",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "finish_visit",
+        "arguments": [
+          {
+            "name": "visit",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "outcome",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "evidence",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "completed",
+            "required": false,
+            "default": true
+          }
+        ]
+      },
+      {
+        "command": "log_time",
+        "arguments": [
+          {
+            "name": "visit",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "hours",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "billable_hours",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "work_kind",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "register",
+        "arguments": [
+          {
+            "name": "record_type",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "values",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "restore",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "criteria",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "measurements",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "search_knowledge",
+        "arguments": [
+          {
+            "name": "company",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "model",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "query",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "customer",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "site",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "start_visit",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      }
+    ]
+  },
+  "readonly": {
+    "roles": [
+      "AIS Dispatcher",
+      "All",
+      "Desk User",
+      "Guest"
+    ],
+    "can_ops": true,
+    "can_tech": false,
+    "capabilities": [
+      "service",
+      "dispatch",
+      "inventory",
+      "kpi",
+      "knowledge",
+      "masters"
+    ],
+    "native_read_types": [],
+    "commands": [
+      {
+        "command": "accept_work",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "evidence",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "acknowledge",
+        "arguments": [
+          {
+            "name": "request",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "response",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "allocate_demand_supply",
+        "arguments": [
+          {
+            "name": "demand",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reservation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "assign",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "technician",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "starts_at",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "ends_at",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "required_skill",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expected_revision",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "available_stock",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "item",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "warehouse",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "classify_callback",
+        "arguments": [
+          {
+            "name": "incident",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "original_incident",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "classification",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "classify_finding",
+        "arguments": [
+          {
+            "name": "finding",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "disposition",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "close_request",
+        "arguments": [
+          {
+            "name": "request",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "complete_pm",
+        "arguments": [
+          {
+            "name": "occurrence",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "observations",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "findings",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "correct_restoration",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "source_event",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "create_demand",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "item",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "warehouse",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "needed_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "create_work_order",
+        "arguments": [
+          {
+            "name": "origin_kind",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "origin",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "scope_text",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "package_key",
+            "required": false,
+            "default": "MAIN"
+          },
+          {
+            "name": "required_for_restoration",
+            "required": false,
+            "default": true
+          }
+        ]
+      },
+      {
+        "command": "declare_materials",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "requirements",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "end_wait",
+        "arguments": [
+          {
+            "name": "interval",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "generate_pm",
+        "arguments": [
+          {
+            "name": "plan",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "period_key",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "postpone_pm",
+        "arguments": [
+          {
+            "name": "occurrence",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "new_due",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "propose_estimate",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "lines",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "currency",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expires_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "receive_request",
+        "arguments": [
+          {
+            "name": "company",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "customer",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "site",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "subject",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reported_at",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "received_at",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "service_type",
+            "required": false,
+            "default": "Repair"
+          },
+          {
+            "name": "equipment",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "register",
+        "arguments": [
+          {
+            "name": "record_type",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "values",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "release_reservation",
+        "arguments": [
+          {
+            "name": "reservation",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "reserve",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "item",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "warehouse",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "quantity",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "expires_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "search_knowledge",
+        "arguments": [
+          {
+            "name": "company",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "model",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "query",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "customer",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "site",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "start_visit",
+        "arguments": [
+          {
+            "name": "work_order_id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "occurred_at",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "triage",
+        "arguments": [
+          {
+            "name": "request",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "priority",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "owner",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "agreement",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "incident",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "command": "wait",
+        "arguments": [
+          {
+            "name": "request",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "reason",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "owner",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "eta",
+            "required": true,
+            "default": null
+          }
+        ]
+      }
+    ]
+  },
+  "approver": {
+    "roles": [
+      "AIS Customer Portal",
+      "All",
+      "Desk User",
+      "Guest"
+    ],
+    "can_ops": false,
+    "can_tech": false,
+    "capabilities": [],
+    "native_read_types": [],
+    "commands": []
+  }
+}

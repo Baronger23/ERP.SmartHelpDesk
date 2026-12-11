@@ -1,0 +1,163 @@
+{
+  "run_id": "2026-12-10-p5-http-002",
+  "started_at": "2026-12-10T08:16:30.620980+00:00",
+  "task_ids": [
+    "P5-T1",
+    "P5-T2"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "http",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "onboarding_http.py",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "reserved",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_SLUG"
+      }
+    },
+    {
+      "test_id": "invalid-slug",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_SLUG"
+      }
+    },
+    {
+      "test_id": "invalid-company",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_COMPANY"
+      }
+    },
+    {
+      "test_id": "spoof-email",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_ADMIN_EMAIL"
+      }
+    },
+    {
+      "test_id": "missing-contact",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "CONTACT_NAME_REQUIRED"
+      }
+    },
+    {
+      "test_id": "long-phone",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_CONTACT"
+      }
+    },
+    {
+      "test_id": "long-needs",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_CONTACT"
+      }
+    },
+    {
+      "test_id": "invalid-policy",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_ACTIVATION_POLICY"
+      }
+    },
+    {
+      "test_id": "unknown-plan",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_SCHEMA"
+      }
+    },
+    {
+      "test_id": "unsupported-profile",
+      "status": "PASS",
+      "expected": "Backend rejects invalid application before creating tenant",
+      "actual": {
+        "http": 400,
+        "code": "UNSUPPORTED_PROFILE"
+      }
+    },
+    {
+      "test_id": "request",
+      "status": "PASS",
+      "expected": "Valid real request is pending review",
+      "actual": {
+        "http": 201,
+        "tenant_id": "97af5f84-5fbd-40b6-aa65-65077d4ea04b"
+      }
+    },
+    {
+      "test_id": "duplicate-request",
+      "status": "PASS",
+      "expected": "Identical key/payload replays one tenant",
+      "actual": {
+        "http": 201,
+        "tenant_id": "97af5f84-5fbd-40b6-aa65-65077d4ea04b"
+      }
+    },
+    {
+      "test_id": "request-hash-conflict",
+      "status": "PASS",
+      "expected": "Changed intent cannot reuse key",
+      "actual": {
+        "http": 409,
+        "code": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "test_id": "slug-collision",
+      "status": "FAIL",
+      "expected": "Same slug cannot create a second tenant",
+      "actual": {
+        "http": 400,
+        "code": "INVALID_ADMIN_EMAIL"
+      }
+    },
+    {
+      "test_id": "runner",
+      "status": "FAIL",
+      "expected": "Complete owned test",
+      "actual": "AssertionError:slug-collision"
+    }
+  ],
+  "limitations": [
+    "Real HTTP against P5-only applicant identities. Does not yet prove provisioning, native ERP or browser acceptance."
+  ],
+  "finished_at": "2026-12-10T08:16:37.812845+00:00",
+  "overall_status": "FAIL"
+}

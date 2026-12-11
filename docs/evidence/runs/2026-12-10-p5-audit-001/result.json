@@ -1,0 +1,157 @@
+{
+  "run_id": "2026-12-10-p5-audit-001",
+  "started_at": "2026-12-10T10:47:55.658543+00:00",
+  "task_ids": [
+    "P5-preservation",
+    "P5-secret-audit",
+    "P5-final-source"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "offline",
+  "environment": {
+    "workspace": "D:\\VS_Code\\problems.Python\\CSHTTT\\ERP.SmartHelpDesk"
+  },
+  "commands": [
+    {
+      "command": "python <private-temp>/p5-audit.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "protected-work",
+      "status": "PASS",
+      "expected": "P5 changes confined to declared platform/executor/Console/docs/background helper paths",
+      "actual": {
+        "protected_files": 4299,
+        "declared_deltas": 29,
+        "unexpected": []
+      }
+    },
+    {
+      "test_id": "historical-evidence",
+      "status": "PASS",
+      "expected": "Prior evidence immutable",
+      "actual": {
+        "files": 3380
+      }
+    },
+    {
+      "test_id": "historical-packs",
+      "status": "PASS",
+      "expected": "Historical P1-P4 handoff packs byte-identical",
+      "actual": {
+        "files": 33
+      }
+    },
+    {
+      "test_id": "orbit-reference",
+      "status": "PASS",
+      "expected": "48 original Orbit files immutable",
+      "actual": {
+        "files": 48
+      }
+    },
+    {
+      "test_id": "original-zip",
+      "status": "PASS",
+      "expected": "User ZIP byte-identical",
+      "actual": {
+        "sha256": "200477fd3c7f0b572c4078e90311bce32a48fa0b3a34704d819cfdcc2bdd7852"
+      }
+    },
+    {
+      "test_id": "erp-business-source",
+      "status": "PASS",
+      "expected": "All existing Smart HelpDesk files including hooks/security/AI/schema unchanged since P5 baseline",
+      "actual": {
+        "files": 273
+      }
+    },
+    {
+      "test_id": "p3-p4-source",
+      "status": "PASS",
+      "expected": "P3/P4 React clients/workflows unchanged",
+      "actual": {
+        "files": 61
+      }
+    },
+    {
+      "test_id": "2026-12-10-p5-final-001-frozen-source",
+      "status": "PASS",
+      "expected": "Fresh native journey source/tests unchanged and still current",
+      "actual": {
+        "files": 492
+      }
+    },
+    {
+      "test_id": "2026-12-10-p5-final-001-frozen-bundles",
+      "status": "PASS",
+      "expected": "Four surface bundles unchanged and current",
+      "actual": {
+        "files": 114
+      }
+    },
+    {
+      "test_id": "2026-12-10-p5-native-oracles-001-frozen-source",
+      "status": "PASS",
+      "expected": "Fresh native journey source/tests unchanged and still current",
+      "actual": {
+        "files": 492
+      }
+    },
+    {
+      "test_id": "2026-12-10-p5-native-oracles-001-frozen-bundles",
+      "status": "PASS",
+      "expected": "Four surface bundles unchanged and current",
+      "actual": {
+        "files": 114
+      }
+    },
+    {
+      "test_id": "validated-product-current",
+      "status": "PASS",
+      "expected": "Build004 product/bundles remain current; only test drivers added afterward",
+      "actual": {
+        "product_files": 426
+      }
+    },
+    {
+      "test_id": "known-secrets-including-setup-keys",
+      "status": "PASS",
+      "expected": "Known runtime passwords/secrets and native invitation keys absent from source/text/evidence/ignored JS bundles",
+      "actual": {
+        "secret_values_checked": 145,
+        "files_scanned": 3325,
+        "leak_paths": []
+      }
+    },
+    {
+      "test_id": "upstream-core",
+      "status": "PASS",
+      "expected": "Frappe/ERPNext core worktrees clean",
+      "actual": [
+        {
+          "app": "frappe",
+          "exit_code": 0,
+          "status": ""
+        },
+        {
+          "app": "erpnext",
+          "exit_code": 0,
+          "status": ""
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Known-value text scan does not establish absence of every unknown secret. No production restore, remote CI or independent human review."
+  ],
+  "finished_at": "2026-12-10T10:48:10.083080+00:00",
+  "overall_status": "PASS"
+}

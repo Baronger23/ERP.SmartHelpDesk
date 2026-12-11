@@ -1,6 +1,6 @@
 # Smart HelpDesk — documentation home
 
-Status: Active | Scope: whole product | Updated: 2026-11-30
+Status: Active | Scope: whole product | Updated: 2026-12-10
 
 Đây là điểm vào duy nhất để tìm tài liệu đang được duy trì. Bộ tài liệu là nền
 để agent hiểu sản phẩm, quyết định, triển khai, kiểm chứng và bàn giao qua nhiều
@@ -30,7 +30,7 @@ phiên làm việc. Không cần đọc mọi file hoặc lịch sử chat trư�
 | Kết quả đã kiểm chứng | [Evidence convention](evidence/README.md), report run có metadata | Giữ từng lần chạy và giới hạn, không ghi đè lịch sử. |
 | Chia kiểm thử browser cho Muse | [Testing rule](governance/testing.md), [phiếu C](delivery/c01-c06/muse.md) | Một gói theo batch, input thật và mẫu kết quả; không phải gửi DOM sau từng click. |
 | UI và design tokens | [DESIGN.md](../DESIGN.md) | Dùng trong Desk hiện có; không tạo một frontend riêng chỉ vì có bộ token. |
-| Chuyển đổi ERP SaaS theo mô hình site/database riêng | [SaaS architecture và delivery](saas/README.md) | Hiện trạng, Control/Data Plane, P0/P1 isolation và P2 Console/provisioning local; phân biệt production roadmap chưa chạy. |
+| Chuyển đổi ERP SaaS theo mô hình site/database riêng | [SaaS architecture và delivery](saas/README.md) | Hiện trạng, Control/Data Plane và P0–P5 verified local; P5 Enterprise Onboarding theo approval; P6 implementation/native verified với browser/live gates mở, P7 final evaluation planned. |
 
 Danh sách file được quản lý và vai trò nằm trong [manifest.json](manifest.json).
 `python scripts/docs/check_docs.py` kiểm manifest, liên kết, redirect và cấu trúc.
@@ -50,3 +50,9 @@ Danh sách file được quản lý và vai trò nằm trong [manifest.json](man
 Không di chuyển hàng loạt tài liệu thiết kế/sơ đồ đã được tham chiếu. Áp khung
 này lên chúng bằng bản đồ nguồn chuẩn và cập nhật có chủ đích, thay vì tạo lại
 toàn bộ một bộ thiết kế thứ hai.
+
+## Final local SaaS MVP scope — D20
+
+[D20](saas/decisions.md) quy định tám phase P0–P7; P7 là [Experimental Evaluation & Final Acceptance](saas/p7-experimental-evaluation/README.md), phase cuối. Production deployment/cloud/production CI-CD/HA/advanced monitoring/DR là Future Work, không prerequisite local MVP. Hạ tầng/backup/Docker hiện có được giữ. Model thật thiếu credential giữ NOT RUN theo người dùng, không blocker cho các mục tiêu local đã đạt. [Final delivery](saas/final-delivery/README.md) ghi current acceptance riêng từng lớp; chưa có fresh gate thì không nhận PASS.
+
+P7 final local verification: [consolidated acceptance](saas/p7-experimental-evaluation/acceptance.md) giữ23/23native groups, actual browser/native ledger, bounded experiments và raw failures; model thật NOT RUN. Production cloud/HA/advanced DR là Future Work, không prerequisite.

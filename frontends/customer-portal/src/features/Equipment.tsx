@@ -1,0 +1,10 @@
+import { Link, useParams } from 'react-router-dom'
+import { Card, CardBody } from '@shd/ui'
+import { equipment, equipmentDetail } from '@shd/contracts'
+import { useQuery } from '../lib/query'
+import { usePage } from '../lib/pagination'
+import { Empty, ErrorBox, Heading, Loading, Pagination, Panel, Status } from '../components/common'
+import Requests from './Requests'
+export default function Equipment(){const {equipmentId}=useParams();return equipmentId?<Detail id={equipmentId}/>:<Directory/>}
+function Directory(){const [offset,setOffset]=usePage(),{data,error,reload}=useQuery('equipment_list',equipment,{offset,limit:20},true);return <><Heading title="Thiết bị" description="Thiết bị thuộc những địa điểm bạn được cấp quyền xem."/>{error?<ErrorBox error={error} retry={reload}/>:!data?<Loading/>:!data.data.items.length?<Empty text="Chưa có thiết bị trong phạm vi của bạn."/>:<><div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">{data.data.items.map(eq=><Link to={'/equipment/'+encodeURIComponent(eq.name)} key={eq.name}><Card className="h-full hover:border-orbit-primary/50"><CardBody className="p-5"><p className="text-xs text-orbit-primary-light mb-3">{eq.equipment_code}</p><h2 className="text-base font-semibold text-slate-200 break-words">{eq.model}</h2><p className="text-xs text-slate-400 mt-3 mb-4 break-words">Serial: {eq.serial_number}</p><Status value={eq.status||'Active'}/></CardBody></Card></Link>)}</div><Pagination page={data.page} onPage={setOffset}/></>}</>}
+function Detail({id}:{id:string}){const {data,error,reload}=useQuery('equipment_detail',equipmentDetail,{equipment:id});return <><Link to="/equipment" className="portal-back">← Thiết bị</Link>{error?<ErrorBox error={error} retry={reload}/>:!data?<Loading/>:<><Heading title={data.data.model} description={data.data.equipment_code}/><Panel title="Thông tin thiết bị"><dl className="portal-account"><div><dt>Serial</dt><dd>{data.data.serial_number}</dd></div><div><dt>Địa điểm</dt><dd>{data.data.site.title}</dd></div><div><dt>Trạng thái</dt><dd><Status value={data.data.status}/></dd></div></dl></Panel><div className="mt-8"><Requests equipment={id}/></div></>}</>}

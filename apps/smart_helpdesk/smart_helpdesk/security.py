@@ -8,10 +8,13 @@ from smart_helpdesk.schema import AGENT_RECORDS, INTERNAL, KNOWLEDGE_INDEX_RECOR
 
 
 KNOWLEDGE_HISTORY_ROLES = {"AIS Knowledge Reviewer", "AIS Service Manager"}
+KNOWLEDGE_STAFF_ROLES = KNOWLEDGE_HISTORY_ROLES | {"AIS Dispatcher", "AIS Field Technician", "AIS Warehouse Keeper", "AIS Purchasing", "AIS Billing Accountant"}
 
 
 def _knowledge_read_allowed(doc, user_roles):
     """Publication is a read boundary, including native forms and attachments."""
+    if not user_roles & KNOWLEDGE_STAFF_ROLES:
+        return False
     if user_roles & KNOWLEDGE_HISTORY_ROLES:
         return True  # Scope and source-WO checks still apply in permits/query_conditions.
     if doc.get("status") != "Published" or not doc.get("effective_from") or not doc.get("effective_until"):
@@ -214,6 +217,8 @@ def query_conditions(doctype, user=None):
         return "1=0"
     user_roles = roles(user)
     actor_condition = ""
+    if doctype in KNOWLEDGE_INDEX_RECORDS | {"SHD Knowledge"} and not user_roles & KNOWLEDGE_STAFF_ROLES:
+        return "1=0"
     if doctype=="SHD Knowledge" and not user_roles & {"AIS Service Manager","AIS Knowledge Reviewer"}:
         actor_condition=" AND (`tabSHD Knowledge`.status!='Draft' OR `tabSHD Knowledge`.owner="+frappe.db.escape(user)+")"
     if doctype in AGENT_RECORDS:

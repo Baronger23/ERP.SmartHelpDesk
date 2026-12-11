@@ -1,0 +1,133 @@
+{
+  "run_id": "2026-12-10-p4-audit-003",
+  "started_at": "2026-12-10T06:56:22.480914+00:00",
+  "task_ids": [
+    "P4-preservation",
+    "P4-secret-audit"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "offline",
+  "environment": {
+    "workspace": "D:\\VS_Code\\problems.Python\\CSHTTT\\ERP.SmartHelpDesk"
+  },
+  "commands": [
+    {
+      "command": "python <private-temp>/p4-audit.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "protected-work",
+      "status": "PASS",
+      "expected": "Existing3015-file baseline changes limited to reviewable P4 integration/docs paths",
+      "actual": {
+        "protected": 3015,
+        "expected_deltas": 23,
+        "unexpected": []
+      }
+    },
+    {
+      "test_id": "historical-evidence",
+      "status": "PASS",
+      "expected": "All prior raw evidence byte-identical",
+      "actual": {
+        "files": 2165
+      }
+    },
+    {
+      "test_id": "orbit-reference",
+      "status": "PASS",
+      "expected": "48 reference files immutable",
+      "actual": {
+        "files": 48
+      }
+    },
+    {
+      "test_id": "user-zip",
+      "status": "PASS",
+      "expected": "Original user ZIP retained byte-for-byte",
+      "actual": {
+        "sha256": "200477fd3c7f0b572c4078e90311bce32a48fa0b3a34704d819cfdcc2bdd7852"
+      }
+    },
+    {
+      "test_id": "business-native-source",
+      "status": "PASS",
+      "expected": "Existing business/security/schema/install/AI Python source untouched by P4",
+      "actual": {
+        "files": 173,
+        "unexpected": []
+      }
+    },
+    {
+      "test_id": "p3-shared-intent",
+      "status": "PASS",
+      "expected": "Moved P3 implementation byte-identical; old path reexports same module",
+      "actual": {
+        "sha256": "cb18d556c646bef37b174b3674027a66a43e189b051d7bb0542d32915a0399c7"
+      }
+    },
+    {
+      "test_id": "p3-shared-format",
+      "status": "PASS",
+      "expected": "Moved P3 implementation byte-identical; old path reexports same module",
+      "actual": {
+        "sha256": "3fd3b757e5ed63c4d4827b1192fa81eb935dab94e3d2a21ce8bd6e7336bc21b0"
+      }
+    },
+    {
+      "test_id": "final-frozen-source",
+      "status": "PASS",
+      "expected": "Execution source and tests unchanged for full final journey",
+      "actual": {
+        "files": 483
+      }
+    },
+    {
+      "test_id": "final-frozen-bundles",
+      "status": "PASS",
+      "expected": "All four bundle sets unchanged during full final journey",
+      "actual": {
+        "files": 114
+      }
+    },
+    {
+      "test_id": "known-runtime-secrets",
+      "status": "PASS",
+      "expected": "No known runtime passwords/API/secrets in source, text evidence or JS bundles",
+      "actual": {
+        "secret_values_checked": 100,
+        "files_scanned": 2998,
+        "leak_paths": []
+      }
+    },
+    {
+      "test_id": "upstream-core",
+      "status": "PASS",
+      "expected": "Frappe/ERPNext upstream worktrees clean",
+      "actual": [
+        {
+          "app": "frappe",
+          "exit_code": 0,
+          "status": ""
+        },
+        {
+          "app": "erpnext",
+          "exit_code": 0,
+          "status": ""
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Known-value text/source/bundle scan, not a proof against every unknown secret. Historical/user ZIP and immutable reference checked by SHA256. No upstream/site reset."
+  ],
+  "finished_at": "2026-12-10T06:56:30.179213+00:00",
+  "overall_status": "PASS"
+}

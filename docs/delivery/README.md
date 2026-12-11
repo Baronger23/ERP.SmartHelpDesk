@@ -1,6 +1,6 @@
 # Delivery tracker
 
-Status: Active | Scope: whole product | Updated: 2026-12-09
+Status: Active | Scope: whole product | Updated: 2026-12-10
 
 Đây là nơi duy nhất duy trì trạng thái hiện tại và bước tiếp. Plan giữ thiết
 kế/thứ tự, decision giữ lý do, evidence giữ kết quả từng lần chạy. Cập nhật bảng
@@ -77,7 +77,7 @@ P0/P1 SaaS Verified local, với P0_COMPLETE=YES, P1_COMPLETE=YES và P2_READY=Y
 | S08 — C06 | Implemented; browser verified một phần, domain QA còn thiếu | [R03 mới](../evidence/runs/2026-12-02-browser-followups-001/result.json) thấy chặn WO chưa accepted và tự publish; lesson từ WO accepted được reviewer khác publish; A tìm1/B tìm0 và URL denied; revoke rồi A tìm0 | R03 PASS cho nhánh lesson/approved search; chưa thay layout catalog độc lập, A05 model evaluation hoặc domain expert review. |
 | S09 — tích hợp/UI/upgrade | Implemented; browser QA PARTIAL | [Migration bản cuối hai lần](../evidence/runs/2026-11-30-upgrade-002/result.json) giữ hash 28 bảng cũ; [restore DB/files](../evidence/runs/2026-11-30-restore-001/result.json), [rollback DB/source cũ](../evidence/runs/2026-11-30-rollback-001/result.json) đạt. Native 011 có14 mục runner PASS, gồm44 unittest cases; Muse báo19 PASS/1 NOT RUN | [Review tiếp nhận](../evidence/runs/2026-11-30-muse-review-001/result.json) giữ PARTIAL; follow-up trong [phiếu Muse](c01-c06/muse.md). Portal A01 và independent review T46 chưa đủ bằng chứng. |
 | Nhóm A/B ngoài giao điểm với C | Not assessed | [Phân công](../implementation/phan_cong_3_nguoi_hoan_thien_du_an.md) và [contract](../implementation/contract_tich_hop_nhom_3_nguoi.md) | Không suy trạng thái từ việc chưa thấy commit hoặc từ kết quả test cũ. |
-| UX01 — thao tác theo ca | In progress; tổng quan chỉ đọc đã kiểm | Thực hành có hướng dẫn01/12 bộc lộ việc nhập ID/JSON, picker User rộng, lỗi khó hiểu và ký hiệu tiền sai; [phạm vi UX](c01-c06/plan.md#11-ux-ghi-nhan-tu-thuc-hanh-co-huong-dan) | Đã triển khai/kiểm lát tổng quan chỉ đọc theo C-D20; form ghi theo vai trò/trạng thái và tài chính còn tiếp. Giữ các gate nghiệp vụ và evidence cũ. |
+| UX01 — thao tác theo ca | In progress; tổng quan chỉ đọc đã kiểm | Thực hành có hướng dẫn01/12 bộc lộ việc nhập ID/JSON, picker User rộng, lỗi khó hiểu và ký hiệu tiền sai; [phạm vi UX](c01-c06/plan.md#11-ux-ghi-nhận-từ-thực-hành-có-hướng-dẫn) | Đã triển khai/kiểm lát tổng quan chỉ đọc theo C-D20; form ghi theo vai trò/trạng thái và tài chính còn tiếp. Giữ các gate nghiệp vụ và evidence cũ. |
 
 Mốc kiểm chứng hiện hành là [native/HTTP 011](../evidence/runs/2026-11-30-delivery-011/result.json)
 và [offline/docs/schema/lint](../evidence/runs/2026-11-30-validation-001/result.json).
@@ -576,3 +576,26 @@ và form vật tư trong ngữ cảnh, rồi finance theo đúng quyền. Không
 ## P2 SaaS Control Plane — 09/12/2026
 
 Implementation local synthetic trên nhánh `saas`: một sản phẩm M01–M10, app Control Plane riêng, worker/executor/bounded allocator và React Console Orbit. [Pack P2](../saas/p2-control-plane/README.md) giữ trạng thái P2_COMPLETE/P3_READY, [acceptance](../saas/p2-control-plane/acceptance.md) giữ mapping gate, [closeout](../saas/p2-control-plane/closeout.md) giữ kết quả bàn giao. Native/HTTP/crash/outage/browser evidence tách từng run; historical FAIL không bị ghi đè. Main Bench và demo P1 được giữ. React nghiệp vụ, billing/provider AI và production là phase sau.
+
+
+## P3 React Customer Portal — 10/12/2026
+
+Triển khai local synthetic trên nhánh saas, chưa commit/push/merge. [Pack P3](../saas/p3-customer-portal/README.md) là mục lục bàn giao; [acceptance](../saas/p3-customer-portal/acceptance.md) giữ gate và verdict hiện hành. Hai siteP3 mới, hai customer/site, same-origin native session/CSRF và ba command hiện hành; Desk/legacy/Technician/P2Console giữ lại. Final Core00232/32PASS có source/bundle start=end; real receipt recovery/logout/account switch và TLS response-loss/replay được kiểm riêng. Native/P1/HTTP/browser/unit và historical FAIL tách lớp. P3_COMPLETE=YES/P4_READY=YES trong local synthetic, final audit48 Orbit/known-secret/protected source PASS và docs checker đạt; tại mốc P3, P4 chưa triển khai. Không có production migration hoặc dịch vụ trả phí.
+
+## P4 React Operations và Technician — 10/12/2026
+
+**Verified local synthetic**, chưa commit/push/merge. [Pack P4](../saas/p4-operations-technician/README.md) và [acceptance](../saas/p4-operations-technician/acceptance.md) giữ kết quả. Final003 hoàn thành xuyên Customer/Ops/Tech/Customer/native ERP với483 source/114 bundle files start=end; raw115PASS/1FAIL là oracle3/3.0, same-run Decimal reviewPASS, không đổi raw history. Native ledger10 + final-state7, HTTP70, distinct-actor race/custody24, security99, expiry4 và fresh P0/P1 regression109 checks PASS theo layer. P4_COMPLETE=YES/P5_READY=YES trong scope local; không gateway/liveAI/cloud. Tại mốc bàn giao P4, phạm vi dừng ở P4; prompt P5 mới sau đó tái mở Enterprise Onboarding như mục bên dưới. Pack/evidence P4 được giữ nguyên lịch sử.
+
+## P5 Enterprise Onboarding — historical handover 10/12/2026
+
+**Verified local synthetic**, theo prompt P5 mới sau chỉ đạo dừng ở P4. [Pack P5](../saas/p5-enterprise-onboarding/README.md) và gap analysis trước code ghi phần tái sử dụng/thiếu. D18 thay hướng commercial billing bằng đăng ký→Admin approval/reject→automatic provisioning→activation không bắt buộc expiry. P5_COMPLETE=YES/P6_READY=YES trong local synthetic; [acceptance](../saas/p5-enterprise-onboarding/acceptance.md) giữ evidence và giới hạn browser/HTTP/native. Tại mốc P5 chưa triển khai P6–P8/paid services; external mail/public signup/production/remote CI chưa chạy.
+
+## P6 AI Multi-tenancy — historical handover 10/12/2026
+
+**Implemented, verified theo layer local; chưa Done**. Prompt P6 mới ủy quyền D19, bảo toàn P3–P5 dirty baseline trên `saas`. [Pack P6](../saas/p6-ai-multi-tenancy/README.md) giữ architecture/threat/namespace/retrieval/approval/resource/evaluation/UI và actual evidence. Native two-tenant positive/negative controls, usage concurrency/reconciliation, P5 suspend/resume, one-effect draft và fresh Bench regression đã PASS. Browser MCP Network.enable timeout và actual model NOT RUN vẫn mở, không fabricated evidence/cost. P6_COMPLETE=NO; P7_READY=YES cho Experimental Evaluation & Final Acceptance theo D20, không production/AI signoff. Không triển khai P7/paid services/commit/push/merge.
+
+## Final local SaaS MVP scope — D20
+
+[D20](../saas/decisions.md) quy định tám phase P0–P7; P7 là [Experimental Evaluation & Final Acceptance](../saas/p7-experimental-evaluation/README.md), phase cuối. Production deployment/cloud/production CI-CD/HA/advanced monitoring/DR là Future Work, không prerequisite local MVP. Hạ tầng/backup/Docker hiện có được giữ. Model thật thiếu credential giữ NOT RUN theo người dùng, không blocker cho các mục tiêu local đã đạt. [Final delivery](../saas/final-delivery/README.md) ghi current acceptance riêng từng lớp; chưa có fresh gate thì không nhận PASS.
+
+P7 fresh final verification: native23/23groups; security27; AI retrieval/ACL22 và governance/recovery44checks PASS; raw browser113PASS/8FAIL có review và recovery2PASS,24responsive/theme cases PASS. [Final acceptance](../saas/p7-experimental-evaluation/acceptance.md) là current status; các số P5/P6 phía trên thuộc handover lịch sử. Model thật NOT RUN, không đổi thành PASS.

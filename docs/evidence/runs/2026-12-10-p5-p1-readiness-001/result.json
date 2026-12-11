@@ -1,0 +1,98 @@
+{
+  "run_id": "2026-12-10-p5-p1-readiness-001",
+  "started_at": "2026-12-10T08:44:45.497496+00:00",
+  "finished_at": "2026-12-10T08:45:05.795241+00:00",
+  "task_ids": [
+    "P0"
+  ],
+  "layer": "offline/native/http",
+  "code_ref": {
+    "base_sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "dirty": true,
+    "artifact": "source-manifest.json"
+  },
+  "environment": {
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "python": "Python 3.14.10",
+    "node": "v24.22.2",
+    "mariadb_server": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+    "redis_server": "7.0.15",
+    "nginx": "nginx version: nginx/1.24.0 (Ubuntu)"
+  },
+  "commands": [
+    {
+      "command": "readiness.py --run-id p5-regression-dec10",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "P0-T3-secret-scan",
+      "status": "PASS",
+      "expected": "No credential patterns in scanned text sources",
+      "actual": {
+        "candidates": [],
+        "text_files": 2563,
+        "excludes": [
+          "untracked user archives",
+          "binary media",
+          "private runtime"
+        ]
+      }
+    },
+    {
+      "test_id": "P0-T3-seed-guard",
+      "status": "PASS",
+      "expected": "Both fixture/demo guards deny an undesignated site",
+      "actual": {
+        "denied": true
+      }
+    },
+    {
+      "test_id": "P0-T2-bootstrap-schema",
+      "status": "PASS",
+      "expected": "Malformed config rejected before writes",
+      "actual": true
+    },
+    {
+      "test_id": "P0-T2-profile",
+      "status": "PASS",
+      "expected": "Supported VND synthetic profile; unsupported currency denied",
+      "actual": {
+        "version": "vnd-demo-1",
+        "currency": "VND",
+        "currency_precision": 0,
+        "rounding_method": "Banker's Rounding",
+        "tax_policy": "untaxed-demo",
+        "amount_precision": 0,
+        "rate_precision": 6,
+        "quantity_precision": 6
+      }
+    },
+    {
+      "test_id": "P0-T1-two-profiles",
+      "status": "PASS",
+      "expected": "Both tenant Portal and KPI profiles measured",
+      "actual": {
+        "sites": [
+          "shd-test.p1-p5-regression-dec10-ais.localhost",
+          "shd-test.p1-p5-regression-dec10-bms.localhost"
+        ],
+        "versions": {
+          "frappe": "16.33.1",
+          "erpnext": "16.34.2",
+          "python": "Python 3.14.10",
+          "node": "v24.22.2",
+          "mariadb_server": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+          "redis_server": "7.0.15",
+          "nginx": "nginx version: nginx/1.24.0 (Ubuntu)"
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Sequential local baseline, synthetic VND untaxed profile; secret scan patterns cannot establish validity or full history coverage."
+  ],
+  "overall_status": "PASS"
+}

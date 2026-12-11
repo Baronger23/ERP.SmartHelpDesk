@@ -69,6 +69,8 @@ error_log {root}/logs/nginx-error-private.txt;
 events {{ worker_connections 512; }}
 http {{
 map_hash_bucket_size 256;
+client_body_temp_path {root}/registry/nginx-temp/client;
+proxy_temp_path {root}/registry/nginx-temp/proxy;
 include /etc/nginx/mime.types;
 access_log off;
 map $http_upgrade $connection_upgrade {{ default upgrade; '' close; }}
@@ -81,9 +83,11 @@ include {route_path};
 '''
 
 
-def health(root, marker, host, port, expected):
+def health(root, marker, host, port, expected, path="/login"):
+    if path not in {"/login", "/portal/requests", "/ops/service", "/tech/schedule"}:
+        raise RuntimeError("INVALID_HEALTH_PATH")
     command = ["curl", "--silent", "--show-error", "--max-time", "15", "--resolve", f"{host}:{port}:127.0.0.1",
-        "--cacert", str(root / "tls/ca.crt"), "--output", "/dev/null", "--write-out", "%{http_code}", f"https://{host}:{port}/login"]
+        "--cacert", str(root / "tls/ca.crt"), "--output", "/dev/null", "--write-out", "%{http_code}", f"https://{host}:{port}{path}"]
     for _ in range(30):
         p = subprocess.run(command, capture_output=True, text=True)
         if p.returncode == 0 and p.stdout.strip() == str(expected): return
@@ -93,6 +97,14 @@ def health(root, marker, host, port, expected):
 
 def initialize(root):
     root, marker = owned(root)
+    # Nginx runs as the pool executor, which cannot write distro-wide temp
+    # directories. Request/response buffers may contain tenant data.
+    temporary = root / "registry/nginx-temp"
+    for path in (temporary, temporary / "client", temporary / "proxy"):
+        if path.is_symlink():
+            raise RuntimeError("OWNERSHIP_MISMATCH")
+        path.mkdir(mode=0o700, exist_ok=True)
+        path.chmod(0o700)
     active = root / "registry/active"
     if not active.exists():
         generation = root / "registry/bootstrap"

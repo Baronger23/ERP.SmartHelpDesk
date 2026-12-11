@@ -1,0 +1,157 @@
+{
+  "run_id": "2026-12-10-p4-handoff-001",
+  "started_at": "2026-12-10T07:56:54.397353+00:00",
+  "task_ids": [
+    "P4-handoff",
+    "P4-scope",
+    "R-DOC"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "offline/http/documentation",
+  "environment": {
+    "workspace": "D:\\VS_Code\\problems.Python\\CSHTTT\\ERP.SmartHelpDesk",
+    "runtime": "owned dec09a",
+    "profile": "local synthetic"
+  },
+  "commands": [
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "log": "docs.txt"
+    },
+    {
+      "command": "python -m unittest discover -s scripts/tests -p test_docs.py",
+      "exit_code": 0,
+      "log": "docs-unit.txt"
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check",
+      "exit_code": 0,
+      "log": "diff-check.txt"
+    },
+    {
+      "command": "WSL Bench Python trusted-CA guest GET: existing CP Console and Alpha/Beta P4 shells",
+      "exit_code": 0,
+      "artifact": "https-health.json"
+    }
+  ],
+  "results": [
+    {
+      "test_id": "final-source_sha256",
+      "status": "PASS",
+      "expected": "Current file set and SHA256 equal frozen final003",
+      "actual": {
+        "files": 483,
+        "changed": [],
+        "missing": []
+      }
+    },
+    {
+      "test_id": "final-bundle_sha256",
+      "status": "PASS",
+      "expected": "Current file set and SHA256 equal frozen final003",
+      "actual": {
+        "files": 114,
+        "changed": [],
+        "missing": []
+      }
+    },
+    {
+      "test_id": "docs",
+      "status": "PASS",
+      "expected": "Exit 0",
+      "actual": {
+        "exit_code": 0,
+        "log": "docs.txt"
+      }
+    },
+    {
+      "test_id": "docs-unit",
+      "status": "PASS",
+      "expected": "Exit 0",
+      "actual": {
+        "exit_code": 0,
+        "log": "docs-unit.txt"
+      }
+    },
+    {
+      "test_id": "diff-check",
+      "status": "PASS",
+      "expected": "Exit 0",
+      "actual": {
+        "exit_code": 0,
+        "log": "diff-check.txt"
+      }
+    },
+    {
+      "test_id": "https-health",
+      "status": "PASS",
+      "expected": "Seven existing HTTPS module shells return 200 using trusted local CA; no login or mutation",
+      "actual": [
+        {
+          "url": "https://platform.p2-dec09a.localhost:8444/console/",
+          "http": 200,
+          "module_shell": true,
+          "tls_verified": true
+        },
+        {
+          "url": "https://p4-alpha-394203.p2-dec09a.localhost:8445/ops/",
+          "http": 200,
+          "module_shell": true,
+          "tls_verified": true
+        },
+        {
+          "url": "https://p4-alpha-394203.p2-dec09a.localhost:8445/tech/",
+          "http": 200,
+          "module_shell": true,
+          "tls_verified": true
+        },
+        {
+          "url": "https://p4-alpha-394203.p2-dec09a.localhost:8445/portal/",
+          "http": 200,
+          "module_shell": true,
+          "tls_verified": true
+        },
+        {
+          "url": "https://p4-beta-c01fa6.p2-dec09a.localhost:8445/ops/",
+          "http": 200,
+          "module_shell": true,
+          "tls_verified": true
+        },
+        {
+          "url": "https://p4-beta-c01fa6.p2-dec09a.localhost:8445/tech/",
+          "http": 200,
+          "module_shell": true,
+          "tls_verified": true
+        },
+        {
+          "url": "https://p4-beta-c01fa6.p2-dec09a.localhost:8445/portal/",
+          "http": 200,
+          "module_shell": true,
+          "tls_verified": true
+        }
+      ]
+    },
+    {
+      "test_id": "source-stable",
+      "status": "PASS",
+      "expected": "Source and all four bundle sets unchanged during handoff",
+      "actual": {
+        "source_files": 483,
+        "bundle_files": 114
+      }
+    }
+  ],
+  "limitations": [
+    "Read-only handoff health checks; original browser/native/concurrency/ledger runs remain the acceptance evidence.",
+    "Guest HTTPS shell availability is not authenticated role or business workflow verification.",
+    "No P5-P7 implementation, new business writes, build changes, browser replay, production or remote CI checks."
+  ],
+  "finished_at": "2026-12-10T07:56:58.127186+00:00",
+  "overall_status": "PASS"
+}

@@ -1,0 +1,185 @@
+{
+  "run_id": "2026-12-10-p5-admission-001",
+  "started_at": "2026-12-10T09:08:06.887395+00:00",
+  "task_ids": [
+    "P5-T5",
+    "P1-P4-regression"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "http/native-rq/scheduler",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "onboarding_admission.py",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "alpha-open-ended-active",
+      "status": "PASS",
+      "expected": "Approved site is actually active without expiry/payment",
+      "actual": {
+        "tenant_id": "5ede7041-320a-47d1-9ab1-eb466cd54447",
+        "valid_until": null
+      }
+    },
+    {
+      "test_id": "alpha-technician-capability",
+      "status": "PASS",
+      "expected": "Native technician can use Tech, not Operations",
+      "actual": {
+        "http": 200,
+        "can_tech": true,
+        "can_ops": false
+      }
+    },
+    {
+      "test_id": "alpha-customer-not-staff",
+      "status": "PASS",
+      "expected": "Website customer has no staff capabilities despite all surfaces enabled",
+      "actual": {
+        "http": 200,
+        "can_ops": false,
+        "can_tech": false
+      }
+    },
+    {
+      "test_id": "alpha-direct-staff-denied",
+      "status": "PASS",
+      "expected": "Backend denies direct staff API independently of route UX",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-private-file-positive",
+      "status": "PASS",
+      "expected": "Authorized same-filename private file matches this tenant bytes",
+      "actual": {
+        "http": 200,
+        "sha256": "9b760afa20a70a1be4c73c20c756da3152a019219a2f5f3c151df8f57968c857"
+      }
+    },
+    {
+      "test_id": "beta-open-ended-active",
+      "status": "PASS",
+      "expected": "Approved site is actually active without expiry/payment",
+      "actual": {
+        "tenant_id": "cb9fe040-2922-4388-a731-1656695cb112",
+        "valid_until": null
+      }
+    },
+    {
+      "test_id": "beta-technician-capability",
+      "status": "PASS",
+      "expected": "Native technician can use Tech, not Operations",
+      "actual": {
+        "http": 200,
+        "can_tech": true,
+        "can_ops": false
+      }
+    },
+    {
+      "test_id": "beta-customer-not-staff",
+      "status": "PASS",
+      "expected": "Website customer has no staff capabilities despite all surfaces enabled",
+      "actual": {
+        "http": 200,
+        "can_ops": false,
+        "can_tech": false
+      }
+    },
+    {
+      "test_id": "beta-direct-staff-denied",
+      "status": "PASS",
+      "expected": "Backend denies direct staff API independently of route UX",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-private-file-positive",
+      "status": "PASS",
+      "expected": "Authorized same-filename private file matches this tenant bytes",
+      "actual": {
+        "http": 200,
+        "sha256": "ab087dc28798f0df585b362017c2b0acf4a8e35e89269be8c13c773f0499e0d8"
+      }
+    },
+    {
+      "test_id": "same-file-path-distinct-data",
+      "status": "PASS",
+      "expected": "Same filename/path isolated by tenant namespace",
+      "actual": {
+        "relative_url": "/private/files/p5-report.txt",
+        "different_hashes": true
+      }
+    },
+    {
+      "test_id": "cp-owner-to-alpha",
+      "status": "PASS",
+      "expected": "Foreign realm/site SID cannot authenticate even with same email",
+      "actual": {
+        "http": 200,
+        "user": null,
+        "can_ops": false
+      }
+    },
+    {
+      "test_id": "cp-admin-to-alpha",
+      "status": "PASS",
+      "expected": "Foreign realm/site SID cannot authenticate even with same email",
+      "actual": {
+        "http": 200,
+        "user": null,
+        "can_ops": false
+      }
+    },
+    {
+      "test_id": "alpha-customer-to-beta",
+      "status": "PASS",
+      "expected": "Foreign realm/site SID cannot authenticate even with same email",
+      "actual": {
+        "http": 200,
+        "user": null,
+        "can_ops": false
+      }
+    },
+    {
+      "test_id": "same-email-wrong-tenant-password",
+      "status": "PASS",
+      "expected": "Same customer email has a different credential in independent tenant DB",
+      "actual": {
+        "http": 401
+      }
+    },
+    {
+      "test_id": "search-literal",
+      "status": "PASS",
+      "expected": "Search stays a bound literal, not SQL/wildcard injection",
+      "actual": {
+        "http": 200,
+        "items": 0
+      }
+    },
+    {
+      "test_id": "runner",
+      "status": "FAIL",
+      "expected": "Complete owned test",
+      "actual": "RuntimeError:RUNNING_PROBE_TIMEOUT"
+    }
+  ],
+  "limitations": [
+    "Actual native RQ and scheduler boundaries; no ERP transaction modified by the probe. No source/credentials/policy weakening."
+  ],
+  "finished_at": "2026-12-10T09:08:52.745771+00:00",
+  "overall_status": "FAIL"
+}

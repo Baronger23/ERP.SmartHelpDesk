@@ -1,6 +1,6 @@
 # Quy ước bằng chứng
 
-Status: Active | Scope: whole product | Updated: 2026-12-02
+Status: Active | Scope: whole product | Updated: 2026-12-10
 
 Một kết quả cần chỉ rõ kiểm cái gì, phiên bản nào, ở đâu và giới hạn nào. Không
 tạo bằng chứng giả để lấp kết quả đã kể trong chat nhưng chưa có artifact. Report
@@ -63,3 +63,17 @@ Schema/evidence tooling có thể bổ sung khi có run thực cần tự độn
 viết một công cụ lưu credential hoặc tự thu screenshot toàn bộ môi trường chỉ
 để thỏa format. Checker tài liệu hiện chỉ kiểm cấu trúc/link/manifest; không
 xác minh runtime và không được quảng bá là test nghiệp vụ.
+
+## Giữ repo gọn
+
+Theo yêu cầu dọn change ngày10/12/2026, raw artifact P3–P5 được lưu trong một
+archive ngoài repo. [Chỉ mục](saas-local-artifacts.json) ghi tên archive, SHA256,
+run IDs và cả trạng thái FAIL; manifest từng file nằm trong archive. Thư mục lưu
+ở cạnh checkout: `../ERP.SmartHelpDesk-artifacts/`. Kết quả/ảnh được tài liệu
+tham chiếu trực tiếp vẫn ở vị trí cũ; logs, snapshots và manifests còn lại lấy
+từ archive khi cần tra sâu hoặc chạy lại audit lịch sử. Dữ liệu không bị sửa
+để đổi verdict; các audit cũ mô tả mốc trước lần thu gọn này.
+
+Các lần chạy sau ghi raw output ngoài repo, chỉ đưa kết quả nghiệm thu cần dùng
+và ảnh được báo cáo tham chiếu vào Git. Không tạo thêm bản build/report chỉ để
+nhắc lại kết quả đã có. Không đưa credentials hoặc dữ liệu riêng vào archive này.

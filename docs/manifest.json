@@ -17,35 +17,35 @@
       "id": "saas-p2-delivery",
       "path": "docs/saas/p2-control-plane/README.md",
       "kind": "delivery",
-      "status": "Active",
+      "status": "Reference",
       "scope": "P2 SaaS control plane"
     },
     {
       "id": "saas-p1-delivery",
       "path": "docs/saas/p1-multi-tenancy/README.md",
       "kind": "delivery",
-      "status": "Active",
+      "status": "Reference",
       "scope": "P0-P1 local synthetic"
     },
     {
       "id": "saas-p1-readiness",
       "path": "docs/saas/p1-multi-tenancy/readiness.md",
       "kind": "analysis",
-      "status": "Active",
+      "status": "Reference",
       "scope": "P0 readiness"
     },
     {
       "id": "saas-p1-acceptance",
       "path": "docs/saas/p1-multi-tenancy/acceptance.md",
       "kind": "acceptance",
-      "status": "Active",
+      "status": "Reference",
       "scope": "P0-P1 local synthetic"
     },
     {
       "id": "saas-p1-operations",
       "path": "docs/saas/p1-multi-tenancy/operations.md",
       "kind": "runbook",
-      "status": "Active",
+      "status": "Reference",
       "scope": "P0-P1 local synthetic"
     },
     {
@@ -355,36 +355,414 @@
       "id": "saas-p2-implementation",
       "path": "docs/saas/p2-control-plane/implementation.md",
       "kind": "implementation",
-      "status": "Active",
+      "status": "Reference",
       "scope": "P2 local synthetic Control Plane"
     },
     {
       "id": "saas-p2-operations",
       "path": "docs/saas/p2-control-plane/operations.md",
       "kind": "operations",
-      "status": "Active",
+      "status": "Reference",
       "scope": "P2 local synthetic Control Plane"
     },
     {
       "id": "saas-p2-acceptance",
       "path": "docs/saas/p2-control-plane/acceptance.md",
       "kind": "acceptance",
-      "status": "Active",
+      "status": "Reference",
       "scope": "P2 local synthetic Control Plane"
     },
     {
       "id": "saas-p2-ui-integration",
       "path": "docs/saas/p2-control-plane/ui-integration.md",
       "kind": "evidence",
-      "status": "Active",
+      "status": "Reference",
       "scope": "P2 local synthetic Control Plane"
     },
     {
       "id": "saas-p2-closeout",
       "path": "docs/saas/p2-control-plane/closeout.md",
       "kind": "delivery",
-      "status": "Active",
+      "status": "Reference",
       "scope": "P2 local synthetic Control Plane"
+    },
+    {
+      "id": "saas-p3-acceptance",
+      "path": "docs/saas/p3-customer-portal/acceptance.md",
+      "kind": "report",
+      "status": "Reference",
+      "scope": "P3 Customer Portal local synthetic"
+    },
+    {
+      "id": "saas-p3-api-integration",
+      "path": "docs/saas/p3-customer-portal/api-integration.md",
+      "kind": "report",
+      "status": "Reference",
+      "scope": "P3 Customer Portal local synthetic"
+    },
+    {
+      "id": "saas-p3-architecture",
+      "path": "docs/saas/p3-customer-portal/architecture.md",
+      "kind": "report",
+      "status": "Reference",
+      "scope": "P3 Customer Portal local synthetic"
+    },
+    {
+      "id": "saas-p3-closeout",
+      "path": "docs/saas/p3-customer-portal/closeout.md",
+      "kind": "report",
+      "status": "Reference",
+      "scope": "P3 Customer Portal local synthetic"
+    },
+    {
+      "id": "saas-p3-feature-parity",
+      "path": "docs/saas/p3-customer-portal/feature-parity.md",
+      "kind": "report",
+      "status": "Reference",
+      "scope": "P3 Customer Portal local synthetic"
+    },
+    {
+      "id": "saas-p3-performance",
+      "path": "docs/saas/p3-customer-portal/performance.md",
+      "kind": "report",
+      "status": "Reference",
+      "scope": "P3 Customer Portal local synthetic"
+    },
+    {
+      "id": "saas-p3-delivery",
+      "path": "docs/saas/p3-customer-portal/README.md",
+      "kind": "delivery",
+      "status": "Reference",
+      "scope": "P3 Customer Portal local synthetic"
+    },
+    {
+      "id": "saas-p3-regression",
+      "path": "docs/saas/p3-customer-portal/regression.md",
+      "kind": "report",
+      "status": "Reference",
+      "scope": "P3 Customer Portal local synthetic"
+    },
+    {
+      "id": "saas-p3-rollback",
+      "path": "docs/saas/p3-customer-portal/rollback.md",
+      "kind": "report",
+      "status": "Reference",
+      "scope": "P3 Customer Portal local synthetic"
+    },
+    {
+      "id": "saas-p3-security-isolation",
+      "path": "docs/saas/p3-customer-portal/security-isolation.md",
+      "kind": "report",
+      "status": "Reference",
+      "scope": "P3 Customer Portal local synthetic"
+    },
+    {
+      "id": "saas-p3-ui-integration",
+      "path": "docs/saas/p3-customer-portal/ui-integration.md",
+      "kind": "report",
+      "status": "Reference",
+      "scope": "P3 Customer Portal local synthetic"
+    },
+    {
+      "id": "saas-p4-acceptance",
+      "path": "docs/saas/p4-operations-technician/acceptance.md",
+      "kind": "acceptance",
+      "status": "Reference",
+      "scope": "P4 local synthetic"
+    },
+    {
+      "id": "saas-p4-api-integration",
+      "path": "docs/saas/p4-operations-technician/api-integration.md",
+      "kind": "analysis",
+      "status": "Reference",
+      "scope": "P4 local synthetic"
+    },
+    {
+      "id": "saas-p4-architecture",
+      "path": "docs/saas/p4-operations-technician/architecture.md",
+      "kind": "analysis",
+      "status": "Reference",
+      "scope": "P4 local synthetic"
+    },
+    {
+      "id": "saas-p4-closeout",
+      "path": "docs/saas/p4-operations-technician/closeout.md",
+      "kind": "analysis",
+      "status": "Reference",
+      "scope": "P4 local synthetic"
+    },
+    {
+      "id": "saas-p4-operations",
+      "path": "docs/saas/p4-operations-technician/operations.md",
+      "kind": "runbook",
+      "status": "Reference",
+      "scope": "P4 local synthetic"
+    },
+    {
+      "id": "saas-p4-performance",
+      "path": "docs/saas/p4-operations-technician/performance.md",
+      "kind": "analysis",
+      "status": "Reference",
+      "scope": "P4 local synthetic"
+    },
+    {
+      "id": "saas-p4-readme",
+      "path": "docs/saas/p4-operations-technician/README.md",
+      "kind": "delivery",
+      "status": "Reference",
+      "scope": "P4 local synthetic"
+    },
+    {
+      "id": "saas-p4-regression",
+      "path": "docs/saas/p4-operations-technician/regression.md",
+      "kind": "analysis",
+      "status": "Reference",
+      "scope": "P4 local synthetic"
+    },
+    {
+      "id": "saas-p4-role-feature-matrix",
+      "path": "docs/saas/p4-operations-technician/role-feature-matrix.md",
+      "kind": "analysis",
+      "status": "Reference",
+      "scope": "P4 local synthetic"
+    },
+    {
+      "id": "saas-p4-rollback",
+      "path": "docs/saas/p4-operations-technician/rollback.md",
+      "kind": "runbook",
+      "status": "Reference",
+      "scope": "P4 local synthetic"
+    },
+    {
+      "id": "saas-p4-security-isolation",
+      "path": "docs/saas/p4-operations-technician/security-isolation.md",
+      "kind": "analysis",
+      "status": "Reference",
+      "scope": "P4 local synthetic"
+    },
+    {
+      "id": "saas-p4-ui-screenshots",
+      "path": "docs/saas/p4-operations-technician/ui-screenshots.md",
+      "kind": "analysis",
+      "status": "Reference",
+      "scope": "P4 local synthetic"
+    },
+    {
+      "id": "saas-p5-delivery",
+      "path": "docs/saas/p5-enterprise-onboarding/README.md",
+      "kind": "delivery",
+      "status": "Reference",
+      "scope": "P5 enterprise onboarding"
+    },
+    {
+      "id": "saas-p5-gap-analysis",
+      "path": "docs/saas/p5-enterprise-onboarding/gap-analysis.md",
+      "kind": "design",
+      "status": "Reference",
+      "scope": "P5 enterprise onboarding"
+    },
+    {
+      "id": "saas-p5-implementation-changes",
+      "path": "docs/saas/p5-enterprise-onboarding/implementation-changes.md",
+      "kind": "analysis",
+      "status": "Reference",
+      "scope": "P5 enterprise onboarding local synthetic"
+    },
+    {
+      "id": "saas-p5-onboarding-workflow",
+      "path": "docs/saas/p5-enterprise-onboarding/onboarding-workflow.md",
+      "kind": "design",
+      "status": "Reference",
+      "scope": "P5 enterprise onboarding local synthetic"
+    },
+    {
+      "id": "saas-p5-authorization-model",
+      "path": "docs/saas/p5-enterprise-onboarding/authorization-model.md",
+      "kind": "design",
+      "status": "Reference",
+      "scope": "P5 enterprise onboarding local synthetic"
+    },
+    {
+      "id": "saas-p5-ui-screenshots",
+      "path": "docs/saas/p5-enterprise-onboarding/ui-screenshots.md",
+      "kind": "analysis",
+      "status": "Reference",
+      "scope": "P5 enterprise onboarding local synthetic"
+    },
+    {
+      "id": "saas-p5-acceptance",
+      "path": "docs/saas/p5-enterprise-onboarding/acceptance.md",
+      "kind": "acceptance",
+      "status": "Reference",
+      "scope": "P5 enterprise onboarding local synthetic"
+    },
+    {
+      "id": "saas-p5-regression",
+      "path": "docs/saas/p5-enterprise-onboarding/regression.md",
+      "kind": "analysis",
+      "status": "Reference",
+      "scope": "P5 enterprise onboarding local synthetic"
+    },
+    {
+      "id": "saas-p5-operations-rollback",
+      "path": "docs/saas/p5-enterprise-onboarding/operations-rollback.md",
+      "kind": "runbook",
+      "status": "Reference",
+      "scope": "P5 enterprise onboarding local synthetic"
+    },
+    {
+      "id": "saas-p5-closeout",
+      "path": "docs/saas/p5-enterprise-onboarding/closeout.md",
+      "kind": "analysis",
+      "status": "Reference",
+      "scope": "P5 enterprise onboarding local synthetic"
+    },
+    {
+      "id": "saas-p6-delivery",
+      "path": "docs/saas/p6-ai-multi-tenancy/README.md",
+      "kind": "delivery",
+      "status": "Active",
+      "scope": "P6 AI multi-tenancy local synthetic"
+    },
+    {
+      "id": "saas-p6-architecture",
+      "path": "docs/saas/p6-ai-multi-tenancy/architecture.md",
+      "kind": "analysis",
+      "status": "Active",
+      "scope": "P6 AI multi-tenancy local synthetic"
+    },
+    {
+      "id": "saas-p6-retrieval",
+      "path": "docs/saas/p6-ai-multi-tenancy/retrieval.md",
+      "kind": "analysis",
+      "status": "Active",
+      "scope": "P6 AI multi-tenancy local synthetic"
+    },
+    {
+      "id": "saas-p6-governance",
+      "path": "docs/saas/p6-ai-multi-tenancy/governance.md",
+      "kind": "analysis",
+      "status": "Active",
+      "scope": "P6 AI multi-tenancy local synthetic"
+    },
+    {
+      "id": "saas-p6-evaluation",
+      "path": "docs/saas/p6-ai-multi-tenancy/evaluation.md",
+      "kind": "analysis",
+      "status": "Active",
+      "scope": "P6 AI multi-tenancy local synthetic"
+    },
+    {
+      "id": "saas-p6-ui-integration",
+      "path": "docs/saas/p6-ai-multi-tenancy/ui-integration.md",
+      "kind": "analysis",
+      "status": "Active",
+      "scope": "P6 AI multi-tenancy local synthetic"
+    },
+    {
+      "id": "saas-p6-acceptance",
+      "path": "docs/saas/p6-ai-multi-tenancy/acceptance.md",
+      "kind": "acceptance",
+      "status": "Active",
+      "scope": "P6 AI multi-tenancy local synthetic"
+    },
+    {
+      "id": "saas-p6-closeout",
+      "path": "docs/saas/p6-ai-multi-tenancy/closeout.md",
+      "kind": "analysis",
+      "status": "Active",
+      "scope": "P6 AI multi-tenancy local synthetic"
+    },
+    {
+      "id": "p7-experimental-evaluation-readme",
+      "path": "docs/saas/p7-experimental-evaluation/README.md",
+      "kind": "delivery",
+      "status": "Active",
+      "scope": "D20 final local MVP"
+    },
+    {
+      "id": "p7-experimental-evaluation-protocol",
+      "path": "docs/saas/p7-experimental-evaluation/protocol.md",
+      "kind": "analysis",
+      "status": "Active",
+      "scope": "D20 final local MVP"
+    },
+    {
+      "id": "final-delivery-readme",
+      "path": "docs/saas/final-delivery/README.md",
+      "kind": "delivery",
+      "status": "Active",
+      "scope": "D20 final local MVP"
+    },
+    {
+      "id": "final-delivery-local-operation-and-demo",
+      "path": "docs/saas/final-delivery/local-operation-and-demo.md",
+      "kind": "runbook",
+      "status": "Active",
+      "scope": "D20 final local MVP"
+    },
+    {
+      "id": "saas-p7-acceptance",
+      "path": "docs/saas/p7-experimental-evaluation/acceptance.md",
+      "kind": "acceptance",
+      "status": "Active",
+      "scope": "P0-P7 final local SaaS MVP"
+    },
+    {
+      "id": "saas-p7-benchmark-results",
+      "path": "docs/saas/p7-experimental-evaluation/benchmark-results.md",
+      "kind": "reference",
+      "status": "Active",
+      "scope": "P0-P7 final local SaaS MVP"
+    },
+    {
+      "id": "saas-p7-browser-journey",
+      "path": "docs/saas/p7-experimental-evaluation/browser-journey.md",
+      "kind": "reference",
+      "status": "Active",
+      "scope": "P0-P7 final local SaaS MVP"
+    },
+    {
+      "id": "saas-p7-discussion",
+      "path": "docs/saas/p7-experimental-evaluation/discussion.md",
+      "kind": "reference",
+      "status": "Active",
+      "scope": "P0-P7 final local SaaS MVP"
+    },
+    {
+      "id": "saas-p7-environment-and-reproducibility",
+      "path": "docs/saas/p7-experimental-evaluation/environment-and-reproducibility.md",
+      "kind": "reference",
+      "status": "Active",
+      "scope": "P0-P7 final local SaaS MVP"
+    },
+    {
+      "id": "saas-p7-frontend-evaluation",
+      "path": "docs/saas/p7-experimental-evaluation/frontend-evaluation.md",
+      "kind": "reference",
+      "status": "Active",
+      "scope": "P0-P7 final local SaaS MVP"
+    },
+    {
+      "id": "saas-final-limitations-and-future-work",
+      "path": "docs/saas/final-delivery/limitations-and-future-work.md",
+      "kind": "reference",
+      "status": "Active",
+      "scope": "P0-P7 final local SaaS MVP"
+    },
+    {
+      "id": "saas-final-module-coverage",
+      "path": "docs/saas/final-delivery/module-coverage.md",
+      "kind": "reference",
+      "status": "Active",
+      "scope": "P0-P7 final local SaaS MVP"
+    },
+    {
+      "id": "saas-final-system-and-access",
+      "path": "docs/saas/final-delivery/system-and-access.md",
+      "kind": "reference",
+      "status": "Active",
+      "scope": "P0-P7 final local SaaS MVP"
     }
   ],
   "authorities": [
@@ -397,7 +775,7 @@
       "path": "docs/saas/target-architecture.md"
     },
     {
-      "topic": "saas-provisioning-and-billing-proposal",
+      "topic": "saas-onboarding-and-provisioning",
       "path": "docs/saas/control-plane.md"
     },
     {
@@ -459,6 +837,22 @@
     {
       "topic": "c-browser-test-handoff",
       "path": "docs/delivery/c01-c06/muse.md"
+    },
+    {
+      "topic": "saas-p6-ai-multi-tenancy-delivery",
+      "path": "docs/saas/p6-ai-multi-tenancy/README.md"
+    },
+    {
+      "topic": "saas-p7-final-evaluation",
+      "path": "docs/saas/p7-experimental-evaluation/README.md"
+    },
+    {
+      "topic": "saas-final-delivery",
+      "path": "docs/saas/final-delivery/README.md"
+    },
+    {
+      "topic": "saas-final-acceptance",
+      "path": "docs/saas/p7-experimental-evaluation/acceptance.md"
     }
   ]
 }

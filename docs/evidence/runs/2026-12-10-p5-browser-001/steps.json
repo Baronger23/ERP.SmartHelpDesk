@@ -1,0 +1,780 @@
+[
+  {
+    "case_id": "P5",
+    "step_id": "01-applicant-login",
+    "at": "2026-12-10T08:19:56.314Z",
+    "actor": "P5 Alpha applicant",
+    "screen": "https://platform.p2-dec09a.localhost:8444/console/sign-in",
+    "purpose": "Mở Console thật trong phiên riêng của người đăng ký.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "Đăng nhập",
+      "Email",
+      "Mật khẩu"
+    ],
+    "actual": {
+      "snapshot": "snapshots/01-applicant-login.txt",
+      "screenshot": "screenshots/01-applicant-login.png",
+      "page_id": 13,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/01-applicant-login.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "02-applicant-scoped-list",
+    "at": "2026-12-10T08:20:09.924Z",
+    "actor": "P5 Alpha applicant",
+    "screen": "https://platform.p2-dec09a.localhost:8444/console/tenants",
+    "purpose": "Đăng nhập bằng Frappe CP account, xem đúng đơn bị từ chối của chính mình từ HTTP tests.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "Doanh nghiệp của tôi",
+      "Đã từ chối",
+      "P5 Review Synthetic"
+    ],
+    "actual": {
+      "snapshot": "snapshots/02-applicant-scoped-list.txt",
+      "screenshot": "screenshots/02-applicant-scoped-list.png",
+      "page_id": 13,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/02-applicant-scoped-list.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "02b-registration-time",
+    "at": "2026-12-10T08:21:13.475Z",
+    "actor": "P5 Alpha applicant",
+    "screen": "https://platform.p2-dec09a.localhost:8444/console/tenants",
+    "purpose": "Đối chiếu registration time dùng audit DB UTC thay native creation timezone. Không sửa bản ghi hoặc ảnh 02 trước đó.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "Doanh nghiệp của tôi",
+      "Đã từ chối",
+      "15:16"
+    ],
+    "actual": {
+      "snapshot": "snapshots/02b-registration-time.txt",
+      "screenshot": "screenshots/02b-registration-time.png",
+      "page_id": 13,
+      "checks": {}
+    },
+    "status": "FAIL",
+    "document_ids": [],
+    "screenshot": "screenshots/02b-registration-time.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "02c-registration-time-ready",
+    "at": "2026-12-10T08:21:38.547Z",
+    "actor": "P5 Alpha applicant",
+    "screen": "https://platform.p2-dec09a.localhost:8444/console/tenants",
+    "purpose": "Đợi dòng dữ liệu thật sau reload rồi xác nhận registration timestamp UTC; 02b giữ FAIL do snapshot còn loading.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "Doanh nghiệp của tôi",
+      "Đã từ chối",
+      "15:16:31"
+    ],
+    "actual": {
+      "snapshot": "snapshots/02c-registration-time-ready.txt",
+      "screenshot": "screenshots/02c-registration-time-ready.png",
+      "page_id": 13,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/02c-registration-time-ready.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "03-application-form",
+    "at": "2026-12-10T08:21:40.990Z",
+    "actor": "P5 Alpha applicant",
+    "screen": "https://platform.p2-dec09a.localhost:8444/console/register",
+    "purpose": "Mở form đăng ký doanh nghiệp, email quản trị gắn với CP identity, không có giá/gói/thanh toán.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "Tên doanh nghiệp",
+      "Email quản trị doanh nghiệp",
+      "Người liên hệ",
+      "subdomain",
+      "M01–M10"
+    ],
+    "actual": {
+      "snapshot": "snapshots/03-application-form.txt",
+      "screenshot": "screenshots/03-application-form.png",
+      "page_id": 13,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/03-application-form.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "04-application-filled",
+    "at": "2026-12-10T08:22:06.683Z",
+    "actor": "P5 Alpha applicant",
+    "screen": "https://platform.p2-dec09a.localhost:8444/console/register",
+    "purpose": "Kiểm tra tên, liên hệ, slug và nhu cầu trước gửi; không nhập payment hay expiry.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "P5 Đông Hải Synthetic",
+      "p5-alpha-1e94df",
+      "Nguyễn Minh An Synthetic",
+      "Gửi đăng ký"
+    ],
+    "actual": {
+      "snapshot": "snapshots/04-application-filled.txt",
+      "screenshot": "screenshots/04-application-filled.png",
+      "page_id": 13,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/04-application-filled.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "05-review-pending",
+    "at": "2026-12-10T08:22:07.932Z",
+    "actor": "P5 Alpha applicant",
+    "screen": "https://platform.p2-dec09a.localhost:8444/console/register",
+    "purpose": "Double-click gửi đăng ký; backend trả một hồ sơ chờ Platform Admin, chưa có site URL hoặc thao tác tự duyệt.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "P5 Đông Hải Synthetic",
+      "Chờ xét duyệt",
+      "Đang chờ quản trị nền tảng xét duyệt."
+    ],
+    "actual": {
+      "snapshot": "snapshots/05-review-pending.txt",
+      "screenshot": "screenshots/05-review-pending.png",
+      "page_id": 13,
+      "checks": {}
+    },
+    "status": "FAIL",
+    "document_ids": [],
+    "screenshot": "screenshots/05-review-pending.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "05b-review-pending-ready",
+    "at": "2026-12-10T08:22:51.178Z",
+    "actor": "P5 Alpha applicant",
+    "screen": "https://platform.p2-dec09a.localhost:8444/console/tenants/5ede7041-320a-47d1-9ab1-eb466cd54447",
+    "purpose": "Hồ sơ sau POST đã tải xong: review Pending, không có site URL hoặc quyền tự duyệt; 05 giữ raw FAIL do snapshot trước navigation hoàn tất.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "P5 Đông Hải Synthetic",
+      "Chờ xét duyệt",
+      "Đang chờ quản trị nền tảng xét duyệt."
+    ],
+    "actual": {
+      "snapshot": "snapshots/05b-review-pending-ready.txt",
+      "screenshot": "screenshots/05b-review-pending-ready.png",
+      "page_id": 13,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/05b-review-pending-ready.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "06-admin-list",
+    "at": "2026-12-10T08:22:54.338Z",
+    "actor": "Platform Admin",
+    "screen": "https://platform.p2-dec09a.localhost:8444/console/tenants",
+    "purpose": "Platform Admin đăng nhập realm CP riêng và xem các hồ sơ doanh nghiệp thật.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "Quản lý doanh nghiệp",
+      "Platform Admin",
+      "P5 Đông Hải Synthetic"
+    ],
+    "actual": {
+      "snapshot": "snapshots/06-admin-list.txt",
+      "screenshot": "screenshots/06-admin-list.png",
+      "page_id": 14,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/06-admin-list.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "07-admin-search-filter",
+    "at": "2026-12-10T08:23:58.033Z",
+    "actor": "Platform Admin",
+    "screen": "https://platform.p2-dec09a.localhost:8444/console/tenants",
+    "purpose": "Tìm slug và lọc pending review tại backend, kết quả chỉ còn một doanh nghiệp đã đăng ký.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "P5 Đông Hải Synthetic",
+      "p5-alpha-1e94df",
+      "Chờ xét duyệt",
+      "1"
+    ],
+    "actual": {
+      "snapshot": "snapshots/07-admin-search-filter.txt",
+      "screenshot": "screenshots/07-admin-search-filter.png",
+      "page_id": 14,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/07-admin-search-filter.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "08-admin-application-detail",
+    "at": "2026-12-10T08:24:00.702Z",
+    "actor": "Platform Admin",
+    "screen": "https://platform.p2-dec09a.localhost:8444/console/tenants/5ede7041-320a-47d1-9ab1-eb466cd54447",
+    "purpose": "Đối chiếu hồ sơ liên hệ và nhu cầu trước xét duyệt; thao tác chỉ có ở Admin.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "P5 Đông Hải Synthetic",
+      "Nguyễn Minh An Synthetic",
+      "Chấp thuận & khởi tạo",
+      "Từ chối yêu cầu"
+    ],
+    "actual": {
+      "snapshot": "snapshots/08-admin-application-detail.txt",
+      "screenshot": "screenshots/08-admin-application-detail.png",
+      "page_id": 14,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/08-admin-application-detail.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "09-approval-confirmation",
+    "at": "2026-12-10T08:24:25.169Z",
+    "actor": "Platform Admin",
+    "screen": "https://platform.p2-dec09a.localhost:8444/console/tenants/5ede7041-320a-47d1-9ab1-eb466cd54447",
+    "purpose": "Admin xem đúng doanh nghiệp, slug và lý do trước gửi approval. Không có bước thanh toán hoặc ngày hết hạn giả.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "P5 Đông Hải Synthetic",
+      "p5-alpha-1e94df",
+      "Chấp thuận doanh nghiệp synthetic P5",
+      "Xác nhận thao tác"
+    ],
+    "actual": {
+      "snapshot": "snapshots/09-approval-confirmation.txt",
+      "screenshot": "screenshots/09-approval-confirmation.png",
+      "page_id": 14,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/09-approval-confirmation.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "10-approved-provisioning",
+    "at": "2026-12-10T08:24:26.892Z",
+    "actor": "Platform Admin",
+    "screen": "https://platform.p2-dec09a.localhost:8444/console/tenants/5ede7041-320a-47d1-9ab1-eb466cd54447",
+    "purpose": "Approval thật được tiếp nhận; request Verified và durable provisioning job bắt đầu, chưa cần Admin activate lần hai.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "P5 Đông Hải Synthetic",
+      "Đã chấp thuận",
+      "Đã tiếp nhận thao tác."
+    ],
+    "actual": {
+      "snapshot": "snapshots/10-approved-provisioning.txt",
+      "screenshot": "screenshots/10-approved-provisioning.png",
+      "page_id": 14,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/10-approved-provisioning.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "11-owner-progress",
+    "at": "2026-12-10T08:26:23.486Z",
+    "actor": "P5 Alpha applicant",
+    "screen": "https://platform.p2-dec09a.localhost:8444/console/tenants/5ede7041-320a-47d1-9ab1-eb466cd54447",
+    "purpose": "Applicant quan sát approval và tiến trình worker trên cùng hồ sơ, không có nút tự activate.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "P5 Đông Hải Synthetic",
+      "Đã chấp thuận",
+      "Quá trình khởi tạo"
+    ],
+    "actual": {
+      "snapshot": "snapshots/11-owner-progress.txt",
+      "screenshot": "screenshots/11-owner-progress.png",
+      "page_id": 13,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/11-owner-progress.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "12-active-open-ended",
+    "at": "2026-12-10T08:27:47.558Z",
+    "actor": "P5 Alpha applicant",
+    "screen": "https://platform.p2-dec09a.localhost:8444/console/tenants/5ede7041-320a-47d1-9ab1-eb466cd54447",
+    "purpose": "Worker tự hoàn tất provision→activate, owner thấy ngày kích hoạt và địa chỉ ERP, không cần expiry/payment/manual activate.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "P5 Đông Hải Synthetic",
+      "Đang hoạt động",
+      "Mở không gian làm việc",
+      "ERPNext Desk",
+      "Operations",
+      "Technician Portal",
+      "Customer Portal"
+    ],
+    "actual": {
+      "snapshot": "snapshots/12-active-open-ended.txt",
+      "screenshot": "screenshots/12-active-open-ended.png",
+      "page_id": 13,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/12-active-open-ended.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "13-native-account-setup",
+    "at": "2026-12-10T08:29:03.380Z",
+    "actor": "P5 Alpha enterprise owner",
+    "screen": "https://p5-alpha-1e94df.p2-dec09a.localhost:8445/update-password?key=<redacted>",
+    "purpose": "Mở invitation một lần từ private synthetic mailbox tại tenant origin; snapshot redacts bearer key, không đưa key qua CP API.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "Set Password",
+      "New Password",
+      "Confirm New Password"
+    ],
+    "actual": {
+      "snapshot": "snapshots/13-native-account-setup.txt",
+      "screenshot": "screenshots/13-native-account-setup.png",
+      "page_id": 16,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/13-native-account-setup.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "16-admin-active-background",
+    "at": "2026-12-10T08:44:47.263Z",
+    "actor": "Platform Admin",
+    "screen": "https://platform.p2-dec09a.localhost:8444/console/tenants/5ede7041-320a-47d1-9ab1-eb466cd54447",
+    "purpose": "Kiểm tra tenant Active và ngày kích hoạt từ Console bằng thao tác nền; không bringToFront hoặc mở thêm context.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "P5 Đông Hải Synthetic",
+      "Đang hoạt động",
+      "Mở không gian làm việc"
+    ],
+    "actual": {
+      "snapshot": "snapshots/16-admin-active-background.txt",
+      "screenshot": "screenshots/16-admin-active-background.png",
+      "page_id": 14,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/16-admin-active-background.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "14b-native-desk-background",
+    "at": "2026-12-10T08:55:05.194Z",
+    "actor": "P5 Alpha Tenant Admin",
+    "screen": "https://p5-alpha-1e94df.p2-dec09a.localhost:8445/desk",
+    "purpose": "Read-only Native Desk capture via reconnected MCP after the original official screenshot request stalled; original interrupted step and snapshot retained.",
+    "action": "Real MCP snapshot/read-only identity observation and native screenshot, visually inspected",
+    "expected": [
+      "Native Desk for P5 Alpha Tenant Admin and Company"
+    ],
+    "actual": {
+      "snapshot": "snapshots/14b-native-desk-background.txt",
+      "screenshot": "screenshots/14b-native-desk-background.png",
+      "official_page_id": 16,
+      "bridge_page_id": 4,
+      "checks": {
+        "correct_owner": true,
+        "correct_company": true,
+        "correct_native_snapshot": true,
+        "image_sha256": "8a0b610dc4c667c6d943aa8ee4ee338409fbe4483b9c6ab6a504e98854532537"
+      },
+      "transport": "Fresh task-owned chrome-devtools MCP connection to same existing Edge; no foreground or new window"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/14b-native-desk-background.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "17-owner-login-existing-window",
+    "at": "2026-12-10T08:58:19.857Z",
+    "actor": "P5 Alpha Tenant Admin",
+    "screen": "https://p5-alpha-1e94df.p2-dec09a.localhost:8445/ops/sign-in",
+    "purpose": "Tái sử dụng tab tác vụ trong cửa sổ Edge gốc; đăng nhập bằng mật khẩu vừa thiết lập, không mở thêm cửa sổ.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "Đăng nhập",
+      "Email",
+      "Mật khẩu"
+    ],
+    "actual": {
+      "snapshot": "snapshots/17-owner-login-existing-window.txt",
+      "screenshot": "screenshots/17-owner-login-existing-window.png",
+      "page_id": 1,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/17-owner-login-existing-window.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "18-owner-operations",
+    "at": "2026-12-10T08:58:39.185Z",
+    "actor": "P5 Alpha Tenant Admin",
+    "screen": "https://p5-alpha-1e94df.p2-dec09a.localhost:8445/ops",
+    "purpose": "Mật khẩu mới đăng nhập thật vào Operations; cùng Company và dữ liệu scope mới sau provisioning.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "P5 Đông Hải Synthetic",
+      "Tổng quan",
+      "Đăng xuất"
+    ],
+    "actual": {
+      "snapshot": "snapshots/18-owner-operations.txt",
+      "screenshot": "screenshots/18-owner-operations.png",
+      "page_id": 1,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/18-owner-operations.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "19-technician-login",
+    "at": "2026-12-10T08:59:43.015Z",
+    "actor": "P5 Alpha technician",
+    "screen": "https://p5-alpha-1e94df.p2-dec09a.localhost:8445/tech/sign-in",
+    "purpose": "Cùng một tab/cửa sổ, chuyển tuần tự sang tài khoản Technician có profile và grant phù hợp.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "Đăng nhập",
+      "Email",
+      "Mật khẩu"
+    ],
+    "actual": {
+      "snapshot": "snapshots/19-technician-login.txt",
+      "screenshot": "screenshots/19-technician-login.png",
+      "page_id": 1,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/19-technician-login.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "20-technician-surface",
+    "at": "2026-12-10T08:59:53.029Z",
+    "actor": "P5 Alpha technician",
+    "screen": "https://p5-alpha-1e94df.p2-dec09a.localhost:8445/tech",
+    "purpose": "Technician Portal thật nhận đúng role/Company và danh sách công việc được giao; dữ liệu mới có thể rỗng, không seed việc giả vào provisioning.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "P5 Đông Hải Synthetic",
+      "Công việc",
+      "Đăng xuất"
+    ],
+    "actual": {
+      "snapshot": "snapshots/20-technician-surface.txt",
+      "screenshot": "screenshots/20-technician-surface.png",
+      "page_id": 1,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/20-technician-surface.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "21-customer-login",
+    "at": "2026-12-10T09:00:06.530Z",
+    "actor": "P5 Alpha customer",
+    "screen": "https://p5-alpha-1e94df.p2-dec09a.localhost:8445/portal/sign-in",
+    "purpose": "Chuyển tuần tự sang Customer Website User, giữ một cửa sổ và native tenant realm.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "Đăng nhập",
+      "Email",
+      "Mật khẩu"
+    ],
+    "actual": {
+      "snapshot": "snapshots/21-customer-login.txt",
+      "screenshot": "screenshots/21-customer-login.png",
+      "page_id": 1,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/21-customer-login.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "22-customer-surface",
+    "at": "2026-12-10T09:00:41.781Z",
+    "actor": "P5 Alpha customer",
+    "screen": "https://p5-alpha-1e94df.p2-dec09a.localhost:8445/portal",
+    "purpose": "Customer Portal đăng nhập đúng Website User và đọc dữ liệu scope thật của doanh nghiệp mới.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "Gửi yêu cầu",
+      "Đăng xuất",
+      "P5"
+    ],
+    "actual": {
+      "snapshot": "snapshots/22-customer-surface.txt",
+      "screenshot": "screenshots/22-customer-surface.png",
+      "page_id": 1,
+      "checks": {}
+    },
+    "status": "FAIL",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/22-customer-surface.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "23-customer-intake-form",
+    "at": "2026-12-10T09:01:48.123Z",
+    "actor": "P5 Alpha customer",
+    "screen": "https://p5-alpha-1e94df.p2-dec09a.localhost:8445/portal/requests/new",
+    "purpose": "Mở form nghiệp vụ P3 hiện có trên tenant P5; chưa gửi giao dịch.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "Tạo yêu cầu",
+      "Tiêu đề",
+      "Địa điểm",
+      "Thiết bị"
+    ],
+    "actual": {
+      "snapshot": "snapshots/23-customer-intake-form.txt",
+      "screenshot": "screenshots/23-customer-intake-form.png",
+      "page_id": 1,
+      "checks": {}
+    },
+    "status": "FAIL",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/23-customer-intake-form.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "24-customer-intake-filled",
+    "at": "2026-12-10T09:02:24.833Z",
+    "actor": "P5 Alpha customer",
+    "screen": "https://p5-alpha-1e94df.p2-dec09a.localhost:8445/portal/requests/new",
+    "purpose": "Chọn scope thật và mô tả trước confirmation; nhãn subject của P3 là Hiện tượng / nội dung cần hỗ trợ, row23 giữ oracle nhãn sai.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "P5 alpha industrial site",
+      "P5-PUMP · P5 alpha Pump",
+      "P5 Alpha kiểm tra tiếp nhận dịch vụ sau onboarding",
+      "Kiểm tra và gửi yêu cầu"
+    ],
+    "actual": {
+      "snapshot": "snapshots/24-customer-intake-filled.txt",
+      "screenshot": "screenshots/24-customer-intake-filled.png",
+      "page_id": 1,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/24-customer-intake-filled.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "25-customer-confirmation",
+    "at": "2026-12-10T09:02:38.672Z",
+    "actor": "P5 Alpha customer",
+    "screen": "https://p5-alpha-1e94df.p2-dec09a.localhost:8445/portal/requests/new",
+    "purpose": "Xác nhận trước khi gửi command nghiệp vụ hiện hành; intent/key do P3 giữ nguyên.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "Gửi yêu cầu bảo trì?",
+      "P5 Alpha kiểm tra tiếp nhận dịch vụ sau onboarding",
+      "Xác nhận gửi"
+    ],
+    "actual": {
+      "snapshot": "snapshots/25-customer-confirmation.txt",
+      "screenshot": "screenshots/25-customer-confirmation.png",
+      "page_id": 1,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/25-customer-confirmation.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "26-customer-request-created",
+    "at": "2026-12-10T09:02:40.964Z",
+    "actor": "P5 Alpha customer",
+    "screen": "https://p5-alpha-1e94df.p2-dec09a.localhost:8445/portal/requests/amm6qn8dcp",
+    "purpose": "Double-click confirmation tạo một Request thật trên tenant mới; native timestamps và workflow P3 được tái sử dụng.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "P5 Alpha kiểm tra tiếp nhận dịch vụ sau onboarding",
+      "P5 alpha industrial site"
+    ],
+    "actual": {
+      "snapshot": "snapshots/26-customer-request-created.txt",
+      "screenshot": "screenshots/26-customer-request-created.png",
+      "page_id": 1,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447",
+      "amm6qn8dcp"
+    ],
+    "screenshot": "screenshots/26-customer-request-created.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "27-session-revoked-after-suspend",
+    "at": "2026-12-10T09:18:48.510Z",
+    "actor": "P5 Alpha prior customer",
+    "screen": "https://p5-alpha-1e94df.p2-dec09a.localhost:8445/ops/sign-in",
+    "purpose": "Sau suspend/resume thật, SID cũ không còn đăng nhập; refresh vào Operations yêu cầu đăng nhập lại.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "Đăng nhập tác nghiệp",
+      "Email",
+      "Mật khẩu"
+    ],
+    "actual": {
+      "snapshot": "snapshots/27-session-revoked-after-suspend.txt",
+      "screenshot": "screenshots/27-session-revoked-after-suspend.png",
+      "page_id": 1,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447"
+    ],
+    "screenshot": "screenshots/27-session-revoked-after-suspend.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "28-operations-same-request",
+    "at": "2026-12-10T09:20:09.184Z",
+    "actor": "P5 Alpha Tenant Admin",
+    "screen": "https://p5-alpha-1e94df.p2-dec09a.localhost:8445/ops/records/SHD%20Request/amm6qn8dcp",
+    "purpose": "Operations đọc đúng Request vừa gửi từ Customer Portal: hai React surfaces dùng chung backend và dữ liệu tenant.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "P5 Alpha kiểm tra tiếp nhận dịch vụ sau onboarding",
+      "amm6qn8dcp",
+      "P5 Đông Hải Synthetic"
+    ],
+    "actual": {
+      "snapshot": "snapshots/28-operations-same-request.txt",
+      "screenshot": "screenshots/28-operations-same-request.png",
+      "page_id": 1,
+      "checks": {}
+    },
+    "status": "FAIL",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447",
+      "amm6qn8dcp"
+    ],
+    "screenshot": "screenshots/28-operations-same-request.png"
+  },
+  {
+    "case_id": "P5",
+    "step_id": "28b-operations-deep-link-fixed",
+    "at": "2026-12-10T09:30:53.621Z",
+    "actor": "P5 Alpha Tenant Admin",
+    "screen": "https://p5-alpha-1e94df.p2-dec09a.localhost:8445/ops/records/SHD%20Request/amm6qn8dcp",
+    "purpose": "Sau publication hooks đúng site, hard refresh deep link trả React shell và đọc đúng Request từ Customer Portal; row28 giữ FAIL404 gốc.",
+    "action": "Real native MCP UI controls and screenshot",
+    "expected": [
+      "P5 Alpha kiểm tra tiếp nhận dịch vụ sau onboarding",
+      "amm6qn8dcp",
+      "P5 Đông Hải Synthetic"
+    ],
+    "actual": {
+      "snapshot": "snapshots/28b-operations-deep-link-fixed.txt",
+      "screenshot": "screenshots/28b-operations-deep-link-fixed.png",
+      "page_id": 1,
+      "checks": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "5ede7041-320a-47d1-9ab1-eb466cd54447",
+      "amm6qn8dcp"
+    ],
+    "screenshot": "screenshots/28b-operations-deep-link-fixed.png"
+  }
+]

@@ -1,6 +1,16 @@
-# Rà soát hiện trạng Smart HelpDesk
+# Hiện trạng Smart HelpDesk Multi-tenant ERP SaaS
 
-Status: Active | Scope: bằng chứng hiện trạng SaaS readiness | Updated: 2026-12-09
+Status: Active | Scope: current local MVP P0–P7 và historical P0 findings | Updated: 2026-12-10
+
+[D20](decisions.md) quy định tám phase P0–P7; P7 là Experimental Evaluation & Final Acceptance, production operations deferred. Hiện có Frappe Control site + shd_platform, bounded worker/executor/allocator/signed ingress và Data pool site/database/principal/files riêng; React Console/Portal/Ops/Technician dùng Orbit với native sessions/CSRF, native ERPNext Desk và M01–M10 command contracts. P5 approval tự provision/health/activate open-ended, không commercial tiers/billing. M07 trong tenant giữ nguyên.
+
+P6 có site-bound AI provider/usage/RAG/tool/approval controls. Native/HTTP/stub đã kiểm theo [P6 acceptance](p6-ai-multi-tenancy/acceptance.md); model thật NOT RUN theo chỉ dẫn mới. P7 fresh verification có23/23native groups,27boundary checks,22retrieval/ACL và44governance/recovery checks PASS; frozen browser121steps giữ raw113PASS/8FAIL cùng review/recovery tại [final acceptance](p7-experimental-evaluation/acceptance.md). Không suy source tồn tại hoặc historical COMPLETE thành fresh verification.
+
+[Final evaluation](p7-experimental-evaluation/README.md) giữ environment/hardware/source fingerprints và experiments hiện hành; [final delivery](final-delivery/README.md) dẫn architecture/module coverage/known issues thật. Production cloud, HA, advanced monitoring/DR không là gate. Hạ tầng/backup/Docker hiện có không bị xóa vì đổi roadmap.
+
+## Historical snapshot trước P1 — Superseded cho hiện trạng
+
+Phần dưới bảo toàn khảo sát ngày09/12/2026 và F01–F13. Mọi mô tả chưa multi-tenant, commercial model hoặc dependency phase tương lai chỉ thuộc snapshot cũ; authority hiện hành là D18/D19/D20 và các source/acceptance mới phía trên. Không dùng như implementation instructions.
 
 ## Phạm vi và bằng chứng
 

@@ -1,0 +1,20 @@
+{
+  "name": "@shd/erp-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/Workspace.tsx",
+    "./style.css": "./src/style.css",
+    "./command-model": "./src/command-model.ts"
+  },
+  "dependencies": {
+    "@shd/contracts": "*",
+    "@shd/frappe-client": "*",
+    "@shd/ui": "*",
+    "react": "19.2.7",
+    "react-router-dom": "7.18.7",
+    "lucide-react": "0.400.0",
+    "recharts": "2.15.4"
+  }
+}

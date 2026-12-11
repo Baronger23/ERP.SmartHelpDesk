@@ -1,0 +1,254 @@
+{
+  "run_id": "2026-12-10-p4-ledger-003",
+  "started_at": "2026-12-10T06:36:53.097916+00:00",
+  "task_ids": [
+    "P4-native-ledger",
+    "P4-T2",
+    "M05",
+    "M07"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "native-read-only",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a",
+    "tenant": "p4-alpha-394203.p2-dec09a.localhost",
+    "work_order": "gai9jf9vam"
+  },
+  "commands": [
+    {
+      "command": "workspace_ledger.py --tenant alpha --work-order gai9jf9vam",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "consumed-quantity",
+      "status": "PASS",
+      "expected": "Exact consumed quantity from independent native rows",
+      "actual": {
+        "quantity": "3.0"
+      }
+    },
+    {
+      "test_id": "issue-source-uniqueness",
+      "status": "PASS",
+      "expected": "One native issue for each actual Material Use",
+      "actual": {
+        "material_uses": 3,
+        "stock_entries": [
+          "MAT-STE-2026-00017",
+          "MAT-STE-2026-00016",
+          "MAT-STE-2026-00015"
+        ]
+      }
+    },
+    {
+      "test_id": "native-stock-quantity",
+      "status": "PASS",
+      "expected": "Native SLE accounts for exactly the consumed quantity",
+      "actual": {
+        "net_issue": "-3.0"
+      }
+    },
+    {
+      "test_id": "native-vouchers-balanced",
+      "status": "PASS",
+      "expected": "Every posted native voucher balances exactly",
+      "actual": {
+        "ACC-PAY-2026-00003": [
+          "375000.0",
+          "375000.0"
+        ],
+        "ACC-SINV-2026-00003": [
+          "375000.0",
+          "375000.0"
+        ],
+        "MAT-STE-2026-00017": [
+          "50000.0",
+          "50000.0"
+        ],
+        "MAT-STE-2026-00016": [
+          "50000.0",
+          "50000.0"
+        ],
+        "MAT-STE-2026-00015": [
+          "10000.0",
+          "10000.0"
+        ]
+      }
+    },
+    {
+      "test_id": "invoice-submitted-no-second-stock-issue",
+      "status": "PASS",
+      "expected": "One submitted invoice for the expected total with update_stock=0",
+      "actual": [
+        {
+          "name": "ACC-SINV-2026-00003",
+          "docstatus": 1,
+          "customer": "P4 Customer A",
+          "custom_shd_work_order": "gai9jf9vam",
+          "grand_total": 375000.0,
+          "outstanding_amount": 0.0,
+          "update_stock": 0
+        }
+      ]
+    },
+    {
+      "test_id": "invoice-has-no-sle",
+      "status": "PASS",
+      "expected": "Invoice did not post a second stock movement",
+      "actual": {
+        "count": 0
+      }
+    },
+    {
+      "test_id": "charges-linked-once",
+      "status": "PASS",
+      "expected": "Each consumed source allocated to the single invoice exactly once",
+      "actual": {
+        "charges": 3,
+        "invoice": "ACC-SINV-2026-00003"
+      }
+    },
+    {
+      "test_id": "payment-allocation-native",
+      "status": "PASS",
+      "expected": "Submitted native Payment Entry settles the invoice",
+      "actual": {
+        "payments": [
+          "ACC-PAY-2026-00003"
+        ],
+        "outstanding": 0.0
+      }
+    },
+    {
+      "test_id": "react-finance-native-parity",
+      "status": "PASS",
+      "expected": "IC-04 reports the same submitted invoice, payment and outstanding",
+      "actual": {
+        "contract_version": "1.0",
+        "observed_at": "2026-12-10T06:37:04.092665+00:00",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "data": {
+          "work_order": {
+            "doctype": "SHD Work Order",
+            "name": "gai9jf9vam",
+            "revision": 8,
+            "modified": "2026-12-10T13:33:39.202639+07:00"
+          },
+          "currency": "VND",
+          "charges": [
+            {
+              "source": {
+                "doctype": "SHD Charge",
+                "name": "jusgjstpqv",
+                "revision": 2,
+                "modified": "2026-12-10T13:34:53.819139+07:00"
+              },
+              "status": "Allocated",
+              "source_type": "Material",
+              "source_name": "if5iv2vanp",
+              "billing_policy": "Billable",
+              "quantity": "1.0",
+              "rate": "125000.0",
+              "cost": "50000.0",
+              "invoice": {
+                "doctype": "Sales Invoice",
+                "name": "ACC-SINV-2026-00003",
+                "revision": null,
+                "modified": "2026-12-10T13:35:10.509328+07:00"
+              }
+            },
+            {
+              "source": {
+                "doctype": "SHD Charge",
+                "name": "k0i730olkt",
+                "revision": 2,
+                "modified": "2026-12-10T13:34:53.812840+07:00"
+              },
+              "status": "Allocated",
+              "source_type": "Material",
+              "source_name": "idjn0tjij2",
+              "billing_policy": "Billable",
+              "quantity": "1.0",
+              "rate": "125000.0",
+              "cost": "50000.0",
+              "invoice": {
+                "doctype": "Sales Invoice",
+                "name": "ACC-SINV-2026-00003",
+                "revision": null,
+                "modified": "2026-12-10T13:35:10.509328+07:00"
+              }
+            },
+            {
+              "source": {
+                "doctype": "SHD Charge",
+                "name": "k2doam2au7",
+                "revision": 2,
+                "modified": "2026-12-10T13:34:53.801997+07:00"
+              },
+              "status": "Allocated",
+              "source_type": "Material",
+              "source_name": "ibtbpg90sp",
+              "billing_policy": "Billable",
+              "quantity": "1.0",
+              "rate": "125000.0",
+              "cost": "10000.0",
+              "invoice": {
+                "doctype": "Sales Invoice",
+                "name": "ACC-SINV-2026-00003",
+                "revision": null,
+                "modified": "2026-12-10T13:35:10.509328+07:00"
+              }
+            }
+          ],
+          "invoices": [
+            {
+              "source": {
+                "doctype": "Sales Invoice",
+                "name": "ACC-SINV-2026-00003",
+                "revision": null,
+                "modified": "2026-12-10T13:35:10.509328+07:00"
+              },
+              "docstatus": 1,
+              "currency": "VND",
+              "net_total": "375000.0",
+              "grand_total": "375000.0",
+              "outstanding_amount": "0",
+              "abandoned": false,
+              "payment_sources": [
+                {
+                  "doctype": "Payment Entry",
+                  "name": "ACC-PAY-2026-00003",
+                  "revision": null,
+                  "modified": "2026-12-10T13:35:10.418631+07:00"
+                }
+              ],
+              "paid_amount": "375000.0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "material-cost-native-parity",
+      "status": "PASS",
+      "expected": "Source unit-cost quantities agree with native SLE at the selected VND amount precision",
+      "actual": {
+        "source_cost": "110000.00",
+        "native_stock_value": "110000.0",
+        "amount_precision": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Read-only verification after synthetic browser writes. Native payment is a local accounting entry, not a bank transfer or gateway charge. Cost comparison explicitly uses the pre-existing VND amount precision."
+  ],
+  "finished_at": "2026-12-10T06:37:09.948935+00:00",
+  "overall_status": "PASS"
+}

@@ -1,0 +1,37 @@
+{
+  "run_id": "2026-12-10-p5-http-001",
+  "started_at": "2026-12-10T08:15:22.127592+00:00",
+  "task_ids": [
+    "P5-T1",
+    "P5-T2"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "http",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "onboarding_http.py",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "runner",
+      "status": "FAIL",
+      "expected": "Complete owned test",
+      "actual": "RuntimeError:LOGIN_FAILED_500"
+    }
+  ],
+  "limitations": [
+    "Real HTTP against P5-only applicant identities. Does not yet prove provisioning, native ERP or browser acceptance."
+  ],
+  "finished_at": "2026-12-10T08:15:27.859546+00:00",
+  "overall_status": "FAIL"
+}

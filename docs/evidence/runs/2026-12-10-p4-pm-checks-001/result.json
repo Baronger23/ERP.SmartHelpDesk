@@ -1,0 +1,231 @@
+{
+  "run_id": "2026-12-10-p4-pm-checks-001",
+  "started_at": "2026-12-10T06:02:48.883196+00:00",
+  "task_ids": [
+    "P4-PM",
+    "P4-T4"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "native-http",
+  "environment": {
+    "site": "p4-alpha-394203.p2-dec09a.localhost"
+  },
+  "commands": [
+    {
+      "command": "workspace_pm_checks.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "fieldtech-direct-SHD PM Occurrence",
+      "status": "PASS",
+      "expected": "PM/Finding follows assigned WO, including same-customer other technician",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "fieldtech-records-SHD PM Occurrence",
+      "status": "PASS",
+      "expected": "List and lookup use the same assignment boundary",
+      "actual": {
+        "http": 200,
+        "count": 1
+      }
+    },
+    {
+      "test_id": "fieldtech-lookup-SHD PM Occurrence",
+      "status": "PASS",
+      "expected": "List and lookup use the same assignment boundary",
+      "actual": {
+        "http": 200,
+        "count": 1
+      }
+    },
+    {
+      "test_id": "fieldtech-direct-SHD Finding",
+      "status": "PASS",
+      "expected": "PM/Finding follows assigned WO, including same-customer other technician",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "fieldtech-records-SHD Finding",
+      "status": "PASS",
+      "expected": "List and lookup use the same assignment boundary",
+      "actual": {
+        "http": 200,
+        "count": 1
+      }
+    },
+    {
+      "test_id": "fieldtech-lookup-SHD Finding",
+      "status": "PASS",
+      "expected": "List and lookup use the same assignment boundary",
+      "actual": {
+        "http": 200,
+        "count": 1
+      }
+    },
+    {
+      "test_id": "racefieldtech-direct-SHD PM Occurrence",
+      "status": "PASS",
+      "expected": "PM/Finding follows assigned WO, including same-customer other technician",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "racefieldtech-records-SHD PM Occurrence",
+      "status": "PASS",
+      "expected": "List and lookup use the same assignment boundary",
+      "actual": {
+        "http": 200,
+        "count": 0
+      }
+    },
+    {
+      "test_id": "racefieldtech-lookup-SHD PM Occurrence",
+      "status": "PASS",
+      "expected": "List and lookup use the same assignment boundary",
+      "actual": {
+        "http": 200,
+        "count": 0
+      }
+    },
+    {
+      "test_id": "racefieldtech-direct-SHD Finding",
+      "status": "PASS",
+      "expected": "PM/Finding follows assigned WO, including same-customer other technician",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "racefieldtech-records-SHD Finding",
+      "status": "PASS",
+      "expected": "List and lookup use the same assignment boundary",
+      "actual": {
+        "http": 200,
+        "count": 0
+      }
+    },
+    {
+      "test_id": "racefieldtech-lookup-SHD Finding",
+      "status": "PASS",
+      "expected": "List and lookup use the same assignment boundary",
+      "actual": {
+        "http": 200,
+        "count": 0
+      }
+    },
+    {
+      "test_id": "othertech-direct-SHD PM Occurrence",
+      "status": "PASS",
+      "expected": "PM/Finding follows assigned WO, including same-customer other technician",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "othertech-records-SHD PM Occurrence",
+      "status": "PASS",
+      "expected": "List and lookup use the same assignment boundary",
+      "actual": {
+        "http": 200,
+        "count": 0
+      }
+    },
+    {
+      "test_id": "othertech-lookup-SHD PM Occurrence",
+      "status": "PASS",
+      "expected": "List and lookup use the same assignment boundary",
+      "actual": {
+        "http": 200,
+        "count": 0
+      }
+    },
+    {
+      "test_id": "othertech-direct-SHD Finding",
+      "status": "PASS",
+      "expected": "PM/Finding follows assigned WO, including same-customer other technician",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "othertech-records-SHD Finding",
+      "status": "PASS",
+      "expected": "List and lookup use the same assignment boundary",
+      "actual": {
+        "http": 200,
+        "count": 0
+      }
+    },
+    {
+      "test_id": "othertech-lookup-SHD Finding",
+      "status": "PASS",
+      "expected": "List and lookup use the same assignment boundary",
+      "actual": {
+        "http": 200,
+        "count": 0
+      }
+    },
+    {
+      "test_id": "zero-measurement",
+      "status": "PASS",
+      "expected": "Zero is an actual persisted valid measurement; complete retains original due date",
+      "actual": {
+        "status": "Completed",
+        "due_original": "2026-12-10",
+        "observations": [
+          {
+            "key": "pressure",
+            "reason": "",
+            "result": "Passed",
+            "unit": "bar",
+            "value": "0"
+          },
+          {
+            "key": "visual",
+            "reason": "",
+            "result": "Abnormal",
+            "unit": "",
+            "value": ""
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "snapshot-native-finance",
+      "status": "PASS",
+      "expected": "Snapshot source revenue, SLE material cost and native payment agree with independently checked exploratory ledgers",
+      "actual": {
+        "revenue": "375000.0",
+        "cost": "110000.00",
+        "allocated": "375000.0"
+      }
+    },
+    {
+      "test_id": "missing-valuation-kept-null",
+      "status": "PASS",
+      "expected": "Unknown labor valuation never becomes zero profit/cost",
+      "actual": {
+        "missing": 1,
+        "contribution": null
+      }
+    }
+  ],
+  "limitations": [
+    "Snapshot is a historical observation of the exploratory journey; final frozen journey gets its own ledger oracle."
+  ],
+  "finished_at": "2026-12-10T06:02:57.781080+00:00",
+  "overall_status": "PASS"
+}

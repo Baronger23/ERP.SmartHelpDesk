@@ -1,0 +1,461 @@
+{
+  "owner": "P4-operations-technician",
+  "tenants": [
+    {
+      "key": "alpha",
+      "tenant_id": "05539870-93ff-48f5-9ce7-b43918b9cca7",
+      "url": "https://p4-alpha-394203.p2-dec09a.localhost:8445",
+      "site_key": "p4-alpha-394203.p2-dec09a.localhost",
+      "company": "P4 Đông Á Synthetic",
+      "price_list": "P4 Selling VND",
+      "supplier": "P4 Supplier alpha",
+      "scopes": [
+        {
+          "company": "P4 Đông Á Synthetic",
+          "customer": "P4 Customer A",
+          "site": "843th69j6e",
+          "key": "A",
+          "equipment": "84467up99d",
+          "agreement": "84506dn1dd",
+          "pm_plan": "84iata99gd",
+          "warehouses": {
+            "main": "P4 A main - T6C5E905",
+            "van": "P4 A van - T6C5E905",
+            "rejected": "P4 A rejected - T6C5E905",
+            "race": "P4 A race - T6C5E905"
+          },
+          "requests": [
+            "84j7gt5occ",
+            "84jt8rip77",
+            "84jqnbh7f6",
+            "84kol6jv3n",
+            "84ken8p1b5",
+            "84ksvcsshk",
+            "84khngr5sq",
+            "84kg2b8r2n",
+            "84kdv9lhir",
+            "84k0f9sfta",
+            "84k600635i",
+            "84k04vki92",
+            "84k0v9ii08",
+            "84ljd4u27e",
+            "84lpp95ltg",
+            "84l5f6uap6",
+            "84li8aa8jp",
+            "84lli86dnm",
+            "84lbhc6efl",
+            "84lb0t1cn3",
+            "84lc0k7a76"
+          ],
+          "grants": {
+            "dispatcher": [
+              "84ekv2qvo2"
+            ],
+            "accountant": [
+              "84edomamqc"
+            ],
+            "reviewer": [
+              "84et7qq03e"
+            ],
+            "revokable": [
+              "84euhgq9bg"
+            ],
+            "readonly": [
+              "84eaqmnhof"
+            ],
+            "warehouse": [
+              "84e8fnkqq4",
+              "84eod07piq",
+              "84ef76708c",
+              "84egflc38l",
+              "84e6vbcgfe",
+              "84e51fkd98"
+            ],
+            "purchasing": [
+              "84ef1glng8",
+              "84fndjppos",
+              "84ffoukcld",
+              "84fl3k3ekd",
+              "84f21fjid7",
+              "84fc7066pd"
+            ],
+            "technician": [
+              "84fa3sia3k",
+              "84fp704er3",
+              "84fsctd151",
+              "84flrbrdpo",
+              "84fctqv7pe",
+              "84fl3o9krk"
+            ],
+            "racetech": [
+              "84fj9ckfeu",
+              "84f5udcukt",
+              "84f74huch4",
+              "84f8tui0sj",
+              "84fvjjsru1",
+              "84g6sk2oht"
+            ],
+            "approver": [
+              "84gu0ubb1v"
+            ],
+            "viewer": [
+              "84gdv8b89h"
+            ]
+          }
+        },
+        {
+          "company": "P4 Đông Á Synthetic",
+          "customer": "P4 Customer B",
+          "site": "84lb6ncc17",
+          "key": "B",
+          "equipment": "84mordrl2b",
+          "agreement": "84mvm8olsc",
+          "pm_plan": "84nkhl7jce",
+          "warehouses": {
+            "main": "P4 B main - T6C5E905",
+            "van": "P4 B van - T6C5E905",
+            "rejected": "P4 B rejected - T6C5E905",
+            "race": "P4 B race - T6C5E905"
+          },
+          "requests": [
+            "84n74em98m",
+            "84o8fookn0",
+            "84osga4v74"
+          ],
+          "grants": {
+            "other": [
+              "84nd7hu59u"
+            ],
+            "othertech": [
+              "84n4t6jhpm",
+              "84na4rv37f",
+              "84nrh1ovbf"
+            ]
+          }
+        }
+      ],
+      "knowledge": "84q1rjiea8",
+      "seeded": true,
+      "personas": {
+        "manager": {
+          "email": "manager@p4.example.invalid",
+          "roles": [
+            "AIS Service Manager",
+            "Stock Manager",
+            "Purchase Manager",
+            "Accounts Manager"
+          ]
+        },
+        "dispatcher": {
+          "email": "dispatcher@p4.example.invalid",
+          "roles": [
+            "AIS Dispatcher"
+          ]
+        },
+        "warehouse": {
+          "email": "warehouse@p4.example.invalid",
+          "roles": [
+            "AIS Warehouse Keeper",
+            "Stock User"
+          ]
+        },
+        "purchasing": {
+          "email": "purchasing@p4.example.invalid",
+          "roles": [
+            "AIS Purchasing",
+            "Purchase User"
+          ]
+        },
+        "accountant": {
+          "email": "accountant@p4.example.invalid",
+          "roles": [
+            "AIS Billing Accountant",
+            "Accounts User"
+          ]
+        },
+        "reviewer": {
+          "email": "reviewer@p4.example.invalid",
+          "roles": [
+            "AIS Knowledge Reviewer"
+          ]
+        },
+        "technician": {
+          "email": "technician@p4.example.invalid",
+          "roles": [
+            "AIS Field Technician"
+          ]
+        },
+        "othertech": {
+          "email": "othertech@p4.example.invalid",
+          "roles": [
+            "AIS Field Technician"
+          ]
+        },
+        "racetech": {
+          "email": "racetech@p4.example.invalid",
+          "roles": [
+            "AIS Field Technician"
+          ]
+        },
+        "readonly": {
+          "email": "readonly@p4.example.invalid",
+          "roles": [
+            "AIS Dispatcher"
+          ]
+        },
+        "revokable": {
+          "email": "revokable@p4.example.invalid",
+          "roles": [
+            "AIS Dispatcher"
+          ]
+        },
+        "approver": {
+          "email": "approver@p4.example.invalid",
+          "roles": [
+            "AIS Customer Portal"
+          ]
+        },
+        "viewer": {
+          "email": "viewer@p4.example.invalid",
+          "roles": [
+            "AIS Customer Portal"
+          ]
+        },
+        "other": {
+          "email": "other@p4.example.invalid",
+          "roles": [
+            "AIS Customer Portal"
+          ]
+        }
+      }
+    },
+    {
+      "key": "beta",
+      "tenant_id": "7562dba1-fb53-4835-a625-412c226369d8",
+      "url": "https://p4-beta-c01fa6.p2-dec09a.localhost:8445",
+      "site_key": "p4-beta-c01fa6.p2-dec09a.localhost",
+      "company": "P4 Tây Sơn Synthetic",
+      "price_list": "P4 Selling VND",
+      "supplier": "P4 Supplier beta",
+      "scopes": [
+        {
+          "company": "P4 Tây Sơn Synthetic",
+          "customer": "P4 Customer A",
+          "site": "85jgkoqu65",
+          "key": "A",
+          "equipment": "85jqma5j84",
+          "agreement": "85kfpljqjg",
+          "pm_plan": "85r0kbovsj",
+          "warehouses": {
+            "main": "P4 A main - T9245190",
+            "van": "P4 A van - T9245190",
+            "rejected": "P4 A rejected - T9245190",
+            "race": "P4 A race - T9245190"
+          },
+          "requests": [
+            "85r1r73oe6",
+            "85rte7qlqt",
+            "85stnnhlsc",
+            "85sl8l9033",
+            "85s4a3jtj6",
+            "85snp7vb2n",
+            "85s5bt8e7b",
+            "85s4e1nn8o",
+            "85s5ddguo2",
+            "85sp4fdt3a",
+            "85s1262c0v",
+            "85t047ie4g",
+            "85t2vsoohk",
+            "85tu9djiqi",
+            "85t2g8u6hf",
+            "85t23vtjtk",
+            "85tnhjmqd1",
+            "85tligp8ph",
+            "85tve7qg39",
+            "85t3ltk8ls",
+            "85t9j7m66s"
+          ],
+          "grants": {
+            "dispatcher": [
+              "85ptol91uo"
+            ],
+            "accountant": [
+              "85pdte2rn8"
+            ],
+            "reviewer": [
+              "85pn9e3pg7"
+            ],
+            "revokable": [
+              "85pbpindai"
+            ],
+            "readonly": [
+              "85pk7phbnk"
+            ],
+            "warehouse": [
+              "85pee9m8hf",
+              "85p44klubm",
+              "85pe76rujo",
+              "85pdhe0c5v",
+              "85pljmisvq",
+              "85p3hvik23"
+            ],
+            "purchasing": [
+              "85p70t0meh",
+              "85psugjp9q",
+              "85p746amsg",
+              "85qa4a95qi",
+              "85q71u2a0s",
+              "85q0u07vfu"
+            ],
+            "technician": [
+              "85qsgrq19j",
+              "85qbku30rc",
+              "85qi6u39dp",
+              "85qe0dlnpj",
+              "85qfvh5k1e",
+              "85qcekl8lt"
+            ],
+            "racetech": [
+              "85qe6chtk5",
+              "85qdf5ti0r",
+              "85qvccqbde",
+              "85q69hq9qg",
+              "85qpfhvs3j",
+              "85qsbuv55i"
+            ],
+            "approver": [
+              "85qvlstsco"
+            ],
+            "viewer": [
+              "85q6vklqv3"
+            ]
+          }
+        },
+        {
+          "company": "P4 Tây Sơn Synthetic",
+          "customer": "P4 Customer B",
+          "site": "85ufg3cldr",
+          "key": "B",
+          "equipment": "85urebojip",
+          "agreement": "85umguo63a",
+          "pm_plan": "85v40eo266",
+          "warehouses": {
+            "main": "P4 B main - T9245190",
+            "van": "P4 B van - T9245190",
+            "rejected": "P4 B rejected - T9245190",
+            "race": "P4 B race - T9245190"
+          },
+          "requests": [
+            "85vkmnbvuf",
+            "860fsevk6k",
+            "86008lug3h"
+          ],
+          "grants": {
+            "other": [
+              "85vhchmuok"
+            ],
+            "othertech": [
+              "85vr4t7idm",
+              "85vioitaho",
+              "85vvjic906"
+            ]
+          }
+        }
+      ],
+      "knowledge": "860hh814gq",
+      "seeded": true,
+      "personas": {
+        "manager": {
+          "email": "manager@p4.example.invalid",
+          "roles": [
+            "AIS Service Manager",
+            "Stock Manager",
+            "Purchase Manager",
+            "Accounts Manager"
+          ]
+        },
+        "dispatcher": {
+          "email": "dispatcher@p4.example.invalid",
+          "roles": [
+            "AIS Dispatcher"
+          ]
+        },
+        "warehouse": {
+          "email": "warehouse@p4.example.invalid",
+          "roles": [
+            "AIS Warehouse Keeper",
+            "Stock User"
+          ]
+        },
+        "purchasing": {
+          "email": "purchasing@p4.example.invalid",
+          "roles": [
+            "AIS Purchasing",
+            "Purchase User"
+          ]
+        },
+        "accountant": {
+          "email": "accountant@p4.example.invalid",
+          "roles": [
+            "AIS Billing Accountant",
+            "Accounts User"
+          ]
+        },
+        "reviewer": {
+          "email": "reviewer@p4.example.invalid",
+          "roles": [
+            "AIS Knowledge Reviewer"
+          ]
+        },
+        "technician": {
+          "email": "technician@p4.example.invalid",
+          "roles": [
+            "AIS Field Technician"
+          ]
+        },
+        "othertech": {
+          "email": "othertech@p4.example.invalid",
+          "roles": [
+            "AIS Field Technician"
+          ]
+        },
+        "racetech": {
+          "email": "racetech@p4.example.invalid",
+          "roles": [
+            "AIS Field Technician"
+          ]
+        },
+        "readonly": {
+          "email": "readonly@p4.example.invalid",
+          "roles": [
+            "AIS Dispatcher"
+          ]
+        },
+        "revokable": {
+          "email": "revokable@p4.example.invalid",
+          "roles": [
+            "AIS Dispatcher"
+          ]
+        },
+        "approver": {
+          "email": "approver@p4.example.invalid",
+          "roles": [
+            "AIS Customer Portal"
+          ]
+        },
+        "viewer": {
+          "email": "viewer@p4.example.invalid",
+          "roles": [
+            "AIS Customer Portal"
+          ]
+        },
+        "other": {
+          "email": "other@p4.example.invalid",
+          "roles": [
+            "AIS Customer Portal"
+          ]
+        }
+      }
+    }
+  ]
+}

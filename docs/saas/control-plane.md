@@ -1,10 +1,10 @@
 # Control Plane và provisioning
 
-Status: Active | Scope: P2 local synthetic implementation và ranh giới P5/P7 | Updated: 2026-12-09
+Status: Active | Scope: P2–P5 local synthetic và ranh giới Future Work | Updated: 2026-12-10
 
 `shd_platform` chạy trên Frappe site/database riêng; site này không cài ERPNext hoặc `smart_helpdesk`. Một doanh nghiệp tương ứng một Data Plane site, database, DB principal và thư mục files riêng. Customer, SHD Site, Equipment, Agreement, Access Grant và Contact Authority vẫn là dữ liệu bên trong doanh nghiệp. [Kiến trúc](target-architecture.md), [quyết định D12/D13](decisions.md), [bàn giao P2](p2-control-plane/README.md).
 
-P2 cung cấp **một sản phẩm Smart HelpDesk, đầy đủ M01–M10**. Không có model Plan/Price Revision, tier, upgrade/downgrade hoặc entitlement theo gói. `license_state`, thời hạn được xác nhận và technical admission vẫn áp dụng. Currency VND trong onboarding profile là tiền tệ ERP được kiểm thử, không phải quyết định tiền tệ thương mại SaaS. Giá, trial, chu kỳ và hình thức mua chưa được chọn. P2 chỉ có xác nhận thủ công, không tạo payment giả hoặc invoice SaaS. Lịch sử xác nhận nằm ở License Event; đối soát thanh toán thật thuộc P5, tách M07.
+Một sản phẩm Smart HelpDesk đầy đủ M01–M10, không model Plan/Price Revision, tier, upgrade/downgrade hoặc entitlement theo gói. `license_state` và technical admission vẫn áp dụng. Currency VND trong onboarding profile là tiền tệ ERP được kiểm thử. [D18](decisions.md) thay định hướng thương mại bằng Approval-based SaaS: không SaaS payment/invoice/subscription và không bắt buộc expiry. P2 manual activation/renew/history giữ tương thích; P5 Approval tự activate sau verify/health. Native M07 giữ nguyên.
 
 ## Model đã triển khai
 
@@ -12,15 +12,15 @@ Nguồn schema duy nhất: [schema.py](../../apps/shd_platform/shd_platform/sche
 
 | DocType | Trường/khóa quan trọng | Vai trò |
 |---|---|---|
-| Platform Pool | region, capacity, Enabled/Quarantined, release_digest | Pool local có cap kỹ thuật 20 registrations chưa Archived; không phải quota thương mại. |
-| Platform Tenant | slug unique, canonical_host unique, principal, region/profile, lifecycle, provisioning_state, license_state, valid_until, version/generation, binding, last_operation | Identity doanh nghiệp và desired state. Version thay đổi khi command/operation hoàn tất; generation định danh binding. |
+| Platform Pool | region, capacity, Enabled/Quarantined, release_digest | Pool local cap kỹ thuật20 reservations chưa Archived, loại review Rejected; không quota thương mại. |
+| Platform Tenant | slug unique, canonical_host unique, principal, region/profile, lifecycle, provisioning_state, license_state, valid_until, version/generation, binding, last_operation, activation_policy, activated_at | Identity và desired state; Manual legacy/Approval mới. Version đổi khi command/operation hoàn tất; generation định danh binding. |
 | Platform Membership | unique(tenant, principal), Owner, Active/Revoked | Scope của principal trong Control Plane, không cấp quyền ERP. |
-| Platform Onboarding Request | tenant unique, principal, Requested/Verified/Rejected, request_hash, confirmed_by/at | Chứng cứ xác nhận đăng ký. Principal được operator chuẩn bị/xác minh trong profile P2. |
+| Platform Onboarding Request | tenant unique, principal, Requested/Verified/Rejected, request_hash, confirmed_by/at, admin_email/contact_name/contact_phone/requirements/review_reason | Chứng cứ đăng ký/xét duyệt; principal là authenticated CP account đã được cấp như P2, không anonymous signup. |
 | Platform Site Binding | site_key unique, unique(tenant, generation), pool, opaque resource_ref, db_identity, release_digest, Allocated/Ready/Published/Retired | Liên kết deployment; không lưu DB/Admin password. |
 | Platform Provisioning Job | kind, status/step, desired_hash/payload, generation, fence, lease_until, attempts, next_retry_at, error_code, receipts | Durable queue trong MariaDB; không phụ thuộc Redis để giữ intent. |
 | Platform Operation Attempt | unique(operation, attempt), fence, Running/Succeeded/Failed/LeaseLost, UTC timestamps | Giữ các lần thử, không ghi đè kết quả cũ bằng một nhãn PASS. |
 | Platform Request Receipt | unique(principal, method, idempotency_key), body_hash, response, http_status | Serialize replay; receipt, intent và audit commit cùng transaction HTTP. |
-| Platform Audit Log | principal, tenant/operation, action/outcome/reason, correlation_id, recorded_at, details | Lịch sử quản trị; native CRUD bị chặn. External immutable archive thuộc P7. |
+| Platform Audit Log | principal, tenant/operation, action/outcome/reason, correlation_id, recorded_at, details | Lịch sử quản trị; native CRUD bị chặn. External immutable archive thuộc Future Work. |
 | Platform Usage Event | unique(tenant, producer, event_id), site_count/provisioning_attempt, quantity, timestamps/hash | Operational usage được worker ghi, chưa phải invoice hay AI metering. |
 | Platform License Event | tenant, action, before/after_state, effective_at, valid_until, reference, reason, confirmed_by | Kích hoạt, ngưng, tiếp tục, gia hạn, hết hạn; không tự suy ra đã thanh toán. |
 | Platform Registry Publication | unique(pool, generation), Prepared/Published/RolledBack/Failed, hash, manifest, details | Ledger công bố ingress, độc lập binding generation. |
@@ -38,7 +38,7 @@ erDiagram
     POOL ||--o{ REGISTRY_PUBLICATION : publishes
 ~~~
 
-Model Domain/custom-domain verification, billing provider inbox, invoices, external usage ingestion và backup catalog chưa triển khai trong P2. Host local được sinh từ slug và suffix cố định, không nhận domain/path tùy ý. Chưa có pool migration, restore writer mới hoặc purge API.
+Model Domain/custom-domain verification, external technical usage ingestion và backup catalog chưa triển khai trong P2. Commercial billing/invoice/provider inbox không thuộc mô hình P5 theo D18. Host local được sinh từ slug và suffix cố định, không nhận domain/path tùy ý. Chưa có pool migration, restore writer mới hoặc purge API.
 
 ## Lifecycle và quyền sử dụng
 
@@ -51,7 +51,7 @@ stateDiagram-v2
     Provisioning --> Failed: exhausted or ManualReview
     Failed --> Provisioning: audited retry, same operation
     Failed --> Ready: inspect + reviewed adopt
-    Ready --> Active: manual license + verified activation
+    Ready --> Active: approved automatic / legacy manual activation
     Active --> Suspended: suspend or license expiry
     Suspended --> Active: resume with valid license
     Active --> Decommissioning
@@ -61,12 +61,12 @@ stateDiagram-v2
     Decommissioning --> Archived: disable + unpublish, retain data
 ~~~
 
-- `lifecycle`, `provisioning_state` và `license_state` là ba trục riêng. Ready/Pending chưa có route sử dụng; thành công provisioning không tự cấp license.
-- Admin phải gửi `expected_version`, reason và idempotency key. Owner chỉ đăng ký, đọc scope và theo dõi. Admin Control Plane không được tạo user đọc ERP toàn cục.
+- `lifecycle`, `provisioning_state` và `license_state` là ba trục riêng. Ready/Pending chưa có route sử dụng; P2 legacy provisioning không tự cấp license; P5 Approval mode tự enqueue activate sau verify và Admin approval, trong cùng transaction hoàn tất parent.
+- Admin phải gửi `expected_version`, reason và idempotency key. Owner chỉ đăng ký, đọc scope và theo dõi; không được confirm/reject/activate. P5 bổ sung reject có lý do trên Onboarding Request (Requested/Verified/Rejected), không tạo site cho request bị từ chối. Admin Control Plane không được tạo user đọc ERP toàn cục.
 - Activate/resume/renew yêu cầu provisioning Ready; thời hạn nếu có phải là RFC3339 có UTC offset và lớn hơn DB UTC clock. Không mặc định trial, tháng/năm hoặc ngày hết hạn thương mại. `site_url` chỉ trả khi lifecycle/activation/time đều hợp lệ.
 - Suspend cập nhật policy site trước, tắt scheduler admission và xóa session native; sau đó công bố route 403. HTTP/job admission đọc config mới; queued jobs bị từ chối giữ failure để requeue có kiểm sau resume. Transaction/job đã được admission được hoàn tất/rollback theo workflow native; không kill worker nghiệp vụ để ngắt transaction.
 - Guard UTC ở Data Plane chặn request/job hết hạn kể cả Control Plane tạm ngừng. Reconciler ghi Expired/License Event và job `expire` để đồng bộ trạng thái Suspended. Admin có thể resume với thời hạn mới được xác nhận.
-- Decommission chỉ freeze/unpublish và Archived; không DROP database, xóa files hoặc purge. Retention/export/purge production phải có policy và operation riêng ở P7.
+- Decommission chỉ freeze/unpublish và Archived; không DROP database, xóa files hoặc purge. Retention/export/purge production phải có policy và operation riêng ở Future Work.
 
 Điều kiện thực thi nằm tại [service.py](../../apps/shd_platform/shd_platform/service.py), [jobs.py](../../apps/shd_platform/shd_platform/jobs.py) và [tenant_boundary.py](../../apps/smart_helpdesk/smart_helpdesk/tenant_boundary.py).
 
@@ -103,7 +103,7 @@ Nếu site đã có business data trong lúc onboarding: cách ly → Admin `ins
 
 Filesystem generation thấp hơn ledger Published bị từ chối; signed effect cao hơn ledger sau crash được reconcile/audit trước khi tiếp tục. Unsigned bootstrap chỉ hợp lệ generation 0 rỗng. Mọi entry phải đúng suffix/slug và matching site tenant/generation. Không chỉ kiểm chữ ký rồi tin một path tùy ý. Secret ingress chỉ nằm trong executor-owned config, không có trong DTO.
 
-Data Plane dùng native web/RQ/realtime và scheduler có registry projection chỉ đọc. Profile local dùng DNS shim chỉ trong Node realtime process để resolve các host đã đăng ký sang loopback; không sửa hosts toàn máy cho mỗi signup và không tắt TLS validation. Production dùng DNS/service networking của P7. Unknown host 421, site chưa công bố không được truy cập; suspended host 403. Trusted ingress và session/CSRF giữ contract P1.
+Data Plane dùng native web/RQ/realtime và scheduler có registry projection chỉ đọc. Profile local dùng DNS shim chỉ trong Node realtime process để resolve các host đã đăng ký sang loopback; không sửa hosts toàn máy cho mỗi signup và không tắt TLS validation. Production dùng DNS/service networking của Future Work. Unknown host 421, site chưa công bố không được truy cập; suspended host 403. Trusted ingress và session/CSRF giữ contract P1.
 
 ## Platform RPC v1
 
@@ -112,12 +112,13 @@ Base: `/api/method/shd_platform.api.v1.<method>` trên Control Plane. Frappe b�
 | Method | Input và output | Quyền |
 |---|---|---|
 | GET bootstrap | user/role capabilities, CSRF, product, single_product, supported region/profile | Guest chỉ nhận bootstrap công khai; không có danh sách tenant. |
-| POST request_tenant | `{payload:{slug,display_name,region,profile}, idempotency_key}` → 201 tenant | Enabled Owner/Admin, identity lấy từ session. |
-| GET list_tenants | limit 1–100, optional signed cursor → scoped items/next_cursor | Owner chỉ membership Active, Admin registry. Cursor buộc actor/role/sort và hết hạn 15 phút. |
+| POST request_tenant | Legacy `{payload:{slug,display_name,region,profile}, idempotency_key}` →201; P5 thêm activation_policy/admin_email/contact_name/contact_phone/requirements | Enabled Owner/Admin, identity từ session; Approval yêu cầu admin_email đúng actor và contact_name hợp lệ. |
+| GET list_tenants | limit1–100, optional search≤100/review_status/lifecycle/signed cursor → scoped items/next_cursor | Owner chỉ active membership, Admin metadata. Cursor bound actor/role/sort/filter, expiry15 phút. |
 | GET get_tenant | tenant_id → states/version/modules/actions/site_url | Scope ngoài quyền trả 404. |
-| POST request_operation | `{payload:{tenant_id,kind,expected_version,reason,valid_until?,reference?,adoption_hash?}, idempotency_key}` → 202 operation ID | Admin; inspect/adopt cần review riêng. |
+| POST request_operation | `{payload:{tenant_id,kind,expected_version,reason,valid_until?,reference?,adoption_hash?}, idempotency_key}` →202 operation; reject→200, operation_id:null | Admin; reason required, reject giữ history không job; inspect/adopt cần review riêng. Legacy validity/reference vẫn tương thích. |
 | GET get_operation | operation_id → state/step/attempts/error/completed_steps | Owner cùng tenant hoặc Admin. Inspection hash/counts chỉ Admin. |
-| GET get_usage | tenant_id → site_count/provisioning_attempt totals, manual_activation, price:null | Scoped; không giả định số tiền đã thu. |
+| GET get_usage | tenant_id → site_count/provisioning_attempt totals, manual_activation, price:null | Scoped; deprecated compatibility metadata, không billing pipeline. |
+| GET get_history | tenant_id, limit1–100, signed cursor → metadata items/next_cursor | Owner/Admin cùng tenant, newest-first UTC audit, cursor actor/tenant-bound; không details/payload/secrets. |
 
 Không có HTTP shell, arbitrary site config, multi-plan, payment webhook, provider checkout hoặc external usage ingest trong P2. Registration và lifecycle có giới hạn kỹ thuật 120 POST/phút/principal, Redis atomic counter theo Control DB; capacity pool là một giới hạn khác.
 
@@ -137,4 +138,16 @@ Receipt unique theo actor/method/key. PK upsert và current locking reads serial
 
 ## Phạm vi đã kiểm và phần còn lại
 
-Các run ở [acceptance P2](p2-control-plane/README.md) phân biệt HTTP/native/OS/process/browser. Source có code không tự tạo PASS. P1 raw evidence giữ nguyên; fresh wrapper trong P2 là một lần kiểm riêng. P7 còn HA, signed image/promotion, managed DNS/TLS, external immutable audit/vault, resource supervision, tested production restore và onboarding invitation delivery. P5 còn quyết định thương mại và payment reconciliation cho **một sản phẩm**.
+Các run ở [acceptance P2](p2-control-plane/README.md) phân biệt HTTP/native/OS/process/browser. Source có code không tự tạo PASS. P1 raw evidence giữ nguyên; fresh wrapper trong P2 là một lần kiểm riêng. [P5 acceptance](p5-enterprise-onboarding/acceptance.md) map onboarding/approval/admission. Future Work còn HA, signed image/promotion, managed DNS/TLS, external immutable audit/vault, resource supervision, tested production restore và external invitation delivery; không dependency commercial payment.
+
+## P5 approval-based extensions — Verified local synthetic
+
+[D18](decisions.md) supersedes hướng commercial billing/licensing, giữ các tên field/API license như technical admission contract. Không SaaS thanh toán/invoice/subscription/renewal order và không bắt buộc expiry; NULL valid_until đã được guard P2 hỗ trợ, không dùng ngày giả. Existing bounded/manual tenants và lịch sử giữ nguyên.
+
+Không thêm DocType: Tenant có activation_policy Manual/Approval và activated_at; Onboarding Request có admin_email/contact_name/contact_phone/requirements/review_reason. API request_tenant giữ payload P2 hợp lệ, Console mới gửi Approval + contact; email phải là authenticated CP owner. Confirm/reject Admin-only serialized theo tenant version. Reject giữ history/slug, không cấp binding hoặc physical reservation. Approval provision success và child activate intent được commit cùng transaction; reuse worker fencing/retry/health/registry. Chi tiết implementation và gates tại [P5](p5-enterprise-onboarding/README.md).
+
+Native owner setup dùng Frappe reset key có hash/expiry/one-time và /update-password. Local synthetic outbox private thuộc executor; CP API không nhận URL/token. External SMTP delivery và public anonymous CP signup chưa được xác minh. Không gọi local mailbox là production delivery. Existing CP account được cấp role SHD Tenant Owner như P2.
+
+## Final evaluation theo D20
+
+Tám phase chính thức P0–P7; P7 là [Experimental Evaluation & Final Acceptance](p7-experimental-evaluation/README.md). Production cloud/HA/CI-CD/advanced monitoring/DR là Deferred Future Work, không prerequisite local MVP. Model thật NOT RUN theo người dùng. [Final delivery](final-delivery/README.md) dẫn current source/acceptance; historical reports không thay fresh tests.

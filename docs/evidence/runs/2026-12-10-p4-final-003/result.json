@@ -1,0 +1,2009 @@
+{
+  "run_id": "2026-12-10-p4-final-003",
+  "started_at": "2026-12-10T06:27:59.973066+00:00",
+  "task_ids": [
+    "P4-Operations",
+    "P4-Technician",
+    "P4-UAT"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "browser",
+  "environment": {
+    "browser": "Existing visible Microsoft Edge via task-scoped chrome-devtools MCP copy",
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "WorkspaceBrowser real native MCP actions",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "01-intake-filled",
+      "status": "PASS",
+      "expected": [
+        "P4 FINAL003 — bơm rung, ba chi tiết, mua bù và nghiệm thu",
+        "P4-PUMP-A"
+      ],
+      "actual": {
+        "snapshot": "snapshots/01-intake-filled.txt",
+        "screenshot": "screenshots/01-intake-filled.png",
+        "checks": {}
+      },
+      "explanation": "Khách chọn Site A và bơm A, tạo yêu cầu mới cho lượt chốt source006.",
+      "document_ids": []
+    },
+    {
+      "test_id": "02-intake-confirm",
+      "status": "PASS",
+      "expected": [
+        "Gửi yêu cầu bảo trì?",
+        "P4 FINAL003 — bơm rung, ba chi tiết, mua bù và nghiệm thu"
+      ],
+      "actual": {
+        "snapshot": "snapshots/02-intake-confirm.txt",
+        "screenshot": "screenshots/02-intake-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng yêu cầu; thử double-click submit, giữ một intent.",
+      "document_ids": []
+    },
+    {
+      "test_id": "03-request-received",
+      "status": "PASS",
+      "expected": [
+        "g4o8p9ep21",
+        "P4 FINAL003 — bơm rung, ba chi tiết, mua bù và nghiệm thu"
+      ],
+      "actual": {
+        "snapshot": "snapshots/03-request-received.txt",
+        "screenshot": "screenshots/03-request-received.png",
+        "checks": {}
+      },
+      "explanation": "Double-click tạo một Request; backend idempotency giữ authority.",
+      "document_ids": []
+    },
+    {
+      "test_id": "04-ops-request",
+      "status": "PASS",
+      "expected": [
+        "g4o8p9ep21",
+        "P4 Customer A"
+      ],
+      "actual": {
+        "snapshot": "snapshots/04-ops-request.txt",
+        "screenshot": "screenshots/04-ops-request.png",
+        "checks": {}
+      },
+      "explanation": "Điều phối mở chính Request khách vừa gửi, cùng dữ liệu backend.",
+      "document_ids": []
+    },
+    {
+      "test_id": "05-triage-filled",
+      "status": "PASS",
+      "expected": [
+        "84506dn1dd"
+      ],
+      "actual": {
+        "snapshot": "snapshots/05-triage-filled.txt",
+        "screenshot": "screenshots/05-triage-filled.png",
+        "checks": {}
+      },
+      "explanation": "Triage áp dụng entitlement và SLA hiện tại.",
+      "document_ids": [
+        "g4o8p9ep21"
+      ]
+    },
+    {
+      "test_id": "05-triage-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/05-triage-confirm.txt",
+        "screenshot": "screenshots/05-triage-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Triage áp dụng entitlement và SLA hiện tại.",
+      "document_ids": [
+        "g4o8p9ep21"
+      ]
+    },
+    {
+      "test_id": "06-triaged",
+      "status": "PASS",
+      "expected": [
+        "Hạn phản hồi",
+        "Hạn khôi phục"
+      ],
+      "actual": {
+        "snapshot": "snapshots/06-triaged.txt",
+        "screenshot": "screenshots/06-triaged.png",
+        "checks": {}
+      },
+      "explanation": "Incident và hạn SLA được đọc lại từ backend.",
+      "document_ids": []
+    },
+    {
+      "test_id": "07-response-filled",
+      "status": "PASS",
+      "expected": [
+        "P4 FINAL003"
+      ],
+      "actual": {
+        "snapshot": "snapshots/07-response-filled.txt",
+        "screenshot": "screenshots/07-response-filled.png",
+        "checks": {}
+      },
+      "explanation": "Phản hồi đầu tiên dùng server timestamp, intent giữ nguyên.",
+      "document_ids": [
+        "g4o8p9ep21"
+      ]
+    },
+    {
+      "test_id": "07-response-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/07-response-confirm.txt",
+        "screenshot": "screenshots/07-response-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Phản hồi đầu tiên dùng server timestamp, intent giữ nguyên.",
+      "document_ids": [
+        "g4o8p9ep21"
+      ]
+    },
+    {
+      "test_id": "08-responded",
+      "status": "PASS",
+      "expected": [
+        "Đã phản hồi lúc"
+      ],
+      "actual": {
+        "snapshot": "snapshots/08-responded.txt",
+        "screenshot": "screenshots/08-responded.png",
+        "checks": {}
+      },
+      "explanation": "Hồ sơ có mốc phản hồi thật và timeline.",
+      "document_ids": []
+    },
+    {
+      "test_id": "09-work-filled",
+      "status": "PASS",
+      "expected": [
+        "P4 FINAL003 kiểm bơm"
+      ],
+      "actual": {
+        "snapshot": "snapshots/09-work-filled.txt",
+        "screenshot": "screenshots/09-work-filled.png",
+        "checks": {}
+      },
+      "explanation": "Tạo gói bắt buộc đúng nguồn Incident.",
+      "document_ids": [
+        "g4o8p9ep21"
+      ]
+    },
+    {
+      "test_id": "09-work-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/09-work-confirm.txt",
+        "screenshot": "screenshots/09-work-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Tạo gói bắt buộc đúng nguồn Incident.",
+      "document_ids": [
+        "g4o8p9ep21"
+      ]
+    },
+    {
+      "test_id": "10-work-planned",
+      "status": "PASS",
+      "expected": [
+        "gai9jf9vam",
+        "Chờ phân công"
+      ],
+      "actual": {
+        "snapshot": "snapshots/10-work-planned.txt",
+        "screenshot": "screenshots/10-work-planned.png",
+        "checks": {}
+      },
+      "explanation": "WO mới Planned, chưa giả định đủ vật tư.",
+      "document_ids": []
+    },
+    {
+      "test_id": "11-material-plan-filled",
+      "status": "PASS",
+      "expected": [
+        "P4-FINAL3-PART",
+        "3"
+      ],
+      "actual": {
+        "snapshot": "snapshots/11-material-plan-filled.txt",
+        "screenshot": "screenshots/11-material-plan-filled.png",
+        "checks": {}
+      },
+      "explanation": "Khai báo ba chi tiết; row-add không tự submit form.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam"
+      ]
+    },
+    {
+      "test_id": "11-material-plan-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/11-material-plan-confirm.txt",
+        "screenshot": "screenshots/11-material-plan-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Khai báo ba chi tiết; row-add không tự submit form.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam"
+      ]
+    },
+    {
+      "test_id": "12-material-planned",
+      "status": "PASS",
+      "expected": [
+        "P4-FINAL3-PART"
+      ],
+      "actual": {
+        "snapshot": "snapshots/12-material-planned.txt",
+        "screenshot": "screenshots/12-material-planned.png",
+        "checks": {}
+      },
+      "explanation": "Plan line ghi qua handler hiện tại, không tự trừ tồn UI.",
+      "document_ids": []
+    },
+    {
+      "test_id": "13-estimate-filled",
+      "status": "PASS",
+      "expected": [
+        "P4-FINAL3-PART",
+        "125000",
+        "2026-12-14T23:00"
+      ],
+      "actual": {
+        "snapshot": "snapshots/13-estimate-filled.txt",
+        "screenshot": "screenshots/13-estimate-filled.png",
+        "checks": {}
+      },
+      "explanation": "Dự toán375000 VND và hạn đầy đủ ngày giờ; currency từ Company nguồn.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam"
+      ]
+    },
+    {
+      "test_id": "13-estimate-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/13-estimate-confirm.txt",
+        "screenshot": "screenshots/13-estimate-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Dự toán375000 VND và hạn đầy đủ ngày giờ; currency từ Company nguồn.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam"
+      ]
+    },
+    {
+      "test_id": "14-estimate-published",
+      "status": "PASS",
+      "expected": [
+        "ge3s3anllv",
+        "375.000"
+      ],
+      "actual": {
+        "snapshot": "snapshots/14-estimate-published.txt",
+        "screenshot": "screenshots/14-estimate-published.png",
+        "checks": {}
+      },
+      "explanation": "Dự toán chờ khách duyệt thực.",
+      "document_ids": []
+    },
+    {
+      "test_id": "15-customer-quote",
+      "status": "PASS",
+      "expected": [
+        "ge3s3anllv",
+        "375.000"
+      ],
+      "actual": {
+        "snapshot": "snapshots/15-customer-quote.txt",
+        "screenshot": "screenshots/15-customer-quote.png",
+        "checks": {}
+      },
+      "explanation": "Khách đọc cùng dự toán375000 và Contact Authority hiện hành.",
+      "document_ids": []
+    },
+    {
+      "test_id": "16-quote-confirm",
+      "status": "PASS",
+      "expected": [
+        "Xác nhận duyệt chi phí",
+        "checked"
+      ],
+      "actual": {
+        "snapshot": "snapshots/16-quote-confirm.txt",
+        "screenshot": "screenshots/16-quote-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận dự toán hiện hành trước gửi quyết định.",
+      "document_ids": []
+    },
+    {
+      "test_id": "17-quote-approved",
+      "status": "PASS",
+      "expected": [
+        "Đã duyệt"
+      ],
+      "actual": {
+        "snapshot": "snapshots/17-quote-approved.txt",
+        "screenshot": "screenshots/17-quote-approved.png",
+        "checks": {}
+      },
+      "explanation": "Binding estimate được backend kiểm và lưu quyết định.",
+      "document_ids": []
+    },
+    {
+      "test_id": "18-date-contract",
+      "status": "PASS",
+      "expected": [
+        "2026-12-11"
+      ],
+      "actual": {
+        "snapshot": "snapshots/18-date-contract.txt",
+        "screenshot": "screenshots/18-date-contract.png",
+        "checks": {
+          "date_type": true
+        }
+      },
+      "explanation": "Ngày cần hàng là Date đúng schema/handler, không hứa lưu giờ.",
+      "document_ids": []
+    },
+    {
+      "test_id": "18b-demand-filled",
+      "status": "PASS",
+      "expected": [
+        "P4-FINAL3-PART",
+        "3"
+      ],
+      "actual": {
+        "snapshot": "snapshots/18b-demand-filled.txt",
+        "screenshot": "screenshots/18b-demand-filled.png",
+        "checks": {}
+      },
+      "explanation": "Demand3 chi tiết gắn WO/kho đúng scope, cần ngày11/12.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv"
+      ]
+    },
+    {
+      "test_id": "18b-demand-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/18b-demand-confirm.txt",
+        "screenshot": "screenshots/18b-demand-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Demand3 chi tiết gắn WO/kho đúng scope, cần ngày11/12.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv"
+      ]
+    },
+    {
+      "test_id": "19-purchasing-demand",
+      "status": "PASS",
+      "expected": [
+        "gtohfutn5s",
+        "P4-FINAL3-PART"
+      ],
+      "actual": {
+        "snapshot": "snapshots/19-purchasing-demand.txt",
+        "screenshot": "screenshots/19-purchasing-demand.png",
+        "checks": {}
+      },
+      "explanation": "Purchasing đọc cùng nhu cầu, không có nút tự approve PO.",
+      "document_ids": []
+    },
+    {
+      "test_id": "20-requisition-filled",
+      "status": "PASS",
+      "expected": [
+        "P4-FINAL3-PART"
+      ],
+      "actual": {
+        "snapshot": "snapshots/20-requisition-filled.txt",
+        "screenshot": "screenshots/20-requisition-filled.png",
+        "checks": {}
+      },
+      "explanation": "Allocation tồn đầu1 và MR phần thiếu ròng2.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "20-requisition-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/20-requisition-confirm.txt",
+        "screenshot": "screenshots/20-requisition-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Allocation tồn đầu1 và MR phần thiếu ròng2.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "21-requisition",
+      "status": "PASS",
+      "expected": [
+        "Material Request"
+      ],
+      "actual": {
+        "snapshot": "snapshots/21-requisition.txt",
+        "screenshot": "screenshots/21-requisition.png",
+        "checks": {}
+      },
+      "explanation": "Native MR và source allocation hiện hành.",
+      "document_ids": []
+    },
+    {
+      "test_id": "22-primary-po-filled",
+      "status": "PASS",
+      "expected": [
+        "P4 Supplier alpha",
+        "50000"
+      ],
+      "actual": {
+        "snapshot": "snapshots/22-primary-po-filled.txt",
+        "screenshot": "screenshots/22-primary-po-filled.png",
+        "checks": {}
+      },
+      "explanation": "Lập PO nháp cho thiếu ròng, chưa tự duyệt.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "22-primary-po-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/22-primary-po-confirm.txt",
+        "screenshot": "screenshots/22-primary-po-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Lập PO nháp cho thiếu ròng, chưa tự duyệt.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "23-po-draft",
+      "status": "PASS",
+      "expected": [
+        "PUR-ORD"
+      ],
+      "actual": {
+        "snapshot": "snapshots/23-po-draft.txt",
+        "screenshot": "screenshots/23-po-draft.png",
+        "checks": {}
+      },
+      "explanation": "PO draft native có binding, maker không được approve.",
+      "document_ids": []
+    },
+    {
+      "test_id": "24-primary-approve-filled",
+      "status": "PASS",
+      "expected": [
+        "P4 FINAL003 duyệt"
+      ],
+      "actual": {
+        "snapshot": "snapshots/24-primary-approve-filled.txt",
+        "screenshot": "screenshots/24-primary-approve-filled.png",
+        "checks": {}
+      },
+      "explanation": "Manager khác người lập kiểm current native binding.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "24-primary-approve-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/24-primary-approve-confirm.txt",
+        "screenshot": "screenshots/24-primary-approve-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Manager khác người lập kiểm current native binding.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "25-primary-ordered",
+      "status": "PASS",
+      "expected": [
+        "Đã đặt hàng"
+      ],
+      "actual": {
+        "snapshot": "snapshots/25-primary-ordered.txt",
+        "screenshot": "screenshots/25-primary-ordered.png",
+        "checks": {}
+      },
+      "explanation": "PO submit giữ maker/checker và Demand Ordered.",
+      "document_ids": []
+    },
+    {
+      "test_id": "25b-real-shortage",
+      "status": "FAIL",
+      "expected": [
+        "P4-FINAL3-PART",
+        "Chưa giữ đủ vật tư"
+      ],
+      "actual": {
+        "snapshot": "snapshots/25b-real-shortage.txt",
+        "screenshot": "screenshots/25b-real-shortage.png",
+        "checks": {
+          "planned3_held1_short2": false
+        }
+      },
+      "explanation": "Readiness phân biệt đã đặt mua và vật tư thực sự giữ: planned3,held1,short2.",
+      "document_ids": []
+    },
+    {
+      "test_id": "26-primary-receipt-filled",
+      "status": "PASS",
+      "expected": [
+        "1",
+        "P4 A rejected - T6C5E905"
+      ],
+      "actual": {
+        "snapshot": "snapshots/26-primary-receipt-filled.txt",
+        "screenshot": "screenshots/26-primary-receipt-filled.png",
+        "checks": {}
+      },
+      "explanation": "Nhận1 đạt,1 không đạt vào kho cách ly; không dùng hàng reject.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "26-primary-receipt-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/26-primary-receipt-confirm.txt",
+        "screenshot": "screenshots/26-primary-receipt-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Nhận1 đạt,1 không đạt vào kho cách ly; không dùng hàng reject.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "27-primary-partial",
+      "status": "PASS",
+      "expected": [
+        "Đáp ứng một phần"
+      ],
+      "actual": {
+        "snapshot": "snapshots/27-primary-partial.txt",
+        "screenshot": "screenshots/27-primary-partial.png",
+        "checks": {}
+      },
+      "explanation": "Demand còn thiếu1 sau native receipt.",
+      "document_ids": []
+    },
+    {
+      "test_id": "28-supplement-filled",
+      "status": "PASS",
+      "expected": [
+        "P4 Supplier alpha",
+        "50000"
+      ],
+      "actual": {
+        "snapshot": "snapshots/28-supplement-filled.txt",
+        "screenshot": "screenshots/28-supplement-filled.png",
+        "checks": {}
+      },
+      "explanation": "Đề xuất mua bù phần thiếu sau kiểm nhận.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "28-supplement-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/28-supplement-confirm.txt",
+        "screenshot": "screenshots/28-supplement-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Đề xuất mua bù phần thiếu sau kiểm nhận.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "29-supplement-draft",
+      "status": "PASS",
+      "expected": [
+        "ha2ibhn45m",
+        "PUR-ORD"
+      ],
+      "actual": {
+        "snapshot": "snapshots/29-supplement-draft.txt",
+        "screenshot": "screenshots/29-supplement-draft.png",
+        "checks": {}
+      },
+      "explanation": "Nguồn mua bù có PO/binding riêng.",
+      "document_ids": []
+    },
+    {
+      "test_id": "30-supplement-approve-filled",
+      "status": "PASS",
+      "expected": [
+        "P4 FINAL003 duyệt"
+      ],
+      "actual": {
+        "snapshot": "snapshots/30-supplement-approve-filled.txt",
+        "screenshot": "screenshots/30-supplement-approve-filled.png",
+        "checks": {}
+      },
+      "explanation": "Kiểm revision/binding và maker/checker nguồn mua bù.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "30-supplement-approve-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/30-supplement-approve-confirm.txt",
+        "screenshot": "screenshots/30-supplement-approve-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Kiểm revision/binding và maker/checker nguồn mua bù.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "31-supplement-ordered",
+      "status": "PASS",
+      "expected": [
+        "Đã đặt hàng"
+      ],
+      "actual": {
+        "snapshot": "snapshots/31-supplement-ordered.txt",
+        "screenshot": "screenshots/31-supplement-ordered.png",
+        "checks": {}
+      },
+      "explanation": "PO mua bù submit qua native adapter.",
+      "document_ids": []
+    },
+    {
+      "test_id": "32-supplement-receipt-filled",
+      "status": "PASS",
+      "expected": [
+        "1",
+        "0"
+      ],
+      "actual": {
+        "snapshot": "snapshots/32-supplement-receipt-filled.txt",
+        "screenshot": "screenshots/32-supplement-receipt-filled.png",
+        "checks": {}
+      },
+      "explanation": "Nhận đúng nguồn mua bù; demand/PO cố định trong ngữ cảnh.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "32-supplement-receipt-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/32-supplement-receipt-confirm.txt",
+        "screenshot": "screenshots/32-supplement-receipt-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Nhận đúng nguồn mua bù; demand/PO cố định trong ngữ cảnh.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "33-demand-fulfilled",
+      "status": "PASS",
+      "expected": [
+        "Fulfilled"
+      ],
+      "actual": {
+        "snapshot": "snapshots/33-demand-fulfilled.txt",
+        "screenshot": "screenshots/33-demand-fulfilled.png",
+        "checks": {}
+      },
+      "explanation": "Đủ3 từ tồn1 + đạt1 + mua bù1; hàng reject không tính sẵn sàng.",
+      "document_ids": []
+    },
+    {
+      "test_id": "34-dispatch-window",
+      "status": "PASS",
+      "expected": [
+        "2026-12-11T18:00",
+        "2026-12-11T18:30"
+      ],
+      "actual": {
+        "snapshot": "snapshots/34-dispatch-window.txt",
+        "screenshot": "screenshots/34-dispatch-window.png",
+        "checks": {}
+      },
+      "explanation": "Điều phối chọn lịch18:00–18:30 và kỹ năng, khác lịch đã dùng trước.",
+      "document_ids": []
+    },
+    {
+      "test_id": "35-candidates",
+      "status": "PASS",
+      "expected": [
+        "P4 fieldtech",
+        "Chọn kỹ thuật viên"
+      ],
+      "actual": {
+        "snapshot": "snapshots/35-candidates.txt",
+        "screenshot": "screenshots/35-candidates.png",
+        "checks": {}
+      },
+      "explanation": "Native candidate query kiểm availability, skill, booking và vật tư.",
+      "document_ids": []
+    },
+    {
+      "test_id": "36-assign-filled",
+      "status": "PASS",
+      "expected": [
+        "fieldtech@p4.example.invalid",
+        "P4-pump"
+      ],
+      "actual": {
+        "snapshot": "snapshots/36-assign-filled.txt",
+        "screenshot": "screenshots/36-assign-filled.png",
+        "checks": {}
+      },
+      "explanation": "Command assign giữ revision và kiểm shared resource locks.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "36-assign-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/36-assign-confirm.txt",
+        "screenshot": "screenshots/36-assign-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Command assign giữ revision và kiểm shared resource locks.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "37-assigned",
+      "status": "PASS",
+      "expected": [
+        "P4 FINAL003 kiểm bơm"
+      ],
+      "actual": {
+        "snapshot": "snapshots/37-assigned.txt",
+        "screenshot": "screenshots/37-assigned.png",
+        "checks": {}
+      },
+      "explanation": "Lịch native cập nhật cùng Work Order nguồn.",
+      "document_ids": []
+    },
+    {
+      "test_id": "38-mobile-jobs",
+      "status": "PASS",
+      "expected": [
+        "P4 FINAL003 kiểm bơm"
+      ],
+      "actual": {
+        "snapshot": "snapshots/38-mobile-jobs.txt",
+        "screenshot": "screenshots/38-mobile-jobs.png",
+        "checks": {}
+      },
+      "explanation": "KTV390px nhận công việc thật được giao.",
+      "document_ids": []
+    },
+    {
+      "test_id": "39-preparation",
+      "status": "PASS",
+      "expected": [
+        "P4-FINAL3-PART",
+        "Bắt đầu lượt thực hiện"
+      ],
+      "actual": {
+        "snapshot": "snapshots/39-preparation.txt",
+        "screenshot": "screenshots/39-preparation.png",
+        "checks": {}
+      },
+      "explanation": "KTV kiểm thiết bị, approval và reservations đã đủ3.",
+      "document_ids": []
+    },
+    {
+      "test_id": "40-start-filled",
+      "status": "PASS",
+      "expected": [
+        "Bắt đầu lượt"
+      ],
+      "actual": {
+        "snapshot": "snapshots/40-start-filled.txt",
+        "screenshot": "screenshots/40-start-filled.png",
+        "checks": {}
+      },
+      "explanation": "Bắt đầu visit với server timestamp, assignment và native gate.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "40-start-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/40-start-confirm.txt",
+        "screenshot": "screenshots/40-start-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Bắt đầu visit với server timestamp, assignment và native gate.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "41-started",
+      "status": "PASS",
+      "expected": [
+        "Ghi xuất dùng P4-FINAL3-PART"
+      ],
+      "actual": {
+        "snapshot": "snapshots/41-started.txt",
+        "screenshot": "screenshots/41-started.png",
+        "checks": {}
+      },
+      "explanation": "Visit đang mở mới cho phép xuất dùng.",
+      "document_ids": []
+    },
+    {
+      "test_id": "42-consume-1-filled",
+      "status": "PASS",
+      "expected": [
+        "1"
+      ],
+      "actual": {
+        "snapshot": "snapshots/42-consume-1-filled.txt",
+        "screenshot": "screenshots/42-consume-1-filled.png",
+        "checks": {}
+      },
+      "explanation": "Xuất dùng1 từ reservation thuộc visit, backend tạo native issue.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "42-consume-1-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/42-consume-1-confirm.txt",
+        "screenshot": "screenshots/42-consume-1-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Xuất dùng1 từ reservation thuộc visit, backend tạo native issue.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "43-consumed-1",
+      "status": "PASS",
+      "expected": [
+        "P4-FINAL3-PART"
+      ],
+      "actual": {
+        "snapshot": "snapshots/43-consumed-1.txt",
+        "screenshot": "screenshots/43-consumed-1.png",
+        "checks": {}
+      },
+      "explanation": "UI đọc lại tồn/giữ, không tự cập nhật ledger.",
+      "document_ids": []
+    },
+    {
+      "test_id": "42-consume-2-filled",
+      "status": "PASS",
+      "expected": [
+        "1"
+      ],
+      "actual": {
+        "snapshot": "snapshots/42-consume-2-filled.txt",
+        "screenshot": "screenshots/42-consume-2-filled.png",
+        "checks": {}
+      },
+      "explanation": "Xuất dùng1 từ reservation thuộc visit, backend tạo native issue.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "42-consume-2-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/42-consume-2-confirm.txt",
+        "screenshot": "screenshots/42-consume-2-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Xuất dùng1 từ reservation thuộc visit, backend tạo native issue.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "43-consumed-2",
+      "status": "PASS",
+      "expected": [
+        "P4-FINAL3-PART"
+      ],
+      "actual": {
+        "snapshot": "snapshots/43-consumed-2.txt",
+        "screenshot": "screenshots/43-consumed-2.png",
+        "checks": {}
+      },
+      "explanation": "UI đọc lại tồn/giữ, không tự cập nhật ledger.",
+      "document_ids": []
+    },
+    {
+      "test_id": "42-consume-3-filled",
+      "status": "PASS",
+      "expected": [
+        "1"
+      ],
+      "actual": {
+        "snapshot": "snapshots/42-consume-3-filled.txt",
+        "screenshot": "screenshots/42-consume-3-filled.png",
+        "checks": {}
+      },
+      "explanation": "Xuất dùng1 từ reservation thuộc visit, backend tạo native issue.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "42-consume-3-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/42-consume-3-confirm.txt",
+        "screenshot": "screenshots/42-consume-3-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Xuất dùng1 từ reservation thuộc visit, backend tạo native issue.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "43-consumed-3",
+      "status": "PASS",
+      "expected": [
+        "P4-FINAL3-PART"
+      ],
+      "actual": {
+        "snapshot": "snapshots/43-consumed-3.txt",
+        "screenshot": "screenshots/43-consumed-3.png",
+        "checks": {}
+      },
+      "explanation": "UI đọc lại tồn/giữ, không tự cập nhật ledger.",
+      "document_ids": []
+    },
+    {
+      "test_id": "44-file-selected",
+      "status": "PASS",
+      "expected": [
+        "38-mobile-jobs.png"
+      ],
+      "actual": {
+        "snapshot": "snapshots/44-file-selected.txt",
+        "screenshot": "screenshots/44-file-selected.png",
+        "checks": {}
+      },
+      "explanation": "PNG ảnh UI synthetic thực, không phải ảnh sửa máy công nghiệp.",
+      "document_ids": []
+    },
+    {
+      "test_id": "45-private-upload",
+      "status": "PASS",
+      "expected": [
+        "2026-12-10-p4-final-003-38-mobile-jobs.png",
+        "Tải bằng chứng riêng tư"
+      ],
+      "actual": {
+        "snapshot": "snapshots/45-private-upload.txt",
+        "screenshot": "screenshots/45-private-upload.png",
+        "checks": {}
+      },
+      "explanation": "Tệp gắn visit hiện hành, private authorization native.",
+      "document_ids": []
+    },
+    {
+      "test_id": "46-preview",
+      "status": "PASS",
+      "expected": [
+        "Ẩn ảnh"
+      ],
+      "actual": {
+        "snapshot": "snapshots/46-preview.txt",
+        "screenshot": "screenshots/46-preview.png",
+        "checks": {}
+      },
+      "explanation": "KTV chọn preview private PNG qua native File ACL.",
+      "document_ids": []
+    },
+    {
+      "test_id": "47-incomplete-filled",
+      "status": "PASS",
+      "expected": [
+        "P4 FINAL003 thay"
+      ],
+      "actual": {
+        "snapshot": "snapshots/47-incomplete-filled.txt",
+        "screenshot": "screenshots/47-incomplete-filled.png",
+        "checks": {}
+      },
+      "explanation": "Lượt1 chưa hoàn tất; giữ history và chưa restore/accept.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "47-incomplete-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/47-incomplete-confirm.txt",
+        "screenshot": "screenshots/47-incomplete-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Lượt1 chưa hoàn tất; giữ history và chưa restore/accept.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "48-incomplete",
+      "status": "PASS",
+      "expected": [
+        "Chưa hoàn thành"
+      ],
+      "actual": {
+        "snapshot": "snapshots/48-incomplete.txt",
+        "screenshot": "screenshots/48-incomplete.png",
+        "checks": {}
+      },
+      "explanation": "WO còn In progress, lượt1 Incomplete.",
+      "document_ids": []
+    },
+    {
+      "test_id": "49-time-filled",
+      "status": "PASS",
+      "expected": [
+        "0.01",
+        "0"
+      ],
+      "actual": {
+        "snapshot": "snapshots/49-time-filled.txt",
+        "screenshot": "screenshots/49-time-filled.png",
+        "checks": {}
+      },
+      "explanation": "Ghi0.01 actual/0 billable trong duration thật, không backdate.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "49-time-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/49-time-confirm.txt",
+        "screenshot": "screenshots/49-time-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Ghi0.01 actual/0 billable trong duration thật, không backdate.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "49a-duration-guard",
+      "status": "PASS",
+      "expected": [
+        "alert"
+      ],
+      "actual": {
+        "snapshot": "snapshots/49a-duration-guard.txt",
+        "screenshot": "screenshots/49a-duration-guard.png",
+        "checks": {}
+      },
+      "explanation": "Bảo vệ thời lượng:0.01 giờ vượt duration lượt chạy nhanh nên backend417 rollback; không nới invariant.",
+      "document_ids": []
+    },
+    {
+      "test_id": "49b-time-within-duration-filled",
+      "status": "PASS",
+      "expected": [
+        "0.001",
+        "0"
+      ],
+      "actual": {
+        "snapshot": "snapshots/49b-time-within-duration-filled.txt",
+        "screenshot": "screenshots/49b-time-within-duration-filled.png",
+        "checks": {}
+      },
+      "explanation": "Ghi0.001 giờ thực tế hợp lệ (3.6 giây),0 billable; sửa sau417 xác định rollback.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "49b-time-within-duration-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/49b-time-within-duration-confirm.txt",
+        "screenshot": "screenshots/49b-time-within-duration-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Ghi0.001 giờ thực tế hợp lệ (3.6 giây),0 billable; sửa sau417 xác định rollback.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "50-time-recorded",
+      "status": "PASS",
+      "expected": [
+        "0.001"
+      ],
+      "actual": {
+        "snapshot": "snapshots/50-time-recorded.txt",
+        "screenshot": "screenshots/50-time-recorded.png",
+        "checks": {}
+      },
+      "explanation": "Time Log thật nằm trong duration; không backdate hay làm tròn để vượt gate.",
+      "document_ids": []
+    },
+    {
+      "test_id": "51-second-start-filled",
+      "status": "PASS",
+      "expected": [
+        "Bắt đầu lượt"
+      ],
+      "actual": {
+        "snapshot": "snapshots/51-second-start-filled.txt",
+        "screenshot": "screenshots/51-second-start-filled.png",
+        "checks": {}
+      },
+      "explanation": "Bắt đầu visit2 và giữ history visit1/native issues.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "51-second-start-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/51-second-start-confirm.txt",
+        "screenshot": "screenshots/51-second-start-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Bắt đầu visit2 và giữ history visit1/native issues.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "52-second-active",
+      "status": "PASS",
+      "expected": [
+        "Lượt 2"
+      ],
+      "actual": {
+        "snapshot": "snapshots/52-second-active.txt",
+        "screenshot": "screenshots/52-second-active.png",
+        "checks": {}
+      },
+      "explanation": "Visit2 active, vật tư đã tiêu thụ không được xuất lần hai.",
+      "document_ids": []
+    },
+    {
+      "test_id": "53-second-finish-filled",
+      "status": "PASS",
+      "expected": [
+        "P4 FINAL003 thử áp"
+      ],
+      "actual": {
+        "snapshot": "snapshots/53-second-finish-filled.txt",
+        "screenshot": "screenshots/53-second-finish-filled.png",
+        "checks": {}
+      },
+      "explanation": "Lượt2 Completed với outcome và evidence.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "53-second-finish-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/53-second-finish-confirm.txt",
+        "screenshot": "screenshots/53-second-finish-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Lượt2 Completed với outcome và evidence.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "54-second-complete",
+      "status": "PASS",
+      "expected": [
+        "Lượt 2",
+        "Đã hoàn thành"
+      ],
+      "actual": {
+        "snapshot": "snapshots/54-second-complete.txt",
+        "screenshot": "screenshots/54-second-complete.png",
+        "checks": {}
+      },
+      "explanation": "Hai visits giữ history; lượt2 Completed.",
+      "document_ids": []
+    },
+    {
+      "test_id": "55-restore-filled",
+      "status": "PASS",
+      "expected": [
+        "Áp suất thử synthetic",
+        "bar"
+      ],
+      "actual": {
+        "snapshot": "snapshots/55-restore-filled.txt",
+        "screenshot": "screenshots/55-restore-filled.png",
+        "checks": {}
+      },
+      "explanation": "Hoàn tất kỹ thuật cần tiêu chí và số đo, backend authority.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "55-restore-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/55-restore-confirm.txt",
+        "screenshot": "screenshots/55-restore-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Hoàn tất kỹ thuật cần tiêu chí và số đo, backend authority.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "56-technical",
+      "status": "PASS",
+      "expected": [
+        "Hoàn tất kỹ thuật"
+      ],
+      "actual": {
+        "snapshot": "snapshots/56-technical.txt",
+        "screenshot": "screenshots/56-technical.png",
+        "checks": {}
+      },
+      "explanation": "WO hoàn tất kỹ thuật, còn chờ khách nghiệm thu.",
+      "document_ids": []
+    },
+    {
+      "test_id": "57-customer-restored",
+      "status": "PASS",
+      "expected": [
+        "Nghiệm thu công việc",
+        "Đã khôi phục"
+      ],
+      "actual": {
+        "snapshot": "snapshots/57-customer-restored.txt",
+        "screenshot": "screenshots/57-customer-restored.png",
+        "checks": {}
+      },
+      "explanation": "Khách đọc cùng tiến độ và action theo thẩm quyền.",
+      "document_ids": []
+    },
+    {
+      "test_id": "58-accept-confirm",
+      "status": "PASS",
+      "expected": [
+        "Xác nhận nghiệm thu",
+        "checked"
+      ],
+      "actual": {
+        "snapshot": "snapshots/58-accept-confirm.txt",
+        "screenshot": "screenshots/58-accept-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Contact Authority xác nhận đúng gói và evidence.",
+      "document_ids": []
+    },
+    {
+      "test_id": "59-accepted",
+      "status": "PASS",
+      "expected": [
+        "Khách đã nghiệm thu"
+      ],
+      "actual": {
+        "snapshot": "snapshots/59-accepted.txt",
+        "screenshot": "screenshots/59-accepted.png",
+        "checks": {}
+      },
+      "explanation": "Acceptance thật cập nhật Request và WO.",
+      "document_ids": []
+    },
+    {
+      "test_id": "60-finance-sources",
+      "status": "PASS",
+      "expected": [
+        "Nguồn vật tư để đối soát",
+        "Không có giờ tính phí"
+      ],
+      "actual": {
+        "snapshot": "snapshots/60-finance-sources.txt",
+        "screenshot": "screenshots/60-finance-sources.png",
+        "checks": {}
+      },
+      "explanation": "Kế toán thấy WO đã nghiệm thu,3 Material Use và time billable0 không lập phí.",
+      "document_ids": []
+    },
+    {
+      "test_id": "61-reconcile-1-filled",
+      "status": "PASS",
+      "expected": [
+        "125000",
+        "P4-FINAL3-PART"
+      ],
+      "actual": {
+        "snapshot": "snapshots/61-reconcile-1-filled.txt",
+        "screenshot": "screenshots/61-reconcile-1-filled.png",
+        "checks": {}
+      },
+      "explanation": "Đối soát nguồn vật tư thật theo đơn giá dự toán.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "61-reconcile-1-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/61-reconcile-1-confirm.txt",
+        "screenshot": "screenshots/61-reconcile-1-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Đối soát nguồn vật tư thật theo đơn giá dự toán.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "62-charge-1",
+      "status": "PASS",
+      "expected": [
+        "Đã đối soát"
+      ],
+      "actual": {
+        "snapshot": "snapshots/62-charge-1.txt",
+        "screenshot": "screenshots/62-charge-1.png",
+        "checks": {}
+      },
+      "explanation": "Nguồn đã đối soát bị khóa để tránh phí lần hai.",
+      "document_ids": []
+    },
+    {
+      "test_id": "61-reconcile-2-filled",
+      "status": "PASS",
+      "expected": [
+        "125000",
+        "P4-FINAL3-PART"
+      ],
+      "actual": {
+        "snapshot": "snapshots/61-reconcile-2-filled.txt",
+        "screenshot": "screenshots/61-reconcile-2-filled.png",
+        "checks": {}
+      },
+      "explanation": "Đối soát nguồn vật tư thật theo đơn giá dự toán.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "61-reconcile-2-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/61-reconcile-2-confirm.txt",
+        "screenshot": "screenshots/61-reconcile-2-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Đối soát nguồn vật tư thật theo đơn giá dự toán.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "62-charge-2",
+      "status": "PASS",
+      "expected": [
+        "Đã đối soát"
+      ],
+      "actual": {
+        "snapshot": "snapshots/62-charge-2.txt",
+        "screenshot": "screenshots/62-charge-2.png",
+        "checks": {}
+      },
+      "explanation": "Nguồn đã đối soát bị khóa để tránh phí lần hai.",
+      "document_ids": []
+    },
+    {
+      "test_id": "61-reconcile-3-filled",
+      "status": "PASS",
+      "expected": [
+        "125000",
+        "P4-FINAL3-PART"
+      ],
+      "actual": {
+        "snapshot": "snapshots/61-reconcile-3-filled.txt",
+        "screenshot": "screenshots/61-reconcile-3-filled.png",
+        "checks": {}
+      },
+      "explanation": "Đối soát nguồn vật tư thật theo đơn giá dự toán.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "61-reconcile-3-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/61-reconcile-3-confirm.txt",
+        "screenshot": "screenshots/61-reconcile-3-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Đối soát nguồn vật tư thật theo đơn giá dự toán.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "62-charge-3",
+      "status": "PASS",
+      "expected": [
+        "Đã đối soát"
+      ],
+      "actual": {
+        "snapshot": "snapshots/62-charge-3.txt",
+        "screenshot": "screenshots/62-charge-3.png",
+        "checks": {}
+      },
+      "explanation": "Nguồn đã đối soát bị khóa để tránh phí lần hai.",
+      "document_ids": []
+    },
+    {
+      "test_id": "63-invoice-filled",
+      "status": "PASS",
+      "expected": [
+        "P4 Selling VND"
+      ],
+      "actual": {
+        "snapshot": "snapshots/63-invoice-filled.txt",
+        "screenshot": "screenshots/63-invoice-filled.png",
+        "checks": {}
+      },
+      "explanation": "Lập SI nháp từ3 nguồn sau acceptance, không xuất kho lần hai.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "63-invoice-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/63-invoice-confirm.txt",
+        "screenshot": "screenshots/63-invoice-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Lập SI nháp từ3 nguồn sau acceptance, không xuất kho lần hai.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "64-invoice-linked",
+      "status": "PASS",
+      "expected": [
+        "375.000",
+        "Kiểm tra và submit hóa đơn trong Desk"
+      ],
+      "actual": {
+        "snapshot": "snapshots/64-invoice-linked.txt",
+        "screenshot": "screenshots/64-invoice-linked.png",
+        "checks": {}
+      },
+      "explanation": "React đọc SI native375000 và deep link đúng nguồn.",
+      "document_ids": []
+    },
+    {
+      "test_id": "65-native-invoice",
+      "status": "PASS",
+      "expected": [
+        "ACC-SINV-2026-00003",
+        "P4 Customer A"
+      ],
+      "actual": {
+        "snapshot": "snapshots/65-native-invoice.txt",
+        "screenshot": "screenshots/65-native-invoice.png",
+        "checks": {
+          "draft": true,
+          "no_stock": true,
+          "total": true
+        }
+      },
+      "explanation": "Native Desk nháp đúng SI, update_stock0 và tổng375000.",
+      "document_ids": []
+    },
+    {
+      "test_id": "66-native-submit-confirm",
+      "status": "PASS",
+      "expected": [
+        "Permanently Submit ACC-SINV-2026-00003"
+      ],
+      "actual": {
+        "snapshot": "snapshots/66-native-submit-confirm.txt",
+        "screenshot": "screenshots/66-native-submit-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Kế toán xác nhận submit native SI synthetic.",
+      "document_ids": []
+    },
+    {
+      "test_id": "67-native-submitted",
+      "status": "PASS",
+      "expected": [
+        "ACC-SINV-2026-00003",
+        "Submitted"
+      ],
+      "actual": {
+        "snapshot": "snapshots/67-native-submitted.txt",
+        "screenshot": "screenshots/67-native-submitted.png",
+        "checks": {
+          "submitted": true,
+          "no_stock": true
+        }
+      },
+      "explanation": "SI submit giữ SHD binding và không issue kho lần hai.",
+      "document_ids": []
+    },
+    {
+      "test_id": "68-payment-filled",
+      "status": "PASS",
+      "expected": [
+        "P4-SYNTHETIC-NO-REAL-TRANSFER"
+      ],
+      "actual": {
+        "snapshot": "snapshots/68-payment-filled.txt",
+        "screenshot": "screenshots/68-payment-filled.png",
+        "checks": {
+          "amount": true,
+          "cash": true
+        }
+      },
+      "explanation": "PE native nhận375000 vào Cash; không chuyển ngân hàng/gateway.",
+      "document_ids": []
+    },
+    {
+      "test_id": "69-payment-draft",
+      "status": "PASS",
+      "expected": [
+        "ACC-PAY-2026-00003"
+      ],
+      "actual": {
+        "snapshot": "snapshots/69-payment-draft.txt",
+        "screenshot": "screenshots/69-payment-draft.png",
+        "checks": {
+          "draft": true,
+          "allocated": true
+        }
+      },
+      "explanation": "PE nháp tham chiếu đúng SI và phân bổ375000.",
+      "document_ids": []
+    },
+    {
+      "test_id": "70-payment-confirm",
+      "status": "PASS",
+      "expected": [
+        "Permanently Submit ACC-PAY-2026-00003"
+      ],
+      "actual": {
+        "snapshot": "snapshots/70-payment-confirm.txt",
+        "screenshot": "screenshots/70-payment-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận submit PE synthetic theo workflow native.",
+      "document_ids": []
+    },
+    {
+      "test_id": "71-payment-submitted",
+      "status": "PASS",
+      "expected": [
+        "ACC-PAY-2026-00003",
+        "Submitted"
+      ],
+      "actual": {
+        "snapshot": "snapshots/71-payment-submitted.txt",
+        "screenshot": "screenshots/71-payment-submitted.png",
+        "checks": {
+          "submitted": true
+        }
+      },
+      "explanation": "PE submit tạo native allocations và GL.",
+      "document_ids": []
+    },
+    {
+      "test_id": "72-payment-reflected",
+      "status": "PASS",
+      "expected": [
+        "ACC-PAY-2026-00003",
+        "375.000",
+        "Còn phải thu"
+      ],
+      "actual": {
+        "snapshot": "snapshots/72-payment-reflected.txt",
+        "screenshot": "screenshots/72-payment-reflected.png",
+        "checks": {}
+      },
+      "explanation": "React đọc lại payment native:375000 đã thu, còn phải thu0.",
+      "document_ids": []
+    },
+    {
+      "test_id": "73-close-filled",
+      "status": "PASS",
+      "expected": [
+        "P4 FINAL003"
+      ],
+      "actual": {
+        "snapshot": "snapshots/73-close-filled.txt",
+        "screenshot": "screenshots/73-close-filled.png",
+        "checks": {}
+      },
+      "explanation": "Đóng sau acceptance, giữ các visits/ledger/audit.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "73-close-confirm",
+      "status": "PASS",
+      "expected": [
+        "checked",
+        "Xác nhận ghi nhận"
+      ],
+      "actual": {
+        "snapshot": "snapshots/73-close-confirm.txt",
+        "screenshot": "screenshots/73-close-confirm.png",
+        "checks": {}
+      },
+      "explanation": "Xác nhận đúng hồ sơ và nội dung trước khi ghi. Đóng sau acceptance, giữ các visits/ledger/audit.",
+      "document_ids": [
+        "g4o8p9ep21",
+        "gai9jf9vam",
+        "ge3s3anllv",
+        "gtohfutn5s"
+      ]
+    },
+    {
+      "test_id": "74-closed",
+      "status": "PASS",
+      "expected": [
+        "Đã đóng"
+      ],
+      "actual": {
+        "snapshot": "snapshots/74-closed.txt",
+        "screenshot": "screenshots/74-closed.png",
+        "checks": {}
+      },
+      "explanation": "Request Closed từ command hiện tại.",
+      "document_ids": []
+    },
+    {
+      "test_id": "75-customer-final",
+      "status": "PASS",
+      "expected": [
+        "g4o8p9ep21",
+        "Đã đóng"
+      ],
+      "actual": {
+        "snapshot": "snapshots/75-customer-final.txt",
+        "screenshot": "screenshots/75-customer-final.png",
+        "checks": {}
+      },
+      "explanation": "Khách đọc cùng kết quả đóng sau toàn bộ chuỗi Customer→Ops→Tech→Customer→native ERP.",
+      "document_ids": []
+    }
+  ],
+  "limitations": [
+    "Owned local synthetic P4 sites; browser evidence is separate from native concurrency and ledger checks."
+  ],
+  "finished_at": "2026-12-10T06:35:20.567533+00:00",
+  "overall_status": "FAIL"
+}

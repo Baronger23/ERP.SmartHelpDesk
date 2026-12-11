@@ -52,5 +52,10 @@ def before_job(**kwargs):
 
 
 def require_ai_enabled():
-    if frappe.conf.get("shd_disable_ai"):
+    from frappe.config import get_site_config
+    policy = get_site_config(cached=False)
+    if policy.get("shd_tenant_paused"):
+        raise frappe.PermissionError("Tenant is paused")
+    require_platform_license(policy)
+    if policy.get("shd_disable_ai"):
         raise ValueError("AI_DISABLED_FOR_SITE")

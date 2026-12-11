@@ -90,6 +90,10 @@ if verb == "install":
         server_script_enabled=False, shd_platform_synthetic=marker["synthetic"],
         host_name=f"https://{site}:{marker['data_port']}")
     atomic_json(config_path, config)
+    if resource.get("activation_policy") == "Approval":
+        config.update(shd_react_portal=1, shd_react_operations=1, shd_react_technician=1,
+            shd_tenant_display_name=resource["company"])
+        atomic_json(config_path, config)
 frappe.init(site, sites_path=".")
 frappe.connect()
 frappe.set_user("Administrator")
@@ -121,6 +125,39 @@ try:
     elif verb == "bootstrap":
         from smart_helpdesk.platform_bridge.bootstrap import apply
         result = apply(profile, secret if marker["synthetic"] else None)
+        if resource.get("activation_policy") == "Approval":
+            # Client-cache fallback can rehydrate an earlier app_hooks value
+            # during clear_cache. Publish current compiled hooks explicitly,
+            # then invalidate native website routing for this site only.
+            frappe.client_cache.delete_value("app_hooks")
+            frappe.clear_cache()
+            frappe.local.cache = {}
+            frappe.client_cache.set_value("app_hooks", frappe._load_app_hooks())
+            from frappe.website.utils import clear_cache as clear_website_cache
+            clear_website_cache()
+            result["surface_routes_published"] = True
+            if not marker["synthetic"]:
+                # No unconfigured invitation transport silently activates a
+                # public customer. Production delivery is a separate rollout.
+                raise RuntimeError("ACCOUNT_DELIVERY_NOT_CONFIGURED")
+            from urllib.parse import parse_qs, urlsplit
+            from frappe.utils import sha256_hash
+            invitation = root / "broker/secrets" / (resource["binding_id"] + "-account-setup.json")
+            user = frappe.get_doc("User", resource["owner_email"])
+            saved = json.loads(invitation.read_text()) if invitation.exists() else None
+            if saved and (saved.get("tenant_id") != resource["tenant_id"] or saved.get("recipient") != user.name):
+                raise RuntimeError("OWNERSHIP_MISMATCH")
+            token = parse_qs(urlsplit(saved["setup_url"]).query).get("key", [""])[0] if saved else ""
+            valid = bool(token and user.reset_password_key == sha256_hash(token))
+            used = bool(saved and not user.reset_password_key and user.last_password_reset_date)
+            if not valid and not used:
+                link = user._reset_password(send_email=False)
+                # Native DB commit precedes private mailbox publication. A
+                # crash in between only regenerates an undelivered token.
+                frappe.db.commit()
+                atomic_json(invitation, {"tenant_id": resource["tenant_id"], "recipient": user.name,
+                    "setup_url": link, "delivery": "synthetic-private-mailbox"})
+            result["account_setup_prepared"] = True  # Never put the bearer URL in a receipt.
         frappe.db.commit()
         config.update(shd_scheduler_user=result["service_user"], shd_report_user=result["service_user"],
             shd_notification_user=result["service_user"], shd_report_lookback_days=1)
@@ -132,10 +169,23 @@ try:
             raise RuntimeError("OWNERSHIP_MISMATCH")
         if not frappe.db.exists("Company", resource["company"]) or not frappe.db.exists("User", {"name": resource["owner_email"], "enabled": 1}):
             raise RuntimeError("SITE_NOT_READY")
-        if not frappe.db.get_default("shd_platform_bootstrap_hash") or not config.get("shd_disable_ai"):
+        if not frappe.db.get_default("shd_platform_bootstrap_hash"):
             raise RuntimeError("SITE_NOT_READY")
+        if not config.get("shd_disable_ai"):
+            from smart_helpdesk.ai_governance import configured_policy
+            try:
+                configured_policy()  # Validate explicit P6 config; never call a provider.
+            except (ValueError, frappe.PermissionError):
+                raise RuntimeError("AI_POLICY_NOT_READY") from None
         if not frappe.is_setup_complete() or frappe.db.get_default("desktop:home_page") == "setup-wizard":
             raise RuntimeError("SITE_NOT_READY")
+        if resource.get("activation_policy") == "Approval":
+            invitation = root / "broker/secrets" / (resource["binding_id"] + "-account-setup.json")
+            if not invitation.is_file() or not all(config.get(flag) for flag in ("shd_react_portal", "shd_react_operations", "shd_react_technician")):
+                raise RuntimeError("SITE_NOT_READY")
+            routes = {rule.get("from_route") for rule in frappe.get_hooks("website_route_rules")}
+            if not {"/portal/<path:app_path>", "/ops/<path:app_path>", "/tech/<path:app_path>"} <= routes:
+                raise RuntimeError("SURFACE_ROUTES_NOT_READY")
         clean = {name: frappe.db.count(name) for name in ("Customer", "SHD Site", "SHD Equipment", "SHD Agreement", "SHD Request")}
         snapshot = {name: frappe.db.sql("SELECT * FROM `tab" + name + "` ORDER BY name", as_dict=True) for name in clean}
         snapshot_hash = hashlib.sha256(json.dumps(snapshot, sort_keys=True, default=str, separators=(",", ":")).encode()).hexdigest()

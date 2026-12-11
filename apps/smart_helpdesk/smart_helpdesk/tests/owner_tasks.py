@@ -53,7 +53,9 @@ def run():
     checks["assistant_http_boundary"] = status == 200 and output["message"]["status"] in ("Completed", "Partial", "Failed")
 
     frappe.set_user(acc.TECH)
-    def grounded(question, sources):
+    def grounded(question, sources, *, before_dispatch=None):
+        if before_dispatch:
+            before_dispatch()
         first = sources[0]
         return {"claims": [{"text": "Nguồn ghi nhận kết quả kiểm tra trước.",
             "source_id": first["source_id"], "quote": first["text"]}], "missing": [], "conflicts": []}, 42
@@ -61,7 +63,9 @@ def run():
         result = assistant.ask("ACC-EQ-001", "SOP và lịch sử ghi nhận gì?")
         checks["grounded_response"] = result["status"] == "Completed" and result["token_count"] == 42
     own_run = result["run_id"]
-    def invalid(question, sources):
+    def invalid(question, sources, *, before_dispatch=None):
+        if before_dispatch:
+            before_dispatch()
         return {"claims": [{"text": "Unsupported", "source_id": "forged", "quote": "fake"}], "missing": [], "conflicts": []}, 1
     with patch.object(assistant, "generate", side_effect=invalid):
         result = assistant.ask("ACC-EQ-001", "Kiểm nguồn giả")
@@ -77,8 +81,8 @@ def run():
                            now - timedelta(hours=1), now + timedelta(days=1), "Published")
     frappe.db.commit()
     frappe.set_user(acc.TECH)
-    def revoked(question, sources):
-        result = grounded(question, sources)
+    def revoked(question, sources, *, before_dispatch=None):
+        result = grounded(question, sources, before_dispatch=before_dispatch)
         acc.call_as(acc.MANAGER, "revoke", record_type="SHD Knowledge", name=temporary, reason="Revocation in flight")
         frappe.db.commit()
         frappe.set_user(acc.TECH)

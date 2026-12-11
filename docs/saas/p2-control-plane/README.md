@@ -1,6 +1,8 @@
 # P2 — SaaS Control Plane
 
-Status: Active | Scope: P2 implementation | Updated: 2026-12-10
+Status: Reference | Scope: P2 implementation | Updated: 2026-12-10
+
+Historical phase handover: giữ nguyên outcome/evidence tại mốc phase. Các kế hoạch/dependency tương lai trong snapshot đã superseded bởi [D20](../decisions.md) và [roadmap P0–P7 hiện hành](../implementation-roadmap.md); không là production prerequisite.
 
 **P2_COMPLETE=YES, P3_READY=YES trong local synthetic runtime.** Baseline nghiệm thu `e2379c1` cùng working tree P2 trước commit. Người dùng yêu cầu gom toàn bộ thay đổi hiện tại vào commit `implement p2` trên nhánh `saas` ngày2026-12-10; chưa push/merge. User work và evidence develop được giữ. Fingerprint 334 file closeout P1 khớp khi bắt đầu. P2 dùng site/DB riêng, giữ demo AIS/BMS. P3_READY là điều kiện bắt đầu phase Customer Portal; P3–P8 chưa hoàn thành.
 

@@ -1,0 +1,65 @@
+{
+  "run_id": "2026-12-10-p3-continuity-001",
+  "started_at": "2026-12-09T19:40:34.670609+00:00",
+  "task_ids": [
+    "P3-T1",
+    "P3-T2",
+    "P3-T3",
+    "P3-T4"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "browser",
+  "environment": {
+    "browser": "Existing visible Microsoft Edge via task-scoped chrome-devtools MCP copy",
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "PortalBrowser native MCP actions, no API/DOM mocks",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "continuity01-console-owner-list",
+      "status": "PASS",
+      "expected": [
+        "Doanh nghiệp của tôi",
+        "Tenant Owner"
+      ],
+      "actual": {
+        "snapshot": "snapshots/continuity01-console-owner-list.txt",
+        "screenshot": "screenshots/continuity01-console-owner-list.png",
+        "checks": {}
+      },
+      "explanation": "SaaS Console P2 vẫn dùng phiênOwner riêng, hiển thị danh sách thật sau buildroot.",
+      "document_ids": []
+    },
+    {
+      "test_id": "continuity02-console-tenant-detail",
+      "status": "PASS",
+      "expected": [
+        "P3 Bình Minh Synthetic",
+        "Đang hoạt động",
+        "Smart HelpDesk · M01–M10"
+      ],
+      "actual": {
+        "snapshot": "snapshots/continuity02-console-tenant-detail.txt",
+        "screenshot": "screenshots/continuity02-console-tenant-detail.png",
+        "checks": {}
+      },
+      "explanation": "ConsoleOwner đọc tenantBeta và linkDesk thật; realmControl vẫn độc lập.",
+      "document_ids": []
+    }
+  ],
+  "limitations": [
+    "Synthetic owned P3 sites; UI evidence does not replace native DB/concurrency tests"
+  ],
+  "finished_at": "2026-12-09T19:41:54.573856+00:00",
+  "overall_status": "PASS"
+}

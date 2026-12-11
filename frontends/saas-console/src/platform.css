@@ -20,4 +20,5 @@ a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px sol
 .platform-label { color: var(--text-muted); font-size: 12px; display: block; margin-bottom: 6px; }
 .platform-value { color: var(--text-primary); font-size: 14px; overflow-wrap: anywhere; }
 .platform-textarea { width: 100%; min-height: 92px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); color: var(--text-primary); }
+select.platform-textarea { min-height: 36px; height: 36px; padding: 6px 10px; }
 @media (max-width: 640px) { .platform-page { padding: 20px 16px; } .platform-heading { font-size: 23px; } }

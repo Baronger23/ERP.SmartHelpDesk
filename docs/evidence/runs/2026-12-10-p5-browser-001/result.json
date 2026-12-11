@@ -1,0 +1,624 @@
+{
+  "run_id": "2026-12-10-p5-browser-001",
+  "started_at": "2026-12-10T08:19:45.013Z",
+  "task_ids": [
+    "P5-T4",
+    "P5-Console-UX"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "browser",
+  "environment": {
+    "browser": "Existing visible Microsoft Edge via official chrome-devtools MCP autoConnect",
+    "runtime": "owned dec09a"
+  },
+  "commands": [
+    {
+      "command": "Real official chrome-devtools MCP controls; native sessions; no DOM/network mocks",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "01-applicant-login",
+      "status": "PASS",
+      "expected": [
+        "Đăng nhập",
+        "Email",
+        "Mật khẩu"
+      ],
+      "actual": {
+        "snapshot": "snapshots/01-applicant-login.txt",
+        "screenshot": "screenshots/01-applicant-login.png",
+        "page_id": 13,
+        "checks": {}
+      },
+      "explanation": "Mở Console thật trong phiên riêng của người đăng ký.",
+      "document_ids": []
+    },
+    {
+      "test_id": "02-applicant-scoped-list",
+      "status": "PASS",
+      "expected": [
+        "Doanh nghiệp của tôi",
+        "Đã từ chối",
+        "P5 Review Synthetic"
+      ],
+      "actual": {
+        "snapshot": "snapshots/02-applicant-scoped-list.txt",
+        "screenshot": "screenshots/02-applicant-scoped-list.png",
+        "page_id": 13,
+        "checks": {}
+      },
+      "explanation": "Đăng nhập bằng Frappe CP account, xem đúng đơn bị từ chối của chính mình từ HTTP tests.",
+      "document_ids": []
+    },
+    {
+      "test_id": "02b-registration-time",
+      "status": "FAIL",
+      "expected": [
+        "Doanh nghiệp của tôi",
+        "Đã từ chối",
+        "15:16"
+      ],
+      "actual": {
+        "snapshot": "snapshots/02b-registration-time.txt",
+        "screenshot": "screenshots/02b-registration-time.png",
+        "page_id": 13,
+        "checks": {}
+      },
+      "explanation": "Đối chiếu registration time dùng audit DB UTC thay native creation timezone. Không sửa bản ghi hoặc ảnh 02 trước đó.",
+      "document_ids": []
+    },
+    {
+      "test_id": "02c-registration-time-ready",
+      "status": "PASS",
+      "expected": [
+        "Doanh nghiệp của tôi",
+        "Đã từ chối",
+        "15:16:31"
+      ],
+      "actual": {
+        "snapshot": "snapshots/02c-registration-time-ready.txt",
+        "screenshot": "screenshots/02c-registration-time-ready.png",
+        "page_id": 13,
+        "checks": {}
+      },
+      "explanation": "Đợi dòng dữ liệu thật sau reload rồi xác nhận registration timestamp UTC; 02b giữ FAIL do snapshot còn loading.",
+      "document_ids": []
+    },
+    {
+      "test_id": "03-application-form",
+      "status": "PASS",
+      "expected": [
+        "Tên doanh nghiệp",
+        "Email quản trị doanh nghiệp",
+        "Người liên hệ",
+        "subdomain",
+        "M01–M10"
+      ],
+      "actual": {
+        "snapshot": "snapshots/03-application-form.txt",
+        "screenshot": "screenshots/03-application-form.png",
+        "page_id": 13,
+        "checks": {}
+      },
+      "explanation": "Mở form đăng ký doanh nghiệp, email quản trị gắn với CP identity, không có giá/gói/thanh toán.",
+      "document_ids": []
+    },
+    {
+      "test_id": "04-application-filled",
+      "status": "PASS",
+      "expected": [
+        "P5 Đông Hải Synthetic",
+        "p5-alpha-1e94df",
+        "Nguyễn Minh An Synthetic",
+        "Gửi đăng ký"
+      ],
+      "actual": {
+        "snapshot": "snapshots/04-application-filled.txt",
+        "screenshot": "screenshots/04-application-filled.png",
+        "page_id": 13,
+        "checks": {}
+      },
+      "explanation": "Kiểm tra tên, liên hệ, slug và nhu cầu trước gửi; không nhập payment hay expiry.",
+      "document_ids": []
+    },
+    {
+      "test_id": "05-review-pending",
+      "status": "FAIL",
+      "expected": [
+        "P5 Đông Hải Synthetic",
+        "Chờ xét duyệt",
+        "Đang chờ quản trị nền tảng xét duyệt."
+      ],
+      "actual": {
+        "snapshot": "snapshots/05-review-pending.txt",
+        "screenshot": "screenshots/05-review-pending.png",
+        "page_id": 13,
+        "checks": {}
+      },
+      "explanation": "Double-click gửi đăng ký; backend trả một hồ sơ chờ Platform Admin, chưa có site URL hoặc thao tác tự duyệt.",
+      "document_ids": []
+    },
+    {
+      "test_id": "05b-review-pending-ready",
+      "status": "PASS",
+      "expected": [
+        "P5 Đông Hải Synthetic",
+        "Chờ xét duyệt",
+        "Đang chờ quản trị nền tảng xét duyệt."
+      ],
+      "actual": {
+        "snapshot": "snapshots/05b-review-pending-ready.txt",
+        "screenshot": "screenshots/05b-review-pending-ready.png",
+        "page_id": 13,
+        "checks": {}
+      },
+      "explanation": "Hồ sơ sau POST đã tải xong: review Pending, không có site URL hoặc quyền tự duyệt; 05 giữ raw FAIL do snapshot trước navigation hoàn tất.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "06-admin-list",
+      "status": "PASS",
+      "expected": [
+        "Quản lý doanh nghiệp",
+        "Platform Admin",
+        "P5 Đông Hải Synthetic"
+      ],
+      "actual": {
+        "snapshot": "snapshots/06-admin-list.txt",
+        "screenshot": "screenshots/06-admin-list.png",
+        "page_id": 14,
+        "checks": {}
+      },
+      "explanation": "Platform Admin đăng nhập realm CP riêng và xem các hồ sơ doanh nghiệp thật.",
+      "document_ids": []
+    },
+    {
+      "test_id": "07-admin-search-filter",
+      "status": "PASS",
+      "expected": [
+        "P5 Đông Hải Synthetic",
+        "p5-alpha-1e94df",
+        "Chờ xét duyệt",
+        "1"
+      ],
+      "actual": {
+        "snapshot": "snapshots/07-admin-search-filter.txt",
+        "screenshot": "screenshots/07-admin-search-filter.png",
+        "page_id": 14,
+        "checks": {}
+      },
+      "explanation": "Tìm slug và lọc pending review tại backend, kết quả chỉ còn một doanh nghiệp đã đăng ký.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "08-admin-application-detail",
+      "status": "PASS",
+      "expected": [
+        "P5 Đông Hải Synthetic",
+        "Nguyễn Minh An Synthetic",
+        "Chấp thuận & khởi tạo",
+        "Từ chối yêu cầu"
+      ],
+      "actual": {
+        "snapshot": "snapshots/08-admin-application-detail.txt",
+        "screenshot": "screenshots/08-admin-application-detail.png",
+        "page_id": 14,
+        "checks": {}
+      },
+      "explanation": "Đối chiếu hồ sơ liên hệ và nhu cầu trước xét duyệt; thao tác chỉ có ở Admin.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "09-approval-confirmation",
+      "status": "PASS",
+      "expected": [
+        "P5 Đông Hải Synthetic",
+        "p5-alpha-1e94df",
+        "Chấp thuận doanh nghiệp synthetic P5",
+        "Xác nhận thao tác"
+      ],
+      "actual": {
+        "snapshot": "snapshots/09-approval-confirmation.txt",
+        "screenshot": "screenshots/09-approval-confirmation.png",
+        "page_id": 14,
+        "checks": {}
+      },
+      "explanation": "Admin xem đúng doanh nghiệp, slug và lý do trước gửi approval. Không có bước thanh toán hoặc ngày hết hạn giả.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "10-approved-provisioning",
+      "status": "PASS",
+      "expected": [
+        "P5 Đông Hải Synthetic",
+        "Đã chấp thuận",
+        "Đã tiếp nhận thao tác."
+      ],
+      "actual": {
+        "snapshot": "snapshots/10-approved-provisioning.txt",
+        "screenshot": "screenshots/10-approved-provisioning.png",
+        "page_id": 14,
+        "checks": {}
+      },
+      "explanation": "Approval thật được tiếp nhận; request Verified và durable provisioning job bắt đầu, chưa cần Admin activate lần hai.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "11-owner-progress",
+      "status": "PASS",
+      "expected": [
+        "P5 Đông Hải Synthetic",
+        "Đã chấp thuận",
+        "Quá trình khởi tạo"
+      ],
+      "actual": {
+        "snapshot": "snapshots/11-owner-progress.txt",
+        "screenshot": "screenshots/11-owner-progress.png",
+        "page_id": 13,
+        "checks": {}
+      },
+      "explanation": "Applicant quan sát approval và tiến trình worker trên cùng hồ sơ, không có nút tự activate.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "12-active-open-ended",
+      "status": "PASS",
+      "expected": [
+        "P5 Đông Hải Synthetic",
+        "Đang hoạt động",
+        "Mở không gian làm việc",
+        "ERPNext Desk",
+        "Operations",
+        "Technician Portal",
+        "Customer Portal"
+      ],
+      "actual": {
+        "snapshot": "snapshots/12-active-open-ended.txt",
+        "screenshot": "screenshots/12-active-open-ended.png",
+        "page_id": 13,
+        "checks": {}
+      },
+      "explanation": "Worker tự hoàn tất provision→activate, owner thấy ngày kích hoạt và địa chỉ ERP, không cần expiry/payment/manual activate.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "13-native-account-setup",
+      "status": "PASS",
+      "expected": [
+        "Set Password",
+        "New Password",
+        "Confirm New Password"
+      ],
+      "actual": {
+        "snapshot": "snapshots/13-native-account-setup.txt",
+        "screenshot": "screenshots/13-native-account-setup.png",
+        "page_id": 16,
+        "checks": {}
+      },
+      "explanation": "Mở invitation một lần từ private synthetic mailbox tại tenant origin; snapshot redacts bearer key, không đưa key qua CP API.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "16-admin-active-background",
+      "status": "PASS",
+      "expected": [
+        "P5 Đông Hải Synthetic",
+        "Đang hoạt động",
+        "Mở không gian làm việc"
+      ],
+      "actual": {
+        "snapshot": "snapshots/16-admin-active-background.txt",
+        "screenshot": "screenshots/16-admin-active-background.png",
+        "page_id": 14,
+        "checks": {}
+      },
+      "explanation": "Kiểm tra tenant Active và ngày kích hoạt từ Console bằng thao tác nền; không bringToFront hoặc mở thêm context.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "14b-native-desk-background",
+      "status": "PASS",
+      "expected": [
+        "Native Desk for P5 Alpha Tenant Admin and Company"
+      ],
+      "actual": {
+        "snapshot": "snapshots/14b-native-desk-background.txt",
+        "screenshot": "screenshots/14b-native-desk-background.png",
+        "official_page_id": 16,
+        "bridge_page_id": 4,
+        "checks": {
+          "correct_owner": true,
+          "correct_company": true,
+          "correct_native_snapshot": true,
+          "image_sha256": "8a0b610dc4c667c6d943aa8ee4ee338409fbe4483b9c6ab6a504e98854532537"
+        },
+        "transport": "Fresh task-owned chrome-devtools MCP connection to same existing Edge; no foreground or new window"
+      },
+      "explanation": "Read-only Native Desk capture via reconnected MCP after the original official screenshot request stalled; original interrupted step and snapshot retained.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "17-owner-login-existing-window",
+      "status": "PASS",
+      "expected": [
+        "Đăng nhập",
+        "Email",
+        "Mật khẩu"
+      ],
+      "actual": {
+        "snapshot": "snapshots/17-owner-login-existing-window.txt",
+        "screenshot": "screenshots/17-owner-login-existing-window.png",
+        "page_id": 1,
+        "checks": {}
+      },
+      "explanation": "Tái sử dụng tab tác vụ trong cửa sổ Edge gốc; đăng nhập bằng mật khẩu vừa thiết lập, không mở thêm cửa sổ.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "18-owner-operations",
+      "status": "PASS",
+      "expected": [
+        "P5 Đông Hải Synthetic",
+        "Tổng quan",
+        "Đăng xuất"
+      ],
+      "actual": {
+        "snapshot": "snapshots/18-owner-operations.txt",
+        "screenshot": "screenshots/18-owner-operations.png",
+        "page_id": 1,
+        "checks": {}
+      },
+      "explanation": "Mật khẩu mới đăng nhập thật vào Operations; cùng Company và dữ liệu scope mới sau provisioning.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "19-technician-login",
+      "status": "PASS",
+      "expected": [
+        "Đăng nhập",
+        "Email",
+        "Mật khẩu"
+      ],
+      "actual": {
+        "snapshot": "snapshots/19-technician-login.txt",
+        "screenshot": "screenshots/19-technician-login.png",
+        "page_id": 1,
+        "checks": {}
+      },
+      "explanation": "Cùng một tab/cửa sổ, chuyển tuần tự sang tài khoản Technician có profile và grant phù hợp.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "20-technician-surface",
+      "status": "PASS",
+      "expected": [
+        "P5 Đông Hải Synthetic",
+        "Công việc",
+        "Đăng xuất"
+      ],
+      "actual": {
+        "snapshot": "snapshots/20-technician-surface.txt",
+        "screenshot": "screenshots/20-technician-surface.png",
+        "page_id": 1,
+        "checks": {}
+      },
+      "explanation": "Technician Portal thật nhận đúng role/Company và danh sách công việc được giao; dữ liệu mới có thể rỗng, không seed việc giả vào provisioning.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "21-customer-login",
+      "status": "PASS",
+      "expected": [
+        "Đăng nhập",
+        "Email",
+        "Mật khẩu"
+      ],
+      "actual": {
+        "snapshot": "snapshots/21-customer-login.txt",
+        "screenshot": "screenshots/21-customer-login.png",
+        "page_id": 1,
+        "checks": {}
+      },
+      "explanation": "Chuyển tuần tự sang Customer Website User, giữ một cửa sổ và native tenant realm.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "22-customer-surface",
+      "status": "FAIL",
+      "expected": [
+        "Gửi yêu cầu",
+        "Đăng xuất",
+        "P5"
+      ],
+      "actual": {
+        "snapshot": "snapshots/22-customer-surface.txt",
+        "screenshot": "screenshots/22-customer-surface.png",
+        "page_id": 1,
+        "checks": {}
+      },
+      "explanation": "Customer Portal đăng nhập đúng Website User và đọc dữ liệu scope thật của doanh nghiệp mới.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "23-customer-intake-form",
+      "status": "FAIL",
+      "expected": [
+        "Tạo yêu cầu",
+        "Tiêu đề",
+        "Địa điểm",
+        "Thiết bị"
+      ],
+      "actual": {
+        "snapshot": "snapshots/23-customer-intake-form.txt",
+        "screenshot": "screenshots/23-customer-intake-form.png",
+        "page_id": 1,
+        "checks": {}
+      },
+      "explanation": "Mở form nghiệp vụ P3 hiện có trên tenant P5; chưa gửi giao dịch.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "24-customer-intake-filled",
+      "status": "PASS",
+      "expected": [
+        "P5 alpha industrial site",
+        "P5-PUMP · P5 alpha Pump",
+        "P5 Alpha kiểm tra tiếp nhận dịch vụ sau onboarding",
+        "Kiểm tra và gửi yêu cầu"
+      ],
+      "actual": {
+        "snapshot": "snapshots/24-customer-intake-filled.txt",
+        "screenshot": "screenshots/24-customer-intake-filled.png",
+        "page_id": 1,
+        "checks": {}
+      },
+      "explanation": "Chọn scope thật và mô tả trước confirmation; nhãn subject của P3 là Hiện tượng / nội dung cần hỗ trợ, row23 giữ oracle nhãn sai.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "25-customer-confirmation",
+      "status": "PASS",
+      "expected": [
+        "Gửi yêu cầu bảo trì?",
+        "P5 Alpha kiểm tra tiếp nhận dịch vụ sau onboarding",
+        "Xác nhận gửi"
+      ],
+      "actual": {
+        "snapshot": "snapshots/25-customer-confirmation.txt",
+        "screenshot": "screenshots/25-customer-confirmation.png",
+        "page_id": 1,
+        "checks": {}
+      },
+      "explanation": "Xác nhận trước khi gửi command nghiệp vụ hiện hành; intent/key do P3 giữ nguyên.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "26-customer-request-created",
+      "status": "PASS",
+      "expected": [
+        "P5 Alpha kiểm tra tiếp nhận dịch vụ sau onboarding",
+        "P5 alpha industrial site"
+      ],
+      "actual": {
+        "snapshot": "snapshots/26-customer-request-created.txt",
+        "screenshot": "screenshots/26-customer-request-created.png",
+        "page_id": 1,
+        "checks": {}
+      },
+      "explanation": "Double-click confirmation tạo một Request thật trên tenant mới; native timestamps và workflow P3 được tái sử dụng.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447",
+        "amm6qn8dcp"
+      ]
+    },
+    {
+      "test_id": "27-session-revoked-after-suspend",
+      "status": "PASS",
+      "expected": [
+        "Đăng nhập tác nghiệp",
+        "Email",
+        "Mật khẩu"
+      ],
+      "actual": {
+        "snapshot": "snapshots/27-session-revoked-after-suspend.txt",
+        "screenshot": "screenshots/27-session-revoked-after-suspend.png",
+        "page_id": 1,
+        "checks": {}
+      },
+      "explanation": "Sau suspend/resume thật, SID cũ không còn đăng nhập; refresh vào Operations yêu cầu đăng nhập lại.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447"
+      ]
+    },
+    {
+      "test_id": "28-operations-same-request",
+      "status": "FAIL",
+      "expected": [
+        "P5 Alpha kiểm tra tiếp nhận dịch vụ sau onboarding",
+        "amm6qn8dcp",
+        "P5 Đông Hải Synthetic"
+      ],
+      "actual": {
+        "snapshot": "snapshots/28-operations-same-request.txt",
+        "screenshot": "screenshots/28-operations-same-request.png",
+        "page_id": 1,
+        "checks": {}
+      },
+      "explanation": "Operations đọc đúng Request vừa gửi từ Customer Portal: hai React surfaces dùng chung backend và dữ liệu tenant.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447",
+        "amm6qn8dcp"
+      ]
+    },
+    {
+      "test_id": "28b-operations-deep-link-fixed",
+      "status": "PASS",
+      "expected": [
+        "P5 Alpha kiểm tra tiếp nhận dịch vụ sau onboarding",
+        "amm6qn8dcp",
+        "P5 Đông Hải Synthetic"
+      ],
+      "actual": {
+        "snapshot": "snapshots/28b-operations-deep-link-fixed.txt",
+        "screenshot": "screenshots/28b-operations-deep-link-fixed.png",
+        "page_id": 1,
+        "checks": {}
+      },
+      "explanation": "Sau publication hooks đúng site, hard refresh deep link trả React shell và đọc đúng Request từ Customer Portal; row28 giữ FAIL404 gốc.",
+      "document_ids": [
+        "5ede7041-320a-47d1-9ab1-eb466cd54447",
+        "amm6qn8dcp"
+      ]
+    }
+  ],
+  "limitations": [
+    "Local synthetic applicant/native account setup; external SMTP not configured. No production or live AI."
+  ],
+  "finished_at": "2026-12-10T09:30:53.621Z",
+  "overall_status": "FAIL"
+}

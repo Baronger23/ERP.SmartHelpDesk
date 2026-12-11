@@ -31,7 +31,7 @@ def build_doctype(name: str, extra: list) -> dict:
     fields = [dict(f) for f in COMMON + extra
               if not (name == "SHD Site" and f["fieldname"] == "site")]
     for f in fields:
-        if name == "SHD Command" and f["fieldname"] == "company":
+        if name in {"SHD Command", "SHD AI Usage"} and f["fieldname"] == "company":
             f["reqd"] = 0
         f["read_only"] = 1
         if f["fieldname"] in ("cost_rate", "unit_cost"):

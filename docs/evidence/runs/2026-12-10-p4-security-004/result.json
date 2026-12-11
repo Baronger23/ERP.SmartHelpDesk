@@ -1,0 +1,872 @@
+{
+  "run_id": "2026-12-10-p4-security-004",
+  "started_at": "2026-12-10T06:00:32.133110+00:00",
+  "task_ids": [
+    "P4-T3",
+    "R-SEC",
+    "P1-admission-regression"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "native-http",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a",
+    "sites": [
+      "p4-alpha-394203.p2-dec09a.localhost",
+      "p4-beta-c01fa6.p2-dec09a.localhost"
+    ]
+  },
+  "commands": [
+    {
+      "command": "workspace_security.py --runtime <owned> --evidence /mnt/d/VS_Code/problems.Python/CSHTTT/ERP.SmartHelpDesk/docs/evidence/runs/2026-12-10-p4-security-004",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "alpha-landing-dispatcher",
+      "status": "PASS",
+      "expected": "Native login selects the authorized surface",
+      "actual": {
+        "http": 200,
+        "home_page": "ops"
+      }
+    },
+    {
+      "test_id": "alpha-landing-manager",
+      "status": "PASS",
+      "expected": "Native login selects the authorized surface",
+      "actual": {
+        "http": 200,
+        "home_page": "ops"
+      }
+    },
+    {
+      "test_id": "alpha-landing-warehouse",
+      "status": "PASS",
+      "expected": "Native login selects the authorized surface",
+      "actual": {
+        "http": 200,
+        "home_page": "ops"
+      }
+    },
+    {
+      "test_id": "alpha-landing-purchasing",
+      "status": "PASS",
+      "expected": "Native login selects the authorized surface",
+      "actual": {
+        "http": 200,
+        "home_page": "ops"
+      }
+    },
+    {
+      "test_id": "alpha-landing-accountant",
+      "status": "PASS",
+      "expected": "Native login selects the authorized surface",
+      "actual": {
+        "http": 200,
+        "home_page": "ops"
+      }
+    },
+    {
+      "test_id": "alpha-landing-reviewer",
+      "status": "PASS",
+      "expected": "Native login selects the authorized surface",
+      "actual": {
+        "http": 200,
+        "home_page": "ops"
+      }
+    },
+    {
+      "test_id": "alpha-landing-fieldtech",
+      "status": "PASS",
+      "expected": "Native login selects the authorized surface",
+      "actual": {
+        "http": 200,
+        "home_page": "tech"
+      }
+    },
+    {
+      "test_id": "alpha-landing-approver",
+      "status": "PASS",
+      "expected": "Native login selects the authorized surface",
+      "actual": {
+        "http": 200,
+        "home_page": "portal"
+      }
+    },
+    {
+      "test_id": "alpha-public-brand",
+      "status": "PASS",
+      "expected": "Explicit site branding, no first-Company inference",
+      "actual": {
+        "tenant_label": "P4 Đông Á Synthetic"
+      }
+    },
+    {
+      "test_id": "alpha-read-post-only",
+      "status": "PASS",
+      "expected": "POST-only projection rejects GET",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-foreign-origin-no-cors",
+      "status": "PASS",
+      "expected": "Valid native CSRF token is accepted by Frappe; foreign origins receive no CORS read permission",
+      "actual": {
+        "http": 200,
+        "access_control_allow_origin": null
+      }
+    },
+    {
+      "test_id": "alpha-csrf-required",
+      "status": "PASS",
+      "expected": "Native POST requires CSRF",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "test_id": "alpha-no-query-receipt-available_stock",
+      "status": "PASS",
+      "expected": "Read-style legacy commands are outside the new mutation receipt reader",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-no-query-receipt-search_knowledge",
+      "status": "PASS",
+      "expected": "Read-style legacy commands are outside the new mutation receipt reader",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-private-upload",
+      "status": "PASS",
+      "expected": "Assigned technician attaches private synthetic evidence",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-private-own-bytes",
+      "status": "PASS",
+      "expected": "Same filename resolves only this tenant's file content",
+      "actual": {
+        "http": 200,
+        "cache_control": "no-cache, private, no-store"
+      }
+    },
+    {
+      "test_id": "alpha-private-foreign-assignment",
+      "status": "PASS",
+      "expected": "Other technician/customer scope cannot download",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-upload-foreign-assignment",
+      "status": "PASS",
+      "expected": "Unauthorized assignment cannot upload",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-public-upload-denied",
+      "status": "PASS",
+      "expected": "Evidence cannot be made public",
+      "actual": {
+        "http": 417
+      }
+    },
+    {
+      "test_id": "alpha-role-revoke-bootstrap",
+      "status": "PASS",
+      "expected": "Capability disappears after native role removal",
+      "actual": {
+        "http": 200,
+        "can_ops": false
+      }
+    },
+    {
+      "test_id": "alpha-role-revoke-direct",
+      "status": "PASS",
+      "expected": "Direct read rejects revoked role",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-role-restore",
+      "status": "PASS",
+      "expected": "Dedicated actor role restored natively",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-session-revoked",
+      "status": "PASS",
+      "expected": "Old native SID becomes Guest immediately",
+      "actual": {
+        "http": 200,
+        "user": null
+      }
+    },
+    {
+      "test_id": "alpha-session-revoked-direct",
+      "status": "PASS",
+      "expected": "Revoked SID cannot query data",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-pre-revoke-intake",
+      "status": "PASS",
+      "expected": "Dedicated actor commits a scoped request",
+      "actual": {
+        "http": 200,
+        "result": {
+          "doctype": "SHD Request",
+          "name": "0b9q3bgl13",
+          "status": "Received",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "test_id": "alpha-grant-revoke",
+      "status": "PASS",
+      "expected": "Manager revokes through existing audited command",
+      "actual": {
+        "http": 200,
+        "grant": "01q47a6paf"
+      }
+    },
+    {
+      "test_id": "alpha-grant-epoch",
+      "status": "PASS",
+      "expected": "Client route epoch changes after grant revocation without exposing raw grants",
+      "actual": {
+        "changed": true
+      }
+    },
+    {
+      "test_id": "alpha-grant-revoke-record",
+      "status": "PASS",
+      "expected": "Current grant checked after earlier authorized read/write",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-grant-revoke-timeline",
+      "status": "PASS",
+      "expected": "Current grant checked after earlier authorized read/write",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-grant-revoke-command_outcome",
+      "status": "PASS",
+      "expected": "Current grant checked after earlier authorized read/write",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-grant-revoke-replay",
+      "status": "PASS",
+      "expected": "Replay cannot use revoked saved scope",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-operations-flag-off",
+      "status": "PASS",
+      "expected": "Disabled surface is not served",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-operations-other-surface",
+      "status": "PASS",
+      "expected": "Other P4 surface remains enabled",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-operations-receipt-off",
+      "status": "PASS",
+      "expected": "Receipt reader remains available under current authority",
+      "actual": {
+        "http": 200,
+        "status": "Unknown"
+      }
+    },
+    {
+      "test_id": "alpha-operations-continuity-/portal/",
+      "status": "PASS",
+      "expected": "Portal/legacy/Desk preserved",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-operations-continuity-/shd_work",
+      "status": "PASS",
+      "expected": "Portal/legacy/Desk preserved",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-operations-continuity-/desk/",
+      "status": "PASS",
+      "expected": "Portal/legacy/Desk preserved",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-technician-flag-off",
+      "status": "PASS",
+      "expected": "Disabled surface is not served",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-technician-other-surface",
+      "status": "PASS",
+      "expected": "Other P4 surface remains enabled",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-technician-receipt-off",
+      "status": "PASS",
+      "expected": "Receipt reader remains available under current authority",
+      "actual": {
+        "http": 200,
+        "status": "Unknown"
+      }
+    },
+    {
+      "test_id": "alpha-technician-continuity-/portal/",
+      "status": "PASS",
+      "expected": "Portal/legacy/Desk preserved",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-technician-continuity-/shd_work",
+      "status": "PASS",
+      "expected": "Portal/legacy/Desk preserved",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "alpha-technician-continuity-/desk/",
+      "status": "PASS",
+      "expected": "Portal/legacy/Desk preserved",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-landing-dispatcher",
+      "status": "PASS",
+      "expected": "Native login selects the authorized surface",
+      "actual": {
+        "http": 200,
+        "home_page": "ops"
+      }
+    },
+    {
+      "test_id": "beta-landing-manager",
+      "status": "PASS",
+      "expected": "Native login selects the authorized surface",
+      "actual": {
+        "http": 200,
+        "home_page": "ops"
+      }
+    },
+    {
+      "test_id": "beta-landing-warehouse",
+      "status": "PASS",
+      "expected": "Native login selects the authorized surface",
+      "actual": {
+        "http": 200,
+        "home_page": "ops"
+      }
+    },
+    {
+      "test_id": "beta-landing-purchasing",
+      "status": "PASS",
+      "expected": "Native login selects the authorized surface",
+      "actual": {
+        "http": 200,
+        "home_page": "ops"
+      }
+    },
+    {
+      "test_id": "beta-landing-accountant",
+      "status": "PASS",
+      "expected": "Native login selects the authorized surface",
+      "actual": {
+        "http": 200,
+        "home_page": "ops"
+      }
+    },
+    {
+      "test_id": "beta-landing-reviewer",
+      "status": "PASS",
+      "expected": "Native login selects the authorized surface",
+      "actual": {
+        "http": 200,
+        "home_page": "ops"
+      }
+    },
+    {
+      "test_id": "beta-landing-fieldtech",
+      "status": "PASS",
+      "expected": "Native login selects the authorized surface",
+      "actual": {
+        "http": 200,
+        "home_page": "tech"
+      }
+    },
+    {
+      "test_id": "beta-landing-approver",
+      "status": "PASS",
+      "expected": "Native login selects the authorized surface",
+      "actual": {
+        "http": 200,
+        "home_page": "portal"
+      }
+    },
+    {
+      "test_id": "beta-public-brand",
+      "status": "PASS",
+      "expected": "Explicit site branding, no first-Company inference",
+      "actual": {
+        "tenant_label": "P4 Tây Sơn Synthetic"
+      }
+    },
+    {
+      "test_id": "beta-read-post-only",
+      "status": "PASS",
+      "expected": "POST-only projection rejects GET",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-foreign-origin-no-cors",
+      "status": "PASS",
+      "expected": "Valid native CSRF token is accepted by Frappe; foreign origins receive no CORS read permission",
+      "actual": {
+        "http": 200,
+        "access_control_allow_origin": null
+      }
+    },
+    {
+      "test_id": "beta-csrf-required",
+      "status": "PASS",
+      "expected": "Native POST requires CSRF",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "test_id": "beta-no-query-receipt-available_stock",
+      "status": "PASS",
+      "expected": "Read-style legacy commands are outside the new mutation receipt reader",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-no-query-receipt-search_knowledge",
+      "status": "PASS",
+      "expected": "Read-style legacy commands are outside the new mutation receipt reader",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-private-upload",
+      "status": "PASS",
+      "expected": "Assigned technician attaches private synthetic evidence",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-private-own-bytes",
+      "status": "PASS",
+      "expected": "Same filename resolves only this tenant's file content",
+      "actual": {
+        "http": 200,
+        "cache_control": "no-cache, private, no-store"
+      }
+    },
+    {
+      "test_id": "beta-private-foreign-assignment",
+      "status": "PASS",
+      "expected": "Other technician/customer scope cannot download",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-upload-foreign-assignment",
+      "status": "PASS",
+      "expected": "Unauthorized assignment cannot upload",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-public-upload-denied",
+      "status": "PASS",
+      "expected": "Evidence cannot be made public",
+      "actual": {
+        "http": 417
+      }
+    },
+    {
+      "test_id": "beta-role-revoke-bootstrap",
+      "status": "PASS",
+      "expected": "Capability disappears after native role removal",
+      "actual": {
+        "http": 200,
+        "can_ops": false
+      }
+    },
+    {
+      "test_id": "beta-role-revoke-direct",
+      "status": "PASS",
+      "expected": "Direct read rejects revoked role",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-role-restore",
+      "status": "PASS",
+      "expected": "Dedicated actor role restored natively",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-session-revoked",
+      "status": "PASS",
+      "expected": "Old native SID becomes Guest immediately",
+      "actual": {
+        "http": 200,
+        "user": null
+      }
+    },
+    {
+      "test_id": "beta-session-revoked-direct",
+      "status": "PASS",
+      "expected": "Revoked SID cannot query data",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-pre-revoke-intake",
+      "status": "PASS",
+      "expected": "Dedicated actor commits a scoped request",
+      "actual": {
+        "http": 200,
+        "result": {
+          "doctype": "SHD Request",
+          "name": "0n2esd5ge5",
+          "status": "Received",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "test_id": "beta-grant-revoke",
+      "status": "PASS",
+      "expected": "Manager revokes through existing audited command",
+      "actual": {
+        "http": 200,
+        "grant": "0299p1cgf5"
+      }
+    },
+    {
+      "test_id": "beta-grant-epoch",
+      "status": "PASS",
+      "expected": "Client route epoch changes after grant revocation without exposing raw grants",
+      "actual": {
+        "changed": true
+      }
+    },
+    {
+      "test_id": "beta-grant-revoke-record",
+      "status": "PASS",
+      "expected": "Current grant checked after earlier authorized read/write",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-grant-revoke-timeline",
+      "status": "PASS",
+      "expected": "Current grant checked after earlier authorized read/write",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-grant-revoke-command_outcome",
+      "status": "PASS",
+      "expected": "Current grant checked after earlier authorized read/write",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-grant-revoke-replay",
+      "status": "PASS",
+      "expected": "Replay cannot use revoked saved scope",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-operations-flag-off",
+      "status": "PASS",
+      "expected": "Disabled surface is not served",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-operations-other-surface",
+      "status": "PASS",
+      "expected": "Other P4 surface remains enabled",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-operations-receipt-off",
+      "status": "PASS",
+      "expected": "Receipt reader remains available under current authority",
+      "actual": {
+        "http": 200,
+        "status": "Unknown"
+      }
+    },
+    {
+      "test_id": "beta-operations-continuity-/portal/",
+      "status": "PASS",
+      "expected": "Portal/legacy/Desk preserved",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-operations-continuity-/shd_work",
+      "status": "PASS",
+      "expected": "Portal/legacy/Desk preserved",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-operations-continuity-/desk/",
+      "status": "PASS",
+      "expected": "Portal/legacy/Desk preserved",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-technician-flag-off",
+      "status": "PASS",
+      "expected": "Disabled surface is not served",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "beta-technician-other-surface",
+      "status": "PASS",
+      "expected": "Other P4 surface remains enabled",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-technician-receipt-off",
+      "status": "PASS",
+      "expected": "Receipt reader remains available under current authority",
+      "actual": {
+        "http": 200,
+        "status": "Unknown"
+      }
+    },
+    {
+      "test_id": "beta-technician-continuity-/portal/",
+      "status": "PASS",
+      "expected": "Portal/legacy/Desk preserved",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-technician-continuity-/shd_work",
+      "status": "PASS",
+      "expected": "Portal/legacy/Desk preserved",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "beta-technician-continuity-/desk/",
+      "status": "PASS",
+      "expected": "Portal/legacy/Desk preserved",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "foreign-sid-is-guest",
+      "status": "PASS",
+      "expected": "Alpha SID is not a Beta native session",
+      "actual": {
+        "http": 200,
+        "user": null
+      }
+    },
+    {
+      "test_id": "foreign-sid-private-denied",
+      "status": "PASS",
+      "expected": "Foreign SID cannot download repeated filename",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "tenant-sid-no-control-realm",
+      "status": "PASS",
+      "expected": "Tenant session has no Control Plane identity",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "suspended-/ops/",
+      "status": "PASS",
+      "expected": "Admission denies UI, API and private files",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "suspended-/ops/dispatch",
+      "status": "PASS",
+      "expected": "Admission denies UI, API and private files",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "suspended-/tech/",
+      "status": "PASS",
+      "expected": "Admission denies UI, API and private files",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "suspended-/tech/work/o772ptosqt",
+      "status": "PASS",
+      "expected": "Admission denies UI, API and private files",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "suspended-/api/method/smart_helpdesk.staff_workspace.bootstrap",
+      "status": "PASS",
+      "expected": "Admission denies UI, API and private files",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "suspended-/private/files/p4-shared-evidence.txt",
+      "status": "PASS",
+      "expected": "Admission denies UI, API and private files",
+      "actual": {
+        "http": 403
+      }
+    },
+    {
+      "test_id": "alpha-continuity-during-beta-suspend",
+      "status": "PASS",
+      "expected": "Other tenant remains online",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "resume-revokes-old-session",
+      "status": "PASS",
+      "expected": "Resume requires fresh native authentication",
+      "actual": {
+        "http": 200,
+        "user": null
+      }
+    },
+    {
+      "test_id": "resume-fresh-session",
+      "status": "PASS",
+      "expected": "Fresh login regains admitted surface",
+      "actual": {
+        "http": 200
+      }
+    },
+    {
+      "test_id": "console-continuity",
+      "status": "PASS",
+      "expected": "P2 Console remains available",
+      "actual": {
+        "http": 200
+      }
+    }
+  ],
+  "limitations": [
+    "Fresh dedicated synthetic security actors retain revoked grant history. Native ERP permissions for untagged documents require their own profile; this run does not claim generic CRUD isolation from SHD grants alone. No paid provider, bank transfer or gateway."
+  ],
+  "finished_at": "2026-12-10T06:02:45.214813+00:00",
+  "overall_status": "PASS"
+}

@@ -1,0 +1,300 @@
+{
+  "run_id": "2026-12-10-p5-native-oracles-001",
+  "started_at": "2026-12-10T10:44:53.749096+00:00",
+  "task_ids": [
+    "P5-native-oracles"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "native",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "onboarding_oracles.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "alpha-one-binding-chain",
+      "status": "PASS",
+      "expected": "One tenant/binding/provision/activation despite duplicate/recovery",
+      "actual": {
+        "tenant_id": "5ede7041-320a-47d1-9ab1-eb466cd54447",
+        "binding_count": 1,
+        "provision_jobs": 1,
+        "activation_jobs": 1,
+        "provision_attempts": [
+          1
+        ]
+      }
+    },
+    {
+      "test_id": "alpha-approved-open-ended",
+      "status": "PASS",
+      "expected": "Single open-ended activation is attributable to the actual admin review",
+      "actual": {
+        "activation_events": 1,
+        "valid_until": [
+          null
+        ],
+        "review_status": "Verified",
+        "approver": "admin@p2.example.invalid"
+      }
+    },
+    {
+      "test_id": "alpha-utc-registration",
+      "status": "PASS",
+      "expected": "DTO registration uses DB UTC audit, not relabelled local creation",
+      "actual": {
+        "registration_utc": "2026-12-10 08:22:07.230617",
+        "activation_utc": "2026-12-10 08:26:29.989039"
+      }
+    },
+    {
+      "test_id": "beta-one-binding-chain",
+      "status": "PASS",
+      "expected": "One tenant/binding/provision/activation despite duplicate/recovery",
+      "actual": {
+        "tenant_id": "cb9fe040-2922-4388-a731-1656695cb112",
+        "binding_count": 1,
+        "provision_jobs": 1,
+        "activation_jobs": 1,
+        "provision_attempts": [
+          3
+        ]
+      }
+    },
+    {
+      "test_id": "beta-approved-open-ended",
+      "status": "PASS",
+      "expected": "Single open-ended activation is attributable to the actual admin review",
+      "actual": {
+        "activation_events": 1,
+        "valid_until": [
+          null
+        ],
+        "review_status": "Verified",
+        "approver": "admin@p2.example.invalid"
+      }
+    },
+    {
+      "test_id": "beta-utc-registration",
+      "status": "PASS",
+      "expected": "DTO registration uses DB UTC audit, not relabelled local creation",
+      "actual": {
+        "registration_utc": "2026-12-10 08:36:13.454650",
+        "activation_utc": "2026-12-10 08:38:27.741529"
+      }
+    },
+    {
+      "test_id": "gamma-one-binding-chain",
+      "status": "PASS",
+      "expected": "One tenant/binding/provision/activation despite duplicate/recovery",
+      "actual": {
+        "tenant_id": "4fd69e3e-f7fd-47fa-abf5-8176bea730a4",
+        "binding_count": 1,
+        "provision_jobs": 1,
+        "activation_jobs": 1,
+        "provision_attempts": [
+          6
+        ]
+      }
+    },
+    {
+      "test_id": "gamma-approved-open-ended",
+      "status": "PASS",
+      "expected": "Single open-ended activation is attributable to the actual admin review",
+      "actual": {
+        "activation_events": 1,
+        "valid_until": [
+          null
+        ],
+        "review_status": "Verified",
+        "approver": "admin@p2.example.invalid"
+      }
+    },
+    {
+      "test_id": "gamma-utc-registration",
+      "status": "PASS",
+      "expected": "DTO registration uses DB UTC audit, not relabelled local creation",
+      "actual": {
+        "registration_utc": "2026-12-10 10:39:46.576118",
+        "activation_utc": "2026-12-10 10:42:24.607256"
+      }
+    },
+    {
+      "test_id": "gamma-automated-surface-health",
+      "status": "PASS",
+      "expected": "Final fresh provisioning includes all three real deep-shell health probes before Active",
+      "actual": {
+        "checks": [
+          "/portal/requests",
+          "/ops/service",
+          "/tech/schedule"
+        ]
+      }
+    },
+    {
+      "test_id": "legacy-activation-history",
+      "status": "PASS",
+      "expected": "Legacy activation comes from its column or original audit, not a fabricated current time",
+      "actual": {
+        "tenant_id": "7562dba1-fb53-4835-a625-412c226369d8",
+        "activated_at": "2026-12-10 04:15:33.319524",
+        "stored_column": null
+      }
+    },
+    {
+      "test_id": "alpha-db-binding",
+      "status": "PASS",
+      "expected": "Native database and scoped DB principal match immutable binding",
+      "actual": {
+        "database": "shdp2_dec09a_f287d198235dc5fe",
+        "principal": "shdp2_dec09a_f287d198235dc5fe@localhost"
+      }
+    },
+    {
+      "test_id": "alpha-native-owner",
+      "status": "PASS",
+      "expected": "Native Tenant Admin and Company were created by provisioning",
+      "actual": {
+        "owner": "p5-alpha@p5.example.invalid",
+        "company": "P5 Đông Hải Synthetic",
+        "enabled": true
+      }
+    },
+    {
+      "test_id": "alpha-native-password-used",
+      "status": "PASS",
+      "expected": "Native password setup consumed one-time reset key (Alpha browser, Gamma HTTPS)",
+      "actual": {
+        "reset_key_empty": true,
+        "password_setup_recorded": true,
+        "setup_transport": "browser"
+      }
+    },
+    {
+      "test_id": "alpha-no-implicit-platform-admin",
+      "status": "PASS",
+      "expected": "Platform Admin account is not installed as ERP user",
+      "actual": {
+        "platform_admin_user_exists": false
+      }
+    },
+    {
+      "test_id": "customer-doubleclick-one-request",
+      "status": "PASS",
+      "expected": "Browser double-click created exactly one native ERP Request",
+      "actual": {
+        "matching_requests": 1
+      }
+    },
+    {
+      "test_id": "alpha-no-saas-finance-data",
+      "status": "PASS",
+      "expected": "Onboarding never creates SaaS invoice/payment or stock/accounting entries",
+      "actual": {
+        "Sales Invoice": 0,
+        "Payment Entry": 0,
+        "Stock Ledger Entry": 0,
+        "GL Entry": 0
+      }
+    },
+    {
+      "test_id": "beta-db-binding",
+      "status": "PASS",
+      "expected": "Native database and scoped DB principal match immutable binding",
+      "actual": {
+        "database": "shdp2_dec09a_7cd32e25718e09bb",
+        "principal": "shdp2_dec09a_7cd32e25718e09bb@localhost"
+      }
+    },
+    {
+      "test_id": "beta-native-owner",
+      "status": "PASS",
+      "expected": "Native Tenant Admin and Company were created by provisioning",
+      "actual": {
+        "owner": "p5-beta@p5.example.invalid",
+        "company": "P5 Tây Hải Synthetic",
+        "enabled": true
+      }
+    },
+    {
+      "test_id": "beta-no-implicit-platform-admin",
+      "status": "PASS",
+      "expected": "Platform Admin account is not installed as ERP user",
+      "actual": {
+        "platform_admin_user_exists": false
+      }
+    },
+    {
+      "test_id": "beta-no-saas-finance-data",
+      "status": "PASS",
+      "expected": "Onboarding never creates SaaS invoice/payment or stock/accounting entries",
+      "actual": {
+        "Sales Invoice": 0,
+        "Payment Entry": 0,
+        "Stock Ledger Entry": 0,
+        "GL Entry": 0
+      }
+    },
+    {
+      "test_id": "gamma-db-binding",
+      "status": "PASS",
+      "expected": "Native database and scoped DB principal match immutable binding",
+      "actual": {
+        "database": "shdp2_dec09a_9938ee070c3839a1",
+        "principal": "shdp2_dec09a_9938ee070c3839a1@localhost"
+      }
+    },
+    {
+      "test_id": "gamma-native-owner",
+      "status": "PASS",
+      "expected": "Native Tenant Admin and Company were created by provisioning",
+      "actual": {
+        "owner": "p5-outsider@p5.example.invalid",
+        "company": "P5 Recovery Synthetic",
+        "enabled": true
+      }
+    },
+    {
+      "test_id": "gamma-native-password-used",
+      "status": "PASS",
+      "expected": "Native password setup consumed one-time reset key (Alpha browser, Gamma HTTPS)",
+      "actual": {
+        "reset_key_empty": true,
+        "password_setup_recorded": true,
+        "setup_transport": "HTTPS"
+      }
+    },
+    {
+      "test_id": "gamma-no-implicit-platform-admin",
+      "status": "PASS",
+      "expected": "Platform Admin account is not installed as ERP user",
+      "actual": {
+        "platform_admin_user_exists": false
+      }
+    },
+    {
+      "test_id": "independent-databases",
+      "status": "PASS",
+      "expected": "Every newly provisioned enterprise has its own database",
+      "actual": {
+        "sites": 3,
+        "unique_databases": 3
+      }
+    }
+  ],
+  "limitations": [
+    "Read-only native oracles. Does not substitute a browser step, live SMTP delivery or production sign-off."
+  ],
+  "finished_at": "2026-12-10T10:45:04.163180+00:00",
+  "overall_status": "PASS"
+}

@@ -1,0 +1,90 @@
+{
+  "run_id": "2026-12-10-p5-migration-001",
+  "started_at": "2026-12-10T08:12:15.213476+00:00",
+  "task_ids": [
+    "P5-migration",
+    "P5-prerequisites"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "native",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "onboarding_operator.py prepare",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "idle-before-migration",
+      "status": "PASS",
+      "expected": "No active operation may be interrupted",
+      "actual": {
+        "active_operations": 0
+      }
+    },
+    {
+      "test_id": "cp-backup",
+      "status": "PASS",
+      "expected": "Private CP DB/config/files backup before additive metadata migration",
+      "actual": {
+        "private_directory": "/home/viettrung1404/.local/share/shd-platform/dec09a/operator/p5-private/cp-backup-2026-12-10-p5-migration-001",
+        "artifacts": {
+          "20261210_134221-platform_p2-dec09a_localhost-database.sql.gz": {
+            "bytes": 383151,
+            "sha256": "ac3633e19a593e0493aa50699beff45819d4859a8c09b4a332007163aab6f798"
+          },
+          "20261210_134221-platform_p2-dec09a_localhost-private-files.tar": {
+            "bytes": 10240,
+            "sha256": "df4bd745053fb7eab56d618e2b7bcdf6a354cc8639620795ed3a5ceab9d137e6"
+          },
+          "20261210_134221-platform_p2-dec09a_localhost-site_config_backup.json": {
+            "bytes": 874,
+            "sha256": "98b7ea1270596c67f094ed1b95f2fc359385c42ff4412e9891f4aab0735ed656"
+          },
+          "20261210_134221-platform_p2-dec09a_localhost-files.tar": {
+            "bytes": 10240,
+            "sha256": "35c52b37b6248204c92818e971d98a9e749ac8c1576b72101a1bd07ad9c87ba9"
+          }
+        }
+      }
+    },
+    {
+      "test_id": "existing-record-preservation",
+      "status": "PASS",
+      "expected": "Every existing platform row/column and User count preserved",
+      "actual": {
+        "platform_tables": 12,
+        "unexpected_changes": [],
+        "users_before": 7,
+        "users_after": 7
+      }
+    },
+    {
+      "test_id": "applicants-and-capacity",
+      "status": "PASS",
+      "expected": "Dedicated CP applicant accounts and free synthetic capacity",
+      "actual": {
+        "accounts": [
+          "alpha",
+          "beta",
+          "outsider"
+        ],
+        "existing_non_archived": 16,
+        "pool_capacity": 20
+      }
+    }
+  ],
+  "limitations": [
+    "Private backup and applicant credentials remain outside Git. Native migration preserves platform records; no Data Plane migration/reset."
+  ],
+  "finished_at": "2026-12-10T08:12:42.493322+00:00",
+  "overall_status": "PASS"
+}

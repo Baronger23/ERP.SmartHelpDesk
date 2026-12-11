@@ -1,0 +1,60 @@
+{
+  "run_id": "2026-12-10-p5-route-publication-001",
+  "started_at": "2026-12-10T09:27:11.067232+00:00",
+  "task_ids": [
+    "P5-surface-publication"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7cad93471320565b645a9b10977f0b38d79",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "source-manifest-start.json"
+  },
+  "layer": "native",
+  "environment": {
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "Owned P5 native hooks publication, matching new bootstrap step",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "alpha-current-routes",
+      "status": "PASS",
+      "expected": "Publish current compiled native hooks without changing business records",
+      "actual": {
+        "before": [
+          "/portal/<path:app_path>"
+        ],
+        "after": [
+          "/portal/<path:app_path>",
+          "/ops/<path:app_path>",
+          "/tech/<path:app_path>"
+        ]
+      }
+    },
+    {
+      "test_id": "beta-current-routes",
+      "status": "PASS",
+      "expected": "Publish current compiled native hooks without changing business records",
+      "actual": {
+        "before": [
+          "/portal/<path:app_path>"
+        ],
+        "after": [
+          "/portal/<path:app_path>",
+          "/ops/<path:app_path>",
+          "/tech/<path:app_path>"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Repair only existing P5 synthetic sites; no Frappe/ERPNext core edit or web/worker privilege expansion. HTTP deep-link verification is separate."
+  ],
+  "finished_at": "2026-12-10T09:27:23.086407+00:00",
+  "overall_status": "PASS"
+}

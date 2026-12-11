@@ -1,0 +1,153 @@
+{
+  "run_id": "2026-12-10-p3-browser-003",
+  "started_at": "2026-12-09T18:32:20.888870+00:00",
+  "task_ids": [
+    "P3-T1",
+    "P3-T2",
+    "P3-T3",
+    "P3-T4"
+  ],
+  "code_ref": {
+    "sha": "ba8bc7c",
+    "branch": "saas",
+    "dirty": true,
+    "artifact": "Final source/bundle manifest at P3 closeout"
+  },
+  "layer": "browser",
+  "environment": {
+    "browser": "Existing visible Microsoft Edge via task-scoped chrome-devtools MCP copy",
+    "runtime": "/home/viettrung1404/.local/share/shd-platform/dec09a"
+  },
+  "commands": [
+    {
+      "command": "PortalBrowser native MCP actions, no API/DOM mocks",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "ux-01-mobile-list",
+      "status": "PASS",
+      "expected": [
+        "Bơm A rung bất thường"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-01-mobile-list.txt",
+        "screenshot": "screenshots/ux-01-mobile-list.png",
+        "checks": {
+          "width390": true,
+          "no_overflow": true,
+          "aria_closed": true,
+          "storage_theme_only": true
+        }
+      },
+      "explanation": "Khách đọc danh sách thật trên viewport 390px, không tràn ngang và drawer đóng đúng aria.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-02-drawer-open",
+      "status": "PASS",
+      "expected": [
+        "Đóng điều hướng",
+        "Tổng quan"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-02-drawer-open.txt",
+        "screenshot": "screenshots/ux-02-drawer-open.png",
+        "checks": {
+          "inert": true,
+          "focus_close": true
+        }
+      },
+      "explanation": "Drawer mở, focus vào nút đóng và nội dung phía sau không thể tương tác.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-03-focus-wrap",
+      "status": "PASS",
+      "expected": [
+        "Cổng dịch vụ hiện tại"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-03-focus-wrap.txt",
+        "screenshot": "screenshots/ux-03-focus-wrap.png",
+        "checks": {
+          "wrap_last": true
+        }
+      },
+      "explanation": "Shift+Tab vòng từ phần tử đầu sang link cuối trong drawer.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-04-escape-restores-focus",
+      "status": "PASS",
+      "expected": [
+        "Bơm A rung bất thường"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-04-escape-restores-focus.txt",
+        "screenshot": "screenshots/ux-04-escape-restores-focus.png",
+        "checks": {
+          "focus": true,
+          "aria": true,
+          "interactive": true
+        }
+      },
+      "explanation": "Escape đóng drawer và trả focus về toggle sau khi bỏ inert.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-05-mobile-light",
+      "status": "PASS",
+      "expected": [
+        "Chế độ tối",
+        "Bơm A rung bất thường"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-05-mobile-light.txt",
+        "screenshot": "screenshots/ux-05-mobile-light.png",
+        "checks": {}
+      },
+      "explanation": "Chuyển theme sáng trên 390px giữ nguyên dữ liệu thực.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-06-tablet",
+      "status": "PASS",
+      "expected": [
+        "Bơm A rung bất thường"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-06-tablet.txt",
+        "screenshot": "screenshots/ux-06-tablet.png",
+        "checks": {
+          "width768": true
+        }
+      },
+      "explanation": "Danh sách và điều hướng thích ứng tablet.",
+      "document_ids": []
+    },
+    {
+      "test_id": "ux-07-desktop-light",
+      "status": "FAIL",
+      "expected": [
+        "Yêu cầu dịch vụ",
+        "Bơm A rung bất thường"
+      ],
+      "actual": {
+        "snapshot": "snapshots/ux-07-desktop-light.txt",
+        "screenshot": "screenshots/ux-07-desktop-light.png",
+        "checks": {
+          "width1440": true
+        }
+      },
+      "explanation": "Trở lại desktop, sidebar và danh sách giữ trạng thái cùng dữ liệu.",
+      "document_ids": []
+    }
+  ],
+  "limitations": [
+    "Synthetic owned P3 sites; UI evidence does not replace native DB/concurrency tests"
+  ],
+  "finished_at": "2026-12-09T18:32:30.812202+00:00",
+  "overall_status": "FAIL"
+}
