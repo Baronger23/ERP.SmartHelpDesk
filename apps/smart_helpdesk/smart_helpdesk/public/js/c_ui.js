@@ -105,5 +105,43 @@
     dialog.get_field("query").$input?.attr("aria-label","Tìm tên công việc, khách hàng hoặc mã");
     dialog.show();load();return dialog;
   }
-  window.shd_c_ui={escape,number,quantity,money,date,getDoc,label,enhance,safeContent,facts,pickWorkOrder};
+  function mountWorklist(parent,domain,onPick) {
+    const section=document.createElement('details');section.className='shd-c-worklist shd-delivery-panel';section.open=true;parent.appendChild(section);
+    const title=document.createElement('summary');title.textContent=domain==='knowledge'?'Tài liệu cần xem xét và tra cứu':'Công việc cần chú ý và tra cứu';section.appendChild(title);
+    const help=document.createElement('p');help.textContent='Danh sách theo quyền hiện tại, 20 hồ sơ mỗi trang. Gợi ý giúp mở đúng nguồn; điều kiện thao tác được kiểm lại trong hồ sơ. Không phải tổng số việc tồn đọng.';section.appendChild(help);
+    const bar=document.createElement('div');bar.className='shd-delivery-actions';section.appendChild(bar);
+    const search=document.createElement('input');search.type='search';search.className='form-control';search.placeholder=domain==='knowledge'?'Tìm tên tài liệu':'Tìm tên công việc, khách hàng hoặc mã';search.setAttribute('aria-label',search.placeholder);search.maxLength=200;bar.appendChild(search);
+    const status=document.createElement('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');section.appendChild(status);
+    const body=document.createElement('div');section.appendChild(body);
+    let offset=0,turn=0;
+    const button=(label,action,disabled=false)=>{const b=document.createElement('button');b.type='button';b.className='btn btn-default';b.textContent=label;b.disabled=disabled;b.onclick=action;return b;};
+    bar.appendChild(button('Tìm / tải lại danh sách',()=>{offset=0;load();}));
+    search.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();offset=0;load();}});
+    async function load() {
+      const id=++turn;body.replaceChildren();status.textContent='Đang đọc danh sách trong quyền của bạn…';
+      try {
+        const response=(await frappe.call({method:'smart_helpdesk.workbench_queries.get_worklist',type:'POST',args:{domain,query:search.value.trim(),offset}})).message;
+        if(id!==turn)return;
+        if(!response?.data||!Array.isArray(response.data.items)||!response.page)throw Error('Invalid worklist');
+        const rows=response.data.items;
+        status.textContent=rows.length?'Chọn “Mở ca” hoặc “Mở tài liệu” để xem và xử lý.':'Không có hồ sơ khớp bộ lọc trong trang và quyền hiện tại.';
+        const region=document.createElement('div');region.className='shd-c-table';region.tabIndex=0;region.setAttribute('role','region');region.setAttribute('aria-label','Danh sách việc và bước cần xem; có thể cuộn ngang');body.appendChild(region);
+        const table=document.createElement('table');table.className='table';region.appendChild(table);
+        const head=document.createElement('thead');table.appendChild(head);const tr=document.createElement('tr');head.appendChild(tr);
+        for(const label of ['Công việc / tài liệu','Khách hàng','Trạng thái','Cần chú ý','Mở hồ sơ']){const th=document.createElement('th');th.scope='col';th.textContent=label;tr.appendChild(th);}
+        const tbody=document.createElement('tbody');table.appendChild(tbody);
+        for(const row of rows){const line=document.createElement('tr');tbody.appendChild(line);
+          for(const value of [row.title||row.name,row.customer||'Chưa ghi khách',window.shd_operations.statusLabel(row.status),row.task]){const td=document.createElement('td');td.textContent=value;line.appendChild(td);}
+          const name=document.createElement('small');name.textContent=row.name;name.className='shd-c-reference';line.firstChild.appendChild(name);
+          const td=document.createElement('td');line.appendChild(td);const open=button(domain==='knowledge'?'Mở tài liệu':'Mở ca',()=>onPick(row));open.setAttribute('aria-label',(domain==='knowledge'?'Mở tài liệu: ':'Mở ca: ')+(row.title||row.name));td.appendChild(open);
+        }
+        const paging=document.createElement('div');paging.className='shd-delivery-pagination';body.appendChild(paging);
+        const page=document.createElement('span');page.textContent='Trang '+(Math.floor(offset/20)+1);paging.appendChild(page);
+        paging.appendChild(button('Trước',()=>{offset=Math.max(0,offset-20);load();},offset===0));
+        paging.appendChild(button('Tiếp',()=>{offset+=20;load();},!response.page.has_more));
+      }catch(_){if(id===turn){body.replaceChildren();status.textContent='Không đọc được danh sách theo quyền hiện tại. Bạn vẫn có thể chọn hồ sơ bên dưới; không kết luận là không có việc.';}}
+    }
+    load();return {refresh:load};
+  }
+  window.shd_c_ui={escape,number,quantity,money,date,getDoc,label,enhance,safeContent,facts,pickWorkOrder,mountWorklist};
 })();

@@ -109,8 +109,10 @@
     for(const [key,route] of Object.entries({materials:'shd-materials',purchasing:'shd-purchasing',finance:'shd-finance',knowledge:'shd-knowledge-catalog'})) {
       if(key!==kind&&!accessible.has(key))continue;
       const link=text('a',configurations[key].title,navigation,'btn '+(key===kind?'btn-primary':'btn-default'));
-      link.href='/desk/'+route;if(key===kind)link.setAttribute('aria-current','page');
+      link.href='/desk/'+route;link.dataset.workspace=key;link.dataset.baseRoute='/desk/'+route;if(key===kind)link.setAttribute('aria-current','page');
+      link.addEventListener('click',event=>{if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;const wo=controls.work_order_id?.get_value();if(!wo||key==='knowledge')return;event.preventDefault();event.stopPropagation();frappe.route_options={work_order_id:wo};frappe.set_route(route);});
     }
+    const worklist=text('div','',root,'shd-delivery-worklist');
     const filters=text('div','',root,'shd-delivery-filters');filters.setAttribute('aria-label','Bộ lọc dữ liệu');
     const actions=text('div','',root,'shd-delivery-actions');
     const notice=text('p','Chọn bộ lọc rồi tải dữ liệu.',root,'shd-delivery-notice');notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');
@@ -172,7 +174,7 @@
         field({fieldname:'effective',label:'Hiệu lực',fieldtype:'Select',options:[{value:'current',label:'Hiện hành'},{value:'expired',label:'Đã hết hạn'},{value:'future',label:'Chưa đến hạn'},{value:'all',label:'Mọi thời điểm'}],default:'current'});
       }
     } else {
-      field({fieldname:'work_order_id',label:'Gói công việc',fieldtype:'Link',options:'SHD Work Order',reqd:1,default:new URLSearchParams(window.location.search).get('work_order_id') || undefined});
+      field({fieldname:'work_order_id',label:'Gói công việc',fieldtype:'Link',options:'SHD Work Order',reqd:1,default:frappe.route_options?.work_order_id || new URLSearchParams(window.location.search).get('work_order_id') || undefined});
       if(['materials','purchasing'].includes(kind))field({fieldname:'item_filter',label:'Lọc tên hoặc mã vật tư',fieldtype:'Data',description:'Lọc bảng trong công việc đã chọn.'});
       if(kind==='materials')field({fieldname:'warehouse_filter',label:'Lọc kho',fieldtype:'Data',description:'Nhập một phần tên kho trong công việc này.'});
       if(kind==='materials') field({fieldname:'needed_at',label:'Cần giữ đến (giờ site)',fieldtype:'Datetime',default:frappe.datetime.now_datetime()});
@@ -223,6 +225,7 @@
     async function load() {
       const turn=++version;
       const args=Object.fromEntries(Object.entries(controls).filter(([key])=>!['item_filter','warehouse_filter'].includes(key)).map(([k,c])=>[k,c.get_value()]).filter(([,v])=>v!==null&&v!==undefined&&v!==''));
+      for(const link of navigation.querySelectorAll('a[data-base-route]'))link.href=link.dataset.baseRoute+(args.work_order_id&&link.dataset.workspace!=='knowledge'?'?work_order_id='+encodeURIComponent(args.work_order_id):'');
       if(kind!=='knowledge'&&!args.work_order_id){notice.textContent='Chọn gói công việc trong phạm vi của bạn.';clearResults();text('div','Chọn một gói công việc ở trên để xem dữ liệu và chứng từ liên quan.',content,'shd-delivery-empty');return;}
       clearResults();notice.textContent='Đang đọc dữ liệu…';notice.style.color='';
       try {
@@ -307,7 +310,14 @@
       } catch(error){if(turn===version)unavailable(error);}
     }
     ready=true;
+    wrapper.shdDeliveryShow=()=>{const wo=frappe.route_options?.work_order_id||new URLSearchParams(window.location.search).get('work_order_id');if(frappe.route_options?.work_order_id)delete frappe.route_options.work_order_id;if(kind!=='knowledge'&&wo){if(controls.work_order_id.get_value()!==wo)controls.work_order_id.set_value(wo);else load();}};
+    window.shd_c_ui.mountWorklist(worklist,kind,row=>{
+      if(kind==='knowledge')frappe.set_route('Form','SHD Knowledge',row.name);
+      else {controls.work_order_id.set_value(row.name);const panel=worklist.querySelector('details');if(panel)panel.open=false;}
+    });
+    if(controls.work_order_id?.get_value()){const panel=worklist.querySelector('details');if(panel)panel.open=false;}
     load();
+    wrapper.shdDeliveryShow();
   }
   window.shd_delivery={mount,neededTimestamp,accessibleWorkspaces};
 })();

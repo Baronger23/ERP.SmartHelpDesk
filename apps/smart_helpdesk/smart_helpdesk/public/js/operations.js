@@ -995,7 +995,65 @@
     for(const f of dialog.get_field('lines').df.fields||[])f.onchange=invalidate;
     dialog.$body?.on?.('input change','[data-fieldname="lines"] input,[data-fieldname="work_order_id"] input,[data-fieldname="expires_at"] input',invalidate);
     dialog.$body?.on?.('click','.shd-estimate-preview',preview);invalidate();
+    bindEstimatePrices(dialog,invalidate);
     return {apply(payload){if(!snapshot||stamp(payload)!==snapshot.fingerprint||stamp(values())!==snapshot.fingerprint)return false;payload.lines=snapshot.args.lines.map(r=>({...r}));payload.expected_revision=snapshot.revision;return true;}};
+  }
+  function bindEstimatePrices(dialog,invalidate) {
+    const list=dialog.get_field('shd_selling_price_list'),note=dialog.get_field('shd_price_status');
+    if(!list||!note)return;
+    let turn=0,loadingLists=0,applying=false;const filled=new Map();
+    const writeRates=rows=>{const field=dialog.get_field('lines'),current=field.get_value()||[];applying=true;try{rows.forEach((row,index)=>{if(current[index])current[index].rate=row.rate;});field.grid?.refresh?.();for(const row of field.grid?.grid_rows||[])row.refresh_field?.('rate');}finally{applying=false;}invalidate();};
+    const escape=v=>frappe.utils.escape_html(String(v??''));
+    const show=message=>note.$wrapper.html(`<button type="button" class="btn btn-default shd-estimate-prices">Tra giá bán cho dòng còn trống</button><p role="status" aria-live="polite">${escape(message)}</p>`);
+    const signature=()=>JSON.stringify([dialog.get_value('work_order_id'),dialog.get_value('shd_selling_price_list'),(dialog.get_value('lines')||[]).map(r=>[r.item,String(r.quantity??''),String(r.rate??'')])]);
+    const lookup=async()=>{
+      if(applying)return;
+      const id=++turn,wo=dialog.get_value('work_order_id'),priceList=dialog.get_value('shd_selling_price_list');
+      if(!wo||!priceList){show('Chọn bảng giá bán có quyền đọc để gợi ý giá. Không có bảng giá phù hợp thì nhập giá thỏa thuận; không lấy giá vốn thay giá bán.');return;}
+      const original=(dialog.get_value('lines')||[]).map(r=>({...r}));
+      // Only discard a previous automatic value when its pricing context changes.
+      let cleared=false;
+      original.forEach((row,index)=>{const old=filled.get(index),context=JSON.stringify([wo,priceList,row.item,String(row.quantity??'')]);if(old&&String(row.rate??'')===old.rate&&context!==old.context){row.rate='';filled.delete(index);cleared=true;}});
+      if(cleared)writeRates(original);
+      const stamp=signature(),updates=(dialog.get_value('lines')||[]).map(r=>({...r})),messages=[];let changed=false;
+      const eligible=updates.map((row,index)=>({row,index})).filter(({row})=>row.item&&Number(String(row.quantity??'').replace(',','.'))>0&&(row.rate==null||String(row.rate).trim()===''));
+      if(!eligible.length){show('Giá đã nhập được giữ nguyên. Giá gợi ý không thay giá thỏa thuận; xem lại tổng trước khi gửi.');return;}
+      if(eligible.length>20){show('Tra tối đa 20 dòng mỗi lượt; chưa tự điền. Thu gọn dự toán hoặc nhập giá thỏa thuận.');return;}
+      show('Đang tra bảng giá bán theo vật tư, khách hàng, đơn vị, số lượng và hiệu lực…');
+      for(const {row,index} of eligible){
+        try{
+          const quantity=String(row.quantity).replace(',','.');
+          const history=priceList==='@approved';
+          const d=(await frappe.call({method:history?'smart_helpdesk.finance_queries.suggest_estimate_history':'smart_helpdesk.finance_queries.suggest_estimate_price',type:'POST',args:{work_order_id:wo,...(history?{}:{price_list:priceList}),item:row.item,quantity}})).message?.data;
+          if(id!==turn||signature()!==stamp)return;
+          if(d?.work_order_id!==wo||d.item!==row.item||d.price_list!==priceList||Number(d.quantity)!==Number(quantity)||d.currency!=='VND')throw Error('Price context mismatch');
+          if(d.reason==='FOUND'&&d.rate!==null&&String(d.rate).trim()!==''&&Number.isFinite(Number(d.rate))&&Number(d.rate)>=0&&d.source){row.rate=String(d.rate);changed=true;filled.set(index,{rate:row.rate,context:JSON.stringify([wo,priceList,row.item,String(row.quantity??'')])});messages.push(`${row.item}: ${window.shd_c_ui.money(d.rate,'VND')} / ${d.uom}; ${history?'tham khảo dự toán đã duyệt':'bảng giá'}, nguồn ${d.source}${d.valid_upto?' · hạn '+window.shd_c_ui.date(d.valid_upto):''}`);}
+          else {const reasons={NO_APPLICABLE_PRICE:'chưa có giá đúng điều kiện',AMBIGUOUS_PRICE:'nhiều giá cùng phù hợp, cần kiểm bảng giá',PRICE_READ_UNAVAILABLE:'chưa có quyền đọc đầy đủ giá',PRICE_LIST_INCOMPLETE:'danh sách giá vượt giới hạn',PRICE_CONTEXT_UNSUPPORTED:'bảng giá hoặc vật tư không phù hợp'};messages.push(`${row.item}: ${reasons[d.reason]||'chưa xác định được giá'} — giữ trống để bạn quyết định.`);}
+        }catch(_){if(id!==turn)return;messages.push(`${row.item}: không đọc được giá, chưa tự điền.`);}
+      }
+      if(id!==turn||signature()!==stamp)return;
+      if(changed)writeRates(updates);
+      show(messages.join(' · ')+' Giá gợi ý chưa phải khách đã duyệt; kiểm lại trước khi gửi.');
+    };
+    const loadLists=async()=>{
+      const id=++loadingLists,wo=dialog.get_value('work_order_id');++turn;
+      list.df.options=[{value:'',label:'Chọn bảng giá bán'}];list.refresh?.();
+      if(!wo)return;
+      try{
+        const d=(await frappe.call({method:'smart_helpdesk.finance_queries.get_estimate_price_lists',type:'POST',args:{work_order_id:wo}})).message?.data;
+        if(id!==loadingLists||dialog.get_value('work_order_id')!==wo)return;
+        if(d?.work_order_id!==wo||!Array.isArray(d.lists))throw Error('Incomplete lists');
+        const available=d.complete?d.lists:[];
+        list.df.options=[{value:'',label:'Không tự lấy giá — nhập giá thỏa thuận'},{value:'@approved',label:'Tham khảo dự toán đã duyệt cùng khách và địa điểm'},...available.map(r=>({value:r.name,label:r.name+' · '+r.currency}))];list.refresh?.();list.$input?.attr('aria-label','Nguồn giá bán tham khảo');
+        const selected=(available.some(r=>r.name===d.default)?d.default:null)||(available.length===1?available[0].name:'@approved');await dialog.set_value('shd_selling_price_list',selected);
+        show('Tự gợi ý giá cho ô trống từ nguồn đã chọn. Giá từ dự toán cũ chỉ là tham khảo, chưa phải khách duyệt cho ca mới. Giá đã nhập được giữ nguyên.');
+        lookup();
+      }catch(_){if(id===loadingLists)show('Chưa đọc đủ bảng giá bán. Không tự chọn giá hoặc cấp quyền; nhập giá thỏa thuận nếu đã có căn cứ.');}
+    };
+    const wrap=(field,after)=>{const before=field.df.onchange;field.df.onchange=function(...args){before?.apply(this,args);if(!applying)Promise.resolve().then(after);};};
+    wrap(dialog.get_field('work_order_id'),loadLists);list.df.onchange=lookup;
+    for(const field of dialog.get_field('lines').df.fields||[])if(['item','quantity','rate'].includes(field.fieldname))wrap({df:field},lookup);
+    dialog.$body?.on?.('click','.shd-estimate-prices',lookup);loadLists();
   }
   function bindChargePreview(dialog,current,options) {
     let snapshot=null,turn=0,sourceTurn=0,observedStamp=null;
@@ -1131,7 +1189,7 @@
       Object.assign(fields.find(f=>f.fieldname==='currency'),{fieldtype:'Data',read_only:1,default:'VND',description:'Bản minh họa hiện hỗ trợ VND, chưa bao gồm thuế.'});
       Object.assign(fields.find(f=>f.fieldname==='expires_at'),{default:'',description:'Chọn hạn sau hiện tại để khách còn thời gian xem và quyết định (giờ site).'});
       const revision=fields.find(f=>f.fieldname==='expected_revision');if(revision)Object.assign(revision,{fieldtype:'Data',read_only:1,default:''});
-      fields.push({fieldname:'shd_estimate_preview',fieldtype:'HTML'});
+      fields.push({fieldname:'shd_selling_price_list',fieldtype:'Select',label:'Nguồn giá bán tham khảo',options:[{value:'',label:'Đang đọc nguồn giá'}],description:'Bảng giá có quyền đọc hoặc dự toán đã duyệt cùng khách, địa điểm, vật tư và số lượng. Không lấy giá vốn; không ghi đè giá bạn nhập.'},{fieldname:'shd_price_status',fieldtype:'HTML'},{fieldname:'shd_estimate_preview',fieldtype:'HTML'});
     }
     const materialInput=['reserve','create_demand'].includes(selected.command)&&['work_order_id','item','warehouse','quantity'].every(k=>fields.some(f=>f.fieldname===k));
     if(materialInput){fields.push({fieldname:'shd_material_input',fieldtype:'HTML'});Object.assign(fields.find(f=>f.fieldname==='quantity'),{fieldtype:'Data',default:'',description:'Nhập lượng dương; đọc vật tư và đơn vị trước khi gửi. Không dùng dấu phân tách hàng nghìn.'});}
@@ -1211,6 +1269,7 @@
       size: 'large',
       primary_action_label: confirmation?.action || (profile?labels[selected.command]:'Ghi nhận'),
       async primary_action(payload){
+        if(selected.command==='propose_estimate'){delete payload.shd_selling_price_list;delete payload.shd_price_status;}
         if(['prepare_purchase_order','prepare_supplementary_purchase'].includes(selected.command)&&(!formPurchase||!formPurchase.apply(payload))){frappe.msgprint('Nguồn hoặc nội dung mua đã đổi. Xem lại phần cần mua trước khi tạo nháp.');return;}
         if(selected.command==='reconcile_charge'&&(!formCharge||!formCharge.apply(payload))){frappe.msgprint('Nguồn, chính sách hoặc căn cứ đã đổi. Đối chiếu lại khoản phí trước khi ghi.');return;}
         if(selected.command==='propose_estimate'&&(!formEstimate||!formEstimate.apply(payload))){frappe.msgprint('Dự toán đã đổi hoặc chưa được đối chiếu. Xem lại tổng tiền và hạn hiệu lực trước khi gửi.');return;}
@@ -5540,7 +5599,7 @@
   }
   function prepareCustodyDetail(frm) {
     if (!['SHD Reservation','SHD Material Use','SHD Material Return'].includes(frm.doctype)) return;
-    frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-ae435415f0e0.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-a8f0a4bd31bd.js','/assets/smart_helpdesk/js/custody_detail.js?v=c-ux-1443a9d109cb.js'], () => {
+    frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-dc85d99b43b6.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-75d9478761ce.js','/assets/smart_helpdesk/js/custody_detail.js?v=c-ux-1443a9d109cb.js'], () => {
       window.shd_custody_detail.render(frm).catch(error => {
         console.error('C custody render failed:',error.name,error.message);
         frm.layout.wrapper.show();
@@ -5550,7 +5609,7 @@
   }
   function prepareDemandDetail(frm) {
     if (frm.doctype !== 'SHD Demand') return;
-    frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-ae435415f0e0.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-a8f0a4bd31bd.js','/assets/smart_helpdesk/js/demand_detail.js?v=c-ux-3f048016d68d.js'], () => {
+    frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-dc85d99b43b6.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-75d9478761ce.js','/assets/smart_helpdesk/js/demand_detail.js?v=c-ux-3f048016d68d.js'], () => {
       window.shd_demand_detail.render(frm).catch(() => {
         frm.layout.wrapper.show();
         frm.page.main.find('.shd-demand-detail').text('Chưa tải được tổng hợp nhu cầu. Xem các trường gốc để đối chiếu; chưa kết luận số nhận hoặc còn thiếu.');
@@ -5559,7 +5618,7 @@
   }
   function prepareFinanceDetail(frm) {
     if (!['SHD Estimate','SHD Charge'].includes(frm.doctype)) return;
-    frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-ae435415f0e0.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-a8f0a4bd31bd.js','/assets/smart_helpdesk/js/finance_detail.js?v=c-ux-aebb21b0fbb5.js'], () => {
+    frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-dc85d99b43b6.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-75d9478761ce.js','/assets/smart_helpdesk/js/finance_detail.js?v=c-ux-aebb21b0fbb5.js'], () => {
       window.shd_finance_detail.render(frm).catch(() => {
         frm.layout.wrapper.show();
         frm.page.main.find('.shd-fin-detail').text('Chưa tải được trang tài chính. Xem trường gốc để đối chiếu; chưa kết luận giá trị hoặc công nợ.');
@@ -5568,7 +5627,7 @@
   }
   function prepareRemainingCRecord(frm) {
     if (!['SHD Stock Review','SHD Demand Supply','SHD Knowledge','SHD Material Plan Line','SHD Supply Allocation'].includes(frm.doctype)) return;
-    frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-ae435415f0e0.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-a8f0a4bd31bd.js','/assets/smart_helpdesk/js/c_records.js?v=c-ux-e1316dc7962e.js'], () => {
+    frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-dc85d99b43b6.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-75d9478761ce.js','/assets/smart_helpdesk/js/c_records.js?v=c-ux-e1316dc7962e.js'], () => {
       window.shd_c_records.render(frm).catch(() => {
         frm.layout.wrapper.show();
         frm.page.main.find('.shd-c-record').text('Chưa đọc được trang chi tiết. Các trường gốc vẫn dùng để đối chiếu; không kết luận số liệu bằng0.');

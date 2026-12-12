@@ -687,3 +687,31 @@ thiếu thì từ chối rõ, không lặng bỏ facts. Schema source đã có o
 facts; site test được reload riêng Knowledge sau chứng minh các field/quyền
 khác đồng nhất. Cũ facts=NULL, không backfill Published. Adapter TH/dirty/aria
 chỉ Knowledge form; native sanitization/read-only SOP policy giữ nguyên.
+
+#### UI C worklist và giá tham khảo 1.0 — C-D42
+
+POST `smart_helpdesk.workbench_queries.get_worklist(domain, query="", offset=0)`
+nhận materials/purchasing/finance/knowledge; query tối đa200, offset nguyên0–10000,
+20hồ sơ/trang theo modified/name. Trả envelope1.0, data.items với name/title/
+customer/status/task/category/doctype, advisory=true và page.has_more. Role
+khớp Page C, native get_list và permits từng nguồn; linked collection quá100 hoặc
+thiếu quyền không được suy rỗng. Danh sách là gợi ý/tra cứu, không tổng backlog
+hay quyền command. Trạng thái Published vẫn chịu publication policy.
+
+POST `smart_helpdesk.finance_queries.get_estimate_price_lists(work_order_id)`
+trả lists(name,currency), complete/default trong data; chỉ danh mục bánVND actor
+được đọc native, tối đa100. Không đủ quyền trả PRICE_READ_UNAVAILABLE và không
+phát popup. Không cấp role hoặc đổi native read permission.
+
+POST `smart_helpdesk.finance_queries.suggest_estimate_price(work_order_id,
+price_list,item,quantity)` kiểm WO operate, native read list/item/price, enabled/
+selling/VND/UOM/date/customer/minimum/packing/batch/supplier trước chiếu giá.
+Nhiều giá đồng hạng không tự chọn. POST `suggest_estimate_history(work_order_id,
+item,quantity)` dùng get_list Estimate và permits nguồn WO/Estimate, cùng
+company/customer/site/VND, Approved/current/chưa hết hạn và đúng item/quantity.
+Giá khác nhau trả AMBIGUOUS_PRICE. Data có rate/source/uom/valid_upto và reason;
+rate=None không được đổi thành0. Giá lịch sử chỉ tham khảo, không tạo approval.
+Form điền ô trống, không ghi đè giá tay, không áp response cũ. Hai field UI
+shd_selling_price_list/shd_price_status bị bỏ trước command propose_estimate;
+command/binding/approval/ledger không đổi. Không gọi get_all/ignore_permissions
+để vượt quyền đọc native price. Giá vốn không dùng làm giá bán dự toán.

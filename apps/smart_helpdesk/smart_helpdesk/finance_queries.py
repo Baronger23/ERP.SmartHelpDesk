@@ -189,6 +189,148 @@ def preview_estimate(work_order_id=None, lines=None, currency=None, expires_at=N
     valid=not problems and all(not row['problems'] for row in output)
     return {'contract_version':'1.0','observed_at':datetime.now(UTC).isoformat(),'timezone':get_system_timezone(),'data':{'source':_source(wo,zone),'work_order_title':wo.scope,'currency':currency,'expires_at':expiry.isoformat() if expiry else None,'current_estimate':wo.estimate or None,'lines':output,'total':format(total,'f') if all(not row['problems'] for row in output) else None,'can_propose':valid,'problems':problems,'rounding_policy':profile['rounding_method'],'tax_policy':profile['tax_policy']}}
 
+@frappe.whitelist(methods=["POST"])
+def get_estimate_price_lists(work_order_id=None, **unexpected):
+    """Only native-readable selling lists, never invent a default or widen grants."""
+    read_arguments('smart_helpdesk.finance_queries.get_estimate_price_lists', unexpected, {'work_order_id'})
+    wo = scoped_order(work_order_id, {'AIS Billing Accountant', 'AIS Dispatcher', 'AIS Service Manager'})
+    if not permits(wo, 'operate'):
+        _unavailable()
+    if not frappe.permissions.has_permission('Price List', ptype='read', print_logs=False):
+        return {'data': {'work_order_id': wo.name, 'lists': [], 'complete': False, 'reason': 'PRICE_READ_UNAVAILABLE'}}
+    try:
+        rows = frappe.get_list('Price List', filters={'enabled': 1, 'selling': 1, 'currency': 'VND'},
+                               fields=['name', 'currency'], order_by='name', limit_page_length=101)
+    except frappe.PermissionError:
+        return {'data': {'work_order_id': wo.name, 'lists': [], 'complete': False, 'reason': 'PRICE_READ_UNAVAILABLE'}}
+    default = None
+    if wo.customer and frappe.permissions.has_permission('Customer', ptype='read', print_logs=False):
+        customer = frappe.get_doc('Customer', wo.customer)
+        if frappe.permissions.has_permission('Customer', ptype='read', doc=customer, print_logs=False):
+            default = customer.default_price_list
+    return {'data': {'work_order_id': wo.name, 'lists': rows[:100], 'complete': len(rows) <= 100,
+                     'default': default if any(r.name == default for r in rows[:100]) else None}}
+
+
+@frappe.whitelist(methods=["POST"])
+def suggest_estimate_history(work_order_id=None, item=None, quantity=None, **unexpected):
+    """Read already-authorized, current approvals as an explicitly historical reference."""
+    from smart_helpdesk.core import data
+    from smart_helpdesk.ui_readmodels import dec
+    from frappe.utils import now_datetime, get_datetime
+    read_arguments('smart_helpdesk.finance_queries.suggest_estimate_history', unexpected,
+                   {'work_order_id', 'item', 'quantity'})
+    wo = scoped_order(work_order_id, {'AIS Billing Accountant', 'AIS Dispatcher', 'AIS Service Manager'})
+    if not permits(wo, 'operate') or not permits(frappe._dict(doctype='SHD Estimate', **scope(wo), work_order=wo.name), 'read'):
+        _unavailable()
+    qty = dec(quantity)
+    if not isinstance(item, str) or not 1 <= len(item.strip()) <= 140 or qty is None or qty <= 0:
+        frappe.throw('Select an item and positive quantity')
+    result = {'work_order_id': wo.name, 'price_list': '@approved', 'item': item, 'quantity': format(qty, 'f'),
+              'currency': 'VND', 'rate': None, 'source': None}
+    filters = {**scope(wo), 'currency': 'VND', 'status': 'Approved', 'expires_at': ['>', now_datetime()]}
+    try:
+        rows = frappe.get_list('SHD Estimate', filters=filters, fields=['name'],
+                               order_by='approved_at desc, name desc', limit_page_length=101)
+    except frappe.PermissionError:
+        result['reason'] = 'PRICE_READ_UNAVAILABLE'
+        return {'data': result}
+    if len(rows) > 100:
+        result['reason'] = 'PRICE_LIST_INCOMPLETE'
+        return {'data': result}
+    prices = []
+    for row in rows:
+        estimate = frappe.get_doc('SHD Estimate', row.name)
+        if not permits(estimate, 'read'):
+            continue
+        source_wo = frappe.get_doc('SHD Work Order', estimate.work_order)
+        if not permits(source_wo, 'read') or source_wo.estimate != estimate.name:
+            continue
+        if any(estimate.get(k) != wo.get(k) or source_wo.get(k) != wo.get(k) for k in ('company', 'customer', 'site')):
+            continue
+        for line in data(estimate.lines):
+            rate = dec(line.get('rate'))
+            if line.get('item') == item and dec(line.get('quantity')) == qty and rate is not None and rate >= 0:
+                prices.append((estimate, rate))
+    if not prices:
+        result['reason'] = 'NO_APPLICABLE_PRICE'
+    elif len({rate for _, rate in prices}) > 1:
+        result['reason'] = 'AMBIGUOUS_PRICE'
+    else:
+        estimate, rate = prices[0]
+        result.update(rate=format(rate, 'f'), source=estimate.name,
+                      uom=frappe.db.get_value('Item', item, 'stock_uom'), reason='FOUND',
+                      valid_upto=str(estimate.expires_at), reference_kind='Previously approved estimate')
+    return {'data': result}
+
+
+@frappe.whitelist(methods=["POST"])
+def suggest_estimate_price(work_order_id=None, price_list=None, item=None, quantity=None, **unexpected):
+    """An advisory sale price with exact currency/UOM/date/customer, not stock valuation."""
+    from frappe.utils import today, getdate
+    from smart_helpdesk.ui_readmodels import dec
+    read_arguments('smart_helpdesk.finance_queries.suggest_estimate_price', unexpected,
+                   {'work_order_id', 'price_list', 'item', 'quantity'})
+    wo = scoped_order(work_order_id, {'AIS Billing Accountant', 'AIS Dispatcher', 'AIS Service Manager'})
+    if not permits(wo, 'operate'):
+        _unavailable()
+    if any(not isinstance(v, str) or not 1 <= len(v.strip()) <= 140 for v in (price_list, item)):
+        frappe.throw('Select a selling price list and item')
+    qty = dec(quantity)
+    if qty is None or qty <= 0:
+        frappe.throw('Positive quantity required')
+    result = {'work_order_id': wo.name, 'price_list': price_list, 'item': item,
+              'quantity': format(qty, 'f'), 'currency': 'VND', 'rate': None, 'source': None}
+    if any(not frappe.permissions.has_permission(dt, ptype='read', print_logs=False) for dt in ('Price List', 'Item', 'Item Price')):
+        result['reason'] = 'PRICE_READ_UNAVAILABLE'
+        return {'data': result}
+    try:
+        listing = frappe.get_doc('Price List', price_list)
+        native = frappe.get_doc('Item', item)
+        if not frappe.permissions.has_permission('Price List', ptype='read', doc=listing, print_logs=False) or not frappe.permissions.has_permission('Item', ptype='read', doc=native, print_logs=False):
+            raise frappe.PermissionError
+        if not listing.enabled or not listing.selling or listing.currency != 'VND' or native.disabled:
+            result['reason'] = 'PRICE_CONTEXT_UNSUPPORTED'
+            return {'data': result}
+        rows = frappe.get_list('Item Price', filters={'price_list': price_list, 'item_code': item},
+            fields=['name'], limit_page_length=101)
+        if len(rows) > 100:
+            result['reason'] = 'PRICE_LIST_INCOMPLETE'
+            return {'data': result}
+        applicable = []
+        at = getdate(today())
+        for row in rows:
+            price = frappe.get_doc('Item Price', row.name)
+            if not frappe.permissions.has_permission('Item Price', ptype='read', doc=price, print_logs=False):
+                raise frappe.PermissionError
+            rate = dec(price.price_list_rate)
+            minimum = dec(price.get('min_qty') or 0)
+            if (price.currency != 'VND' or price.get('supplier') or price.get('batch_no')
+                or price.get('uom') not in (None, '', native.stock_uom)
+                or price.get('customer') not in (None, '', wo.customer)
+                or minimum is None or minimum > qty or rate is None or rate < 0
+                or (price.valid_from and getdate(price.valid_from) > at)
+                or (price.valid_upto and getdate(price.valid_upto) < at)
+                or (dec(price.get('packing_unit') or 0) or 0) > 1):
+                continue
+            applicable.append((bool(price.get('customer')), minimum, price, rate))
+        if not applicable:
+            result['reason'] = 'NO_APPLICABLE_PRICE'
+        else:
+            rank = max((customer, minimum) for customer, minimum, _, _ in applicable)
+            selected = [(p, rate) for customer, minimum, p, rate in applicable if (customer, minimum) == rank]
+            if len(selected) != 1:
+                result['reason'] = 'AMBIGUOUS_PRICE'
+            else:
+                price, rate = selected[0]
+                result.update(rate=format(rate, 'f'), source=price.name, uom=native.stock_uom,
+                              valid_from=str(price.valid_from or ''), valid_upto=str(price.valid_upto or ''),
+                              reason='FOUND')
+    except (frappe.PermissionError, frappe.DoesNotExistError):
+        result['reason'] = 'PRICE_READ_UNAVAILABLE'
+    return {'data': result}
+
+
 def _charge_order(work_order_id):
     wo=scoped_order(work_order_id,{'AIS Billing Accountant','AIS Service Manager'})
     if not permits(frappe._dict(doctype='SHD Charge',**scope(wo),work_order=wo.name),'read'):_unavailable()

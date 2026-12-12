@@ -991,3 +991,24 @@ Kiểm trước commit: 400 form, 68 điều hướng, 18 trình bày, 14 family
 checker21tài liệu đạt. Patch đã loại whitespace ở CSS/stock_queries và refresh
 hash asset; thay đổi này không đổi nghiệp vụ, không thay evidence browser cũ
 thành bằng chứng của một lượt chạy mới. Không chạy lại các ca đã hoàn tất.
+
+## Bổ sung UI từ thực hành TH02 — 12/12/2026
+
+Người dùng yêu cầu rà và sửa cùng kiểu bất tiện trên toàn phần C. C-D42 thêm
+danh sách việc/tra cứu M05/M06/M07/M09, giữ ca giữa workspace, gợi ý giá bán có
+nguồn trong form dự toán. Không làm UI A/B. Rà các form còn lại cho thấy source,
+revision, lượng thiếu/giới hạn, chính sách phí đã có context; giữ các quyết định
+thực tế phải do người thao tác xác nhận, không tự chọn số đếm/ETA/giá mua.
+[Báo cáo nghiên cứu và ảnh](../evidence/runs/2026-12-12-c-ui-worklists-pricing-001/screens.html)
+ghi rõ từng nhóm UI, hiện trạng, xử lý và phạm vi đã kiểm. Browser Mai/Thảo,
+native Lan/Hùng/Nam;400form/10asyncpricecases/18native kiểm đạt. Giữ FAIL và ảnh
+sai capture target9–19 ngoài acceptance; các bước20 trở đi chụp đúng tab Thảo.
+Thảo chưa có quyền đọc native Price List: không bypass/cấp thêm; nguồn thay thế
+là dự toán đã duyệt mà Thảo được đọc, cùng scope/item/quantity, hiện nguồn/hạn
+và cần khách duyệt lại ca mới. Không tuyên bố mọi đường native pricing đã kiểm.
+TH02 Request`6fcofhp7fr`, Incident`b0a17ks794`, WO`dfbc289l4d` vẫn Planned rev1,
+chưa dự toán/phân công/kế hoạch vật tư. Không command mới kể từ11:06:40 giờ site;
+ca cũ và quyền/chứng từ giữ nguyên. Hướng dẫn thực hành tiếp vẫn chờ người học,
+không tự gửi thay hoặc mở lại mục tiêu rộng đã tạm dừng. Người dùng sau đó yêu
+cầu đẩy C-D42 lên chính nhánh bàn giao rồi tiếp tục hướng dẫn TH02 từng bước;
+commit/push được phép cho lát này, không phải quyền tự chạy ca thay người học.

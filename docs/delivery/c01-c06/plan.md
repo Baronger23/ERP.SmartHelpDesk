@@ -590,6 +590,11 @@ trang hoặc làm đẹp. Giữ UI A/B, ca cũ, native ledger và approval/scope
 Không reset, replay, commit/push hay kiểm mạng chập chờn. Có thể tạo fixture mới
 và quyền tối thiểu khi thực sự cần, nhưng không sửa fixture để biến lỗi thành PASS.
 
+Quy định chưa commit/push ở đoạn trên là mốc lịch sử của nghiên cứu ban đầu:
+người dùng sau đó đã yêu cầu đẩy nhánh mới, bản bàn giao ở
+`codex/c-ui-research-closeout-2026-12-12` / `5861fc5`. Lát bổ sung C-D42 bên dưới
+là diff mới theo yêu cầu khi thực hành; không tự coi nhánh đã có đủ thay đổi mới.
+
 | Giai đoạn | Tiêu chí hoàn thành cần chứng minh | Phát hiện |
 |---|---|---|
 | G1 · Phòng sai thao tác | Action theo trạng thái, đúng lượng hợp lệ, source context/UOM, revision tự mang; trạng thái không xác định không mặc định thành0; browser kiểm form và native giữ ca cũ | UX05/06 |
@@ -875,3 +880,18 @@ Một việc kiểm cụ thể còn mở: lưu facts từ một bản nháp đ�
 sau vá schema rồi native đọc lại; không ghi lại Published G41.1 hoặc ca cũ.
 Đây là chuẩn bị kết thúc, chưa gán toàn C01–C06/G1–G7 Done. Giữ diff, chưa
 commit/push; không full migrate/reset site hoặc kiểm mạng chập chờn.
+
+### 21.20 Rà lại theo thực hành TH02 — tìm việc và nguồn giá
+
+Người dùng phát hiện phải tự tìm WO và nhập giá, yêu cầu rà phần C còn lại và
+thực hiện không chờ duyệt. C-D42 thêm worklist bốn workspace, gợi ý theo nguồn
+trong quyền và mở ca theo tên; route_options/on_page_show giữ ca qua M05–M06–M07.
+Lập dự toán gợi ý ô giá trống từ nguồn bán có quyền; Thảo không đọc native Price
+List nên dùng dự toán đã duyệt/current/còn hạn cùng khách/địa điểm/item/quantity
+làm tham khảo có nguồn. Không thay quyền hoặc coi nguồn tham khảo là duyệt mới.
+Lượng thực, kho nhận, số đếm, ETA, giá mua và căn cứ phí không được đoán để tự điền.
+[Rà soát từng nhóm UI và luồng ảnh](../../evidence/runs/2026-12-12-c-ui-worklists-pricing-001/screens.html)
+phân biệt rà source với browser Mai/Thảo và native Lan/Hùng/Nam. Không gửi
+command; TH02 Request6fcofhp7fr/WOdfbc289l4d vẫn Planned rev1, chưa estimate.
+Giữ lỗi/chụp lại chỉ đọc, không replay ca cũ. Không đóng gap facts hoặc full G7
+từ lát này; không tự tiếp tục mục tiêu rộng đã được người dùng tạm dừng.

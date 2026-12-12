@@ -523,3 +523,17 @@ facts theo source bằng reload riêng Knowledge, giữ18row cũ, không backfil
 Guard/native roundtrip rollback đạt; browser facts write sau vá NOT RUN.
 Không gọi toàn G7/WCAG hoặc C06 domain review PASS; chuẩn bị bàn giao theo
 steering người dùng, không mở thêm luồng để lấp bằng chứng.
+
+### T42/UI-C-D42 — tìm việc cần xử lý và gợi ý giá
+
+[Run](../../evidence/runs/2026-12-12-c-ui-worklists-pricing-001/result.json)
+kiểm browser Mai/Thảo: mở ca có tên từ danh sách, gợi ý chưa lập dự toán/chưa
+khai vật tư, giữ WO khi chuyển module; Thảo G25×1 tự điền150000VND từ nguồn
+đã duyệt có hạn, đổi lượng2 bỏ giá, giữ giá tay170000, xem lại tổng và khóa gửi
+khi sửa. 320px/Enter/focus/ArrowRight là kiểm mẫu, không phải toàn WCAG.
+400 form và10asyncpricecases offline,18native reads/deny/invalid và bảo toàn
+timestamp native cả khoảng browser đạt. Không có command/giao dịch/quyền mới.
+Ảnh9–19 sai capture target đã bị loại khỏi acceptance, giữ lịch sử và có ảnh
+đúng tab20 trở đi. Không lấy ảnh sai để chứng minh actor hoặc trạng thái form.
+Native positive Price List path chưa browser-test bằng Thảo vì không có quyền;
+không cấp quyền để biến kiểm thử thành PASS. Không kết luận full persona/state.
