@@ -1,0 +1,127 @@
+[
+  {
+    "case_id": "MAN-M02",
+    "step_id": "01",
+    "route": "/desk/shd-intake",
+    "business_purpose": "Xem dữ liệu nào người tiếp nhận phải nhập và dữ liệu nào được kế thừa.",
+    "action": "Mở hàng đợi và form tiếp nhận, không nhập/gửi.",
+    "expected": "Khách hàng/công ty lấy từ site, thiết bị lọc theo site, thời điểm có mặc định.",
+    "actual": "Quan sát được các trường mô tả, dịch vụ, địa điểm và hai mốc mặc định; đối chiếu source cho scope/equipment.",
+    "status": "PARTIAL",
+    "document_ids": [
+      "i7aitrlptb"
+    ],
+    "screenshot": null,
+    "limitation": "Ảnh bước đầu không lưu được: công cụ từ chối đường dẫn dù nằm trong workspace. Có ảnh trong bộ nhớ tool nhưng không lưu file; không replay để bổ sung.",
+    "actor": "Administrator",
+    "timestamp": null,
+    "timestamp_basis": "not recorded"
+  },
+  {
+    "case_id": "MAN-M02",
+    "step_id": "02",
+    "route": "/desk/shd-intake",
+    "business_purpose": "Kiểm tra có phải nhập lại mã nguồn và phạm vi khi chuyển sang điều phối.",
+    "action": "Mở Tạo gói công việc từ request demo; đọc giá trị và đóng form, không lưu.",
+    "expected": "Nguồn và phạm vi kế thừa từ request.",
+    "actual": "INCIDENT, i7bi74v5jd, subject, MAIN và cờ required đã điền; các trường kỹ thuật vẫn hiện.",
+    "status": "PASS",
+    "document_ids": [
+      "i7aitrlptb",
+      "i7bi74v5jd"
+    ],
+    "screenshot": "screenshots/03-m02-create-work.jpg",
+    "actor": "Administrator",
+    "timestamp": "2026-12-11T14:17:39.994Z",
+    "timestamp_basis": "screenshot file saved_at UTC"
+  },
+  {
+    "case_id": "MAN-M04",
+    "step_id": "01",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Xem hồ sơ máy và lịch bảo trì trong cùng ngữ cảnh.",
+    "action": "Mở hồ sơ thiết bị.",
+    "expected": "Máy và lịch sử có sẵn, không cần tạo dữ liệu.",
+    "actual": "Hồ sơ DEMO-M03-EQ01, lịch sử WO/PM và nút chuyển workspace hiển thị.",
+    "status": "PARTIAL",
+    "document_ids": [
+      "i742692m09"
+    ],
+    "screenshot": null,
+    "limitation": "Ảnh chụp có trong tool output nhưng không lưu file vì vượt giới hạn đầu vào của công cụ ghi; không replay ca.",
+    "actor": "Administrator",
+    "timestamp": null,
+    "timestamp_basis": "not recorded"
+  },
+  {
+    "case_id": "MAN-M04",
+    "step_id": "02",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Xác định thao tác lặp khi sinh kỳ và nhập checklist.",
+    "action": "Chuyển Kỳ bảo trì & bất thường; đọc màn hình, không sinh/hoãn/hoàn PM.",
+    "expected": "Hiển thị kỳ, checklist kế thừa và đơn vị template.",
+    "actual": "Sinh kỳ PM thủ công hiện plan ID, thiết bị ID, số kỳ gợi ý 2; checklist pressure/vibration mặc định Passed, số đo trống, đơn vị có thể sửa.",
+    "status": "PASS",
+    "document_ids": [
+      "vchvn4sr4i",
+      "vcl49redmp",
+      "vclg308qti"
+    ],
+    "screenshot": "screenshots/05-m04-pm.jpg",
+    "actor": "Administrator",
+    "timestamp": "2026-12-11T14:19:17.417Z",
+    "timestamp_basis": "screenshot file saved_at UTC"
+  },
+  {
+    "case_id": "MAN-M08",
+    "step_id": "01",
+    "route": "/desk/shd-kpi",
+    "business_purpose": "Phân biệt dữ liệu tự tính với việc người dùng phải tạo bản chốt.",
+    "action": "Mở M08; đọc bộ lọc, metadata và KPI, không tạo snapshot.",
+    "expected": "Chỉ số có nguồn và mốc dữ liệu.",
+    "actual": "Tự mở snapshot v2 0l9m9ngor2 với as_of 2026-12-07, kỳ 2026-11-30 đến trước 2026-12-08; KPI tự tính.",
+    "status": "PASS",
+    "document_ids": [
+      "0l9m9ngor2",
+      "vd5lku5tbd"
+    ],
+    "screenshot": "screenshots/06-m08-kpi.jpg",
+    "actor": "Administrator",
+    "timestamp": "2026-12-11T14:19:30.798Z",
+    "timestamp_basis": "screenshot file saved_at UTC"
+  },
+  {
+    "case_id": "MAN-M08",
+    "step_id": "02",
+    "route": "/desk/shd-kpi",
+    "business_purpose": "Kiểm tra xem dữ liệu hiện tại có cần lập chứng từ báo cáo mới không.",
+    "action": "Chọn Tác nghiệp hiện tại trong dropdown.",
+    "expected": "Đổi sang nguồn live mà không tạo snapshot.",
+    "actual": "Banner đổi sang tác nghiệp hiện tại, as_of 2026-12-11T21:19:51.468237+07:00; kỳ lọc cũ vẫn được giữ.",
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/07-m08-live.jpg",
+    "actor": "Administrator",
+    "timestamp": "2026-12-11T14:19:53.442Z",
+    "timestamp_basis": "screenshot file saved_at UTC"
+  },
+  {
+    "case_id": "MAN-M03",
+    "step_id": "01",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Đọc các đầu vào điều phối và tác nghiệp hiện trường.",
+    "action": "Đọc lịch điều phối trước đó; mở tab Tác nghiệp KTV để xem ca có sẵn, không ghi dữ liệu.",
+    "expected": "Có ngữ cảnh ca và hành động theo trạng thái.",
+    "actual": "Lịch cần chọn người, kỹ năng và khung giờ; tab KTV ca vclc553bqk có form kết thúc chuyến với kết quả, thời điểm và bằng chứng. Logic giờ công được đọc từ source, không phát sinh time log.",
+    "status": "PARTIAL",
+    "document_ids": [
+      "vclc553bqk",
+      "vd3o6njpgu"
+    ],
+    "screenshot": "screenshots/08-m03-technician.jpg",
+    "limitation": "Ảnh lịch điều phối ban đầu bị từ chối đường dẫn; ảnh chỉ chứng minh tab KTV. Không kiểm bằng tài khoản KTV/dispatcher riêng.",
+    "actor": "Administrator",
+    "timestamp": "2026-12-11T14:20:27.264Z",
+    "timestamp_basis": "screenshot file saved_at UTC"
+  }
+]

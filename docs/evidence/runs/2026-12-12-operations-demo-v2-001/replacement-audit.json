@@ -1,0 +1,147 @@
+{
+  "main": "shd.localhost",
+  "stage": "shd-test.operations-seed-realistic-1212.localhost",
+  "main_backup": {
+    "db": "/home/viettrung1404/frappe-bench/sites/shd.localhost/private/operations_demo_backups/before_operations_replace_20261212_030718/20261212_100719-shd_localhost-database.sql.gz",
+    "private": "/home/viettrung1404/frappe-bench/sites/shd.localhost/private/operations_demo_backups/before_operations_replace_20261212_030718/20261212_100719-shd_localhost-private-files.tgz",
+    "config": "/home/viettrung1404/frappe-bench/sites/shd.localhost/private/operations_demo_backups/before_operations_replace_20261212_030718/20261212_100719-shd_localhost-site_config_backup.json",
+    "public": "/home/viettrung1404/frappe-bench/sites/shd.localhost/private/operations_demo_backups/before_operations_replace_20261212_030718/20261212_100719-shd_localhost-files.tgz"
+  },
+  "candidate_backup": {
+    "db": "/home/viettrung1404/frappe-bench/sites/shd-test.operations-seed-realistic-1212.localhost/private/operations_demo_backups/validated_operations_v2_20261212_030718/20261212_100724-shd-test_operations-seed-realistic-1212_localhost-database.sql.gz",
+    "private": "/home/viettrung1404/frappe-bench/sites/shd-test.operations-seed-realistic-1212.localhost/private/operations_demo_backups/validated_operations_v2_20261212_030718/20261212_100724-shd-test_operations-seed-realistic-1212_localhost-private-files.tgz",
+    "config": "/home/viettrung1404/frappe-bench/sites/shd-test.operations-seed-realistic-1212.localhost/private/operations_demo_backups/validated_operations_v2_20261212_030718/20261212_100724-shd-test_operations-seed-realistic-1212_localhost-site_config_backup.json",
+    "public": "/home/viettrung1404/frappe-bench/sites/shd-test.operations-seed-realistic-1212.localhost/private/operations_demo_backups/validated_operations_v2_20261212_030718/20261212_100724-shd-test_operations-seed-realistic-1212_localhost-files.tgz"
+  },
+  "validation": {
+    "dataset": "operations-demo-v2",
+    "site": "shd-test.operations-seed-realistic-1212.localhost",
+    "success": true,
+    "checks": {
+      "count_sites": true,
+      "count_equipment": true,
+      "count_technicians": true,
+      "count_requests": true,
+      "count_pm_occurrences": true,
+      "ten_linked_customers_or_test_profile": true,
+      "all_five_request_workflow_stages_present": true,
+      "assigned_and_in_progress_jobs_present": true,
+      "waiting_material_and_customer": true,
+      "varied_labor_travel_waiting_hours": true,
+      "open_queue_spans_realistic_multiple_days": true,
+      "draft_plan_and_live_pm_present": true,
+      "findings_open_monitoring_and_repair": true,
+      "postponed_pm_keeps_original_due": true,
+      "no_technician_double_booking": true,
+      "native_draft_submitted_and_cancelled_invoices": true,
+      "invoices_never_issue_stock_twice": true,
+      "native_paid_partial_unpaid": true,
+      "payment_refs_reconcile_to_outstanding": true,
+      "native_gl_balanced": true,
+      "native_stock_ledgers_match_bins": true,
+      "v1_snapshots_unchanged_after_v2": true,
+      "response_sla_independent_sources": true,
+      "restoration_sla_independent_sources": true,
+      "pm_kpi_uses_original_due": true,
+      "cohort_revenue_equals_submitted_native_invoices": true,
+      "cohort_labor_cost_equals_confirmed_time_sources": true,
+      "cohort_contains_revenue_and_quality_exceptions": true,
+      "customer_read_scope_isolated": true
+    },
+    "finance_reconciliation": {
+      "period_start": "2026-12-01 00:00:00",
+      "period_end": "2027-01-01 00:00:00",
+      "native_net_revenue": "6962500.0",
+      "confirmed_labor_cost": "4023750.000",
+      "invoice_count": 234,
+      "payment_count": 168
+    },
+    "note": "Fresh baseline acceptance; after manual demos use source-aware checks rather than resetting changed records."
+  },
+  "rerun": {
+    "site": "shd-test.operations-seed-realistic-1212.localhost",
+    "success": true,
+    "checks": {
+      "all_business_and_native_rows_unchanged": true,
+      "passwords_and_api_credentials_unchanged": true
+    },
+    "changed_tables": [],
+    "table_count": 58
+  },
+  "success": true,
+  "final_validation": {
+    "dataset": "operations-demo-v2",
+    "site": "shd.localhost",
+    "success": true,
+    "checks": {
+      "count_sites": true,
+      "count_equipment": true,
+      "count_technicians": true,
+      "count_requests": true,
+      "count_pm_occurrences": true,
+      "ten_linked_customers_or_test_profile": true,
+      "all_five_request_workflow_stages_present": true,
+      "assigned_and_in_progress_jobs_present": true,
+      "waiting_material_and_customer": true,
+      "varied_labor_travel_waiting_hours": true,
+      "open_queue_spans_realistic_multiple_days": true,
+      "draft_plan_and_live_pm_present": true,
+      "findings_open_monitoring_and_repair": true,
+      "postponed_pm_keeps_original_due": true,
+      "no_technician_double_booking": true,
+      "native_draft_submitted_and_cancelled_invoices": true,
+      "invoices_never_issue_stock_twice": true,
+      "native_paid_partial_unpaid": true,
+      "payment_refs_reconcile_to_outstanding": true,
+      "native_gl_balanced": true,
+      "native_stock_ledgers_match_bins": true,
+      "v1_snapshots_unchanged_after_v2": true,
+      "response_sla_independent_sources": true,
+      "restoration_sla_independent_sources": true,
+      "pm_kpi_uses_original_due": true,
+      "cohort_revenue_equals_submitted_native_invoices": true,
+      "cohort_labor_cost_equals_confirmed_time_sources": true,
+      "cohort_contains_revenue_and_quality_exceptions": true,
+      "customer_read_scope_isolated": true
+    },
+    "finance_reconciliation": {
+      "period_start": "2026-12-01 00:00:00",
+      "period_end": "2027-01-01 00:00:00",
+      "native_net_revenue": "6962500.0",
+      "confirmed_labor_cost": "4023750.000",
+      "invoice_count": 234,
+      "payment_count": 168
+    },
+    "note": "Fresh baseline acceptance; after manual demos use source-aware checks rather than resetting changed records."
+  },
+  "preservation": {
+    "site": "shd.localhost",
+    "success": true,
+    "checks": {
+      "users": true,
+      "roles": true,
+      "auth": true,
+      "system_and_ai_single_settings_preserved_except_reported_money_profile": true
+    },
+    "reported_money_profile_changes": [
+      "System Settings:currency_precision",
+      "System Settings:use_number_format_from_currency"
+    ],
+    "old_user_count": 8,
+    "new_user_count": 32
+  },
+  "replacement": {
+    "site": "shd.localhost",
+    "success": true,
+    "old_business_ids_still_present": {},
+    "old_record_count": 368
+  },
+  "protected_configuration_differences": {},
+  "original_scheduler": 1,
+  "backup_hashes": {
+    "db": "1edb0f79cecb46c627498e17abd11e293d9dc0ba010dbe672ba0790dccae1ab6",
+    "private": "0d5dd77132f615a416e975dd50503527622a3b8dbb6ce06548c72d438c6300b3",
+    "config": "96ee8ed4e6e649cb9d74edc8a39132f25dfab378975e7a0bb9506d2db9e2fe60",
+    "public": "b6722e9404a1bd115d420d1ce261c09c2d85af555985059e826263e0004bb212"
+  }
+}

@@ -1,8 +1,8 @@
 (() => {
   function showFromRoute(controller, options = frappe.route_options || {}) {
-    const {section, equipment, occurrence} = options;
-    if (section === 'pm') controller.openPm(occurrence || null, equipment || '');
-    else if (equipment) controller.openEquipment(equipment);
+    const {section, equipment, occurrence, work_order, finding} = options;
+    if (section === 'pm') controller.openPm(occurrence || null, equipment || '', {finding});
+    else if (equipment) controller.openEquipment(equipment, work_order);
     else controller.select('equipment');
   }
 
@@ -41,25 +41,27 @@
         });
       };
       const controller = {
-        openEquipment(id) {
+        openEquipment(id, workOrder) {
           selectPane('equipment');
           if (!equipmentView) {
             equipmentView = shd_operations.openEquipmentProfile(null, id, {
-              host: host.find('[data-pane="equipment"]'), openPm: controller.openPm
+              host: host.find('[data-pane="equipment"]'), openPm: controller.openPm,
+              openFinding(finding,equipment){controller.openPm(finding.pm_occurrence?.occurrence,equipment,{finding:finding.finding});}
             });
-          } else if (id) {
-            equipmentView.refresh(id);
+            if(workOrder)equipmentView.ready.then(()=>equipmentView.openWork(workOrder));
+          } else {
+            equipmentView.refresh(id,Boolean(workOrder)).then(()=>workOrder && equipmentView.openWork(workOrder));
           }
         },
-        openPm(occurrence, equipment) {
+        openPm(occurrence, equipment, options = {}) {
           if (!canOpenPm) return controller.openEquipment(equipment);
           selectPane('pm');
           if (!pmView) {
             pmView = shd_operations.openPmWorkspace(null, occurrence, equipment, {
-              host: host.find('[data-pane="pm"]'), openEquipment: controller.openEquipment
+              host: host.find('[data-pane="pm"]'), openEquipment: controller.openEquipment, finding:options.finding
             });
           } else if (occurrence !== undefined || equipment !== undefined) {
-            pmView.refresh(occurrence, equipment);
+            pmView.refresh(occurrence, equipment, options);
           }
         },
         select(section) {
@@ -68,7 +70,10 @@
         }
       };
       wrapper.shdMaintenance = controller;
-      host.on('click', '.shd-module-switch [data-section]', event => controller.select(event.currentTarget.dataset.section));
+      host.on('click', '.shd-module-switch [data-section]', event => {
+        const leave=()=>controller.select(event.currentTarget.dataset.section);
+        if(!host.find('[data-pane="pm"]').prop('hidden') && pmView?.guard)pmView.guard(leave);else leave();
+      });
       showFromRoute(controller, initialRoute);
     });
   };

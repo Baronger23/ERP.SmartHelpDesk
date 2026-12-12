@@ -1,0 +1,339 @@
+[
+  {
+    "case_id": "UX04-02-equipment-pm",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:18:37.441+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Đọc kế hoạch và lịch sử PM trong hồ sơ máy.",
+    "action": "Chọn tab Kế hoạch & Lịch sử PM, chỉ đọc.",
+    "expected": "Đọc được kế hoạch, kỳ hạn, gói bảo trì liên quan.",
+    "actual": "Tiêu đề Plan và kỳ PM dùng hash, kỳ #0/#1, phiên bản và mã WO cùng xuất hiện; ngày gốc/hoãn cần giữ rõ.",
+    "document_ids": [
+      "i742692m09",
+      "vchvn4sr4i",
+      "vcl49redmp",
+      "vcjvn85gd9"
+    ],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX04-02-equipment-pm.jpg",
+    "status": "BLOCKED",
+    "screenshot_valid": false,
+    "evidence_note": "Quan sát và source đã đọc; file ảnh đầu lưu nhưng không giải mã được khi kiểm lại. Giữ file lỗi làm dấu vết; không replay ca để chụp lại."
+  },
+  {
+    "case_id": "UX04-03-equipment-findings",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:18:59.871+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Tra bất thường và đường đi từ kỳ PM sang ca sửa.",
+    "action": "Chọn Bất thường & Ca sửa; chỉ đọc.",
+    "expected": "Biết bất thường, người phụ trách, hạn và tiến độ sửa.",
+    "actual": "Mô tả nghiệp vụ rõ nhưng hash Finding/PM/Incident/WO và email người phụ trách lấn phần nhận diện; Anh/Việt lẫn nhau.",
+    "document_ids": [
+      "01ods96lvn",
+      "01r0a66ib9",
+      "01tqr5nvh6"
+    ],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX04-03-equipment-findings.jpg",
+    "status": "PASS",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "UX04-04-maintenance-overview",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:19:23.094+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Xem điểm vào điều hành các kỳ bảo trì.",
+    "action": "Đọc tab Kỳ bảo trì & bất thường và kỳ đã chọn; không gửi lệnh.",
+    "expected": "Phân biệt bộ lọc, chuẩn bị kỳ và công việc của kỳ đã chọn.",
+    "actual": "Bộ lọc ba trường, khối chuẩn bị kỳ và khung chi tiết cạnh tranh cùng màn hình; 17 trường điều khiển đang render ở trạng thái này.",
+    "document_ids": [
+      "vcl49redmp",
+      "vclg308qti"
+    ],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX04-04-maintenance-overview.jpg",
+    "status": "PASS",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "UX04-05-checklist-form",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:19:33.522+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Đọc form kiểm tra để đề xuất trường bắt buộc và trường có điều kiện.",
+    "action": "Cuộn đến Checklist; không nhập hoặc xác nhận.",
+    "expected": "Tập trung kết quả kiểm tra và số đo.",
+    "actual": "Mỗi bước luôn render kết quả/số đo/đơn vị/lý do bỏ qua/ghi chú, kể cả khi không bỏ qua; form hoãn và các khối khác cùng trang.",
+    "document_ids": [
+      "vcl49redmp"
+    ],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX04-05-checklist-form.jpg",
+    "status": "PASS",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "UX08-01-live-dashboard",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:19:56.971+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-kpi",
+    "business_purpose": "Xem quản lý có nhận ra kỳ báo cáo, nguồn dữ liệu và chỉ số cần chú ý.",
+    "action": "Mở M08 mặc định tháng hiện tại; chỉ đọc.",
+    "expected": "Phân biệt số hiện tại với bản chốt và các nhóm chỉ số.",
+    "actual": "Sáu trường lọc, nhiều nút drill-down, giải thích, lịch sử và nguồn xếp dọc; bản lưu dùng hash/ISO microseconds. Live hiện thông báo tài chính bị ẩn theo quyền, nhưng cùng tài khoản đọc được tài chính khi chọn bản lưu ở UX08-03.",
+    "document_ids": [
+      "0l9m9ngor2",
+      "vd5lku5tbd"
+    ],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX08-01-live-dashboard.jpg",
+    "status": "PASS",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "UX08-02-saved-snapshot",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:20:06.381+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-kpi",
+    "business_purpose": "Đọc bản báo cáo đã chốt và cách giải thích thay đổi phiên bản.",
+    "action": "Chọn bản chốt v2 sẵn có; không tạo bản báo cáo.",
+    "expected": "Nhận biết rõ dữ liệu chốt và phạm vi thời gian.",
+    "actual": "Hash bản báo cáo, hash kế thừa và chuỗi thời gian/metadata dài chiếm phần thông tin đầu trang; lịch sử vẫn cùng màn hình.",
+    "document_ids": [
+      "0l9m9ngor2",
+      "vd5lku5tbd"
+    ],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX08-02-saved-snapshot.jpg",
+    "status": "PASS",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "UX02-01-open-queue",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:20:23.042+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-intake",
+    "business_purpose": "Đọc hàng đợi tiếp nhận và thông tin ưu tiên xử lý.",
+    "action": "Mở M02 Đang mở; chỉ đọc.",
+    "expected": "Nhận biết việc cần làm, hạn SLA và khách/máy.",
+    "actual": "Khung danh sách/chi tiết đã tách rõ hơn M04 nhưng hash đứng đầu và mốc thời gian dài; dữ liệu nhận diện lặp giữa hai cột. Người phụ trách hiện tại là Administrator.",
+    "document_ids": [
+      "sir4slrok9",
+      "ihb0qv0icl"
+    ],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX02-01-open-queue.jpg",
+    "status": "PASS",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "UX02-02-receive-form",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:20:37.901+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-intake",
+    "business_purpose": "Đọc form tạo yêu cầu để đánh giá thứ tự nhập và nhãn trường.",
+    "action": "Mở Tiếp nhận yêu cầu; để nguyên trống, không lưu.",
+    "expected": "Phân biệt thông tin khách báo, máy/địa điểm và thời điểm.",
+    "actual": "Hai nhóm nội dung/thời điểm đã có; textarea lớn và các trường xếp một cột, phần thời điểm phải cuộn ở viewport đã xem.",
+    "document_ids": [],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX02-02-receive-form.jpg",
+    "status": "PASS",
+    "review_note": "Tên subject/site/... có trong tooltip DOM; ảnh không cho thấy chúng như dòng chữ thường. Không dùng DOM text để kết luận fieldname đang hiển thị.",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "UX02-03-history",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:20:50.693+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-intake",
+    "business_purpose": "Tra yêu cầu đã đóng và lý do đóng.",
+    "action": "Chọn Lịch sử, đọc yêu cầu hiện có; không sửa.",
+    "expected": "Lịch sử dễ phân biệt với hàng đợi còn mở và vẫn có nguồn.",
+    "actual": "Có bộ lọc/trạng thái và lý do/người đóng; mã nguồn vẫn đứng đầu, toàn bộ timeline/chi tiết mở ngay.",
+    "document_ids": [
+      "gc2q6so39b"
+    ],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX02-03-history.jpg",
+    "status": "PASS",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "UX02-04-triage-form",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:21:26.838+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-intake",
+    "business_purpose": "Đọc form phân loại, hợp đồng và người phụ trách.",
+    "action": "Mở Phân loại với yêu cầu mới; không ghi nhận.",
+    "expected": "Đọc được lý do gợi ý, quyền lợi và người chịu trách nhiệm.",
+    "actual": "Đã có nhãn hợp đồng/người và gợi ý phù hợp; bố cục vẫn như form tham số, giải thích dài và liên kết sự cố tùy chọn cần phân tầng rõ hơn.",
+    "document_ids": [
+      "sir4slrok9"
+    ],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX02-04-triage-form.jpg",
+    "status": "PASS",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "UX03-01-schedule-assignment",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:22:01.262+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Đọc lịch, danh sách chờ và form phân công gói.",
+    "action": "Chọn gói đang chờ phân công; không xác nhận gán.",
+    "expected": "Biết người, kỹ năng, lịch và vật tư trước khi phân công.",
+    "actual": "Lịch và backlog cùng hiện với bộ lọc nhiều trường; mã WO/email xuất hiện cả lịch, bảng và inspector; form có bốn trường cùng ba nút cạnh nhau.",
+    "document_ids": [
+      "i7ea293vot"
+    ],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX03-01-schedule-assignment.jpg",
+    "status": "PASS",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "UX03-02-technician-active",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:22:21.184+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Đọc gói đang tác nghiệp để xác định bước tiếp theo.",
+    "action": "Xem gói PM đang thực hiện; không kết thúc lượt, tải tệp hoặc xuất vật tư.",
+    "expected": "Nhận biết tác vụ hiện tại và tình trạng bằng chứng/vật tư.",
+    "actual": "Năm nút bước cuộn đến các thẻ độc lập; số thẻ 2/3/4 khác nhãn bước 2/3; nhiều ID gói/nguồn/lượt hiển thị.",
+    "document_ids": [
+      "vclc553bqk",
+      "vd3o6njpgu"
+    ],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX03-02-technician-active.jpg",
+    "status": "PASS",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "UX03-03-finish-form",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:22:30.169+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Đọc form kết thúc lượt để kiểm tra khả năng ghi chưa hoàn thành.",
+    "action": "Cuộn đọc form kết thúc; không thay checkbox hoặc lưu.",
+    "expected": "Phân biệt hoàn thành lượt với cần quay lại và với hoàn tất kỹ thuật.",
+    "actual": "Checkbox Đã hoàn thành mặc định bật, diễn đạt phủ định khi cần lượt khác; gói/Visit dùng ID và các form khác vẫn xếp dọc.",
+    "document_ids": [
+      "vclc553bqk",
+      "vd3o6njpgu"
+    ],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX03-03-finish-form.jpg",
+    "status": "PASS",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "UX03-04-acceptance",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:22:42.163+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Đọc thông tin kỹ thuật trước bước nghiệm thu khách hàng.",
+    "action": "Chọn tab Nghiệm thu; chỉ đọc.",
+    "expected": "Phân biệt hoàn tất kỹ thuật và quyền xác nhận của khách.",
+    "actual": "Đã có criteria/kết quả đo và giải thích quyền; tiêu đề dùng WO hash, KTV email, mốc giờ dài; cần tóm tắt bằng chứng theo cấu trúc rõ.",
+    "document_ids": [
+      "hapfe6skbf"
+    ],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX03-04-acceptance.jpg",
+    "status": "PASS",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "UX03-05-acceptance-form",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:22:54.520+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Đọc form xác nhận nghiệm thu, giữ thẩm quyền và bằng chứng.",
+    "action": "Mở form khách nghiệm thu; để nguyên, không ghi nhận.",
+    "expected": "Có gói nguồn, bằng chứng khách và thời điểm.",
+    "actual": "Gói nguồn chỉ đọc vẫn là hash, bằng chứng là textarea, occurred_at luôn hiện; cần ngữ cảnh tên việc và tệp/bằng chứng dễ nhận diện.",
+    "document_ids": [
+      "hapfe6skbf"
+    ],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX03-05-acceptance-form.jpg",
+    "status": "PASS",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "UX03-06-work-history",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:23:13.918+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Tra gói đã nghiệm thu/đóng/hủy và lịch sử thực hiện.",
+    "action": "Đọc Lịch sử gói; không ghi dữ liệu.",
+    "expected": "Tra được trạng thái cuối và mở lịch sử nguồn.",
+    "actual": "Trạng thái/phân trang đã tách riêng; hash vẫn nằm đầu danh sách/chi tiết, thông tin khách và kết quả đo cần phân cấp.",
+    "document_ids": [
+      "gc802ov8hg",
+      "gc8nin0s4i"
+    ],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX03-06-work-history.jpg",
+    "status": "PASS",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "UX08-03-finance-saved",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:24:09.770+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-kpi",
+    "business_purpose": "Đọc tài chính của bản báo cáo và thông tin nguồn.",
+    "action": "Chọn bản lưu v2, cuộn đến tài chính; chỉ đọc.",
+    "expected": "Phân biệt doanh thu, chi phí, thanh toán và nháp/hủy.",
+    "actual": "Bản lưu hiển thị khối tài chính với ba nhóm và bốn nút nguồn; live trước đó chỉ hiện thông báo ẩn theo quyền. Source cho thấy thông báo hiện tại gộp cả thiếu finance payload trong live với thiếu quyền.",
+    "document_ids": [
+      "0l9m9ngor2"
+    ],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX08-03-finance-saved.jpg",
+    "status": "PASS",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "UX08-04-pm-source",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:26:46.300+07:00",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-kpi",
+    "business_purpose": "Đọc chứng từ nguồn của KPI PM và ý nghĩa nhãn bộ lọc.",
+    "action": "Chọn Kỳ PM trong hạn (bucket ALL), đọc nguồn; không sửa.",
+    "expected": "Tên nhóm và các dòng phản ánh đúng tập dữ liệu.",
+    "actual": "Tiêu đề kỹ thuật PM/ALL, hash occurrence và kỳ #0 đứng đầu; nút đang ghi trong hạn nhưng truyền ALL, dễ hiểu nhầm tập dữ liệu.",
+    "document_ids": [
+      "0l9m9ngor2",
+      "vcjvn85gd9"
+    ],
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/screenshots/UX08-04-pm-source.jpg",
+    "status": "PASS",
+    "screenshot_valid": true
+  }
+]

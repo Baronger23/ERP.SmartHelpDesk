@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "name": "documentation-initial",
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 1,
+      "output": "broken local link in docs/delivery/README.md and docs/design/operations-ui-ux.md to run result.json; created result and rerun required"
+    },
+    {
+      "name": "design-token-lint",
+      "command": "npx --offline --yes --package=@google/design.md@0.4.0 -- design.md lint DESIGN.md",
+      "exit_code": 0,
+      "output": "No output."
+    },
+    {
+      "name": "source-and-artifact-integrity",
+      "exit_code": 0,
+      "output": "18 saved steps; no missing persisted images; six reviewed source files unchanged."
+    },
+    {
+      "name": "image-decoding",
+      "exit_code": 1,
+      "output": "One corrupt initial image preserved: UX04-02-equipment-pm; 17 decoded successfully. Image completeness remains BLOCKED."
+    },
+    {
+      "name": "documentation-final",
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "output": "Documentation checks passed: 28 managed documents; manifest, local paths, authorities and redirects valid."
+    },
+    {
+      "name": "review-closeout",
+      "exit_code": 0,
+      "output": "18 unique observations, 17 valid images, expected corrupt artifact retained, gallery links valid, six reviewed application source hashes unchanged."
+    }
+  ],
+  "pending": []
+}

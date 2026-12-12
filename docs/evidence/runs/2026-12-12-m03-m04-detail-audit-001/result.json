@@ -1,0 +1,110 @@
+{
+  "run_id": "2026-12-12-m03-m04-detail-audit-001",
+  "started_at": "2026-12-12T10:19:02.395734+07:00",
+  "finished_at": "2026-12-12T10:20:04.964279+07:00",
+  "task_ids": [
+    "OI-D06",
+    "M03",
+    "M04"
+  ],
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/operations-input-assist",
+    "dirty": true,
+    "tracked_diff_sha256": "357d0c2b58469617af7cafdf306139ff02dcf004d3077fe21c76b9f26d1f84f6",
+    "source_manifest": "source-manifest.json"
+  },
+  "layer": [
+    "source-analysis",
+    "native"
+  ],
+  "environment": {
+    "site": "shd.localhost",
+    "runtime": "Existing WSL native Bench; read-only Manager query functions; explicit rollback and destroy at end"
+  },
+  "commands": [
+    {
+      "command": "inspect_runtime.py from frappe-bench/sites",
+      "exit_code": 0,
+      "artifact": "runtime-observations.json"
+    },
+    {
+      "command": "chrome-devtools.list_pages",
+      "status": "BLOCKED",
+      "exit_code": null
+    },
+    {
+      "command": "Initial standalone inspector launched from bench rather than sites directory",
+      "status": "FAIL",
+      "exit_code": 1,
+      "actual": "FileNotFoundError for /home/viettrung1404/logs/database.log; corrected cwd only, no permission or source change"
+    },
+    {
+      "command": "python scripts/docs/check_docs.py before capture_review.py finished",
+      "exit_code": 1,
+      "actual": "Evidence link not yet created; preserved setup failure"
+    },
+    {
+      "command": "python scripts/docs/check_docs.py after evidence collection",
+      "exit_code": 0,
+      "actual": "28 managed documents, manifest/local paths/redirects valid; no runtime/UI assertion"
+    },
+    {
+      "command": "git diff --check -- task documentation paths",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "DTA-01",
+      "status": "PASS",
+      "expected": "Trace each M04 work-history action",
+      "actual": "Every row renders Technician/Dispatch/Source without state or capability condition; title opens native Form; Technician opens extra-large dialog while Dispatch routes when pageContext exists. Backend still checks permission.",
+      "source": "operations.js:3067-3078,3345-3352"
+    },
+    {
+      "id": "DTA-02",
+      "status": "PASS",
+      "expected": "Verify active count meaning from actual data",
+      "actual": "BOM-02-01 open=13: Customer accepted 10, Planned 2, Assigned 1. Existing query excludes only Closed/Cancelled; M03 archive includes Customer accepted.",
+      "source": "service_queries.py:1965-1968; shd_dispatch.js:3",
+      "artifact": "runtime-observations.json"
+    },
+    {
+      "id": "DTA-03",
+      "status": "PASS",
+      "expected": "Check whether all historical actions can simply be removed",
+      "actual": "Customer accepted WO caso3uksgl still has can_log_time=true for Manager. Proposal retains explicit allowed supplementary work. No such write performed.",
+      "source": "service_queries.py:1167-1171",
+      "artifact": "runtime-observations.json"
+    },
+    {
+      "id": "DTA-04",
+      "status": "PASS",
+      "expected": "Check date/outcome representation",
+      "actual": "Work history sorts by creation; row DTO has restored/accepted/scheduled dates but no Visit outcome/count. Proposal requires sourced projection rather than invented summary.",
+      "source": "service_queries.py:1435-1469,1908-1934"
+    },
+    {
+      "id": "DTA-05",
+      "status": "PASS",
+      "expected": "Trace detail presentation for M03 and PM",
+      "actual": "Disabled assignment form; state section navigation remains; WorkReview sends history to tech workspace; PM prerequisite panel offers Dispatch and Tech, while checklist is still rendered. Final DOM arrangement considered, not just initial template.",
+      "source": "operations.js:1684-1775,2690-2714,3638-3651,3873-3914; shd_dispatch.js:126-186"
+    },
+    {
+      "id": "DTA-BROWSER",
+      "status": "BLOCKED",
+      "expected": "Read existing visible Edge and capture actual screen",
+      "actual": "chrome-devtools.list_pages timed out after 60000ms waiting for connection. No page selected, UI action or screenshot.",
+      "artifact": "steps.json"
+    }
+  ],
+  "overall_status": "BLOCKED",
+  "limitations": [
+    "Browser connection unavailable; no current visual/screenshot acceptance.",
+    "Three Manager-scope synthetic equipment samples; no assertion of all roles/records.",
+    "Proposed design only; no application UI/backend/schema/data changes or usability measurements.",
+    "No pending-work inference solely from Customer accepted; capabilities can permit supplementary records."
+  ]
+}

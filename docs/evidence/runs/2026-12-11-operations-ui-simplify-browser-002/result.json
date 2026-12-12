@@ -1,0 +1,768 @@
+{
+  "run_id": "2026-12-11-operations-ui-simplify-browser-002",
+  "started_at": "2026-12-11T23:37:11.688+07:00",
+  "finished_at": "2026-12-12T00:15:08.680345+07:00",
+  "task_ids": [
+    "OI-D03",
+    "OI-D04",
+    "UX-ID",
+    "UX-NAV",
+    "UX-FORM",
+    "UX-WRITE",
+    "UX-PM",
+    "UX-KPI",
+    "UX-ACCESS",
+    "UX-DATA"
+  ],
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/operations-input-assist",
+    "dirty": true,
+    "file_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/presentation.py": "789e3222d6c2ea0b74f59b525ac70ddb238a96394e344b10a97107e098cab772",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js": "a658b1d39661dfe445f8011d13f8bf68863bbee2345b9ac6350d66abf5d87bef",
+      "apps/smart_helpdesk/smart_helpdesk/public/css/operations_ui.css": "397b70eaf84ae868f23ecb5e9309d91a9fec5e4756798ddc0aaf7061eaf5d55b",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_intake/shd_intake.js": "501147f8646c83264e051b7a135a72cdc335ab8806324834985b7548487602ad",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_dispatch/shd_dispatch.js": "672f20d82e96510016d4fa77331586532f3157620fda4c10086c9e555906c42e",
+      "apps/smart_helpdesk/smart_helpdesk/tests/operations_ui.py": "ded29e369c514fded4087f630b8c705b44058ef8beb2226d1fb25fecf09513b7",
+      "scripts/tests/test_operations_ui.cjs": "a408a10df5dfc3c56dc357c25ca148864b4542106c36d5ff106bd43809e6bccf"
+    },
+    "tracked_patch_sha256": "1764a0e214341c8f801745d9fb545c61bf4f7ca4395e47acfe20ccfcd0e51ff6",
+    "snapshot": "Final working tree captured at finish. Earlier development FAILs predate this source; no exact per-step source snapshot was captured."
+  },
+  "layer": "browser",
+  "environment": {
+    "browser": "Microsoft Edge 158 via chrome-devtools autoConnect, existing visible window, background control",
+    "main_url": "http://shd.localhost:8000",
+    "synthetic_url": "http://shd-test.operations-ui-1211.localhost:8010",
+    "roles": [
+      "Administrator (main read-only)",
+      "Service Manager",
+      "Scoped Dispatcher",
+      "Field Technician"
+    ],
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "database": "MariaDB 10.11.14"
+  },
+  "commands": [
+    {
+      "command": "chrome-devtools evaluate/click/native Link/press_key/screenshot",
+      "exit_code": 0,
+      "log_reference": "steps.json"
+    },
+    {
+      "command": "documentation",
+      "exit_code": 0,
+      "log_reference": "checks.json"
+    },
+    {
+      "command": "git_diff_check",
+      "exit_code": 0,
+      "log_reference": "checks.json"
+    },
+    {
+      "command": "task_server_cleanup",
+      "exit_code": 0,
+      "log_reference": "checks.json"
+    }
+  ],
+  "results": [
+    {
+      "test_id": "S02-MAIN-01-REPRO-FAIL",
+      "status": "FAIL",
+      "expected": "Mở form phản hồi.",
+      "actual": "Thông báo Cannot read properties of undefined (reading off). Đã xác định control Link nguồn ẩn/chỉ đọc không có input nhưng adapter vẫn gọi $input.off.",
+      "actor": "Administrator",
+      "document_ids": [
+        "i7aitrlptb"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": true
+    },
+    {
+      "test_id": "S02-MAIN-02-COMPACT-LIST",
+      "status": "PASS",
+      "expected": "Danh sách chiếm toàn chiều rộng, chi tiết ẩn, tên việc/máy/hạn rõ.",
+      "actual": "Danh sách toàn chiều rộng và chi tiết không mở sẵn; các chỉ số tổng hợp thu gọn thành nhãn lọc.",
+      "actor": "Administrator",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": false,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-MAIN-03-ACK-FIXED",
+      "status": "PASS",
+      "expected": "Form phản hồi mở, có nội dung và thời điểm.",
+      "actual": "Form Ghi phản hồi khách mở bình thường; không còn lỗi $input.off.",
+      "actor": "Administrator",
+      "document_ids": [
+        "i7aitrlptb"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-MAIN-04-WAIT-OPEN",
+      "status": "PASS",
+      "expected": "Form có lý do, người theo tiếp, ETA và đúng nguồn.",
+      "actual": "Form Ghi nhận chờ mở đủ trường, nguồn được kế thừa và không có lỗi mở form.",
+      "actor": "Administrator",
+      "document_ids": [
+        "i7aitrlptb"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-MAIN-05-WO-OPEN",
+      "status": "PASS",
+      "expected": "Form mở có phạm vi công việc và tùy chọn gói, nguồn kế thừa.",
+      "actual": "Form Tạo gói công việc mở, nguồn không cần nhập lại; các tùy chọn gói còn truy cập được.",
+      "actor": "Administrator",
+      "document_ids": [
+        "i7aitrlptb"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S04-MAIN-01-MACHINES",
+      "status": "PASS",
+      "expected": "Danh sách toàn chiều rộng, hồ sơ ẩn; mỗi dòng có tên/mã, serial/site, trạng thái.",
+      "actual": "Danh mục có dòng gọn thay thẻ nhiều cụm; hồ sơ không mở sẵn.",
+      "actor": "Administrator",
+      "document_ids": [
+        "i742692m09"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S04-MAIN-02-PROFILE",
+      "status": "PASS",
+      "expected": "Danh sách không chiếm nửa màn; giữ ba tab lịch sử và đường điều phối/tác nghiệp.",
+      "actual": "Hồ sơ mở riêng, đủ ba tab và nguồn công việc; các tổng số/mô tả lặp không còn thành nhiều thẻ.",
+      "actor": "Administrator",
+      "document_ids": [
+        "i742692m09"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S04-MAIN-03-PERIOD-LIST",
+      "status": "PASS",
+      "expected": "Chỉ danh sách kỳ và bộ lọc; các form chi tiết ẩn.",
+      "actual": "Các kỳ có nhãn máy/hạn, cảnh báo bất thường và trạng thái; checklist không cạnh danh sách.",
+      "actor": "Administrator",
+      "document_ids": [
+        "vcl49redmp",
+        "vcjvn85gd9"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S04-MAIN-04-CHECKLIST",
+      "status": "PASS",
+      "expected": "Chi tiết toàn chiều rộng, danh sách và chuẩn bị kỳ ẩn; đủ các tab kiểm tra/bất thường/lịch sử.",
+      "actual": "Chi tiết mở riêng, hai bước kiểm tra giữ nguyên; danh sách và thanh chuẩn bị kỳ không hiện cạnh form.",
+      "actor": "Administrator",
+      "document_ids": [
+        "vcl49redmp"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S03-MAIN-01-QUEUE",
+      "status": "PASS",
+      "expected": "Không có inspector và lịch đồng thời cạnh danh sách.",
+      "actual": "Danh sách toàn chiều rộng, inspector ẩn; có chế độ riêng để xem lịch KTV.",
+      "actor": "Administrator",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S03-MAIN-02-ASSIGN-FORM",
+      "status": "PASS",
+      "expected": "Inspector toàn chiều rộng, người/kỹ năng/slot và kiểm điều kiện còn đủ.",
+      "actual": "Form phân công là vùng chính; không có danh sách/lịch bên cạnh, nguồn và revision vẫn được giữ.",
+      "actor": "Administrator",
+      "document_ids": [
+        "i7ea293vot"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S03-MAIN-03-TECH-LIST",
+      "status": "PASS",
+      "expected": "Danh sách toàn chiều rộng; chưa mở form.",
+      "actual": "Danh sách có tên việc, máy, địa điểm, trạng thái và lịch; vùng tác nghiệp ẩn.",
+      "actor": "Administrator",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S03-MAIN-04-TECH-DETAIL",
+      "status": "PASS",
+      "expected": "Chi tiết rộng; đủ các tab theo dõi, công, vật tư, chứng cứ, khôi phục và lịch sử.",
+      "actual": "Danh sách ẩn; tác nghiệp có trạng thái và các bước theo điều kiện hiện tại.",
+      "actor": "Administrator",
+      "document_ids": [
+        "ihtta9f1pv"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S08-MAIN-01-OVERVIEW",
+      "status": "PASS",
+      "expected": "Chỉ tổng quan; nguồn/tài chính/lịch sử là chế độ riêng.",
+      "actual": "Bốn thẻ tỷ lệ gọn, tử/mẫu rõ; diễn giải ở phần mở thêm.",
+      "actor": "Administrator",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S08-MAIN-02-SOURCE",
+      "status": "PASS",
+      "expected": "Mở nguồn riêng, còn lựa chọn nhóm trễ hạn/thiếu mốc và phân trang.",
+      "actual": "Nguồn hiện riêng, các nhóm còn đủ; phát hiện mã phân loại và dòng nội dung lặp, đã sửa source để Việt hóa và bỏ lặp.",
+      "actor": "Administrator",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-01-INTAKE-FORM",
+      "status": "PASS",
+      "expected": "Tên máy dễ đọc, địa điểm/khách/công ty được kế thừa; còn mốc báo/nhận.",
+      "actual": "Form giữ các trường nghiệp vụ, máy hiển thị ACC-R1 · ACC-EQ-001, site tự kế thừa.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "7qr5mn4p83"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-02-INTAKE-SAVED",
+      "status": "PASS",
+      "expected": "Tạo đúng một ca, mở chi tiết gọn và giữ máy/địa điểm.",
+      "actual": "Đã tạo dd6aq8ksj0, chi tiết toàn chiều rộng; trạng thái Mới tiếp nhận.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "dd6aq8ksj0"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-03-TRIAGE-FORM",
+      "status": "PASS",
+      "expected": "Mở form không lỗi; tên hợp đồng/người dùng rõ.",
+      "actual": "Form mở đầy đủ ưu tiên, căn cứ, owner và hợp đồng tên đọc được.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "dd6aq8ksj0",
+        "7r305chfl0"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-04-TRIAGE-SAVED",
+      "status": "PASS",
+      "expected": "Ca có ưu tiên, phụ trách, hạn SLA.",
+      "actual": "Ca chuyển Đã phân loại, phụ trách Quản lý thử nghiệm, có hạn phản hồi/khôi phục.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "dd6aq8ksj0"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-05-ACK-FORM",
+      "status": "PASS",
+      "expected": "Form mở, trường ca ngữ cảnh không gây lỗi.",
+      "actual": "Form hiện tên ca, nội dung phản hồi và mốc thực tế.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "dd6aq8ksj0"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-06-ACK-SAVED",
+      "status": "PASS",
+      "expected": "Không còn nút phản hồi lần đầu; mốc có trong tiến trình.",
+      "actual": "Đã phản hồi; nút lần đầu biến mất, ca vẫn giữ ngữ cảnh.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "dd6aq8ksj0"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-07-WAIT-FORM",
+      "status": "PASS",
+      "expected": "Nút mở form, giữ đầy đủ thông tin chờ.",
+      "actual": "Form mở không lỗi; đầy đủ lý do, owner và ETA.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "dd6aq8ksj0"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-08-WAIT-SAVED",
+      "status": "PASS",
+      "expected": "Một khoảng chờ có ETA, nút Kết thúc chờ.",
+      "actual": "Khoảng e7r2u75939 được tạo, lý do và ETA hiển thị; còn nút Kết thúc chờ. Owner/ETA còn dạng kỹ thuật được ghi nhận để chỉnh nhãn.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "dd6aq8ksj0",
+        "e7r2u75939"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-09-END-WAIT-FORM",
+      "status": "PASS",
+      "expected": "Form xác nhận có ngữ cảnh khoảng chờ, không lỗi Link ẩn.",
+      "actual": "Form mở được cho e7r2u75939.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "e7r2u75939"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-10-END-WAIT-SAVED",
+      "status": "PASS",
+      "expected": "Không còn khoảng chờ mở hoặc nút Kết thúc chờ cũ.",
+      "actual": "Khoảng chờ đã đóng, ca tiếp tục xử lý, không nhân bản.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "dd6aq8ksj0",
+        "e7r2u75939"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-11-WO-FORM",
+      "status": "PASS",
+      "expected": "Có phạm vi và tùy chọn gói, nguồn ẩn trong model.",
+      "actual": "Form mở, nguồn Incident kế thừa; không phải nhập ID.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "dd6aq8ksj0"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-12-WO-SAVED",
+      "status": "PASS",
+      "expected": "Một WO từ đúng ca, chuyển tới điều phối.",
+      "actual": "Đã chuyển M03 và mở gói mới để phân công.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "dd6aq8ksj0"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-13-CLOSE-FORM",
+      "status": "PASS",
+      "expected": "Form mở cho ca Accepted, không lỗi read-only Link.",
+      "actual": "Form mở với ngữ cảnh ca và trường lý do đóng.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "829u9vmdeb"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-14-CLOSED-HISTORY",
+      "status": "PASS",
+      "expected": "Chuyển Lịch sử, đúng ca Closed và lý do đóng.",
+      "actual": "Lịch sử mở đúng ca đã đóng, giữ căn cứ/người đóng và nguồn.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "829u9vmdeb"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S08-TEST-01-SCOPE",
+      "status": "PASS",
+      "expected": "Tổng quan chỉ có tỷ lệ, tử/mẫu và ngoại lệ; giữ scope trong bộ lọc.",
+      "actual": "Đã chọn scope synthetic; chưa ghi snapshot.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "7qqdlddr86"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S08-TEST-02-PREVIEW",
+      "status": "PASS",
+      "expected": "Chưa ghi, hiển thị scope/kỳ và thông tin thời điểm chốt/phiên bản.",
+      "actual": "Hộp xác nhận hiển thị công ty, khách, xưởng, kỳ; máy chủ chốt tại ghi nhận, bản cũ giữ nguyên.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "7qqdlddr86"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S08-TEST-03-SNAPSHOT-SAVED",
+      "status": "PASS",
+      "expected": "Bản lưu có phiên bản/as_of, không sửa các bản cũ.",
+      "actual": "Đã tạo bản báo cáo cho kỳ và phạm vi đã xác nhận; màn chuyển sang bản lưu.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S08-TEST-04-SNAPSHOT-REFRESH",
+      "status": "PASS",
+      "expected": "ID bản lưu, as_of và các tỷ lệ giữ nguyên.",
+      "actual": "ID gf8t7t80li, metadata và bốn chỉ số trùng trước/sau refresh.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "gf8t7t80li"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-15-FINAL-NAMES",
+      "status": "FAIL",
+      "expected": "Tên owner hiển thị, ID model giữ nguyên, ETA có date/time picker.",
+      "actual": "ETA đã là Datetime và ID đúng, nhưng ownerDisplay vẫn là email. Native User title trả ID; cần nạp tên từ ngữ cảnh hồ sơ đã được phép đọc trước khi khởi tạo Link. Không ghi giao dịch trong bước này.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "dd6aq8ksj0"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": true
+    },
+    {
+      "test_id": "S02-TEST-16-DESKTOP-BACK",
+      "status": "FAIL",
+      "expected": "Giữ tìm kiếm, danh sách rộng, không có vùng chi tiết cạnh bên.",
+      "actual": "Quay lại giữ tìm kiếm, chi tiết ẩn, không overflow; nhưng danh sách chỉ rộng 615.8/1088px. CSS Page tải sau shared CSS ghi đè bố cục một màn. Đã sửa ưu tiên selector, cần kiểm lại.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "dd6aq8ksj0"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": true
+    },
+    {
+      "test_id": "S02-TEST-17-FULLWIDTH-FIXED",
+      "status": "PASS",
+      "expected": "Danh sách và canvas cùng rộng; SLA là các chip gọn.",
+      "actual": "Queue = canvas = 1104px; chip flex, số 14px; không chiếm nửa màn.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-18-MOBILE-LIST",
+      "status": "PASS",
+      "expected": "Không cuộn ngang ngoài màn, dòng đọc được.",
+      "actual": "innerWidth = scrollWidth = 390, queue = canvas = 357.6px. Bộ lọc về mặc định do Page được dựng lại; không phải phép thử giữ filter khi resize.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-19-OWNER-TITLE-FIXED",
+      "status": "FAIL",
+      "expected": "Hiển thị fullname trong Link và giữ ID trong model.",
+      "actual": "Owner vẫn là acc.customer.a@example.invalid: generic argumentField lấy Document.owner (người tạo) đè service_owner. Đã xác định nguyên nhân từ source và sửa dùng người phụ trách nghiệp vụ; chưa submit.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": true
+    },
+    {
+      "test_id": "S04-TEST-20-MOBILE-MACHINES",
+      "status": "PASS",
+      "expected": "Danh sách không chia đôi, không overflow.",
+      "actual": "innerWidth = scrollWidth = 390; profile ẩn, queue rộng 365.6px; vẫn thấy cảnh báo bất thường.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-TEST-21-OWNER-VERIFIED",
+      "status": "PASS",
+      "expected": "Owner dùng service_owner và hiện tên; ETA có picker.",
+      "actual": "Kiểm DOM: ownerId acc.dispatch@example.invalid, display dispatch; không dùng customer-creator. Không submit.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "89enev7rj1"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S03-TEST-22-MOBILE-QUEUE",
+      "status": "PASS",
+      "expected": "Không overflow toàn trang, inspector ẩn.",
+      "actual": "innerWidth = scrollWidth = 390; queue 365.6px, inspector ẩn.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S08-TEST-23-MOBILE-OVERVIEW",
+      "status": "PASS",
+      "expected": "Thẻ tự xuống dòng, không overflow toàn trang.",
+      "actual": "innerWidth = scrollWidth = 390; bốn thẻ theo hai cột.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S08-TEST-24-KEYBOARD",
+      "status": "PASS",
+      "expected": "Chọn Tài chính và focus theo tab.",
+      "actual": "Tài chính được chọn và nhận focus; phần tài chính hiện.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S02-MAIN-06-FINAL",
+      "status": "PASS",
+      "expected": "Danh sách chiếm trọn vùng làm việc; chip SLA nhỏ; không tự mở chi tiết.",
+      "actual": "Bố cục một màn đã áp dụng trên main, không ghi giao dịch.",
+      "actor": "Administrator",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S04-MAIN-05-FINAL-PROFILE",
+      "status": "PASS",
+      "expected": "Hồ sơ toàn chiều rộng, lịch sử dùng dòng gọn có menu thao tác.",
+      "actual": "Hồ sơ mở riêng; các dòng WO có tên/người/thời gian/trạng thái và Thao tác; nguồn vẫn mở thêm được.",
+      "actor": "Administrator",
+      "document_ids": [
+        "i742692m09"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S08-MAIN-03-FINAL",
+      "status": "FAIL",
+      "expected": "Bốn tỷ lệ; nguồn/tài chính/lịch sử không dồn trên màn mặc định.",
+      "actual": "Bốn chỉ số và tab đúng, nhưng ảnh cho thấy scope/bản lưu vẫn hiện khi details đóng. jQuery.wrap đưa nội dung vào trong summary; đã xác định bằng DOM và ảnh, thay bằng helper append nội dung sau summary.",
+      "actor": "Administrator",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": true
+    },
+    {
+      "test_id": "S08-MAIN-04-DISCLOSURE-FIXED",
+      "status": "PASS",
+      "expected": "Scope và kỳ tùy chỉnh ẩn khi đóng; bốn chỉ số xuất hiện trong màn chính.",
+      "actual": "checkVisibility company/start false; nội dung nằm sau summary, không lồng trong summary; bốn chỉ số lên vùng nhìn thấy.",
+      "actor": "Administrator",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S08-MAIN-05-FILTERS-AVAILABLE",
+      "status": "PASS",
+      "expected": "Đủ công ty/khách/site/từ/đến/bản lưu.",
+      "actual": "company/start/snapshot checkVisibility true; không mất khả năng lọc hoặc chọn bản.",
+      "actor": "Administrator",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S04-MAIN-06-CONFIG-DISCLOSURE",
+      "status": "PASS",
+      "expected": "Nội dung sau summary, đóng thì ẩn, mở thì thấy.",
+      "actual": "closedVisible false, openedVisible true, không nằm trong summary; hồ sơ toàn chiều rộng.",
+      "actor": "Administrator",
+      "document_ids": [
+        "i742692m09"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "S08-MAIN-06-MOBILE-FINAL",
+      "status": "PASS",
+      "expected": "Bộ lọc đóng, vẫn có bốn chỉ số, không cuộn ngang.",
+      "actual": "innerWidth = scrollWidth = 390, company/start không visible khi đóng, đủ bốn thẻ.",
+      "actor": "Administrator",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    }
+  ],
+  "limitations": [
+    "No employee UAT, screen reader, tablet or mobile writes. Duplicate-name and revoke-after-read scenarios not fully exercised.",
+    "Native baseline is from its recorded earlier source snapshot; business command code was preserved. UI retries, stale revision and double click not exhaustively repeated.",
+    "Main site had three Administrator assign commands on one work order while work was ongoing; no deletion/reset/rollback. Absolute main fingerprint is not equal.",
+    "Browser screenshots are private local artifacts outside Git; exact intermediate code fingerprints were not captured per step.",
+    "One invalid screenshot preserved: S02-MAIN-02-COMPACT-LIST"
+  ],
+  "overall_status": "PARTIAL",
+  "final_functional_status": "PASS for the observed paths; not all UX acceptance gates",
+  "artifacts": {
+    "steps": "steps.json",
+    "valid_screenshots": 49,
+    "invalid_screenshots": [
+      "S02-MAIN-02-COMPACT-LIST"
+    ],
+    "native_baseline": "../2026-12-11-operations-ui-native-001/result.json",
+    "checks": "checks.json",
+    "preservation": "preservation.json"
+  },
+  "history_note": "FAIL steps and superseded claims remain intact. Final observations follow after fixes; no completed business transaction was replayed to obtain missing images.",
+  "bugs": [
+    {
+      "id": "UI-M02-HIDDEN-LINK",
+      "state": "FIXED_VERIFIED",
+      "cause": "Hidden/read-only contextual Link has no input, readableLink called $input.off.",
+      "proof": [
+        "S02-MAIN-01-REPRO-FAIL",
+        "S02-MAIN-03-ACK-FIXED",
+        "S02-TEST-01-INTAKE-FORM",
+        "S02-TEST-14-CLOSED-HISTORY"
+      ]
+    },
+    {
+      "id": "UI-M02-CSS-ORDER",
+      "state": "FIXED_VERIFIED",
+      "cause": "Equal-specificity Page CSS could restore two-column grid after shared stylesheet.",
+      "proof": [
+        "S02-TEST-16-DESKTOP-BACK",
+        "S02-TEST-17-FULLWIDTH-FIXED",
+        "S02-MAIN-06-FINAL"
+      ]
+    },
+    {
+      "id": "UI-M02-OWNER",
+      "state": "FIXED_VERIFIED",
+      "cause": "Generic argument default copied Document.owner (creator) instead of service_owner; native User title had no readable cache.",
+      "proof": [
+        "S02-TEST-15-FINAL-NAMES",
+        "S02-TEST-19-OWNER-TITLE-FIXED",
+        "S02-TEST-21-OWNER-VERIFIED"
+      ]
+    },
+    {
+      "id": "UI-DISCLOSURE",
+      "state": "FIXED_VERIFIED",
+      "cause": "jQuery wrap placed content inside summary, leaving it visible in closed details. foldDetails appends it after summary.",
+      "proof": [
+        "S08-MAIN-03-FINAL",
+        "S08-MAIN-04-DISCLOSURE-FIXED",
+        "S08-MAIN-05-FILTERS-AVAILABLE",
+        "S04-MAIN-06-CONFIG-DISCLOSURE"
+      ]
+    }
+  ],
+  "preservation_diagnostic": {
+    "original_records_retained": true,
+    "changed_work_order": "01tqr5nvh6",
+    "new_commands": 3,
+    "new_events": 3,
+    "command": "assign",
+    "actor": "Administrator",
+    "recorded_local_times": [
+      "2026-12-11 23:14:14",
+      "2026-12-11 23:14:19",
+      "2026-12-11 23:14:22"
+    ],
+    "attribution": "Actor and times do not establish who operated the shared session; no rollback performed."
+  }
+}

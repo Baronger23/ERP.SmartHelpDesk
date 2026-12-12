@@ -1,0 +1,20 @@
+{
+  "steps": [
+    {
+      "case_id": "SD-07",
+      "step_id": "connection",
+      "actor": "Codex browser tool; no application account reached",
+      "screen": "Existing visible Microsoft Edge; intended shd.localhost:8000 M02/M03/M04/M08",
+      "business_purpose": "Xem dữ liệu demo trên màn hình thực trước khi nghiệm thu giao diện và tài chính.",
+      "action": "chrome-devtools.list_pages; reuse existing Edge according to AGENTS.md",
+      "expected": "List the existing tabs and select a suitable SmartHelpDesk tab in the background.",
+      "actual": "Tool list_pages timed out after 60000ms waiting for the browser connection to be established, including a final retry after publication and after the user's Allow confirmation.",
+      "status": "BLOCKED",
+      "document_ids": [],
+      "screenshot": null,
+      "missing_evidence_reason": "No browser/site connection established; no UI action or screenshot was possible. Authenticated HTTP is recorded in main-http.json separately.",
+      "recorded_at": "2026-12-12T10:12:58.631213+07:00",
+      "time_basis": "Recorded connection failure, not an application UI event timestamp"
+    }
+  ]
+}

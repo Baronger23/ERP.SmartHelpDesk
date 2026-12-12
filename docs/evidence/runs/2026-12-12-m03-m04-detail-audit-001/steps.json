@@ -1,0 +1,20 @@
+{
+  "steps": [
+    {
+      "case_id": "DTA-BROWSER",
+      "step_id": "connection",
+      "recorded_at": "2026-12-12T10:19:39.699141+07:00",
+      "time_basis": "Failure recorded after preceding tool attempt; no application event timestamp",
+      "actor": "Codex browser tool",
+      "route": "Existing Edge; intended shd.localhost:8000/desk/shd-dispatch and /desk/shd-maintenance",
+      "business_purpose": "Xem trực tiếp màn chi tiết và lịch sử máy để đối chiếu đề xuất.",
+      "action": "list_pages before any page interaction",
+      "expected": "Existing Edge tabs available for background inspection",
+      "actual": "Timed out after 60000ms waiting for browser connection",
+      "status": "BLOCKED",
+      "document_ids": [],
+      "screenshot": null,
+      "missing_evidence_reason": "No browser/site connection was established"
+    }
+  ]
+}

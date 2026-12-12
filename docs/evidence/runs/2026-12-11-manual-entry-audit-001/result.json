@@ -1,0 +1,234 @@
+{
+  "run_id": "2026-12-11-manual-entry-audit-001",
+  "started_at": "2026-12-11T21:16:30.5634019+07:00",
+  "finished_at": "2026-12-11T14:21:58.188Z",
+  "task_ids": [
+    "MAN-M02",
+    "MAN-M03",
+    "MAN-M04",
+    "MAN-M08"
+  ],
+  "layer": "browser",
+  "purpose": "Read-only manual-entry and workflow assessment, not product acceptance or implementation.",
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5b404b5",
+    "branch": "codex/customer-portal",
+    "dirty": true,
+    "tracked_diff_sha256_at_20261211T212027": "a041fdda77452f9db6d094f2af02bd6b3ba2daae0a4b61f693d7dbbfdae3c991",
+    "note": "Concurrent customer portal work remained untouched. Relevant source fingerprints recorded separately; tracked diff digest is a time-specific dirty snapshot, not a clean commit."
+  },
+  "environment": {
+    "site": "shd.localhost",
+    "port": 8000,
+    "url": "http://shd.localhost:8000",
+    "browser": "Existing visible Microsoft Edge via chrome-devtools MCP; background only, reused page 1.",
+    "actor": "Administrator",
+    "runtime_versions": {
+      "frappe": "16.33.1",
+      "erpnext": "16.34.2",
+      "smart_helpdesk": "0.2.0"
+    },
+    "wsl_app_resolves_to": "/mnt/d/VS_Code/problems.Python/CSHTTT/ERP.SmartHelpDesk/apps/smart_helpdesk/smart_helpdesk",
+    "runtime_operations_js_sha256": "8bdae40e95bc1dc93a59f939b1824fe29efffc2766d5b8a1f0e93acf0b43ff0d"
+  },
+  "config_allowlist": {
+    "shd_scheduler_user_configured": false,
+    "shd_report_user_configured": false,
+    "shd_notification_user_configured": false,
+    "shd_report_lookback_days": null,
+    "pause_scheduler": null,
+    "disable_scheduler": null,
+    "enable_scheduler": null,
+    "note": "Effective JSON configuration from common_site_config plus site_config, printing allowlisted flags only. Scheduler/worker process activity was not inferred or changed."
+  },
+  "commands": [
+    {
+      "command": "Read-only Git/source inspection and safe WSL site configuration allowlist",
+      "exit_code": 0
+    },
+    {
+      "command": "GET http://shd.localhost:8000/desk/shd-maintenance",
+      "exit_code": 0,
+      "status": 200
+    },
+    {
+      "command": "Browser source SHA-256 and WSL source fingerprints",
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "Documentation checks passed: 24 managed documents; manifest, local paths, authorities and redirects valid."
+    }
+  ],
+  "results": [
+    {
+      "id": "MAN-M02-01",
+      "status": "PARTIAL",
+      "expected": "Khách hàng/công ty lấy từ site, thiết bị lọc theo site, thời điểm có mặc định.",
+      "actual": "Quan sát được các trường mô tả, dịch vụ, địa điểm và hai mốc mặc định; đối chiếu source cho scope/equipment.",
+      "artifact_ref": "steps.json",
+      "document_refs": [
+        "i7aitrlptb"
+      ]
+    },
+    {
+      "id": "MAN-M02-02",
+      "status": "PASS",
+      "expected": "Nguồn và phạm vi kế thừa từ request.",
+      "actual": "INCIDENT, i7bi74v5jd, subject, MAIN và cờ required đã điền; các trường kỹ thuật vẫn hiện.",
+      "artifact_ref": "steps.json",
+      "document_refs": [
+        "i7aitrlptb",
+        "i7bi74v5jd"
+      ]
+    },
+    {
+      "id": "MAN-M04-01",
+      "status": "PARTIAL",
+      "expected": "Máy và lịch sử có sẵn, không cần tạo dữ liệu.",
+      "actual": "Hồ sơ DEMO-M03-EQ01, lịch sử WO/PM và nút chuyển workspace hiển thị.",
+      "artifact_ref": "steps.json",
+      "document_refs": [
+        "i742692m09"
+      ]
+    },
+    {
+      "id": "MAN-M04-02",
+      "status": "PASS",
+      "expected": "Hiển thị kỳ, checklist kế thừa và đơn vị template.",
+      "actual": "Sinh kỳ PM thủ công hiện plan ID, thiết bị ID, số kỳ gợi ý 2; checklist pressure/vibration mặc định Passed, số đo trống, đơn vị có thể sửa.",
+      "artifact_ref": "steps.json",
+      "document_refs": [
+        "vchvn4sr4i",
+        "vcl49redmp",
+        "vclg308qti"
+      ]
+    },
+    {
+      "id": "MAN-M08-01",
+      "status": "PASS",
+      "expected": "Chỉ số có nguồn và mốc dữ liệu.",
+      "actual": "Tự mở snapshot v2 0l9m9ngor2 với as_of 2026-12-07, kỳ 2026-11-30 đến trước 2026-12-08; KPI tự tính.",
+      "artifact_ref": "steps.json",
+      "document_refs": [
+        "0l9m9ngor2",
+        "vd5lku5tbd"
+      ]
+    },
+    {
+      "id": "MAN-M08-02",
+      "status": "PASS",
+      "expected": "Đổi sang nguồn live mà không tạo snapshot.",
+      "actual": "Banner đổi sang tác nghiệp hiện tại, as_of 2026-12-11T21:19:51.468237+07:00; kỳ lọc cũ vẫn được giữ.",
+      "artifact_ref": "steps.json",
+      "document_refs": []
+    },
+    {
+      "id": "MAN-M03-01",
+      "status": "PARTIAL",
+      "expected": "Có ngữ cảnh ca và hành động theo trạng thái.",
+      "actual": "Lịch cần chọn người, kỹ năng và khung giờ; tab KTV ca vclc553bqk có form kết thúc chuyến với kết quả, thời điểm và bằng chứng. Logic giờ công được đọc từ source, không phát sinh time log.",
+      "artifact_ref": "steps.json",
+      "document_refs": [
+        "vclc553bqk",
+        "vd3o6njpgu"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "MAN-01",
+      "module": "M02",
+      "observed": "Intake inherits customer/company from the selected site, filters equipment by site, and defaults reported/received timestamps. Creating work from a request prefills origin, scope, MAIN and restoration flag, but exposes technical identifiers.",
+      "sources": [
+        "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js:496",
+        "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js:591"
+      ],
+      "recommendation": "Keep report text and real-world timing; select equipment/site by readable labels; resolve a single eligible agreement and owner as suggestions; move source IDs/package keys to advanced details. Never silently choose overlapping coverage."
+    },
+    {
+      "id": "MAN-02",
+      "module": "M03",
+      "observed": "Dispatcher selects a technician and time window before checking candidates. Technician UI exposes timestamp strings. Source defaults actual and billable time to min(1, remaining visit hours), rather than deriving separate work/travel/wait intervals.",
+      "sources": [
+        "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js:1143",
+        "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js:2066",
+        "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js:2194",
+        "apps/smart_helpdesk/smart_helpdesk/service_queries.py:798"
+      ],
+      "recommendation": "Suggest eligible technicians and free slots; record timestamps from start/finish buttons; propose interval-based hours for review and calculate billing under explicit policy. Preserve dispatcher confirmation, server conflict/material checks, diagnosis, testing and customer authority."
+    },
+    {
+      "id": "MAN-03",
+      "module": "M04",
+      "observed": "PM workspace displays manual generation, raw plan/equipment identifiers and an editable ordinal; checklist defaults Passed before measurements and permits editing template units.",
+      "sources": [
+        "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js:3148",
+        "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js:3401",
+        "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js:3414"
+      ],
+      "recommendation": "Run existing scoped generation after deployment review; expose next maintenance date with readable plan/equipment names and keep ordinal internal. Start observations unassessed, retain template units, suggest abnormal results from validated thresholds and require human measurements and finding confirmation."
+    },
+    {
+      "id": "MAN-04",
+      "module": "M08",
+      "observed": "KPI values are calculated from source records. Default page selected snapshot 0l9m9ngor2 with as_of 2026-12-07. Switching to live mode updated as_of to 2026-12-11 while retaining the selected historical period. Refresh retains a selected immutable snapshot.",
+      "sources": [
+        "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js:3698",
+        "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js:4262",
+        "apps/smart_helpdesk/smart_helpdesk/reporting.py:27"
+      ],
+      "recommendation": "Default operations to current live data with Today/This week/This month presets; keep explicit dated snapshots for published reporting and show age. Use scheduled reports; do not ask users to enter KPI totals."
+    },
+    {
+      "id": "MAN-05",
+      "module": "M04/M08",
+      "observed": "Live WSL app resolves to this checkout. Config allowlist shows shd_scheduler_user, shd_report_user and shd_notification_user all unconfigured, and shd_report_lookback_days unset. Existing jobs return disabled before generating data without service identities.",
+      "sources": [
+        "apps/smart_helpdesk/smart_helpdesk/tasks.py:10",
+        "apps/smart_helpdesk/smart_helpdesk/tasks.py:19",
+        "apps/smart_helpdesk/smart_helpdesk/tasks.py:70",
+        "apps/smart_helpdesk/smart_helpdesk/hooks.py:59"
+      ],
+      "recommendation": "Provision scoped named service users, explicit report lookback and worker/scheduler operation after reviewing catch-up effects on existing data. No configuration was changed in this audit."
+    }
+  ],
+  "artifacts": {
+    "steps": "steps.json",
+    "screenshots": "screenshots/"
+  },
+  "external_references": [
+    {
+      "url": "https://docs.frappe.io/erpnext/assignment-rule",
+      "supports": "Document assignment automation exists in ERPNext; this is not equivalent to SHD booking, skill, availability and material checks."
+    },
+    {
+      "url": "https://docs.frappe.io/erpnext/maintenance-schedule",
+      "supports": "Reusable periodic schedules and generated visits are an established product workflow; SHD uses its own occurrence and source invariants."
+    },
+    {
+      "url": "https://docs.frappe.io/erpnext/auto-email-reports",
+      "supports": "Scheduled report delivery is supported; email reports are not SHD immutable KPI snapshots."
+    }
+  ],
+  "limitations": [
+    "Audit only: no business commands were submitted, no configuration was changed, and no formal transaction, role, concurrency or scheduler acceptance was run.",
+    "Initial M02 intake, M03 dispatch and M04 profile observations lack saved screenshots. Direct screenshot file output rejected workspace paths. Later screenshots were returned inline as JPEG and saved through Node filesystem tools.",
+    "One oversized PNG write was rejected by automatic review's 64000-byte limit; subsequent native JPEG captures fit that limit. No permission request was needed and the rejected write was not repeated with oversized code.",
+    "One maintenance navigation timed out/returned ERR_CONNECTION_RESET; after an independent HTTP 200 check one retry succeeded. No browser/server restart or additional window/profile was used.",
+    "Time-log default findings are source-verified; this audit did not finish a visit or create a time log.",
+    "No quantitative time-saving percentage is claimed."
+  ],
+  "overall_status": "PARTIAL",
+  "source_fingerprints": {
+    "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js": "8bdae40e95bc1dc93a59f939b1824fe29efffc2766d5b8a1f0e93acf0b43ff0d",
+    "apps/smart_helpdesk/smart_helpdesk/tasks.py": "97eb4985f81eb593b78a9ed1b1c022134b5347144d794596d4daf5eb228a05ed",
+    "apps/smart_helpdesk/smart_helpdesk/maintenance.py": "e933056c564c79d3a7492b36a9ae52c5dc5df95738b9c85bcdc7055bbc2bc4c3",
+    "apps/smart_helpdesk/smart_helpdesk/reporting.py": "2441bb146f3bb22ca6202cbf217fe72d87d348a4ac19a818b55754295d836931",
+    "apps/smart_helpdesk/smart_helpdesk/hooks.py": "fafcb6395a3a02a4e0683619d35990719fd52de4b361fa837f8a51642eeccc98",
+    "apps/smart_helpdesk/smart_helpdesk/operations.py": "687adf3b965ba8e295bb7d7dbc726fbee813bd570bbf98589aa6bcb57bc1e9a3",
+    "apps/smart_helpdesk/smart_helpdesk/service_queries.py": "8de729fcb777520b5d5111ca4f49d105161234b499fb67e8767fdadb4f32d31d"
+  }
+}

@@ -1,6 +1,6 @@
 # Operations index
 
-Status: Active | Scope: whole product | Updated: 2026-11-30
+Status: Active | Scope: whole product | Updated: 2026-12-12
 
 Đây là chỉ mục runbook, không sao chép lệnh cài/khởi động sang nhiều tài liệu.
 Agent đọc đúng runbook và kiểm lại runtime trước thực thi; port, site và version
@@ -8,6 +8,7 @@ trong ví dụ không phải thông tin kết nối live.
 
 | Việc | Runbook chuẩn | Giới hạn cần nhớ |
 |---|---|---|
+| Chạy Bench hằng ngày trên Windows/WSL | [Chạy Bench trong README repo](../../README.md#chay-bench-hang-ngay) | Dùng site hiện có; không chạy lại phần cài mới hoặc runner dựng site. |
 | Dựng Bench, cài app, chạy baseline | [README repo](../../README.md) | Theo profile ghim ở product baseline; root DB secret ở ngoài Git. |
 | Cấu hình nghiệp vụ/scope/authority/scheduler | [business_modules](../implementation/business_modules.md) | Fixture demo không phải policy đã duyệt; bổ sung C theo decision register. |
 | Môi trường Docker phụ | [Docker README](../../docker/README.md) | Kiểm app mount/apps.txt/version, không dùng thay profile Bench một cách ngầm định. |

@@ -1,0 +1,220 @@
+{
+  "run_id": "2026-12-12-operations-details-001",
+  "started_at": "2026-12-12T10:25:02.223978+07:00",
+  "finished_at": "2026-12-12T11:38:16.868843+07:00",
+  "task_ids": [
+    "OI-D06",
+    "DT-01",
+    "DT-02",
+    "DT-03",
+    "DT-04",
+    "DT-05",
+    "DT-06",
+    "DT-07"
+  ],
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/operations-input-assist",
+    "dirty": true,
+    "tracked_diff_sha256": "e1c2ab0965116ae2e0ca756bd111dca86f9eea2fca4044c41ef65786a2612ece",
+    "task_patch": "task.patch",
+    "source_manifest": "source-manifest.json"
+  },
+  "layer": [
+    "native",
+    "http",
+    "offline",
+    "browser"
+  ],
+  "environment": {
+    "main": "shd.localhost:8000",
+    "ui_clone": "shd-test.details-1212.localhost:8014",
+    "pm_regression_clone": "shd-test.details-regression-1212.localhost",
+    "runtime": "Existing WSL Ubuntu Bench; Frappe 16.33.1 / ERPNext 16.34.2; no core change",
+    "dom": "JSDOM 26.1.0 + jquery 3.7.1 with real native HTTP sessions and writes; stubbed Frappe controls; not a browser",
+    "browser": "Existing visible Microsoft Edge via task-owned chrome-devtools-mcp1.15.0 autoConnect; private compatibility filter only; one background test tab and one explicitly authorized foreground action."
+  },
+  "commands": [
+    {
+      "command": "operations_details.run on fresh UI clone before test writes",
+      "exit_code": 0,
+      "artifact": "native-projection.json"
+    },
+    {
+      "command": "test_b04_technician_flow.run on UI clone",
+      "exit_code": 0,
+      "artifact": "native-b04.json"
+    },
+    {
+      "command": "test_b05_equipment_pm.run on dedicated regression clone",
+      "exit_code": 0,
+      "artifact": "native-b05.json"
+    },
+    {
+      "command": "node dom-tests/run.cjs",
+      "exit_code": 0,
+      "artifact": "dom-read.json"
+    },
+    {
+      "command": "node dom-tests/write.cjs",
+      "exit_code": 0,
+      "artifact": "dom-write.json"
+    },
+    {
+      "command": "node dom-tests/routes.cjs",
+      "exit_code": 0,
+      "artifact": "dom-routes.json"
+    },
+    {
+      "command": "main HTTP regression",
+      "exit_code": 0,
+      "artifact": "main-http-regression.json"
+    },
+    {
+      "command": "main_smoke.py current endpoint/assets",
+      "exit_code": 0,
+      "artifact": "main-smoke.json"
+    },
+    {
+      "command": "main fingerprint before/after",
+      "exit_code": 0,
+      "artifact": "main-preservation.json"
+    },
+    {
+      "command": "node --check changed JS and python -m py_compile changed Python",
+      "exit_code": 0
+    },
+    {
+      "command": "test_operations_ui.cjs + test_input_assist_ui.cjs",
+      "exit_code": 0,
+      "actual": "7 + 10 checks"
+    },
+    {
+      "command": "@google/design.md 0.5.0 lint DESIGN.md from private installation",
+      "exit_code": 0,
+      "actual": "0 errors, 0 warnings, 1 token summary info"
+    },
+    {
+      "command": "node dom-tests/directory.cjs + updated routes.cjs",
+      "exit_code": 0,
+      "actual": "1 directory +8 route/focus/count checks; total29 DOM cases including earlier13 read +7 write",
+      "artifacts": [
+        "dom-directory.json",
+        "dom-routes.json"
+      ]
+    },
+    {
+      "command": "Existing Edge M03/M04 real interactions and screenshots",
+      "exit_code": null,
+      "status": "BLOCKED",
+      "actual": "Core read/write/return/responsive flows executed; five attempted captures missing, and historical failures retained.",
+      "artifact": "steps.json"
+    },
+    {
+      "command": "verify_edge.py read-only native reconciliation",
+      "exit_code": 0,
+      "artifact": "edge-native-verification.json"
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "actual": "28 managed documents; structural links/authorities only"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "Final source/evidence/docs/cleanup validation",
+      "exit_code": 0,
+      "artifact": "final-checks.json"
+    }
+  ],
+  "results": [
+    {
+      "id": "DT-01-to-05-component",
+      "status": "PASS",
+      "expected": "Contextual machine/work/PM/finding views retain functions",
+      "actual": "17 native projection/security checks, native B04/B05,13 read +7 write +8 route/focus/count +1 directory DOM cases passed. Core Edge paths and four native UI command receipts independently verified.",
+      "artifacts": [
+        "native-projection.json",
+        "native-b04.json",
+        "native-b05.json",
+        "dom-read.json",
+        "dom-write.json",
+        "dom-routes.json"
+      ]
+    },
+    {
+      "id": "DT-06-navigation-component",
+      "status": "PASS",
+      "expected": "Return context, drafts and keyboard routing",
+      "actual": "8 route/focus/count DOM cases passed. Edge returned to history page2 with original row focus, M04/M03 PM/finding context, and sequential ArrowRight selected/focused visits at1366×768. Responsive390×844 had no horizontal overflow in observed M03/finding/machine states.",
+      "artifact": "dom-routes.json",
+      "artifacts": [
+        "dom-routes.json",
+        "edge-keyboard-confirmed.json",
+        "edge-responsive-m03.json",
+        "edge-responsive-m04.json",
+        "edge-count-refresh.json"
+      ]
+    },
+    {
+      "id": "DT-07-native-boundary",
+      "status": "PASS",
+      "expected": "Permissions, zero, time/billable, native controller and source retained",
+      "actual": "Cross-scope and guest denied; B04 private file/stock/time/acceptance and B05 zero/findings/postponement/scheduler/concurrent same-period generation passed; no core guard weakened.",
+      "artifacts": [
+        "native-projection.json",
+        "native-b04.json",
+        "native-b05.json",
+        "dom-write.json"
+      ]
+    },
+    {
+      "id": "DT-DATA",
+      "status": "PASS",
+      "expected": "Main business/native/auth rows unchanged",
+      "actual": {
+        "site": "shd.localhost",
+        "success": true,
+        "tables": 59,
+        "before_rows": 33129,
+        "after_rows": 33129,
+        "changed_tables": [],
+        "scope": "All SHD tables, customer/item/native invoice/payment/stock/GL/Bin/File/Comment rows and __Auth; no raw credentials or original private values exported."
+      },
+      "artifact": "main-preservation.json"
+    },
+    {
+      "id": "DT-BROWSER",
+      "status": "BLOCKED",
+      "expected": "Existing Edge, actual screenshots and desktop/mobile interaction",
+      "actual": "Existing Edge reached. Core history/detail/assignment draft/finish/time/PM start and complete/finding repair/return flows executed. Fifty real screenshots saved. Missing five capture attempts and untested full role/touch/screen-reader matrix prevent full browser gate PASS.",
+      "artifact": "steps.json"
+    },
+    {
+      "id": "DT-BROWSER-native-writes",
+      "status": "PASS",
+      "expected": "UI submissions persist through existing native commands without changing main",
+      "actual": "finish_visit,log_time,start_visit,complete_pm each has one Applied receipt. Partial outcome,0.1 actual/0 billable, PM zero, completed read-only and separate historical finding verified.",
+      "artifacts": [
+        "edge-native-verification.json",
+        "edge-write-verification.json"
+      ]
+    }
+  ],
+  "overall_status": "BLOCKED",
+  "limitations": [
+    "Full browser gate BLOCKED: five missing captures (04,06,49,52,54). Fifty actual screenshots retained; no completed command replayed to fill images.",
+    "Browser role was Manager on the named clone. Full multi-role UI, touch-device writes and screen-reader audit NOT RUN; native scope/security tests are separate.",
+    "Viewport390×844 is desktop Edge responsive emulation with mobile/touch flags off;1366×768 keyboard was verified. It is not a physical-device claim.",
+    "Steps before40 use code before the final display/count/focus corrections. Later targeted browser/DOM regressions cover those corrections; early failures and invalid input ordering remain visible.",
+    "Native17 checks ran on the fresh clone before UI writes. No read test fixture was reset/reseeded afterward. B04/B05 fixtures changed only setup/temporary test config, not application guards.",
+    "DOM uses native HTTP sessions/writes with stubbed Frappe controls; it does not replace actual Edge. Native backend validation text in PM still includes one English message."
+  ],
+  "development_history": "development-history.json",
+  "browser_steps": "steps.json",
+  "browser_screenshots": 50,
+  "source_compatibility": "Final edits after the first native run affect JS/CSS display, directory filter reset, count refresh and focus. Backend/native command code unchanged; final targeted DOM/Edge checks and main assets smoke recorded."
+}

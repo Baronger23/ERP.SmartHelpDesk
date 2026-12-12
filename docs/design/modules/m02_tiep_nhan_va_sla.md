@@ -87,4 +87,22 @@ Khách không được đổi coverage, owner, clock hoặc deadline. Điều ph
 
 ## 8. Phân kỳ và câu hỏi mở
 
+Theo [OI-D01](../../decisions/operations-input-assist.md), Desk cho chọn thiết bị
+bằng mã/model/serial trước, kế thừa site/customer/company; đổi site xóa thiết bị
+cũ để chọn lại. `workflow_assist.equipment_query` dùng quyền list hiện hành.
+POST `workflow_assist.triage_suggestions(request)` chỉ đọc hồ sơ được operate,
+trả agreement đủ scope/hiệu lực/loại và owner có quyền; chỉ gợi ý duy nhất được
+điền sẵn. Command `triage` vẫn tái kiểm overlap/coverage, không tự đổi priority
+hay tạo incident. Nguồn WO được kế thừa, tùy chọn gói nằm trong phần nâng cao.
+
 P1 nhập hộ/portal cơ bản, các mốc, triage và tính hạn có lịch. P2 hợp nhất trùng/escalation, nhiều loại cam kết. P3 tích hợp tự động các kênh khi có API và nhu cầu. Cần xác nhận “khôi phục tạm” có đáp ứng cam kết không và ai đủ thẩm quyền đổi anchor; không lấy một action UI làm câu trả lời.
+
+## Hợp đồng UI hiện hành theo OI-D03/04
+
+Danh sách toàn chiều rộng, chọn yêu cầu mới mở màn chi tiết; Quay lại giữ tìm,
+bộ lọc/trang. Một hành động chính theo trạng thái; thao tác khác có menu rõ tên.
+Bảy thao tác nhận/phân loại/phản hồi/chờ/kết thúc chờ/tạo gói/đóng vẫn dùng
+command cũ; mở form trả Promise và lỗi phải được thông báo. Link ngữ cảnh ẩn
+không cần input; giá trị ID vẫn ở model. Chi tiết đóng và tiến trình ở Lịch sử;
+menu native list vẫn còn. Nhãn máy/người/thời gian phục vụ nhận diện, không
+rename chứng từ. Kết quả/giới hạn kiểm ở [tracker](../../delivery/README.md).

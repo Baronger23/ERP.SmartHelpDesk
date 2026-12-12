@@ -4,11 +4,87 @@
 [Rule cho agent](AGENTS.md) · [Trạng thái triển khai](docs/delivery/README.md).
 README này giữ hướng dẫn dựng/chạy nền; quyết định và task hiện hành đi từ docs home.
 
+**Đã cài Bench trên máy này? [Chạy Bench hằng ngày](#chay-bench-hang-ngay).**
+
+**Demo M02/M03/M04/M08:** [Dữ liệu, tài khoản và các ca trình diễn](docs/implementation/demo_local.md)
+· [Kết quả nạp/kiểm tra trên site chính](docs/delivery/README.md#seed-demo-day-du-theo-oi-d05).
+
 Hệ thống dịch vụ bảo trì công nghiệp B2B trên ERPNext/Frappe. Custom app `apps/smart_helpdesk` hiện thực lõi nghiệp vụ theo bộ thiết kế v3, [API đọc ngữ cảnh ERP](docs/implementation/ai1_erp_context.md) và trợ lý KTV gọi model có dẫn nguồn. AI v3 hiện có tám workflow US-41–48, Hybrid RAG với Titan embedding, checkpoint/resume và tạo nháp sau phê duyệt; xem [cách chạy và demo UI](docs/implementation/huong_dan_chay_va_demo_ai_v3.md) cùng [bằng chứng và giới hạn](docs/implementation/ai_v3_progress.md).
 
 Bản `0.2.0` thêm portal khách `/shd_portal`, trợ lý KTV `/shd_assistant` dùng Amazon Bedrock Converse, cấu hình staging, bảo vệ scope chứng từ native và kiểm thử phục hồi. [Hướng dẫn bàn giao phần người 1](docs/implementation/owner_tasks_delivery.md) ghi cách cấu hình AWS credentials, region, model, quyền, CI và phạm vi đã kiểm chứng.
 
 ## Vận hành local (bench — đường chính)
+
+<a id="chay-bench-hang-ngay"></a>
+
+### Chạy Bench hằng ngày trên Windows / WSL
+
+Dùng phần này khi Bench và site đã được cài. Cấu hình trên máy hiện tại đã
+được kiểm tra ngày **12/12/2026**: Ubuntu WSL, user `viettrung1404`, Bench tại
+`/home/viettrung1404/frappe-bench`, site `shd.localhost`. Source app trong Bench
+trỏ tới `D:\VS_Code\problems.Python\CSHTTT\ERP.SmartHelpDesk\apps\smart_helpdesk`.
+Chạy lệnh Bench trong thư mục Bench ở Ubuntu, không chạy tại thư mục repo trên ổ D.
+
+**1. Mở Terminal hoặc PowerShell trên Windows rồi vào Ubuntu:**
+
+```powershell
+wsl -d Ubuntu
+```
+
+**2. Trong terminal Ubuntu vừa mở, chạy:**
+
+```bash
+cd /home/viettrung1404/frappe-bench
+export PATH="$HOME/.local/bin:$PATH"
+sudo service mariadb start
+bench start
+```
+
+`sudo` có thể hỏi mật khẩu user Ubuntu; khi gõ sẽ không hiện ký tự. Giữ terminal
+này mở trong lúc dùng ứng dụng. `bench start` chạy các process trong `Procfile`:
+web cổng **8000**, realtime cổng **9000**, Redis, theo dõi assets, scheduler và
+worker. Lệnh `bench serve` chỉ bật web, không thay cho toàn bộ nhóm process này.
+
+**3. Mở Edge và truy cập:**
+
+- [Smart Helpdesk cho nhân viên](http://shd.localhost:8000/desk/smart-helpdesk).
+- [Cổng khách hàng](http://shd.localhost:8000/shd_portal).
+- Mở thẳng [M02](http://shd.localhost:8000/desk/shd-intake),
+  [M03](http://shd.localhost:8000/desk/shd-dispatch),
+  [M04](http://shd.localhost:8000/desk/shd-maintenance) hoặc
+  [M08](http://shd.localhost:8000/desk/shd-kpi).
+
+Đăng nhập bằng tài khoản và mật khẩu đang dùng trên site; không đặt lại mật
+khẩu để khởi động. Các site thử `shd-test.*` là dữ liệu riêng, không phải site chính.
+
+**Dừng / chạy lại:** bấm **Ctrl+C** trong terminal đang chạy `bench start`, đợi
+các process dừng. Khi cần chạy lại, đứng trong cùng thư mục và chạy `bench start`.
+Nếu vừa mở terminal Ubuntu mới, thực hiện lại bước 2. Dừng Bench không xóa dữ
+liệu. Không cần chạy lại `new-site`, `install-app`, seed demo hay runner kiểm thử
+để mở ứng dụng hằng ngày.
+
+**Nếu gặp lỗi:**
+
+- `bench: command not found`: chạy lại dòng `export PATH=...` ở bước 2 rồi thử
+  `bench --version`. Thư mục cài lệnh trên máy này là `/home/viettrung1404/.local/bin`.
+- `Address already in use` / cổng bị chiếm: kiểm tra terminal Bench đang mở và
+  thử URL trước; dùng lại phiên đang chạy. Không mở thêm một `bench start` cùng
+  thư mục/cổng. Bấm Ctrl+C trong đúng terminal của phiên bạn muốn dừng.
+- Trang không kết nối được: xem log terminal, kiểm tra MariaDB đã bật và có
+  dòng web phục vụ cổng 8000; dùng đúng URL `shd.localhost:8000`.
+- Giao diện cũ hoặc thiếu CSS sau cập nhật source: bấm **Ctrl+F5** trên Edge.
+  Nếu assets vẫn thiếu, dừng Bench bằng Ctrl+C rồi chạy trong thư mục Bench:
+
+  ```bash
+  bench build
+  bench --site shd.localhost clear-cache
+  bench start
+  ```
+
+### Cài mới Bench và site
+
+Phần dưới dành cho môi trường chưa có Bench/site, không phải các bước khởi
+động hằng ngày của site đang có dữ liệu.
 
 Môi trường phát triển chuẩn là **bench native trong WSL2/Ubuntu** (trên Windows)
 hoặc Linux. Frappe v16 yêu cầu **Python 3.14** và **Node ≥ 24**; cần thêm MariaDB
@@ -41,16 +117,23 @@ bench start
 ```
 
 Mở [workspace Smart Helpdesk](http://shd.localhost:8000/desk/smart-helpdesk),
-đăng nhập `Administrator` / `admin`, dùng **Tạo hồ sơ** và **Thao tác nghiệp vụ**.
+đăng nhập `Administrator` bằng mật khẩu đã đặt lúc tạo site (`admin` chỉ là
+giá trị trong ví dụ cài mới ở trên), dùng **Tạo hồ sơ** và **Thao tác nghiệp vụ**.
 Cài đặt xong, bench có các DocType SHD gồm Agent Run/Step/Checkpoint/Proposal/Approval/Receipt/Draft và Knowledge Generation/Chunk, workspace Smart Helpdesk và 8 vai trò AIS.
 
-Để có dữ liệu trình diễn trên site local, khi MariaDB/Redis đang chạy:
+Để nạp bộ demo đầy đặn M02/M03/M04/M08 và tài chính (10 khách, 20 địa điểm,
+60 máy, 16 KTV, 400 yêu cầu, 240 kỳ PM, sáu tháng), khi MariaDB/Redis đang chạy:
 
 ```bash
-bench --site shd.localhost execute smart_helpdesk.demo.seed
+bench --site shd.localhost execute smart_helpdesk.operations_demo.seed
 ```
 
-Bộ demo gồm hai khách hàng, hợp đồng, ca sửa chữa đến hóa đơn nháp, ca chờ vật tư, PM, KPI và tri thức. Lệnh chạy lại không tạo trùng nghiệp vụ. Xem [dữ liệu demo và kịch bản trình diễn](docs/implementation/demo_local.md) để sao lưu, chuẩn bị site và đối chiếu số liệu. Khi tự thao tác, mở [hướng dẫn kiểm thử UI M01–M10, Portal và AI](docs/implementation/demo_giao_dien_tung_buoc.md).
+Seed này không tự xóa dữ liệu, không đặt lại mật khẩu và chạy lại không tạo
+trùng. Việc thay dữ liệu cũ là thủ tục backup/staging riêng, không phải cách
+khởi động Bench. Xem [dữ liệu demo và kịch bản trình diễn](docs/implementation/demo_local.md)
+cho vai trò, ca mẫu, chứng từ tài chính, validate và vị trí mật khẩu private.
+Bộ nhỏ v1 còn ở `smart_helpdesk.demo.seed` để tương thích, không phải bộ demo mới.
+Khi tự thao tác, mở [hướng dẫn UI M01–M10, Portal và AI](docs/implementation/demo_giao_dien_tung_buoc.md).
 
 [Hướng dẫn triển khai và vận hành](docs/implementation/business_modules.md) mô tả cấu hình scope/authority, policy SLA, chuỗi nghiệp vụ, API, giới hạn và phần chưa triển khai. Cần cấu hình khách/site/máy, hợp đồng, người duyệt và quyền trước vận hành; dữ liệu demo không tự thành chính sách đã duyệt.
 

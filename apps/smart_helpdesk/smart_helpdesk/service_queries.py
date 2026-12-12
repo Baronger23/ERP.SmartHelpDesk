@@ -12,6 +12,7 @@ from frappe.utils import cint, get_datetime, getdate, now_datetime
 
 from smart_helpdesk.core import data, read, scope
 from smart_helpdesk.security import grants, permits, roles
+from smart_helpdesk.tasks import automation_status
 from smart_helpdesk.sla import (
     active_waits_by_request,
     due_soon_threshold,
@@ -1431,8 +1432,11 @@ def _site_title_map(site_names):
     }
 
 
-def _equipment_work_orders_query(eq_row, wo_status=None):
+def _equipment_work_orders_query(eq_row, wo_status=None, wo_group=None, wo_search=None):
     from pypika import Criterion
+    from pypika import Order
+    from frappe.query_builder.functions import Coalesce
+    from smart_helpdesk.work_details import WORK_GROUPS
 
     eq_scope = {"company": eq_row.company, "customer": eq_row.customer, "site": eq_row.site}
     origin_pairs = []
@@ -1454,7 +1458,14 @@ def _equipment_work_orders_query(eq_row, wo_status=None):
     filters = {**eq_scope}
     if wo_status:
         filters["status"] = wo_status
-    return frappe.qb.get_query(
+    if wo_group:
+        if wo_group not in WORK_GROUPS:
+            frappe.throw("Unknown work history group")
+        if not wo_status:
+            filters["status"] = ["in", WORK_GROUPS[wo_group]]
+    visits = frappe.qb.get_query("SHD Visit", fields=["work_order", {"MAX": "ended_at", "as": "last_visit_at"}],
+        group_by="work_order", ignore_permissions=False).as_("visible_history_visits")
+    query = frappe.qb.get_query(
         "SHD Work Order",
         fields=[
             "name", "revision", "company", "customer", "site", "status", "source",
@@ -1463,9 +1474,15 @@ def _equipment_work_orders_query(eq_row, wo_status=None):
             "accepted_at", "creation",
         ],
         filters=filters,
-        order_by="creation desc, name desc",
         ignore_permissions=False,
     ).where(wo_tbl.source.isin(src_query))
+    if wo_group and wo_status:
+        query = query.where(wo_tbl.status.isin(WORK_GROUPS[wo_group]))
+    if wo_search:
+        query = query.where(wo_tbl.scope.like("%" + str(wo_search)[:150] + "%"))
+    return query.left_join(visits).on(wo_tbl.name == visits.work_order).orderby(
+        Coalesce(wo_tbl.accepted_at, wo_tbl.restored_at, visits.last_visit_at, wo_tbl.scheduled_start), order=Order.desc
+    ).orderby(wo_tbl.name, order=Order.desc)
 
 
 def _enrich_pm_occurrences(pm_rows, tz_name, include_checklist=False, as_of=None):
@@ -1817,6 +1834,8 @@ def get_equipment_profile(
     wo_status=None,
     pm_status=None,
     finding_status=None,
+    wo_group=None,
+    wo_search=None,
 ):
     """B05: Permission-scoped Equipment Profile with paginated WO, PM and Finding history traced from sources."""
     user = frappe.session.user
@@ -1896,14 +1915,17 @@ def get_equipment_profile(
             })
 
     # Work Orders traced exclusively via SHD Work Source XOR
-    wo_rows = _equipment_work_orders_query(eq, wo_status=wo_status).limit(wo_lim + 1).offset(wo_off).run(as_dict=True)
+    wo_rows = _equipment_work_orders_query(eq, wo_status=wo_status, wo_group=wo_group, wo_search=wo_search).limit(wo_lim + 1).offset(wo_off).run(as_dict=True)
     wo_has_more = len(wo_rows) > wo_lim
     wo_page = wo_rows[:wo_lim]
     wo_ctx = _batch_work_order_context(wo_page)
+    from smart_helpdesk.work_details import batch_history, WORK_GROUPS
+    history = batch_history(wo_page, tz_name)
     wo_items = []
     for w in wo_page:
         info = wo_ctx.get(w.name, {})
         wo_items.append({
+            **history.get(w.name, {}),
             "source": source_ref("SHD Work Order", w.name, w.revision),
             "work_order": w.name,
             "status": w.status,
@@ -1965,9 +1987,9 @@ def get_equipment_profile(
     open_finding_count = len(frappe.qb.get_query(
         "SHD Finding", fields=["name"], filters=[["equipment", "=", eq.name], ["status", "in", ["Open", "Monitoring", "Repair pending"]]], ignore_permissions=False
     ).run())
-    open_wo_count = len(_equipment_work_orders_query(eq).where(
-        frappe.qb.DocType("SHD Work Order").status.notin(["Closed", "Cancelled"])
-    ).run())
+    all_work = _equipment_work_orders_query(eq).run(as_dict=True)
+    open_wo_count = sum(w.status not in ("Closed", "Cancelled") for w in all_work)
+    work_counts = {group: sum(w.status in statuses for w in all_work) for group, statuses in WORK_GROUPS.items()}
 
     return {
         "contract_version": "1.0",
@@ -1990,6 +2012,9 @@ def get_equipment_profile(
             },
             "summary": {
                 "open_work_orders": open_wo_count,
+                "active_work_orders": work_counts["active"],
+                "awaiting_acceptance": work_counts["acceptance"],
+                "historical_work_orders": work_counts["history"],
                 "open_pm_occurrences": open_pm_count,
                 "open_findings": open_finding_count,
                 "active_pm_plans": sum(1 for p in plans if p["status"] == "Active"),
@@ -2160,6 +2185,16 @@ def get_pm_workspace(occurrence_id=None, equipment=None, customer=None, site=Non
         for p in plan_rows
     ]
 
+    equipment_labels = {e.name: e for e in frappe.get_list("SHD Equipment",
+        filters={"name": ["in", sorted({p.equipment for p in plan_rows if p.equipment})]},
+        fields=["name", "equipment_code", "model"], limit_page_length=0)} if plan_rows else {}
+    for plan in plans:
+        equipment_label = equipment_labels.get(plan["equipment"])
+        plan["equipment_label"] = equipment_label.equipment_code if equipment_label else plan["equipment"]
+        plan["equipment_model"] = equipment_label.model if equipment_label else ""
+        plan["next_due"] = str(getdate(plan["first_due"]) + timedelta(
+            days=plan["suggested_next_period"] * plan["interval_days"])) if plan["first_due"] else None
+
     # Findings Queue across authorized scope (keeps Open/Monitoring/Repair pending tracked after PM completion)
     fq_filters = []
     if equipment:
@@ -2195,6 +2230,8 @@ def get_pm_workspace(occurrence_id=None, equipment=None, customer=None, site=Non
         filters={"role": ["in", ["AIS Dispatcher", "AIS Service Manager", "AIS Field Technician"]], "parenttype": "User"},
         pluck="parent",
     ))
+    owner_candidates.difference_update(frappe.conf.get(key) for key in (
+        "shd_scheduler_user", "shd_report_user", "shd_notification_user"))
     target_company = selected_occ_doc.company if selected_occ_doc else None
     target_customer = customer or (selected_occ_doc.customer if selected_occ_doc else None)
     target_site = site or (selected_occ_doc.site if selected_occ_doc else None)
@@ -2270,6 +2307,7 @@ def get_pm_workspace(occurrence_id=None, equipment=None, customer=None, site=Non
                 "can_create_repair_wo": can_dispatch,
             },
             "plans": plans,
+            "automation": automation_status(),
             "occurrences": occurrences,
             "selected_occurrence": selected_detail,
             "findings_queue": findings_queue,
@@ -3028,6 +3066,7 @@ def get_kpi_dashboard(
             "snapshots": snapshots_meta,
             "kpis": kpis_payload,
             "finance": finance_payload,
+            "automation": automation_status(),
             "filter_options": {
                 "companies": companies,
                 "customers": customers,
