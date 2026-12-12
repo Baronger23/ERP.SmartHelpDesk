@@ -139,15 +139,9 @@ def run():
     eq_a = _make_equipment(ctx, ctx["customer_a"], ctx["site_a"], "B05-EQA", "ACC-R1", "Critical")
     eq_b = _make_equipment(ctx, ctx["customer_b"], ctx["site_b"], "B05-EQB", "ACC-R1", "Medium")
 
-    ag_eq_a = _call("Administrator", "register", record_type="SHD Agreement", values={
-        "company": ctx["company"], "customer": ctx["customer_a"], "site": ctx["site_a"], "equipment": eq_a,
-        "title": f"B05 Agreement {eq_a}",
-        "valid_from": ctx["past"] - timedelta(days=2), "valid_until": ctx["future"], "service_type": "Repair",
-        "policy": {"anchor": "reported_at", "timezone": "Asia/Ho_Chi_Minh", "calendar": "24x7",
-                   "response_minutes": 60, "restoration_minutes": 240, "pause_policy": "No pause",
-                   "callback_window_hours": 24},
-    })["name"]
-    _call("Administrator", "activate", record_type="SHD Agreement", name=ag_eq_a)
+    # B04 provisioning already supplies an effective site-wide Repair agreement.
+    # A second equipment-specific agreement would overlap it and must be rejected.
+    ag_eq_a = ctx["ag_a"]
 
     # Also ensure 1 regular Repair WO exists on eq_a so Equipment Profile merges Incident + PM WOs via SHD Work Source
     rep_req = _call(ctx["dispatch"], "receive_request",
@@ -156,8 +150,6 @@ def run():
                     received_at=str(ctx["past"] + timedelta(minutes=5)))["name"]
     _call(ctx["dispatch"], "triage", request=rep_req, priority="Medium", reason="B05 baseline WO",
           owner=ctx["dispatch"], agreement=ag_eq_a)
-    # Entitlement snapshot is preserved even after agreement revocation; revoking avoids colliding with ACC-EQ-001 tests
-    _call(ctx["manager"], "revoke", record_type="SHD Agreement", name=ag_eq_a, reason="B05 test scoped agreement cleanup")
     rep_inc = frappe.db.get_value("SHD Request", rep_req, "incident")
     prior_wo = _call(ctx["dispatch"], "create_work_order", origin_kind="INCIDENT", origin=rep_inc,
                      scope_text="B05 Prior Valve Inspection")["name"]
@@ -355,7 +347,13 @@ def run():
     # Service identity validation rejects Administrator, Guest, disabled user
     old_su = frappe.conf.get("shd_scheduler_user")
     old_cap = frappe.conf.get("shd_pm_max_per_run")
+    old_horizon = frappe.conf.get("shd_pm_horizon_days")
+    old_cutover = frappe.conf.get("shd_pm_start_date")
     try:
+        # This case verifies overdue catch-up, independently of the demo site's
+        # configured future planning horizon and production cutover.
+        frappe.conf.shd_pm_horizon_days = 0
+        frappe.conf.shd_pm_start_date = None
         frappe.conf.shd_scheduler_user = "Administrator"
         assert _expect_fail(service_user, "shd_scheduler_user")
         frappe.conf.shd_scheduler_user = "Guest"
@@ -395,6 +393,8 @@ def run():
     finally:
         frappe.conf.shd_scheduler_user = old_su
         frappe.conf.shd_pm_max_per_run = old_cap
+        frappe.conf.shd_pm_horizon_days = old_horizon
+        frappe.conf.shd_pm_start_date = old_cutover
 
     # Live MariaDB Concurrency Race: 2 separate worker DB connections calling generate_pm concurrently for period 99
     frappe.db.commit()

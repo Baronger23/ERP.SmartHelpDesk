@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "checks": {
+    "backward_open_count_preserved": true,
+    "accepted_not_counted_as_active": true,
+    "group_counts_reconcile": true,
+    "history_filter_excludes_live_work": true,
+    "history_order_uses_business_dates": true,
+    "history_has_sourced_outcome_and_visit_count": true,
+    "group_search_and_paging": true,
+    "active_visit_has_priority_over_old_time_forms": true,
+    "read_projection_has_no_costs_or_credentials": true,
+    "accepted_retains_optional_time_entry": true,
+    "read_detail_retains_acceptance_and_measurements": true,
+    "dispatcher_can_assign_but_not_execute": true,
+    "assigned_technician_can_continue_own_visit": true,
+    "technician_cannot_read_other_assignment": true,
+    "customer_cross_scope_detail_denied": true,
+    "guest_detail_denied": true,
+    "read_calls_preserve_all_business_and_ledgers": true
+  },
+  "site": "shd-test.details-1212.localhost",
+  "profile_sample": {
+    "open_work_orders": 13,
+    "active_work_orders": 3,
+    "awaiting_acceptance": 0,
+    "historical_work_orders": 10,
+    "open_pm_occurrences": 1,
+    "open_findings": 1,
+    "active_pm_plans": 1
+  }
+}

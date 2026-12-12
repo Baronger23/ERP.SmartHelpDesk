@@ -1,0 +1,481 @@
+{
+  "checked_at": "2026-12-11T14:34:33.570326+00:00",
+  "environment": {
+    "runner": "bench",
+    "site": "shd-test.operations-1211.localhost",
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "smart_helpdesk": "0.2.0",
+    "database": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+    "boto3": "1.44.21",
+    "scope": "smart_helpdesk.runtime_versions.get_versions"
+  },
+  "ai_runtime_included": true,
+  "live_model_included": false,
+  "success": true,
+  "results": [
+    {
+      "scope": "pre_web_fixtures",
+      "site": "shd-test.operations-1211.localhost",
+      "created": [
+        "erpnext_fixtures:Vietnam",
+        "Currency:VND(enabled)",
+        "Company:SHD Integration",
+        "Customer:SHD Test Customer",
+        "Price List:SHD Selling VND",
+        "Price List:SHD Buying VND",
+        "Fiscal Year:2026",
+        "Item:SHD-TEST-PART",
+        "Item:SHD-TEST-LABOR",
+        "Item Price:SHD-TEST-PART@SHD Buying VND=100 VND",
+        "Stock Entry:opening 2 x SHD-TEST-PART",
+        "User:shd.tech@example.invalid",
+        "User:shd.customer@example.invalid",
+        "User:shd.dispatch@example.invalid",
+        "User:shd.accounting@example.invalid",
+        "SHD Technician:shd.tech@example.invalid"
+      ],
+      "buying_price": {
+        "item": "SHD-TEST-PART",
+        "price_list": "SHD Buying VND",
+        "rate": 100,
+        "currency": "VND"
+      },
+      "success": true
+    },
+    {
+      "scope": "pre_web_http_token",
+      "site": "shd-test.operations-1211.localhost",
+      "ready": true,
+      "success": true
+    },
+    {
+      "scope": "desk_role_acceptance",
+      "site": "shd-test.operations-1211.localhost",
+      "dataset": "SHD Acceptance",
+      "flows": [
+        {
+          "flow": "intake_to_invoice",
+          "documents": {
+            "request": "oo1mr48p3k",
+            "incident": "oo50hd61ee",
+            "work_order": "oo86il0uqp",
+            "estimate": "ooan22jf6r",
+            "reservation": "oodfr2m7c8",
+            "visit": "oofim0hfe8",
+            "material_use": "ooiokd8k4t",
+            "stock_entry": "MAT-STE-2026-00004",
+            "charge": "ooj61ohil7",
+            "sales_invoice": "ACC-SINV-2026-00001"
+          },
+          "steps": [
+            {
+              "step": "intake_by_customer",
+              "command": "receive_request",
+              "actor": "acc.customer.a@example.invalid",
+              "role": "AIS Customer Portal",
+              "document": "oo1mr48p3k"
+            },
+            {
+              "step": "triage_by_dispatcher",
+              "command": "triage",
+              "actor": "acc.dispatch@example.invalid",
+              "role": "AIS Dispatcher",
+              "document": "oo1mr48p3k"
+            },
+            {
+              "step": "first_response",
+              "command": "acknowledge",
+              "actor": "acc.dispatch@example.invalid",
+              "role": "AIS Dispatcher",
+              "document": "oo1mr48p3k"
+            },
+            {
+              "step": "work_order_by_dispatcher",
+              "command": "create_work_order",
+              "actor": "acc.dispatch@example.invalid",
+              "role": "AIS Dispatcher",
+              "document": "oo86il0uqp"
+            },
+            {
+              "step": "estimate_by_accountant",
+              "command": "propose_estimate",
+              "actor": "acc.accounting@example.invalid",
+              "role": "AIS Billing Accountant",
+              "document": "ooan22jf6r"
+            },
+            {
+              "step": "cost_approved_by_customer",
+              "command": "decide_estimate",
+              "actor": "acc.customer.a@example.invalid",
+              "role": "AIS Customer Portal",
+              "document": "ooan22jf6r"
+            },
+            {
+              "step": "materials_declared",
+              "command": "declare_materials",
+              "actor": "acc.dispatch@example.invalid",
+              "role": "AIS Dispatcher",
+              "document": "oo86il0uqp"
+            },
+            {
+              "step": "reserved_by_keeper",
+              "command": "reserve",
+              "actor": "acc.keeper@example.invalid",
+              "role": "AIS Warehouse Keeper",
+              "document": "oodfr2m7c8"
+            },
+            {
+              "step": "assigned_by_dispatcher",
+              "command": "assign",
+              "actor": "acc.dispatch@example.invalid",
+              "role": "AIS Dispatcher",
+              "document": "oo86il0uqp"
+            },
+            {
+              "step": "visit_started_by_technician",
+              "command": "start_visit",
+              "actor": "acc.tech@example.invalid",
+              "role": "AIS Field Technician",
+              "document": "oofim0hfe8"
+            },
+            {
+              "step": "consumed_by_technician_on_site",
+              "command": "consume",
+              "actor": "acc.tech@example.invalid",
+              "role": "AIS Field Technician",
+              "document": "ooiokd8k4t"
+            },
+            {
+              "step": "charge_by_accountant",
+              "command": "reconcile_charge",
+              "actor": "acc.accounting@example.invalid",
+              "role": "AIS Billing Accountant",
+              "document": "ooj61ohil7"
+            },
+            {
+              "step": "visit_finished_by_technician",
+              "command": "finish_visit",
+              "actor": "acc.tech@example.invalid",
+              "role": "AIS Field Technician",
+              "document": "oofim0hfe8"
+            },
+            {
+              "step": "restored_by_technician",
+              "command": "restore",
+              "actor": "acc.tech@example.invalid",
+              "role": "AIS Field Technician",
+              "document": "oo86il0uqp"
+            },
+            {
+              "step": "accepted_by_customer",
+              "command": "accept_work",
+              "actor": "acc.customer.a@example.invalid",
+              "role": "AIS Customer Portal",
+              "document": "oo86il0uqp"
+            },
+            {
+              "step": "closed_by_dispatcher",
+              "command": "close_request",
+              "actor": "acc.dispatch@example.invalid",
+              "role": "AIS Dispatcher",
+              "document": "oo1mr48p3k"
+            },
+            {
+              "step": "invoice_by_accountant",
+              "command": "prepare_invoice",
+              "actor": "acc.accounting@example.invalid",
+              "role": "AIS Billing Accountant",
+              "document": "ACC-SINV-2026-00001"
+            }
+          ],
+          "reconciliations": [
+            {
+              "check": "stock_bin_decreased_by_consumption",
+              "expected": "before-1",
+              "actual": "3.0->2.0",
+              "success": true
+            },
+            {
+              "check": "invoice_total_matches_approved_estimate",
+              "expected": "120",
+              "actual": "120.0",
+              "success": true
+            },
+            {
+              "check": "invoice_links_work_order_and_charge_allocated",
+              "expected": "oo86il0uqp",
+              "actual": "oo86il0uqp",
+              "success": true
+            },
+            {
+              "check": "invoice_does_not_issue_stock_again",
+              "expected": "update_stock=0",
+              "actual": "update_stock=0",
+              "success": true
+            },
+            {
+              "check": "request_closed_after_acceptance",
+              "expected": "Closed",
+              "actual": "Closed",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "flow": "shortage_to_quarantine",
+          "documents": {
+            "spare_bin_before": 1.0,
+            "work_order": "oos712te2n",
+            "demand": "ootl6q81nc",
+            "material_request": "MAT-MR-2026-00001",
+            "purchase_order": "PUR-ORD-2026-00001",
+            "po_docstatus_before_approval": 0,
+            "purchase_receipt": "MAT-PRE-2026-00001",
+            "demand_status": "Partially fulfilled"
+          },
+          "steps": [
+            {
+              "step": "intake_by_dispatcher",
+              "command": "receive_request",
+              "actor": "acc.dispatch@example.invalid",
+              "role": "AIS Dispatcher",
+              "document": "oor531519p"
+            },
+            {
+              "step": "triage_by_dispatcher",
+              "command": "triage",
+              "actor": "acc.dispatch@example.invalid",
+              "role": "AIS Dispatcher",
+              "document": "oor531519p"
+            },
+            {
+              "step": "work_order_by_dispatcher",
+              "command": "create_work_order",
+              "actor": "acc.dispatch@example.invalid",
+              "role": "AIS Dispatcher",
+              "document": "oos712te2n"
+            },
+            {
+              "step": "demand_by_purchasing",
+              "command": "create_demand",
+              "actor": "acc.purchasing@example.invalid",
+              "role": "AIS Purchasing",
+              "document": "ootl6q81nc"
+            },
+            {
+              "step": "requisition_by_purchasing",
+              "command": "requisition",
+              "actor": "acc.purchasing@example.invalid",
+              "role": "AIS Purchasing",
+              "document": "ootl6q81nc"
+            },
+            {
+              "step": "po_prepared_by_purchasing",
+              "command": "prepare_purchase_order",
+              "actor": "acc.purchasing@example.invalid",
+              "role": "AIS Purchasing",
+              "document": "ootl6q81nc"
+            },
+            {
+              "step": "po_approved_by_service_manager",
+              "command": "approve_purchase_order",
+              "actor": "acc.manager@example.invalid",
+              "role": "AIS Service Manager",
+              "document": "ootl6q81nc"
+            },
+            {
+              "step": "partial_receipt_by_keeper",
+              "command": "receive_purchase",
+              "actor": "acc.keeper@example.invalid",
+              "role": "AIS Warehouse Keeper",
+              "document": "ootl6q81nc"
+            }
+          ],
+          "reconciliations": [
+            {
+              "check": "net_requisition_is_shortage_only",
+              "expected": "MR qty 4.0 (5 needed - 1.0 in stock)",
+              "actual": "4.0",
+              "success": true
+            },
+            {
+              "check": "po_approved_by_manager",
+              "expected": "docstatus 0->1",
+              "actual": "0->1",
+              "success": true
+            },
+            {
+              "check": "accepted_stock_in_main_warehouse",
+              "expected": "1.0+3",
+              "actual": "4.0",
+              "success": true
+            },
+            {
+              "check": "rejected_stock_quarantined",
+              "expected": "0+1",
+              "actual": "1.0",
+              "success": true
+            },
+            {
+              "check": "po_received_quantity_counts_accepted_plus_rejected",
+              "expected": "4.0/4.0",
+              "actual": "4.0/4.0",
+              "success": true
+            },
+            {
+              "check": "demand_partially_fulfilled",
+              "expected": "Partially fulfilled",
+              "actual": "Partially fulfilled",
+              "success": true
+            }
+          ],
+          "success": true
+        },
+        {
+          "flow": "pm_finding_to_repair",
+          "documents": {
+            "pm_plan": "oqf4u9fi2n",
+            "pm_occurrence": "oqg75m9roi",
+            "pm_work_order": "oqguad53pb",
+            "finding": "oqi9lp5cpc",
+            "repair_incident": "oqi98sju5t",
+            "repair_work_order": "oqjai9qbco"
+          },
+          "steps": [
+            {
+              "step": "pm_generated_by_dispatcher",
+              "command": "generate_pm",
+              "actor": "acc.dispatch@example.invalid",
+              "role": "AIS Dispatcher",
+              "document": "oqg75m9roi"
+            },
+            {
+              "step": "pm_assigned_by_dispatcher",
+              "command": "assign",
+              "actor": "acc.dispatch@example.invalid",
+              "role": "AIS Dispatcher",
+              "document": "oqguad53pb"
+            },
+            {
+              "step": "pm_visit_started",
+              "command": "start_visit",
+              "actor": "acc.tech@example.invalid",
+              "role": "AIS Field Technician",
+              "document": "oqhtgmcg8o"
+            },
+            {
+              "step": "pm_visit_finished",
+              "command": "finish_visit",
+              "actor": "acc.tech@example.invalid",
+              "role": "AIS Field Technician",
+              "document": "oqhtgmcg8o"
+            },
+            {
+              "step": "pm_completed_with_finding_by_technician",
+              "command": "complete_pm",
+              "actor": "acc.tech@example.invalid",
+              "role": "AIS Field Technician",
+              "document": "oqg75m9roi"
+            },
+            {
+              "step": "finding_classified_repair_by_dispatcher",
+              "command": "classify_finding",
+              "actor": "acc.dispatch@example.invalid",
+              "role": "AIS Dispatcher",
+              "document": "oqi9lp5cpc"
+            },
+            {
+              "step": "repair_work_order_opened",
+              "command": "create_work_order",
+              "actor": "acc.dispatch@example.invalid",
+              "role": "AIS Dispatcher",
+              "document": "oqjai9qbco"
+            }
+          ],
+          "reconciliations": [
+            {
+              "check": "occurrence_completed",
+              "expected": "Completed",
+              "actual": "Completed",
+              "success": true
+            },
+            {
+              "check": "finding_repair_pending_with_incident",
+              "expected": "Repair pending + incident",
+              "actual": "Repair pending",
+              "success": true
+            },
+            {
+              "check": "repair_work_order_from_finding_incident",
+              "expected": "Planned WO on incident",
+              "actual": "Planned",
+              "success": true
+            }
+          ],
+          "success": true
+        }
+      ],
+      "denials": [
+        {
+          "case": "cross_customer_access",
+          "actor": "acc.customer.b@example.invalid",
+          "role": "AIS Customer Portal",
+          "expected": "PermissionError + no visibility of customer A work orders",
+          "actual": "PermissionError: Resource unavailable or outside your operational scope",
+          "list_leak": false,
+          "success": true
+        },
+        {
+          "case": "expired_estimate_decision",
+          "actor": "acc.customer.a@example.invalid",
+          "role": "AIS Customer Portal",
+          "expected": "ValidationError (stale/expired estimate)",
+          "actual": "ValidationError: Estimate is stale, changed or expired",
+          "success": true
+        },
+        {
+          "case": "expired_contact_authority",
+          "actor": "acc.customer.a2@example.invalid",
+          "role": "AIS Customer Portal",
+          "expected": "PermissionError (no effective customer authority)",
+          "actual": "PermissionError: No effective customer authority for this decision",
+          "success": true
+        }
+      ],
+      "audit": [
+        {
+          "flow": "intake_to_invoice",
+          "steps": 17,
+          "missing_receipts": [],
+          "success": true
+        },
+        {
+          "flow": "shortage_to_quarantine",
+          "steps": 8,
+          "missing_receipts": [],
+          "success": true
+        },
+        {
+          "flow": "pm_finding_to_repair",
+          "steps": 7,
+          "missing_receipts": [],
+          "success": true
+        }
+      ],
+      "success": true
+    },
+    {
+      "scope": "deterministic_sla_calendar",
+      "tests": 5,
+      "success": true
+    },
+    {
+      "scope": "bedrock_converse_adapter",
+      "tests": 15,
+      "live_aws": false,
+      "success": true
+    }
+  ]
+}

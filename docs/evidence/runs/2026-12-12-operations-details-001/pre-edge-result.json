@@ -1,0 +1,167 @@
+{
+  "run_id": "2026-12-12-operations-details-001",
+  "started_at": "2026-12-12T10:25:02.223978+07:00",
+  "finished_at": "2026-12-12T11:02:02.956605+07:00",
+  "task_ids": [
+    "OI-D06",
+    "DT-01",
+    "DT-02",
+    "DT-03",
+    "DT-04",
+    "DT-05",
+    "DT-06",
+    "DT-07"
+  ],
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/operations-input-assist",
+    "dirty": true,
+    "tracked_diff_sha256": "ee76e819b9142f21165b2501f326e2d69d32575c340bfec466775e1f25bd64be",
+    "task_patch": "task.patch",
+    "source_manifest": "source-manifest.json"
+  },
+  "layer": [
+    "native",
+    "http",
+    "offline"
+  ],
+  "environment": {
+    "main": "shd.localhost:8000",
+    "ui_clone": "shd-test.details-1212.localhost:8014",
+    "pm_regression_clone": "shd-test.details-regression-1212.localhost",
+    "runtime": "Existing WSL Ubuntu Bench; Frappe 16.33.1 / ERPNext 16.34.2; no core change",
+    "dom": "JSDOM 26.1.0 + jquery 3.7.1 with real native HTTP sessions and writes; stubbed Frappe controls; not a browser"
+  },
+  "commands": [
+    {
+      "command": "operations_details.run on fresh UI clone before test writes",
+      "exit_code": 0,
+      "artifact": "native-projection.json"
+    },
+    {
+      "command": "test_b04_technician_flow.run on UI clone",
+      "exit_code": 0,
+      "artifact": "native-b04.json"
+    },
+    {
+      "command": "test_b05_equipment_pm.run on dedicated regression clone",
+      "exit_code": 0,
+      "artifact": "native-b05.json"
+    },
+    {
+      "command": "node dom-tests/run.cjs",
+      "exit_code": 0,
+      "artifact": "dom-read.json"
+    },
+    {
+      "command": "node dom-tests/write.cjs",
+      "exit_code": 0,
+      "artifact": "dom-write.json"
+    },
+    {
+      "command": "node dom-tests/routes.cjs",
+      "exit_code": 0,
+      "artifact": "dom-routes.json"
+    },
+    {
+      "command": "main HTTP regression",
+      "exit_code": 0,
+      "artifact": "main-http-regression.json"
+    },
+    {
+      "command": "main_smoke.py current endpoint/assets",
+      "exit_code": 0,
+      "artifact": "main-smoke.json"
+    },
+    {
+      "command": "main fingerprint before/after",
+      "exit_code": 0,
+      "artifact": "main-preservation.json"
+    },
+    {
+      "command": "node --check changed JS and python -m py_compile changed Python",
+      "exit_code": 0
+    },
+    {
+      "command": "test_operations_ui.cjs + test_input_assist_ui.cjs",
+      "exit_code": 0,
+      "actual": "7 + 10 checks"
+    },
+    {
+      "command": "@google/design.md 0.5.0 lint DESIGN.md from private installation",
+      "exit_code": 0,
+      "actual": "0 errors, 0 warnings, 1 token summary info"
+    },
+    {
+      "command": "chrome-devtools.list_pages existing Edge, including retries after user refreshed remote debugging",
+      "exit_code": null,
+      "status": "BLOCKED",
+      "artifact": "steps.json"
+    }
+  ],
+  "results": [
+    {
+      "id": "DT-01-to-05-component",
+      "status": "PASS",
+      "expected": "Contextual machine/work/PM/finding views retain functions",
+      "actual": "17 native projection/security checks, B04/B05 native flows, 13 read + 7 write + 6 route DOM cases passed; six native commands submitted through UI component handlers",
+      "artifacts": [
+        "native-projection.json",
+        "native-b04.json",
+        "native-b05.json",
+        "dom-read.json",
+        "dom-write.json",
+        "dom-routes.json"
+      ]
+    },
+    {
+      "id": "DT-06-navigation-component",
+      "status": "PASS",
+      "expected": "Return context, drafts and keyboard routing",
+      "actual": "M03 mode changes preserve/cancel draft, M04 return selects original work, reader survives refresh; keyboard event navigation passed in DOM. No viewport/browser claim.",
+      "artifact": "dom-routes.json"
+    },
+    {
+      "id": "DT-07-native-boundary",
+      "status": "PASS",
+      "expected": "Permissions, zero, time/billable, native controller and source retained",
+      "actual": "Cross-scope and guest denied; B04 private file/stock/time/acceptance and B05 zero/findings/postponement/scheduler/concurrent same-period generation passed; no core guard weakened.",
+      "artifacts": [
+        "native-projection.json",
+        "native-b04.json",
+        "native-b05.json",
+        "dom-write.json"
+      ]
+    },
+    {
+      "id": "DT-DATA",
+      "status": "PASS",
+      "expected": "Main business/native/auth rows unchanged",
+      "actual": {
+        "site": "shd.localhost",
+        "success": true,
+        "tables": 59,
+        "before_rows": 33129,
+        "after_rows": 33129,
+        "changed_tables": [],
+        "scope": "All SHD tables, customer/item/native invoice/payment/stock/GL/Bin/File/Comment rows and __Auth; no raw credentials or original private values exported."
+      },
+      "artifact": "main-preservation.json"
+    },
+    {
+      "id": "DT-BROWSER",
+      "status": "BLOCKED",
+      "expected": "Existing Edge, actual screenshots and desktop/mobile interaction",
+      "actual": "list_pages repeatedly timed out at 60000ms despite Allow, remote debugging enabled and manual toggle. No browser page was reached.",
+      "artifact": "steps.json"
+    }
+  ],
+  "overall_status": "BLOCKED",
+  "limitations": [
+    "Edge/visual/layout/mobile acceptance remains blocked; no screenshots.",
+    "Native 17 checks used fresh clone before UI writes. Final optional supplementary-time rule also verified by main read-only HTTP smoke.",
+    "DOM uses native HTTP and real writes but stubbed Frappe controls and no real layout. It does not prove visual usability, all roles in UI or screen reader behavior.",
+    "Native B05 harness corrected overlapping fixture coverage and isolated legacy catch-up from cloned horizon/cutover; no application invariant or main config changed."
+  ],
+  "development_history": "development-history.json"
+}

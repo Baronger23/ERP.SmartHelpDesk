@@ -1,0 +1,35 @@
+{
+  "site": "shd.localhost",
+  "port": 8000,
+  "success": true,
+  "checks": {
+    "synthetic_manager_login": true,
+    "desk_shd-intake": true,
+    "desk_shd-dispatch": true,
+    "desk_shd-maintenance": true,
+    "desk_shd-kpi": true,
+    "m02_open_queue_populated": true,
+    "m04_equipment_directory_populated": true,
+    "m04_live_pm_available": true,
+    "m03_technician_roster_populated": true,
+    "m08_saved_finance_available": true,
+    "m08_snapshot_matches_requested_id": true,
+    "m08_finance_source_drilldown_populated": true,
+    "technician_own_active_work_available": true,
+    "customer_cannot_read_other_customer_label": true,
+    "guest_queue_denied": true
+  },
+  "observations": {
+    "m02_open_count": 120,
+    "finance": {
+      "currency": "VND",
+      "submitted_net_revenue": "6962500.0",
+      "known_material_cost": "10030000.00",
+      "known_labor_cost": "4023750.000",
+      "missing_labor_valuations": 3,
+      "provisional_contribution": null
+    }
+  },
+  "layer": "http",
+  "note": "Real authenticated HTTP sessions; no browser screenshots or UI interaction claimed."
+}

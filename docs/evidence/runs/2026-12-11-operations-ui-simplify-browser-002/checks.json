@@ -1,0 +1,54 @@
+{
+  "javascript": {
+    "command": "node --check operations.js / shd_intake.js / shd_dispatch.js; node scripts/tests/test_operations_ui.cjs; node scripts/tests/test_input_assist_ui.cjs",
+    "chunk_id": "06df81",
+    "wall_time_seconds": 0.5670635,
+    "exit_code": 0,
+    "original_token_count": 213,
+    "output": "{\"scope\":\"operations_ui_regression\",\"success\":true,\"checks\":{\"hidden_context_link_has_no_input_and_never_throws\":true,\"readonly_acceptance_link_has_no_input_and_never_throws\":true,\"section_control_is_ignored\":true,\"unsupported_native_control_is_not_modified\":true,\"user_title_keeps_native_search_and_original_id\":true,\"wait_owner_uses_service_owner_not_document_creator\":true,\"wait_owner_without_assignment_uses_current_operator\":true}}\n{\"scope\":\"input_assist_ui_helpers\",\"success\":true,\"checks\":{\"two_seconds_rounds_down_below_server_limit\":true,\"three_seconds_rounds_down\":true,\"subtract_confirmed_logs\":true,\"no_negative_time\":true,\"no_fabricated_time_without_timestamps\":true,\"cap_to_authorized_remaining\":true,\"retry_keeps_timestamp\":true,\"retry_keeps_key\":true,\"changed_business_input_gets_new_timestamp\":true,\"success_releases_timestamp\":true}}\n"
+  },
+  "labels": {
+    "command": "wsl -e /bin/bash -c 'cd /home/viettrung1404/frappe-bench && /home/viettrung1404/.local/bin/bench --site shd-test.operations-ui-1211.localhost execute smart_helpdesk.tests.operations_ui.run'",
+    "chunk_id": "9b5949",
+    "wall_time_seconds": 2.0951945,
+    "exit_code": 0,
+    "original_token_count": 99,
+    "output": "{\"success\": true, \"checks\": {\"own_request_title\": true, \"outside_scope_has_no_label\": true, \"unknown_type_does_not_expose_user\": true, \"search_returns_title_and_original_id\": true, \"search_never_returns_outside_scope\": true, \"link_validation_keeps_original_id\": true, \"pm_title_uses_machine_due_date\": true, \"technician_sees_assigned_pm\": true, \"technician_cannot_name_unassigned_work\": true}}\n"
+  },
+  "design_lint": {
+    "command": "node C:/Users/ACER/AppData/Local/npm-cache/_npx/453056feeae89689/node_modules/@google/design.md/dist/index.js lint DESIGN.md",
+    "exit_code": 0,
+    "summary": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 1
+    },
+    "fallback_reason": "offline npx process stalled; stopped only own npx process, ran cached CLI directly"
+  },
+  "final_verification": [
+    {
+      "name": "documentation",
+      "chunk_id": "a3fc20",
+      "wall_time_seconds": 0.7050054,
+      "exit_code": 0,
+      "original_token_count": 55,
+      "output": "Documentation checks passed: 28 managed documents; manifest, local paths, authorities and redirects valid.\r\nScope: adopted legacy files checked for existence only; no remote URL, heading-anchor or runtime verification.\r\n"
+    },
+    {
+      "name": "git_diff_check",
+      "chunk_id": "98bf46",
+      "wall_time_seconds": 0.4145958,
+      "exit_code": 0,
+      "original_token_count": 39,
+      "output": "warning: in the working copy of 'apps/smart_helpdesk/smart_helpdesk/public/js/customer_portal.js', LF will be replaced by CRLF the next time Git touches it\n"
+    },
+    {
+      "name": "task_server_cleanup",
+      "chunk_id": "0eda95",
+      "wall_time_seconds": 0.4634102,
+      "exit_code": 0,
+      "original_token_count": 19,
+      "output": "Stopped only task-owned synthetic HTTP server on 8010; database retained\n"
+    }
+  ]
+}

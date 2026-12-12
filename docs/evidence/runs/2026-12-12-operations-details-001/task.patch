@@ -1,0 +1,1635 @@
+--- a/apps/smart_helpdesk/smart_helpdesk/service_queries.py
++++ b/apps/smart_helpdesk/smart_helpdesk/service_queries.py
+@@ -1432,8 +1432,11 @@
+     }
+ 
+ 
+-def _equipment_work_orders_query(eq_row, wo_status=None):
++def _equipment_work_orders_query(eq_row, wo_status=None, wo_group=None, wo_search=None):
+     from pypika import Criterion
++    from pypika import Order
++    from frappe.query_builder.functions import Coalesce
++    from smart_helpdesk.work_details import WORK_GROUPS
+ 
+     eq_scope = {"company": eq_row.company, "customer": eq_row.customer, "site": eq_row.site}
+     origin_pairs = []
+@@ -1455,7 +1458,14 @@
+     filters = {**eq_scope}
+     if wo_status:
+         filters["status"] = wo_status
+-    return frappe.qb.get_query(
++    if wo_group:
++        if wo_group not in WORK_GROUPS:
++            frappe.throw("Unknown work history group")
++        if not wo_status:
++            filters["status"] = ["in", WORK_GROUPS[wo_group]]
++    visits = frappe.qb.get_query("SHD Visit", fields=["work_order", {"MAX": "ended_at", "as": "last_visit_at"}],
++        group_by="work_order", ignore_permissions=False).as_("visible_history_visits")
++    query = frappe.qb.get_query(
+         "SHD Work Order",
+         fields=[
+             "name", "revision", "company", "customer", "site", "status", "source",
+@@ -1464,9 +1474,15 @@
+             "accepted_at", "creation",
+         ],
+         filters=filters,
+-        order_by="creation desc, name desc",
+         ignore_permissions=False,
+     ).where(wo_tbl.source.isin(src_query))
++    if wo_group and wo_status:
++        query = query.where(wo_tbl.status.isin(WORK_GROUPS[wo_group]))
++    if wo_search:
++        query = query.where(wo_tbl.scope.like("%" + str(wo_search)[:150] + "%"))
++    return query.left_join(visits).on(wo_tbl.name == visits.work_order).orderby(
++        Coalesce(wo_tbl.accepted_at, wo_tbl.restored_at, visits.last_visit_at, wo_tbl.scheduled_start), order=Order.desc
++    ).orderby(wo_tbl.name, order=Order.desc)
+ 
+ 
+ def _enrich_pm_occurrences(pm_rows, tz_name, include_checklist=False, as_of=None):
+@@ -1818,6 +1834,8 @@
+     wo_status=None,
+     pm_status=None,
+     finding_status=None,
++    wo_group=None,
++    wo_search=None,
+ ):
+     """B05: Permission-scoped Equipment Profile with paginated WO, PM and Finding history traced from sources."""
+     user = frappe.session.user
+@@ -1897,14 +1915,17 @@
+             })
+ 
+     # Work Orders traced exclusively via SHD Work Source XOR
+-    wo_rows = _equipment_work_orders_query(eq, wo_status=wo_status).limit(wo_lim + 1).offset(wo_off).run(as_dict=True)
++    wo_rows = _equipment_work_orders_query(eq, wo_status=wo_status, wo_group=wo_group, wo_search=wo_search).limit(wo_lim + 1).offset(wo_off).run(as_dict=True)
+     wo_has_more = len(wo_rows) > wo_lim
+     wo_page = wo_rows[:wo_lim]
+     wo_ctx = _batch_work_order_context(wo_page)
++    from smart_helpdesk.work_details import batch_history, WORK_GROUPS
++    history = batch_history(wo_page, tz_name)
+     wo_items = []
+     for w in wo_page:
+         info = wo_ctx.get(w.name, {})
+         wo_items.append({
++            **history.get(w.name, {}),
+             "source": source_ref("SHD Work Order", w.name, w.revision),
+             "work_order": w.name,
+             "status": w.status,
+@@ -1966,9 +1987,9 @@
+     open_finding_count = len(frappe.qb.get_query(
+         "SHD Finding", fields=["name"], filters=[["equipment", "=", eq.name], ["status", "in", ["Open", "Monitoring", "Repair pending"]]], ignore_permissions=False
+     ).run())
+-    open_wo_count = len(_equipment_work_orders_query(eq).where(
+-        frappe.qb.DocType("SHD Work Order").status.notin(["Closed", "Cancelled"])
+-    ).run())
++    all_work = _equipment_work_orders_query(eq).run(as_dict=True)
++    open_wo_count = sum(w.status not in ("Closed", "Cancelled") for w in all_work)
++    work_counts = {group: sum(w.status in statuses for w in all_work) for group, statuses in WORK_GROUPS.items()}
+ 
+     return {
+         "contract_version": "1.0",
+@@ -1991,6 +2012,9 @@
+             },
+             "summary": {
+                 "open_work_orders": open_wo_count,
++                "active_work_orders": work_counts["active"],
++                "awaiting_acceptance": work_counts["acceptance"],
++                "historical_work_orders": work_counts["history"],
+                 "open_pm_occurrences": open_pm_count,
+                 "open_findings": open_finding_count,
+                 "active_pm_plans": sum(1 for p in plans if p["status"] == "Active"),
+--- a/apps/smart_helpdesk/smart_helpdesk/public/js/operations.js
++++ b/apps/smart_helpdesk/smart_helpdesk/public/js/operations.js
+@@ -142,6 +142,8 @@
+     Warranty:'Bảo hành', Billable:'Tính phí', Goodwill:'Hỗ trợ miễn phí'
+   };
+   const statusLabel = value => statusLabels[value] || value || '';
++  const workScope = wo => wo.origin_kind === 'PM_OCCURRENCE' && /^PM checklist \S+$/.test(wo.scope || '')
++    ? 'Kiểm tra và bảo trì theo phiếu công việc' : (wo.scope || '');
+   let commandsInFlight = 0;
+ 
+   function createPresentation() {
+@@ -720,6 +722,9 @@
+       fields.find(f=>f.fieldname==='record_type').default = current.doctype;
+       fields.find(f=>f.fieldname==='name').default = current.name;
+     }
++    const activatingPlan=current?.doctype==='SHD PM Plan' && selected.command==='activate' && options.command;
++    if(activatingPlan)fields.filter(field=>['record_type','name','expected_revision'].includes(field.fieldname))
++      .forEach(field=>Object.assign(field,{hidden:1,read_only:1}));
+ 
+     if(current) {
+       const context=createPresentation(); await context.load([current]);
+@@ -738,7 +743,7 @@
+       title: labels[selected.command] || selected.command,
+       fields,
+       size: 'large',
+-      primary_action_label: confirmation?.action || 'Ghi nhận',
++      primary_action_label: activatingPlan?'Kích hoạt kế hoạch':confirmation?.action || 'Ghi nhận',
+       async primary_action(payload){
+         for(const name of Object.keys(tables)) {
+           if(payload[name]) payload[name] = cleanRows(payload[name], tables[name]);
+@@ -1366,9 +1371,16 @@
+     return String(strVal).trim().replace(' ', 'T').slice(0, 16);
+   }
+ 
+-  function routeToDispatch(workOrder) {
+-    frappe.route_options = workOrder ? {work_order: workOrder} : null;
++  function routeToDispatch(workOrder, options = {}) {
++    frappe.route_options = workOrder ? {work_order: workOrder, view:options.edit?'schedule':'tech', action:options.edit?'assign':undefined, return_to:options.return_to} : null;
+     return frappe.set_route('shd-dispatch');
++  }
++
++  async function openWorkDetail(host, id, options = {}) {
++    await frappe.require('/assets/smart_helpdesk/js/operations_details.js');
++    const detail=shd_work_details.open(host,id,options);
++    await detail.ready;
++    return detail;
+   }
+ 
+   function fromDatetimeLocalValue(localVal) {
+@@ -1403,7 +1415,8 @@
+     return result.message || [];
+   }
+ 
+-  function openDispatchSchedule(refreshParent, initialWorkOrder, $pageHost, openWorkTab) {
++  function openDispatchSchedule(refreshParent, initialWorkOrder, $pageHost, openWorkTab, options = {}) {
++    let editAssignment=Boolean(options.edit);
+     const view = createPresentation();
+     const siteToday = () => new Date(frappe.datetime.now_datetime().replace(' ', 'T'));
+     const today = siteToday();
+@@ -1716,6 +1729,8 @@
+       const originLink = wo.origin_doctype && wo.origin_id
+         ? `<a href="${deskRouteUrl(wo.origin_doctype, wo.origin_id)}">${frappe.utils.escape_html(wo.origin_id)}</a> (${frappe.utils.escape_html(wo.origin_kind || '')})`
+         : '-';
++      const generatedPmScope = wo.origin_kind === 'PM_OCCURRENCE' && /^PM checklist \S+$/.test(wo.scope || '');
++      const scopeLabel = workScope(wo);
+ 
+       let disabledNotice = '';
+       if (!canAssignRole) {
+@@ -1735,9 +1750,9 @@
+ 
+         <div style="font-size: 12px; display: flex; flex-direction: column; gap: 4px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px 10px;">
+           <div><b>Khách hàng / Địa điểm:</b> ${frappe.utils.escape_html(wo.customer || '')} — ${frappe.utils.escape_html(wo.site_title || wo.site || '')}</div>
+-          <div>${view.source('SHD Work Order',wo.work_order,originLink+'<span>Phiên bản '+wo.revision+'</span>')}</div>
++          <div>${view.source('SHD Work Order',wo.work_order,originLink+'<span>Phiên bản '+wo.revision+'</span>'+(generatedPmScope?'<p>Phạm vi gốc: '+frappe.utils.escape_html(wo.scope)+'</p>':''))}</div>
+           <div><b>Thiết bị:</b> ${frappe.utils.escape_html(wo.equipment_code || wo.equipment || '-')} ${wo.equipment_model ? `(${frappe.utils.escape_html(wo.equipment_model)})` : ''}</div>
+-          <div><b>Phạm vi:</b> ${frappe.utils.escape_html(wo.scope || '')}</div>
++          <div><b>Phạm vi:</b> ${frappe.utils.escape_html(scopeLabel)}</div>
+           <div><b>Lịch hiện tại:</b> ${wo.technician ? `${frappe.utils.escape_html(view.person(wo.technician))} (${frappe.utils.escape_html((wo.scheduled_start_local || '').slice(0, 16))} → ${frappe.utils.escape_html((wo.scheduled_end_local || '').slice(0, 16))})` : 'Chưa gán'}</div>
+           <div><b>Vật tư:</b> ${materialBadge(wo.material_readiness)}</div>
+           ${matItemsHtml}
+@@ -1745,11 +1760,11 @@
+ 
+         ${disabledNotice}
+         ${openWorkTab ? `<div class="m03-inspector-actions">
+-          <button type="button" class="btn btn-default btn-sm disp-open-tech">Tác nghiệp KTV</button>
+-          ${wo.status === 'Technically complete' ? '<button type="button" class="btn btn-primary btn-sm disp-open-acceptance">Khách nghiệm thu</button>' : ''}
++          <button type="button" class="btn btn-default btn-sm disp-open-tech">Xem công việc</button>
+         </div>` : ''}
+ 
+-        <fieldset ${editable ? '' : 'disabled'} style="display: flex; flex-direction: column; gap: 8px; min-width: 0;">
++        ${editable ? `<button type="button" class="btn btn-default disp-edit-assignment">${editAssignment?'Ẩn form phân công':wo.technician?'Đổi lịch / kỹ thuật viên':'Phân công'}</button>` : ''}
++        ${editable && editAssignment ? `        <fieldset style="display: flex; flex-direction: column; gap: 8px; min-width: 0;">
+           <div>
+             <label style="font-size: 11px; font-weight: 600; color: #334155;">Kỹ thuật viên</label>
+             <select class="form-control input-sm form-assign-tech" style="height: 30px; font-size: 12px;">${techOpts}</select>
+@@ -1776,9 +1791,12 @@
+         </fieldset>
+ 
+         <div class="disp-action-feedback" style="display: none; font-size: 12px; padding: 8px 10px; border-radius: 6px;"></div>
+-        <div class="disp-precheck-results" style="font-size: 11px;"></div>
++        <div class="disp-precheck-results" style="font-size: 11px;"></div>` : ''}
+       `);
+     }
++
++    const assignmentDrafts=draftGuard($wrapper,'.disp-inspector input,.disp-inspector select');
++    $wrapper.on('click','.disp-edit-assignment',()=>assignmentDrafts.run(()=>{editAssignment=!editAssignment;renderInspector();}));
+ 
+     async function loadSchedule() {
+       if (isLoading) {
+@@ -1993,6 +2011,7 @@
+           if (dialog) dialog.shdDirty = false;
+           frappe.show_alert({ message: `Đã phân công ${receipt.name} (rev ${receipt.revision})`, indicator: 'green' });
+           await loadSchedule();
++          assignmentDrafts.clear();editAssignment=false;
+           if (typeof refreshParent === 'function') refreshParent();
+         }
+       } catch (err) {
+@@ -2023,7 +2042,9 @@
+     if (dialog) dialog.show();
+     loadSchedule();
+     return {
+-      refresh(workOrder = '') {
++      guard:fn=>assignmentDrafts.run(fn),
++      refresh(workOrder = '', edit = false) {
++        editAssignment=Boolean(edit);
+         if (workOrder || initialWorkOrder) {
+           selectedWoName = workOrder || null;
+           filters.work_order = workOrder;
+@@ -2163,9 +2184,9 @@
+     document.head.appendChild(style);
+   }
+ 
+-  function openTechnicianWorkspace(refreshParent, initialWorkOrder, $pageHost, openWorkTab) {
++  function openTechnicianWorkspace(refreshParent, initialWorkOrder, $pageHost, openWorkTab, options = {}) {
+     const view = createPresentation();
+-    let techPanel=null;
++    let techPanel=options.panel || null;
+     ensureTechWorkspaceStyles();
+ 
+     let wsData = null;
+@@ -2258,6 +2279,7 @@
+     async function runTechCommand(command, payload, freezeMsg) {
+       if (isSubmitting) return null;
+       isSubmitting = true;
++      $wrapper.prop('inert',true).attr('aria-busy','true');
+       const clockField = command === 'start_visit' ? '.tech-start-at' : command === 'finish_visit' ? '.tech-finish-at' : command === 'restore' ? '.tech-restore-at' : null;
+       if (clockField && !$wrapper.find(`.tech-custom-time[data-time-target="${clockField}"]`).is(':checked')) {
+         const {occurred_at, ...input} = payload;
+@@ -2286,6 +2308,7 @@
+         return null;
+       } finally {
+         isSubmitting = false;
++        $wrapper.prop('inert',false).attr('aria-busy','false');
+       }
+     }
+ 
+@@ -2688,6 +2711,19 @@
+ 
+     function arrangeTech() {
+       const pane=$wrapper.find('.tech-detail-pane'), wf=wsData?.detail?.workflow_state || {};
++      if(options.single){
++        pane.children().first().remove();
++        const measure=pane.find('.tech-restore-metric').closest('.shd-tech-row-3');
++        if(measure.length){
++          measure.addClass('tech-measure-row');
++          $('<button type="button" class="btn btn-default btn-sm tech-add-measure">Thêm chỉ tiêu đo</button>').insertAfter(measure);
++        }
++        const key=options.panel || 'history';
++        const selector={start:'start-visit',finish:'finish-visit',time:'log-time',restore:'restore',evidence:'evidence',materials:'materials'}[key] || 'visit-history';
++        pane.children().prop('hidden',true);pane.find(`[data-section="${selector}"]`).prop('hidden',false);
++        if(!pane.find(`[data-section="${selector}"]`).length)pane.append('<p>Thao tác không còn khả dụng. Quay lại để tải trạng thái mới.</p>');
++        return;
++      }
+       pane.find('.shd-tech-steps').remove();
+       const entries=[
+         {key:'start',label:'Bắt đầu lượt',nodes:pane.find('[data-section="start-visit"]')},
+@@ -2898,9 +2934,13 @@
+     const canvas=singleCanvas($wrapper,{queue:'.shd-tech-grid > .shd-tech-card',detail:'.tech-detail-pane',
+       openOn:'.tech-wo-list [data-wo]',initial:Boolean(initialWorkOrder),listTools:'.tech-list-tools',guard:leave=>drafts.run(leave)});
+     $wrapper.children('.shd-tech-card').first().addClass('tech-list-tools');canvas.refresh();
++    if(options.single){$wrapper.children('.shd-back-list,.tech-list-tools').remove();$wrapper.find('.shd-tech-grid > .shd-tech-card').remove();}
+     if (dialog) dialog.show();
+     loadWorkspace(selectedWoName);
+-    return {refresh(id){if(id)canvas.open();return loadWorkspace(id);}};
++    return {refresh(id){if(id)canvas.open();return loadWorkspace(id);},guard:fn=>{
++      if(isSubmitting)return frappe.show_alert({message:'Đang ghi nhận, vui lòng đợi kết quả.',indicator:'orange'});
++      return drafts.run(fn);
++    }};
+   }
+ 
+   function deskRouteUrl(doctype, name) {
+@@ -2951,12 +2991,13 @@
+     let activeTab = 'wo';
+     let dirFilters = { search: '', status: '', criticality: '', offset: 0, limit: 15 };
+     let histState = {
+-      wo_offset: 0, wo_limit: 8, wo_status: '',
++      wo_offset: 0, wo_limit: 8, wo_status: '', wo_group:'active', wo_search:'',
+       pm_offset: 0, pm_limit: 8, pm_status: '',
+       finding_offset: 0, finding_limit: 8, finding_status: ''
+     };
+     let dirData = null;
+     let profileData = null;
++    let profileSequence = 0;
+     let isLoading = false;
+     let pendingDirectory;
+ 
+@@ -3036,217 +3077,81 @@
+     }
+ 
+     function renderProfile() {
+-      const $pane = $wrapper.find('.eq-profile-pane');
+-      if (!profileData || !profileData.equipment) {
+-        $pane.html('<div class="shd-tech-card" style="text-align: center; color: #64748B; font-size: 13px; padding: 24px 12px;">Chọn thiết bị để xem hồ sơ chi tiết.</div>');
++      const pane=$wrapper.find('.eq-profile-pane'), d=profileData;
++      if(selectedEquipmentWork && pane.find('.shd-work-detail').length)return;
++      $wrapper.children('.shd-back-list').prop('hidden',false);
++      if(!d?.equipment){pane.html('<p>Chọn thiết bị để xem hồ sơ.</p>');return;}
++      const eq=d.equipment, sum=d.summary, esc=value=>frappe.utils.escape_html(String(value ?? ''));
++      const source=(type,id)=>view.source(type,id);
++      const pages=(kind,page)=>`<div class="shd-inline-pages"><button type="button" class="btn btn-default eq-${kind}-prev" ${!page.offset?'disabled':''}>Trang trước</button><span>Trang ${Math.floor(page.offset/(page.limit || 8))+1}</span><button type="button" class="btn btn-default eq-${kind}-next" ${!page.has_more?'disabled':''}>Trang sau</button></div>`;
++      let body='';
++      if(activeTab==='wo'){
++        const groups=[['active','Đang xử lý',sum.active_work_orders],['acceptance','Chờ nghiệm thu',sum.awaiting_acceptance],['history','Lịch sử',sum.historical_work_orders]];
++        body=`<div class="shd-history-tools"><div class="shd-subnav">${groups.map(([key,title,count])=>`<button type="button" data-work-group="${key}" aria-pressed="${histState.wo_group===key}">${title} (${count || 0})</button>`).join('')}</div>
++          <label>Tìm công việc<input type="search" class="form-control eq-wo-search" value="${esc(histState.wo_search)}" placeholder="Nội dung công việc…"></label>
++          <label>Trạng thái<select class="form-control eq-wo-status"><option value="">Tất cả trong nhóm</option>${({active:['Planned','Assigned','In progress'],acceptance:['Technically complete'],history:['Customer accepted','Closed','Cancelled']}[histState.wo_group]).map(st=>`<option value="${st}" ${histState.wo_status===st?'selected':''}>${esc(statusLabel(st))}</option>`).join('')}</select></label></div>
++          ${(d.work_orders.items || []).map(w=>`<button type="button" class="eq-work-row shd-record-row" data-wo="${esc(w.work_order)}">
++            <span class="shd-row-date">${esc(w.business_date_label)}<small>${w.business_date?esc(ui.time(w.business_date)):'—'}</small></span>
++            <span class="shd-list-title"><strong>${esc(view.title('SHD Work Order',w.work_order,w.scope || 'Công việc'))}</strong><small>${esc(statusLabel(w.origin_kind))} · ${esc(view.person(w.technician))} · ${w.visit_count || 0} lượt</small>${w.latest_outcome?`<span class="shd-outcome-preview">${esc(w.latest_outcome)}</span>`:''}</span>
++            <span>${esc(statusLabel(w.status))} ›</span></button>`).join('') || '<p class="shd-ui-empty">Chưa có công việc khớp bộ lọc.</p>'}${pages('wo',d.work_orders.page)}`;
++      }else if(activeTab==='pm'){
++        const plans=(d.active_plans || []);
++        body=`<details class="shd-plan-summary"><summary>Kế hoạch bảo trì (${plans.length})</summary>${plans.map(plan=>`<div><strong>${esc(view.title('SHD PM Plan',plan.plan,'Bảo trì định kỳ'))}</strong> · ${esc(statusLabel(plan.status))}<p>${plan.interval_days} ngày/lần · ${esc(view.person(plan.service_owner))} · ${(plan.checklist || []).length} bước</p>${plan.status==='Draft' && (frappe.session.user==='Administrator' || (frappe.user_roles || []).includes('AIS Service Manager'))?`<button type="button" class="btn btn-default eq-activate-plan" data-plan="${esc(plan.plan)}">Kích hoạt kế hoạch</button>`:''}${source('SHD PM Plan',plan.plan)}</div>`).join('') || '<p>Chưa có kế hoạch bảo trì.</p>'}</details>
++          <label>Trạng thái kỳ<select class="form-control eq-pm-status"><option value="">Tất cả</option>${['Scheduled','Completed','Cancelled'].map(st=>`<option value="${st}" ${histState.pm_status===st?'selected':''}>${esc(statusLabel(st))}</option>`).join('')}</select></label>
++          ${(d.pm_occurrences.items || []).map(pm=>`<button type="button" class="shd-record-row eq-open-pm-occ" data-occ="${esc(pm.occurrence)}"><span class="shd-list-title"><strong>Bảo trì · Hạn gốc ${esc(ui.time(pm.due_original,true))}</strong><small>${pm.due_adjusted?'Hoãn đến '+esc(ui.time(pm.due_adjusted,true)):''}${pm.completed_at?' · Hoàn thành '+esc(ui.time(pm.completed_at)):''}${pm.open_findings_count?' · '+pm.open_findings_count+' bất thường còn mở':''}</small></span><span>${['OVERDUE','DUE_SOON'].includes(pm.pm_due_state)?pmDueBadgeHtml(pm.pm_due_state):''} ${esc(statusLabel(pm.status))} ›</span></button>`).join('') || '<p>Chưa có kỳ bảo trì khớp bộ lọc.</p>'}${pages('pm',d.pm_occurrences.page)}`;
++      }else if(activeTab==='finding'){
++        body=`<label>Trạng thái bất thường<select class="form-control eq-find-status"><option value="">Tất cả</option>${['Open','Monitoring','Repair pending','Reviewed'].map(st=>`<option value="${st}" ${histState.finding_status===st?'selected':''}>${esc(statusLabel(st))}</option>`).join('')}</select></label>
++          ${(d.findings.items || []).map(f=>`<button type="button" class="shd-record-row eq-open-finding" data-finding="${esc(f.finding)}"><span class="shd-list-title"><strong>${esc(f.description || 'Bất thường')}</strong><small>${esc(statusLabel(f.severity))} · ${esc(view.person(f.service_owner))} · Hạn ${esc(ui.time(f.due_at_local))}</small></span><span>${esc(statusLabel(f.status))} ›</span></button>`).join('') || '<p>Chưa có bất thường khớp bộ lọc.</p>'}${pages('find',d.findings.page)}`;
++      }else{
++        const configuration=Object.entries(eq.configuration || {});
++        const labels={asset_name:'Tên thiết bị',line:'Dây chuyền',commissioned_year:'Năm đưa vào sử dụng',shift_pattern:'Ca vận hành',document_note:'Ghi chú',synthetic:'Dữ liệu mô phỏng'};
++        body=`<dl class="shd-detail-facts"><dt>Khách hàng</dt><dd>${esc(eq.customer)}</dd><dt>Công ty dịch vụ</dt><dd>${esc(eq.company)}</dd><dt>Mức quan trọng</dt><dd>${esc(statusLabel(eq.criticality))}</dd></dl>
++          <h4>Cấu hình</h4><dl class="shd-detail-facts">${configuration.filter(([k])=>k!=='synthetic').map(([key,value])=>`<dt>${esc(labels[key] || key)}</dt><dd>${esc(typeof value==='object'?JSON.stringify(value):value)}</dd>`).join('')}</dl>
++          <h4>Phụ tùng tương thích</h4>${d.compatibility_restricted?'<p>Cần quyền xem kho để đọc phụ tùng.</p>':`<ul>${(d.compatible_items || []).map(c=>`<li>${esc(c.item_name || c.item)}</li>`).join('')}</ul>`}${source('SHD Equipment',eq.equipment)}`;
++      }
++      pane.html(`<header class="shd-detail-heading"><h3>${esc(eq.model)} · ${esc(eq.equipment_code)}</h3><p>Serial ${esc(eq.serial_number)} · ${esc(eq.site_title)} · ${esc(eq.status==='Active'?'Đang hoạt động':statusLabel(eq.status))}</p></header>
++        <nav class="eq-context-metrics" aria-label="Việc cần chú ý của máy"><button type="button" data-eq-metric="active">${sum.active_work_orders || 0} việc đang xử lý</button><button type="button" data-eq-metric="acceptance">${sum.awaiting_acceptance || 0} chờ nghiệm thu</button><button type="button" data-eq-metric="pm">${sum.open_pm_occurrences || 0} kỳ PM chưa hoàn thành</button><button type="button" data-eq-metric="finding">${sum.open_findings || 0} bất thường còn mở</button></nav>
++        <nav class="shd-subnav" aria-label="Hồ sơ máy">${[['wo','Công việc'],['pm','Bảo trì'],['finding','Bất thường'],['record','Hồ sơ']].map(([key,title])=>`<button type="button" class="eq-tab-btn" data-tab="${key}" aria-selected="${activeTab===key}">${title}</button>`).join('')}</nav><section class="eq-profile-content">${body}</section>`);
++    }
++
++    let workDetail, selectedEquipmentWork;
++    async function openEquipmentWork(id){
++      const show=async()=>{
++        selectedEquipmentWork=id;
++        $wrapper.children('.shd-back-list').prop('hidden',true);
++        workDetail=await openWorkDetail($wrapper.find('.eq-profile-pane'),id,{backLabel:'← Hồ sơ máy',
++          onBack:async()=>{workDetail=null;selectedEquipmentWork=null;await loadProfile(selectedEqId);$wrapper.find('.eq-work-row').filter((_,node)=>node.dataset.wo===id)[0]?.focus({preventScroll:true});},
++          returnTo:{page:'shd-maintenance',equipment:selectedEqId,work_order:id}});
++      };
++      return workDetail?workDetail.guard(show):show();
++    }
++    $wrapper.on('click','.eq-work-row',function(){openEquipmentWork(this.dataset.wo);});
++    $wrapper.on('click','.eq-activate-plan',async function(){try{const doc=await frappe.db.get_doc('SHD PM Plan',this.dataset.plan);await openCommand(doc,()=>loadProfile(selectedEqId),{command:'activate',stayOnPage:true});}catch(error){frappe.msgprint('Không mở được kế hoạch. Tải lại hồ sơ để kiểm tra quyền và trạng thái mới.');}});
++    $wrapper.on('click','[data-work-group]',function(){histState.wo_group=this.dataset.workGroup;histState.wo_status='';histState.wo_offset=0;loadProfile(selectedEqId);});
++    $wrapper.on('click','[data-eq-metric]',function(){
++      const key=this.dataset.eqMetric;activeTab=['active','acceptance'].includes(key)?'wo':key;
++      if(activeTab==='wo'){histState.wo_group=key;histState.wo_status='';histState.wo_offset=0;}
++      loadProfile(selectedEqId);
++    });
++    let historySearchTimer;
++    $wrapper.on('input','.eq-wo-search',function(){histState.wo_search=this.value;histState.wo_offset=0;clearTimeout(historySearchTimer);historySearchTimer=setTimeout(()=>loadProfile(selectedEqId),300);});
++    $wrapper.on('click','.eq-open-finding',function(){
++      const finding=profileData.findings.items.find(f=>f.finding===this.dataset.finding);
++      if(!finding)return;
++      const canMaintain=frappe.session.user==='Administrator' || (frappe.user_roles || []).some(role=>['AIS Dispatcher','AIS Service Manager','AIS Field Technician'].includes(role));
++      if(!canMaintain){
++        $wrapper.children('.shd-back-list').prop('hidden',true);
++        $wrapper.find('.eq-profile-pane').html(`<button type="button" class="btn btn-default eq-back-finding">← Hồ sơ máy</button><h3>${frappe.utils.escape_html(finding.description)}</h3><p>${frappe.utils.escape_html(statusLabel(finding.status))} · ${frappe.utils.escape_html(view.person(finding.service_owner))} · ${ui.time(finding.due_at)}</p>${view.source('SHD Finding',finding.finding)}`);
+         return;
+       }
+-
+-      const eq = profileData.equipment;
+-      const sum = profileData.summary || {};
+-      const plans = profileData.active_plans || [];
+-      const compat = profileData.compatible_items || [];
+-      const wos = (profileData.work_orders && profileData.work_orders.items) || [];
+-      const woPage = (profileData.work_orders && profileData.work_orders.page) || {};
+-      const pms = (profileData.pm_occurrences && profileData.pm_occurrences.items) || [];
+-      const pmPage = (profileData.pm_occurrences && profileData.pm_occurrences.page) || {};
+-      const findings = (profileData.findings && profileData.findings.items) || [];
+-      const findPage = (profileData.findings && profileData.findings.page) || {};
+-
+-      const cfgPairs = Object.entries(eq.configuration || {}).map(([k, v]) =>
+-        `<span class="badge" style="background: #F1F5F9; color: #334155; font-weight: 500;">${frappe.utils.escape_html(k)}: ${frappe.utils.escape_html(typeof v === 'object' ? JSON.stringify(v) : String(v))}</span>`
+-      ).join(' ');
+-
+-      const compatHtml = profileData.compatibility_restricted
+-        ? '<div style="font-size: 11px; color: #92400E;">Phụ tùng tương thích: cần quyền Inventory để xem.</div>'
+-        : (compat.length
+-          ? compat.map(c => `<span class="badge" style="background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0;">${frappe.utils.escape_html(c.item_name)} (${frappe.utils.escape_html(c.item)})</span>`).join(' ')
+-          : '<span style="font-size: 11px; color: #64748B;">Chưa khai báo SHD Compatibility cho model này.</span>');
+-
+-      let tabBodyHtml = '';
+-      if (activeTab === 'wo') {
+-        const rowsHtml = wos.length ? wos.map(w => `
+-          <div class="shd-history-row">
+-            <span class="shd-list-title"><a href="${deskRouteUrl('SHD Work Order',w.work_order)}">${frappe.utils.escape_html(view.title('SHD Work Order',w.work_order,w.scope || 'Công việc'))}</a>
+-              <small>${frappe.utils.escape_html(view.person(w.technician))}${w.restored_at?' · '+ui.time(w.restored_at):''}</small></span>
+-            <span>${frappe.utils.escape_html(statusLabel(w.status))}</span>
+-            <details class="shd-row-menu"><summary>Thao tác</summary><div>
+-              <button type="button" class="btn btn-default btn-sm eq-open-wo-tech" data-wo="${frappe.utils.escape_html(w.work_order)}">Tác nghiệp KTV</button>
+-              <button type="button" class="btn btn-default btn-sm eq-open-wo-disp" data-wo="${frappe.utils.escape_html(w.work_order)}">Điều phối</button>
+-              ${view.source('SHD Work Order',w.work_order)}
+-            </div></details>
+-          </div>`).join('') : '<p class="shd-ui-empty">Chưa có công việc phù hợp.</p>';
+-
+-
+-        tabBodyHtml = `
+-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+-            <select class="form-control input-sm eq-wo-status" style="width: 190px; max-width: 100%;">
+-              <option value="">Tất cả trạng thái WO</option>
+-              <option value="Planned" ${histState.wo_status === 'Planned' ? 'selected' : ''}>Chờ phân công</option>
+-              <option value="Assigned" ${histState.wo_status === 'Assigned' ? 'selected' : ''}>Đã phân công</option>
+-              <option value="In progress" ${histState.wo_status === 'In progress' ? 'selected' : ''}>Đang thực hiện</option>
+-              <option value="Technically complete" ${histState.wo_status === 'Technically complete' ? 'selected' : ''}>Hoàn tất kỹ thuật</option>
+-              <option value="Customer accepted" ${histState.wo_status === 'Customer accepted' ? 'selected' : ''}>Khách đã nghiệm thu</option>
+-              <option value="Closed" ${histState.wo_status === 'Closed' ? 'selected' : ''}>Đã đóng</option>
+-            </select>
+-            <div style="display: flex; gap: 6px;">
+-              <button type="button" class="btn btn-default btn-xs eq-wo-prev shd-tech-inline-btn" ${woPage.offset <= 0 ? 'disabled' : ''}>← Trước</button>
+-              <button type="button" class="btn btn-default btn-xs eq-wo-next shd-tech-inline-btn" ${!woPage.has_more ? 'disabled' : ''}>Sau →</button>
+-            </div>
+-          </div>
+-          ${rowsHtml}
+-        `;
+-      } else if (activeTab === 'pm') {
+-        const plansHtml = plans.length ? plans.map(p => `
+-          <div style="border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px; margin-bottom: 6px; background: #F8FAFC; font-size: 12px;">
+-            <div style="display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap;">
+-              <a href="${deskRouteUrl('SHD PM Plan', p.plan)}" style="font-weight: 700;">${frappe.utils.escape_html(view.title('SHD PM Plan',p.plan,'Bảo trì · '+p.interval_days+' ngày/lần'))}</a>
+-              <span class="badge" style="background: ${p.status === 'Active' ? '#DCFCE7' : '#F1F5F9'}; color: #0F172A;">${frappe.utils.escape_html(p.status === 'Active' ? 'Có hiệu lực' : statusLabel(p.status))}</span>
+-            </div>
+-            <div style="font-size: 11px; color: #475569; margin-top: 2px;">
+-              Chu kỳ: ${p.interval_days} ngày · Bắt đầu: ${frappe.utils.escape_html(p.first_due || '')} · Người phụ trách: ${frappe.utils.escape_html(view.person(p.service_owner))} · Số bước checklist: ${(p.checklist || []).length}
+-            </div>
+-          </div>
+-        `).join('') : '<div style="font-size: 12px; color: #64748B; margin-bottom: 8px;">Chưa có kế hoạch PM nào.</div>';
+-
+-        const pmsHtml = pms.length ? pms.map(pm => `
+-          <div style="border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px; margin-top: 6px; font-size: 12px;">
+-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+-              <div>
+-                <a href="${deskRouteUrl('SHD PM Occurrence', pm.occurrence)}" style="font-weight: 700; font-family: 'JetBrains Mono', monospace;">${frappe.utils.escape_html(view.title('SHD PM Occurrence',pm.occurrence,'Bảo trì · '+ui.time(pm.due_original,true)))}</a>
+-                <span class="badge" style="background: #F1F5F9; color: #334155;">Phiên bản kế hoạch ${pm.plan_version}</span>
+-              </div>
+-              <div>${pmDueBadgeHtml(pm.pm_due_state)} <span class="badge" style="background: #E0E7FF; color: #3730A3;">${frappe.utils.escape_html(statusLabel(pm.status))}</span></div>
+-            </div>
+-            <div style="font-size: 11px; color: #475569; margin-top: 4px;">
+-              Hạn gốc: <strong>${frappe.utils.escape_html(pm.due_original || '-')}</strong>
+-              ${pm.due_adjusted ? ` · Hạn điều chỉnh: <strong style="color: #B45309;">${frappe.utils.escape_html(ui.time(pm.due_adjusted))}</strong>` : ''}
+-              ${pm.completed_at ? ` · Hoàn thành: ${frappe.utils.escape_html(ui.time(pm.completed_at))}` : ''}
+-            </div>
+-            ${pm.pm_work_order ? `
+-              <div style="font-size: 11px; color: #475569; margin-top: 2px;">
+-                Gói bảo trì: <a href="${deskRouteUrl('SHD Work Order', pm.pm_work_order.work_order)}">${frappe.utils.escape_html(view.title('SHD Work Order',pm.pm_work_order.work_order,'Gói bảo trì'))}</a> (${frappe.utils.escape_html(statusLabel(pm.pm_work_order.status))})
+-              </div>
+-            ` : ''}
+-            <div style="font-size: 11px; color: #64748B; margin-top: 2px;">
+-              Bất thường: <strong>${pm.findings_total}</strong> (Còn mở: <strong style="color: ${pm.open_findings_count > 0 ? '#DC2626' : '#0F172A'};">${pm.open_findings_count}</strong>)
+-            </div>
+-            <div style="margin-top: 6px;">
+-              <button type="button" class="btn btn-primary btn-xs eq-open-pm-occ shd-tech-inline-btn" data-occ="${frappe.utils.escape_html(pm.occurrence)}">Mở kỳ PM & Checklist</button>
+-            </div>
+-          </div>
+-        `).join('') : '<div style="padding: 16px; text-align: center; color: #64748B; font-size: 12px;">Chưa có kỳ PM nào.</div>';
+-
+-        tabBodyHtml = `
+-          <div style="font-weight: 600; font-size: 12px; margin-bottom: 4px;">Kế hoạch PM (${plans.length})</div>
+-          ${plansHtml}
+-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
+-            <select class="form-control input-sm eq-pm-status" style="width: 190px; max-width: 100%;">
+-              <option value="">Tất cả trạng thái PM</option>
+-              <option value="Scheduled" ${histState.pm_status === 'Scheduled' ? 'selected' : ''}>Đã lên lịch</option>
+-              <option value="Completed" ${histState.pm_status === 'Completed' ? 'selected' : ''}>Đã hoàn thành</option>
+-            </select>
+-            <div style="display: flex; gap: 6px;">
+-              <button type="button" class="btn btn-default btn-xs eq-pm-prev shd-tech-inline-btn" ${pmPage.offset <= 0 ? 'disabled' : ''}>← Trước</button>
+-              <button type="button" class="btn btn-default btn-xs eq-pm-next shd-tech-inline-btn" ${!pmPage.has_more ? 'disabled' : ''}>Sau →</button>
+-            </div>
+-          </div>
+-          ${pmsHtml}
+-        `;
+-      } else {
+-        const findHtml = findings.length ? findings.map(f => {
+-          const repairHtml = (f.repair_work_orders || []).length
+-            ? f.repair_work_orders.map(w => `<a href="${deskRouteUrl('SHD Work Order', w.work_order)}">${frappe.utils.escape_html(view.title('SHD Work Order',w.work_order,w.scope || 'Gói công việc'))}</a> (${frappe.utils.escape_html(statusLabel(w.status))})`).join(', ')
+-            : 'Không có gói sửa chữa hiển thị trong phạm vi quyền của bạn';
+-          return `
+-            <div style="border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px; margin-top: 6px; font-size: 12px;">
+-              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+-                <a href="${deskRouteUrl('SHD Finding', f.finding)}" style="font-weight: 700; font-family: 'JetBrains Mono', monospace;">${frappe.utils.escape_html(view.title('SHD Finding',f.finding,f.description || 'Bất thường'))}</a>
+-                <div>${findingStatusBadgeHtml(f.status)} <span class="badge" style="background: #F1F5F9; color: #334155;">${frappe.utils.escape_html(statusLabel(f.severity || ''))}</span></div>
+-              </div>
+-              <div style="margin-top: 4px; font-weight: 500;">${frappe.utils.escape_html(f.description || '')}</div>
+-              <div style="font-size: 11px; color: #475569; margin-top: 3px;">
+-                Kỳ PM: ${f.pm_occurrence ? `<a href="${deskRouteUrl('SHD PM Occurrence', f.pm_occurrence.occurrence)}">${frappe.utils.escape_html(view.title('SHD PM Occurrence',f.pm_occurrence.occurrence,'Kỳ bảo trì nguồn'))}</a> (Kỳ #${frappe.utils.escape_html(f.pm_occurrence.period_key)})` : '-'}
+-                · Người phụ trách: ${frappe.utils.escape_html(view.person(f.service_owner))} · Hạn: ${frappe.utils.escape_html(f.due_at_local || '-')}
+-              </div>
+-              <div style="font-size: 11px; color: #475569; margin-top: 2px;">
+-                Sự cố: ${f.incident ? `<a href="${deskRouteUrl('SHD Incident', f.incident.incident)}">${frappe.utils.escape_html(view.title('SHD Incident',f.incident.incident,'Sự cố liên quan'))}</a> (${frappe.utils.escape_html(statusLabel(f.incident.status))})` : 'Chưa phát sinh'}
+-                · Ca sửa (WO): ${repairHtml}
+-              </div>
+-              ${f.pm_occurrence ? `
+-                <div style="margin-top: 6px;">
+-                  <button type="button" class="btn btn-default btn-xs eq-open-pm-occ shd-tech-inline-btn" data-occ="${frappe.utils.escape_html(f.pm_occurrence.occurrence)}">Xử lý bảo trì và bất thường</button>
+-                </div>
+-              ` : ''}
+-            </div>
+-          `;
+-        }).join('') : '<div style="padding: 16px; text-align: center; color: #64748B; font-size: 12px;">Không có bất thường nào phù hợp bộ lọc.</div>';
+-
+-        tabBodyHtml = `
+-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+-            <select class="form-control input-sm eq-find-status" style="width: 190px; max-width: 100%;">
+-              <option value="">Tất cả trạng thái bất thường</option>
+-              <option value="Open" ${histState.finding_status === 'Open' ? 'selected' : ''}>Mới phát hiện</option>
+-              <option value="Monitoring" ${histState.finding_status === 'Monitoring' ? 'selected' : ''}>Đang theo dõi</option>
+-              <option value="Repair pending" ${histState.finding_status === 'Repair pending' ? 'selected' : ''}>Chờ sửa chữa</option>
+-              <option value="Reviewed" ${histState.finding_status === 'Reviewed' ? 'selected' : ''}>Đã xử lý</option>
+-            </select>
+-            <div style="display: flex; gap: 6px;">
+-              <button type="button" class="btn btn-default btn-xs eq-find-prev shd-tech-inline-btn" ${findPage.offset <= 0 ? 'disabled' : ''}>← Trước</button>
+-              <button type="button" class="btn btn-default btn-xs eq-find-next shd-tech-inline-btn" ${!findPage.has_more ? 'disabled' : ''}>Sau →</button>
+-            </div>
+-          </div>
+-          ${findHtml}
+-        `;
+-      }
+-
+-      $pane.html(`
+-        <div class="shd-tech-card">
+-          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+-            <div>
+-              <div style="font-size: 16px; font-weight: 700;">
+-                <a href="${deskRouteUrl('SHD Equipment', eq.equipment)}">${frappe.utils.escape_html(eq.equipment_code || eq.equipment)}</a>
+-                · ${frappe.utils.escape_html(eq.model || '')}
+-              </div>
+-              <div style="font-size: 12px; color: #475569; margin-top: 2px;">
+-                Serial: <strong>${frappe.utils.escape_html(eq.serial_number || '')}</strong>
+-                · Mức quan trọng: <strong>${frappe.utils.escape_html(eq.criticality || 'Chưa phân loại')}</strong>
+-                · Trạng thái: <strong>${frappe.utils.escape_html(eq.status==='Active'?'Đang hoạt động':statusLabel(eq.status || ''))}</strong>
+-              </div>
+-              <div style="font-size: 12px; color: #475569; margin-top: 2px;">
+-                Khách hàng: <strong>${frappe.utils.escape_html(eq.customer || '')}</strong> · Địa điểm: ${frappe.utils.escape_html(eq.site_title || eq.site || '')} (${frappe.utils.escape_html(eq.company || '')})
+-              </div>
+-            </div>
+-            <div>
+-              <button type="button" class="btn btn-primary btn-sm eq-btn-open-pm-ws shd-tech-inline-btn">Mở bảo trì và bất thường</button>
+-            </div>
+-          </div>
+-          ${cfgPairs ? `<div class="eq-config" style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px;">${cfgPairs}</div>` : ''}
+-          <div class="eq-compatible" style="margin-top: 8px;">
+-            <div style="font-size: 11px; font-weight: 600; color: #475569; margin-bottom: 3px;">Phụ tùng tương thích (${frappe.utils.escape_html(eq.model || '')}):</div>
+-            <div style="display: flex; flex-wrap: wrap; gap: 4px;">${compatHtml}</div>
+-          </div>
+-          <div class="shd-tech-row-3" style="margin-top: 10px;">
+-            <div style="padding: 8px; border: 1px solid #E2E8F0; border-radius: 6px; background: #F8FAFC; font-size: 12px;">Công việc đang mở: <strong>${sum.open_work_orders || 0}</strong></div>
+-            <div style="padding: 8px; border: 1px solid #E2E8F0; border-radius: 6px; background: #F8FAFC; font-size: 12px;">Kỳ PM đang mở: <strong>${sum.open_pm_occurrences || 0}</strong> (Kế hoạch hiệu lực: ${sum.active_pm_plans || 0})</div>
+-            <div style="padding: 8px; border: 1px solid #E2E8F0; border-radius: 6px; background: #FEF2F2; font-size: 12px;">Bất thường chưa xử lý: <strong style="color: #B91C1C;">${sum.open_findings || 0}</strong></div>
+-          </div>
+-        </div>
+-
+-        <div class="shd-tech-card">
+-          <div style="display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid #E2E8F0; padding-bottom: 8px; margin-bottom: 8px;">
+-            <button type="button" class="btn btn-xs eq-tab-btn shd-tech-inline-btn ${activeTab === 'wo' ? 'btn-primary' : 'btn-default'}" data-tab="wo">Lịch sử công việc</button>
+-            <button type="button" class="btn btn-xs eq-tab-btn shd-tech-inline-btn ${activeTab === 'pm' ? 'btn-primary' : 'btn-default'}" data-tab="pm">Kế hoạch & Lịch sử PM</button>
+-            <button type="button" class="btn btn-xs eq-tab-btn shd-tech-inline-btn ${activeTab === 'finding' ? 'btn-primary' : 'btn-default'}" data-tab="finding">Bất thường & Ca sửa (${sum.open_findings || 0} mở)</button>
+-          </div>
+-          ${tabBodyHtml}
+-        </div>
+-      `);
+-      foldDetails($pane.find('.eq-config,.eq-compatible'),'Cấu hình & phụ tùng tương thích');
+-      $pane.children().first().append(view.source('SHD Equipment',eq.equipment));
+-    }
++      if(pageContext?.openFinding)return pageContext.openFinding(finding,selectedEqId);
++      if(finding.pm_occurrence)return openPmWorkspace(()=>loadProfile(selectedEqId),finding.pm_occurrence.occurrence,selectedEqId,{finding:finding.finding});
++    });
++    $wrapper.on('click','.eq-back-finding',()=>loadProfile(selectedEqId));
+ 
+     async function loadProfile(eqId) {
++      const sequence=++profileSequence;
++      const search=$wrapper.find('.eq-wo-search'),restoreSearch=search.is(':focus'),cursor=search[0]?.selectionStart;
+       if (!eqId) {
+         profileData = null;
+         renderProfile();
+@@ -3258,9 +3163,12 @@
+           type: 'POST',
+           args: { equipment_id: eqId, ...histState }
+         });
++        if(sequence!==profileSequence)return;
+         profileData = (res && res.message && res.message.data) || null;
+         await view.load(profileData);
++        if(sequence!==profileSequence)return;
+         renderProfile();
++        if(restoreSearch){const input=$wrapper.find('.eq-wo-search')[0];if(input){input.focus({preventScroll:true});input.setSelectionRange(cursor,cursor);}}
+       } catch (err) {
+         $wrapper.find('.eq-profile-pane').html(`<div class="shd-tech-card" style="background: #FEF2F2; color: #991B1B; font-size: 12px;">${frappe.utils.escape_html(extractServerError(err))}</div>`);
+       }
+@@ -3319,7 +3227,7 @@
+       const id = $(this).attr('data-eq');
+       if (id) {
+         selectedEqId = id;
+-        histState = { wo_offset: 0, wo_limit: 8, wo_status: '', pm_offset: 0, pm_limit: 8, pm_status: '', finding_offset: 0, finding_limit: 8, finding_status: '' };
++        histState = { wo_offset: 0, wo_limit: 8, wo_status: '', wo_group: 'active', wo_search: '', pm_offset: 0, pm_limit: 8, pm_status: '', finding_offset: 0, finding_limit: 8, finding_status: '' };
+         renderDirectory();
+         loadProfile(id);
+       }
+@@ -3362,13 +3270,14 @@
+     $wrapper.children('.shd-tech-card').first().addClass('eq-list-tools');
+     canvas.refresh();
+     if (dialog) dialog.show();
+-    loadAll(initialEquipment);
+-    return {refresh(id){if(id)canvas.open();return loadAll(id);}};
++    const ready=loadAll(initialEquipment);
++    return {ready,openWork:openEquipmentWork,refresh(id,keepWork=false){if(!keepWork)selectedEquipmentWork=null;if(id)canvas.open();return loadAll(id);}};
+   }
+ 
+   function openPmWorkspace(refreshParent, initialOccurrence, initialEquipment, pageContext) {
+     const view = createPresentation();
+-    let pmMode='periods', pmPanel='checklist';
++    let pmMode='periods', pmPanel=pageContext?.finding?'findings':'checklist';
++    let selectedFinding=pageContext?.finding || null;
+     ensureTechWorkspaceStyles();
+ 
+     let wsData = null;
+@@ -3385,7 +3294,7 @@
+       return formatLocalDatetime(new Date(Date.now() + serverClockDeltaMs));
+     }
+ 
+-    const dialog = !pageContext && workspaceDialog({
++    const dialog = !pageContext?.host && workspaceDialog({
+       title: 'Bảo trì định kỳ & Bất thường',
+       size: 'extra-large'
+     });
+@@ -3447,10 +3356,30 @@
+     (pageContext?.host || dialog.$body).html($wrapper);
+ 
+     const drafts=draftGuard($wrapper, '.pm-detail-pane input,.pm-detail-pane select,.pm-detail-pane textarea,.pm-findings-queue-card input,.pm-findings-queue-card select');
++    function checklistDraft(){
++      syncDraftFindingsFromDom();
++      const steps=$wrapper.find('.pm-step-row').map((_,row)=>({key:row.dataset.key,
++        values:['result','value','reason','notes'].map(field=>$(row).find('.pm-step-'+field).val())})).get();
++      return steps.some(step=>step.values.some(Boolean)) || draftFindings.length
++        ? {occurrence:selectedOccId,steps,findings:[...draftFindings],customTime:$wrapper.find('.pm-custom-time').is(':checked'),at:$wrapper.find('.pm-complete-at').val()} : null;
++    }
++    function restoreChecklist(draft){
++      if(!draft || draft.occurrence!==selectedOccId || wsData?.selected_occurrence?.status!=='Scheduled')return;
++      draft.steps.forEach(step=>{
++        const row=$wrapper.find('.pm-step-row').filter((_,node)=>node.dataset.key===step.key);
++        ['result','value','reason','notes'].forEach((field,i)=>row.find('.pm-step-'+field).val(step.values[i]));
++        row.find('.pm-step-reason').parent().prop('hidden',!['Not applicable','Not performed'].includes(step.values[0]));
++      });
++      $wrapper.find('.pm-custom-time').prop('checked',draft.customTime);
++      $wrapper.find('.pm-complete-at').val(draft.at).prop('hidden',!draft.customTime);
++      drafts.dirty=true;updateProgress();
++    }
+     async function runPmCommand(command, payload, freezeMsg) {
+       if (isSubmitting) return null;
+       isSubmitting = true;
++      $wrapper.prop('inert',true).attr('aria-busy','true');
+       const key = intent.key(command, payload);
++      const draft=command==='complete_pm'?null:checklistDraft();
+       try {
+         const res = await executeCommand(command, payload, key, freezeMsg || 'Đang xử lý nghiệp vụ PM...');
+         intent.clear();
+@@ -3462,6 +3391,7 @@
+           : selectedOccId;
+         if (command === 'complete_pm') draftFindings = [];
+         await loadPmWorkspace(nextOcc);
++        restoreChecklist(draft);
+         if (typeof refreshParent === 'function') refreshParent();
+         return res;
+       } catch (err) {
+@@ -3473,6 +3403,7 @@
+         return null;
+       } finally {
+         isSubmitting = false;
++        $wrapper.prop('inert',false).attr('aria-busy','false');
+       }
+     }
+ 
+@@ -3576,12 +3507,9 @@
+     function renderFindingCardHtml(f, caps) {
+       const repairWosHtml = (f.repair_work_orders || []).length
+         ? f.repair_work_orders.map(w => `
+-            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px;">
+-              <span>Ca sửa: <a href="${deskRouteUrl('SHD Work Order', w.work_order)}" style="font-weight: 600;">${frappe.utils.escape_html(view.title('SHD Work Order',w.work_order,w.scope || 'Gói công việc'))}</a> (${frappe.utils.escape_html(statusLabel(w.status))})</span>
+-              <button type="button" class="btn btn-default btn-xs pm-btn-open-wo-disp shd-tech-inline-btn" data-wo="${frappe.utils.escape_html(w.work_order)}">Điều phối gói</button>
+-            </div>
++            <p><button type="button" class="btn btn-default pm-btn-open-wo-tech" data-wo="${frappe.utils.escape_html(w.work_order)}">Xem ca sửa · ${frappe.utils.escape_html(statusLabel(w.status))}</button></p>
+           `).join('')
+-        : (f.incident && caps.can_create_repair_wo
++        : (f.status==='Repair pending' && f.incident && caps.can_create_repair_wo
+           ? `<button type="button" class="btn btn-primary btn-xs pm-btn-create-repair-wo shd-tech-inline-btn" data-inc="${frappe.utils.escape_html(f.incident.incident)}" data-scope="${frappe.utils.escape_html(f.description || '')}">Tạo gói sửa chữa</button>`
+           : '<span style="color: #64748B;">Không có gói sửa chữa hiển thị trong phạm vi quyền của bạn</span>');
+ 
+@@ -3589,7 +3517,7 @@
+         ? `
+           <div class="shd-tech-row-2" style="margin-top: 6px;">
+             <select class="form-control input-sm pm-find-disp" data-finding="${frappe.utils.escape_html(f.finding)}">
+-              <option value="Repair">Chuyển thành ca sửa</option>
++              <option value="">Chọn hướng xử lý</option><option value="Repair">Chuyển thành ca sửa</option>
+               <option value="Monitor">Theo dõi tiếp</option>
+               <option value="No fault">Đã rà soát, không lỗi</option>
+             </select>
+@@ -3599,12 +3527,9 @@
+         ` : '';
+ 
+       return `
+-        <div style="border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px; margin-top: 6px; font-size: 12px;">
+-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+-            <a href="${deskRouteUrl('SHD Finding', f.finding)}" style="font-weight: 700; font-family: 'JetBrains Mono', monospace;">${frappe.utils.escape_html(view.title('SHD Finding',f.finding,f.description || 'Bất thường'))}</a>
+-            <div>${findingStatusBadgeHtml(f.status)} <span class="badge" style="background: #F1F5F9; color: #334155;">${frappe.utils.escape_html(statusLabel(f.severity || ''))}</span></div>
+-          </div>
+-
++        <details class="shd-finding-detail" data-finding="${frappe.utils.escape_html(f.finding)}">
++          <summary><strong>${frappe.utils.escape_html(f.description || 'Bất thường')}</strong><span>${frappe.utils.escape_html(statusLabel(f.status))} · ${frappe.utils.escape_html(statusLabel(f.severity))}</span></summary>
++          <div class="shd-finding-content">
+           <div style="font-size: 11px; color: #475569; margin-top: 2px;">
+             Máy: <a href="${deskRouteUrl('SHD Equipment', f.equipment)}">${frappe.utils.escape_html(f.equipment_code || f.equipment)}</a>
+             ${f.pm_occurrence ? ` · Kỳ PM: <a href="${deskRouteUrl('SHD PM Occurrence', f.pm_occurrence.occurrence)}">${frappe.utils.escape_html(view.title('SHD PM Occurrence',f.pm_occurrence.occurrence,'Kỳ bảo trì nguồn'))}</a>` : ''}
+@@ -3616,7 +3541,9 @@
+           </div>
+           <div style="font-size: 11px; margin-top: 4px;">${repairWosHtml}</div>
+           ${classifyHtml}
+-        </div>
++          ${view.source('SHD Finding',f.finding)}
++          </div>
++        </details>
+       `;
+     }
+ 
+@@ -3636,19 +3563,14 @@
+       const nowStr = currentServerDatetime();
+       const canExec = occ.status === 'Scheduled' && caps.can_complete_pm && wo && wo.can_complete_pm_now;
+ 
+-      let woWarningHtml = '';
+-      if (occ.status === 'Scheduled' && (!wo || !wo.can_complete_pm_now)) {
+-        woWarningHtml = `
+-          <div style="margin-top: 8px; padding: 8px; border-radius: 6px; background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; font-size: 12px;">
+-            <div>Gói bảo trì đang ở trạng thái <strong>${frappe.utils.escape_html(wo ? statusLabel(wo.status) : 'Chưa tạo')}</strong>. Để ghi kết quả kiểm tra, kỹ thuật viên cần bắt đầu lượt tác nghiệp trước.</div>
+-            ${wo ? `
+-              <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px;">
+-                <button type="button" class="btn btn-default btn-xs pm-btn-open-wo-disp shd-tech-inline-btn" data-wo="${frappe.utils.escape_html(wo.work_order)}">Điều phối gói</button>
+-                <button type="button" class="btn btn-primary btn-xs pm-btn-open-wo-tech shd-tech-inline-btn" data-wo="${frappe.utils.escape_html(wo.work_order)}">Tác nghiệp KTV</button>
+-              </div>
+-            ` : ''}
+-          </div>
+-        `;
++      let woWarningHtml='';
++      if(occ.status==='Scheduled' && !canExec){
++        const planned=wo && ['Planned','Assigned'].includes(wo.status);
++        const canAssign=planned && caps.can_generate_pm;
++        const canStart=wo?.status==='Assigned' && caps.can_complete_pm && (frappe.session.user==='Administrator' || (frappe.user_roles || []).includes('AIS Service Manager') || wo.technician===frappe.session.user);
++        const message=!wo?'Chưa có gói bảo trì. Cần điều phối kiểm tra nguồn công việc.':wo.status==='Planned'?'Cần phân công kỹ thuật viên trước khi kiểm tra.':wo.status==='Assigned'?'Cần bắt đầu lượt tác nghiệp trước khi ghi checklist.':'Hiện chưa có quyền hoặc điều kiện ghi kết quả kỳ này.';
++        woWarningHtml=`<div class="shd-next-step"><p>${frappe.utils.escape_html(message)}</p>
++          ${canStart?`<button type="button" class="btn btn-primary pm-btn-open-wo-tech" data-panel="start" data-wo="${frappe.utils.escape_html(wo.work_order)}">Bắt đầu lượt ở M03</button>`:canAssign?`<button type="button" class="btn btn-primary pm-btn-open-wo-disp" data-wo="${frappe.utils.escape_html(wo.work_order)}">${wo.technician?'Đổi lịch / KTV':'Phân công'}</button>`:''}</div>`;
+       }
+ 
+       const postponeCardHtml = (occ.status === 'Scheduled' && caps.can_postpone_pm) ? `
+@@ -3682,13 +3604,13 @@
+         const rangeInfo = (step.min != null || step.max != null)
+           ? ` (Ngưỡng: ${step.min != null ? step.min : '-'} .. ${step.max != null ? step.max : '-'})`
+           : '';
+-        if (occ.status === 'Completed') {
++        if (occ.status === 'Completed' || !canExec) {
+           const valDisplay = (obs.value !== null && obs.value !== undefined) ? `${obs.value} ${obs.unit || stepUnit}` : 'Không đo';
+           return `
+             <div style="border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px; margin-top: 6px; font-size: 12px;">
+               <div style="display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap;">
+                 <strong>#${i + 1}: ${frappe.utils.escape_html(step.label || step.key)}</strong>
+-                <span class="badge" style="background: ${obs.result === 'Abnormal' ? '#FEE2E2' : '#ECFDF5'}; color: ${obs.result === 'Abnormal' ? '#B91C1C' : '#047857'};">${frappe.utils.escape_html(statusLabel(obs.result || ''))}</span>
++                <span class="badge" style="background: ${!obs.result?'#F1F5F9':obs.result === 'Abnormal' ? '#FEE2E2' : '#ECFDF5'}; color: ${obs.result === 'Abnormal' ? '#B91C1C' : '#047857'};">${frappe.utils.escape_html(statusLabel(obs.result || 'Chưa kiểm tra'))}</span>
+               </div>
+               <div style="font-size: 11px; color: #475569; margin-top: 3px;">
+                 Giá trị: <strong>${frappe.utils.escape_html(valDisplay)}</strong>
+@@ -3746,35 +3668,15 @@
+         : '<div style="font-size: 12px; color: #64748B; margin-top: 4px;">Chưa có Finding nào được ghi nhận trong kỳ PM này.</div>';
+ 
+       $pane.html(`
+-        <div class="shd-tech-card">
+-          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap;">
+-            <div>
+-              <div style="font-size: 15px; font-weight: 700;">
+-                <a href="${deskRouteUrl('SHD PM Occurrence', occ.occurrence)}">${frappe.utils.escape_html(view.title('SHD PM Occurrence',occ.occurrence,'Bảo trì · '+ui.time(occ.due_original,true)))}</a>
+-                ${view.source('SHD PM Occurrence',occ.occurrence,'<span>Phiên bản kế hoạch '+occ.plan_version+'</span>')}
+-              </div>
+-              <div style="font-size: 12px; color: #475569; margin-top: 2px;">
+-                Thiết bị: <strong>${frappe.utils.escape_html(occ.equipment_code || occ.equipment)}</strong> (${frappe.utils.escape_html(occ.equipment_model || '')} · S/N: ${frappe.utils.escape_html(occ.serial_number || '')})
+-                · Khách hàng: ${frappe.utils.escape_html(occ.customer || '')} · ${frappe.utils.escape_html(occ.site_title || occ.site || '')}
+-              </div>
+-              <div style="font-size: 12px; color: #0F172A; margin-top: 4px;">
+-                Hạn PM gốc: <strong>${frappe.utils.escape_html(occ.due_original || '-')}</strong>
+-                · Hạn điều chỉnh: <strong>${frappe.utils.escape_html(occ.due_adjusted || 'Không hoãn')}</strong>
+-                ${occ.completed_at ? ` · Hoàn thành lúc: <strong>${frappe.utils.escape_html(occ.completed_at)}</strong>` : ''}
+-              </div>
+-              <div style="font-size: 11px; color: #475569; margin-top: 2px;">
+-                Gói bảo trì: ${wo ? `<a href="${deskRouteUrl('SHD Work Order', wo.work_order)}">${frappe.utils.escape_html(view.title('SHD Work Order',wo.work_order,wo.subject || wo.scope || 'Gói công việc'))}</a> (${frappe.utils.escape_html(statusLabel(wo.status))}, KTV: ${frappe.utils.escape_html(view.person(wo.technician))})` : 'Chưa có'}
+-              </div>
+-            </div>
+-            <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+-              ${pmDueBadgeHtml(occ.pm_due_state)}
+-              <span class="badge" style="background: #E0E7FF; color: #3730A3;">${frappe.utils.escape_html(statusLabel(occ.status))}</span>
+-              <button type="button" class="btn btn-default btn-xs pm-btn-view-eq shd-tech-inline-btn" data-eq="${frappe.utils.escape_html(occ.equipment)}">Xem hồ sơ máy</button>
+-            </div>
+-          </div>
+-          ${postHistHtml}
++        <header class="shd-detail-heading">
++          <div class="shd-detail-toolbar"><h3>${frappe.utils.escape_html(view.title('SHD PM Occurrence',occ.occurrence,'Bảo trì · '+ui.time(occ.due_original,true)))}</h3><span>${pmDueBadgeHtml(occ.pm_due_state)} ${frappe.utils.escape_html(statusLabel(occ.status))}</span></div>
++          <p>${frappe.utils.escape_html(occ.equipment_code || '')} · ${frappe.utils.escape_html(occ.equipment_model || '')} · ${frappe.utils.escape_html(occ.site_title || '')}${wo?.technician?' · '+frappe.utils.escape_html(view.person(wo.technician)):''}</p>
++          <p>Hạn gốc <strong>${ui.time(occ.due_original,true)}</strong>${occ.due_adjusted?' · Hoãn đến <strong>'+ui.time(occ.due_adjusted,true)+'</strong>':''}${occ.completed_at?' · Hoàn thành '+ui.time(occ.completed_at):''}</p>
++          ${wo?`<button type="button" class="btn btn-default pm-btn-open-wo-tech" data-wo="${frappe.utils.escape_html(wo.work_order)}">Xem công việc bảo trì</button>`:''}
+           ${woWarningHtml}
+-        </div>
++        </header>
++        <section class="pm-context-source"><p>Phiên bản kế hoạch ${occ.plan_version} · Serial ${frappe.utils.escape_html(occ.serial_number || '')}</p>${view.source('SHD PM Occurrence',occ.occurrence)}${wo?view.source('SHD Work Order',wo.work_order):''}</section>
++        ${postHistHtml}
+ 
+         ${postponeCardHtml}
+ 
+@@ -3785,7 +3687,7 @@
+           </div>
+           ${checklistRowsHtml}
+ 
+-          ${occ.status === 'Scheduled' ? `
++          ${canExec ? `
+             <div style="margin-top: 12px; border-top: 1px solid #E2E8F0; padding-top: 10px;">
+               <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                 <span style="font-weight: 600; font-size: 13px;">Bất thường phát hiện khi kiểm tra</span>
+@@ -3892,11 +3794,12 @@
+         if (postpone.length) $('<details class="shd-form-details"><summary>Hoãn lịch bảo trì</summary></details>').append(postpone).appendTo(history);
+         const past=pane.find('.pm-post-history').detach();
+         history.append(past.length?past:'<p class="shd-compact-note">Chưa có lần điều chỉnh hạn.</p>');
++        history.append(pane.find('.pm-context-source').detach());
+         const navHost=$('<div></div>').insertAfter(pane.children().first());
+         sectionTabs(navHost,[
+-          {key:'checklist',label:'Kiểm tra',nodes:pane.find('[data-section="pm-checklist"]')},
++          {key:'checklist',label:wsData?.selected_occurrence?.status==='Completed'?'Kết quả kiểm tra':'Kiểm tra',nodes:pane.find('[data-section="pm-checklist"]')},
+           {key:'findings',label:`Bất thường kỳ này (${wsData?.selected_occurrence?.findings?.length || 0})`,nodes:pane.find('[data-section="pm-occ-findings"]')},
+-          {key:'history',label:'Lịch sử & hoãn lịch',nodes:history}
++          {key:'history',label:'Hồ sơ & lịch sử',nodes:history}
+         ],pmPanel,key=>{pmPanel=key;});
+       }
+       pane.find('.pm-step-row').each(function(){
+@@ -3911,8 +3814,26 @@
+         const select=$(this), card=select.closest('.shd-tech-row-2'), action=card.next('button');
+         if (!card.parent('details').length) foldDetails(card.add(action),'Phân loại hướng xử lý');
+       });
++      if(selectedFinding){
++        pane.find('.shd-finding-detail').each(function(){this.open=this.dataset.finding===selectedFinding;});
++      }
++      const progress=pane.find('.pm-check-progress');progress.remove();
++      if(pane.find('.pm-step-result').length){
++        $('<p class="pm-check-progress" role="status"></p>').insertBefore(pane.find('.pm-btn-complete').closest('.shd-tech-row-2'));
++        updateProgress();
++      }
+       canvas.refresh();
+     }
++    function updateProgress(){
++      const fields=$wrapper.find('.pm-step-result');
++      $wrapper.find('.pm-check-progress').text(`${fields.filter((_,node)=>Boolean(node.value)).length}/${fields.length} bước đã đánh giá`);
++    }
++    $wrapper[0].addEventListener('toggle',event=>{
++      if(event.target.matches('.shd-finding-detail') && event.target.open){
++        $wrapper.find('.shd-finding-detail').each(function(){if(this!==event.target)this.open=false;});
++      }
++    },true);
++    $wrapper.on('change input','.pm-step-result,.pm-step-value',updateProgress);
+     $wrapper.on('change','.pm-step-result',function(){
+       $(this).closest('.pm-step-row').find('.pm-step-reason').parent().prop('hidden',!['Not applicable','Not performed'].includes(this.value));
+     });
+@@ -3930,6 +3851,7 @@
+     $wrapper.on('click', '.pm-occ-row', function() {
+       const id = $(this).attr('data-occ');
+       if (id && !isSubmitting) {
++        if(id===selectedOccId){canvas.open();return;}
+         if(drafts.dirty){const row=this;drafts.run(()=>$(row).trigger('click'));return;}
+         draftFindings = [];
+         selectedOccId = id;
+@@ -4036,10 +3958,11 @@
+ 
+     $wrapper.on('click', '.pm-btn-classify-finding', async function() {
+       const findingId = $(this).attr('data-finding');
+-      const disposition = $wrapper.find(`.pm-find-disp[data-finding="${findingId}"]`).val();
+-      const reason = ($wrapper.find(`.pm-find-reason[data-finding="${findingId}"]`).val() || '').trim();
+-      if (!findingId || !reason) {
+-        frappe.msgprint('Vui lòng nhập lý do phân loại bất thường.');
++      const card=$(this).closest('.shd-finding-detail');
++      const disposition = card.find('.pm-find-disp').val();
++      const reason = (card.find('.pm-find-reason').val() || '').trim();
++      if (!findingId || !disposition || !reason) {
++        frappe.msgprint('Chọn hướng xử lý và nhập lý do phân loại bất thường.');
+         return;
+       }
+       await runPmCommand('classify_finding', { finding: findingId, disposition, reason }, 'Đang phân loại bất thường...');
+@@ -4059,15 +3982,17 @@
+     });
+ 
+     $wrapper.on('click', '.pm-btn-view-eq', function() {
+-      if (pageContext) return pageContext.openEquipment($(this).attr('data-eq'));
+-      openEquipmentProfile(() => { loadPmWorkspace(selectedOccId); if (typeof refreshParent === 'function') refreshParent(); }, $(this).attr('data-eq'));
+-    });
+-    $wrapper.on('click', '.pm-btn-open-wo-disp', function() {
+-      if (pageContext) return routeToDispatch($(this).attr('data-wo'));
+-      openDispatchSchedule(() => { loadPmWorkspace(selectedOccId); if (typeof refreshParent === 'function') refreshParent(); }, $(this).attr('data-wo'));
+-    });
+-    $wrapper.on('click', '.pm-btn-open-wo-tech', function() {
+-      openTechnicianWorkspace(() => { loadPmWorkspace(selectedOccId); if (typeof refreshParent === 'function') refreshParent(); }, $(this).attr('data-wo'));
++      const run=()=>pageContext?.openEquipment? pageContext.openEquipment(this.dataset.eq):routeToMaintenance({equipment:this.dataset.eq});
++      drafts.run(run);
++    });
++    function returnContext(){return {page:'shd-maintenance',section:'pm',equipment:filters.equipment || wsData?.selected_occurrence?.equipment,occurrence:selectedOccId,finding:selectedFinding};}
++    $wrapper.on('click','.pm-btn-open-wo-disp',function(){drafts.run(()=>routeToDispatch(this.dataset.wo,{edit:true,return_to:returnContext()}));});
++    $wrapper.on('click','.pm-btn-open-wo-tech',function(){
++      const id=this.dataset.wo;
++      drafts.run(()=>{
++        frappe.route_options={work_order:id,view:'tech',work_action:this.dataset.panel,return_to:returnContext()};
++        frappe.set_route('shd-dispatch');
++      });
+     });
+ 
+     const canvas=singleCanvas($wrapper,{queue:'.shd-tech-grid > .shd-tech-card',detail:'.pm-detail-pane',
+@@ -4076,7 +4001,10 @@
+     if (dialog) dialog.show();
+     loadPmWorkspace(selectedOccId);
+     return {
+-      refresh(occurrence, equipment) {
++      guard:fn=>drafts.run(fn),
++      refresh(occurrence, equipment, options = {}) {
++        selectedFinding=options.finding || null;
++        pmPanel=selectedFinding?'findings':'checklist';
+         if(occurrence)canvas.open();
+         if (equipment !== undefined) {
+           filters.equipment = equipment || '';
+@@ -5067,12 +4995,14 @@
+     singleCanvas,
+     openIntake,
+     statusLabel,
++    workScope,
+     listWorkspaceRecords,
+     openMaster,
+     openSlaQueue,
+     openDispatchSchedule,
+     routeToDispatch,
+     openTechnicianWorkspace,
++    openWorkDetail,
+     openEquipmentProfile,
+     openPmWorkspace,
+     openKpiDashboard,
+--- a/apps/smart_helpdesk/smart_helpdesk/public/css/operations_ui.css
++++ b/apps/smart_helpdesk/smart_helpdesk/public/css/operations_ui.css
+@@ -13,7 +13,7 @@
+ .shd-source :is(code,a,button) {display:inline-block;margin:4px 8px 4px 0;overflow-wrap:anywhere;}
+ .shd-subnav {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+ .shd-subnav button {border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px;background:white;color:#334155;}
+-.shd-subnav [aria-selected=true] {background:#eff6ff;color:#1d4ed8;border-color:#1d4ed8;font-weight:600;}
++.shd-subnav :is([aria-selected=true],[aria-pressed=true]) {background:#eff6ff;color:#1d4ed8;border-color:#1d4ed8;font-weight:600;}
+ .shd-form-details {border:1px solid #e2e8f0;border-radius:12px;padding:12px;background:white;}
+ .shd-form-details>summary {cursor:pointer;font-weight:600;padding:4px;}
+ .shd-form-details[open]>summary {margin-bottom:12px;}
+@@ -124,3 +124,53 @@
+ }
+ 
+ .layout-main-section .shd-m02 {padding:16px;}
++
++/* Detail surfaces share one reading order: context, next action, selected content. */
++.shd-detail-toolbar,.shd-next-step,.shd-work-actions,.eq-context-metrics,.shd-inline-pages {display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
++.shd-detail-toolbar {justify-content:space-between;margin-bottom:16px;}
++.shd-detail-heading {padding:0 0 16px;border-bottom:1px solid #e2e8f0;margin-bottom:16px;}
++.shd-detail-heading h3 {font:600 18px/1.4 Inter,system-ui,sans-serif;margin:0 0 8px;overflow-wrap:anywhere;}
++.shd-detail-heading p {margin:4px 0;color:#475569;font-size:14px;}
++.shd-next-step {justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:16px;}
++.shd-next-step p {margin:4px 0 0;max-width:68ch;}
++.shd-work-detail .shd-subnav [aria-current=page] {background:#eff6ff;color:#1d4ed8;border-color:#1d4ed8;font-weight:600;}
++.shd-detail-facts {display:grid;grid-template-columns:160px minmax(0,1fr);gap:8px 16px;margin:16px 0;}
++.shd-detail-facts :is(dt,dd) {margin:0;overflow-wrap:anywhere;}
++.shd-detail-facts dt {color:#475569;font-weight:400;}
++.shd-work-content h4 {font-size:14px;font-weight:600;margin:16px 0 8px;}
++.shd-work-editor {margin-top:16px;}
++.shd-work-editor .shd-tech-card {border:0!important;padding:0!important;background:white!important;}
++.shd-result-summary {max-width:80ch;overflow-wrap:anywhere;}
++.shd-work-actions {margin-top:24px;}
++.shd-visit-result,.shd-finding-detail,.shd-plan-summary {border:1px solid #e2e8f0;border-radius:12px;padding:12px 16px;margin:12px 0;background:white;}
++.shd-visit-result>summary,.shd-finding-detail>summary {cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;font-size:14px;overflow-wrap:anywhere;}
++.shd-visit-result>summary>span:last-child {grid-column:1/-1;color:#475569;font-size:13px;}
++.shd-finding-content {border-top:1px solid #e2e8f0;margin-top:16px;padding-top:8px;}
++.eq-context-metrics {margin-bottom:16px;}
++.shd-single-canvas .eq-profile-pane .eq-context-metrics {display:flex;}
++.eq-context-metrics button {background:transparent;border:0;color:#1d4ed8;padding:4px 0;font-size:13px;}
++.eq-context-metrics button+button {border-left:1px solid #e2e8f0;padding-left:12px;}
++.shd-record-row {display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;text-align:left;padding:16px 8px;border:0;border-bottom:1px solid #e2e8f0;background:white;color:#0f172a;font:14px/1.5 Inter,system-ui,sans-serif;}
++.shd-record-row:hover {background:#f8fafc;}
++.shd-record-row:focus-visible,.shd-work-detail button:focus-visible {outline:2px solid #1d4ed8;outline-offset:2px;}
++.shd-record-row .shd-list-title {display:grid;gap:4px;min-width:0;}
++.shd-record-row small,.shd-row-date {font-size:13px;color:#475569;}
++.shd-record-row small {display:block;}
++.eq-work-row {display:grid;grid-template-columns:140px minmax(0,1fr) auto;}
++.shd-outcome-preview {font-size:13px;color:#475569;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
++.shd-history-tools {display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;}
++.shd-history-tools label {font-weight:400;margin:0;}
++.shd-history-tools .shd-subnav {margin:0 auto 0 0;}
++.shd-inline-pages {justify-content:flex-end;margin:16px 0;}
++.shd-single-canvas.shd-detail-open>.pm-mode-nav {display:none;}
++.pm-check-progress {color:#475569;font-size:14px;margin-top:16px;}
++.shd-module-page:has(.shd-detail-open)>.shd-module-heading {display:none;}
++@media(max-width:767px){
++ .eq-work-row {grid-template-columns:minmax(0,1fr);gap:8px;}
++ .shd-detail-facts {grid-template-columns:110px minmax(0,1fr);}
++ .shd-visit-result>summary,.shd-finding-detail>summary {grid-template-columns:minmax(0,1fr);}
++ .shd-history-tools>label {width:100%;}
++ .shd-record-row {flex-wrap:wrap;}
++ .shd-work-actions>.btn {flex:1 1 140px;}
++ .shd-next-step>.btn {width:100%;}
++}
+--- a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_dispatch/shd_dispatch.js
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_dispatch/shd_dispatch.js
+@@ -1,7 +1,7 @@
+ (() => {
+   const workOrder = 'SHD Work Order';
+   const archived = ['Customer accepted', 'Closed', 'Cancelled'];
+-  const reviewFields = ['name', 'scope', 'status', 'customer', 'site', 'technician', 'restored_at', 'accepted_at'];
++  const reviewFields = ['name', 'scope', 'status', 'customer', 'site', 'technician', 'scheduled_start', 'restored_at', 'accepted_at'];
+   const pageLength = 12;
+   const esc = value => frappe.utils.escape_html(String(value ?? ''));
+   const panes = {
+@@ -14,7 +14,8 @@
+     `<button type="button" class="btn btn-sm ${style}" data-action="${action}">${label}</button>`;
+ 
+   class WorkReview {
+-    constructor(host, archive, openTab) {
++    constructor(host, archive, openTab, isTech = false) {
++      this.isTech = isTech;
+       this.view = shd_operations.createPresentation();
+       this.archive = archive;
+       this.openTab = openTab;
+@@ -26,12 +27,12 @@
+       this.status = '';
+       this.root = $(`<div class="m03-review-grid shd-one-review">
+         <section class="m03-review-panel">
+-          <header><h3>${archive ? 'Gói đã nghiệm thu, đã đóng hoặc đã hủy' : 'Gói chờ khách nghiệm thu'}</h3></header>
++          <header><h3>${isTech ? 'Công việc kỹ thuật viên' : archive ? 'Gói đã nghiệm thu, đã đóng hoặc đã hủy' : 'Gói chờ khách nghiệm thu'}</h3></header>
+           <div class="m03-review-tools">
+             <input type="search" class="form-control m03-review-search" aria-label="Tìm gói công việc" placeholder="Tìm mã gói, nội dung hoặc khách hàng…">
+-            ${archive ? `<select class="form-control m03-review-status" aria-label="Trạng thái gói trong lịch sử">
++            ${archive || isTech ? `<select class="form-control m03-review-status" aria-label="Trạng thái gói trong lịch sử">
+               <option value="">Tất cả trạng thái</option>
+-              ${archived.map(status => `<option value="${status}">${esc(shd_operations.statusLabel(status))}</option>`).join('')}
++              ${(isTech ? ['Planned','Assigned','In progress','Technically complete',...archived] : archived).map(status => `<option value="${status}">${esc(shd_operations.statusLabel(status))}</option>`).join('')}
+             </select>` : ''}
+           </div>
+           <p class="m03-review-message" role="status"></p>
+@@ -54,10 +55,10 @@
+         this.page = 1;
+         this.load();
+       });
+-      this.root.on('click', '[data-work]', e => this.select(e.currentTarget.dataset.work));
++      this.root.on('click', '[data-work]', e => this.guard(()=>this.select(e.currentTarget.dataset.work)));
+       this.root.on('click', '[data-action]', e => this.run(e.currentTarget.dataset.action));
+       this.canvas=shd_operations.singleCanvas(this.root,{
+-        queue:'.m03-review-panel:not(.m03-review-detail)',detail:'.m03-review-detail',openOn:'[data-work]'
++        queue:'.m03-review-panel:not(.m03-review-detail)',detail:'.m03-review-detail',openOn:'[data-work]',guard:fn=>this.guard(fn)
+       });
+     }
+ 
+@@ -66,18 +67,13 @@
+       if (name) {
+         this.canvas.open();
+         this.selected = name;
+-        this.search = name;
+-        this.page = 1;
+-        this.status = '';
+-        this.root.find('.m03-review-search').val(name);
+-        this.root.find('.m03-review-status').val('');
+       }
+       const sequence = ++this.sequence;
+       const message = this.root.find('.m03-review-message').text('Đang tải gói công việc…');
+       try {
+         const rows = await shd_operations.listWorkspaceRecords(workOrder, {
+           fields: reviewFields,
+-          filters: {status: this.archive ? this.status || ['in', archived] : 'Technically complete'},
++          filters: {status: this.status || (this.isTech ? ['in',['Planned','Assigned','In progress','Technically complete']] : this.archive ? ['in',archived] : 'Technically complete')},
+           search: this.search, searchFields: ['name', 'scope', 'customer'],
+           page: this.page, pageLength
+         });
+@@ -96,7 +92,7 @@
+         paging.find('span').text(`Trang ${this.page}`);
+         paging.find('[data-action="prev"]').prop('disabled', this.page === 1);
+         paging.find('[data-action="next"]').prop('disabled', !next);
+-        this.select(this.rows.some(row => row.name === this.selected) ? this.selected : this.rows[0]?.name);
++        this.select(name);
+       } catch {
+         if (sequence !== this.sequence) return;
+         this.rows = [];
+@@ -110,61 +106,34 @@
+       this.selected = name;
+       const sequence = ++this.selectionSequence;
+       const list = this.root.find('.m03-review-rows');
+-      list.html(this.rows.map(row => `<button type="button" class="m03-review-row" data-work="${esc(row.name)}" aria-pressed="${row.name === name}">
++      if(this.renderedRows!==this.rows)list.html(this.rows.map(row => `<button type="button" class="m03-review-row" data-work="${esc(row.name)}" aria-pressed="${row.name === name}">
+         <span><span>Gói công việc</span><small>${esc(shd_operations.statusLabel(row.status))}</small></span>
+         <strong>${esc(this.view.title(workOrder,row.name,row.scope || 'Gói công việc'))}</strong>
+-        <small>${esc(row.customer || '')}${row.accepted_at ? ' · Nghiệm thu ' + esc(row.accepted_at) : ''}</small>
++        <small>${esc(row.customer || '')} · ${esc(this.view.person(row.technician))}${row.accepted_at ? ' · Nghiệm thu ' + esc(shd_operations.ui.time(row.accepted_at)) : row.scheduled_start ? ' · Dự kiến '+esc(shd_operations.ui.time(row.scheduled_start)) : ''}</small>
+       </button>`).join(''));
++      this.renderedRows=this.rows;
++      list.find('[data-work]').each((_,node)=>node.setAttribute('aria-pressed',String(node.dataset.work===name)));
+       const detail = this.root.find('.m03-review-detail');
+-      this.doc = null;
+-      this.canAccept = false;
+-      if (!name) {
+-        detail.html('<p>Chọn gói công việc để xem chi tiết.</p>');
+-        return;
+-      }
+-      detail.html('<p role="status">Đang tải chi tiết gói…</p>');
+-      try {
+-        const doc = await frappe.db.get_doc(workOrder, name);
+-        const permission = this.archive ? null : (await frappe.call({
+-          method: 'smart_helpdesk.api.work_acceptance_availability',
+-          args: {work_order_id: name},
+-          silent: true
+-        })).message;
+-        if (sequence !== this.selectionSequence) return;
+-        this.doc = doc;
+-        this.canAccept = Boolean(permission?.allowed);
+-        const evidence = typeof doc.restoration_evidence === 'string' ? JSON.parse(doc.restoration_evidence) : doc.restoration_evidence;
+-        const rows = [
+-          ['Khách hàng', doc.customer], ['Kỹ thuật viên', this.view.person(doc.technician)],
+-          ['Khôi phục lúc', shd_operations.ui.time(doc.restored_at)], ['Khách nghiệm thu lúc', shd_operations.ui.time(doc.accepted_at)],
+-          ['Tiêu chí thử máy', evidence?.criteria]
+-        ].filter(([, value]) => value);
+-        detail.html(`<div class="m03-review-code">${esc(shd_operations.statusLabel(doc.status))}</div>
+-          <h3>${esc(this.view.title(workOrder,doc.name,doc.scope || 'Gói công việc'))}</h3>
+-          <dl>${rows.map(([label, value]) => `<dt>${label}</dt><dd>${esc(value)}</dd>`).join('')}</dl>
+-          ${Array.isArray(evidence?.measurements) && evidence.measurements.length ? `<h4>Kết quả đo</h4><ul>${evidence.measurements.map(m =>
+-            `<li>${esc(m.metric)} · ${esc(m.value)} ${esc(m.unit)}</li>`).join('')}</ul>` : ''}
+-          ${permission?.reason ? `<p class="m03-permission-note">${esc(permission.reason)}</p>` : ''}
+-          ${this.view.source(workOrder,doc.name)}<div class="m03-inspector-actions">
+-            ${this.canAccept ? button('Khách nghiệm thu', 'accept', 'btn-primary') : ''}
+-            ${button('Lịch sử tác nghiệp', 'tech')}
+-            ${button('Mở hồ sơ', 'record')}
+-          </div>`);
+-      } catch {
+-        if (sequence === this.selectionSequence) detail.html('<p>Không tải được chi tiết gói công việc.</p>');
+-      }
+-    }
++      if (!name) { detail.html('<p>Chọn công việc để xem chi tiết.</p>');return; }
++      detail.html('<p role="status">Đang tải công việc…</p>');
++      const controller=await shd_operations.openWorkDetail(detail,name,{
++        onAssign:id=>this.openTab('schedule',id,{edit:true}),
++        returnTo:frappe.route_options?.return_to
++      });
++      if(sequence!==this.selectionSequence)return;
++      this.workDetail=controller;
++      const action=frappe.route_options?.work_action;
++      if(['start','finish','time','restore','evidence','materials'].includes(action)){
++        frappe.route_options.work_action=null;controller.action(action);
++      }
++    }
++
++    guard(fn) { return this.workDetail?.guard ? this.workDetail.guard(fn) : fn(); }
+ 
+     run(action) {
+       if (action === 'prev' || action === 'next') {
+         this.page += action === 'prev' ? -1 : 1;
+         return this.load();
+-      }
+-      if (action === 'record') return frappe.set_route('Form', workOrder, this.selected);
+-      if (action === 'tech') return this.openTab('tech', this.selected);
+-      if (action === 'accept' && this.canAccept) {
+-        return shd_operations.openCommand(this.doc, record => this.openTab('history', record.name),
+-          {command: 'accept_work', stayOnPage: true});
+       }
+     }
+   }
+@@ -193,33 +162,46 @@
+     page.add_menu_item('Danh sách gói công việc', () => frappe.set_route('List', 'SHD Work Order'));
+     frappe.require('/assets/smart_helpdesk/js/operations.js', () => {
+       let schedule;
+-      let technician;
+       const review = {};
+-      const openTab = (key, name) => {
++      const returnButton=$('<button type="button" class="btn btn-default m03-return" hidden>← Trở về hồ sơ máy / kỳ bảo trì</button>').prependTo(host);
++      const openTab = (key, name, options = {}) => {
++        returnButton.prop('hidden',!frappe.route_options?.return_to);
+         const panel = host.find(`[data-panel="${key}"]`);
+         host.find('[data-panel]').each((_, el) => { el.hidden = el.dataset.panel !== key; });
+         host.find('[data-view]').each((_, el) => el.setAttribute('aria-pressed', String(el.dataset.view === key)));
+         host.find('.m03-heading h2').text(panes[key][0]);
+         host.find('.m03-heading p').text(panes[key][1]);
+         if (key === 'schedule') {
+-          if (!schedule) schedule = shd_operations.openDispatchSchedule(null, name, panel, openTab);
+-          else schedule.refresh(name);
++          if (!schedule) schedule = shd_operations.openDispatchSchedule(null, name, panel, openTab, options);
++          else schedule.refresh(name,options.edit);
+         } else if (key === 'tech') {
+-          if (!technician) technician = shd_operations.openTechnicianWorkspace(null, name, panel, openTab);
+-          else if (name) technician.refresh(name);
++          review[key] ||= new WorkReview(panel,false,openTab,true);
++          review[key].load(name);
+         } else {
+           review[key] ||= new WorkReview(panel, key === 'history', openTab);
+           review[key].load(name);
+         }
+       };
+       wrapper.shdDispatch = {openTab, defaultTab: isTechnician ? 'tech' : 'schedule'};
+-      host.on('click', '.m03-tabs [data-view]', e => openTab(e.currentTarget.dataset.view));
+-      openTab(initial ? 'schedule' : wrapper.shdDispatch.defaultTab, initial);
++      returnButton.on('click',()=>{
++          const returnTo=frappe.route_options?.return_to;if(!returnTo)return;
++          const leave=()=>{frappe.route_options={equipment:returnTo.equipment,work_order:returnTo.work_order,section:returnTo.section,occurrence:returnTo.occurrence,finding:returnTo.finding};frappe.set_route('shd-maintenance');};
++          const current=host.find('.m03-tabs [aria-pressed=true]').attr('data-view'), controller=current==='schedule'?schedule:review[current];
++          if(controller?.guard)controller.guard(leave);else leave();
++      });
++
++      host.on('click', '.m03-tabs [data-view]', e => {
++        const leave=()=>openTab(e.currentTarget.dataset.view);
++        const current=host.find('.m03-tabs [aria-pressed=true]').attr('data-view');
++        const controller=current==='schedule'?schedule:review[current];
++        if(controller?.guard)controller.guard(leave);else leave();
++      });
++      openTab(initial ? (frappe.route_options?.view || 'tech') : wrapper.shdDispatch.defaultTab, initial,{edit:frappe.route_options?.action==='assign'});
+     });
+   };
+ 
+   frappe.pages['shd-dispatch'].on_page_show = wrapper => {
+     const id = routeWorkOrder();
+-    wrapper.shdDispatch?.openTab(id ? 'schedule' : wrapper.shdDispatch.defaultTab, id);
++    if(id)wrapper.shdDispatch?.openTab(frappe.route_options?.view || 'tech',id,{edit:frappe.route_options?.action==='assign'});
+   };
+ })();
+--- a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_maintenance/shd_maintenance.js
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_maintenance/shd_maintenance.js
+@@ -1,8 +1,8 @@
+ (() => {
+   function showFromRoute(controller, options = frappe.route_options || {}) {
+-    const {section, equipment, occurrence} = options;
+-    if (section === 'pm') controller.openPm(occurrence || null, equipment || '');
+-    else if (equipment) controller.openEquipment(equipment);
++    const {section, equipment, occurrence, work_order, finding} = options;
++    if (section === 'pm') controller.openPm(occurrence || null, equipment || '', {finding});
++    else if (equipment) controller.openEquipment(equipment, work_order);
+     else controller.select('equipment');
+   }
+ 
+@@ -41,25 +41,27 @@
+         });
+       };
+       const controller = {
+-        openEquipment(id) {
++        openEquipment(id, workOrder) {
+           selectPane('equipment');
+           if (!equipmentView) {
+             equipmentView = shd_operations.openEquipmentProfile(null, id, {
+-              host: host.find('[data-pane="equipment"]'), openPm: controller.openPm
++              host: host.find('[data-pane="equipment"]'), openPm: controller.openPm,
++              openFinding(finding,equipment){controller.openPm(finding.pm_occurrence?.occurrence,equipment,{finding:finding.finding});}
+             });
+-          } else if (id) {
+-            equipmentView.refresh(id);
++            if(workOrder)equipmentView.ready.then(()=>equipmentView.openWork(workOrder));
++          } else {
++            equipmentView.refresh(id,Boolean(workOrder)).then(()=>workOrder && equipmentView.openWork(workOrder));
+           }
+         },
+-        openPm(occurrence, equipment) {
++        openPm(occurrence, equipment, options = {}) {
+           if (!canOpenPm) return controller.openEquipment(equipment);
+           selectPane('pm');
+           if (!pmView) {
+             pmView = shd_operations.openPmWorkspace(null, occurrence, equipment, {
+-              host: host.find('[data-pane="pm"]'), openEquipment: controller.openEquipment
++              host: host.find('[data-pane="pm"]'), openEquipment: controller.openEquipment, finding:options.finding
+             });
+           } else if (occurrence !== undefined || equipment !== undefined) {
+-            pmView.refresh(occurrence, equipment);
++            pmView.refresh(occurrence, equipment, options);
+           }
+         },
+         select(section) {
+@@ -68,7 +70,10 @@
+         }
+       };
+       wrapper.shdMaintenance = controller;
+-      host.on('click', '.shd-module-switch [data-section]', event => controller.select(event.currentTarget.dataset.section));
++      host.on('click', '.shd-module-switch [data-section]', event => {
++        const leave=()=>controller.select(event.currentTarget.dataset.section);
++        if(!host.find('[data-pane="pm"]').prop('hidden') && pmView?.guard)pmView.guard(leave);else leave();
++      });
+       showFromRoute(controller, initialRoute);
+     });
+   };
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/work_details.py
+@@ -0,0 +1,98 @@
++"""Read projections for contextual work details; no workflow or ledger writes."""
++import frappe
++from smart_helpdesk.core import read, data
++from smart_helpdesk.security import permits, roles
++from smart_helpdesk.sla import site_timezone, iso_timestamp
++
++WORK_GROUPS = {
++    "active": ("Planned", "Assigned", "In progress"),
++    "acceptance": ("Technically complete",),
++    "history": ("Customer accepted", "Closed", "Cancelled"),
++}
++
++
++def batch_history(orders, timezone):
++    """Read visible visits once per page, after the WO page was permission filtered."""
++    if not orders:
++        return {}
++    rows = frappe.qb.get_query("SHD Visit", fields=["name", "work_order", "status", "ended_at", "outcome"],
++        filters={"work_order": ["in", [w.name for w in orders]]},
++        order_by="ended_at desc, name desc", ignore_permissions=False).run(as_dict=True)
++    grouped = {}
++    for row in rows:
++        group = grouped.setdefault(row.work_order, [])
++        group.append(row)
++    result = {}
++    for order in orders:
++        visits = grouped.get(order.name, [])
++        latest = next((v for v in visits if v.ended_at), None)
++        at, label = next(((value, label) for value, label in (
++            (order.accepted_at, "Nghiệm thu"), (order.restored_at, "Khôi phục"),
++            (latest.ended_at if latest else None, "Thực hiện"), (order.scheduled_start, "Dự kiến")) if value), (None, "Chưa có thời điểm thực hiện"))
++        result[order.name] = {"visit_count": len(visits), "latest_outcome": latest.outcome or "" if latest else "",
++            "business_date": iso_timestamp(at, timezone) if at else None, "business_date_label": label}
++    return result
++
++
++def next_action(detail, can_assign=False, can_accept=False):
++    state = detail["workflow_state"]
++    status = detail["work_order"]["status"]
++    if status in WORK_GROUPS["history"] or status=="Technically complete" and not can_accept:
++        return {"key": "time", "label": "Bổ sung giờ công", "optional": True} if state["can_log_time"] else None
++    for allowed, key, label in (
++        (state["can_finish_visit"], "finish", "Tiếp tục lượt đang làm"),
++        (state["can_start_visit"], "start", "Bắt đầu lượt"),
++        (can_accept, "accept", "Xác nhận nghiệm thu"),
++        (state["can_log_time"], "time", "Ghi giờ công"),
++        (state["can_restore"], "restore", "Ghi kết quả thử máy"),
++        (can_assign, "assign", "Phân công" if status == "Planned" else "Đổi lịch / kỹ thuật viên"),
++    ):
++        if allowed:
++            return {"key": key, "label": label, "optional": False}
++    return None
++
++
++@frappe.whitelist(methods=["POST"])
++def get_work_order_detail(work_order_id):
++    """One authorized parent, its visible history and currently available actions."""
++    from smart_helpdesk.service_queries import (
++        _batch_work_order_context, _batch_callback_and_visit_counts,
++        _serialize_work_order_card, _build_wo_execution_detail, WO_ASSIGNABLE_STATUSES,
++    )
++    from smart_helpdesk.api import work_acceptance_availability
++    if not frappe.session.user or frappe.session.user == "Guest":
++        frappe.throw("Authentication required", frappe.PermissionError)
++    order = read("SHD Work Order", work_order_id, "read")
++    user, user_roles, timezone = frappe.session.user, set(roles()), site_timezone()
++    context = _batch_work_order_context([order])
++    card = _serialize_work_order_card(order, context, {}, timezone)
++    card.update(restored_at=iso_timestamp(order.restored_at, timezone), accepted_at=iso_timestamp(order.accepted_at, timezone),
++        restoration_evidence=data(order.restoration_evidence) if order.restoration_evidence else None,
++        callback_context=_batch_callback_and_visit_counts([order], context).get(order.name, {}))
++    detail = _build_wo_execution_detail(order, card, user, user_roles, timezone)
++    if user!="Administrator" and not user_roles & {"AIS Dispatcher","AIS Service Manager","AIS Field Technician"}:
++        # Match the existing staff evidence API boundary, even for a visible parent.
++        detail["wo_attachments"]=[]
++        for visit in detail["visits"]:
++            visit["attachments"]=[]
++    uses=[row for visit in detail["visits"] for row in visit["material_uses"]]
++    item_ids=list({row["item"] for row in uses})
++    item_names={r.name:r.item_name for r in frappe.get_all("Item",filters={"name":["in",item_ids]},fields=["name","item_name"])} if item_ids else {}
++    for row in uses:
++        row["item_name"]=item_names.get(row["item"]) or row["item"]
++    availability = work_acceptance_availability(order.name)
++    assign = bool((user == "Administrator" or user_roles & {"AIS Dispatcher", "AIS Service Manager"})
++        and order.status in WO_ASSIGNABLE_STATUSES and permits(order, "operate"))
++    detail["actions"] = {"can_assign": assign, "can_accept": bool(availability.get("allowed")),
++        "acceptance_reason": availability.get("reason", "") if order.status == "Technically complete" else ""}
++    detail["next_action"] = next_action(detail, assign, availability.get("allowed", False))
++    detail["acceptances"] = frappe.qb.get_query("SHD Acceptance",
++        fields=["name", "accepted_by", "accepted_at", "evidence"], filters={"work_order": order.name},
++        order_by="accepted_at desc, name desc", ignore_permissions=False).run(as_dict=True)
++    people={v["technician"] for v in detail["visits"] if v.get("technician")}
++    people.update(a.accepted_by for a in detail["acceptances"] if a.accepted_by)
++    if order.technician:
++        people.add(order.technician)
++    # Names are bound to the already authorized parent; no general User search.
++    detail["people"]={p.name:p.full_name for p in frappe.get_all("User",filters={"name":["in",list(people)]},fields=["name","full_name"])} if people else {}
++    return {"contract_version": "1.1", "data": detail, "timezone": timezone}
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/public/js/operations_details.js
+@@ -0,0 +1,106 @@
++/* One readable work record, with explicit entry into each permitted action. */
++(() => {
++  const esc = value => frappe.utils.escape_html(String(value ?? ''));
++  const button = (title, key, primary = false) => `<button type="button" class="btn ${primary ? 'btn-primary' : 'btn-default'}" data-work-action="${key}">${esc(title)}</button>`;
++  const terminal = ['Customer accepted', 'Closed', 'Cancelled'];
++  class WorkDetail {
++    constructor(host, id, options) {
++      this.id=id; this.options=options; this.view=shd_operations.createPresentation(); this.tab='work';
++      this.root=$('<section class="shd-work-detail" aria-label="Chi tiết công việc"></section>').appendTo($(host).empty());
++      this.root.on('click','[data-work-tab]',e=>{
++        const tab=e.currentTarget.dataset.workTab;
++        this.leave(()=>{this.tab=tab;this.render();this.root.find('[data-work-tab]').filter((_,node)=>node.dataset.workTab===tab)[0]?.focus({preventScroll:true});});
++      });
++      this.root.on('click','[data-work-action]',e=>this.leave(()=>this.action(e.currentTarget.dataset.workAction)));
++      this.root.on('keydown','[data-work-tab]',e=>{
++        if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
++        e.preventDefault();const tabs=this.root.find('[data-work-tab]'),at=tabs.index(e.currentTarget);
++        tabs.eq(e.key==='Home'?0:e.key==='End'?tabs.length-1:(at+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length).trigger('click').trigger('focus');
++      });
++      this.ready=this.load();
++    }
++    leave(fn) { return this.editor?.guard ? this.editor.guard(()=>{this.editor=null;fn();}) : fn(); }
++    async load() {
++      this.root.html('<p role="status">Đang tải công việc…</p>');
++      try {
++        const {message}=await frappe.call({method:'smart_helpdesk.work_details.get_work_order_detail',type:'POST',args:{work_order_id:this.id},silent:true});
++        if(!this.root[0].isConnected)return;
++        this.data=message.data; await this.view.load(this.data); this.render();
++      } catch(error) {
++        this.root.html(`<div role="alert"><p>Chưa tải được chi tiết công việc. Quyền truy cập hoặc dữ liệu có thể đã thay đổi.</p>${button('Thử lại','reload')}${this.options.onBack?button(this.options.backLabel || 'Quay lại','back'):''}</div>`);
++      }
++    }
++    source(type,id,label) { return id?`<p>${label?esc(label)+': ':''}${this.view.source(type,id)}</p>`:''; }
++    person(id) { return this.data.people?.[id] || this.view.person(id); }
++    visits() {
++      const d=this.data;
++      return (d.visits || []).map(v=>`<details class="shd-visit-result"><summary>
++        <strong>Lượt ${v.sequence}</strong><span>${esc(this.view.time(v.started_at))} · ${esc(shd_operations.statusLabel(v.status))}</span>
++        <span>${esc(v.outcome || (v.status==='Started'?'Lượt đang thực hiện':'Chưa ghi kết quả'))}</span></summary>
++        <p>${esc(this.person(v.technician))} · Kết thúc: ${esc(this.view.time(v.ended_at))}</p>
++        ${(v.time_logs || []).length?`<h4>Giờ công</h4><ul>${v.time_logs.map(t=>`<li>${esc(shd_operations.statusLabel(t.work_kind))}: ${esc(t.hours)} giờ thực · ${esc(t.billable_hours)} giờ tính phí</li>`).join('')}</ul>`:''}
++        ${(v.material_uses || []).length?`<h4>Vật tư đã dùng</h4><ul>${v.material_uses.map(m=>`<li>${esc(m.item_name || m.item)} × ${esc(m.quantity)} · ${esc(m.warehouse)}</li>`).join('')}</ul>`:''}
++        ${this.measurements(v.evidence)}${this.files(v.attachments)}
++        ${this.source('SHD Visit',v.visit)}
++      </details>`).join('') || '<p>Chưa có lượt thực hiện.</p>';
++    }
++    measurements(evidence) {
++      const rows=evidence?.measurements || [];
++      return rows.length?`<h4>Kết quả đo</h4><ul>${rows.map(m=>`<li>${esc(m.metric)}: ${esc(m.value)} ${esc(m.unit)}</li>`).join('')}</ul>`:'';
++    }
++    files(files) {
++      return files?.length?`<h4>Bằng chứng</h4><ul>${files.map(f=>`<li><a href="${esc(f.file_url)}" target="_blank" rel="noopener noreferrer">${esc(f.file_name)}</a></li>`).join('')}</ul>`:'';
++    }
++    render() {
++      const d=this.data,w=d.work_order,wf=d.workflow_state,a=d.actions,next=d.next_action,done=terminal.includes(w.status);
++      const latest=[...(d.visits || [])].reverse().find(v=>v.ended_at);
++      const actions=[
++        wf.can_start_visit&&['start','Bắt đầu lượt'], wf.can_finish_visit&&['finish','Tiếp tục lượt'],
++        wf.can_upload_evidence&&['evidence','Bằng chứng'], wf.can_consume_material&&['materials','Vật tư'],
++        wf.can_log_time&&['time',done?'Bổ sung giờ công':'Giờ công'], wf.can_restore&&['restore','Thử máy'],
++        a.can_assign&&['assign',w.status==='Planned'?'Phân công':'Đổi lịch / KTV'], a.can_accept&&['accept','Nghiệm thu']
++      ].filter(Boolean);
++      const evidence=w.restoration_evidence;
++      const note=wf.active_visit_id?'Lượt hiện tại đang thực hiện. Ghi vật tư và bằng chứng trước khi kết thúc lượt.':
++        a.acceptance_reason || (done?'Công việc đã kết thúc. Xem kết quả và các lượt bên dưới.':next?'Chọn hành động để tiếp tục công việc.':'Chưa có thao tác phù hợp với quyền và trạng thái hiện tại.');
++      this.root.html(`<div class="shd-detail-toolbar">${this.options.onBack?button(this.options.backLabel || 'Quay lại','back'):''}<span>${esc(shd_operations.statusLabel(w.status))}</span></div>
++        <header class="shd-detail-heading"><h3>${esc(this.view.title('SHD Work Order',w.work_order,w.subject || w.scope || 'Công việc'))}</h3>
++          <p>${esc(w.equipment_code || '')}${w.equipment_model?' · '+esc(w.equipment_model):''} · ${esc(w.site_title || '')}</p>
++          <p>${esc(this.view.person(w.technician))}${w.scheduled_start?' · Dự kiến '+esc(this.view.time(w.scheduled_start)):''}</p>
++          ${!done && w.restoration_due?`<p>Hạn khôi phục: ${esc(this.view.time(w.restoration_due))}</p>`:''}
++        </header>
++        <div class="shd-next-step"><div><strong>${done?'Kết quả công việc':'Việc tiếp theo'}</strong><p>${esc(note)}</p></div>
++          ${next?button(next.label,next.key,!next.optional):''}</div>
++        <nav class="shd-subnav" aria-label="Thông tin công việc">${[['work',done?'Kết quả':'Thực hiện'],['visits',`Các lượt (${d.visits.length})`],['record','Hồ sơ']].map(([key,title])=>
++          `<button type="button" data-work-tab="${key}" aria-current="${this.tab===key?'page':'false'}">${esc(title)}</button>`).join('')}</nav>
++        <div class="shd-work-content"></div>`);
++      const content=this.root.find('.shd-work-content');
++      if(this.tab==='visits') content.html(this.visits());
++      else if(this.tab==='record') content.html(`<dl class="shd-detail-facts"><dt>Khách hàng</dt><dd>${esc(w.customer)}</dd><dt>Phạm vi</dt><dd>${esc(w.scope)}</dd>
++        <dt>Khôi phục</dt><dd>${esc(this.view.time(w.restored_at))}</dd><dt>Nghiệm thu</dt><dd>${esc(this.view.time(w.accepted_at))}</dd></dl>
++        ${d.estimate_gate?.has_estimate?`<p>${esc(d.estimate_gate.note || shd_operations.statusLabel(d.estimate_gate.status || 'Có dự toán liên quan'))}</p>`:''}
++        ${this.files(d.wo_attachments)}${this.source('SHD Work Order',w.work_order)}${this.source(w.origin_doctype,w.origin_id,'Nguồn công việc')}
++        ${w.callback_context?.is_callback?this.source('SHD Incident',w.callback_context.callback_of,'Ca tái phát từ'):''}`);
++      else content.html(`<div class="shd-result-summary"><h4>${done?'Kết quả gần nhất':'Nội dung thực hiện'}</h4><p>${esc(latest?.outcome || shd_operations.workScope(w) || 'Chưa ghi kết quả thực hiện.')}</p>
++        ${evidence?.criteria?`<p>Tiêu chí thử máy: ${esc(evidence.criteria)}</p>`:''}${this.measurements(evidence)}
++        ${(d.acceptances || []).map(x=>`<p>Nghiệm thu: ${esc(this.view.time(x.accepted_at))} · ${esc(this.person(x.accepted_by))}<br>${esc(x.evidence)}</p>`).join('')}
++        </div>
++        ${actions.length?`<div class="shd-work-actions" aria-label="Hành động khả dụng">${actions.filter(([key])=>key!==next?.key).map(([key,title])=>button(title,key)).join('')}</div>`:''}
++        ${wf.can_upload_evidence || wf.can_consume_material?'<p class="shd-compact-note">Vật tư và bằng chứng được ghi cho lượt đang làm.</p>':''}
++        <div class="shd-work-editor"></div>`);
++    }
++    action(key) {
++      if(key==='back')return this.options.onBack?.();
++      if(key==='reload')return this.load();
++      if(key==='assign')return this.options.onAssign?this.options.onAssign(this.id):shd_operations.routeToDispatch(this.id,{edit:true,return_to:this.options.returnTo});
++      if(key==='accept')return shd_operations.openCommand({...this.data.work_order,doctype:'SHD Work Order',name:this.id},()=>this.load(),{command:'accept_work',stayOnPage:true});
++      this.tab='work'; this.render();
++      this.root.find('.shd-next-step>.btn').prop('hidden',true);
++      this.root.find('.shd-work-actions [data-work-action]').filter((_,node)=>node.dataset.workAction===key).prop('hidden',true);
++      const panel=key==='materials'?'materials':key;
++      this.editor=shd_operations.openTechnicianWorkspace(()=>{this.editor=null;this.load();},this.id,this.root.find('.shd-work-editor'),null,{single:true,panel});
++    }
++    guard(fn) { return this.leave(fn); }
++  }
++  window.shd_work_details={open:(host,id,options={})=>new WorkDetail(host,id,options)};
++})();
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/tests/operations_details.py
+@@ -0,0 +1,68 @@
++"""Read projection/security regression on the dedicated cloned UI site."""
++import json
++from pathlib import Path
++import frappe
++from frappe.utils import get_datetime
++from smart_helpdesk.core import digest
++from smart_helpdesk.work_details import get_work_order_detail, next_action
++from smart_helpdesk.service_queries import get_equipment_profile
++
++
++def run():
++    if frappe.local.site != "shd-test.details-1212.localhost":
++        raise RuntimeError("Dedicated detail acceptance site only")
++    report=json.loads(Path(frappe.get_site_path("private","files","operations_demo_v2.json")).read_text())
++    cases=report["examples"];checks={}
++    def rejected(actor, work):
++        frappe.set_user(actor)
++        try:
++            get_work_order_detail(work)
++        except frappe.PermissionError:
++            return True
++        return False
++    def clean(value):
++        if isinstance(value,dict):
++            return not ({"cost_rate","unit_cost","password","api_secret"}&set(value)) and all(clean(v) for v in value.values())
++        return all(clean(v) for v in value) if isinstance(value,(list,tuple)) else True
++    frappe.set_user("Administrator")
++    from smart_helpdesk.schema import SCHEMAS
++    def facts():
++        return {dt:digest(frappe.get_all(dt,fields=["*"],order_by="name",limit_page_length=0)) for dt in list(SCHEMAS)+["Stock Ledger Entry","GL Entry","Bin","Sales Invoice","Payment Entry"]}
++    before=facts()
++    equipment=frappe.db.get_value("SHD Equipment",{"equipment_code":"BOM-02-01"},"name")
++    frappe.set_user("demo.ops.manager@example.invalid")
++    profile=get_equipment_profile(equipment,wo_limit=100)["data"]
++    statuses=[w["status"] for w in profile["work_orders"]["items"]];summary=profile["summary"]
++    checks["backward_open_count_preserved"]=summary["open_work_orders"]==sum(s not in ("Closed","Cancelled") for s in statuses)
++    checks["accepted_not_counted_as_active"]=summary["active_work_orders"]==sum(s in ("Planned","Assigned","In progress") for s in statuses) and summary["active_work_orders"]<summary["open_work_orders"]
++    checks["group_counts_reconcile"]=summary["active_work_orders"]+summary["awaiting_acceptance"]+summary["historical_work_orders"]==len(statuses)
++    history=get_equipment_profile(equipment,wo_group="history",wo_limit=100)["data"]["work_orders"]["items"]
++    checks["history_filter_excludes_live_work"]=all(w["status"] in ("Customer accepted","Closed","Cancelled") for w in history)
++    dates=[get_datetime(w["business_date"]) for w in history if w["business_date"]]
++    checks["history_order_uses_business_dates"]=dates==sorted(dates,reverse=True)
++    checks["history_has_sourced_outcome_and_visit_count"]=all(w["visit_count"]>0 and w["latest_outcome"] and w["business_date_label"]=="Nghiệm thu" for w in history)
++    checks["group_search_and_paging"]=len(get_equipment_profile(equipment,wo_group="history",wo_limit=1)["data"]["work_orders"]["items"])==1 and not get_equipment_profile(equipment,wo_search="NO-MATCH-DETAIL-TEST")["data"]["work_orders"]["items"]
++    detail=get_work_order_detail(cases["in_progress"]["work_order"])["data"]
++    checks["active_visit_has_priority_over_old_time_forms"]=detail["next_action"]["key"]=="finish"
++    checks["read_projection_has_no_costs_or_credentials"]=clean(detail)
++    optional=get_work_order_detail("caso3uksgl")["data"]
++    checks["accepted_retains_optional_time_entry"]=optional["next_action"]=={"key":"time","label":"Bổ sung giờ công","optional":True} and not optional["actions"]["can_assign"]
++    checks["read_detail_retains_acceptance_and_measurements"]=bool(optional["acceptances"] and optional["work_order"]["restoration_evidence"]["measurements"])
++    frappe.set_user("demo.ops.dispatch.1@example.invalid")
++    disp=get_work_order_detail(cases["planned"]["work_order"])["data"]
++    checks["dispatcher_can_assign_but_not_execute"]=disp["actions"]["can_assign"] and not any(disp["workflow_state"][k] for k in ("can_start_visit","can_finish_visit","can_log_time","can_restore","can_upload_evidence"))
++    tech=detail["work_order"]["technician"]
++    frappe.set_user(tech)
++    own=get_work_order_detail(cases["in_progress"]["work_order"])["data"]
++    checks["assigned_technician_can_continue_own_visit"]=own["workflow_state"]["can_finish_visit"] and not own["actions"]["can_assign"]
++    frappe.set_user("Administrator")
++    other=frappe.db.get_value("SHD Work Order",{"technician":["!=",tech],"company":report["company"],"status":"Assigned"},"name")
++    checks["technician_cannot_read_other_assignment"]=bool(other) and rejected(tech,other)
++    own_customer=profile["equipment"]["customer"]
++    other_customer=frappe.db.get_value("SHD Work Order",{"customer":["!=",own_customer],"company":report["company"]},"name")
++    contact=frappe.db.get_value("SHD Contact Authority",{"site":profile["equipment"]["site"],"authority":"Accept"},"user")
++    checks["customer_cross_scope_detail_denied"]=rejected(contact,other_customer)
++    checks["guest_detail_denied"]=rejected("Guest",cases["planned"]["work_order"])
++    frappe.set_user("Administrator")
++    checks["read_calls_preserve_all_business_and_ledgers"]=before==facts()
++    return {"success":all(checks.values()),"checks":checks,"site":frappe.local.site,"profile_sample":summary}
+--- a/apps/smart_helpdesk/smart_helpdesk/tests/test_b05_equipment_pm.py
++++ b/apps/smart_helpdesk/smart_helpdesk/tests/test_b05_equipment_pm.py
+@@ -139,15 +139,9 @@
+     eq_a = _make_equipment(ctx, ctx["customer_a"], ctx["site_a"], "B05-EQA", "ACC-R1", "Critical")
+     eq_b = _make_equipment(ctx, ctx["customer_b"], ctx["site_b"], "B05-EQB", "ACC-R1", "Medium")
+ 
+-    ag_eq_a = _call("Administrator", "register", record_type="SHD Agreement", values={
+-        "company": ctx["company"], "customer": ctx["customer_a"], "site": ctx["site_a"], "equipment": eq_a,
+-        "title": f"B05 Agreement {eq_a}",
+-        "valid_from": ctx["past"] - timedelta(days=2), "valid_until": ctx["future"], "service_type": "Repair",
+-        "policy": {"anchor": "reported_at", "timezone": "Asia/Ho_Chi_Minh", "calendar": "24x7",
+-                   "response_minutes": 60, "restoration_minutes": 240, "pause_policy": "No pause",
+-                   "callback_window_hours": 24},
+-    })["name"]
+-    _call("Administrator", "activate", record_type="SHD Agreement", name=ag_eq_a)
++    # B04 provisioning already supplies an effective site-wide Repair agreement.
++    # A second equipment-specific agreement would overlap it and must be rejected.
++    ag_eq_a = ctx["ag_a"]
+ 
+     # Also ensure 1 regular Repair WO exists on eq_a so Equipment Profile merges Incident + PM WOs via SHD Work Source
+     rep_req = _call(ctx["dispatch"], "receive_request",
+@@ -156,8 +150,6 @@
+                     received_at=str(ctx["past"] + timedelta(minutes=5)))["name"]
+     _call(ctx["dispatch"], "triage", request=rep_req, priority="Medium", reason="B05 baseline WO",
+           owner=ctx["dispatch"], agreement=ag_eq_a)
+-    # Entitlement snapshot is preserved even after agreement revocation; revoking avoids colliding with ACC-EQ-001 tests
+-    _call(ctx["manager"], "revoke", record_type="SHD Agreement", name=ag_eq_a, reason="B05 test scoped agreement cleanup")
+     rep_inc = frappe.db.get_value("SHD Request", rep_req, "incident")
+     prior_wo = _call(ctx["dispatch"], "create_work_order", origin_kind="INCIDENT", origin=rep_inc,
+                      scope_text="B05 Prior Valve Inspection")["name"]
+@@ -355,7 +347,13 @@
+     # Service identity validation rejects Administrator, Guest, disabled user
+     old_su = frappe.conf.get("shd_scheduler_user")
+     old_cap = frappe.conf.get("shd_pm_max_per_run")
+-    try:
++    old_horizon = frappe.conf.get("shd_pm_horizon_days")
++    old_cutover = frappe.conf.get("shd_pm_start_date")
++    try:
++        # This case verifies overdue catch-up, independently of the demo site's
++        # configured future planning horizon and production cutover.
++        frappe.conf.shd_pm_horizon_days = 0
++        frappe.conf.shd_pm_start_date = None
+         frappe.conf.shd_scheduler_user = "Administrator"
+         assert _expect_fail(service_user, "shd_scheduler_user")
+         frappe.conf.shd_scheduler_user = "Guest"
+@@ -395,6 +393,8 @@
+     finally:
+         frappe.conf.shd_scheduler_user = old_su
+         frappe.conf.shd_pm_max_per_run = old_cap
++        frappe.conf.shd_pm_horizon_days = old_horizon
++        frappe.conf.shd_pm_start_date = old_cutover
+ 
+     # Live MariaDB Concurrency Race: 2 separate worker DB connections calling generate_pm concurrently for period 99
+     frappe.db.commit()

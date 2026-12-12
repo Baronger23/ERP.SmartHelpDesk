@@ -1,0 +1,137 @@
+{
+  "run_id": "2026-12-11-ui-ux-review-001",
+  "started_at": "2026-12-11T22:18:37.441+07:00",
+  "started_at_note": "Earliest persisted screenshot step; initial connection/source reads and one unsuccessful screenshot-save attempt preceded this timestamp.",
+  "finished_at": "2026-12-11T22:30:01.889+07:00",
+  "task_ids": [
+    "UX-REVIEW-M02",
+    "UX-REVIEW-M03",
+    "UX-REVIEW-M04",
+    "UX-REVIEW-M08"
+  ],
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/operations-input-assist",
+    "dirty": true,
+    "source_manifest": "source-manifest.json",
+    "note": "Use actual SHA from source-manifest.json. Existing application diff belongs to preceding input-assist and concurrent portal work; this review changes documentation only."
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd.localhost",
+    "port": 8000,
+    "browser": "Existing visible Microsoft Edge via chrome-devtools; task tab 17; background, no foreground activation",
+    "actor": "Administrator",
+    "viewport_css": {
+      "width": 1528,
+      "height": 650
+    },
+    "mode": "Read-only UI review; no business-command submissions"
+  },
+  "commands": [
+    {
+      "command": "Browser navigation, tab/record selection, open/read/close unchanged forms; read-only api.catalog; source inspection",
+      "exit_code": 0,
+      "log_reference": "steps.json"
+    },
+    {
+      "command": "python scripts/docs/check_docs.py (before result.json existed)",
+      "exit_code": 1,
+      "log_reference": "checks.json",
+      "note": "Two missing result.json links; retained initial documentation check failure, then create result and rerun."
+    },
+    {
+      "command": "npx --offline --yes --package=@google/design.md@0.4.0 -- design.md lint DESIGN.md",
+      "exit_code": 0,
+      "log_reference": "checks.json",
+      "note": "No output; no claim of browser accessibility compliance."
+    },
+    {
+      "command": "python scripts/docs/check_docs.py (final)",
+      "exit_code": 0,
+      "log_reference": "checks.json"
+    }
+  ],
+  "results": [
+    {
+      "test_id": "UX-REVIEW-M02",
+      "status": "PASS",
+      "expected": "Inventory both tabs and seven forms; distinguish current browser from source-only states.",
+      "actual": "Open/history, receive and triage read in Edge; remaining command forms traced through source/runtime catalog. Proposal maps all forms and source/history access.",
+      "artifacts": [
+        "steps.json",
+        "../../../design/operations-ui-ux.md"
+      ]
+    },
+    {
+      "test_id": "UX-REVIEW-M03",
+      "status": "PASS",
+      "expected": "Inventory four tabs and dispatch/technician/acceptance/history forms without writes.",
+      "actual": "Four tabs, assignment inspector, active visit/finish and acceptance form read. Time log/restore/callback/correction and unavailable material state traced in source; no transaction or role UAT claimed.",
+      "artifacts": [
+        "steps.json"
+      ]
+    },
+    {
+      "test_id": "UX-REVIEW-M04",
+      "status": "PASS",
+      "expected": "Inventory two main tabs and three equipment sub-tabs plus PM/finding/master forms.",
+      "actual": "All tab contexts read, checklist/postpone visible; creation/classification/master registration paths traced in source. First work-history screenshot was not persisted; no replay.",
+      "artifacts": [
+        "steps.json"
+      ]
+    },
+    {
+      "test_id": "UX-REVIEW-M08",
+      "status": "PASS",
+      "expected": "Inventory current single-page blocks, live/saved report, finance and drill-down.",
+      "actual": "Read live, saved v2, finance and PM source. Verified finance empty-state conflates missing live payload with permission, and PM ALL control has misleading label. Proposed tabs are explicitly future design.",
+      "artifacts": [
+        "steps.json"
+      ]
+    },
+    {
+      "test_id": "UX-BROWSER-IMAGE-COMPLETENESS",
+      "status": "BLOCKED",
+      "expected": "Persist screenshot for every reviewed browser step.",
+      "actual": "17 screenshots decode and verify; initial M04 work-history image was not persisted, first equipment-PM image persisted but is corrupt (UnidentifiedImageError). Original corrupt file preserved. Chunked writer used for all subsequent valid captures; no completed business observation replayed.",
+      "document_ids": [
+        "i742692m09",
+        "01tqr5nvh6",
+        "vclg308qti"
+      ],
+      "artifacts": [
+        "steps.json",
+        "image-integrity.json"
+      ]
+    },
+    {
+      "test_id": "UX-SOURCE-INTEGRITY",
+      "status": "PASS",
+      "expected": "Six reviewed application source hashes remain unchanged during final documentation work.",
+      "actual": "All six source-manifest hashes matched at review close; no claim that concurrent site/portal activity is globally immutable.",
+      "artifacts": [
+        "source-manifest.json",
+        "checks.json"
+      ]
+    }
+  ],
+  "artifacts": {
+    "steps": "steps.json",
+    "private_screenshot_gallery": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/smarthelpdesk-ui-ux-review/index.html",
+    "source_manifest": "source-manifest.json",
+    "checks": "checks.json",
+    "image_integrity": "image-integrity.json"
+  },
+  "limitations": [
+    "This is a completed analysis/proposal, not implemented UI or functional acceptance.",
+    "Only Administrator browser review this run; no human usability study, mobile, keyboard/screen-reader or all-role UAT.",
+    "Some forms and unavailable states reviewed in source only; no commands submitted to main site.",
+    "Two initial M04 observations lack usable screenshot evidence: one missing file and one corrupt image; screenshot completeness remains partial.",
+    "No full-site before/after database fingerprint performed; concurrent user/portal activity is preserved.",
+    "Finance sample is synthetic and zero-valued; no ledger/payment correctness acceptance in this run.",
+    "Private screenshots are outside Git and are local artifacts, not portable repository assets."
+  ],
+  "review_status": "COMPLETED",
+  "overall_status": "PARTIAL"
+}

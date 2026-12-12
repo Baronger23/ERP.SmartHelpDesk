@@ -73,6 +73,14 @@ KTV được ghi kết quả lần được giao; sửa kết quả đã nghiệ
 
 ## 8. Nghiệm thu và phân kỳ
 
+Theo [OI-D01/02](../../decisions/operations-input-assist.md), Desk kế thừa tên
+máy/ngày kỳ tiếp theo; ordinal chỉ dùng nội bộ. Checklist bắt đầu chưa đánh giá,
+unit lấy snapshot template của occurrence, số đo vượt ngưỡng gợi ý Abnormal để
+người thực hiện xác nhận và bổ sung finding. Job PM có `shd_pm_start_date` và
+`shd_pm_horizon_days` (0–31), không sinh trước cutover; cấu hình cũ không đổi
+semantics. `generate_due_pm(dry_run=True)` chỉ preview, không ghi command/event.
+Horizon chỉ chuẩn bị việc, không tự phân công hay hoàn thành PM.
+
 - **AC-13.1:** Quét QR cho máy đúng quyền ra đúng serial/model/site; user ngoài phạm vi không đọc được.
 - **AC-14.1:** Sinh cùng kỳ hai lần chỉ có một occurrence; thay plan giữ due gốc của kỳ cũ.
 - **AC-14.2:** Hoãn do khách giữ ngày gốc, ngày mới, lý do và người duyệt; báo cáo phân biệt hai cách tính.
@@ -81,3 +89,37 @@ KTV được ghi kết quả lần được giao; sửa kết quả đã nghiệ
 - **AC-16.1:** Máy chuyển site giữ lịch sử khách/site theo thời điểm của các ca cũ.
 
 P1 hồ sơ, version checklist, kỳ PM và findings; P2 cửa sổ/hoãn, cấu hình lịch sử, dụng cụ; P3 theo usage và IoT khi có nguồn dữ liệu. Cần xác nhận criticality, quyền đổi checklist và chính sách due date sau hoãn.
+
+## Hợp đồng UI hiện hành theo OI-D03/04
+
+Danh mục máy → hồ sơ và danh sách kỳ → checklist là màn riêng toàn chiều rộng.
+Hồ sơ giữ ba tab việc/PM/bất thường; cấu hình và phụ tùng mở thêm. Kỳ PM và
+bất thường là hai chế độ; chuẩn bị kỳ/hoãn/lịch sử không chen trước checklist.
+Các bước kiểm tra giữ version, đơn vị và số 0; lý do chỉ hiện khi kết quả cần
+lý do, ghi chú mở thêm. Kế hoạch PM nhập checklist dạng dòng có nhãn/đơn vị/
+ngưỡng, tạo Draft và vẫn phải kích hoạt theo quyền. Finding tiếp tục theo dõi
+độc lập và có đường nối ca sửa. ID gốc/due gốc/command không đổi; giữ các native
+lists trong menu. Kết quả/giới hạn ở [tracker](../../delivery/README.md).
+
+## Chi tiết hồ sơ và lịch sử theo OI-D06
+
+Hồ sơ máy gồm Công việc/Bảo trì/Bất thường/Hồ sơ. Equipment profile v1.0
+giữ `open_work_orders` cũ, bổ sung `active_work_orders` (Planned/Assigned/In
+progress), `awaiting_acceptance` và `historical_work_orders`. UI không gọi
+Customer accepted là đang xử lý. Số kỳ PM là kỳ Scheduled chưa hoàn thành,
+không mặc nhiên là số phải làm hôm nay. Các số và danh sách cùng kiểm scope.
+
+`wo_group=active|acceptance|history` và `wo_search` là tùy chọn, mặc định API
+vẫn tất cả. Ngày lịch sử ưu tiên accepted/restored/max ended visit/scheduled,
+có nhãn Nghiệm thu/Khôi phục/Thực hiện/Dự kiến; thiếu mốc không thay bằng
+creation. `visit_count/latest_outcome/business_date/business_date_label` là
+projection nguồn đọc theo trang/quyền, không dùng AI tự viết kết luận.
+Một dòng mở chi tiết nghiệp vụ dùng chung; native ID/Form nằm trong Nguồn.
+
+PM thiếu điều kiện hiển thị checklist chỉ đọc và bước cần phân công/bắt đầu,
+không mở cả form không dùng được. Đang kiểm giữ số 0/đơn vị/checklist version;
+đã xong mở kết quả. Hạn gốc/hoãn vẫn rõ, source/version chuyển vào Hồ sơ &
+lịch sử. Finding mở riêng từng mục, phân loại đọc đúng form vừa chọn dù nó
+đồng thời có trong kỳ và hàng đợi. Input checklist được giữ tại client qua
+một nghiệp vụ liên quan cùng kỳ, không phải lưu nháp server. Kích hoạt plan,
+hoãn, phân loại và ca sửa tiếp tục gọi command native hiện hành theo quyền.

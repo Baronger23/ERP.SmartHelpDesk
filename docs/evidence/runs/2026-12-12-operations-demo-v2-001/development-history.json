@@ -1,0 +1,73 @@
+{
+  "scope": "Historical development attempts, retained separately from the final generator 2.1 baseline",
+  "attempts": [
+    {
+      "phase": "mini preflight",
+      "status": "FAIL",
+      "private_log_ref": "/tmp/operations_seed_check_private.log",
+      "finding": "MONEY_PROFILE_UNAVAILABLE: source Currency Precision blank",
+      "resolution": "User explicitly approved the required VND settings. Applied only in the staging clone before financial seeding; preserved the exception in OI-D05."
+    },
+    {
+      "phase": "mini native development",
+      "status": "FAIL",
+      "private_log_refs": ["/tmp/operations_seed_test_private.log", "/tmp/operations_seed_test_private_02.log", "/tmp/operations_seed_test_private_03.log", "/tmp/operations_seed_test_private_04.log", "/tmp/operations_seed_test_private_05.log", "/tmp/operations_seed_test_private_06.log"],
+      "findings": ["Demo portal Finance/accountant Inventory grants missing", "Native invoice cancellation correctly required service-manager business command", "Approved model/item compatibility missing", "Mini-profile PM date preceded technician availability"],
+      "resolution": "Corrected synthetic persona provisioning, routed cancellation through cancel_service_invoice, created native compatibility and aligned roster with the profile horizon. No core/security/accounting guards weakened. CLI fallback NameError messages were secondary to the underlying exceptions."
+    },
+    {
+      "phase": "mini completed candidate",
+      "status": "PASS",
+      "site": "shd-test.operations-seed-check-1212.localhost",
+      "private_log_ref": "/tmp/operations_seed_test_private_07.log",
+      "actual": "48 requests / 24 PM; historical 27 native checks and 58-table/auth replay passed. Site retained; not final main dataset."
+    },
+    {
+      "phase": "first full candidate development",
+      "status": "FAIL",
+      "private_log_refs": ["/tmp/operations_seed_full_private.log", "/tmp/operations_seed_full_private_02.log"],
+      "findings": ["Repeated equipment attempted duplicate site/model/item compatibility", "Coarse slot search missed a valid technician interval-end boundary"],
+      "resolution": "Deduplicated compatibility by the native unique key and selected actual eligible interval boundaries, retaining native assignment validation. Resumed receipt-backed generation without resetting the candidate."
+    },
+    {
+      "phase": "first full completed candidate",
+      "status": "PASS",
+      "site": "shd-test.operations-seed-1212.localhost",
+      "private_log_refs": ["/tmp/operations_seed_full_private_03.log", "/tmp/operations_seed_full_final_private.log"],
+      "actual": "400 requests / 240 PM, historical 27 checks and 58-table/auth replay passed. Review found open timestamps clustered and labor overly uniform.",
+      "next": "Preserved that candidate and source snapshot under the private before_realism directory; generated version 2.1 on a new unused clone."
+    },
+    {
+      "phase": "final realistic candidate",
+      "status": "PASS",
+      "site": "shd-test.operations-seed-realistic-1212.localhost",
+      "generator_version": "2.1",
+      "private_log_ref": "/tmp/operations_seed_realistic_private.log",
+      "actual": "Varied queue ages across days/weeks, labor quantities and material usage; 29 native checks and 58-table/auth replay passed. Independent authenticated HTTP passed before publication."
+    },
+    {
+      "phase": "first main cutover attempt",
+      "status": "FAIL",
+      "private_log_refs": ["/tmp/operations_seed_publish_private.log", "/tmp/operations_backup_diagnostic_private.log"],
+      "finding": "Native delete_temp_backups raised IsADirectoryError for the task-created pre_operations_seed_20261212 subdirectory under private/backups.",
+      "actual": "Stopped before database restore, reopened original main configuration. No business replacement occurred in this attempt.",
+      "resolution": "Moved the four original backup files to private/operations_demo_backups/pre_operations_seed_20261212 with identical before/after SHA256; future grouped backups use this separate root. No core edit or backup deletion."
+    },
+    {
+      "phase": "main publication and verification",
+      "status": "PASS",
+      "private_log_ref": "/tmp/operations_seed_publish_private.log",
+      "artifacts": ["replacement-audit.json", "backup-integrity.json", "main-native.json", "main-http.json"],
+      "actual": "Fresh complete source and validated-candidate backups; successful native restore; protected account/configuration and old-business replacement audits passed. Original scheduler and maintenance state restored. No rollback was needed or claimed tested."
+    },
+    {
+      "phase": "existing Edge connection",
+      "status": "BLOCKED",
+      "tool": "chrome-devtools.list_pages",
+      "actual": "Repeated 60000ms connection timeouts despite user selecting Allow. Final post-publication retry also timed out. No browser/profile restart, new browser profile or UI screenshots.",
+      "artifact": "steps.json"
+    }
+  ],
+  "private_artifact_root": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-seed-v2",
+  "note": "Detailed logs may contain private traceback context and credentials. They remain outside Git; only sanitized findings are recorded here. Earlier candidates do not prove the final source snapshot."
+}

@@ -1,0 +1,31 @@
+{
+  "scope": "operations_input_assist",
+  "success": true,
+  "checks": {
+    "pm_cutover_skips_history": true,
+    "pm_future_activation_has_no_writes": true,
+    "legacy_pm_catchup_compatible": true,
+    "unique_eligible_agreement": true,
+    "triage_outside_scope_denied": true,
+    "equipment_search_scoped": true,
+    "equipment_search_readable_labels": true,
+    "slot_suggestions_read_only": true,
+    "slot_skill_filter": true,
+    "slot_conflict_excluded": true,
+    "slot_unknown_skill_empty": true,
+    "slot_material_shortage_excluded": true,
+    "technician_cannot_get_dispatch_suggestions": true,
+    "manual_pm_generation_idempotent": true,
+    "abnormal_requires_finding": true,
+    "unassessed_result_rejected": true,
+    "wrong_template_unit_rejected": true,
+    "zero_and_abnormal_complete_with_evidence": true,
+    "next_pm_has_readable_label_and_due": true,
+    "provision_preview_read_only": true,
+    "activation_no_historical_generation": true,
+    "job_preview_read_only": true,
+    "forward_job_no_duplicates": true,
+    "daily_report_idempotent": true,
+    "live_read_preserves_snapshot": true
+  }
+}

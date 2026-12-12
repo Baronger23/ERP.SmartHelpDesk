@@ -1,0 +1,228 @@
+{
+  "run_id": "2026-12-11-input-assist-browser-001",
+  "started_at": "2026-12-11T14:37:43.176Z",
+  "finished_at": "2026-12-11T15:03:48.119Z",
+  "task_ids": [
+    "OI04",
+    "OI08",
+    "OI02",
+    "OI03"
+  ],
+  "code_ref": {
+    "sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/operations-input-assist",
+    "dirty": true,
+    "tracked_diff_sha256": "4be64e71168be2ffdd21b05348b7ccec97b4b8bc42202ff72475bcfd1fc943c2"
+  },
+  "layer": "browser",
+  "environment": {
+    "main_site": "shd.localhost:8000",
+    "test_site": "shd-test.operations-1211.localhost:8008",
+    "browser": "Existing visible Microsoft Edge; chrome-devtools MCP, background only, task tab17; no separate profile or window.",
+    "actors": [
+      "acc.manager@example.invalid",
+      "b03.dispatch.a@example.invalid",
+      "b03.tech1@example.invalid",
+      "Administrator (main read-only)"
+    ],
+    "runtime": {
+      "frappe": "16.33.1",
+      "erpnext": "16.34.2",
+      "smart_helpdesk": "0.2.0"
+    },
+    "runtime_operations_js_sha256": "e81ef9ebcf55993349215d004ca9203a11b070c92bbe44f551b5e26c82d1a17f"
+  },
+  "commands": [
+    {
+      "command": "Isolated Bench baseline acceptance + deterministic calendar + existing adapter checks",
+      "exit_code": 0,
+      "artifact": "../2026-12-11-input-assist-native-001/result.json"
+    },
+    {
+      "command": "smart_helpdesk.tests.operations_input_assist.run",
+      "exit_code": 0,
+      "checks": 25,
+      "artifact": "focused-native.json"
+    },
+    {
+      "command": "smart_helpdesk.tests.operations_input_assist.equipment_validation_regression",
+      "exit_code": 0,
+      "checks": 5,
+      "artifact": "link-regression.json"
+    },
+    {
+      "command": "node scripts/tests/test_input_assist_ui.cjs",
+      "exit_code": 0,
+      "checks": 10,
+      "artifact": "ui-pure-checks.json"
+    },
+    {
+      "command": "smart_helpdesk.tests.operations_input_assist.reconcile_browser",
+      "exit_code": 0,
+      "checks": 18,
+      "artifact": "reconciliation.json"
+    },
+    {
+      "command": "Python compile and node --check",
+      "exit_code": 0
+    },
+    {
+      "command": "npx --offline --yes --package=@google/design.md@0.4.0 -- design.md lint DESIGN.md",
+      "exit_code": 0,
+      "note": "First local node_modules command was unavailable; cached pinned CLI succeeded."
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "note": "An intermediate check before this result file existed reported the pending link; final check follows file creation.",
+      "output": "27 managed documents; manifest, paths, authorities and redirects valid."
+    }
+  ],
+  "results": [
+    {
+      "id": "OI04-1",
+      "status": "PASS",
+      "actual": "Next occurrence created from business selector; no ordinal input; one PM_MAIN.",
+      "artifacts": [
+        "steps.json",
+        "reconciliation.json"
+      ]
+    },
+    {
+      "id": "OI04-2",
+      "status": "PASS",
+      "actual": "Technician completed PM with zero pressure and abnormal vibration; initial unassessed rejected; units inherited; one open finding.",
+      "artifacts": [
+        "steps.json",
+        "focused-native.json",
+        "reconciliation.json"
+      ]
+    },
+    {
+      "id": "OI04-3",
+      "status": "PASS",
+      "actual": "Dry-run no writes, cutover skips history, bounded horizon and idempotent generation verified on isolated site.",
+      "artifacts": [
+        "focused-native.json",
+        "automation-status.json"
+      ]
+    },
+    {
+      "id": "OI08-1",
+      "status": "PASS",
+      "actual": "Default live current month and today/Monday-week/month presets verified on Edge; main site live.",
+      "artifacts": [
+        "steps.json"
+      ]
+    },
+    {
+      "id": "OI08-2",
+      "status": "PASS",
+      "actual": "Snapshot selection persists refresh; persisted native fields unchanged; new snapshot created separately through UI.",
+      "artifacts": [
+        "steps.json",
+        "reconciliation.json"
+      ]
+    },
+    {
+      "id": "OI08-3",
+      "status": "PASS",
+      "actual": "Scheduled reporting cutover and idempotency verified natively on isolated site. Main first future daily execution remains NOT RUN.",
+      "artifacts": [
+        "focused-native.json",
+        "automation-status.json"
+      ]
+    },
+    {
+      "id": "OI02-1",
+      "status": "PASS",
+      "actual": "Serial search selection and scope inheritance work after fixing native Link validation by ID; changing site clears equipment; one request created on test site.",
+      "artifacts": [
+        "steps.json",
+        "link-regression.json",
+        "reconciliation.json"
+      ]
+    },
+    {
+      "id": "OI02-2",
+      "status": "PASS",
+      "actual": "Unique eligible agreement and human owner suggested; source hidden and one work order created from inherited incident.",
+      "artifacts": [
+        "steps.json",
+        "link-regression.json",
+        "reconciliation.json"
+      ]
+    },
+    {
+      "id": "OI03-1",
+      "status": "PASS",
+      "actual": "Suggestions account for skill, availability, booking and material readiness; manager confirmed assignment. Limited dispatcher without roster read gets no candidates; grants were not broadened.",
+      "artifacts": [
+        "steps.json",
+        "focused-native.json"
+      ]
+    },
+    {
+      "id": "OI03-2",
+      "status": "PASS",
+      "actual": "Visit timestamps recorded on click; remaining actual work time proposed, billable starts at zero, one time log saved. Rounding and retry timestamp tested.",
+      "artifacts": [
+        "steps.json",
+        "ui-pure-checks.json",
+        "reconciliation.json"
+      ]
+    },
+    {
+      "id": "OI-SAFE",
+      "status": "FAIL",
+      "expected": "Strict unchanged main-site fingerprint in the presence of no other writers.",
+      "actual": "All original records retained and stock/accounting/PM/snapshots unchanged. Absolute site fingerprint differs due concurrent portal provisioning/intake and an interactive WorkOrderAssigned event at 21:48. Preserved all concurrent work; did not undo it.",
+      "artifacts": [
+        "preservation-before.json",
+        "preservation-after.json",
+        "main-change-diagnostics.json"
+      ]
+    },
+    {
+      "id": "OI-BR",
+      "status": "PASS",
+      "actual": "41 ordered steps and 41 actual screenshots, using existing Edge/background tab with sequential native sign-ins; failures and setup/selection issues preserved and resolved in later steps.",
+      "artifacts": [
+        "steps.json"
+      ]
+    }
+  ],
+  "artifacts": {
+    "steps": "steps.json",
+    "screenshots": "screenshots/",
+    "native_reconciliation": "reconciliation.json",
+    "data_preservation": "preservation-after.json",
+    "automation": "automation-status.json"
+  },
+  "functional_outcome": "PASS",
+  "delivery_status": "Implemented / Verified local; strict whole-site immutability gate confounded by concurrent authorized work",
+  "limitations": [
+    "Main-site first future daily PM/report execution is NOT RUN; jobs are enabled, scoped and configured from 2026-12-12. Positive scheduler behavior was executed on the dedicated test site.",
+    "No destructive reset, historical replay or test business writes on main. Additive main automation identities/grants/config only. Existing stock/accounting and saved KPI/PM records preserved. Concurrent interactive changes were retained and prevent an absolute unchanged-site PASS.",
+    "Historical development failures remain in steps: new-site Desk setup, invalid test select label, native Link validation omission (fixed), client JSON comparison including volatile metadata (corrected against persisted HTTP fields), and missing selection before main M03 inspection.",
+    "Test server uses its own port; realtime socket.io is not proxied there and has 404 console messages. Tested commands, API reads and rendering do not rely on realtime; no realtime acceptance claimed.",
+    "Browser file writes/sourcePath denied by MCP workspace-root checks; actual JPEG captures were returned inline then saved privately through Node tools. No foreground activation or alternate profile used.",
+    "No external review, production UAT, commit, push or merge was performed. Existing customer-portal/install/hooks work was preserved."
+  ],
+  "overall_status": "PARTIAL",
+  "source_fingerprints": {
+    "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js": "e81ef9ebcf55993349215d004ca9203a11b070c92bbe44f551b5e26c82d1a17f",
+    "apps/smart_helpdesk/smart_helpdesk/service_queries.py": "3992497b94e9d4a0cb896351c0c7063910481f8841bf351df980600dfd0e8b98",
+    "apps/smart_helpdesk/smart_helpdesk/tasks.py": "e3766c68716a210fc5bd4f0ba6b5f31ebbba3f5c44cd3ff0ca56631cc3ea7ccd",
+    "apps/smart_helpdesk/smart_helpdesk/workflow_assist.py": "a9760708f413b296369bda7d2ad8a7581b19b0cddda55c8c0093ecf9b9f1390f",
+    "apps/smart_helpdesk/smart_helpdesk/workflow_automation.py": "f8098f50d605a401dd4425ee8b03438fd6dedddfe83c1bd51bf313f9865a7dd8",
+    "apps/smart_helpdesk/smart_helpdesk/tests/operations_input_assist.py": "44536e6b9338fc73e056dcc8156bbb6c254b2855b6240214ce3d8077c6a23c37",
+    "scripts/tests/test_input_assist_ui.cjs": "0085283e848d3939ca1283ed7d6dafa5fbeec5eae6c51c5f6b8da847899e4abb"
+  },
+  "evidence_inventory": {
+    "steps": 41,
+    "screenshots": 41,
+    "missing_images": []
+  }
+}

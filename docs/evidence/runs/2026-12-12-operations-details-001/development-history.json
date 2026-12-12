@@ -1,0 +1,92 @@
+{
+  "attempts": [
+    {
+      "phase": "Native projection test setup",
+      "status": "FAIL",
+      "finding": "Manifest in_progress example does not include technician; fixture assumed that key.",
+      "resolution": "Read the assigned technician from the authorized work detail. No application rule changed.",
+      "private_log": "/tmp/shd_details_native_private.log"
+    },
+    {
+      "phase": "B05 native regression setup",
+      "status": "FAIL",
+      "finding": "Existing fixture created an equipment-specific Repair agreement overlapping the site-wide B04 agreement. Native triage correctly rejected overlapping entitlements.",
+      "resolution": "Use the already effective fixture agreement. Retained the guard; no data or configuration change on main.",
+      "private_logs": [
+        "/tmp/shd_details_native_private.log",
+        "/tmp/shd_details_regression_private.log"
+      ]
+    },
+    {
+      "phase": "B05 scheduler regression",
+      "status": "FAIL",
+      "finding": "Old catch-up expectation inherited cloned site's forward planning horizon and cutover.",
+      "resolution": "Legacy catch-up test temporarily sets horizon 0 and no cutover in frappe.conf, restores both in finally, and passes on the designated regression clone. No site_config write.",
+      "private_logs": [
+        "/tmp/shd_details_b05_rerun_private.log",
+        "/tmp/shd_details_b05_final_private.log"
+      ]
+    },
+    {
+      "phase": "Initial HTTP-backed DOM write run",
+      "status": "FAIL",
+      "finding": "Five cases passed, but the test clicked PM completion after observing the backend finding status before the client refresh finished; submission was still busy.",
+      "resolution": "Added local busy/inert state through refresh and made the test wait for the new connected DOM and idle state. Final write run used other unused assignments/incidents and a different open finding; original writes and receipts retained.",
+      "private_artifacts": [
+        "details-implementation/candidate-1/",
+        "details-implementation/dom-tests/command-writes.json"
+      ]
+    },
+    {
+      "phase": "Design lint dependency",
+      "status": "FAIL",
+      "finding": "The skill's root node_modules/@google/design.md command could not run because that tool was not installed there.",
+      "resolution": "Installed @google/design.md 0.5.0 privately outside the repository and ran the same lint command against the existing DESIGN.md: 0 errors, 0 warnings."
+    },
+    {
+      "phase": "Existing Edge connection",
+      "status": "BLOCKED",
+      "finding": "MCP list_pages repeatedly timed out after 60000ms. User confirmed Allow, remote debugging enabled, and manually toggled it off/on; subsequent attempt still timed out.",
+      "diagnostics": "DevToolsActivePort exists on port9222, owned by msedge; /json/version returned404. This is an observation, not proof of the root cause. A task-owned MCP client to the same existing Edge also timed out, including a bounded retry filtering Edge internal URLs.",
+      "resolution": "No browser/profile launch, browser restart, focus or personal-tab navigation. All task-owned MCP helpers stopped; screenshots and visual acceptance remain unavailable."
+    },
+    {
+      "phase": "Existing Edge compatibility recovery",
+      "status": "PASS",
+      "finding": "A private copy of chrome-devtools-mcp1.15.0 excluded edge:/edge-untrusted:/edge-extension: targets. list_pages then reached the existing Edge and the test clone.",
+      "resolution": "No global package/config change or new profile/browser. Screenshots used waitForFonts:false and20-second protocol timeout. The test tab was foregrounded once under the earlier explicit permission; later captures remained background and some timed out."
+    },
+    {
+      "phase": "Browser directory entry",
+      "status": "FAIL",
+      "finding": "Selecting a directory row reset histState without wo_group/wo_search and rendered undefined.map.",
+      "resolution": "Preserve active group/search defaults on selection. Actual Edge and a new native-HTTP DOM regression passed."
+    },
+    {
+      "phase": "Browser stale machine counts",
+      "status": "FAIL",
+      "finding": "After completing a PM on the clone, switching back showed cached1 PM although native count was0.",
+      "resolution": "Refresh equipment data on every section return, including no explicit equipment ID. Edge read count increased and showed0; targeted DOM regression passed."
+    },
+    {
+      "phase": "Browser keyboard focus",
+      "status": "FAIL",
+      "finding": "Rendering after clicking a detail tab removed its focused node; ArrowRight did not move sections.",
+      "resolution": "Keep the intended tab key and focus the new connected node. Actual sequential Edge keyboard check selected/focused visits; DOM asserts connected focus. An overlapping-input retry was invalid and remains preserved."
+    },
+    {
+      "phase": "Edge receipt verifier setup",
+      "status": "FAIL",
+      "finding": "Initial verifier matched WO IDs in receipt results, but start/time receipts return Visit/Time Log IDs. It counted two of four valid receipts.",
+      "resolution": "Resolve the actual native result document IDs; four Applied receipts and zero/PM/count/finding checks passed. Initial verifier output retained. No new transaction was submitted."
+    },
+    {
+      "phase": "Final tooling setup",
+      "status": "FAIL",
+      "finding": "WSL could not replace the Windows tracker file; Windows Python needed UTF-8 mode. A diagnostic git autocrlf=false override produced CRLF whitespace false positives.",
+      "resolution": "Wrote canonical docs using Windows Python UTF-8; did not normalize unrelated files or change Git config. Final checks use the repository current Git configuration."
+    }
+  ],
+  "private_artifact_root": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/details-implementation",
+  "note": "Detailed logs can include private traceback context. They stay outside Git; only sanitized findings are recorded. No historical run/site was reset to remove failures."
+}

@@ -1,0 +1,23 @@
+{
+  "configuration": {
+    "pm_configured": true,
+    "pm_starts_on": "2026-12-12",
+    "pm_horizon_days": 7,
+    "reports_configured": true,
+    "reports_starts_on": "2026-12-12"
+  },
+  "scheduler_disabled": false,
+  "scheduler_inactive": false,
+  "jobs": [
+    {
+      "method": "smart_helpdesk.tasks.build_daily_reports",
+      "stopped": 0,
+      "last_execution": "2026-12-11 20:32:27.081834"
+    },
+    {
+      "method": "smart_helpdesk.tasks.generate_due_pm",
+      "stopped": 0,
+      "last_execution": "2026-12-11 20:32:22.387500"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 (() => {
   const workOrder = 'SHD Work Order';
   const archived = ['Customer accepted', 'Closed', 'Cancelled'];
-  const reviewFields = ['name', 'scope', 'status', 'customer', 'site', 'technician', 'restored_at', 'accepted_at'];
+  const reviewFields = ['name', 'scope', 'status', 'customer', 'site', 'technician', 'scheduled_start', 'restored_at', 'accepted_at'];
   const pageLength = 12;
   const esc = value => frappe.utils.escape_html(String(value ?? ''));
   const panes = {
@@ -14,7 +14,9 @@
     `<button type="button" class="btn btn-sm ${style}" data-action="${action}">${label}</button>`;
 
   class WorkReview {
-    constructor(host, archive, openTab) {
+    constructor(host, archive, openTab, isTech = false) {
+      this.isTech = isTech;
+      this.view = shd_operations.createPresentation();
       this.archive = archive;
       this.openTab = openTab;
       this.rows = [];
@@ -23,14 +25,14 @@
       this.selectionSequence = 0;
       this.search = '';
       this.status = '';
-      this.root = $(`<div class="m03-review-grid">
+      this.root = $(`<div class="m03-review-grid shd-one-review">
         <section class="m03-review-panel">
-          <header><h3>${archive ? 'Gói đã nghiệm thu, đã đóng hoặc đã hủy' : 'Gói chờ khách nghiệm thu'}</h3></header>
+          <header><h3>${isTech ? 'Công việc kỹ thuật viên' : archive ? 'Gói đã nghiệm thu, đã đóng hoặc đã hủy' : 'Gói chờ khách nghiệm thu'}</h3></header>
           <div class="m03-review-tools">
             <input type="search" class="form-control m03-review-search" aria-label="Tìm gói công việc" placeholder="Tìm mã gói, nội dung hoặc khách hàng…">
-            ${archive ? `<select class="form-control m03-review-status" aria-label="Trạng thái gói trong lịch sử">
+            ${archive || isTech ? `<select class="form-control m03-review-status" aria-label="Trạng thái gói trong lịch sử">
               <option value="">Tất cả trạng thái</option>
-              ${archived.map(status => `<option value="${status}">${esc(shd_operations.statusLabel(status))}</option>`).join('')}
+              ${(isTech ? ['Planned','Assigned','In progress','Technically complete',...archived] : archived).map(status => `<option value="${status}">${esc(shd_operations.statusLabel(status))}</option>`).join('')}
             </select>` : ''}
           </div>
           <p class="m03-review-message" role="status"></p>
@@ -53,26 +55,25 @@
         this.page = 1;
         this.load();
       });
-      this.root.on('click', '[data-work]', e => this.select(e.currentTarget.dataset.work));
+      this.root.on('click', '[data-work]', e => this.guard(()=>this.select(e.currentTarget.dataset.work)));
       this.root.on('click', '[data-action]', e => this.run(e.currentTarget.dataset.action));
+      this.canvas=shd_operations.singleCanvas(this.root,{
+        queue:'.m03-review-panel:not(.m03-review-detail)',detail:'.m03-review-detail',openOn:'[data-work]',guard:fn=>this.guard(fn)
+      });
     }
 
     async load(name) {
       clearTimeout(this.searchTimer);
       if (name) {
+        this.canvas.open();
         this.selected = name;
-        this.search = name;
-        this.page = 1;
-        this.status = '';
-        this.root.find('.m03-review-search').val(name);
-        this.root.find('.m03-review-status').val('');
       }
       const sequence = ++this.sequence;
       const message = this.root.find('.m03-review-message').text('Đang tải gói công việc…');
       try {
         const rows = await shd_operations.listWorkspaceRecords(workOrder, {
           fields: reviewFields,
-          filters: {status: this.archive ? this.status || ['in', archived] : 'Technically complete'},
+          filters: {status: this.status || (this.isTech ? ['in',['Planned','Assigned','In progress','Technically complete']] : this.archive ? ['in',archived] : 'Technically complete')},
           search: this.search, searchFields: ['name', 'scope', 'customer'],
           page: this.page, pageLength
         });
@@ -81,6 +82,8 @@
           this.page--;
           return this.load();
         }
+        await this.view.load(rows.map(row=>({doctype:workOrder,...row})));
+        if(sequence!==this.sequence)return;
         this.rows = rows.slice(0, pageLength);
         message.text(rows.length ? '' : this.search || this.status ? 'Chưa có gói khớp bộ lọc.' :
           this.archive ? 'Chưa có gói trong lịch sử.' : 'Chưa có gói chờ nghiệm thu.');
@@ -89,7 +92,7 @@
         paging.find('span').text(`Trang ${this.page}`);
         paging.find('[data-action="prev"]').prop('disabled', this.page === 1);
         paging.find('[data-action="next"]').prop('disabled', !next);
-        this.select(this.rows.some(row => row.name === this.selected) ? this.selected : this.rows[0]?.name);
+        this.select(name);
       } catch {
         if (sequence !== this.sequence) return;
         this.rows = [];
@@ -103,61 +106,34 @@
       this.selected = name;
       const sequence = ++this.selectionSequence;
       const list = this.root.find('.m03-review-rows');
-      list.html(this.rows.map(row => `<button type="button" class="m03-review-row" data-work="${esc(row.name)}" aria-pressed="${row.name === name}">
-        <span><code>${esc(row.name)}</code><small>${esc(shd_operations.statusLabel(row.status))}</small></span>
-        <strong>${esc(row.scope || row.name)}</strong>
-        <small>${esc(row.customer || '')}${row.accepted_at ? ' · Nghiệm thu ' + esc(row.accepted_at) : ''}</small>
+      if(this.renderedRows!==this.rows)list.html(this.rows.map(row => `<button type="button" class="m03-review-row" data-work="${esc(row.name)}" aria-pressed="${row.name === name}">
+        <span><span>Gói công việc</span><small>${esc(shd_operations.statusLabel(row.status))}</small></span>
+        <strong>${esc(this.view.title(workOrder,row.name,row.scope || 'Gói công việc'))}</strong>
+        <small>${esc(row.customer || '')} · ${esc(this.view.person(row.technician))}${row.accepted_at ? ' · Nghiệm thu ' + esc(shd_operations.ui.time(row.accepted_at)) : row.scheduled_start ? ' · Dự kiến '+esc(shd_operations.ui.time(row.scheduled_start)) : ''}</small>
       </button>`).join(''));
+      this.renderedRows=this.rows;
+      list.find('[data-work]').each((_,node)=>node.setAttribute('aria-pressed',String(node.dataset.work===name)));
       const detail = this.root.find('.m03-review-detail');
-      this.doc = null;
-      this.canAccept = false;
-      if (!name) {
-        detail.html('<p>Chọn gói công việc để xem chi tiết.</p>');
-        return;
-      }
-      detail.html('<p role="status">Đang tải chi tiết gói…</p>');
-      try {
-        const doc = await frappe.db.get_doc(workOrder, name);
-        const permission = this.archive ? null : (await frappe.call({
-          method: 'smart_helpdesk.api.work_acceptance_availability',
-          args: {work_order_id: name},
-          silent: true
-        })).message;
-        if (sequence !== this.selectionSequence) return;
-        this.doc = doc;
-        this.canAccept = Boolean(permission?.allowed);
-        const evidence = typeof doc.restoration_evidence === 'string' ? JSON.parse(doc.restoration_evidence) : doc.restoration_evidence;
-        const rows = [
-          ['Khách hàng', doc.customer], ['Kỹ thuật viên', doc.technician],
-          ['Khôi phục lúc', doc.restored_at], ['Khách nghiệm thu lúc', doc.accepted_at],
-          ['Tiêu chí thử máy', evidence?.criteria]
-        ].filter(([, value]) => value);
-        detail.html(`<div class="m03-review-code"><code>${esc(doc.name)}</code> · ${esc(shd_operations.statusLabel(doc.status))}</div>
-          <h3>${esc(doc.scope || doc.name)}</h3>
-          <dl>${rows.map(([label, value]) => `<dt>${label}</dt><dd>${esc(value)}</dd>`).join('')}</dl>
-          ${Array.isArray(evidence?.measurements) && evidence.measurements.length ? `<h4>Kết quả đo</h4><ul>${evidence.measurements.map(m =>
-            `<li>${esc(m.metric)} · ${esc(m.value)} ${esc(m.unit)}</li>`).join('')}</ul>` : ''}
-          ${permission?.reason ? `<p class="m03-permission-note">${esc(permission.reason)}</p>` : ''}
-          <div class="m03-inspector-actions">
-            ${this.canAccept ? button('Khách nghiệm thu', 'accept', 'btn-primary') : ''}
-            ${button('Lịch sử tác nghiệp', 'tech')}
-            ${button('Mở hồ sơ', 'record')}
-          </div>`);
-      } catch {
-        if (sequence === this.selectionSequence) detail.html('<p>Không tải được chi tiết gói công việc.</p>');
+      if (!name) { detail.html('<p>Chọn công việc để xem chi tiết.</p>');return; }
+      detail.html('<p role="status">Đang tải công việc…</p>');
+      const controller=await shd_operations.openWorkDetail(detail,name,{
+        onAssign:id=>this.openTab('schedule',id,{edit:true}),
+        returnTo:frappe.route_options?.return_to
+      });
+      if(sequence!==this.selectionSequence)return;
+      this.workDetail=controller;
+      const action=frappe.route_options?.work_action;
+      if(['start','finish','time','restore','evidence','materials'].includes(action)){
+        frappe.route_options.work_action=null;controller.action(action);
       }
     }
+
+    guard(fn) { return this.workDetail?.guard ? this.workDetail.guard(fn) : fn(); }
 
     run(action) {
       if (action === 'prev' || action === 'next') {
         this.page += action === 'prev' ? -1 : 1;
         return this.load();
-      }
-      if (action === 'record') return frappe.set_route('Form', workOrder, this.selected);
-      if (action === 'tech') return this.openTab('tech', this.selected);
-      if (action === 'accept' && this.canAccept) {
-        return shd_operations.openCommand(this.doc, record => this.openTab('history', record.name),
-          {command: 'accept_work', stayOnPage: true});
       }
     }
   }
@@ -186,33 +162,46 @@
     page.add_menu_item('Danh sách gói công việc', () => frappe.set_route('List', 'SHD Work Order'));
     frappe.require('/assets/smart_helpdesk/js/operations.js', () => {
       let schedule;
-      let technician;
       const review = {};
-      const openTab = (key, name) => {
+      const returnButton=$('<button type="button" class="btn btn-default m03-return" hidden>← Trở về hồ sơ máy / kỳ bảo trì</button>').prependTo(host);
+      const openTab = (key, name, options = {}) => {
+        returnButton.prop('hidden',!frappe.route_options?.return_to);
         const panel = host.find(`[data-panel="${key}"]`);
         host.find('[data-panel]').each((_, el) => { el.hidden = el.dataset.panel !== key; });
         host.find('[data-view]').each((_, el) => el.setAttribute('aria-pressed', String(el.dataset.view === key)));
         host.find('.m03-heading h2').text(panes[key][0]);
         host.find('.m03-heading p').text(panes[key][1]);
         if (key === 'schedule') {
-          if (!schedule) schedule = shd_operations.openDispatchSchedule(null, name, panel, openTab);
-          else schedule.refresh(name);
+          if (!schedule) schedule = shd_operations.openDispatchSchedule(null, name, panel, openTab, options);
+          else schedule.refresh(name,options.edit);
         } else if (key === 'tech') {
-          if (!technician) technician = shd_operations.openTechnicianWorkspace(null, name, panel, openTab);
-          else if (name) technician.refresh(name);
+          review[key] ||= new WorkReview(panel,false,openTab,true);
+          review[key].load(name);
         } else {
           review[key] ||= new WorkReview(panel, key === 'history', openTab);
           review[key].load(name);
         }
       };
       wrapper.shdDispatch = {openTab, defaultTab: isTechnician ? 'tech' : 'schedule'};
-      host.on('click', '.m03-tabs [data-view]', e => openTab(e.currentTarget.dataset.view));
-      openTab(initial ? 'schedule' : wrapper.shdDispatch.defaultTab, initial);
+      returnButton.on('click',()=>{
+          const returnTo=frappe.route_options?.return_to;if(!returnTo)return;
+          const leave=()=>{frappe.route_options={equipment:returnTo.equipment,work_order:returnTo.work_order,section:returnTo.section,occurrence:returnTo.occurrence,finding:returnTo.finding};frappe.set_route('shd-maintenance');};
+          const current=host.find('.m03-tabs [aria-pressed=true]').attr('data-view'), controller=current==='schedule'?schedule:review[current];
+          if(controller?.guard)controller.guard(leave);else leave();
+      });
+
+      host.on('click', '.m03-tabs [data-view]', e => {
+        const leave=()=>openTab(e.currentTarget.dataset.view);
+        const current=host.find('.m03-tabs [aria-pressed=true]').attr('data-view');
+        const controller=current==='schedule'?schedule:review[current];
+        if(controller?.guard)controller.guard(leave);else leave();
+      });
+      openTab(initial ? (frappe.route_options?.view || 'tech') : wrapper.shdDispatch.defaultTab, initial,{edit:frappe.route_options?.action==='assign'});
     });
   };
 
   frappe.pages['shd-dispatch'].on_page_show = wrapper => {
     const id = routeWorkOrder();
-    wrapper.shdDispatch?.openTab(id ? 'schedule' : wrapper.shdDispatch.defaultTab, id);
+    if(id)wrapper.shdDispatch?.openTab(frappe.route_options?.view || 'tech',id,{edit:frappe.route_options?.action==='assign'});
   };
 })();

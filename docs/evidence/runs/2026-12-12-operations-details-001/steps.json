@@ -1,0 +1,951 @@
+{
+  "steps": [
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "connection",
+      "recorded_at": "2026-12-12T11:02:31.917952+07:00",
+      "time_basis": "Failure recorded from preceding actual tool attempts, not an application UI event timestamp",
+      "actor": "Codex via chrome-devtools MCP",
+      "route": "Existing visible Edge; intended M03/M04 on named clone",
+      "business_purpose": "Đọc và thao tác màn chi tiết thực, chụp ảnh từng bước để nghiệm thu.",
+      "action": "list_pages first; bounded retries and connection diagnostics; user toggled remote debugging",
+      "expected": "Existing Edge tabs available without new profile or focus",
+      "actual": "Connection establishment timed out after 60000ms",
+      "status": "BLOCKED",
+      "document_ids": [],
+      "screenshot": null,
+      "missing_evidence_reason": "No browser connection; HTTP/DOM/native evidence is separate."
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "01-login",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Đăng nhập đúng bản sao",
+      "action": "Mở trang đăng nhập riêng của clone.",
+      "expected": "Đăng nhập đúng bản sao theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Form đăng nhập của shd-test.details-1212.localhost.",
+      "status": "PASS",
+      "document_ids": [],
+      "screenshot": "screenshots/edge-01-login.png",
+      "captured_at": "2026-12-12T11:08:12.300315+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "02-login-filled",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Dùng vai trò quản lý demo",
+      "action": "Nhập tài khoản demo từ file riêng; mật khẩu được che.",
+      "expected": "Dùng vai trò quản lý demo theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Form đã nhập an toàn; không xuất mật khẩu.",
+      "status": "PASS",
+      "document_ids": [],
+      "screenshot": "screenshots/edge-02-login-filled.png",
+      "captured_at": "2026-12-12T11:08:23.588447+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "03-login-result",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Xác nhận đúng vai trò và site",
+      "action": "Chọn Continue.",
+      "expected": "Xác nhận đúng vai trò và site theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Trang Smart Helpdesk với Quản lý dịch vụ demo.",
+      "status": "PASS",
+      "document_ids": [],
+      "screenshot": "screenshots/edge-03-login-result.png",
+      "captured_at": "2026-12-12T11:08:37.129044+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "04-equipment-directory",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Tìm máy từ danh sách",
+      "action": "Mở M04 qua menu.",
+      "expected": "Tìm máy từ danh sách theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Danh sách đọc được qua AX; lần chụp tab nền bị treo.",
+      "status": "BLOCKED",
+      "document_ids": [],
+      "screenshot": null,
+      "recorded_at": "2026-12-12T11:36:13.426770+07:00",
+      "time_basis": "Failure recorded from actual preceding attempts; not an invented UI capture time",
+      "missing_evidence_reason": "Capture in the existing background Edge tab timed out; no replacement image or transaction replay."
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "04b-equipment-directory",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Khôi phục kết nối ở màn đang xem",
+      "action": "Tiếp tục danh sách sau kết nối lại công cụ.",
+      "expected": "Khôi phục kết nối ở màn đang xem theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Danh sách theo tên/model/serial; giữ cùng tab.",
+      "status": "PASS",
+      "document_ids": [],
+      "screenshot": "screenshots/edge-04b-equipment-directory.png",
+      "captured_at": "2026-12-12T11:10:46.447860+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "05-machine-active",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Mở hồ sơ từ dòng máy",
+      "action": "Chọn BOM-02-01.",
+      "expected": "Mở hồ sơ từ dòng máy theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Lỗi map vì reset bộ lọc thiếu wo_group.",
+      "status": "FAIL",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": "screenshots/edge-05-machine-active.png",
+      "captured_at": "2026-12-12T11:10:59.271048+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "06-machine-active-fixed",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Kiểm lại đường chọn máy sau sửa",
+      "action": "Tải bản sửa và chọn lại BOM-02-01.",
+      "expected": "Kiểm lại đường chọn máy sau sửa theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "AX có 3 đang xử lý/0 chờ nghiệm thu/10 lịch sử; chụp nền treo.",
+      "status": "BLOCKED",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": null,
+      "recorded_at": "2026-12-12T11:36:13.467608+07:00",
+      "time_basis": "Failure recorded from actual preceding attempts; not an invented UI capture time",
+      "missing_evidence_reason": "Capture in the existing background Edge tab timed out; no replacement image or transaction replay."
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "07-machine-active",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Đọc thông tin cần chú ý của máy",
+      "action": "Tiếp tục hồ sơ sau thao tác đưa riêng tab thử lên trước đã được cho phép.",
+      "expected": "Đọc thông tin cần chú ý của máy theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Một cột chi tiết, số đếm 3/0/1 PM/1 bất thường.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": "screenshots/edge-07-machine-active.png",
+      "captured_at": "2026-12-12T11:13:48.205697+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "08-machine-history",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Phân biệt lịch sử với việc đang làm",
+      "action": "Chọn Lịch sử.",
+      "expected": "Phân biệt lịch sử với việc đang làm theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "10 lịch sử, trang 1 có 8 dòng với ngày nghiệm thu/kết quả/số lượt.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": "screenshots/edge-08-machine-history.png",
+      "captured_at": "2026-12-12T11:14:17.495136+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "09-history-page2",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Đọc trang lịch sử kế tiếp",
+      "action": "Chọn Trang sau.",
+      "expected": "Đọc trang lịch sử kế tiếp theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Trang 2 có hai công việc còn lại.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": "screenshots/edge-09-history-page2.png",
+      "captured_at": "2026-12-12T11:14:35.338384+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "10-historical-work",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Đọc kết quả công việc đã kết thúc",
+      "action": "Mở ca sửa tháng 7.",
+      "expected": "Đọc kết quả công việc đã kết thúc theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Kết quả, số đo, nghiệm thu; không form phân công. Giờ công bổ sung tùy chọn còn theo quyền.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": "screenshots/edge-10-historical-work.png",
+      "captured_at": "2026-12-12T11:14:47.793008+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "11-work-visits",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Xem các lượt thực hiện",
+      "action": "Chọn Các lượt.",
+      "expected": "Xem các lượt thực hiện theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Một lượt với kết quả tóm tắt; mở rộng khi cần.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": "screenshots/edge-11-work-visits.png",
+      "captured_at": "2026-12-12T11:15:04.394669+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "12-visit-result",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Đọc chi tiết một lượt",
+      "action": "Mở rộng lượt 1.",
+      "expected": "Đọc chi tiết một lượt theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Thời điểm, giờ công, vật tư và nguồn lượt có trong mục mở rộng.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": "screenshots/edge-12-visit-result.png",
+      "captured_at": "2026-12-12T11:15:18.888386+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "13-return-page2",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Quay lại đúng ngữ cảnh máy",
+      "action": "Chọn Hồ sơ máy.",
+      "expected": "Quay lại đúng ngữ cảnh máy theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Giữ nhóm history/trang 2; focus trả về WO a780lvdpef.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": "screenshots/edge-13-return-page2.png",
+      "captured_at": "2026-12-12T11:15:28.759560+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "14-m03-dispatch",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Vào màn điều phối",
+      "action": "Chọn M03.",
+      "expected": "Vào màn điều phối theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Danh sách điều phối và bốn chế độ cũ vẫn truy cập được.",
+      "status": "PASS",
+      "document_ids": [],
+      "screenshot": "screenshots/edge-14-m03-dispatch.png",
+      "captured_at": "2026-12-12T11:15:51.531589+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "15-assignment-summary",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Xem trước khi sửa lịch",
+      "action": "Chọn WO PM dqln5jbro5.",
+      "expected": "Xem trước khi sửa lịch theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Tóm tắt và nút Phân công; chưa mở form. Mã scope PM sinh tự động còn lộ, được sửa ở bản cuối.",
+      "status": "PASS",
+      "document_ids": [
+        "dqln5jbro5"
+      ],
+      "screenshot": "screenshots/edge-15-assignment-summary.png",
+      "captured_at": "2026-12-12T11:16:13.315048+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "16-assignment-form",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Mở riêng form phân công",
+      "action": "Chọn Phân công.",
+      "expected": "Mở riêng form phân công theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Có KTV theo tên, kỹ năng, lịch và các bước gợi ý/kiểm tra/xác nhận.",
+      "status": "PASS",
+      "document_ids": [
+        "dqln5jbro5"
+      ],
+      "screenshot": "screenshots/edge-16-assignment-form.png",
+      "captured_at": "2026-12-12T11:16:39.417081+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "17-assignment-draft",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Bảo vệ nội dung đang nhập",
+      "action": "Đổi kỹ năng thành conveyor; chưa gửi phân công.",
+      "expected": "Bảo vệ nội dung đang nhập theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Form có nội dung mới, chưa có giao dịch native.",
+      "status": "PASS",
+      "document_ids": [
+        "dqln5jbro5"
+      ],
+      "screenshot": "screenshots/edge-17-assignment-draft.png",
+      "captured_at": "2026-12-12T11:17:01.325055+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "18-draft-guard",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Cảnh báo khi rời form",
+      "action": "Chọn Tác nghiệp KTV.",
+      "expected": "Cảnh báo khi rời form theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Hỏi có bỏ nội dung chưa lưu; chưa chuyển màn.",
+      "status": "PASS",
+      "document_ids": [
+        "dqln5jbro5"
+      ],
+      "screenshot": "screenshots/edge-18-draft-guard.png",
+      "captured_at": "2026-12-12T11:17:13.322206+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "19-draft-preserved",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Giữ nội dung khi chọn ở lại",
+      "action": "Chọn No.",
+      "expected": "Giữ nội dung khi chọn ở lại theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Vẫn form phân công với conveyor.",
+      "status": "PASS",
+      "document_ids": [
+        "dqln5jbro5"
+      ],
+      "screenshot": "screenshots/edge-19-draft-preserved.png",
+      "captured_at": "2026-12-12T11:17:31.263347+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "20-leave-draft",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Chọn rời nội dung chưa lưu",
+      "action": "Chọn Tác nghiệp KTV lần nữa.",
+      "expected": "Chọn rời nội dung chưa lưu theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Hiện xác nhận rời form; không gửi phân công.",
+      "status": "PASS",
+      "document_ids": [
+        "dqln5jbro5"
+      ],
+      "screenshot": "screenshots/edge-20-leave-draft.png",
+      "captured_at": "2026-12-12T11:17:51.327902+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "21-technician-queue",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Vào danh sách tác nghiệp sau xác nhận",
+      "action": "Chọn Yes.",
+      "expected": "Vào danh sách tác nghiệp sau xác nhận theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Danh sách kỹ thuật viên mở; không lồng workspace.",
+      "status": "PASS",
+      "document_ids": [],
+      "screenshot": "screenshots/edge-21-technician-queue.png",
+      "captured_at": "2026-12-12T11:18:03.164112+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "22-active-work",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Biết bước tiếp theo của ca đang làm",
+      "action": "Mở WO d05fe7en7v.",
+      "expected": "Biết bước tiếp theo của ca đang làm theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Nêu lượt đang thực hiện và một điểm Tiếp tục lượt.",
+      "status": "PASS",
+      "document_ids": [
+        "d05fe7en7v",
+        "ag37fm4e78"
+      ],
+      "screenshot": "screenshots/edge-22-active-work.png",
+      "captured_at": "2026-12-12T11:18:15.125066+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "23-finish-form",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Ghi đúng một loại thao tác",
+      "action": "Chọn Tiếp tục lượt đang làm.",
+      "expected": "Ghi đúng một loại thao tác theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Chỉ form kết thúc chuyến, kết quả rõ và giờ server khi bấm.",
+      "status": "PASS",
+      "document_ids": [
+        "d05fe7en7v",
+        "ag37fm4e78"
+      ],
+      "screenshot": "screenshots/edge-23-finish-form.png",
+      "captured_at": "2026-12-12T11:18:32.899060+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "24-finish-filled",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Chuẩn bị kết quả cần quay lại",
+      "action": "Nhập kết quả demo, ghi chú và chọn Cần quay lại.",
+      "expected": "Chuẩn bị kết quả cần quay lại theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Form đã nhập trước gửi. Select của công cụ nhận nhãn hiển thị, không nhận mã PARTIAL.",
+      "status": "PASS",
+      "document_ids": [
+        "d05fe7en7v",
+        "ag37fm4e78"
+      ],
+      "screenshot": "screenshots/edge-24-finish-filled.png",
+      "captured_at": "2026-12-12T11:18:52.054687+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "25-finish-result",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Lưu kết quả lượt thực",
+      "action": "Chọn Kết thúc chuyến.",
+      "expected": "Lưu kết quả lượt thực theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "HTTP200, lượt ag37fm4e78 Incomplete; kết quả được đọc lại và có receipt Applied.",
+      "status": "PASS",
+      "document_ids": [
+        "d05fe7en7v",
+        "ag37fm4e78"
+      ],
+      "screenshot": "screenshots/edge-25-finish-result.png",
+      "captured_at": "2026-12-12T11:19:00.417653+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "26-time-form",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Tách công thực và công tính phí",
+      "action": "Mở Giờ công.",
+      "expected": "Tách công thực và công tính phí theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Một form theo lượt, gợi ý thời lượng còn lại và công tính phí mặc định 0.",
+      "status": "PASS",
+      "document_ids": [
+        "d05fe7en7v",
+        "ag37fm4e78"
+      ],
+      "screenshot": "screenshots/edge-26-time-form.png",
+      "captured_at": "2026-12-12T11:19:27.375531+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "27-time-filled",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Xác nhận số công cần ghi",
+      "action": "Nhập 0,1 giờ thực, 0 giờ tính phí.",
+      "expected": "Xác nhận số công cần ghi theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Giữ hai giá trị riêng trước gửi.",
+      "status": "PASS",
+      "document_ids": [
+        "d05fe7en7v",
+        "ag37fm4e78"
+      ],
+      "screenshot": "screenshots/edge-27-time-filled.png",
+      "captured_at": "2026-12-12T11:19:45.809940+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "28-time-result",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Lưu giờ công thực",
+      "action": "Chọn Xác nhận giờ công.",
+      "expected": "Lưu giờ công thực theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "HTTP200, đọc native có 0.1/0 và receipt Applied.",
+      "status": "PASS",
+      "document_ids": [
+        "d05fe7en7v",
+        "ag37fm4e78"
+      ],
+      "screenshot": "screenshots/edge-28-time-result.png",
+      "captured_at": "2026-12-12T11:19:56.630425+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "29-return-maintenance",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Về M04 để kiểm PM",
+      "action": "Chọn M04.",
+      "expected": "Về M04 để kiểm PM theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Giữ hồ sơ máy và bộ lọc đang xem.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": "screenshots/edge-29-return-maintenance.png",
+      "captured_at": "2026-12-12T11:20:33.264830+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "30-machine-pm",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Xem lịch PM theo máy",
+      "action": "Chọn Bảo trì.",
+      "expected": "Xem lịch PM theo máy theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Hạn gốc/hoãn/hoàn thành, badge và bất thường mở của từng kỳ.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": "screenshots/edge-30-machine-pm.png",
+      "captured_at": "2026-12-12T11:20:47.101587+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "31-pm-not-started",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Hiểu điều kiện trước checklist",
+      "action": "Mở kỳ d852ur5unb chưa bắt đầu.",
+      "expected": "Hiểu điều kiện trước checklist theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Chỉ tóm tắt; yêu cầu bắt đầu lượt ở M03, không form disabled.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1",
+        "d852ur5unb",
+        "d858fmu31b"
+      ],
+      "screenshot": "screenshots/edge-31-pm-not-started.png",
+      "captured_at": "2026-12-12T11:21:05.078926+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "32-pm-start-handoff",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Bắt đầu tác nghiệp đúng WO PM",
+      "action": "Chọn Bắt đầu lượt ở M03.",
+      "expected": "Bắt đầu tác nghiệp đúng WO PM theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Đúng WO d858fmu31b, chỉ form bắt đầu và nút trở về.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1",
+        "d852ur5unb",
+        "d858fmu31b"
+      ],
+      "screenshot": "screenshots/edge-32-pm-start-handoff.png",
+      "captured_at": "2026-12-12T11:21:21.327611+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "33-pm-start-result",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Lưu lượt bắt đầu thực",
+      "action": "Chọn Bắt đầu chuyến.",
+      "expected": "Lưu lượt bắt đầu thực theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Visit tf08uum5gu Started; receipt Applied.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1",
+        "d852ur5unb",
+        "d858fmu31b",
+        "tf08uum5gu"
+      ],
+      "screenshot": "screenshots/edge-33-pm-start-result.png",
+      "captured_at": "2026-12-12T11:21:39.361824+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "34-pm-live-checklist",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Quay về đúng kỳ để kiểm tra",
+      "action": "Chọn Trở về hồ sơ máy/kỳ.",
+      "expected": "Quay về đúng kỳ để kiểm tra theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Đúng d852ur5unb, checklist mở với tiến độ 0/4.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1",
+        "d852ur5unb",
+        "d858fmu31b",
+        "tf08uum5gu"
+      ],
+      "screenshot": "screenshots/edge-34-pm-live-checklist.png",
+      "captured_at": "2026-12-12T11:21:57.114038+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "35-pm-filled-zero",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Giữ số đo 0 và yêu cầu xác nhận",
+      "action": "Nhập 50 m3/h, 0 mm/s và kết quả các bước.",
+      "expected": "Giữ số đo 0 và yêu cầu xác nhận theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "0 được giữ. Nhập từng ký tự 50 đi qua số 5 ngoài ngưỡng nên kết quả đầu vẫn Bất thường, cần người dùng xác nhận lại.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1",
+        "d852ur5unb",
+        "d858fmu31b",
+        "tf08uum5gu"
+      ],
+      "screenshot": "screenshots/edge-35-pm-filled-zero.png",
+      "captured_at": "2026-12-12T11:22:21.149201+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "36-pm-validation",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Không hoàn tất khi thiếu theo dõi bất thường",
+      "action": "Chọn Hoàn thành khi còn kết quả Bất thường và chưa có finding.",
+      "expected": "Không hoàn tất khi thiếu theo dõi bất thường theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Native từ chối, dữ liệu nhập được giữ. Thông báo backend này còn tiếng Anh.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1",
+        "d852ur5unb",
+        "d858fmu31b",
+        "tf08uum5gu"
+      ],
+      "screenshot": "screenshots/edge-36-pm-validation.png",
+      "captured_at": "2026-12-12T11:22:49.123676+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "37-pm-confirmed-results",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Xác nhận lại kết quả trong ngưỡng",
+      "action": "Đổi kết quả bước đầu thành Đạt sau khi kiểm số đo.",
+      "expected": "Xác nhận lại kết quả trong ngưỡng theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "4/4 đã đánh giá; giữ 50 và 0 trước gửi.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1",
+        "d852ur5unb",
+        "d858fmu31b",
+        "tf08uum5gu"
+      ],
+      "screenshot": "screenshots/edge-37-pm-confirmed-results.png",
+      "captured_at": "2026-12-12T11:23:19.679214+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "38-pm-completed",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Lưu và xem kết quả PM",
+      "action": "Chọn Hoàn thành checklist PM.",
+      "expected": "Lưu và xem kết quả PM theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "PM Completed; chỉ xem, 50 m3/h và 0 mm/s; receipt Applied.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1",
+        "d852ur5unb",
+        "d858fmu31b",
+        "tf08uum5gu"
+      ],
+      "screenshot": "screenshots/edge-38-pm-completed.png",
+      "captured_at": "2026-12-12T11:23:29.196597+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "39-machine-count-cache",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Số đếm phải cập nhật khi quay lại",
+      "action": "Chọn Hồ sơ thiết bị.",
+      "expected": "Số đếm phải cập nhật khi quay lại theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "UI cũ còn 1 PM trong khi native là 0. Đã sửa refresh khi đổi chế độ.",
+      "status": "FAIL",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": "screenshots/edge-39-machine-count-cache.png",
+      "captured_at": "2026-12-12T11:23:53.173201+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "40-final-directory",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Kiểm lại phiên bản sửa số đếm",
+      "action": "Reload không dùng cache.",
+      "expected": "Kiểm lại phiên bản sửa số đếm theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Màn danh sách vào được với source mới.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": "screenshots/edge-40-final-directory.png",
+      "captured_at": "2026-12-12T11:24:19.213301+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "41-final-machine-counts",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Đọc số đếm sau sửa",
+      "action": "Chọn BOM-02-01.",
+      "expected": "Đọc số đếm sau sửa theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "0 PM chưa hoàn thành, 1 finding mở; nhóm chọn có màu nền rõ.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": "screenshots/edge-41-final-machine-counts.png",
+      "captured_at": "2026-12-12T11:24:32.329753+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "42-machine-findings",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Tìm bất thường chưa xử lý",
+      "action": "Chọn Bất thường.",
+      "expected": "Tìm bất thường chưa xử lý theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Một dòng có mô tả, chủ trách nhiệm, hạn và trạng thái.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": "screenshots/edge-42-machine-findings.png",
+      "captured_at": "2026-12-12T11:24:54.376658+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "43-selected-finding",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Mở đúng bất thường cần theo dõi",
+      "action": "Chọn finding d80cv9g1a0.",
+      "expected": "Mở đúng bất thường cần theo dõi theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Đúng kỳ tháng 10 đã hoàn thành; mở riêng finding, có Xem ca sửa, không tạo lại WO.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1",
+        "d7vcjh9847",
+        "d80cv9g1a0",
+        "d81ndctsq9"
+      ],
+      "screenshot": "screenshots/edge-43-selected-finding.png",
+      "captured_at": "2026-12-12T11:25:11.543950+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "44-existing-repair",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Vào ca sửa đã có",
+      "action": "Chọn Xem ca sửa.",
+      "expected": "Vào ca sửa đã có theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "M03 mở công việc sửa liên quan, nêu Phân công là bước tiếp; không nhân bản.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1",
+        "d7vcjh9847",
+        "d80cv9g1a0",
+        "d81ndctsq9"
+      ],
+      "screenshot": "screenshots/edge-44-existing-repair.png",
+      "captured_at": "2026-12-12T11:25:33.034645+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "45-m03-mobile",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Kiểm bố cục nhỏ",
+      "action": "Đổi viewport 390×844.",
+      "expected": "Kiểm bố cục nhỏ theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Sidebar Frappe đang mở che màn; thao tác tab bị chặn bởi overlay.",
+      "status": "BLOCKED",
+      "document_ids": [
+        "a589m43hv1",
+        "d7vcjh9847",
+        "d80cv9g1a0",
+        "d81ndctsq9"
+      ],
+      "screenshot": "screenshots/edge-45-m03-mobile.png",
+      "captured_at": "2026-12-12T11:25:57.275708+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "46-m03-mobile-reader",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Đọc màn nhỏ sau đóng menu",
+      "action": "Bấm backdrop menu có sẵn.",
+      "expected": "Đọc màn nhỏ sau đóng menu theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Chi tiết dễ đọc một cột, không tràn ngang; đây là viewport responsive, không phải thiết bị cảm ứng thật.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1",
+        "d7vcjh9847",
+        "d80cv9g1a0",
+        "d81ndctsq9"
+      ],
+      "screenshot": "screenshots/edge-46-m03-mobile-reader.png",
+      "captured_at": "2026-12-12T11:26:43.308436+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "47-keyboard-visits",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Chuyển mục bằng bàn phím thật",
+      "action": "Bấm Thực hiện rồi ArrowRight.",
+      "expected": "Chuyển mục bằng bàn phím thật theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Focus mất khi render nên chưa sang Các lượt; đã sửa giữ focus.",
+      "status": "FAIL",
+      "document_ids": [
+        "a589m43hv1",
+        "d7vcjh9847",
+        "d80cv9g1a0",
+        "d81ndctsq9"
+      ],
+      "screenshot": "screenshots/edge-47-keyboard-visits.png",
+      "captured_at": "2026-12-12T11:27:02.867762+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "48-return-finding-mobile",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Giữ ngữ cảnh khi trở về M04",
+      "action": "Chọn Trở về hồ sơ máy/kỳ.",
+      "expected": "Giữ ngữ cảnh khi trở về M04 theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Đúng máy a589m43hv1, kỳ d7vcjh9847, finding d80cv9g1a0; không tràn ngang.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1",
+        "d7vcjh9847",
+        "d80cv9g1a0",
+        "d81ndctsq9"
+      ],
+      "screenshot": "screenshots/edge-48-return-finding-mobile.png",
+      "captured_at": "2026-12-12T11:27:18.916769+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "49-mobile-machine-refreshed",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Làm mới số đếm khi đổi chế độ",
+      "action": "Chọn Hồ sơ thiết bị.",
+      "expected": "Làm mới số đếm khi đổi chế độ theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Native profile đọc tăng từ 2 lên 3, số PM0/finding1; ảnh bị timeout.",
+      "status": "BLOCKED",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": null,
+      "recorded_at": "2026-12-12T11:36:14.056797+07:00",
+      "time_basis": "Failure recorded from actual preceding attempts; not an invented UI capture time",
+      "missing_evidence_reason": "Capture in the existing background Edge tab timed out; no replacement image or transaction replay."
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "50-keyboard-reentry",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Kiểm lại bản giữ focus",
+      "action": "Reload không cache sau sửa focus.",
+      "expected": "Kiểm lại bản giữ focus theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Vào được danh sách ở viewport390; không ghi lại giao dịch đã xong.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": "screenshots/edge-50-keyboard-reentry.png",
+      "captured_at": "2026-12-12T11:28:15.594016+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "51-final-machine-mobile",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Hồi quy đường chọn máy sau sửa",
+      "action": "Chọn BOM-02-01 từ danh sách.",
+      "expected": "Hồi quy đường chọn máy sau sửa theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Hồ sơ và số đếm đúng; viewport390 đọc được.",
+      "status": "PASS",
+      "document_ids": [
+        "a589m43hv1"
+      ],
+      "screenshot": "screenshots/edge-51-final-machine-mobile.png",
+      "captured_at": "2026-12-12T11:28:39.971564+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "52-final-pm-reader",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Đọc nội dung PM theo nhãn nghiệp vụ",
+      "action": "Mở công việc PM đang làm.",
+      "expected": "Đọc nội dung PM theo nhãn nghiệp vụ theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "AX hiển thị Kiểm tra và bảo trì theo phiếu công việc; ảnh timeout.",
+      "status": "BLOCKED",
+      "document_ids": [
+        "a589m43hv1",
+        "d858fmu31b",
+        "tf08uum5gu"
+      ],
+      "screenshot": null,
+      "recorded_at": "2026-12-12T11:36:14.091350+07:00",
+      "time_basis": "Failure recorded from actual preceding attempts; not an invented UI capture time",
+      "missing_evidence_reason": "Capture in the existing background Edge tab timed out; no replacement image or transaction replay."
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "53-keyboard-fixed",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Lần thử phím chưa hợp lệ",
+      "action": "Các lệnh đầu vào được gửi khi capture còn chạy.",
+      "expected": "Lần thử phím chưa hợp lệ theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Kết quả vẫn work, mở form bằng chứng ngoài dự kiến. Giữ bằng chứng; không dùng làm PASS bàn phím.",
+      "status": "FAIL",
+      "document_ids": [
+        "a589m43hv1",
+        "d858fmu31b",
+        "tf08uum5gu"
+      ],
+      "screenshot": "screenshots/edge-53-keyboard-fixed.png",
+      "captured_at": "2026-12-12T11:29:18.502115+07:00"
+    },
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "54-keyboard-confirmed",
+      "actor": "Codex / demo.ops.manager@example.invalid / AIS Service Manager",
+      "route": "shd-test.details-1212.localhost:8014; M03/M04",
+      "business_purpose": "Kiểm lại phím tuần tự và focus",
+      "action": "Ở1366×768: chờ click hoàn tất, xác minh focus work, gửi ArrowRight rồi đọc lại.",
+      "expected": "Kiểm lại phím tuần tự và focus theo trạng thái/quyền và giữ dữ liệu site chính.",
+      "actual": "Focus và mục chọn đều visits, không overflow; ảnh timeout.",
+      "status": "BLOCKED",
+      "document_ids": [
+        "a589m43hv1",
+        "d858fmu31b",
+        "tf08uum5gu"
+      ],
+      "screenshot": null,
+      "recorded_at": "2026-12-12T11:36:14.113977+07:00",
+      "time_basis": "Failure recorded from actual preceding attempts; not an invented UI capture time",
+      "missing_evidence_reason": "Capture in the existing background Edge tab timed out; no replacement image or transaction replay."
+    }
+  ],
+  "source_versions": "Steps before40 precede the final display/count/focus fixes; 40–54 are targeted regressions. Final source bytes are in source-manifest.json.",
+  "cleanup": "Emulation cleared, only the task-created test tab closed; existing Edge and personal tabs retained. Task-owned MCP/web helpers stopped; clones maintenance on, scheduler disabled."
+}

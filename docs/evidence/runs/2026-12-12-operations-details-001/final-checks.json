@@ -1,0 +1,41 @@
+{
+  "success": true,
+  "checked_at": "2026-12-12T11:38:16.867136+07:00",
+  "checks": [
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "stdout": "Documentation checks passed: 28 managed documents; manifest, local paths, authorities and redirects valid.\nScope: adopted legacy files checked for existence only; no remote URL, heading-anchor or runtime verification.",
+      "warnings": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "stdout": "",
+      "warnings": 3
+    },
+    {
+      "command": "Read clone maintenance/scheduler flags after cleanup",
+      "exit_code": 0,
+      "actual": {
+        "shd-test.details-1212.localhost": {
+          "maintenance_mode": 1,
+          "disable_scheduler": true
+        },
+        "shd-test.details-regression-1212.localhost": {
+          "maintenance_mode": true,
+          "disable_scheduler": true
+        }
+      }
+    }
+  ],
+  "source_manifest_matches": true,
+  "screenshots": 50,
+  "dom_case_counts": {
+    "dom-read.json": 13,
+    "dom-write.json": 7,
+    "dom-routes.json": 8,
+    "dom-directory.json": 1
+  },
+  "native_ui_receipts": 4
+}

@@ -78,4 +78,23 @@ So sánh KTV theo mix ca, chuyên môn, độ khó và ca được giao; số ti
 
 ## 8. Phân kỳ và câu hỏi mở
 
+Theo [OI-D01/02](../../decisions/operations-input-assist.md), Desk mở live tháng
+hiện tại, có preset hôm nay/tuần bắt đầu thứ Hai/tháng, tất cả dùng timezone site
+và khoảng `[start,end)`. Link snapshot mở đúng bản lưu; refresh giữ snapshot nếu
+kỳ chưa đổi. Khi đổi kỳ, chuyển live; không ghi đè snapshot. `build_daily_reports`
+có `dry_run` và `shd_report_start_date`: chỉ sinh ngày hoàn chỉnh từ cutover,
+giữ cơ chế idempotency/revision cũ. Cấu hình job không được trình bày thành bằng
+chứng job đã chạy; nguồn/as_of và lựa chọn live/bản lưu luôn hiển thị.
+
 P1 report từ dữ liệu nguồn đầy đủ và dashboard ca cần hành động; P2 lịch sử/snapshot, data quality và cost cohort; P3 phân tích dự báo khi đã có baseline. Cần chốt event khôi phục, callback window, kỳ cohort, định nghĩa doanh thu và mức phân bổ chi phí trước khi chốt KPI.
+
+## Hợp đồng UI hiện hành theo OI-D03/04
+
+Tổng quan bốn tỷ lệ có tử/mẫu và ngoại lệ; tài chính/bản lưu/nguồn là chế độ
+riêng. Nhóm nguồn/ngoại lệ và phân trang vẫn đủ qua hai bộ chọn ở Chi tiết
+nguồn. Phạm vi và bản lưu mở thêm; mốc kỳ/as_of và trạng thái bản đang xem
+luôn rõ. Thiếu dữ liệu hiển thị Chưa đủ dữ liệu. Tạo bản báo cáo có xác nhận
+công ty/khách/site/kỳ và quy tắc chốt phiên bản, chống mở nhiều xác nhận.
+Thiếu finance payload ở live được giải thích khác thiếu quyền. Công thức,
+cohort, hạn PM gốc/điều chỉnh, lineage, nguồn ID và quyền native không đổi.
+Xem [tracker](../../delivery/README.md) cho bằng chứng/giới hạn kiểm.
