@@ -1,0 +1,154 @@
+[
+  {
+    "step_id": "01-login-cleared",
+    "actor": "Guest",
+    "route": "http://localhost:8000/login?redirect-to=/shd_portal",
+    "business_purpose": "Đăng nhập tài khoản khách trên cùng site qua alias riêng để giữ phiên nhân viên.",
+    "expected": "Form đăng nhập trống, không chứa dữ liệu autofill cá nhân.",
+    "actual": "Đã xóa autofill trước ảnh bằng chứng; alias đã được HTTP xác nhận cùng site.",
+    "status": "PASS",
+    "timestamp": "2026-12-11T14:39:46.092Z",
+    "screenshot": "screenshots/01-login-cleared.jpg",
+    "source_ids": [
+      "CP10"
+    ],
+    "source_refs": [
+      "apps/smart_helpdesk/smart_helpdesk/install.py:6",
+      "apps/smart_helpdesk/smart_helpdesk/www/customer.html",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/customer_portal.js"
+    ]
+  },
+  {
+    "step_id": "02-customer-dashboard",
+    "actor": "customer.portal@example.invalid",
+    "route": "http://localhost:8000/shd_portal",
+    "business_purpose": "Xác nhận tài khoản khách đăng nhập được trên site hiện tại.",
+    "expected": "Dashboard đúng xưởng demo, một thiết bị và một hợp đồng.",
+    "actual": "Tài khoản Website User vào dashboard; chỉ thấy phạm vi demo đã cấp.",
+    "status": "PASS",
+    "timestamp": "2026-12-11T14:40:04.065Z",
+    "screenshot": "screenshots/02-customer-dashboard.jpg",
+    "source_ids": [
+      "CP10"
+    ],
+    "source_refs": [
+      "apps/smart_helpdesk/smart_helpdesk/install.py:6",
+      "apps/smart_helpdesk/smart_helpdesk/www/customer.html",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/customer_portal.js"
+    ]
+  },
+  {
+    "step_id": "03-desktop-intake",
+    "actor": "customer.portal@example.invalid",
+    "route": "#new",
+    "business_purpose": "Kiểm form mới và thanh trên cùng trên desktop.",
+    "expected": "Header sát sidebar và mép phải; form hai phần, có ngữ cảnh thiết bị.",
+    "actual": "Header nối đúng hai mép; form và thẻ thiết bị/hướng dẫn hiển thị, không tràn ngang.",
+    "status": "PASS",
+    "timestamp": "2026-12-11T14:40:04.755Z",
+    "screenshot": "screenshots/03-desktop-intake.jpg",
+    "source_ids": [
+      "CP11"
+    ],
+    "source_refs": [
+      "apps/smart_helpdesk/smart_helpdesk/public/css/portal.css:26",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/customer_portal.js:755"
+    ]
+  },
+  {
+    "step_id": "04-intake-filled",
+    "actor": "customer.portal@example.invalid",
+    "route": "#new",
+    "business_purpose": "Kiểm nội dung, bộ đếm và chuẩn bị gửi yêu cầu demo mới.",
+    "expected": "Bộ đếm khớp nội dung, form hợp lệ và nút gửi dùng được.",
+    "actual": "Nội dung demo đã nhập; bộ đếm và validation hợp lệ.",
+    "status": "PASS",
+    "timestamp": "2026-12-11T14:40:30.397Z",
+    "screenshot": "screenshots/04-intake-filled.jpg",
+    "source_ids": [
+      "CP11"
+    ],
+    "source_refs": [
+      "apps/smart_helpdesk/smart_helpdesk/public/css/portal.css:26",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/customer_portal.js:755"
+    ]
+  },
+  {
+    "step_id": "05-request-created",
+    "actor": "customer.portal@example.invalid",
+    "route": "/shd_portal#request",
+    "business_purpose": "Kiểm form mới thực sự gửi được yêu cầu demo.",
+    "expected": "Một yêu cầu mới được tiếp nhận bằng đúng tài khoản khách.",
+    "actual": "Có thông báo tiếp nhận và chi tiết yêu cầu mới.",
+    "status": "PASS",
+    "timestamp": "2026-12-11T14:40:48.013Z",
+    "screenshot": "screenshots/05-request-created.jpg",
+    "source_ids": [
+      "CP11"
+    ],
+    "source_refs": [
+      "apps/smart_helpdesk/smart_helpdesk/public/css/portal.css:26",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/customer_portal.js:755"
+    ],
+    "document_ids": {
+      "request": "sir4slrok9",
+      "site": "i721pj2lmh",
+      "equipment": "i742692m09"
+    }
+  },
+  {
+    "step_id": "06-mobile-intake",
+    "actor": "customer.portal@example.invalid",
+    "route": "#new",
+    "business_purpose": "Kiểm form mới trên màn hình điện thoại.",
+    "expected": "390px không tràn ngang, trường và nút gửi dùng được.",
+    "actual": "Viewport và chiều rộng trang đều390px, form một cột và header phủ chiều ngang.",
+    "status": "PASS",
+    "timestamp": "2026-12-11T14:41:14.908Z",
+    "screenshot": "screenshots/06-mobile-intake.jpg",
+    "source_ids": [
+      "CP11"
+    ],
+    "source_refs": [
+      "apps/smart_helpdesk/smart_helpdesk/public/css/portal.css:26",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/customer_portal.js:755"
+    ]
+  },
+  {
+    "step_id": "07-mobile-input",
+    "actor": "customer.portal@example.invalid",
+    "route": "#new",
+    "business_purpose": "Nhập thử nội dung trên form điện thoại.",
+    "expected": "Nhập được và bộ đếm khớp; không tạo giao dịch thứ hai.",
+    "actual": "Nhập được nội dung, form hợp lệ và bộ đếm đúng; không submit.",
+    "status": "PASS",
+    "timestamp": "2026-12-11T14:41:15.594Z",
+    "screenshot": "screenshots/07-mobile-input.jpg",
+    "source_ids": [
+      "CP11"
+    ],
+    "source_refs": [
+      "apps/smart_helpdesk/smart_helpdesk/public/css/portal.css:26",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/customer_portal.js:755"
+    ]
+  },
+  {
+    "step_id": "08-customer-logout",
+    "actor": "Guest",
+    "route": "http://localhost:8000/customer",
+    "business_purpose": "Kết thúc phiên kiểm thử để người dùng tự đăng nhập.",
+    "expected": "Khách đã đăng xuất, phiên Desk shd.localhost giữ nguyên.",
+    "actual": "Về trang dịch vụ với nút đăng nhập khách; alias không thay cookie của phiên nhân viên.",
+    "status": "PASS",
+    "timestamp": "2026-12-11T14:44:46.091Z",
+    "screenshot": "screenshots/08-customer-logout.jpg",
+    "source_ids": [
+      "CP10"
+    ],
+    "source_refs": [
+      "apps/smart_helpdesk/smart_helpdesk/install.py:6",
+      "apps/smart_helpdesk/smart_helpdesk/www/customer.html",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/customer_portal.js"
+    ]
+  }
+]

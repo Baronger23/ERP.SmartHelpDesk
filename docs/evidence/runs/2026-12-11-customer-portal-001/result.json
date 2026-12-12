@@ -1,0 +1,309 @@
+{
+  "run_id": "2026-12-11-customer-portal-001",
+  "started_at": "2026-12-11T13:57:13.047609+00:00",
+  "finished_at": "2026-12-11T14:23:51.576863+00:00",
+  "task_ids": [
+    "CP01",
+    "CP02",
+    "CP03",
+    "CP04",
+    "CP05",
+    "CP06",
+    "CP07",
+    "CP08",
+    "CP09"
+  ],
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/customer-portal",
+    "dirty": true,
+    "app_source_sha256": "6fbdcecf3f3b64ee3a8a89e9f67d5f2c686215622cdd782841345bf639714756",
+    "file_sha256_ref": "source-manifest.json",
+    "git_diff_sha256": "2801ba78b23c67c4138b17e192892ea44aa659229881500df9b5d8f12d60b4a9"
+  },
+  "layer": [
+    "native",
+    "http",
+    "browser",
+    "offline",
+    "documentation"
+  ],
+  "environment": {
+    "runner": "bench",
+    "site": "shd-test.customer-portal-1211.localhost",
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "smart_helpdesk": "0.2.0",
+    "database": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+    "boto3": "1.44.21",
+    "scope": "smart_helpdesk.runtime_versions.get_versions",
+    "browser": "Existing visible Edge via chrome-devtools; background tab, sequential customer A/B and staff; emulation reset at end",
+    "port": 8006,
+    "shared_dev_site": "shd.localhost:8000, only anonymous route/static reads; no business writes/reset"
+  },
+  "commands": [
+    {
+      "command": "run_bench_checks.py --site shd-test.customer-portal-1211.localhost --port 8006 --suite smart_helpdesk.tests.acceptance.run",
+      "exit_code": 0,
+      "log_reference": "baseline-result.json"
+    },
+    {
+      "command": "bench execute smart_helpdesk.tests.customer_portal.prepare",
+      "exit_code": 0,
+      "log_reference": "native.json"
+    },
+    {
+      "command": "bench execute smart_helpdesk.tests.customer_portal.run",
+      "exit_code": 0,
+      "log_reference": "native-final.json"
+    },
+    {
+      "command": "bench execute smart_helpdesk.tests.customer_portal.http_run",
+      "exit_code": 0,
+      "log_reference": "http-final.json"
+    },
+    {
+      "command": "bench execute smart_helpdesk.tests.customer_portal.reconcile_browser",
+      "exit_code": 0,
+      "log_reference": "browser-reconciliation.json"
+    },
+    {
+      "command": "node --check customer_portal.js; python -m py_compile changed Python files; git diff --check",
+      "exit_code": 0,
+      "log_reference": "validation.json"
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "log_reference": "validation.json"
+    }
+  ],
+  "results": [
+    {
+      "id": "CP01",
+      "status": "PASS",
+      "expected": "See canonical customer-portal acceptance criteria.",
+      "actual": "Verified on isolated synthetic site; corresponding steps and backend reports are linked.",
+      "step_ids": [
+        "01-entry",
+        "02-login",
+        "03-dashboard",
+        "24-logout",
+        "26-dashboard-b",
+        "36-staff-desk-configured",
+        "40-final-logout-confirmed"
+      ],
+      "artifact_refs": [
+        "steps.json",
+        "native-final.json",
+        "http-final.json",
+        "browser-reconciliation.json"
+      ]
+    },
+    {
+      "id": "CP02",
+      "status": "PASS",
+      "expected": "See canonical customer-portal acceptance criteria.",
+      "actual": "Verified on isolated synthetic site; corresponding steps and backend reports are linked.",
+      "step_ids": [
+        "03-dashboard",
+        "26-dashboard-b",
+        "32-read-unavailable",
+        "33-read-recovered"
+      ],
+      "artifact_refs": [
+        "steps.json",
+        "native-final.json",
+        "http-final.json",
+        "browser-reconciliation.json"
+      ]
+    },
+    {
+      "id": "CP03",
+      "status": "PASS",
+      "expected": "See canonical customer-portal acceptance criteria.",
+      "actual": "Verified on isolated synthetic site; corresponding steps and backend reports are linked.",
+      "step_ids": [
+        "13-intake-fixed-filled",
+        "14-intake-created"
+      ],
+      "artifact_refs": [
+        "steps.json",
+        "native-final.json",
+        "http-final.json",
+        "browser-reconciliation.json"
+      ]
+    },
+    {
+      "id": "CP04",
+      "status": "PASS",
+      "expected": "See canonical customer-portal acceptance criteria.",
+      "actual": "Verified on isolated synthetic site; corresponding steps and backend reports are linked.",
+      "step_ids": [
+        "15-quote",
+        "16-approve-confirm",
+        "17-quote-approved"
+      ],
+      "artifact_refs": [
+        "steps.json",
+        "native-final.json",
+        "http-final.json",
+        "browser-reconciliation.json"
+      ]
+    },
+    {
+      "id": "CP05",
+      "status": "PASS",
+      "expected": "See canonical customer-portal acceptance criteria.",
+      "actual": "Verified on isolated synthetic site; corresponding steps and backend reports are linked.",
+      "step_ids": [
+        "18-technically-complete",
+        "19-accept-filled",
+        "20-accepted"
+      ],
+      "artifact_refs": [
+        "steps.json",
+        "native-final.json",
+        "http-final.json",
+        "browser-reconciliation.json"
+      ]
+    },
+    {
+      "id": "CP06",
+      "status": "PASS",
+      "expected": "See canonical customer-portal acceptance criteria.",
+      "actual": "Verified on isolated synthetic site; corresponding steps and backend reports are linked.",
+      "step_ids": [
+        "04-agreements",
+        "06-agreement-detail-fixed",
+        "07-equipment",
+        "08-equipment-detail",
+        "31-equipment-b"
+      ],
+      "artifact_refs": [
+        "steps.json",
+        "native-final.json",
+        "http-final.json",
+        "browser-reconciliation.json"
+      ]
+    },
+    {
+      "id": "CP07",
+      "status": "PASS",
+      "expected": "See canonical customer-portal acceptance criteria.",
+      "actual": "Verified on isolated synthetic site; corresponding steps and backend reports are linked.",
+      "step_ids": [
+        "09-invoices",
+        "10-invoice-detail",
+        "23-mobile-invoices"
+      ],
+      "artifact_refs": [
+        "steps.json",
+        "native-final.json",
+        "http-final.json",
+        "browser-reconciliation.json"
+      ]
+    },
+    {
+      "id": "CP08",
+      "status": "PASS",
+      "expected": "See canonical customer-portal acceptance criteria.",
+      "actual": "Verified on isolated synthetic site; corresponding steps and backend reports are linked.",
+      "step_ids": [
+        "27-invoice-forbidden",
+        "29-request-forbidden",
+        "30-forbidden-message-fixed"
+      ],
+      "artifact_refs": [
+        "steps.json",
+        "native-final.json",
+        "http-final.json",
+        "browser-reconciliation.json"
+      ]
+    },
+    {
+      "id": "CP09",
+      "status": "PASS",
+      "expected": "See canonical customer-portal acceptance criteria.",
+      "actual": "Verified on isolated synthetic site; corresponding steps and backend reports are linked.",
+      "step_ids": [
+        "21-mobile-accepted",
+        "22-mobile-menu",
+        "23-mobile-invoices",
+        "38-mobile-intake-filled"
+      ],
+      "artifact_refs": [
+        "steps.json",
+        "native-final.json",
+        "http-final.json",
+        "browser-reconciliation.json"
+      ]
+    }
+  ],
+  "steps_ref": "steps.json",
+  "screens_ref": "screens.html",
+  "summary": {
+    "browser_steps": 40,
+    "screenshots": 40,
+    "historical_statuses": {
+      "PASS": 35,
+      "FAIL": 3,
+      "BLOCKED": 2
+    },
+    "native_checks": 16,
+    "http_checks": 16,
+    "reconciliation_checks": 9
+  },
+  "resolved_findings": [
+    {
+      "finding": "Active label reused from request status",
+      "failed_step": "05-agreement-detail-label-fail",
+      "resolved_by": "06-agreement-detail-fixed"
+    },
+    {
+      "finding": "Browser timestamp rejected as future; exact transient clock offset was not captured",
+      "failed_step": "12-intake-clock-fail",
+      "resolution": "Use fresh server observed_at before forming timed command intent; retain backend future-event guard and stable retry payload.",
+      "resolved_by": "14-intake-created"
+    },
+    {
+      "finding": "Frappe silent still displayed technical permission modal",
+      "failed_step": "28-invoice-forbidden-clear-message",
+      "resolution": "Read-only fetch transport keeps same-origin session and CSRF, bounded timeout and plain-language errors. Writes retain api.execute.",
+      "resolved_by": "30-forbidden-message-fixed"
+    },
+    {
+      "finding": "Blank test site setup incomplete",
+      "blocked_step": "35-staff-desk",
+      "resolution": "Complete Installed Application setup flag only on dedicated fixture site; no role/page permission widened.",
+      "resolved_by": "36-staff-desk-configured"
+    },
+    {
+      "finding": "Browser tool click did not reach intended logout element after viewport/scroll changes",
+      "blocked_step": "39-final-logout",
+      "resolution": "Refresh DOM snapshot and click current logout UID.",
+      "resolved_by": "40-final-logout-confirmed"
+    }
+  ],
+  "limitations": [
+    "Synthetic local acceptance only; no real private customer data, production, tax/accounting policy approval, performance/load or full A/B/C acceptance claimed.",
+    "Only submitted non-return service invoices linked to authorized WO are projected. No online payment, PDF/private-file download or general ERP receivables beyond this scope.",
+    "Desktop covers complete customer write flow. Mobile390px covers navigation, table scrolling, form entry and reading accepted outcome.",
+    "Staff Desk renders after test setup; Socket.IO on isolated test hostname reports connection errors, so realtime Desk is not verified.",
+    "Original baseline-result.json and intermediate FAIL/BLOCKED images are retained. Intermediate observations precede the final source fingerprint; they do not claim to reproduce the final bytes.",
+    "The optional design.md CLI is absent from node_modules; its invocation returned MODULE_NOT_FOUND. Selected design-token contrasts were checked separately; no full accessibility audit claimed."
+  ],
+  "overall_status": "PASS",
+  "cleanup": {
+    "test_web_port_8006": "Stopped the test web process started for this task",
+    "shared_web_port_8000": "Preserved",
+    "browser": "Test customer logged out; emulation cleared; original task tab selected without foregrounding",
+    "test_database": "Retained with synthetic records and private credentials outside Git"
+  },
+  "artifact_refs": [
+    "validation.json",
+    "credential-scan.json",
+    "source-manifest.json",
+    "baseline-result.json"
+  ]
+}

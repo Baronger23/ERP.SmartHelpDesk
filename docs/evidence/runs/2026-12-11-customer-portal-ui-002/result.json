@@ -1,0 +1,100 @@
+{
+  "run_id": "2026-12-11-customer-portal-ui-002",
+  "started_at": "2026-12-11T14:39:46.092Z",
+  "finished_at": "2026-12-11T14:47:24.587Z",
+  "task_ids": [
+    "CP10",
+    "CP11"
+  ],
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/operations-input-assist",
+    "dirty": true,
+    "file_sha256_ref": "source-manifest.json",
+    "source_sha256": "96b5d7bd4866c294ac2c83268d16fc778a153e4b4b46cc7147d1868ceaa79fd7",
+    "note": "Concurrent operations-input-assist work is preserved; this manifest identifies only the portal files relevant to this follow-up."
+  },
+  "layer": [
+    "native",
+    "http",
+    "browser",
+    "offline",
+    "documentation"
+  ],
+  "environment": {
+    "site": "shd.localhost",
+    "port": 8000,
+    "browser_alias": "localhost:8000, independently verified to use the same site and demo record IDs; separate cookies preserve existing staff login",
+    "browser": "existing visible Microsoft Edge via chrome-devtools, background operations",
+    "data": "existing synthetic DEMO M02-M03 site/equipment; a new demo user and one new synthetic Request only"
+  },
+  "commands": [
+    {
+      "command": "Targeted native provisioning of Website User and scoped grants/authorities; sync_customer_portal_role only, no full migrate/fixtures",
+      "exit_code": 0,
+      "log_reference": "account.json; native.json"
+    },
+    {
+      "command": "Independent HTTP login and scoped portal reads on shd.localhost and localhost aliases",
+      "exit_code": 0,
+      "log_reference": "http.json"
+    },
+    {
+      "command": "Browser login, form fill/submit and desktop/mobile geometry",
+      "exit_code": 0,
+      "log_reference": "steps.json; geometry.json"
+    },
+    {
+      "command": "node --check customer_portal.js; python -m py_compile install.py; git diff --check for portal files",
+      "exit_code": 0,
+      "log_reference": "validation.json"
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "log_reference": "validation.json"
+    }
+  ],
+  "results": [
+    {
+      "id": "CP10",
+      "status": "PASS",
+      "expected": "Usable customer login on current site, web-only customer role, scoped access and intact staff Desk access.",
+      "actual": "Website User customer.portal@example.invalid logged in through HTTP and browser. Scope is only i721pj2lmh. Native Role.save normalized the inherited desk_access=1 to0; repeat helper returns no change, staff user types remain unchanged.",
+      "artifact_refs": [
+        "account.json",
+        "native.json",
+        "http.json",
+        "screenshots/02-customer-dashboard.jpg"
+      ]
+    },
+    {
+      "id": "CP11",
+      "status": "PASS",
+      "expected": "Header fills available width; form looks coherent, responds on mobile, counts input correctly and submits a unique synthetic request.",
+      "actual": "Corrected the actual Frappe main.container wrapper. Header meets sidebar and right edge. No horizontal overflow at CSS390px; character count60/140 and59/140 matched input. New Request sir4slrok9 has exactly one customer intake receipt.",
+      "artifact_refs": [
+        "geometry.json",
+        "steps.json",
+        "native.json",
+        "screenshots/03-desktop-intake.jpg",
+        "screenshots/06-mobile-intake.jpg"
+      ]
+    }
+  ],
+  "steps_ref": "steps.json",
+  "screens_ref": "screens.html",
+  "limitations": [
+    "The main-site account and one new synthetic request were explicitly within this follow-up. No old request/WO/contract/invoice was changed or replayed.",
+    "Existing primary Portal role unexpectedly had desk_access=1; the first provisioning attempt stopped before user creation. The targeted role compatibility fix was then applied and verified.",
+    "An initial standalone Frappe audit used a relative sites path and failed before connecting. The corrected audit uses the absolute sites path and the sites working directory.",
+    "Personal browser autofill was cleared; the initial capture containing it was discarded and is not an evidence artifact. Passwords are kept in site private files outside Git and excluded from these artifacts.",
+    "Native invoice posting/concurrency and full CP01-CP09 were not rerun for this UI follow-up; previous evidence is retained separately.",
+    "The design.md CLI package is absent from this checkout; visual, selected-token contrast, responsive geometry and source checks are recorded instead."
+  ],
+  "overall_status": "PASS",
+  "cleanup": {
+    "browser": "Customer alias session logged out; desktop emulation cleared; main Desk session preserved",
+    "synthetic_request": "sir4slrok9 retained as demo evidence"
+  }
+}

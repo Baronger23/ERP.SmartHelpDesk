@@ -1,0 +1,121 @@
+{
+  "run_id": "2026-12-12-portal-develop-integration-001",
+  "started_at": "2026-12-12T13:38:01.954502+07:00",
+  "finished_at": "2026-12-12T13:42:45.100542+07:00",
+  "task_ids": [
+    "CP-D04",
+    "CP12",
+    "Git-develop-integration"
+  ],
+  "code_ref": {
+    "base_sha": "35b9f7472a62340d7643820dd3a4b1ea380bc2aa",
+    "snapshot_commit": "28b7a552d84cef327fc3a411fb9a420f90934d80",
+    "branch": "codex/portal-docs-integration",
+    "dirty": true,
+    "source_manifest": "source-manifest.json"
+  },
+  "layer": [
+    "native",
+    "http",
+    "offline",
+    "documentation"
+  ],
+  "environment": {
+    "native_site": "shd-test.customer-portal-1211.localhost",
+    "main_read_only": "shd.localhost:8000",
+    "browser": "NOT RUN for this Git integration; historical CP screenshots retained separately"
+  },
+  "commands": [
+    {
+      "command": "git merge --no-commit --no-ff origin/develop",
+      "exit_code": 1,
+      "actual": "One expected content conflict in staff_home.py; manually combined routing and staff chat hook."
+    },
+    {
+      "command": "Native portal/routing/boot regression with outer rollback",
+      "exit_code": 0,
+      "artifact": "native.json"
+    },
+    {
+      "command": "Seven existing offline .cjs scripts",
+      "exit_code": 0,
+      "artifact": "checks.json"
+    },
+    {
+      "command": "Anonymous source/route HTTP reads",
+      "exit_code": 0,
+      "artifact": "http.json"
+    },
+    {
+      "command": "Main fingerprint before/after",
+      "exit_code": 0,
+      "artifact": "preservation.json"
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "artifact": "checks.json"
+    },
+    {
+      "command": "git diff --cached --check origin/develop and source/evidence secret scan",
+      "exit_code": 0,
+      "artifact": "checks.json"
+    }
+  ],
+  "results": [
+    {
+      "id": "portal-native",
+      "status": "PASS",
+      "expected": "Native portal allowlists, scope, revoke and accounting boundaries intact",
+      "actual": "16 checks passed; no new preparation or successful business command replay",
+      "artifact": "native.json"
+    },
+    {
+      "id": "CP12-native-covered",
+      "status": "PASS",
+      "expected": "Known native personas retain customer/staff routing and chat policy",
+      "actual": "17 Guest/Admin/customer/two-persona and six staff-role checks passed; Knowledge Reviewer has no native persona",
+      "artifact": "native.json"
+    },
+    {
+      "id": "merge-static",
+      "status": "PASS",
+      "expected": "Incoming C/AI source preserved outside the intended portal delta; source and syntax valid",
+      "actual": "Seven offline scripts passed,188 Python/26 JS parsed, no conflict markers",
+      "artifact": "checks.json"
+    },
+    {
+      "id": "main-data",
+      "status": "PASS",
+      "expected": "No change to business/native/auth rows",
+      "actual": {
+        "success": true,
+        "site": "shd.localhost",
+        "tables": 59,
+        "before_rows": 33150,
+        "after_rows": 33150,
+        "changed_tables": [],
+        "scope": "SHD business/native stock/accounting/File/Comment/auth rows; only hashes retained privately. No raw data or credentials exported."
+      },
+      "artifact": "preservation.json"
+    },
+    {
+      "id": "CP12-browser",
+      "status": "NOT RUN",
+      "expected": "Fresh Edge role/browser acceptance for integrated build",
+      "actual": "This request publishes and resolves Git changes; browser harnesses did not start. Historical CP browser results are not relabelled as current."
+    }
+  ],
+  "overall_status": "BLOCKED",
+  "limitations": [
+    "Fresh browser/Knowledge Reviewer native persona coverage remains NOT RUN; no production/UAT claim.",
+    "Historical CP browser failures, later passes and scope remain untouched.",
+    "Initial merge-regression fixture used a non-existent accounting role and lacked a reviewer persona; first artifact retained. Corrected to actual Billing Accountant role without creating users or changing permissions.",
+    "Three browser scripts were mistakenly included in broad .cjs discovery, but failed on the first playwright import before any browser/provider/write. Initial logs retained; they were not retried with a new profile."
+  ],
+  "historical_attempts": [
+    "native-initial.json",
+    "checks-initial.json"
+  ],
+  "source_compatibility": "Keep CP-D01/03 default landing behavior and develop staff_intents_for/extend_bootinfo/assets. No schema/controller/security rule migration, no model calls."
+}

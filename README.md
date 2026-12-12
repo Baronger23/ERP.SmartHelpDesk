@@ -48,7 +48,7 @@ worker. Lệnh `bench serve` chỉ bật web, không thay cho toàn bộ nhóm p
 **3. Mở Edge và truy cập:**
 
 - [Smart Helpdesk cho nhân viên](http://shd.localhost:8000/desk/smart-helpdesk).
-- [Cổng khách hàng](http://shd.localhost:8000/shd_portal).
+- [Cổng khách hàng](http://shd.localhost:8000/customer).
 - Mở thẳng [M02](http://shd.localhost:8000/desk/shd-intake),
   [M03](http://shd.localhost:8000/desk/shd-dispatch),
   [M04](http://shd.localhost:8000/desk/shd-maintenance) hoặc

@@ -199,11 +199,26 @@ chạy, file tài khoản và danh sách ca có điểm tiếp tục; không c�
 
 ### PR vào develop — 12/12/2026
 
-Người dùng đã yêu cầu push và mở PR vào `develop` sau khi xem kết quả OI-D06.
-Phạm vi gửi gồm OI-D01–06, các UI M02/M03/M04/M08, bộ demo theo OI-D05,
-hướng dẫn Bench và bằng chứng kiểm thực. Portal đang chỉnh riêng được giữ
-ngoài commit này. Tạo PR nháp để review; chưa merge, chưa suy CI/UAT đạt.
-Phát hành source không chạy seed, migrate hoặc đổi dữ liệu site chính.
+[PR #4](https://github.com/Baronger23/ERP.SmartHelpDesk/pull/4) chứa OI-D01–06,
+UI M02/M03/M04/M08, seed và hướng dẫn Bench; đã merge vào develop. Tại thời
+điểm mở PR đó, portal được giữ riêng theo phạm vi của lượt gửi đầu.
+
+Theo yêu cầu tiếp theo của người dùng, nhánh `codex/portal-docs-integration`
+gửi toàn bộ95 file còn lại: portal, bằng chứng CP, kịch bản demo và tài liệu
+bảo vệ. Đã snapshot ở `28b7a55` rồi ghép develop `35b9f74`. Xung đột duy nhất
+là `staff_home.py`: giữ điểm đến Guest/khách/nhân viên theo CP-D04 và hook chat
+theo policy hiện có; giữ các thay đổi C UI/AI khác của develop. Không tự merge
+PR mới hoặc chạy seed/migrate. Không diễn giải các câu no-push ở run cũ thành
+trạng thái của lượt bàn giao mới.
+
+[Run tích hợp](../evidence/runs/2026-12-12-portal-develop-integration-001/result.json)
+ghi16 kiểm portal native và17 kiểm role/home/chat đạt trên site synthetic,
+transaction luôn rollback. Bảy script offline đạt,188 Python và26 JS qua
+kiểm cú pháp, không còn marker conflict. Native persona Knowledge Reviewer
+chưa có ở fixture nên giữ NOT RUN. Ba browser harness dừng ngay ở thiếu module
+Playwright, chưa mở browser/gọi model/ghi nghiệp vụ; không dùng chúng thay
+chính sách Edge. Các ảnh/browser CP cũ vẫn là bằng chứng lịch sử, không phải
+nghiệm thu browser của merge mới. Main59 bảng/33.150 dòng trùng trước/sau.
 
 ## Baseline được biết
 
@@ -330,6 +345,29 @@ và [kết quả Chrome](../evidence/runs/2026-12-08-team-integration-browser-00
 ghi phạm vi đã chạy và chứng từ mẫu.
 
 ## Tình trạng công việc
+
+Portal ERP được mở rộng theo yêu cầu 11/12/2026: xem
+[plan](customer-portal/plan.md), [CP-D01/02](../decisions/customer-portal.md),
+[CP01–CP09](customer-portal/acceptance.md). **Implemented / Verified local** trên
+`codex/customer-portal`: [run CP](../evidence/runs/2026-12-11-customer-portal-001/result.json),
+[40 bước và ảnh](../evidence/runs/2026-12-11-customer-portal-001/screens.html).
+Khách A tạo Request `8gdsaimf85`, duyệt dự toán `8p76q4smub`, nghiệm thu WO
+`8p6ll7ail7` trên Edge; đối chiếu một biên nhận mỗi thao tác, đúng actor.
+Hợp đồng/thiết bị scoped; hóa đơn dịch vụ 120, đã thu50, dư70 khớp native.
+Khách B bị chặn nguồn A; Finance revoke bỏ cả invoice/detail/balance; nhân viên
+về Desk. Mobile390px và lỗi đọc/khôi phục đã kiểm. Giữ FAIL trung gian (nhãn
+Active, thời gian client, popup Frappe) và lần sửa/kiểm lại; setup site trắng
+và thao tác công cụ bị chặn được ghi riêng. Chỉ dữ liệu synthetic trên site mới
+`shd-test.customer-portal-1211.localhost`; không reset site dev, chưa commit/push,
+không suy production UAT, realtime Desk hoặc toàn bộ A/B/C Done.
+
+Theo phản hồi UI cùng ngày, đã chuẩn hóa role khách cũ và cấp tài khoản Website
+User riêng cho đúng xưởng demo trên site hiện tại; mật khẩu giữ ngoài Git.
+Sửa outer container để header chạm mép phải, làm lại form theo hai nhóm thông tin,
+thêm ngữ cảnh thiết bị và bộ đếm. [Run CP10/CP11](../evidence/runs/2026-12-11-customer-portal-ui-002/result.json)
+ghi login, geometry desktop/mobile và một Request demo mới `sir4slrok9` do khách
+gửi qua form. Các thay đổi operations-input-assist song song được giữ nguyên;
+không chuyển/reset nhánh hoặc claim đã có review/merge.
 
 | Phần/lát | Status | Bằng chứng hiện có | Còn thiếu / bước tiếp |
 |---|---|---|---|

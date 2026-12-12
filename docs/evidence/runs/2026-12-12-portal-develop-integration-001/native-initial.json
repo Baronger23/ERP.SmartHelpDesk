@@ -1,0 +1,46 @@
+{
+  "success": false,
+  "site": "shd-test.customer-portal-1211.localhost",
+  "portal_checks": {
+    "partial_payment_native_balance": true,
+    "sales_only_invoice_projection": true,
+    "native_accounting_access_not_added": true,
+    "agreement_and_equipment_lists_scoped": true,
+    "equipment_detail_other_customer_denied": true,
+    "agreement_detail_other_customer_denied": true,
+    "unknown_invoice_same_denial": true,
+    "dashboard_matches_balance": true,
+    "invoice_other_customer_denied": true,
+    "invoice_list_and_balance_other_customer_empty": true,
+    "staff_cannot_use_customer_boundary": true,
+    "home_destinations": true,
+    "finance_revoke_removes_invoice_and_balance": true,
+    "negative_page_refused": true,
+    "future_event_guard_intact": true,
+    "future_refusal_created_no_request": true
+  },
+  "routing_and_boot_checks": {
+    "guest_lands_customer": true,
+    "administrator_lands_desk": true,
+    "AIS Dispatcher_lands_desk": true,
+    "AIS Dispatcher_chat_follows_existing_policy": true,
+    "AIS Field Technician_lands_desk": true,
+    "AIS Field Technician_chat_follows_existing_policy": true,
+    "AIS Warehouse Keeper_lands_desk": true,
+    "AIS Warehouse Keeper_chat_follows_existing_policy": true,
+    "fixture_AIS Accountant": false,
+    "fixture_AIS Knowledge Reviewer": false,
+    "AIS Service Manager_lands_desk": true,
+    "AIS Service Manager_chat_follows_existing_policy": true,
+    "customer_a_portal_without_staff_chat": true,
+    "customer_b_portal_without_staff_chat": true,
+    "guest_has_no_staff_chat": true
+  },
+  "synthetic_staff_actors": {
+    "AIS Dispatcher": "acc.dispatch@example.invalid",
+    "AIS Field Technician": "acc.tech@example.invalid",
+    "AIS Warehouse Keeper": "acc.keeper@example.invalid",
+    "AIS Service Manager": "acc.manager@example.invalid"
+  },
+  "scope": "Existing dedicated synthetic portal site; read/security regressions and a savepoint revoke test; outer transaction always rolled back. No prepare/seed/migrate and no business command replay."
+}

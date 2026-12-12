@@ -1,0 +1,22 @@
+{
+  "scope": "customer_portal_http",
+  "checks": {
+    "customer_a_profile": true,
+    "customer_a_dashboard": true,
+    "customer_a_requests": true,
+    "customer_a_agreements": true,
+    "customer_a_equipment_list": true,
+    "customer_a_invoices": true,
+    "a_invoice_70_json_post_csrf": true,
+    "a_agreement_detail": true,
+    "a_equipment_detail": true,
+    "b_invoice_detail_403": true,
+    "b_agreement_detail_403": true,
+    "b_equipment_detail_403": true,
+    "b_invoices_empty": true,
+    "staff_customer_api_403": true,
+    "guest_home_customer_entry": true,
+    "guest_customer_api_403": true
+  },
+  "success": true
+}
