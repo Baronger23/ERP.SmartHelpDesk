@@ -1,0 +1,101 @@
+{
+  "run_id": "2026-12-12-grounding-repair-001",
+  "started_at": "2026-12-12T03:54:09.923Z",
+  "finished_at": "2026-12-12T03:54:24.628Z",
+  "task_ids": [
+    "GROUND-REPAIR-01",
+    "GROUND-REPAIR-02",
+    "GROUND-REPAIR-03"
+  ],
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "tested_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/ai_context.py": "703d2a250d17ffe898e34459d2af44cca14b88f6507bceee033ac8b6a4afb346",
+      "apps/smart_helpdesk/smart_helpdesk/agent_tools.py": "cbf91787cd4cc6b0bc099dda429771c9b2b53b8080fd01d40693cbc796eb5e24",
+      "apps/smart_helpdesk/smart_helpdesk/assistant.py": "68c410349e5687d4c7f7d7c5f521cb109e02bf75a40a6887136db7885c43d440",
+      "apps/smart_helpdesk/smart_helpdesk/agent_runtime.py": "42185163591a6f915e9d4330b559a49b931b600479e7c29734521b5b4bba4537",
+      "apps/smart_helpdesk/smart_helpdesk/agent_api.py": "cd843570591db8632a1aaa6c2f99e78834cf58cd6bb0078d3199ecbc273bb3e3",
+      "apps/smart_helpdesk/smart_helpdesk/tests/test_bedrock.py": "4e2fbddf2f9765cb9514f80bba0ca2856a55817f1940087776ee398238346bac",
+      "scripts/tests/check_agent_chat.cjs": "25dd8dc9728aa5a1e48a82a4b17e3c86c9d889d723cf397ab19a134182faf1ee"
+    }
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "transport": "Chrome DevTools Protocol"
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --grounding-only",
+      "exit_code": 0
+    },
+    {
+      "command": "Chrome HTTP compatibility check of smart_helpdesk.assistant.ask",
+      "exit_code": 0,
+      "artifact": "legacy-api-check.json"
+    }
+  ],
+  "results": [
+    {
+      "test_id": "GROUND-REPAIR-01",
+      "status": "PASS",
+      "expected": "Đọc đúng ca đã sửa dù có nhiều lệnh mới còn mở",
+      "run_id": "dfupdfkkqa",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ],
+      "actual": "Lệnh đã nghiệm thu ngày 08/12, biên bản thay lọc khí, chạy thử ổn định; finding rung vẫn chờ sửa.",
+      "document_ids": [
+        "t8q8korn4b",
+        "t8vjqkn6mh",
+        "tat54vv402",
+        "dfupdfkkqa"
+      ]
+    },
+    {
+      "test_id": "GROUND-REPAIR-02",
+      "status": "PASS",
+      "expected": "Máy không có biên bản sửa trong phạm vi đọc trả thông báo thiếu bằng chứng",
+      "run_id": "diek8nr3q9",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ],
+      "actual": "Chat báo thiếu hồ sơ khôi phục đã kiểm tra; thông tin nhận diện không được dùng để kết luận về lịch sử."
+    },
+    {
+      "test_id": "GROUND-REPAIR-03",
+      "status": "PASS",
+      "expected": "Mở lượt đã lưu vẫn có trích dẫn và ẩn nhận định cũ thiếu căn cứ",
+      "actual": "Lượt đã lưu hiển thị lại nguồn hợp lệ",
+      "document_ids": [
+        "76h9ikah0m",
+        "tat54vv402"
+      ]
+    }
+  ],
+  "overall_status": "PASS",
+  "evidence_archive": {
+    "directory": "grounding-repair-001",
+    "steps": "steps.json",
+    "screenshots": "screenshots/",
+    "step_count": 5
+  },
+  "limitations": [
+    "Lượt US-42 còn PARTIAL vì lịch sử lấy theo giới hạn và catalog không có chỉ mục tri thức phù hợp. Kết quả sửa được đối chiếu từ lệnh và biên bản."
+  ],
+  "http_compatibility": {
+    "status": "PASS",
+    "audit_run": "b079ca49b216e6bac755",
+    "answer_status": "Partial"
+  }
+}

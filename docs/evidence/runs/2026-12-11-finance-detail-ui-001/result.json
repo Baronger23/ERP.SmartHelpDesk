@@ -1,0 +1,521 @@
+{
+  "run_id": "2026-12-11-finance-detail-ui-001",
+  "started_at": "2026-12-11T23:29:02.597000+07:00",
+  "finished_at": "2026-12-11T23:33:13.111863+07:00",
+  "task_ids": [
+    "C04",
+    "C05",
+    "T42-read-only-finance-detail"
+  ],
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "final_app_sha256": {
+      "public/js/finance_detail.js": "f6d1ddaf143c4f46f9df18007b8681e65916788ece86bf93ead0669f543b3c31",
+      "public/js/operations.js": "23d84c913d28a7da9f545c69507b1f0819333048e6d42049881382532bc99b58",
+      "smart_helpdesk/page/shd_finance/shd_finance.js": "b0060c9573286b2072fce74aa9270615b013ffea7107ca0aab9b337946611c17"
+    },
+    "note": "Local currency formatter added after observing original field INR display; steps14-20 retest final build."
+  },
+  "layer": [
+    "browser",
+    "read-only native preservation",
+    "offline JS forms"
+  ],
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "browser": "Chrome",
+    "actor": "acc.manager@example.invalid"
+  },
+  "overall_status": "PASS",
+  "scope": "Manager desktop read-only detail UI for existing Estimate/Charge records; not complete C04/C05 acceptance.",
+  "results": [
+    {
+      "id": "approved-estimate",
+      "status": "PASS",
+      "actual": "Minh An150000VND,1×150000 line, Linh decision and expiry preserved; does not claim live operational approval validity."
+    },
+    {
+      "id": "awaiting-estimate",
+      "status": "PASS",
+      "actual": "120VND awaiting decision, no approver, old expired date preserved; no new approval."
+    },
+    {
+      "id": "allocated-charge",
+      "status": "PASS",
+      "actual": "Quantity1,rate120/cost100VND; invoice00005 total120/outstanding0/allocated receipts120,2payment source links."
+    },
+    {
+      "id": "unallocated-charge",
+      "status": "PASS",
+      "actual": "Reconciled1, no current sales_invoice; no false zero-payment conclusion."
+    },
+    {
+      "id": "native-links-navigation",
+      "status": "PASS",
+      "actual": "Open native invoice00005 Paid and PE00004 Submitted50; M07 back retains correct WO and row opens detail."
+    },
+    {
+      "id": "original-currency-format",
+      "status": "PASS",
+      "actual": "After FAIL observation original Estimate.amount and Charge.cost/rate now display currency explicitly using local formatter; values unchanged."
+    },
+    {
+      "id": "preservation",
+      "status": "PASS",
+      "finance_and_roles_grants_sha256": "e152d3cbf5e1eb135e1fb36d1d1e21a95b1fd8074f980a41b9a2457fb0d14ce7",
+      "business_sha256": "438e7a17c5887a91c805d3243c6ba99dee7f097b0ebd8d3d2e30128e2cf6a955",
+      "counts_unchanged": true,
+      "minh_an_unchanged": true
+    },
+    {
+      "id": "offline-form-regression",
+      "status": "PASS",
+      "checks": 32,
+      "limitations": "Mocked form/menu/default/payload checks; not native accounting acceptance."
+    }
+  ],
+  "historical_step_counts": {
+    "PASS": 18,
+    "FAIL": 1,
+    "BLOCKED": 1
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "id": "cached-native",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:29:02.597000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-estimate/1qi1v87e2i",
+      "purpose": "Đối chiếu dự toán gốc trước UI mới",
+      "expected": "Dự toán Approved150000VND Minh An",
+      "actual": "Browser còn form cũ, Amount hiển thị ký hiệu INR mặc định; chưa phải UI mới",
+      "status": "BLOCKED",
+      "screenshot": "01-cached-native.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 2,
+      "id": "minhan-estimate",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:29:16.783000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-estimate/1qi1v87e2i",
+      "purpose": "Đọc dự toán Minh An với số tiền đúng tiền tệ",
+      "expected": "Approved150000VND, hạn18/12, đúng công việc Minh An",
+      "actual": "UI mới hiện150.000VND và hạn18/12; không coi đó là tiền đã thu",
+      "status": "PASS",
+      "screenshot": "02-minhan-estimate.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 3,
+      "id": "estimate-decision",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:29:17.147000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-estimate/1qi1v87e2i",
+      "purpose": "Đối chiếu khách duyệt và thời hạn",
+      "expected": "Đúng người quyết định Linh, ngày duyệt/hạn hiệu lực",
+      "actual": "Hiện ID Linh, thời điểm duyệt và ghi chú server kiểm lại hiệu lực",
+      "status": "PASS",
+      "screenshot": "03-estimate-decision.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 4,
+      "id": "estimate-lines",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:29:17.232000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-estimate/1qi1v87e2i",
+      "purpose": "Xem dòng dự toán thay JSON",
+      "expected": "1 gioăng×150000VND, tổng lưu150000VND",
+      "actual": "Bảng dòng item/qty/rate dễ đọc, không tự tính thuế hoặc thu tiền",
+      "status": "PASS",
+      "screenshot": "04-estimate-lines.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 5,
+      "id": "estimate-original",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:29:30.951000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-estimate/1qi1v87e2i",
+      "purpose": "Mở trường gốc và lịch sử dự toán",
+      "expected": "Giữ dữ liệu/ID quyết định, không cho lưu trực tiếp",
+      "actual": "Mở trường gốc được nhưng Amount còn ký hiệu INR mặc định của site. Đã sửa formatter local trong hai form; bước15 kiểm lại đúngVND.",
+      "status": "FAIL",
+      "screenshot": "05-estimate-original.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 6,
+      "id": "awaiting-historical",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:29:36.410000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-estimate/29olu6jk6v",
+      "purpose": "Đọc dự toán chờ quyết định đã quá hạn lịch sử",
+      "expected": "Chờ khách quyết định120VND, không có người duyệt, hạn30/11 giữ nguyên",
+      "actual": "Đúng trạng thái và thời hạn cũ; không tự gia hạn hoặc bấm duyệt",
+      "status": "PASS",
+      "screenshot": "06-awaiting-historical.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 7,
+      "id": "charge-allocated",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:29:44.082000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-charge/siuj3vaq8r",
+      "purpose": "Đọc khoản phí đã gắn hóa đơn của ca cũ",
+      "expected": "Lượng1, hóa đơn00005, nguồn vật tư và dự toán đúng",
+      "actual": "Khoản phí đã gắn00005, không coi trạng thái này là thu tiền",
+      "status": "PASS",
+      "screenshot": "07-charge-allocated.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 8,
+      "id": "charge-source-cost",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:29:44.156000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-charge/siuj3vaq8r",
+      "purpose": "Đối chiếu nguồn và giá trị đã đối soát",
+      "expected": "Đơn giá120VND, tổng giá vốn100VND, policy Billable",
+      "actual": "Hiển thị nguồn vật tư, dự toán và giá trị thật",
+      "status": "PASS",
+      "screenshot": "08-charge-source-cost.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 9,
+      "id": "charge-invoice-payments",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:29:44.230000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-charge/siuj3vaq8r",
+      "purpose": "Theo từ khoản phí đến hóa đơn và hai phiếu thu",
+      "expected": "Hóa đơn120VND, còn phải thu0, phân bổ120, hai PE50/70",
+      "actual": "Đọc tổng hợp IC04 giữ120/0/120 và hai nguồn00004/5",
+      "status": "PASS",
+      "screenshot": "09-charge-invoice-payments.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 10,
+      "id": "invoice-source",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:30:03.960000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/sales-invoice/ACC-SINV-2026-00005",
+      "purpose": "Mở hóa đơn đã thanh toán từ khoản phí",
+      "expected": "Invoice00005 Paid,120VND, outstanding0",
+      "actual": "Hóa đơn native Paid đúng120/0, không bấm thao tác",
+      "status": "PASS",
+      "screenshot": "10-invoice-source.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 11,
+      "id": "charge-no-invoice",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:30:11.579000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-charge/hadg7qn7rt",
+      "purpose": "Phân biệt đối soát với đã lập hóa đơn",
+      "expected": "Reconciled, qty1, chưa gắn invoice",
+      "actual": "Hiện Đã đối soát, Chưa gắn hóa đơn; không hiện số đã thu bằng0 giả",
+      "status": "PASS",
+      "screenshot": "11-charge-no-invoice.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 12,
+      "id": "no-invoice-explanation",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:30:11.977000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-charge/hadg7qn7rt",
+      "purpose": "Giải thích phí chưa thành doanh thu hoặc thu tiền",
+      "expected": "120VND đơn giá,100VND vốn; chưa có hóa đơn",
+      "actual": "Lời giải thích và giá trị đúng nguồn",
+      "status": "PASS",
+      "screenshot": "12-no-invoice-explanation.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 13,
+      "id": "back-to-finance",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:30:17.716000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-finance?work_order_id=ha78fe3gme",
+      "purpose": "Về màn M07 giữ đúng công việc",
+      "expected": "Tự chọn WOha78fe3gme, phí chưa invoice",
+      "actual": "Bộ lọc đúng ca, một khoản phí và0hóa đơn",
+      "status": "PASS",
+      "screenshot": "13-back-to-finance.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 14,
+      "id": "estimate-final",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:31:16.035000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-estimate/1qi1v87e2i",
+      "purpose": "Chốt UI dự toán Minh An bản cuối",
+      "expected": "150000VND, duyệt/hạn/line rõ, không đổi hồ sơ",
+      "actual": "Đúng bản cuối dự toán150.000VND",
+      "status": "PASS",
+      "screenshot": "14-estimate-final.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 15,
+      "id": "estimate-original-currency-fixed",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:31:22.791000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-estimate/1qi1v87e2i",
+      "purpose": "Kiểm tiền trường gốc sau formatter",
+      "expected": "Amount cũng là150000VND, không còn ký hiệu INR",
+      "actual": "DOM gốc hiện150.000VND; dữ liệu không đổi",
+      "status": "PASS",
+      "screenshot": "15-estimate-original-currency-fixed.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 16,
+      "id": "charge-final",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:31:28.953000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-charge/siuj3vaq8r",
+      "purpose": "Chốt trang khoản phí bản cuối",
+      "expected": "Lượng1, gắn invoice00005, giá vốn100/đơn giá120VND",
+      "actual": "Đúng hồ sơ ca học, không tính lại tiền đã thu từ charge",
+      "status": "PASS",
+      "screenshot": "16-charge-final.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 17,
+      "id": "charge-final-payment",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:31:29.011000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-charge/siuj3vaq8r",
+      "purpose": "Chốt phần công nợ và phiếu thu",
+      "expected": "Toàn invoice120/0/120, nguồnPE00004/00005",
+      "actual": "Đúng120/0/120VND, chú thích số tiền toàn hóa đơn",
+      "status": "PASS",
+      "screenshot": "17-charge-final-payment.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 18,
+      "id": "charge-original-currency-fixed",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:31:35.793000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-charge/siuj3vaq8r",
+      "purpose": "Kiểm tiền gốc khoản phí đã sửa hiển thị",
+      "expected": "Cost100VND/rate120VND khớp card",
+      "actual": "Trường gốc hiện100/120VND, không ký hiệu INR",
+      "status": "PASS",
+      "screenshot": "18-charge-original-currency-fixed.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 19,
+      "id": "payment-source",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:31:41.359000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/payment-entry/ACC-PAY-2026-00004",
+      "purpose": "Đối chiếu phiếu thu đầu tiên trong chuỗi đã xong",
+      "expected": "PE00004 Submitted,50VND phân bổ invoice00005",
+      "actual": "Nguồn gốc ghi50VND đúng hóa đơn; outstanding70 là mốc lịch sử tại phiếu thu đầu, không thay công nợ hiện tại0",
+      "status": "PASS",
+      "screenshot": "19-payment-source.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 20,
+      "id": "final-minhan-screen",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T23:31:46.318000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-estimate/1qi1v87e2i",
+      "purpose": "Giữ màn tổng quan dự toán cho người học",
+      "expected": "150000VND, trạng thái duyệt và thời hạn đúng",
+      "actual": "Trang bản cuối đã tải đủ, không có thay đổi nghiệp vụ",
+      "status": "PASS",
+      "screenshot": "20-final-minhan-screen.jpg",
+      "case_id": "C04-C05-FINANCE-DETAIL",
+      "role": "Quản lý demo hiện có",
+      "document_ids": [
+        "1qi1v87e2i",
+        "29olu6jk6v",
+        "siuj3vaq8r",
+        "hadg7qn7rt",
+        "ACC-SINV-2026-00005"
+      ]
+    }
+  ],
+  "artifacts": {
+    "directory": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-finance-detail",
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-finance-detail\\screens.html",
+    "steps": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-finance-detail\\steps.json",
+    "native_after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-finance-detail\\native-after.json",
+    "finance_before": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-finance-detail\\finance-before.json",
+    "finance_after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-finance-detail\\finance-after.json"
+  },
+  "limitations": [
+    "Only manager desktop; customer/accountant persona matrix and mobile NOT RUN.",
+    "Time/Warranty/Goodwill/Rejected/Superseded and missing projection/malformed JSON branches not browser-tested; no suitable new fixtures created.",
+    "No approval, reconciliation, invoice or payment write, role/grant edits, core changes, global currency settings, network testing, reset or commit/push.",
+    "No per-charge payment allocation inferred; invoice totals are whole-document numbers.",
+    "Estimate validity is still checked by server on commands; page displays historical status and expiry only."
+  ]
+}

@@ -23,3 +23,7 @@ def intents_for(roles):
     if "AIS Service Manager" in roles:
         return set(INTENTS)
     return {key for key, (_, allowed) in INTENTS.items() if allowed.intersection(roles)}
+
+
+def staff_intents_for(user, roles):
+    return set() if user in {"Administrator", "Guest"} else intents_for(roles)

@@ -1,0 +1,530 @@
+{
+  "run_id": "2026-12-12-agent-chat-pages-001",
+  "started_at": "2026-12-12T02:49:38.607Z",
+  "finished_at": "2026-12-12T02:49:57.586Z",
+  "task_ids": [
+    "CHAT-PAGES-01",
+    "CHAT-PAGES-02",
+    "CHAT-PAGES-03",
+    "CHAT-PAGES-04",
+    "AUTH-MATRIX"
+  ],
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "tested_runtime_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/agent_policy.py": "4ea661bc27ec621833f34c4a6c6ff8abfb3ea38cc6edb4f98303cf89c8289042",
+      "apps/smart_helpdesk/smart_helpdesk/agent_api.py": "32a0edc874846c3a4fd3ee274590e73cf80c1f717ad6779931c66264536acffa",
+      "apps/smart_helpdesk/smart_helpdesk/public/css/staff_workspace.css": "e00d36f0f7a7becca115268361a19d1dd871cc87b131cfb4befc464f91aa35e0",
+      "apps/smart_helpdesk/smart_helpdesk/templates/includes/shd_shell.html": "9ff7d8744a03296c3b5e06cd28adfc46761745586f0a813fe56fbd1022839700",
+      "apps/smart_helpdesk/smart_helpdesk/templates/includes/shd_chat.html": "a4dcc8a215ba1eec79d03efe28073cbce7abd2533d900b742c9c34ab9c3235ce",
+      "apps/smart_helpdesk/smart_helpdesk/www/shd_agent.html": "928afbbbf145001cdcaa3d01f9e44a344f45a78ac654f8f6d88ce026bc944090",
+      "apps/smart_helpdesk/smart_helpdesk/www/shd_agent.py": "1e7bf7e691d5fc0b13ac6135a62e73bf8835a9d0f3753bad10556ef2ae23fb20",
+      "apps/smart_helpdesk/smart_helpdesk/www/shd_work.py": "f544e6f3ae1c01102326d12d0b43b6fb89a7ba3d127a3b44d3ab9db375293f01",
+      "apps/smart_helpdesk/smart_helpdesk/www/shd_knowledge.py": "5111cb8b64e80f86206a85d3d75a53ae2748724977b305163662a2edeea7eba0"
+    }
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "transport": "Chrome DevTools Protocol"
+  },
+  "commands": [
+    {
+      "command": "bench build --app smart_helpdesk",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --routes-only",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --roles-only",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "CHAT-PAGES-01",
+      "status": "PASS",
+      "expected": "KTV mở cùng popup từ cả ba trang",
+      "actual": "Popup duy nhất trên cả ba trang, nút reset tách khỏi khung nhập"
+    },
+    {
+      "test_id": "CHAT-PAGES-02",
+      "status": "PASS",
+      "expected": "Gửi từ trang Công việc và trang Tri thức dùng cùng luồng chat",
+      "actual": "Cùng API nhận câu hỏi và hỏi bổ sung theo đúng US"
+    },
+    {
+      "test_id": "CHAT-PAGES-03",
+      "status": "PASS",
+      "expected": "Trang Tri thức vẫn dựa trên quyền trợ lý của tài khoản",
+      "actual": "Quản lý có chat; reviewer và khách không có workflow trợ lý thì không thấy nút"
+    },
+    {
+      "test_id": "CHAT-PAGES-04",
+      "status": "PASS",
+      "expected": "Khung chat và nút reset ở màn hình nhỏ",
+      "actual": "Không tràn ở 390 px và reset bấm được"
+    },
+    {
+      "test_id": "AUTH-MATRIX",
+      "status": "PASS",
+      "expected": "Đối chiếu tám nghiệp vụ với tám tài khoản demo qua API thật",
+      "actual": "64 tổ hợp vai trò và nghiệp vụ đúng ma trận, không tạo lượt khi chưa có dữ liệu",
+      "combinations": [
+        {
+          "role": "tech",
+          "id": 41,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "tech",
+          "id": 42,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "tech",
+          "id": 43,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "tech",
+          "id": 44,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "tech",
+          "id": 45,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "tech",
+          "id": 46,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "tech",
+          "id": 47,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "tech",
+          "id": 48,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "dispatch",
+          "id": 41,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "dispatch",
+          "id": 42,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "dispatch",
+          "id": 43,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "dispatch",
+          "id": 44,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "dispatch",
+          "id": 45,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "dispatch",
+          "id": 46,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "dispatch",
+          "id": 47,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "dispatch",
+          "id": 48,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "keeper",
+          "id": 41,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "keeper",
+          "id": 42,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "keeper",
+          "id": 43,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "keeper",
+          "id": 44,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "keeper",
+          "id": 45,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "keeper",
+          "id": 46,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "keeper",
+          "id": 47,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "keeper",
+          "id": 48,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "purchase",
+          "id": 41,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "purchase",
+          "id": 42,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "purchase",
+          "id": 43,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "purchase",
+          "id": 44,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "purchase",
+          "id": 45,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "purchase",
+          "id": 46,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "purchase",
+          "id": 47,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "purchase",
+          "id": 48,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "accounting",
+          "id": 41,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "accounting",
+          "id": 42,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "accounting",
+          "id": 43,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "accounting",
+          "id": 44,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "accounting",
+          "id": 45,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "accounting",
+          "id": 46,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "accounting",
+          "id": 47,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "accounting",
+          "id": 48,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "manager",
+          "id": 41,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "manager",
+          "id": 42,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "manager",
+          "id": 43,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "manager",
+          "id": 44,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "manager",
+          "id": 45,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "manager",
+          "id": 46,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "manager",
+          "id": 47,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "manager",
+          "id": 48,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "reviewer",
+          "id": 41,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "reviewer",
+          "id": 42,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "reviewer",
+          "id": 43,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "reviewer",
+          "id": 44,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "reviewer",
+          "id": 45,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "reviewer",
+          "id": 46,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "reviewer",
+          "id": 47,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "reviewer",
+          "id": 48,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "customer.a",
+          "id": 41,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "customer.a",
+          "id": 42,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "customer.a",
+          "id": 43,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "customer.a",
+          "id": 44,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "customer.a",
+          "id": 45,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "customer.a",
+          "id": 46,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "customer.a",
+          "id": 47,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "customer.a",
+          "id": 48,
+          "http": 403,
+          "has_run": false
+        }
+      ]
+    }
+  ],
+  "overall_status": "PASS",
+  "evidence_archive": {
+    "directory": "shd-chat-shared-pages-2026-12-12",
+    "layouts": {
+      "steps": "steps.json",
+      "screenshots": "screenshots/"
+    },
+    "roles": {
+      "steps": "roles/steps.json",
+      "screenshots": "roles/screenshots/"
+    }
+  },
+  "limitations": [
+    "Layout, popup availability, clarification replies, and role matrix checked on the existing demo block."
+  ]
+}

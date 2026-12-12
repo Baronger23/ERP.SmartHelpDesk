@@ -27,9 +27,20 @@ Phản hồi nằm trong `message` của Frappe. [Mẫu JSON cho phần agent](a
 | `history.work_orders`, `history.findings` | Công việc đi từ WorkSource của đúng máy qua Incident, Request hoặc kỳ PM, cùng finding của máy. Chỉ lấy công việc KTV được quyền đọc theo phân công. Trạng thái, phạm vi và kết quả visit được trả riêng. |
 | `knowledge` | SOP/lesson trong catalog M09 đã công bố, còn hiệu lực, đúng model/khách và trong quyền đọc tri thức. SOP ở phạm vi toàn khách chỉ xuất hiện khi grant cho phép đọc bản đó. Dữ liệu là văn bản và metadata của catalog. |
 
-Mỗi danh sách trả tối đa 5 mục và cờ `has_more`. Work order/finding sắp theo thời điểm tạo, visit theo thời điểm bắt đầu và SOP theo ngày bắt đầu hiệu lực, đều mới trước. SOP trả tối đa 8.000 ký tự với cờ `content_truncated` riêng. Câu hỏi được chuyển cho agent. ERP chọn tập nguồn theo máy, trạng thái và quyền, dùng thứ tự trên cho mọi câu hỏi.
+Mỗi danh sách trả tối đa 5 mục và cờ `has_more`. Work order giữ một chỗ
+cho lệnh sửa có thời điểm khôi phục gần nhất trong quyền đọc, rồi bổ sung
+lệnh mới theo thời điểm tạo. `restored_repair` đánh dấu lệnh có bằng chứng
+khôi phục từ nguồn sự cố hoặc yêu cầu sửa chữa. Biên bản của lệnh đã sửa
+ưu tiên thời điểm kết thúc, còn finding và SOP giữ thứ tự mới trước theo
+thời điểm tạo và bắt đầu hiệu lực tương ứng. SOP trả tối đa 8.000 ký tự
+với cờ `content_truncated` riêng.
 
-Khi dẫn nguồn, giữ `doctype`, `name`, `revision`. Với SOP, dẫn thêm `document_version` và `source_reference`. Chỉ lấy phần văn bản hỗ trợ nhận định. Agent xử lý nội dung SOP và ghi chú hiện trường như dữ liệu bằng chứng. Chúng không cấp quyền hay điều khiển công cụ. Với danh sách rỗng, dữ liệu bị cắt hoặc nguồn mâu thuẫn, agent nêu rõ giới hạn và trả phần có căn cứ. Kết quả visit và finding là ghi nhận của ca trước. Chúng có thể hỗ trợ một giả thuyết về ca hiện tại.
+Khi dẫn nguồn, giữ `doctype`, `name`, `revision`. Với SOP, dẫn thêm
+`document_version` và `source_reference`. Bedrock xếp nguồn theo câu hỏi
+và báo thiếu bằng chứng. Máy chủ dựng dữ kiện từ hồ sơ được đọc, giữ riêng
+bằng chứng khôi phục, nội dung biên bản và phát hiện. Danh sách rỗng hoặc
+bị cắt chỉ nói lên giới hạn của lượt đọc. Hồ sơ mã máy, model và số sê-ri
+dùng để nhận diện thiết bị.
 
 HTTP 403 dùng chung cho mã máy ngoài quyền, mã không tồn tại và máy đã ngừng hoạt động. Payload thiếu/không hợp lệ bị từ chối. Nếu thấy lỗi từ ERP, agent cần báo không truy xuất được bằng chứng trong lượt đó. Một danh sách rỗng trong HTTP 200 nghĩa là lượt đọc đã thành công và không có mục phù hợp trong phạm vi đọc hiện tại.
 

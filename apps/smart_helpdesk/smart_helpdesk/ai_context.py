@@ -30,33 +30,52 @@ def _recent(query, doctype):
     return {"items": entries, "has_more": len(rows) > LIMIT}
 
 
-def _history(equipment):
+def _history(equipment, *, pm_occurrence_id=None):
     equipment_scope = scope(equipment)
-    origins = [
-        (field, _query(doctype, ["name"], {**equipment_scope, "equipment": equipment.name}))
-        for doctype, field in ORIGINS
-    ]
+    origin_filters = {**equipment_scope, "equipment": equipment.name}
     source = frappe.qb.DocType("SHD Work Source")
-    sources = _query("SHD Work Source", ["name"], equipment_scope).where(
-        Criterion.any(source[field].isin(origin) for field, origin in origins)
-    )
     order = frappe.qb.DocType("SHD Work Order")
-    orders = _query(
-        "SHD Work Order", ["name", "revision", "status", "scope", "restored_at", "accepted_at"],
-        equipment_scope, order_by="creation desc, name desc", limit=LIMIT + 1,
-    ).where(order.source.isin(sources))
-    history = _recent(orders, "SHD Work Order")
+    fields = ["name", "revision", "status", "scope", "restored_at", "accepted_at"]
+    sources = _query("SHD Work Source", ["name"], equipment_scope)
+    repairs = []
+    finding_filters = origin_filters.copy()
+    if pm_occurrence_id:
+        occurrence = _query("SHD PM Occurrence", ["name"], {**origin_filters, "name": pm_occurrence_id})
+        sources = sources.where(source.pm_occurrence.isin(occurrence))
+        finding_filters["pm_occurrence"] = pm_occurrence_id
+    else:
+        origins = {field: _query(doctype, ["name"], origin_filters) for doctype, field in ORIGINS}
+        sources = sources.where(Criterion.any(source[field].isin(origin) for field, origin in origins.items()))
+        repair_requests = _query("SHD Request", ["name"], {**origin_filters, "service_type": "Repair"})
+        repair_sources = _query("SHD Work Source", ["name"], equipment_scope).where(
+            source.incident.isin(origins["incident"]) | source.request.isin(repair_requests)
+        )
+        # Reserve a place for the most recent evidenced restoration in the equipment history.
+        repairs = _query("SHD Work Order", fields, equipment_scope,
+                         order_by="restored_at desc, name desc", limit=LIMIT + 1).where(
+            order.source.isin(repair_sources) & order.restored_at.notnull()
+        ).run(as_dict=True)
+    recent = _recent(_query("SHD Work Order", fields, equipment_scope,
+                            order_by="creation desc, name desc", limit=LIMIT + 1)
+                     .where(order.source.isin(sources)), "SHD Work Order")
+    first_repair = [{"doctype": "SHD Work Order", **repairs[0]}] if repairs else []
+    by_name = {row["name"]: row for row in first_repair + recent["items"]}
+    repair_ids = {row["name"] for row in repairs}
+    history = {"items": list(by_name.values())[:LIMIT],
+               "has_more": recent["has_more"] or len(by_name) > LIMIT or len(repairs) > LIMIT}
     for entry in history["items"]:
+        entry["restored_repair"] = entry["name"] in repair_ids
         visits = _query(
             "SHD Visit", ["name", "revision", "status", "started_at", "ended_at", "outcome"],
             {**equipment_scope, "work_order": entry["name"]},
-            order_by="started_at desc, name desc", limit=LIMIT + 1,
+            order_by="ended_at desc, started_at desc, name desc" if entry["restored_repair"]
+            else "started_at desc, name desc", limit=LIMIT + 1,
         )
         entry["visits"] = _recent(visits, "SHD Visit")
 
     findings = _query(
         "SHD Finding", ["name", "revision", "status", "description", "severity"],
-        {**equipment_scope, "equipment": equipment.name},
+        finding_filters,
         order_by="creation desc, name desc", limit=LIMIT + 1,
     )
     return {"work_orders": history, "findings": _recent(findings, "SHD Finding")}

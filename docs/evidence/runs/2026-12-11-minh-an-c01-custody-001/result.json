@@ -1,0 +1,1009 @@
+{
+  "run_id": "2026-12-11-minh-an-c01-custody-001",
+  "parent_run": "2026-12-11-minh-an-c01-teaching-001",
+  "started_at": "2026-12-11T21:59:19.775000+07:00",
+  "finished_at": "2026-12-11T22:26:16.081157+07:00",
+  "task_ids": [
+    "C01-custody-happy-path",
+    "C05-browser-flow-report"
+  ],
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "source_changed_during_custody_execution": false,
+    "changed_app_files_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/install.py": "e32b5fb97e5a2ec897f865483e41e272d56fec43053fd461f9c644367f08338f",
+      "apps/smart_helpdesk/smart_helpdesk/public/css/delivery.css": "4571ac123c862ba9b4114518cff3b301ec7243a33dfba6f43f33e8c3d28f10b9",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/delivery.js": "a79715e203dc89491f2b05692efc42b72400f58f515ea63375a9b1b4263f19c1",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js": "6ed507b7527962f464edc2a3c29f52687ff1093313297120ed73aebf15154d77",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_finance/shd_finance.js": "d56efd4a397dccbfe52ede4944985e92160479b1ed5c3bf066e214811dd04cb5",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_knowledge_catalog/shd_knowledge_catalog.js": "f54e926c754fadba374e8d390d13f010782c1c13b9c6d9e6d375a8de32a7594e",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_materials/shd_materials.js": "9b2d5ed0c6b78d8f65d1355faac8fb81dc38561bd750f302c80c4da5446a8829",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_purchasing/shd_purchasing.js": "c2b1df83a8c07b9932a85b6ea4f72772668ca8143866407cfa82e5eca76de0d2"
+    },
+    "note": "Disk source identified; workspace forms used versioned assets. Some native-source forms used existing cached UI; screenshots preserve observed forms."
+  },
+  "layer": [
+    "browser",
+    "native read-only audit"
+  ],
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "browser": "Chrome",
+    "port": 8000,
+    "personas": {
+      "minhan.lan.kho@example.invalid": "Lan — Thủ kho",
+      "minhan.mai.quanly@example.invalid": "Mai — Quản lý",
+      "minhan.nam.ktv@example.invalid": "Nam — KTV"
+    }
+  },
+  "overall_status": "PASS",
+  "scope": "Selected Minh An C01 custody demonstration only: reserve2 / assign / transfer2 / start visit / consume1 / return1. Does not close all C01-C06 acceptance.",
+  "historical_step_counts": {
+    "PASS": 36,
+    "BLOCKED": 2
+  },
+  "results": [
+    {
+      "id": "reserve",
+      "status": "PASS",
+      "actor": "minhan.lan.kho@example.invalid",
+      "native_command_id": "9f1f491dbf7222b85c28d8999e6d6b35d264050587a04e36c42c760edf0956cd"
+    },
+    {
+      "id": "assign",
+      "status": "PASS",
+      "actor": "minhan.mai.quanly@example.invalid",
+      "native_command_id": "5cb45539ce8a09d46bbec5f5e5bd674cb16e452e053e935a15e52c136b394a61"
+    },
+    {
+      "id": "transfer_reserved",
+      "status": "PASS",
+      "actor": "minhan.lan.kho@example.invalid",
+      "native_command_id": "d597a193612231a32174b514b0e503a7a1f1ca934d09bafd133c841a203c346e"
+    },
+    {
+      "id": "start_visit",
+      "status": "PASS",
+      "actor": "minhan.nam.ktv@example.invalid",
+      "native_command_id": "5661bfd49d26cb266c445d72dcc855613696ed2f491179b17148f903c5943eec"
+    },
+    {
+      "id": "consume",
+      "status": "PASS",
+      "actor": "minhan.nam.ktv@example.invalid",
+      "native_command_id": "3b7bca7d46adbee1ff562b16a6d8f91cf977c21ce49ed91ed5f34a66f4b6f9dd"
+    },
+    {
+      "id": "return_unused_material",
+      "status": "PASS",
+      "actor": "minhan.lan.kho@example.invalid",
+      "native_command_id": "b43194548277d0281ae8daa5351bcd3bbd51ac72fdd4ce1af28784e812b3e3ab"
+    },
+    {
+      "id": "ledger-and-old-cases",
+      "status": "PASS",
+      "native_checks": 20,
+      "protected_old_cases_unchanged": true
+    }
+  ],
+  "steps": [
+    {
+      "step_id": 1,
+      "id": "lan-login",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T21:52:19.014000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Thủ kho làm đúng vai trò trên dữ liệu Minh An riêng",
+      "expected": "Menu tài khoản hiện Lan, không dùng Administrator",
+      "actual": "Đã vào màn Kho và vật tư bằng Lan Thủ kho Minh An.",
+      "status": "PASS",
+      "screenshot": "01-lan-login.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval"
+      ]
+    },
+    {
+      "step_id": 2,
+      "id": "opening-stock",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T21:52:32.829000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Phân biệt tồn có sẵn với lượng đã dành riêng cho ca",
+      "expected": "Kho trung tâm có2, giữ0, khả dụng2; ca chưa được giữ hàng",
+      "actual": "Bảng hiện đúng2/0/2, tên công việc và khách Minh An đọc được.",
+      "status": "PASS",
+      "screenshot": "02-opening-stock.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval"
+      ]
+    },
+    {
+      "step_id": 3,
+      "id": "planned-one-spare-one",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T21:52:40.462000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Dùng một gioăng, mang thêm một dự phòng nên phần thừa sẽ trả lại",
+      "expected": "Kế hoạch dùng1, đã dùng0, chưa có giữ chỗ",
+      "actual": "Bảng kế hoạch xác nhận1/0/1; không dùng ví dụ5 gioăng của bài mua hàng ở đây.",
+      "status": "PASS",
+      "screenshot": "03-planned-one-spare-one.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval"
+      ]
+    },
+    {
+      "step_id": 4,
+      "id": "keeper-menu",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T21:52:48.235000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Lan được làm thao tác kho, không được duyệt kiểm kê như quản lý",
+      "expected": "Menu chỉ các lệnh kho do catalog cấp cho Lan",
+      "actual": "Có giữ chỗ/bàn giao/tiêu hao/trả; không có duyệt kiểm kê hoặc khai kế hoạch.",
+      "status": "PASS",
+      "screenshot": "04-keeper-menu.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval"
+      ]
+    },
+    {
+      "step_id": 5,
+      "id": "reserve-form-before-fill",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T21:53:11.595000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Nhận diện form giữ chỗ và đúng tên công việc",
+      "expected": "Nguồn Minh An tự điền, các ô vật tư/kho/lượng/hạn sẵn sàng nhập",
+      "actual": "Form mở đúng ca mới, chưa có phiếu giữ chỗ được tạo.",
+      "status": "PASS",
+      "screenshot": "05-reserve-form-before-fill.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval"
+      ]
+    },
+    {
+      "step_id": 6,
+      "id": "reserve-ready-not-submitted",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T21:53:22.568000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Chuẩn bị giữ2 gioăng cho ca Minh An, một dùng một dự phòng",
+      "expected": "Đúng vật tư/kho/lượng2 và hạn giữ tương lai; chưa gửi",
+      "actual": "Đã điền sẵn form, chưa bấm Giữ chỗ vật tư.",
+      "status": "PASS",
+      "screenshot": "06-reserve-ready-not-submitted.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval"
+      ]
+    },
+    {
+      "step_id": 7,
+      "id": "reserve-filled-values",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T21:53:22.791000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Đọc lại các giá trị trước khi người học xác nhận",
+      "expected": "GIOANG-G25-DEMO, kho trung tâm Minh An,2 cái, hạn12/12/2026 21:49:40",
+      "actual": "Các giá trị trong form đúng; nút Giữ chỗ vật tư đang chờ người học.",
+      "status": "PASS",
+      "screenshot": "07-reserve-filled-values.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval"
+      ]
+    },
+    {
+      "step_id": 8,
+      "id": "check-reported-reserve",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T21:59:19.775000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-reservation/7blpl5hhht",
+      "purpose": "Đọc kết quả người học báo, tránh gửi lại lệnh nếu đã thành công",
+      "expected": "Tìm xác nhận hoặc phiếu giữ chỗ đã tạo",
+      "actual": "Browser còn giữ form đã điền, chưa hiện thông báo thành công; cần đối chiếu dữ liệu gốc trước khi thao tác tiếp.",
+      "status": "BLOCKED",
+      "screenshot": "08-check-reported-reserve.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval"
+      ],
+      "resolution": "Resolved by read-only native check and later visible success; original observation retained.",
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 9,
+      "id": "reserve-success-native",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:00:16.545000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-reservation/7blpl5hhht",
+      "purpose": "Xác nhận phiếu giữ chỗ thật sau khi người học gửi",
+      "expected": "Một phiếu Held2 cho Minh An, không gửi lại reserve",
+      "actual": "Phiếu7blpl5hhht đã tạo, trạng thái Đang giữ chỗ và đúng công việc Minh An.",
+      "status": "PASS",
+      "screenshot": "09-reserve-success-native.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 10,
+      "id": "reserve-success-stock",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:00:30.017000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Giữ chỗ chỉ giảm khả dụng, không giảm tồn vật lý",
+      "expected": "Tồn2, giữ2, khả dụng0; đủ kế hoạch",
+      "actual": "Màn kho xác nhận đúng2/2/0, không nhân phiếu giữ chỗ.",
+      "status": "PASS",
+      "screenshot": "10-reserve-success-stock.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 11,
+      "id": "manager-before-assignment",
+      "actor": "minhan.mai.quanly@example.invalid",
+      "time": "2026-12-11T22:01:36.197000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-work-order/1qdtb5mval",
+      "purpose": "Mai kiểm tra đúng công việc trước khi giao Nam thực hiện",
+      "expected": "Công việc Minh An còn Planned, đúng khách và phạm vi",
+      "actual": "Mai mở đúng công việc1qdtb5mval, đang chờ phân công.",
+      "status": "PASS",
+      "screenshot": "11-manager-before-assignment.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Mai — Quản lý",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 12,
+      "id": "assignment-menu",
+      "actor": "minhan.mai.quanly@example.invalid",
+      "time": "2026-12-11T22:01:51.772000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-work-order/1qdtb5mval",
+      "purpose": "Chọn đúng bước phân công trước lượt tác nghiệp",
+      "expected": "Chọn Phân công kỹ thuật viên của công việc hiện tại",
+      "actual": "Menu cấp lệnh assign cho Mai; chưa gửi quyết định.",
+      "status": "PASS",
+      "screenshot": "12-assignment-menu.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Mai — Quản lý",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 13,
+      "id": "assignment-form-before",
+      "actor": "minhan.mai.quanly@example.invalid",
+      "time": "2026-12-11T22:02:18.507000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-work-order/1qdtb5mval",
+      "purpose": "Phân công cần đúng người, kỹ năng và khoảng thời gian hợp lệ",
+      "expected": "WO hiện tại, Nam có kỹ năng bom-tuan-hoan; kết thúc sau bắt đầu",
+      "actual": "Đã mở form phân công; sẽ đặt lịch2giờ trong hạn giữ hàng.",
+      "status": "PASS",
+      "screenshot": "13-assignment-form-before.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Mai — Quản lý",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 14,
+      "id": "assignment-filled",
+      "actor": "minhan.mai.quanly@example.invalid",
+      "time": "2026-12-11T22:03:04.430000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-work-order/1qdtb5mval",
+      "purpose": "Kiểm lại Nam, kỹ năng và lịch trước khi phân công",
+      "expected": "Nam, kỹ năng bom-tuan-hoan, lịch11/12 22:01 đến12/12 00:01, trước hạn giữ",
+      "actual": "Form đã điền đầy đủ, kết thúc sau bắt đầu và revision3 được giữ.",
+      "status": "PASS",
+      "screenshot": "14-assignment-filled.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Mai — Quản lý",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 15,
+      "id": "assignment-success",
+      "actor": "minhan.mai.quanly@example.invalid",
+      "time": "2026-12-11T22:03:20.519000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-work-order/1qdtb5mval",
+      "purpose": "Công việc đã được giao cho đúng kỹ thuật viên",
+      "expected": "WO chuyển Assigned và người thực hiện là Nam",
+      "actual": "Có thông báo Đã ghi nhận Assigned; hồ sơ công việc cập nhật Nam.",
+      "status": "PASS",
+      "screenshot": "15-assignment-success.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Mai — Quản lý",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 16,
+      "id": "before-transfer-hold",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:04:14.062000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Bàn giao phải đi từ phiếu đang giữ, không tạo giữ chỗ mới",
+      "expected": "Giữ2 tại kho trung tâm, đúng ca Minh An",
+      "actual": "Có đúng1 dòng giữ2 đang hiệu lực.",
+      "status": "PASS",
+      "screenshot": "16-before-transfer-hold.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 17,
+      "id": "transfer-menu",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:04:34.577000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Chọn bàn giao thay vì giải phóng cam kết",
+      "expected": "Lệnh Bàn giao vật tư sang kho khác, giữ nguồn hiện tại",
+      "actual": "Menu có transfer_reserved của Lan.",
+      "status": "PASS",
+      "screenshot": "17-transfer-menu.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 18,
+      "id": "transfer-form-before",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:05:02.265000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Xác định kho nhận và lượng bàn giao",
+      "expected": "Nguồn7blpl5hhht, lượng2, chưa có kho nhận",
+      "actual": "Form điền sẵn nguồn và lượng2; cần chọn Kho xe kỹ thuật01.",
+      "status": "PASS",
+      "screenshot": "18-transfer-form-before.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 19,
+      "id": "transfer-filled",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:05:02.399000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Bàn giao đúng2 gioăng cho kho xe của ca Minh An",
+      "expected": "Nguồn kho trung tâm, đích kho xe01, lượng2",
+      "actual": "Đã chọn Minh An C01 - Kho xe kỹ thuật01, kiểm lượng2 trước khi gửi.",
+      "status": "PASS",
+      "screenshot": "19-transfer-filled.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 20,
+      "id": "transfer-awaiting-verification",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:05:46.725000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Không bấm lặp nếu chưa biết lần gửi đầu đã thành công hay chưa",
+      "expected": "Có chứng từ mới hoặc lỗi rõ ràng sau lần bấm đầu",
+      "actual": "Form vẫn hiện, chưa có xác nhận rõ; tạm dừng gửi để đọc dữ liệu gốc.",
+      "status": "BLOCKED",
+      "screenshot": "20-transfer-awaiting-verification.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht"
+      ],
+      "resolution": "Resolved by read-only native check and later visible success; original observation retained.",
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 21,
+      "id": "transfer-reselected",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:13:09.080000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Chọn lại kho bằng dòng kết quả và kiểm lượng sau lần gửi chưa ghi",
+      "expected": "Kho xe01 và lượng2 đã xác nhận lại; dữ liệu gốc chưa chuyển",
+      "actual": "Kho đích được chọn từ danh sách thật, lượng được nhập lại; chỉ gửi sau khi đã xác minh chưa có phiếu chuyển.",
+      "status": "PASS",
+      "screenshot": "21-transfer-reselected.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 22,
+      "id": "transfer-success",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:13:38.311000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-reservation/fhoq9r0ip8",
+      "purpose": "Phiếu giữ ở kho xe phải nối về phiếu gốc",
+      "expected": "Phiếu mới ở Kho xe01 giữ2 và trỏ về7blpl5hhht",
+      "actual": "Đã tạo phiếu kho xe fhoq9r0ip8 sau bàn giao, đúng nguồn gốc.",
+      "status": "PASS",
+      "screenshot": "22-transfer-success.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 23,
+      "id": "transfer-stock-result",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:14:04.023000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Chuyển kho đổi nơi giữ nhưng không làm mất hàng",
+      "expected": "Kho trung tâm0, xe2; tổng2, xe giữ2",
+      "actual": "UI đối chiếu đúng trung tâm0 và xe2/giữ2/khả dụng0.",
+      "status": "PASS",
+      "screenshot": "23-transfer-stock-result.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 24,
+      "id": "technician-assigned-work",
+      "actor": "minhan.nam.ktv@example.invalid",
+      "time": "2026-12-11T22:15:02.237000+07:00",
+      "url": "http://shd-test.final.localhost:8000/shd_work",
+      "purpose": "Nam chỉ thực hiện công việc được giao cho mình",
+      "expected": "Một ca Minh An Assigned, lịch và khách đúng",
+      "actual": "Danh sách Công việc của tôi hiển thị đúng ca bơm P-01 đã được Mai giao.",
+      "status": "PASS",
+      "screenshot": "24-technician-assigned-work.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Nam — KTV",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 25,
+      "id": "start-visit-filled",
+      "actor": "minhan.nam.ktv@example.invalid",
+      "time": "2026-12-11T22:15:15.682000+07:00",
+      "url": "http://shd-test.final.localhost:8000/shd_work",
+      "purpose": "Mở lượt tác nghiệp trước khi ghi vật tư thực dùng",
+      "expected": "Thao tác Bắt đầu lượt, đúng công việc và thời điểm thực tế",
+      "actual": "Form của Nam mang sẵn WO Minh An, chọn bắt đầu lượt và giờ hiện tại.",
+      "status": "PASS",
+      "screenshot": "25-start-visit-filled.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Nam — KTV",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 26,
+      "id": "start-visit-success",
+      "actor": "minhan.nam.ktv@example.invalid",
+      "time": "2026-12-11T22:15:29.153000+07:00",
+      "url": "http://shd-test.final.localhost:8000/shd_work",
+      "purpose": "Lượt đã bắt đầu và công việc chuyển đang thực hiện",
+      "expected": "Có Started và In progress, không mở thêm lượt",
+      "actual": "UI báo Đã ghi nhận Started; ca Minh An chuyển In progress.",
+      "status": "PASS",
+      "screenshot": "26-start-visit-success.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Nam — KTV",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "gp8r9k3k5o"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 27,
+      "id": "consume-filled",
+      "actor": "minhan.nam.ktv@example.invalid",
+      "time": "2026-12-11T22:15:49.552000+07:00",
+      "url": "http://shd-test.final.localhost:8000/shd_work",
+      "purpose": "Chỉ ghi lượng thực tế đã thay, không ghi cả lượng mang theo",
+      "expected": "Đúng lượtStarted, phiếu kho xefhoq9r0ip8, lượng1",
+      "actual": "Nam chọn Ghi tiêu hao; lượt và phiếu kho xe tự điền, lượng1.",
+      "status": "PASS",
+      "screenshot": "27-consume-filled.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Nam — KTV",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "gp8r9k3k5o"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 28,
+      "id": "consume-success",
+      "actor": "minhan.nam.ktv@example.invalid",
+      "time": "2026-12-11T22:16:11.217000+07:00",
+      "url": "http://shd-test.final.localhost:8000/shd_work",
+      "purpose": "Ghi dùng vật tư phải tạo xác nhận và giảm phần còn giữ",
+      "expected": "Consumed cho1 gioăng, chỉ ghi một lần",
+      "actual": "UI Nam báo Đã ghi nhận Consumed sau lượng1; chưa hoàn tất kỹ thuật hay nghiệm thu.",
+      "status": "PASS",
+      "screenshot": "28-consume-success.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Nam — KTV",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "gp8r9k3k5o"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 29,
+      "id": "after-consume-stock",
+      "actor": "minhan.nam.ktv@example.invalid",
+      "time": "2026-12-11T22:16:53.880000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Sau dùng1, lượng còn trên xe vẫn giữ cho đúng ca",
+      "expected": "Kho xe còn1 và giữ1, trung tâm0",
+      "actual": "UI đối chiếu đúng xe1/giữ1/khả dụng0; chỉ1 gioăng đã tiêu hao.",
+      "status": "PASS",
+      "screenshot": "29-after-consume-stock.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Nam — KTV",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "gp8r9k3k5o"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 30,
+      "id": "before-return-one-left",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:17:58.619000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-reservation/fhoq9r0ip8",
+      "purpose": "Phiếu kho xe gốc nhận2 nhưng chỉ còn1 chưa dùng",
+      "expected": "Partially consumed, remaining_qty1",
+      "actual": "Hồ sơ kho xe xác nhận chỉ còn1; lượng ban đầu2 không phải lượng được trả.",
+      "status": "PASS",
+      "screenshot": "30-before-return-one-left.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "gp8r9k3k5o"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 31,
+      "id": "return-native-form-initial",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:18:57.790000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-reservation/fhoq9r0ip8",
+      "purpose": "Đối chiếu lượng còn lại trước khi nhập số trả",
+      "expected": "Chỉ trả1 chưa dùng, không trả lượng ban đầu2",
+      "actual": "Form nguồn có lượng mặc định2 theo phiếu ban đầu; sẽ sửa thành1 theo remaining_qty. Chưa gửi.",
+      "status": "PASS",
+      "screenshot": "31-return-native-form-initial.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "gp8r9k3k5o"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 32,
+      "id": "return-row-one-left",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:19:24.887000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Chọn phiếu kho xe, không chọn phiếu gốc đã chuyển hết",
+      "expected": "Dòng kho xe còn1, dòng kho trung tâm còn0",
+      "actual": "UI phân biệt phiếu đang dùng một phần ở xe và phiếu gốc đã chuyển.",
+      "status": "PASS",
+      "screenshot": "32-return-row-one-left.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "gp8r9k3k5o"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 33,
+      "id": "return-form-before",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:19:57.707000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Chỉ trả lượng còn giữ1 và ghi căn cứ trả",
+      "expected": "Nguồn kho xe, revision2, cần nhập đích trung tâm và lượng1",
+      "actual": "Form giữ đúng nguồn/revision; số lượng mặc định2 theo lượng ban đầu nên sẽ đổi thành1 trước khi gửi.",
+      "status": "PASS",
+      "screenshot": "33-return-form-before.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "gp8r9k3k5o"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 34,
+      "id": "return-filled",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:20:28.150000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Ghi rõ lý do trả phần dự phòng chưa dùng",
+      "expected": "Trả1 từ phiếu kho xe về kho trung tâm, lý do và revision2 đầy đủ",
+      "actual": "Đã nhập đúng1 và căn cứ trả, không nhầm lượng ban đầu2.",
+      "status": "PASS",
+      "screenshot": "34-return-filled.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "gp8r9k3k5o"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 35,
+      "id": "return-success",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:20:39.762000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-material-return/jqr6pblj7u",
+      "purpose": "Trả vật tư tạo chứng từ nguồn và giữ lịch sử",
+      "expected": "Returned cho1 gioăng, không tăng lượng đã tiêu hao",
+      "actual": "UI báo Đã ghi nhận Returned và mở hồ sơ trả vật tư mới.",
+      "status": "PASS",
+      "screenshot": "35-return-success.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "gp8r9k3k5o"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 36,
+      "id": "final-stock",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:21:09.835000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Kiểm toàn bộ vòng kho:2 mang đi,1 dùng,1 trả",
+      "expected": "Trung tâm1/giữ0/khả dụng1; xe0/giữ0",
+      "actual": "Bảng cuối đúng trung tâm1 và xe0, hàng trả đã khả dụng trở lại.",
+      "status": "PASS",
+      "screenshot": "36-final-stock.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "gp8r9k3k5o"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 37,
+      "id": "final-plan",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:21:22.334000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Vật tư đã dùng đủ kế hoạch nhưng công việc chưa được tự nghiệm thu",
+      "expected": "Kế hoạch1, đã dùng1, còn cần0, thiếu0",
+      "actual": "UI xác nhận1/1/0; chỉ kết thúc luồng vật tư C01, không tự đóng WO hay nghiệm thu khách.",
+      "status": "PASS",
+      "screenshot": "37-final-plan.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "gp8r9k3k5o"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    },
+    {
+      "step_id": 38,
+      "id": "final-holds",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:22:16.690000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Không được còn giữ hàng sau khi dùng1 và trả1",
+      "expected": "Các phiếu có remaining0; lịch sử gốc vẫn còn",
+      "actual": "UI hiện phiếu gốc đã chuyển0 và phiếu kho xe đã giải phóng0, không xóa lịch sử.",
+      "status": "PASS",
+      "screenshot": "38-final-holds.jpg",
+      "case_id": "MINHAN-C01-CUSTODY",
+      "role": "Lan — Thủ kho",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "gp8r9k3k5o"
+      ],
+      "coverage": "Authorized browser C01 execution and readback; no replay of completed old cases"
+    }
+  ],
+  "final_state": {
+    "observed_at": "2026-12-11T15:22:34.265963+00:00",
+    "read_only_transaction": true,
+    "work_order": {
+      "name": "1qdtb5mval",
+      "scope": "Minh An C01 — Thay 1 gioăng cụm bơm P-01, mang 1 gioăng dự phòng",
+      "status": "In progress",
+      "revision": 5,
+      "technician": "minhan.nam.ktv@example.invalid",
+      "estimate": "1qi1v87e2i"
+    },
+    "stock": {
+      "central": {
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "actual_qty": 1.0
+      },
+      "vehicle": {
+        "warehouse": "Minh An C01 - Kho xe kỹ thuật 01 - SAC",
+        "actual_qty": 0.0
+      },
+      "quarantine": {
+        "warehouse": "Minh An C01 - Kho cách ly hàng lỗi - SAC",
+        "actual_qty": 0.0
+      }
+    },
+    "reservations": [
+      {
+        "name": "7blpl5hhht",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "status": "Transferred",
+        "quantity": 2.0,
+        "remaining_qty": 0.0,
+        "expires_at": "2026-12-12 21:49:40",
+        "revision": 2
+      },
+      {
+        "name": "fhoq9r0ip8",
+        "warehouse": "Minh An C01 - Kho xe kỹ thuật 01 - SAC",
+        "status": "Released",
+        "quantity": 2.0,
+        "remaining_qty": 0.0,
+        "expires_at": "2026-12-12 21:49:40",
+        "revision": 3
+      }
+    ],
+    "visits": [
+      {
+        "name": "gp8r9k3k5o",
+        "status": "Started",
+        "technician": "minhan.nam.ktv@example.invalid",
+        "started_at": "2026-12-11 22:15:00",
+        "ended_at": null
+      }
+    ],
+    "material_use": [
+      {
+        "name": "h3r16ns3jj",
+        "quantity": 1.0,
+        "warehouse": "Minh An C01 - Kho xe kỹ thuật 01 - SAC",
+        "stock_entry": "MAT-STE-2026-00051"
+      }
+    ],
+    "material_returns": [
+      {
+        "name": "jqr6pblj7u",
+        "quantity": 1.0,
+        "stock_entry": "MAT-STE-2026-00052"
+      }
+    ],
+    "plan": [
+      {
+        "name": "1qgue24uvb",
+        "item": "GIOANG-G25-DEMO",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "planned_qty": 1.0,
+        "status": "Active"
+      }
+    ],
+    "learner_not_started": false
+  },
+  "preservation": {
+    "protected_old_cases_unchanged": true,
+    "protected_sha256": "8a01b91cc943b192a42d558cf22d60ba8cc5b58db4e3ac7f733d1acd7d087d79",
+    "count_deltas_after_seed": {
+      "SHD Command": 6,
+      "SHD Event": 10,
+      "SHD Material Use": 1,
+      "SHD Material Return": 1,
+      "SHD Visit": 1,
+      "Material Request": 0,
+      "Purchase Order": 0,
+      "Purchase Receipt": 0,
+      "Stock Entry": 3,
+      "Stock Ledger Entry": 5,
+      "Sales Invoice": 0,
+      "Payment Entry": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "MINHAN-UX-01",
+      "status": "OBSERVED; not fixed in this run",
+      "impact": "Return/transfer quantity prefills original reservation quantity rather than remaining quantity. For return,2 was corrected to1 before submitting.",
+      "screens": [
+        "return-form-before",
+        "return-filled"
+      ]
+    },
+    {
+      "id": "MINHAN-UX-02",
+      "status": "OBSERVED; not fixed in this run",
+      "impact": "Generic assign form initially has identical start/end defaults; end was manually set2hours later.",
+      "screens": [
+        "assignment-form-before",
+        "assignment-filled"
+      ]
+    },
+    {
+      "id": "MINHAN-OBS-01",
+      "status": "RESOLVED; cause not conclusively proved",
+      "impact": "First transfer click had no confirmed outcome. Native read proved no transfer; warehouse was reselected from list and quantity re-entered, then exactly one transfer applied. Not a network fault/retry test.",
+      "screens": [
+        "transfer-awaiting-verification",
+        "transfer-reselected",
+        "transfer-success"
+      ]
+    }
+  ],
+  "source_documents": {
+    "root_reservation": "7blpl5hhht",
+    "vehicle_reservation": "fhoq9r0ip8",
+    "visit": "gp8r9k3k5o",
+    "material_use": "h3r16ns3jj",
+    "material_return": "jqr6pblj7u",
+    "opening": "MAT-STE-2026-00049",
+    "transfer": "MAT-STE-2026-00050",
+    "issue": "MAT-STE-2026-00051",
+    "return_transfer": "MAT-STE-2026-00052"
+  },
+  "commands": [
+    {
+      "command": "Browser UI via cua_repl only for mutations",
+      "status": "PASS",
+      "artifact": "steps.json"
+    },
+    {
+      "command": "read_minh_an_c01.py --output c01-custody-final.json",
+      "exit_code": 0
+    },
+    {
+      "command": "audit_custody.py (read-only)",
+      "exit_code": 0,
+      "checks": 20,
+      "artifact": "custody-native-audit.json"
+    },
+    {
+      "command": "read_preserved_cases.py and protected-case comparison",
+      "status": "PASS"
+    }
+  ],
+  "limitations": [
+    "Only this positive custody flow verified. No concurrency, expired hold, quarantine, stock count, finance, mobile or full role matrix acceptance.",
+    "The user performed reserve; Codex performed remaining authorized steps through browser as Mai/Lan/Nam. No mutation executed by shell in this continuation.",
+    "Work Order remains In progress and visit Started; technical completion/customer acceptance/invoice/payment were not performed.",
+    "38 screenshots include7 setup screens and2 temporary BLOCKED observations, later resolved; originals retained.",
+    "UI default-value observations remain open; successful business flow does not imply all UI defects fixed.",
+    "No old cases replayed, no network instability simulation, no reset, no commit/push."
+  ],
+  "artifacts": {
+    "external_artifact_root": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\minh-an-c01-teaching",
+    "screens": "screens.html",
+    "steps": "steps.json",
+    "native_final": "c01-custody-final.json",
+    "native_audit": "custody-native-audit.json",
+    "protected_compare": "native-after-custody.json",
+    "prepared_history": "screens-prepare-phase.html"
+  }
+}

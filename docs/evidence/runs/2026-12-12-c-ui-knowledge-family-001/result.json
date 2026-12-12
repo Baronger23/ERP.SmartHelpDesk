@@ -1,0 +1,53 @@
+{
+  "run_id": "2026-12-12-c-ui-knowledge-family-001",
+  "overall_status": "PARTIAL",
+  "scope": "C UI G6 source-family/actors and G7 Mai +320px sample",
+  "site": "shd-test.final.localhost",
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "head": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "app_manifest": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-knowledge-family\\app-source-manifest.json"
+  },
+  "browser": {
+    "actors": [
+      "acc.manager@example.invalid",
+      "minhan.mai.quanly@example.invalid"
+    ],
+    "screens": 10,
+    "passed_steps": 9,
+    "retained_failed_steps": 1,
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-knowledge-family\\screens.html",
+    "steps": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-knowledge-family\\steps.json",
+    "writes": 0
+  },
+  "checks": {
+    "offline_source_family": 14,
+    "offline_forms": 99,
+    "offline_display": 18,
+    "native_read_only_permissions": 5,
+    "preservation": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-knowledge-family\\preservation.json"
+  },
+  "fixture": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-knowledge-family\\fixture.json",
+  "new_documents": {
+    "SHD Knowledge": 2,
+    "SHD Command": 3,
+    "SHD Event": 3
+  },
+  "unchanged": [
+    "all old C rows",
+    "old stock/procurement/finance/learner cases",
+    "Minh An C01",
+    "all roles/grants"
+  ],
+  "limitations": [
+    "Same-source family is evidenced, no directed predecessor/successor relationship is asserted",
+    "Source_reference change has no historical link; no title-based guessing",
+    "API setup not browser author/publication acceptance",
+    "Native technician visibility checked, not technician browser in this run",
+    "320px keyboard sample not full accessibility or mobile acceptance",
+    "G1 full quantities/context, G2 quote summary labels/UOM, G7 all personas remain active"
+  ],
+  "network_instability": "NOT RUN by user request",
+  "new_grants": 0
+}

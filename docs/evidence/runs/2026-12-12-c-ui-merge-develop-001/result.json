@@ -1,0 +1,52 @@
+{
+  "run_id": "2026-12-12-c-ui-merge-develop-001",
+  "status": "PARTIAL_BROWSER_INTEGRATION",
+  "head_before_merge": "cfa64896909cdfc987b6631d3ffd5ec506902f99",
+  "develop": "a1df998f80c2ab4863f092a60c42bad42cfaa0df",
+  "branch": "codex/c-ui-research-closeout-2026-12-12",
+  "site": "shd-test.final.localhost",
+  "conflict_blocks": [
+    "commandDialog",
+    "command primary label",
+    "openMaster",
+    "export surface"
+  ],
+  "resolution": "Preserve both develop operation assistance/presentation/PM and C source/quantity/pricing/Knowledge.",
+  "checks": {
+    "offline_form_assertions": 414,
+    "navigation": 68,
+    "display": 18,
+    "knowledge_family": 14,
+    "async_price_cases": 10,
+    "develop_input_assist_cases": 10,
+    "develop_operations_ui_cases": 7,
+    "managed_docs": 25
+  },
+  "browser": {
+    "PASS": [
+      "C worklist",
+      "C estimate price150000",
+      "Knowledge scoped editor/facts form",
+      "PM checklist layout"
+    ],
+    "BLOCKED": [
+      "PM input/save: Mai lacks native Company read"
+    ],
+    "steps": "steps.json"
+  },
+  "not_run": [
+    "Native write acceptance suites guarded to dedicated sites; not run against existing Minh An data.",
+    "check_agent_chat.cjs and check_agent_ui.cjs failed before execution: missing playwright module. No installation or alternate browser automation attempted.",
+    "Full multi-role/state/WCAG acceptance and Knowledge.facts browser write remain outside this merge retest."
+  ],
+  "preservation": "preservation.json",
+  "business_command_submits_in_CUA": 0,
+  "new_grants": 0,
+  "concurrent_write": "User confirmed TH02 new estimate i0a6evhn1h from Thao account during test interval; +1 command,+2 events,WO rev2. Preserved, no rollback.",
+  "observations": [
+    "Screenshot call timed out once for Knowledge; page state re-read, capture retried successfully without submitting.",
+    "Old offline harness lacked new frappe.require and presentation label reads. Updated mocks and awaited menu callback; no bypass of production code.",
+    "PM validation includes finite thresholds, preserving explicit0 and omitting blank bounds; Knowledge stays in dedicated C form."
+  ],
+  "merged_into_develop": false
+}

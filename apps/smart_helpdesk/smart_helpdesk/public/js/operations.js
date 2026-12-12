@@ -30,7 +30,7 @@
     expected_revision:'Phiên bản đang xem', expected_modified:'Thời điểm sửa đang xem',
     review:'Hồ sơ duyệt kiểm kê', quantities:'Số lượng đếm lại theo dòng',
     counts:'Số lượng kiểm kê thực tế',
-    reconciliation:'Phiếu kiểm kê', evidence_refs:'ID các file bằng chứng riêng tư', supply:'Nguồn mua bổ sung',
+    reconciliation:'Phiếu kiểm kê', evidence_refs:'Tệp bằng chứng riêng tư', supply:'Nguồn mua bổ sung',
     purchase_order:'Đơn mua cần nhận', purchase_receipt:'Phiếu nhận hàng nguồn',
     requirements: 'Vật tư cần chuẩn bị', invoice: 'Hóa đơn dịch vụ', selling_price_list: 'Bảng giá bán', auto_revision: 'Tự nối với bản báo cáo trước',
     work_order_id: 'Gói công việc', request: 'Yêu cầu', response: 'Nội dung phản hồi', origin_kind: 'Loại nguồn việc', origin: 'Nguồn việc',
@@ -101,6 +101,7 @@
     priority:['Low','Medium','High','Urgent'], classification:['Callback','Related','New'], disposition:['Monitor','Repair','No fault'],
     work_kind:['Labor','Travel','Waiting'], source_type:['Material','Time'], billing_policy:['Warranty','Billable','Goodwill'] };
   const tables = {
+    evidence_refs: [{fieldname:'file',fieldtype:'Link',options:'File',label:'Tệp bằng chứng riêng tư',reqd:1,in_list_view:1}],
     counts: [{fieldname:'item',fieldtype:'Link',options:'Item',label:'Vật tư',reqd:1,in_list_view:1},
       {fieldname:'warehouse',fieldtype:'Link',options:'Warehouse',label:'Kho kiểm kê',reqd:1,in_list_view:1},
       {fieldname:'quantity',fieldtype:'Float',label:'Lượng thực tế',reqd:1,in_list_view:1}],
@@ -132,6 +133,7 @@
     Started: 'Đang tác nghiệp', Completed: 'Đã hoàn thành', Incomplete: 'Chưa hoàn thành',
     Scheduled: 'Đã lên lịch', Open: 'Mới phát hiện', Monitoring: 'Đang theo dõi',
     'Repair pending': 'Chờ sửa chữa', Reviewed: 'Đã xử lý', Revoked: 'Đã thu hồi',
+    Released: 'Đã giải phóng', Transferred: 'Đã bàn giao', 'Partially consumed': 'Đã dùng một phần', Returned: 'Đã trả',
     Draft: 'Bản nháp', Provisional: 'Báo cáo tạm', Held: 'Đang giữ chỗ', Consumed: 'Đã xuất dùng',
     Passed: 'Đạt', Abnormal: 'Bất thường', 'Not applicable': 'Không áp dụng', 'Not performed': 'Chưa thực hiện',
     Urgent: 'Khẩn cấp', High: 'Cao', Medium: 'Trung bình', Low: 'Thấp', Critical:'Rất quan trọng',
@@ -432,10 +434,145 @@
     if (Number.isFinite(event?.unread_count)) updateNotificationBadge(event.unread_count);
   });
 
-  function commandDialog(options) {
+
+  // C operations share the existing command boundary; these profiles only organize its fields.
+  const operationDomains = {
+    materials: {label:'Kho và vật tư', note:'Chọn thao tác phù hợp với vật tư và kho đang phụ trách. Giải phóng giữ chỗ không làm chuyển hàng giữa các kho.', commands:['declare_materials','available_stock','reserve','release_reservation','transfer_reserved','consume','return_unused_material','create_stock_count','prepare_stock_review','review_stock_reconciliation','revise_stock_review']},
+    purchasing: {label:'Mua hàng và cung ứng', note:'Nhận hàng, đáp ứng nhu cầu và kết thúc nguồn mua là các bước riêng. Đối chiếu hàng tốt, hàng lỗi và đơn mua trước khi ghi nhận.', commands:['create_demand','requisition','prepare_purchase_order','approve_purchase_order','receive_purchase','allocate_demand_supply','update_demand_eta','prepare_supplementary_purchase','approve_supplementary_purchase','close_remaining_demand','return_rejected_purchase','refresh_purchase_decision','close_purchase_supply']},
+    knowledge:{label:'Tri thức kỹ thuật',note:'Tác giả soạn bản nháp có nguồn; reviewer khác tác giả công bố hoặc thu hồi. Chỉ dùng tài liệu đúng model, phạm vi và hiệu lực.',commands:['activate','search_knowledge','revoke']},
+    finance: {label:'Kế toán và công nợ', note:'Đối chiếu nguồn phí và nội dung đã duyệt trước khi lập hóa đơn. Hóa đơn nháp chưa phải doanh thu đã ghi sổ.', commands:['propose_estimate','decide_estimate','reconcile_charge','prepare_invoice','abandon_draft_invoice','cancel_service_invoice']}
+  };
+  const operationNotes = {
+    declare_materials:'Lập danh sách vật tư cần chuẩn bị cho công việc. Khai kế hoạch chưa làm thay đổi tồn kho.',
+    available_stock:'Xem tồn thực và lượng đang giữ trước khi quyết định cấp vật tư.',
+    reserve:'Giữ một phần lượng khả dụng cho công việc. Hàng vẫn nằm ở kho đang chọn.',
+    release_reservation:'Bỏ cam kết giữ hàng để lượng đó có thể cấp cho công việc khác. Thao tác này không chuyển hàng vật lý.',
+    transfer_reserved:'Bàn giao hàng đang giữ sang kho nhận, ví dụ từ kho tổng sang kho xe. Kiểm tra đúng kho và lượng bàn giao.',
+    consume:'Ghi lượng đã thực sự sử dụng trong lượt tác nghiệp. Kiểm tra phiếu giữ chỗ và lượt thực hiện tương ứng.',
+    return_unused_material:'Chuyển phần chưa sử dụng về kho nhận. Giữ lại căn cứ vì sao trả và nguồn công việc.',
+    create_stock_count:'Lập phiếu kiểm kê nháp từ lượng đếm thực tế. Tồn kho chỉ điều chỉnh sau bước duyệt và ghi sổ hợp lệ.',
+    prepare_stock_review:'Gửi đúng phiếu kiểm kê cùng lý do và bằng chứng để quản lý khác người lập xem xét.',
+    review_stock_reconciliation:'Đối chiếu lượng đếm và lượng đang giữ trước khi duyệt nội dung kiểm kê.',
+    revise_stock_review:'Ghi số đếm lại theo từng dòng nguồn. Nội dung thay đổi cần được kiểm tra lại.',
+    create_demand:'Ghi nhận nhu cầu vật tư của công việc. Có nhu cầu chưa có nghĩa đã đặt mua.',
+    requisition:'Chuẩn bị đề nghị mua từ nhu cầu đã chọn; đối chiếu lượng còn thiếu trước khi thực hiện.',
+    prepare_purchase_order:'Chuẩn bị đơn mua với nhà cung cấp, đơn giá và ngày giao. Đơn cần được người có quyền duyệt đúng nội dung.',
+    approve_purchase_order:'Duyệt đúng phiên bản và nội dung đơn mua đang xem; người lập không tự duyệt đơn của mình.',
+    receive_purchase:'Tách hàng đạt và không đạt. Hàng lỗi phải vào kho cách ly; tổng nhận không đồng nghĩa nhu cầu đã đủ hàng dùng được.',
+    allocate_demand_supply:'Gắn nguồn dùng được cho nhu cầu cụ thể. Không dùng cùng một lượng hàng để đáp ứng hai lần.',
+    update_demand_eta:'Cập nhật ngày dự kiến đáp ứng và lý do thay đổi. Ngày cung ứng không tự đổi cam kết SLA.',
+    prepare_supplementary_purchase:'Hệ thống tính lượng mua bù từ phần còn thiếu và nguồn đang mở; không nhập lại toàn bộ lượng cần ban đầu.',
+    approve_supplementary_purchase:'Người có quyền kiểm tra và duyệt đúng nội dung đơn mua bổ sung.',
+    close_remaining_demand:'Kết thúc phần nhu cầu còn thiếu có lý do. Đây là đóng thiếu, không phải xác nhận đã nhận đủ hàng.',
+    return_rejected_purchase:'Trả hàng không đạt về nhà cung cấp từ phiếu nhận nguồn. Không trừ lần nữa lượng hàng tốt đã sử dụng được.',
+    refresh_purchase_decision:'Nội dung đơn mua đã đổi cần được gửi duyệt lại theo phiên bản hiện tại.',
+    close_purchase_supply:'Kết thúc phần cam kết chưa nhận của đơn mua này khi nhà cung cấp không tiếp tục giao. Nhu cầu còn thiếu vẫn được giữ để xử lý tiếp.',
+    propose_estimate:'Lập từng dòng số lượng và giá bán cho dự toán. Chỉ nội dung đã được duyệt mới làm căn cứ thu phí.',
+    decide_estimate:'Đối chiếu đúng nội dung dự toán và lý do trước khi ghi quyết định.',
+    reconcile_charge:'Phân biệt giá bán, giá vốn và chính sách tính phí. Bảo hành hoặc hỗ trợ miễn phí cần có căn cứ phù hợp.',
+    prepare_invoice:'Lập hóa đơn nháp từ các khoản phí đã đối soát và nội dung đã duyệt. Lập hóa đơn không xuất kho thêm lần nữa.',
+    abandon_draft_invoice:'Bỏ hóa đơn đang ở trạng thái nháp có lý do để xử lý lại khoản phí; giữ lịch sử và chứng từ cũ.',
+    cancel_service_invoice:'Chỉ hủy khi các điều kiện và chứng từ thanh toán liên quan đã được xử lý hợp lệ. Không tự gỡ liên kết thanh toán.'
+  };
+  function operationProfile(command,current,requestedDomain) {
+    const knowledge=current?.doctype==='SHD Knowledge'||requestedDomain==='knowledge';
+    const domain=Object.keys(operationDomains).find(key=>(key!=='knowledge'||knowledge)&&operationDomains[key].commands.includes(command));
+    return domain ? {...operationDomains[domain], domain, label:command==='decide_estimate'?'Quyết định dự toán':operationDomains[domain].label, note:operationNotes[command]||operationDomains[domain].note} : null;
+  }
+  function cActionAllowed(command,doc) {
+    if(!doc)return true;
+    const status=doc.status;
+    let details={};try{details=typeof doc.details==='string'?JSON.parse(doc.details):doc.details||{};}catch(_){}
+    if(doc.doctype==='SHD Demand') {
+      if(command==='create_demand')return false;
+      if(['Fulfilled','Closed short','Cancelled'].includes(status))return false;
+      if(!status)return true;
+      if(command==='requisition')return !doc.material_request;
+      if(command==='prepare_purchase_order')return Boolean(doc.material_request&&!doc.purchase_order);
+      if(command==='approve_purchase_order')return Boolean(doc.purchase_order&&!details.approved_by);
+      if(command==='receive_purchase')return Boolean(doc.purchase_order&&['Ordered','Partially fulfilled'].includes(status));
+    }
+    if(doc.doctype==='SHD Stock Review')return !status||status==='Pending';
+    if(doc.doctype==='SHD Demand Supply') {
+      if(status&&status!=='Draft')return false;
+      if(command==='approve_supplementary_purchase')return doc.link_kind!=='Primary'&&(frappe.session.user==='Administrator'||doc.prepared_by!==frappe.session.user);
+    }
+    if(doc.doctype==='SHD Estimate') {
+      if(command==='propose_estimate')return false;
+      return status==='Awaiting approval'&&(!doc.expires_at||String(doc.expires_at).slice(0,19)>frappe.datetime.now_datetime().slice(0,19));
+    }
+    if(doc.doctype==='SHD Charge') {
+      if(command==='reconcile_charge')return false;
+      if(command==='prepare_invoice')return status==='Reconciled'&&doc.billing_policy==='Billable'&&!doc.sales_invoice;
+      if(command==='cancel_service_invoice')return Boolean(doc.sales_invoice);
+    }
+    if(doc.doctype==='SHD Knowledge') {
+      if(command==='activate')return status==='Draft'&&(frappe.session.user==='Administrator'||doc.owner!==frappe.session.user);
+      if(command==='revoke')return status==='Published';
+    }
+    return true;
+  }
+  function operationIntro(profile, current, workOrder) {
+    const escape=frappe.utils.escape_html;
+    const source=current?.name || workOrder;
+    const description=current?.scope||current?.subject||current?.title;
+    return `<div class="shd-operation-intro"><span class="shd-operation-domain">${escape(profile.label)}</span><p>${escape(profile.note)}</p>${source?`<div class="shd-operation-context"><span>Hồ sơ đang xem</span><strong>${escape(description||source)}</strong>${description?`<span>${escape(source)}</span>`:''}${current?.status?`<span>${escape(({Fulfilled:"Đã đáp ứng",Ordered:"Đã đặt hàng","Partially fulfilled":"Đáp ứng một phần","Closed short":"Đã đóng thiếu","Awaiting approval":"Chờ khách quyết định",Superseded:"Đã được thay bằng bản mới",Pending:"Chờ duyệt kiểm kê",Resolved:"Đã giải quyết"})[current.status]||(current.doctype==='SHD Demand'&&current.status==='Open'?'Chưa mua':statusLabel(current.status)))}</span>`:''}</div>`:''}</div>`;
+  }
+  function operationFields(fields, profile, current, workOrder) {
+    const contextNames=['work_order_id','demand','reservation','visit','invoice','supply','review','reconciliation','purchase_order','purchase_receipt','estimate','source_type','source_name'];
+    const auditNames=['expected_revision','expected_modified','binding_hash'];
+    const groups=[
+      {label:'01 · Hồ sơ và nguồn liên quan',fields:fields.filter(f=>contextNames.includes(f.fieldname))},
+      {label:'02 · Nội dung thực hiện',fields:fields.filter(f=>!contextNames.includes(f.fieldname)&&!auditNames.includes(f.fieldname)&&!['reason','evidence','evidence_refs'].includes(f.fieldname))},
+      {label:'03 · Lý do và bằng chứng',fields:fields.filter(f=>['reason','evidence','evidence_refs'].includes(f.fieldname))},
+      {label:'Thông tin đối chiếu',fields:fields.filter(f=>auditNames.includes(f.fieldname)),audit:true}
+    ];
+    const output=[{fieldname:'shd_operation_intro',fieldtype:'HTML',options:operationIntro(profile,current,workOrder)}];
+    groups.forEach((group,index)=>{
+      if(!group.fields.length)return;
+      output.push({fieldname:'shd_operation_section_'+index,fieldtype:'Section Break',label:group.label,
+        collapsible:0});
+      group.fields.forEach((field,i)=>{
+        if(group.fields.length>1&&i===Math.ceil(group.fields.length/2)&&!group.fields.some(f=>['Table','Code','Small Text'].includes(f.fieldtype)||['shd_quantity_source','shd_stock_context','shd_material_input','shd_charge_preview','shd_purchase_prepare'].includes(f.fieldname)))output.push({fieldtype:'Column Break'});
+        output.push(field);
+      });
+    });
+    return output;
+  }
+  function ensureOperationStyles() {
+    if(document.getElementById('shd-operation-styles'))return;
+    const style=document.createElement('style');style.id='shd-operation-styles';
+    style.textContent=`
+      .shd-c-command .modal-dialog{max-width:980px}
+      .shd-c-command .modal-header{padding:18px 24px;border-bottom:1px solid #e2e8f0}
+      .shd-c-command .modal-title{font-size:20px;font-weight:700}
+      .shd-c-command .modal-body{padding:0 24px 18px;background:#fff}
+      .shd-c-command .modal-footer{padding:14px 24px;border-top:1px solid #e2e8f0}
+      .shd-c-command .modal-footer .btn{padding:9px 16px;font-weight:600}
+      .shd-c-command .shd-operation-intro{background:#eff6ff;border:1px solid #dbeafe;border-radius:10px;margin:16px 0;padding:16px 18px;color:#334155}
+      .shd-c-command .shd-operation-domain{color:#1d4ed8;font-size:11px;letter-spacing:.08em;font-weight:700;text-transform:uppercase}
+      .shd-c-command .shd-operation-intro p{margin:8px 0 0;line-height:1.65}
+      .shd-c-command .shd-operation-context{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #dbeafe;font-size:12px}
+      .shd-c-command .shd-operation-context strong{font-family:monospace;color:#0f172a}
+      .shd-c-command .form-section{padding:14px 0;border-bottom:1px solid #e2e8f0}
+      .shd-c-command .section-head{font-size:14px;font-weight:700;color:#0f172a;margin-bottom:14px}
+      .shd-c-command .control-label{color:#334155;font-size:12px;font-weight:600}
+      .shd-c-command .form-control{border-radius:8px;min-height:36px;border:1px solid #e2e8f0}
+      .shd-c-command :is(input,select,textarea,button):focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+      .shd-c-command .help-box{font-size:12px;color:#64748b}
+      @media(max-width:767px){.shd-c-command .modal-dialog{margin:10px;max-width:calc(100% - 20px)}.shd-c-command .modal-body{padding:0 16px 16px}.shd-c-command .modal-header,.shd-c-command .modal-footer{padding:14px 16px}.shd-c-command .modal-title{font-size:17px}}
+    `;document.head.appendChild(style);
+  }
+
+  function commandDialog(options, profile) {
     ensureWorkspaceStyles();
-    const dialog = new frappe.ui.Dialog(options);
-    readableDialog(dialog);
+    const dialog = profile ? workspaceDialog(options) : new frappe.ui.Dialog(options);
+    if(!profile)readableDialog(dialog);
+    if(profile) {
+      ensureOperationStyles();dialog.$wrapper.addClass('shd-c-command');
+      dialog.$body.on('input change', ':input', event=>{if(event.originalEvent)dialog.shdDirty=true;});
+      Object.values(dialog.fields_dict).forEach(field=>field.$input?.attr('aria-label',field.df.label||''));
+    }
     dialog.$wrapper.addClass('shd-workspace');
     const getValues = dialog.get_values.bind(dialog);
     dialog.get_values = (ignoreErrors, checkInvalid) => {
@@ -613,7 +750,7 @@
     else field.fieldtype = ['reason', 'evidence', 'criteria', 'outcome', 'scope_text', 'response', 'subject'].includes(name) ? 'Small Text' : 'Data';
 
     if (name === 'needed_at') field.fieldtype = 'Date';
-    if (name === 'evidence_refs') Object.assign(field, {fieldtype:'Code', options:'JSON'});
+    if (name === 'evidence_refs') field.description='Chọn tệp riêng tư đã đính kèm đúng phiếu kiểm kê và được cấp quyền đọc. Mỗi dòng là một tệp nguồn.';
     if (name === 'selling_price_list') field.description = 'Nhập tên bảng giá bán hoặc để trống để dùng bảng giá mặc định.';
     if (name === 'expected_revision') {
       field.fieldtype = 'Int';
@@ -642,6 +779,7 @@
     if (name === 'owner' && current) field.default = current.service_owner || frappe.session?.user || '';
 
     if (name === 'work_order_id' && current) field.default ||= current.work_order || current.custom_shd_work_order;
+    if(name==='expected_modified'&&current?.modified&&!['SHD Stock Review','SHD Demand Supply'].includes(current.doctype))field.default ||= current.modified;
     if (current?.details && (name === 'binding_hash' || name === 'expected_modified')) {
       const details = typeof current.details === 'string' ? JSON.parse(current.details) : current.details;
       if (name === 'binding_hash') field.default ||= details?.purchase_binding_hash;
@@ -652,16 +790,627 @@
     return field;
   }
 
+  // The server distinguishes active holds from physically unused stock (including
+  // released/expired holds). Never infer the return limit from remaining_qty.
+  async function reservationContext(name) {
+    const response = await frappe.call({method:'smart_helpdesk.supply_queries.get_reservation_actions',
+      type:'POST', args:{reservation:name}});
+    return response.message;
+  }
+  const custodyWrites=['consume','transfer_reserved','release_reservation','return_unused_material'];
+  function custodyLimit(command,context) {
+    return Number(command==='return_unused_material'?context.returnable_qty:command==='consume'?context.consumable_qty:context.remaining_qty);
+  }
+  const custodyAmount=value=>String(value??'').trim().replace(',','.');
+  function custodyQuantityValid(command,context,value) {
+    const text=custodyAmount(value),qty=Number(text);
+    return Boolean(context&&typeof context.whole_number==='boolean'&&text!==''&&Number.isFinite(qty)&&qty>0&&qty<=custodyLimit(command,context)&&(!context.whole_number||Number.isInteger(qty)));
+  }
+  // Resolve C form sources through native read permissions. UI snapshots are
+  // advisory; original command locks/revision/binding guards remain authoritative.
+  // Presentation only. Keep this matrix aligned with the four shipped Page JSON
+  // role lists; server Page/API permissions and scope remain authoritative.
+  const workspaceRoles={
+    materials:['AIS Warehouse Keeper','AIS Dispatcher','AIS Field Technician','AIS Service Manager'],
+    purchasing:['AIS Purchasing','AIS Warehouse Keeper','AIS Dispatcher','AIS Service Manager'],
+    finance:['AIS Billing Accountant','AIS Service Manager'],
+    knowledge:['AIS Knowledge Reviewer','AIS Field Technician','AIS Dispatcher','AIS Service Manager']
+  };
+  function accessibleWorkspaces(roles=frappe.user_roles||[],user=frappe.session?.user) {
+    return Object.keys(workspaceRoles).filter(key=>user==='Administrator'||workspaceRoles[key].some(role=>roles.includes(role)));
+  }
+  function estimateDestination(workOrderId,roles=frappe.user_roles||[],user=frappe.session.user) {
+    if(user==='Administrator'||roles.some(role=>['AIS Service Manager','AIS Billing Accountant'].includes(role)))return {url:'/desk/shd-finance'+(workOrderId?'?work_order_id='+encodeURIComponent(workOrderId):''),label:'Về chi phí và công nợ'};
+    if(roles.includes('AIS Customer Portal'))return {url:'/shd_portal',label:'Về cổng khách hàng'};
+    return {url:'/desk/shd-estimate',label:'Về danh sách dự toán'};
+  }
+  const cWorkspaceTypes={
+    'SHD Reservation':'materials','SHD Material Use':'materials','SHD Material Return':'materials','SHD Material Plan Line':'materials','SHD Stock Review':'materials',
+    'SHD Demand':'purchasing','SHD Demand Supply':'purchasing','SHD Supply Allocation':'purchasing','SHD Estimate':'finance','SHD Charge':'finance','SHD Knowledge':'knowledge'
+  };
+  function cWorkspaceDestination(doctype,workOrderId,roles=frappe.user_roles||[],user=frappe.session?.user) {
+    if(doctype==='SHD Estimate')return estimateDestination(workOrderId,roles,user);
+    const preferred=cWorkspaceTypes[doctype];if(!preferred)return null;
+    const available=accessibleWorkspaces(roles,user),key=available.includes(preferred)?preferred:available[0];
+    if(!key)return {url:'/desk/'+frappe.router.slug(doctype),label:'Về danh sách hồ sơ'};
+    const routes={materials:'shd-materials',purchasing:'shd-purchasing',finance:'shd-finance',knowledge:'shd-knowledge-catalog'};
+    const labels={materials:'Về kho và vật tư',purchasing:'Về nhu cầu và mua hàng',finance:'Về chi phí và công nợ',knowledge:'Về catalog tri thức'};
+    return {url:'/desk/'+routes[key]+(workOrderId&&key!=='knowledge'?'?work_order_id='+encodeURIComponent(workOrderId):''),label:labels[key]};
+  }
+  const cSourceSpecs={
+    requisition:['demand','SHD Demand'],prepare_purchase_order:['demand','SHD Demand'],
+    approve_purchase_order:['demand','SHD Demand'],receive_purchase:['demand','SHD Demand'],
+    update_demand_eta:['demand','SHD Demand'],
+    prepare_supplementary_purchase:['demand','SHD Demand'],close_remaining_demand:['demand','SHD Demand'],close_purchase_supply:['demand','SHD Demand'],
+    approve_supplementary_purchase:['supply','SHD Demand Supply'],refresh_purchase_decision:['supply','SHD Demand Supply'],
+    decide_estimate:['estimate','SHD Estimate'],
+    abandon_draft_invoice:['invoice','Sales Invoice'],cancel_service_invoice:['invoice','Sales Invoice']
+  };
+  function validReceiptQuantities(accepted,rejected,maximum) {
+    const decimal=value=>{
+      const raw=String(value??0).trim(),match=raw.match(/^\+?(\d+)(?:\.(\d*))?(?:e([+-]?\d+))?$/i);
+      if(!match||!Number.isFinite(Number(raw)))return null;
+      const exponent=Number(match[3]||0);if(Math.abs(exponent)>100)return null;
+      let digits=match[1]+(match[2]||''),scale=(match[2]||'').length-exponent;
+      if(scale<0){digits+='0'.repeat(-scale);scale=0;}if(scale>100)return null;
+      return {n:BigInt(digits),scale};
+    };
+    const values=[accepted,rejected,maximum].map(decimal);if(values.some(value=>!value))return false;
+    const scale=Math.max(...values.map(value=>value.scale));
+    const [a,r,max]=values.map(value=>value.n*10n**BigInt(scale-value.scale));
+    return max>0n&&a+r>0n&&a+r<=max;
+  }
+  function bindCSource(dialog,command,current,options) {
+    const spec=cSourceSpecs[command];if(!spec)return null;
+    const [key,type]=spec,field=dialog.get_field(key);if(!field)return null;
+    const expectedWO=options.work_order_id||current?.work_order||current?.custom_shd_work_order;
+    let context=null,turn=0;
+    const details=doc=>{try{return typeof doc.details==='string'?JSON.parse(doc.details):doc.details||{};}catch(_){return {};}};
+    const audit=['expected_revision','expected_modified','binding_hash'];
+    audit.forEach(name=>{const f=dialog.get_field(name);if(f){f.df.read_only=1;f.refresh?.();}});
+    const receiptOrder=()=>context?.receipt?.orders.find(row=>row.purchase_order_id===dialog.get_value('purchase_order'));
+    const receiptValid=payload=>{
+      if(command!=='receive_purchase')return true;
+      const order=context?.receipt?.orders.find(row=>row.purchase_order_id===payload.purchase_order);
+      return Boolean(order&&validReceiptQuantities(payload.accepted_quantity,payload.rejected_quantity,order.open_qty)&&
+        (Number(payload.rejected_quantity||0)===0||(context.receipt.rejected_warehouses.includes(payload.rejected_warehouse)&&payload.rejected_warehouse!==context.receipt.warehouse)));
+    };
+    const receiptMessage=()=>{
+      const row=receiptOrder();if(!context?.receipt)return 'Chưa đọc được nguồn nhận hàng; chưa thể gửi.';
+      const {uom,item,warehouse}=context.receipt;
+      return row?`Đơn mua: ${row.purchase_order_id} · Vật tư: ${item} · Kho tốt: ${warehouse}. Còn được nhận: ${row.open_qty} ${uom||''}. Nhập số đếm thực tế: tốt + lỗi > 0 và không vượt lượng này. Hàng lỗi phải vào kho cách ly riêng. Server kiểm lại khi ghi.`:'Chọn một đơn mua còn lượng được nhận. Không tự dùng đơn mua chính đã nhận hết hoặc đóng nguồn.';
+    };
+    const state=dialog.get_field('shd_source_state');
+    const display=(message,summary='')=>{
+      state?.$wrapper?.html(`<p role="status" aria-live="polite">${frappe.utils.escape_html(message)}</p>${summary}`);
+      dialog.get_primary_btn().prop('disabled',['prepare_purchase_order','prepare_supplementary_purchase'].includes(command)||!context||(command==='receive_purchase'&&!receiptValid({purchase_order:dialog.get_value('purchase_order'),accepted_quantity:dialog.get_value('accepted_quantity'),rejected_quantity:dialog.get_value('rejected_quantity'),rejected_warehouse:dialog.get_value('rejected_warehouse')})));
+    };
+    const values=doc=>({expected_revision:doc.revision,expected_modified:['SHD Stock Review','SHD Demand Supply'].includes(type)?details(doc).native_modified:doc.modified,
+      binding_hash:doc.binding_hash||details(doc).purchase_binding_hash});
+    const eligible=doc=>{
+      const wo=doc.work_order||doc.custom_shd_work_order;
+      if(expectedWO&&wo!==expectedWO)return false;
+      if(type==='Sales Invoice')return command==='abandon_draft_invoice'?doc.docstatus===0:doc.docstatus===1;
+      return cActionAllowed(command,doc);
+    };
+    const setContext=async (doc,id)=>{
+      if(!eligible(doc)){display('Nguồn không thuộc công việc đang xem hoặc trạng thái không còn phù hợp. Chọn lại nguồn; chưa thể gửi.');return;}
+      const resolved=values(doc);
+      if(command==='refresh_purchase_decision') {
+        const native=await frappe.db.get_doc('Purchase Order',doc.purchase_order);
+        if(native.company!==doc.company||native.custom_shd_demand!==doc.demand||native.docstatus!==0)throw new Error('Source changed');
+        resolved.expected_modified=native.modified;
+      }
+      let receipt=null;
+      if(command==='receive_purchase') {
+        const response=await frappe.call({method:'smart_helpdesk.supply_queries.get_supply_status',type:'POST',args:{work_order_id:doc.work_order}});
+        if(id!==turn||field.get_value()!==doc.name)return;
+        const demand=response.message?.data?.demands?.find(row=>row.source.name===doc.name);
+        if(!demand||demand.source.revision!==doc.revision||!demand.supply_breakdown?.complete)throw new Error('Supply snapshot unavailable or changed');
+        const orders=demand.supply_breakdown.items.filter(row=>row.receive_supported===true&&row.native_docstatus===1&&!['Closed','Cancelled'].includes(row.native_status)&&Number(row.open_qty)>0);
+        receipt={orders,item:demand.item,uom:demand.uom,warehouse:demand.warehouse,company:doc.company,rejected_warehouses:demand.receiving_warehouses||[]};
+        const po=dialog.get_field('purchase_order');po.df.options=[{value:'',label:'Chọn đơn mua còn được nhận'},...orders.map(row=>({value:row.purchase_order_id,label:row.purchase_order_id+' · còn '+row.open_qty+' '+(demand.uom||'')}))];po.refresh?.();
+        const reject=dialog.get_field('rejected_warehouse');if(reject){reject.df.options=[{value:'',label:'Chọn kho cách ly được phép'},...receipt.rejected_warehouses.map(name=>({value:name,label:name}))];reject.refresh?.();}
+        await dialog.set_value('purchase_order',orders.length===1?orders[0].purchase_order_id:'');
+        await dialog.set_value('accepted_quantity',0);await dialog.set_value('rejected_quantity',0);
+        if(dialog.get_field('rejected_warehouse'))await dialog.set_value('rejected_warehouse','');
+      }
+      let quoteVersion=null;
+      if(type==='SHD Estimate') {
+        const response=await frappe.call({method:'smart_helpdesk.finance_queries.get_estimate_versions',type:'POST',args:{estimate:doc.name}});
+        if(id!==turn||field.get_value()!==doc.name)return;
+        quoteVersion=response.message?.data?.estimates?.find(row=>row.source.name===doc.name);
+        if(!quoteVersion||quoteVersion.source.revision!==doc.revision||!quoteVersion.lines_valid)throw new Error('Estimate content unavailable or changed');
+        if(!quoteVersion.approval?.is_current||!quoteVersion.approval?.within_time){display('Dự toán không còn là bản hiện hành hoặc đã quá hạn. Đọc lại hồ sơ; chưa thể quyết định bản này.');return;}
+      }
+      let purchase=null;
+      if(['approve_purchase_order','approve_supplementary_purchase'].includes(command)) {
+        const response=await frappe.call({method:'smart_helpdesk.purchase_queries.get_purchase_decision',type:'POST',args:{source_type:type,source:doc.name}});
+        if(id!==turn||field.get_value()!==doc.name)return;
+        purchase=response.message?.data;
+        if(!purchase||purchase.source?.name!==doc.name||purchase.source?.doctype!==type||purchase.source?.revision!==doc.revision||purchase.binding_hash!==resolved.binding_hash||purchase.work_order_id!==doc.work_order||!purchase.complete||!purchase.content_matches) {
+          display('Nội dung đơn mua chưa đọc đủ hoặc đã thay đổi. Đóng form và làm mới quyết định mua trước khi duyệt.');return;
+        }
+      }
+      if(id!==turn||field.get_value()!==doc.name)return;
+      if(audit.some(name=>dialog.get_field(name)&&!resolved[name])){display('Nguồn thiếu phiên bản hoặc nội dung duyệt. Tải lại hồ sơ; chưa thể gửi.');return;}
+      for(const name of audit)if(dialog.get_field(name))await dialog.set_value(name,resolved[name]);
+      context=purchase&&!purchase.can_approve?null:{name:doc.name,values:resolved,receipt};
+      const statuses={Ordered:'Đã đặt hàng','Partially fulfilled':'Đáp ứng một phần','Awaiting approval':'Chờ khách quyết định',Superseded:'Đã được thay bằng bản mới'};
+      let summary='';
+      if(type==='SHD Estimate') {
+        const e=v=>frappe.utils.escape_html(String(v??'')),money=v=>window.shd_c_ui?.money(v,doc.currency)||`${v} ${doc.currency}`;
+        const lines=quoteVersion.lines;
+        summary=`<p><strong>Tổng dự toán: ${e(money(doc.amount))}</strong> · Hạn (giờ site): ${e(window.shd_c_ui?.date(doc.expires_at)||doc.expires_at)}</p>`;
+        if(Array.isArray(lines))summary+=`<div class="shd-cmp-table" tabindex="0" aria-label="Nội dung dự toán trước quyết định; có thể cuộn ngang"><table><caption>Nội dung dự toán đang chọn</caption><thead><tr><th scope="col">Vật tư / dịch vụ</th><th scope="col">Số lượng</th><th scope="col">Đơn giá</th></tr></thead><tbody>${lines.slice(0,50).map(row=>`<tr><td>${e(row.item_name||row.item)}<small>${e(row.item)}</small></td><td>${e(window.shd_c_ui?.quantity(row.quantity,row.uom)||`${row.quantity} ${row.uom||'(chưa rõ đơn vị)'}`)}</td><td>${e(money(row.rate))}</td></tr>`).join('')}</tbody></table></div>${lines.length>50?'<p>Chỉ hiển thị50dòng; mở hồ sơ để xem đủ trước khi quyết định.</p>':''}`;
+        summary+=`<p><a href="/desk/shd-estimate/${encodeURIComponent(doc.name)}" target="_blank" rel="noopener">Mở dự toán để đọc đầy đủ nội dung và phiên bản</a>. Chọn đồng ý hoặc để bỏ chọn khi từ chối, luôn ghi lý do. Mở form không tự ghi quyết định.</p>`;
+      }
+      if(purchase) {
+        const e=v=>frappe.utils.escape_html(String(v??'')),money=v=>window.shd_c_ui?.money(v,purchase.currency)||`${v} ${purchase.currency||'(chưa rõ tiền tệ)'}`,qty=r=>window.shd_c_ui?.quantity(r.qty,r.uom)||`${r.qty} ${r.uom||'(chưa rõ đơn vị)'}`;
+        const date=v=>window.shd_c_ui?.date(v)||v;
+        summary=`<h4>Nội dung đơn mua cần duyệt</h4><p><strong>${e(purchase.purchase_order)}</strong> · ${e(purchase.supplier_name||purchase.supplier)}<br>Công việc: ${e(purchase.work_order_title)}<br>Người chuẩn bị: ${e(purchase.prepared_by)}<br><strong>Tiền tệ đơn mua: ${e(purchase.currency)}</strong>. Đọc đơn giá và tổng tiền bằng tiền tệ này; không tự coi là VND.</p>`;
+        summary+=`<div class="shd-cmp-table" tabindex="0" aria-label="Nội dung đơn mua trước duyệt; có thể cuộn ngang"><table><caption>Toàn bộ dòng đơn mua đang duyệt</caption><thead><tr><th scope="col">Vật tư</th><th scope="col">Số lượng</th><th scope="col">Đơn giá</th><th scope="col">Thành tiền dòng</th><th scope="col">Kho nhận / ngày giao</th></tr></thead><tbody>${purchase.items.map(r=>`<tr><td>${e(r.item_name||r.item)}<small>${e(r.item)}</small></td><td>${e(qty(r))}</td><td>${e(money(r.rate))}</td><td>${e(money(r.amount))}</td><td>${e(r.warehouse)}<br>${e(date(r.schedule_date))}</td></tr>`).join('')}</tbody></table></div>`;
+        summary+=`<p>Tiền hàng sau chiết khấu: ${e(money(purchase.net_total))}</p>`;
+        summary+=purchase.taxes.length?`<ul aria-label="Thuế và phụ phí đơn mua">${purchase.taxes.map(t=>`<li>${e(t.account)}: ${e(money(t.amount))}</li>`).join('')}</ul>`:'<p>Không có dòng thuế/phụ phí trên đơn này.</p>';
+        summary+=`<p><strong>Tổng đơn mua: ${e(money(purchase.grand_total))}</strong></p><p>Mã nội dung gắn với đơn đang đọc. Duyệt chỉ xác nhận đơn mua; chưa nhận hàng và chưa thanh toán. Server kiểm lại nội dung, người duyệt và phần còn thiếu khi gửi.</p>`;
+        const reasons={REVIEW_ONLY:'Vai trò này chỉ xem; cần quản lý có quyền duyệt.',MAKER_CANNOT_APPROVE:'Người chuẩn bị không tự duyệt đơn của mình.',NOT_DRAFT:'Nguồn không còn ở trạng thái chờ duyệt.',CONTENT_CHANGED:'Nội dung đã đổi; cần làm mới quyết định.',ALLOCATION_UNKNOWN:'Chưa xác định phân bổ để kiểm phần còn thiếu.',DEMAND_CHANGED:'Phần còn thiếu đã thay đổi; cần làm mới quyết định.',INCOMPLETE_CONTENT:'Chưa đọc đủ nội dung để duyệt.'};
+        if(!purchase.can_approve){display((purchase.blockers||[]).map(key=>reasons[key]||'Chưa đủ điều kiện duyệt.').join(' '),summary);return;}
+      }
+      if(command==='receive_purchase'){display(receiptMessage());return;}
+      display(`Nguồn: ${doc.name} · Trạng thái: ${statuses[doc.status]||(doc.doctype==='SHD Demand'&&doc.status==='Open'?'Chưa mua':statusLabel(doc.status))}${doc.item?' · Vật tư: '+doc.item:''}${doc.warehouse?' · Kho: '+doc.warehouse:''}. Phiên bản và mã nội dung tự lấy từ nguồn; server kiểm lại khi ghi.`,summary);
+    };
+    const load=async()=>{
+      const id=++turn,name=field.get_value();context=null;
+      for(const auditName of audit)if(dialog.get_field(auditName))await dialog.set_value(auditName,'');
+      display(name?'Đang đọc hồ sơ nguồn theo quyền hiện tại…':'Chọn hồ sơ nguồn để tự lấy phiên bản và nội dung duyệt.');
+      if(!name)return;
+      try {
+        const doc=await frappe.db.get_doc(type,name);
+        if(id!==turn||field.get_value()!==name)return;
+        await setContext(doc,id);
+      }catch(_){if(id===turn){context=null;display('Không đọc được nguồn theo quyền hiện tại. Chọn lại hoặc tải lại hồ sơ; chưa thể gửi.');}}
+    };
+    if(command==='receive_purchase') {
+      for(const key of ['purchase_order','accepted_quantity','rejected_quantity','rejected_warehouse']) {
+        const control=dialog.get_field(key);if(control)control.df.onchange=()=>display(receiptMessage());
+      }
+      const quarantine=dialog.get_field('rejected_warehouse');
+      if(quarantine)quarantine.get_query=()=>({filters:{company:context?.receipt?.company||current?.company||options.context?.company,is_rejected_warehouse:1,is_group:0,disabled:0}});
+    }
+    field.df.onchange=load;
+    field.$input?.on?.('input.shd_c_source',()=>{
+      ++turn;context=null;
+      for(const name of audit)if(dialog.get_field(name))dialog.set_value(name,'');
+      display('Nguồn đang thay đổi. Chọn hồ sơ trong danh sách để đọc lại phiên bản trước khi gửi.');
+    });
+    if(expectedWO)field.get_query=()=>({filters:{[type==='Sales Invoice'?'custom_shd_work_order':'work_order']:expectedWO}});
+    display('Chọn hồ sơ nguồn để tự lấy phiên bản và nội dung duyệt.');
+    // Always read again, including detail forms: do not trust a cached form revision.
+    if(field.get_value())load();
+    return {apply(payload){
+      if(!context||payload[key]!==context.name||!receiptValid(payload))return false;
+      for(const name of audit)if(dialog.get_field(name))payload[name]=context.values[name];
+      return true;
+    }};
+  }
+  const quantitySourceCommands=['allocate_demand_supply','return_rejected_purchase'];
+  function bindQuantitySource(dialog,command,current,options) {
+    const allocate=command==='allocate_demand_supply',key=allocate?'demand':'purchase_receipt',source=dialog.get_field(key),choice=dialog.get_field(allocate?'reservation':'purchase_receipt'),quantity=dialog.get_field('quantity');
+    let snapshot=null,selection=null,turn=0;
+    const expectedWO=options.work_order_id||current?.work_order||current?.custom_shd_work_order;
+    const e=v=>frappe.utils.escape_html(String(v??''));
+    const n=v=>window.shd_c_ui?.number(v)??(v==null||v===''||!Number.isFinite(Number(v))?'Chưa xác định':Number(v).toLocaleString('vi-VN',{maximumFractionDigits:6}));
+    const valid=value=>Boolean(selection&&validReceiptQuantities(value,0,selection.max_quantity)&&(!selection.whole_number||Number.isInteger(Number(value))));
+    const display=()=>{
+      const row=selection;
+      const message=row?`${snapshot.work_order_title} · Vật tư: ${snapshot.item_name||row.item_name||snapshot.item||row.item} · Kho nguồn: ${row.warehouse}. Tối đa: ${n(row.max_quantity)} ${row.uom||snapshot.uom||'(chưa rõ đơn vị)'}. ${allocate?'Lượng phân bổ không vượt phần còn thiếu và lượng giữ chỗ chưa gán.':'Chỉ trả phần lỗi của đúng phiếu nhận; không trừ hàng tốt lần nữa.'}${row.whole_number?' Nhập số nguyên theo đơn vị này.':''}`:'Chọn nguồn hợp lệ để đọc giới hạn trước khi nhập. Chưa xác định không được coi là0.';
+      let detail='';
+      if(row)detail=allocate?`<p>Còn thiếu của nhu cầu: ${e(n(snapshot.remaining_qty))} ${e(snapshot.uom)} · Còn trên phiếu giữ chỗ: ${e(n(row.remaining_qty))} ${e(snapshot.uom)}.</p>`:`<p>Phiếu nhận: ${e(row.purchase_receipt)} · Đơn mua: ${e(row.purchase_order)}<br>Lỗi ban đầu: ${e(n(row.original_rejected_qty))} ${e(row.uom)} · Đã trả: ${e(n(row.returned_qty))} ${e(row.uom)} · Còn trên phiếu: ${e(n(row.remaining_rejected_qty))} ${e(row.uom)}<br>Tồn thực kho cách ly: ${e(n(row.physical_stock_qty))} ${e(row.stock_uom)} · Hệ số đổi: ${e(n(row.conversion_factor))}.</p>`;
+      dialog.get_field('shd_quantity_source')?.$wrapper?.html(`<p role="status" aria-live="polite">${e(message)}</p>${detail}`);
+      dialog.get_primary_btn().prop('disabled',!valid(dialog.get_value('quantity')));
+      quantity?.$input?.attr({min:0,max:row?.max_quantity||0,step:row?.whole_number?1:'any'});
+    };
+    const select=()=>{
+      const name=dialog.get_value(allocate?'reservation':'purchase_receipt');
+      selection=snapshot?.complete?snapshot.options.find(row=>(allocate?row.reservation:row.purchase_receipt)===name):null;
+      if(selection&&allocate)selection={...selection,uom:snapshot.uom,whole_number:snapshot.whole_number};
+      display();
+    };
+    const load=async()=>{
+      const id=++turn;selection=null;snapshot=null;
+      if(allocate&&dialog.get_field('expected_revision'))await dialog.set_value('expected_revision','');
+      display();
+      const name=source.get_value();
+      if(allocate&&!name)return;
+      try {
+        const args=allocate?{demand:name}:expectedWO?{work_order_id:expectedWO}:current?.doctype==='Purchase Receipt'?{purchase_receipt:current.name}:null;
+        if(!args)return;
+        const response=await frappe.call({method:'smart_helpdesk.quantity_queries.'+(allocate?'get_allocation_options':'get_rejected_purchase_options'),type:'POST',args});
+        if(id!==turn||(allocate&&source.get_value()!==name))return;
+        const data=response.message?.data;
+        if(!data?.complete||(expectedWO&&data.work_order_id!==expectedWO)||(allocate&&(data.source?.name!==name||data.source?.doctype!=='SHD Demand'||!Number.isInteger(data.source.revision)||data.source.revision<1||!data.uom)))throw new Error('Incomplete source');
+        snapshot=data;
+        const old=choice.get_value();choice.df.options=[{value:'',label:allocate?'Chọn phiếu giữ chỗ chưa gán':'Chọn phiếu nhận có phần lỗi'},...data.options.map(row=>({value:allocate?row.reservation:row.purchase_receipt,label:(allocate?row.reservation:row.purchase_receipt)+' · tối đa '+n(row.max_quantity)+' '+(row.uom||data.uom||'')}))];choice.refresh?.();
+        const proposed=data.options.length===1?(allocate?data.options[0].reservation:data.options[0].purchase_receipt):data.options.some(row=>(allocate?row.reservation:row.purchase_receipt)===old)?old:'';
+        await dialog.set_value(allocate?'reservation':'purchase_receipt',proposed);
+        if(allocate)await dialog.set_value('expected_revision',data.source.revision);
+        select();
+        if(!data.options.length)dialog.get_field('shd_quantity_source')?.$wrapper?.html('<p role="status">Không có nguồn phù hợp trong quyền hiện tại. Đã gán, hết lượng hoặc khác công việc không được chào để gửi.</p>');
+      }catch(_){if(id===turn){selection=null;snapshot=null;display();dialog.get_field('shd_quantity_source')?.$wrapper?.html('<p role="status">Không đọc đủ nguồn theo quyền hiện tại. Tải lại hoặc chọn đúng công việc; chưa thể gửi.</p>');}}
+    };
+    quantity.df.onchange=display;
+    if(allocate){source.df.onchange=load;source.$input?.on?.('input.shd_quantity',()=>{++turn;selection=null;snapshot=null;display();});if(expectedWO)source.get_query=()=>({filters:{work_order:expectedWO}});choice.df.onchange=select;}
+    else choice.df.onchange=select;
+    load();
+    return {apply(payload){if(!selection||!valid(payload.quantity))return false;if(allocate){if(payload.demand!==snapshot.source.name||payload.reservation!==selection.reservation)return false;payload.expected_revision=snapshot.source.revision;}else if(payload.purchase_receipt!==selection.purchase_receipt)return false;return true;}};
+  }
+  const stockContextCommands=['prepare_stock_review','revise_stock_review','review_stock_reconciliation'];
+  function bindStockContext(dialog,command,current,options) {
+    const recount=command==='revise_stock_review',approve=command==='review_stock_reconciliation',key=recount?'review':'reconciliation',source=dialog.get_field(key);
+    if(!source)return null;
+    let snapshot=null,turn=0;
+    const expectedWO=options.work_order_id||current?.work_order||current?.custom_shd_work_order;
+    const e=v=>frappe.utils.escape_html(String(v??'')),n=v=>window.shd_c_ui?.number(v)??(v==null?'Chưa xác định':Number(v).toLocaleString('vi-VN',{maximumFractionDigits:6}));
+    const validCounts=rows=>Array.isArray(rows)&&snapshot&&rows.length===snapshot.lines.length&&new Set(rows.map(r=>r.row)).size===rows.length&&rows.every(row=>{const original=snapshot.lines.find(r=>r.row===row.row),text=String(row.quantity??'').trim(),v=Number(text);return original&&text!==''&&Number.isFinite(v)&&v>=0&&(!original.whole_number||Number.isInteger(v));});
+    const validEvidence=rows=>Array.isArray(rows)&&rows.length>0&&rows.every(row=>typeof row.file==='string'&&row.file.trim());
+    const usable=()=>Boolean(snapshot&&(approve?snapshot.can_approve:recount?snapshot.can_recount:snapshot.can_prepare)&&(!recount||validCounts(dialog.get_value('quantities'))));
+    const lock=()=>dialog.get_primary_btn().prop('disabled',!usable());
+    const display=(message,body='')=>{dialog.get_field('shd_stock_context')?.$wrapper?.html(`<p role="status" aria-live="polite">${e(message)}</p>${body}`);lock();};
+    const load=async()=>{
+      const id=++turn,name=source.get_value();snapshot=null;
+      for(const name of ['binding_hash','expected_modified','expected_revision'])if(dialog.get_field(name))await dialog.set_value(name,'');
+      display(name?'Đang đọc nội dung kiểm kê theo quyền hiện tại…':'Chọn phiếu kiểm kê hoặc hồ sơ đếm lại để đọc nội dung.');
+      if(!name)return;
+      try {
+        const response=await frappe.call({method:'smart_helpdesk.stock_queries.get_stock_count_context',type:'POST',args:{[key]:name}});
+        if(id!==turn||source.get_value()!==name)return;
+        const d=response.message?.data;
+        if(!d?.complete||(expectedWO&&d.work_order_id!==expectedWO)||(recount?d.review_source?.name!==name:d.reconciliation!==name)||!d.native_modified||!d.binding_hash||((recount||approve)&&(!Number.isInteger(d.review_source?.revision)||d.review_source.revision<1)))throw new Error('Source mismatch');
+        snapshot=d;
+        for(const [key,value] of Object.entries({binding_hash:d.binding_hash,expected_modified:d.native_modified,expected_revision:d.review_source?.revision,work_order_id:d.work_order_id}))if(dialog.get_field(key)&&value!=null){await dialog.set_value(key,value);if(key==='work_order_id'){dialog.get_field(key).df.read_only=1;dialog.get_field(key).refresh?.();}}
+        const evidence=dialog.get_field('evidence_refs');if(evidence){evidence.df.read_only=approve?1:0;evidence.df.data=d.evidence.map(row=>({file:row.name}));evidence.grid?.refresh?.();const file=evidence.grid?.get_field('file');if(file)file.get_query=()=>({filters:{is_private:1,attached_to_doctype:'Stock Reconciliation',attached_to_name:d.reconciliation}});}
+        const quantities=dialog.get_field('quantities');if(quantities){quantities.df.data=d.lines.map(row=>({row:row.row,item_label:row.item_name+' · '+row.warehouse+' · '+row.uom,quantity:''}));quantities.grid?.refresh?.();}
+        const table=`<div class="shd-cmp-table" tabindex="0" aria-label="Đối chiếu kiểm kê trước quyết định; có thể cuộn ngang"><table><caption>Nội dung kiểm kê đang chọn</caption><thead><tr>${['Vật tư / kho','Đơn vị','Theo sổ tại phiếu','Đếm tại phiếu','Chênh lệch tại phiếu','Đang giữ chỗ'].map(v=>`<th scope="col">${e(v)}</th>`).join('')}</tr></thead><tbody>${d.lines.map(row=>`<tr><td>${e(row.item_name||row.item)}<small>${e(row.item)}</small><br>${e(row.warehouse)}</td><td>${e(row.uom)}</td><td>${e(n(row.quantity_at_count))}</td><td>${e(n(row.counted_qty))}</td><td>${e(n(row.difference_at_count))}</td><td>${e(n(row.held_qty))}</td></tr>`).join('')}</tbody></table></div>`;
+        const labels={MANAGER_REQUIRED:'Chỉ quản lý có quyền duyệt.',NOT_PENDING_DRAFT:'Phiếu không còn chờ duyệt ở trạng thái nháp.',MAKER_CANNOT_APPROVE:'Người lập hoặc đếm lại không tự duyệt kiểm kê của mình.',OUTSIDE_OPERATE_SCOPE:'Chưa có quyền thao tác đủ các nguồn.',NATIVE_SUBMIT_DENIED:'Chưa có quyền ghi sổ kiểm kê native.',CONTENT_CHANGED:'Nội dung đã đổi; cần đọc lại/đếm lại theo quy trình.',EVIDENCE_CHANGED:'Bằng chứng đã đổi hoặc chưa đủ; cần cập nhật đúng nguồn.',COUNT_BELOW_HOLDS:'Lượng đếm thấp hơn hàng đang giữ; xử lý giữ chỗ trước khi duyệt.',INCOMPLETE_CONTENT:'Chưa đọc đủ nội dung.'};
+        const identity=`<p>Công việc: ${e(d.work_order_title)}<br>Phiếu kiểm kê: ${e(d.reconciliation)} · Người lập: ${e(d.count_maker)}${d.recounted_by?'<br>Người đếm lại: '+e(d.recounted_by):''}</p>`;
+        const evidenceNote=`<p>Bằng chứng đang gắn: ${d.evidence.length?d.evidence.map(row=>e(row.file_name)+' · tệp riêng tư').join('; '):'Chưa có trên hồ sơ; chọn tệp riêng tư đã đính kèm đúng phiếu bên dưới.'}</p>`;
+        const note='<p>Số theo phiếu khác tồn hiện tại. Duyệt mới ghi chênh lệch vào sổ kho; không nhập chênh lệch thay số thực đếm. Bằng chứng phải đúng phiếu. Server kiểm lại phiên bản, hàng giữ chỗ và người duyệt khi ghi.</p>';
+        display(approve&&!d.can_approve?d.approval_blockers.map(code=>labels[code]||'Chưa đủ điều kiện duyệt.').join(' '):recount?'Nhập số đếm lại của mọi dòng, kể cả0 nếu đếm không còn hàng. Để trống là chưa đếm; không sửa ID dòng nguồn.':'Đã đọc nội dung kiểm kê. Kiểm số đếm và bằng chứng trước khi gửi.',identity+table+evidenceNote+note);
+      }catch(_){if(id===turn){snapshot=null;display('Không đọc đủ nội dung kiểm kê theo quyền hiện tại. Tải lại hoặc chọn đúng nguồn; chưa thể gửi.');}}
+    };
+    for(const name of ['binding_hash','expected_modified','expected_revision']){const f=dialog.get_field(name);if(f)f.df.read_only=1;}
+    if(expectedWO)source.get_query=()=>({filters:{[recount?'work_order':'custom_shd_work_order']:expectedWO}});
+    source.df.onchange=load;source.$input?.on?.('input.shd_stock_source',()=>{++turn;snapshot=null;display('Nguồn đang thay đổi; chọn lại để đọc đủ nội dung.');});
+    const q=dialog.get_field('quantities');if(q){q.df.onchange=lock;for(const field of q.df.fields||[])if(field.fieldname==='quantity')field.onchange=lock;dialog.$body?.on?.('change input','[data-fieldname="quantities"] input',()=>lock());}
+    load();
+    return {apply(payload){if(!snapshot||!usable()||payload[key]!==source.get_value()||payload[key]!==(recount?snapshot.review_source.name:snapshot.reconciliation))return false;if(recount&&!validCounts(payload.quantities))return false;if(!approve&&!validEvidence(payload.evidence_refs))return false;if(approve)payload.evidence_refs=snapshot.evidence.map(row=>({file:row.name}));for(const [key,value] of Object.entries({binding_hash:snapshot.binding_hash,expected_modified:snapshot.native_modified,expected_revision:snapshot.review_source?.revision,work_order_id:snapshot.work_order_id}))if(dialog.get_field(key)&&value!=null)payload[key]=value;return true;}};
+  }
+  function bindCountInput(dialog) {
+    const table=dialog.get_field('counts'),work=dialog.get_field('work_order_id');
+    let snapshot=null,turn=0;
+    const e=v=>frappe.utils.escape_html(String(v??'')),n=v=>window.shd_c_ui?.number(v)??(v==null?'Chưa xác định':Number(v).toLocaleString('vi-VN',{maximumFractionDigits:6}));
+    const normalized=rows=>(Array.isArray(rows)?rows:[]).map(row=>({item:row.item||'',warehouse:row.warehouse||'',quantity:String(row.quantity??'').trim().replace(',','.')}));
+    const signature=(wo,rows)=>JSON.stringify({work_order_id:wo,counts:normalized(rows)});
+    const show=(message,body='')=>dialog.get_field('shd_count_preview')?.$wrapper?.html(`<button type="button" class="btn btn-default shd-count-preview">Đối chiếu số đếm</button><p role="status" aria-live="polite">${e(message)}</p>${body}`);
+    const invalidate=()=>{++turn;snapshot=null;dialog.get_primary_btn().prop('disabled',true);show('Nhập đủ vật tư, kho và số thực đếm; bấm Đối chiếu số đếm trước khi lưu nháp. Để trống khác với đã đếm bằng0.');};
+    const preview=async()=>{
+      const id=++turn,wo=work.get_value(),rows=normalized(table.get_value()),fingerprint=signature(wo,rows);snapshot=null;dialog.get_primary_btn().prop('disabled',true);
+      if(!wo||!rows.length){show('Chọn công việc và thêm ít nhất một dòng kiểm kê.');return;}
+      show('Đang đọc tồn và đơn vị theo quyền hiện tại…');
+      try {
+        const response=await frappe.call({method:'smart_helpdesk.stock_queries.preview_stock_count',type:'POST',args:{work_order_id:wo,counts:rows}});
+        if(id!==turn||signature(work.get_value(),table.get_value())!==fingerprint)return;
+        const d=response.message?.data;
+        if(d?.source?.name!==wo||d.source.doctype!=='SHD Work Order'||!Array.isArray(d.lines)||d.lines.length!==rows.length)throw Error('Source changed');
+        const issueLabels={INCOMPLETE_SOURCE:'Chưa chọn đủ vật tư/kho',DUPLICATE_ROW:'Trùng vật tư và kho',UNSUPPORTED_ITEM:'Vật tư ngoài loại hỗ trợ của luồng này',UNCOUNTED:'Chưa nhập số đếm hợp lệ',NEGATIVE_COUNT:'Số đếm không thể âm',WHOLE_NUMBER_REQUIRED:'Đơn vị này yêu cầu số nguyên',REVIEW_PENDING:'Nguồn đang có kiểm kê chờ xử lý'};
+        const body=`<p>Công việc: ${e(d.work_order_title)}</p><div class="shd-cmp-table" tabindex="0" aria-label="Đối chiếu số đếm trước lưu nháp; có thể cuộn ngang"><table><caption>Kiểm tra từng dòng số đếm</caption><thead><tr>${['Vật tư / kho','Đơn vị','Tồn lúc đối chiếu','Thực đếm','Chênh lệch','Đang giữ','Kết quả'].map(v=>`<th scope="col">${e(v)}</th>`).join('')}</tr></thead><tbody>${d.lines.map(row=>`<tr><td>${e(row.item_name||row.item)}<br>${e(row.warehouse)}</td><td>${e(row.uom||'Chưa xác định')}</td><td>${e(n(row.actual_qty))}</td><td>${e(n(row.counted_qty))}</td><td>${e(n(row.difference))}</td><td>${e(n(row.held_qty))}</td><td>${e(row.problems.length?row.problems.map(code=>issueLabels[code]||'Chưa hợp lệ').join('; '):row.below_holds?'Số đếm dưới giữ chỗ; xử lý giữ chỗ trước duyệt':'Đủ dữ liệu lưu nháp')}</td></tr>`).join('')}</tbody></table></div><p>Lưu nháp chưa điều chỉnh tồn. Đây là tồn tại lúc đối chiếu, không phải mốc chốt kiểm kê; server kiểm lại khi lưu. Số đếm nhỏ hơn giữ chỗ vẫn là kết quả đếm, nhưng cần xử lý cam kết trước duyệt.</p>`;
+        if(d.can_create_draft){snapshot={fingerprint,wo,rows};dialog.get_primary_btn().prop('disabled',false);}
+        show(d.can_create_draft?'Đã đối chiếu; kiểm lại số thực đếm và căn cứ trước lưu nháp.':'Chưa đủ dữ liệu để lưu; sửa các dòng được chỉ ra và đối chiếu lại.',body);
+      }catch(_){if(id===turn){snapshot=null;dialog.get_primary_btn().prop('disabled',true);show('Không đọc đủ tồn hoặc đơn vị trong quyền hiện tại. Chọn đúng nguồn và đối chiếu lại; chưa thể lưu.');}}
+    };
+    work.df.onchange=invalidate;table.df.onchange=invalidate;table.df.on_add_row=invalidate;
+    for(const f of table.df.fields||[])f.onchange=invalidate;
+    dialog.$body?.on?.('input change','[data-fieldname="counts"] input,[data-fieldname="work_order_id"] input',invalidate);
+    dialog.$body?.on?.('click','.shd-count-preview',preview);
+    invalidate();
+    return {apply(payload){if(!snapshot||signature(payload.work_order_id,payload.counts)!==snapshot.fingerprint||signature(work.get_value(),table.get_value())!==snapshot.fingerprint)return false;payload.counts=snapshot.rows.map(row=>({...row}));return true;}};
+  }
+  function bindMaterialInput(dialog,command,options) {
+    let snapshot=null,turn=0;
+    const keys=['work_order_id','item','warehouse'],values=()=>Object.fromEntries(keys.map(k=>[k,dialog.get_value(k)||''])),signature=v=>JSON.stringify(keys.map(k=>v[k]||''));
+    const e=v=>frappe.utils.escape_html(String(v??'')),n=v=>window.shd_c_ui?.number(v)??Number(v).toLocaleString('vi-VN');
+    const amount=v=>String(v??'').trim().replace(',','.');
+    const valid=v=>Boolean(snapshot&&snapshot.data.eligible&&signature(values())===snapshot.signature&&amount(v)!==''&&Number.isFinite(Number(amount(v)))&&Number(amount(v))>0&&(!snapshot.data.whole_number||Number.isInteger(Number(amount(v))))&&(snapshot.data.max_quantity==null||Number(amount(v))<=Number(snapshot.data.max_quantity)));
+    const lock=()=>{
+      const value=amount(dialog.get_value('quantity')),d=snapshot?.data;let message='Đọc nguồn trước khi gửi.';
+      if(d?.eligible){if(value==='')message='Chưa nhập số lượng.';else if(!Number.isFinite(Number(value))||Number(value)<=0)message='Số lượng phải là số lớn hơn0.';else if(d.whole_number&&!Number.isInteger(Number(value)))message=`Nhập số nguyên theo đơn vị ${d.uom}.`;else if(d.max_quantity!=null&&Number(value)>Number(d.max_quantity))message=`Chỉ còn giữ thêm tối đa ${n(d.max_quantity)} ${d.uom}.`;else message='Số lượng hợp lệ; kiểm thời hạn và nguồn trước khi gửi.';}
+      dialog.get_primary_btn().prop('disabled',!valid(dialog.get_value('quantity')));
+      dialog.get_field('shd_material_input')?.$wrapper?.find?.('.shd-material-quantity-status').text(message);
+    };
+    const show=(message,body='')=>dialog.get_field('shd_material_input')?.$wrapper?.html(`<button type="button" class="btn btn-default shd-material-input">Đọc vật tư và lượng hợp lệ</button><p role="status" aria-live="polite">${e(message)}</p>${body}<p class="shd-material-quantity-status" role="status" aria-live="polite"></p>`);
+    const invalidate=()=>{++turn;snapshot=null;lock();show('Chọn công việc, vật tư và kho rồi đọc nguồn. Chưa xác định lượng không được coi là0.');};
+    const load=async()=>{
+      const args=values(),stamp=signature(args),id=++turn;snapshot=null;lock();
+      if(keys.some(k=>!args[k])||(options.work_order_id&&args.work_order_id!==options.work_order_id)){show('Chọn đủ nguồn thuộc công việc đang xem.');return;}
+      show('Đang đọc vật tư và tồn theo quyền hiện tại…');
+      try {
+        const response=await frappe.call({method:'smart_helpdesk.stock_queries.get_material_input_context',type:'POST',args:{...args,mode:command}}),d=response.message?.data;
+        if(id!==turn||signature(values())!==stamp)return;
+        if(d?.source?.name!==args.work_order_id||d.source.doctype!=='SHD Work Order'||d.item!==args.item||d.warehouse!==args.warehouse||d.mode!==command||!Array.isArray(d.problems)||!d.uom)throw Error('Source mismatch');
+        snapshot={signature:stamp,data:d};
+        const issues={QUARANTINED_WAREHOUSE:'Kho cách ly không cấp cho công việc',UNSUPPORTED_ITEM:'Vật tư ngoài loại hỗ trợ',REVIEW_PENDING:'Đang có kiểm kê chờ xử lý',DEMAND_ALREADY_EXISTS:'Đã có nhu cầu của vật tư/kho trong công việc; mở nhu cầu hiện có',NO_AVAILABLE_STOCK:'Không còn lượng khả dụng để giữ'};
+        show(d.eligible?'Đã đọc nguồn; nhập lượng dương theo đơn vị bên dưới.':d.problems.map(v=>issues[v]||'Nguồn chưa hợp lệ').join('; '),`<p><b>${e(d.item_name||d.item)}</b> · ${e(d.uom)} · ${e(d.warehouse)}</p><p>Tồn thực: ${e(n(d.actual_qty))} · Đang giữ: ${e(n(d.held_qty))} · Khả dụng: ${e(n(d.available_qty))} ${e(d.uom)}.</p><p>${command==='reserve'?`Giữ mới tối đa ${e(n(d.max_quantity))} ${e(d.uom)}; hàng vẫn nằm ở kho này.`:'Nhập tổng nhu cầu của công việc, không nhập lượng mua bù. Hệ thống đối chiếu nguồn khi chuẩn bị đề nghị mua; ghi nhu cầu chưa tạo đơn mua.'}${d.whole_number?' Đơn vị này yêu cầu số nguyên.':''}</p><p>Server kiểm lại tồn, tương thích và quyền khi ghi; đây là số quan sát tại lúc đọc.</p>`);lock();
+      }catch(_){if(id===turn){snapshot=null;lock();show('Không đọc đủ nguồn hoặc vật tư chưa có tương thích được duyệt. Chọn lại nguồn; chưa thể gửi.');}}
+    };
+    for(const key of keys){dialog.get_field(key).df.onchange=invalidate;}
+    dialog.$body?.on?.('input change',keys.map(k=>`[data-fieldname="${k}"] input`).join(','),invalidate);
+    dialog.get_field('quantity').df.onchange=lock;
+    dialog.$body?.on?.('input change','[data-fieldname="quantity"] input',lock);
+    dialog.$body?.on?.('click','.shd-material-input',load);invalidate();
+    return {apply(payload){if(!valid(payload.quantity)||signature(payload)!==snapshot.signature)return false;payload.quantity=amount(payload.quantity);return true;}};
+  }
+  function bindEstimatePreview(dialog) {
+    let snapshot=null,turn=0;
+    const e=v=>frappe.utils.escape_html(String(v??'')),n=v=>window.shd_c_ui?.number(v)??(v==null?'Chưa xác định':Number(v).toLocaleString('vi-VN'));
+    const rows=value=>(Array.isArray(value)?value:[]).map(r=>({item:r.item||'',quantity:String(r.quantity??'').trim().replace(',','.'),rate:String(r.rate??'').trim().replace(',','.')}));
+    const values=()=>({work_order_id:dialog.get_value('work_order_id')||'',lines:rows(dialog.get_value('lines')),currency:dialog.get_value('currency')||'',expires_at:dialog.get_value('expires_at')||''});
+    const stamp=v=>JSON.stringify({work_order_id:v.work_order_id||'',lines:rows(v.lines),currency:v.currency||'',expires_at:v.expires_at||''});
+    const show=(message,body='')=>dialog.get_field('shd_estimate_preview')?.$wrapper?.html(`<button type="button" class="btn btn-default shd-estimate-preview">Xem lại dự toán trước khi gửi</button><p role="status" aria-live="polite">${e(message)}</p>${body}`);
+    const invalidate=()=>{++turn;snapshot=null;dialog.get_primary_btn().prop('disabled',true);show('Nhập đủ các dòng và hạn hiệu lực, rồi xem lại tổng tiền trước khi gửi cho khách.');};
+    const preview=async()=>{
+      const args=values(),fingerprint=stamp(args),id=++turn;snapshot=null;dialog.get_primary_btn().prop('disabled',true);
+      if(!args.work_order_id||!args.lines.length){show('Chọn công việc và thêm ít nhất một dòng dự toán.');return;}
+      show('Đang đối chiếu dự toán theo quyền hiện tại…');
+      try{
+        const d=(await frappe.call({method:'smart_helpdesk.finance_queries.preview_estimate',type:'POST',args})).message?.data;
+        if(id!==turn||stamp(values())!==fingerprint)return;
+        if(d?.source?.doctype!=='SHD Work Order'||d.source.name!==args.work_order_id||!Number.isInteger(d.source.revision)||!Array.isArray(d.lines)||d.lines.length!==args.lines.length||d.currency!==args.currency)throw Error('Source mismatch');
+        const errors={EXPIRY_REQUIRED:'Chưa chọn hạn hiệu lực hợp lệ',EXPIRY_NOT_FUTURE:'Hạn hiệu lực phải sau thời điểm hiện tại',SCOPE_CLOSED:'Công việc đã đóng phạm vi lập dự toán',ITEM_REQUIRED:'Chưa chọn vật tư / dịch vụ',DUPLICATE_ITEM:'Trùng vật tư / dịch vụ',ITEM_UNAVAILABLE:'Không tìm được vật tư / dịch vụ',ITEM_DISABLED:'Vật tư / dịch vụ đã ngừng sử dụng',QUANTITY_POSITIVE_REQUIRED:'Số lượng phải lớn hơn0',RATE_NONNEGATIVE_REQUIRED:'Đơn giá phải là số không âm'};
+        const date=window.shd_c_ui?.date(d.expires_at)||d.expires_at||'Chưa xác định';
+        const body=`<p><b>${e(d.work_order_title)}</b></p><div class="shd-cmp-table" tabindex="0" aria-label="Dòng dự toán trước khi gửi; có thể cuộn ngang"><table><caption>Dự toán sẽ gửi khách</caption><thead><tr>${['Vật tư / dịch vụ','Đơn vị','Số lượng','Giá bán (VND / đơn vị)','Thành tiền (VND)','Kiểm tra'].map(v=>`<th scope="col">${e(v)}</th>`).join('')}</tr></thead><tbody>${d.lines.map(r=>`<tr><td>${e(r.item_name||r.item)}</td><td>${e(r.uom||'Chưa xác định')}</td><td>${e(n(r.quantity))}</td><td>${e(n(r.rate))}</td><td>${e(n(r.amount))}</td><td>${e(r.problems.length?r.problems.map(x=>errors[x]||'Chưa hợp lệ').join('; '):'Hợp lệ')}</td></tr>`).join('')}</tbody></table></div><p><b>Tổng dự toán: ${e(n(d.total))} VND</b> · Hạn hiệu lực: ${e(date)} (giờ site).</p><p>${e(d.problems.map(x=>errors[x]||'Chưa hợp lệ').join('; '))}</p><p>Giá bán, không phải giá vốn. Bản minh họa VND chưa bao gồm thuế; làm tròn từng dòng theo cấu hình đã kiểm. ${d.current_estimate?'Gửi bản này sẽ thay dự toán hiện tại; khách phải quyết định lại bản mới.':'Gửi sẽ tạo dự toán chờ khách quyết định; chưa tạo khoản phí hoặc hóa đơn.'}</p>`;
+        if(dialog.get_field('expected_revision'))await dialog.set_value('expected_revision',d.source.revision);
+        if(d.can_propose){snapshot={fingerprint,args,revision:d.source.revision};dialog.get_primary_btn().prop('disabled',false);}
+        show(d.can_propose?'Đã đối chiếu; kiểm tổng tiền và hạn trước khi gửi.':'Chưa thể gửi; sửa các mục được chỉ ra và xem lại.',body);
+      }catch(_){if(id===turn){snapshot=null;dialog.get_primary_btn().prop('disabled',true);show('Không đọc đủ nguồn hoặc cấu hình tiền tệ chưa sẵn sàng. Đọc lại dự toán trước khi gửi.');}}
+    };
+    for(const key of ['work_order_id','lines','currency','expires_at'])dialog.get_field(key).df.onchange=invalidate;
+    for(const f of dialog.get_field('lines').df.fields||[])f.onchange=invalidate;
+    dialog.$body?.on?.('input change','[data-fieldname="lines"] input,[data-fieldname="work_order_id"] input,[data-fieldname="expires_at"] input',invalidate);
+    dialog.$body?.on?.('click','.shd-estimate-preview',preview);invalidate();
+    bindEstimatePrices(dialog,invalidate);
+    return {apply(payload){if(!snapshot||stamp(payload)!==snapshot.fingerprint||stamp(values())!==snapshot.fingerprint)return false;payload.lines=snapshot.args.lines.map(r=>({...r}));payload.expected_revision=snapshot.revision;return true;}};
+  }
+  function bindEstimatePrices(dialog,invalidate) {
+    const list=dialog.get_field('shd_selling_price_list'),note=dialog.get_field('shd_price_status');
+    if(!list||!note)return;
+    let turn=0,loadingLists=0,applying=false;const filled=new Map();
+    const writeRates=rows=>{const field=dialog.get_field('lines'),current=field.get_value()||[];applying=true;try{rows.forEach((row,index)=>{if(current[index])current[index].rate=row.rate;});field.grid?.refresh?.();for(const row of field.grid?.grid_rows||[])row.refresh_field?.('rate');}finally{applying=false;}invalidate();};
+    const escape=v=>frappe.utils.escape_html(String(v??''));
+    const show=message=>note.$wrapper.html(`<button type="button" class="btn btn-default shd-estimate-prices">Tra giá bán cho dòng còn trống</button><p role="status" aria-live="polite">${escape(message)}</p>`);
+    const signature=()=>JSON.stringify([dialog.get_value('work_order_id'),dialog.get_value('shd_selling_price_list'),(dialog.get_value('lines')||[]).map(r=>[r.item,String(r.quantity??''),String(r.rate??'')])]);
+    const lookup=async()=>{
+      if(applying)return;
+      const id=++turn,wo=dialog.get_value('work_order_id'),priceList=dialog.get_value('shd_selling_price_list');
+      if(!wo||!priceList){show('Chọn bảng giá bán có quyền đọc để gợi ý giá. Không có bảng giá phù hợp thì nhập giá thỏa thuận; không lấy giá vốn thay giá bán.');return;}
+      const original=(dialog.get_value('lines')||[]).map(r=>({...r}));
+      // Only discard a previous automatic value when its pricing context changes.
+      let cleared=false;
+      original.forEach((row,index)=>{const old=filled.get(index),context=JSON.stringify([wo,priceList,row.item,String(row.quantity??'')]);if(old&&String(row.rate??'')===old.rate&&context!==old.context){row.rate='';filled.delete(index);cleared=true;}});
+      if(cleared)writeRates(original);
+      const stamp=signature(),updates=(dialog.get_value('lines')||[]).map(r=>({...r})),messages=[];let changed=false;
+      const eligible=updates.map((row,index)=>({row,index})).filter(({row})=>row.item&&Number(String(row.quantity??'').replace(',','.'))>0&&(row.rate==null||String(row.rate).trim()===''));
+      if(!eligible.length){show('Giá đã nhập được giữ nguyên. Giá gợi ý không thay giá thỏa thuận; xem lại tổng trước khi gửi.');return;}
+      if(eligible.length>20){show('Tra tối đa 20 dòng mỗi lượt; chưa tự điền. Thu gọn dự toán hoặc nhập giá thỏa thuận.');return;}
+      show('Đang tra bảng giá bán theo vật tư, khách hàng, đơn vị, số lượng và hiệu lực…');
+      for(const {row,index} of eligible){
+        try{
+          const quantity=String(row.quantity).replace(',','.');
+          const history=priceList==='@approved';
+          const d=(await frappe.call({method:history?'smart_helpdesk.finance_queries.suggest_estimate_history':'smart_helpdesk.finance_queries.suggest_estimate_price',type:'POST',args:{work_order_id:wo,...(history?{}:{price_list:priceList}),item:row.item,quantity}})).message?.data;
+          if(id!==turn||signature()!==stamp)return;
+          if(d?.work_order_id!==wo||d.item!==row.item||d.price_list!==priceList||Number(d.quantity)!==Number(quantity)||d.currency!=='VND')throw Error('Price context mismatch');
+          if(d.reason==='FOUND'&&d.rate!==null&&String(d.rate).trim()!==''&&Number.isFinite(Number(d.rate))&&Number(d.rate)>=0&&d.source){row.rate=String(d.rate);changed=true;filled.set(index,{rate:row.rate,context:JSON.stringify([wo,priceList,row.item,String(row.quantity??'')])});messages.push(`${row.item}: ${window.shd_c_ui.money(d.rate,'VND')} / ${d.uom}; ${history?'tham khảo dự toán đã duyệt':'bảng giá'}, nguồn ${d.source}${d.valid_upto?' · hạn '+window.shd_c_ui.date(d.valid_upto):''}`);}
+          else {const reasons={NO_APPLICABLE_PRICE:'chưa có giá đúng điều kiện',AMBIGUOUS_PRICE:'nhiều giá cùng phù hợp, cần kiểm bảng giá',PRICE_READ_UNAVAILABLE:'chưa có quyền đọc đầy đủ giá',PRICE_LIST_INCOMPLETE:'danh sách giá vượt giới hạn',PRICE_CONTEXT_UNSUPPORTED:'bảng giá hoặc vật tư không phù hợp'};messages.push(`${row.item}: ${reasons[d.reason]||'chưa xác định được giá'} — giữ trống để bạn quyết định.`);}
+        }catch(_){if(id!==turn)return;messages.push(`${row.item}: không đọc được giá, chưa tự điền.`);}
+      }
+      if(id!==turn||signature()!==stamp)return;
+      if(changed)writeRates(updates);
+      show(messages.join(' · ')+' Giá gợi ý chưa phải khách đã duyệt; kiểm lại trước khi gửi.');
+    };
+    const loadLists=async()=>{
+      const id=++loadingLists,wo=dialog.get_value('work_order_id');++turn;
+      list.df.options=[{value:'',label:'Chọn bảng giá bán'}];list.refresh?.();
+      if(!wo)return;
+      try{
+        const d=(await frappe.call({method:'smart_helpdesk.finance_queries.get_estimate_price_lists',type:'POST',args:{work_order_id:wo}})).message?.data;
+        if(id!==loadingLists||dialog.get_value('work_order_id')!==wo)return;
+        if(d?.work_order_id!==wo||!Array.isArray(d.lists))throw Error('Incomplete lists');
+        const available=d.complete?d.lists:[];
+        list.df.options=[{value:'',label:'Không tự lấy giá — nhập giá thỏa thuận'},{value:'@approved',label:'Tham khảo dự toán đã duyệt cùng khách và địa điểm'},...available.map(r=>({value:r.name,label:r.name+' · '+r.currency}))];list.refresh?.();list.$input?.attr('aria-label','Nguồn giá bán tham khảo');
+        const selected=(available.some(r=>r.name===d.default)?d.default:null)||(available.length===1?available[0].name:'@approved');await dialog.set_value('shd_selling_price_list',selected);
+        show('Tự gợi ý giá cho ô trống từ nguồn đã chọn. Giá từ dự toán cũ chỉ là tham khảo, chưa phải khách duyệt cho ca mới. Giá đã nhập được giữ nguyên.');
+        lookup();
+      }catch(_){if(id===loadingLists)show('Chưa đọc đủ bảng giá bán. Không tự chọn giá hoặc cấp quyền; nhập giá thỏa thuận nếu đã có căn cứ.');}
+    };
+    const wrap=(field,after)=>{const before=field.df.onchange;field.df.onchange=function(...args){before?.apply(this,args);if(!applying)Promise.resolve().then(after);};};
+    wrap(dialog.get_field('work_order_id'),loadLists);list.df.onchange=lookup;
+    for(const field of dialog.get_field('lines').df.fields||[])if(['item','quantity','rate'].includes(field.fieldname))wrap({df:field},lookup);
+    dialog.$body?.on?.('click','.shd-estimate-prices',lookup);loadLists();
+  }
+  function bindChargePreview(dialog,current,options) {
+    let snapshot=null,turn=0,sourceTurn=0,observedStamp=null;
+    const f=k=>dialog.get_field(k),e=v=>frappe.utils.escape_html(String(v??'')),num=v=>String(v??'').trim().replace(',','.'),n=v=>window.shd_c_ui?.number(v)??(v==null?'Chưa xác định':Number(v).toLocaleString('vi-VN'));
+    const canonical=v=>({work_order_id:v.work_order_id||'',source_type:v.source_type||'',source_name:v.source_name||'',item:v.source_type==='Time'?(v.service_item||v.item||''):'',billing_policy:v.billing_policy||'',labor_cost_rate:v.source_type==='Time'?num(v.labor_cost_rate):'',reason:String(v.reason||'')});
+    const values=()=>Object.fromEntries(['work_order_id','source_type','source_name','service_item','billing_policy','labor_cost_rate','reason'].map(k=>[k,dialog.get_value(k)]));
+    const stamp=v=>JSON.stringify(canonical(v));
+    const show=(message,body='')=>f('shd_charge_preview')?.$wrapper?.html(`<button type="button" class="btn btn-default shd-charge-preview">Đối chiếu nguồn và khoản phí</button><p role="status" aria-live="polite">${e(message)}</p>${body}`);
+    const invalidate=(force=false)=>{const next=stamp(values());if(force!==true&&next===observedStamp)return;observedStamp=next;++turn;snapshot=null;dialog.get_primary_btn().prop('disabled',true);show('Chọn đúng nguồn, chính sách và căn cứ rồi đối chiếu trước khi ghi phí.');};
+    const mode=()=>{
+      const time=dialog.get_value('source_type')==='Time';f('service_item').df.hidden=!time;f('service_item').refresh?.();f('labor_cost_rate').df.hidden=!time;f('labor_cost_rate').df.reqd=time;f('labor_cost_rate').refresh?.();f('reason').df.reqd=time||['Warranty','Goodwill'].includes(dialog.get_value('billing_policy'));f('reason').refresh?.();
+      for(const k of ['service_item','labor_cost_rate','reason'])f(k).$input?.attr('aria-label',f(k).df.label||'');
+    };
+    const loadSources=async()=>{
+      const wo=dialog.get_value('work_order_id'),type=dialog.get_value('source_type'),id=++sourceTurn;invalidate();mode();await dialog.set_value('source_name','');await dialog.set_value('item','');await dialog.set_value('rate','');
+      if(!wo||!type)return;
+      try{
+        const d=(await frappe.call({method:'smart_helpdesk.finance_queries.get_charge_sources',type:'POST',args:{work_order_id:wo,source_type:type}})).message?.data;
+        if(id!==sourceTurn||dialog.get_value('work_order_id')!==wo||dialog.get_value('source_type')!==type)return;
+        if(d?.work_order_id!==wo||d.source_type!==type||!d.complete||!Array.isArray(d.sources))throw Error('Incomplete source list');
+        f('source_name').df.options=[{value:'',label:'Chọn nguồn chưa đối soát'},...d.sources.map(r=>({value:r.source.name,label:`${r.label} · ${n(r.quantity)} ${r.uom} · ${window.shd_c_ui?.date(r.created_at)||r.created_at} · ${r.source.name}`}))];f('source_name').refresh?.();
+        const wanted=current&&((type==='Material'&&current.doctype==='SHD Material Use')||(type==='Time'&&current.doctype==='SHD Time Log'))?current.name:null;
+        await dialog.set_value('source_name',d.sources.some(r=>r.source.name===wanted)?wanted:d.sources.length===1?d.sources[0].source.name:'');
+        if(!d.sources.length)show('Chưa có nguồn chưa đối soát trong công việc này. Nguồn đã đối soát không được chào để ghi lần hai.');
+      }catch(_){if(id===sourceTurn){f('source_name').df.options=[{value:'',label:'Chưa đọc được nguồn'}];f('source_name').refresh?.();show('Không đọc đủ danh sách nguồn trong quyền hiện tại. Chọn đúng công việc hoặc tải lại; chưa thể ghi phí.');}}
+    };
+    const preview=async()=>{
+      const args=canonical(values()),fingerprint=stamp(values()),id=++turn;observedStamp=fingerprint;snapshot=null;dialog.get_primary_btn().prop('disabled',true);
+      if(!args.work_order_id||!args.source_name){show('Chọn công việc và nguồn chưa đối soát trước.');return;}
+      show('Đang đối chiếu lượng thực tế, giá vốn và căn cứ tính phí…');
+      try{
+        const d=(await frappe.call({method:'smart_helpdesk.finance_queries.preview_charge',type:'POST',args})).message?.data;
+        if(id!==turn||stamp(values())!==fingerprint)return;
+        if(d?.work_order?.name!==args.work_order_id||d.source?.name!==args.source_name||d.source_type!==args.source_type||d.source.doctype!==(args.source_type==='Material'?'SHD Material Use':'SHD Time Log')||d.billing_policy!==args.billing_policy)throw Error('Source mismatch');
+        await dialog.set_value('item',d.item||'');await dialog.set_value('rate',d.recommended_rate??'');
+        const issue={SOURCE_STATUS_INVALID:'Nguồn chưa ở trạng thái hợp lệ',WORK_ORDER_TERMINAL:'Công việc đã đóng',OPERATE_DENIED:'Chỉ có quyền xem, chưa có quyền đối soát nguồn này',SOURCE_ALREADY_RECONCILED:'Nguồn đã được đối soát; không ghi phí lần hai',SERVICE_ITEM_REQUIRED:'Chọn dịch vụ không quản lý tồn kho cho giờ công',ITEM_UNAVAILABLE:'Chưa đọc được vật tư nguồn',BILLABLE_QUANTITY_REQUIRED:'Nguồn chưa có lượng tính phí lớn hơn 0',LABOR_COST_REQUIRED:'Nhập giá vốn giờ công không âm',COST_UNCONFIRMED:'Chưa xác nhận đủ giá vốn',REASON_REQUIRED:'Ghi lý do chính sách hoặc cơ sở phân bổ giá vốn',CURRENT_APPROVAL_REQUIRED:'Cần dự toán hiện hành đã duyệt và còn hợp lệ',ITEM_NOT_APPROVED:'Dịch vụ/vật tư chưa có trong dự toán được duyệt',APPROVED_QUANTITY_EXCEEDED:'Lượng nguồn vượt phần còn được tính phí theo dự toán',NOT_INCLUDED_IN_ENTITLEMENT:'Nguồn này chưa được xác nhận trong quyền lợi bảo hành',MANAGER_REQUIRED:'Hỗ trợ miễn phí cần thẩm quyền quản lý',POLICY_REQUIRED:'Chọn chính sách phí',CURRENCY_UNSUPPORTED:'Bản minh họa hiện chỉ hỗ trợ VND'};
+        const money=v=>n(v)+' '+(d.currency||'(chưa rõ tiền tệ)');
+        const body=`<p><b>${e(d.work_order_title)}</b> · Nguồn: ${e(d.source.name)}</p><p><b>${e(d.item_name||'Chưa chọn dịch vụ')}</b> · Lượng tính phí: ${e(n(d.quantity))} ${e(d.uom||'')}.</p>${d.source_type==='Time'?`<p>Giờ thực tế: ${e(n(d.actual_hours))}; giờ tính khách: ${e(n(d.quantity))}. Giá vốn dựa trên giờ thực tế, không phải giờ tính khách.</p>`:''}<div class="shd-cmp-table" tabindex="0" aria-label="Đối chiếu giá vốn và giá bán; có thể cuộn ngang"><table><caption>Giá vốn nguồn và tiền tính khách</caption><thead><tr><th scope="col">Giá vốn nguồn</th><th scope="col">Giá bán theo chính sách / đơn vị</th><th scope="col">Tiền tính khách trước làm tròn hóa đơn</th></tr></thead><tbody><tr><td>${e(money(d.cost))}</td><td>${e(money(d.recommended_rate))}</td><td>${e(money(d.fee_value_unrounded))}</td></tr></tbody></table></div><p>Dự toán: ${e(d.estimate?.name||'Chưa có')} · Lượng đã tính phí cho vật tư/dịch vụ này: ${e(n(d.already_billable_quantity))} / ${e(n(d.approved_quantity))} ${e(d.uom||'')}.</p><ul>${d.policies.map(p=>`<li>${e(statusLabel(p.value))}: ${e(p.allowed?'Có căn cứ theo nguồn đang xem':p.problems.map(x=>issue[x]||x).join('; '))}</li>`).join('')}</ul>${d.existing_charge?`<p><a href="/desk/shd-charge/${encodeURIComponent(d.existing_charge.name)}">Mở khoản phí đã có</a></p>`:''}<p>Đối soát ghi nhận nguồn phí và giá vốn; chưa lập hóa đơn hoặc thu tiền. Server kiểm lại nguồn, chính sách và duyệt hiện hành khi ghi.</p>`;
+        if(d.can_reconcile){snapshot={fingerprint,args,data:d};dialog.get_primary_btn().prop('disabled',false);}
+        show(d.can_reconcile?'Đã đối chiếu; kiểm chính sách, giá vốn và giá bán trước khi ghi.':d.problems.map(x=>issue[x]||'Chưa đủ căn cứ để ghi').join('; '),body);
+      }catch(_){if(id===turn){snapshot=null;dialog.get_primary_btn().prop('disabled',true);show('Không đọc đủ nguồn hoặc căn cứ tài chính. Đối chiếu lại trước khi ghi phí.');}}
+    };
+    f('work_order_id').df.onchange=loadSources;f('source_type').df.onchange=loadSources;
+    for(const k of ['source_name','service_item','labor_cost_rate','reason'])f(k).df.onchange=invalidate;
+    f('billing_policy').df.onchange=()=>{mode();invalidate();};
+    // Input immediately locks submission; delayed Frappe onchange for the same committed values must not erase a fresh preview.
+    dialog.$body?.on?.('input','[data-fieldname="labor_cost_rate"] input,[data-fieldname="reason"] textarea,[data-fieldname="service_item"] input',()=>invalidate(true));
+    f('service_item').get_query=()=>({filters:{disabled:0,is_stock_item:0}});
+    dialog.$body?.on?.('click','.shd-charge-preview',preview);loadSources();
+    return {apply(payload){if(!snapshot||stamp(payload)!==snapshot.fingerprint||stamp(values())!==snapshot.fingerprint||payload.item!==snapshot.data.item||num(payload.rate)!==num(snapshot.data.recommended_rate))return false;payload.rate=snapshot.data.recommended_rate;payload.item=snapshot.data.item;if(snapshot.args.source_type==='Time')payload.labor_cost_rate=snapshot.args.labor_cost_rate;else delete payload.labor_cost_rate;delete payload.work_order_id;delete payload.service_item;return true;}};
+  }
+  function bindPurchasePreparation(dialog,command,current,options) {
+    let snapshot=null,turn=0,seen=null;
+    const f=k=>dialog.get_field(k),num=v=>String(v??'').trim().replace(',','.'),keys=['demand','supplier','rate','delivery_date','reason'];
+    const values=()=>Object.fromEntries(keys.map(k=>[k,dialog.get_value(k)]));
+    const canonical=v=>({demand:v.demand||'',supplier:v.supplier||'',rate:num(v.rate),delivery_date:v.delivery_date||'',reason:command==='prepare_supplementary_purchase'?String(v.reason||''):''});
+    const stamp=v=>JSON.stringify(canonical(v)),e=v=>frappe.utils.escape_html(String(v??'')),n=v=>window.shd_c_ui?.number(v)??(v==null?'Chưa xác định':Number(v).toLocaleString('vi-VN'));
+    const show=(msg,body='')=>f('shd_purchase_prepare')?.$wrapper?.html(`<button type="button" class="btn btn-default shd-purchase-prepare">Xem lại phần cần mua</button><p role="status" aria-live="polite">${e(msg)}</p>${body}`);
+    const invalidate=(force=false)=>{const next=stamp(values());if(force!==true&&next===seen)return;seen=next;++turn;snapshot=null;dialog.get_primary_btn().prop('disabled',true);show('Chọn nguồn, nhà cung cấp, đơn giá và ngày giao rồi xem lại trước khi tạo đơn nháp.');};
+    const preview=async()=>{
+      const args=canonical(values()),fingerprint=stamp(values()),id=++turn;seen=fingerprint;snapshot=null;dialog.get_primary_btn().prop('disabled',true);show('Đang đọc phần còn phải mua theo phân bổ và cam kết đang mở…');
+      try {
+        const d=(await frappe.call({method:'smart_helpdesk.purchase_queries.preview_purchase_preparation',type:'POST',args:{...args,mode:command==='prepare_purchase_order'?'Primary':'Supplement'}})).message?.data;
+        if(id!==turn||stamp(values())!==fingerprint)return;
+        if(d?.source?.doctype!=='SHD Demand'||d.source.name!==args.demand||d.source.revision!==Number(dialog.get_value('expected_revision'))||d.mode!==(command==='prepare_purchase_order'?'Primary':'Supplement')||d.work_order_id!==(options.work_order_id||current?.work_order||d.work_order_id)||d.currency_basis!=='native-draft-default-estimate'||d.tax_policy!=='not-included-preview')throw Error('Source mismatch');
+        const issue={OPERATE_DENIED:'Chưa có quyền chuẩn bị mua trên nguồn này',DEMAND_TERMINAL:'Nhu cầu đã kết thúc',ALLOCATION_UNKNOWN:'Chưa đối chiếu được phân bổ',PRIMARY_NOT_READY:'Cần đề nghị mua chưa gắn đơn mua',REQUISITION_CHANGED:'Lượng trên đề nghị mua vượt phần còn phải mua; cần kiểm lại nguồn',DRAFT_ALREADY_EXISTS:'Đã có đơn nháp; kiểm quyết định hiện có trước',REASON_REQUIRED:'Ghi lý do mua bù',NOTHING_TO_BUY:'Không còn lượng cần mua thêm',SUPPLIER_UNAVAILABLE:'Nhà cung cấp chưa được phép dùng',SUPPLIER_REQUIRED:'Chọn nhà cung cấp',RATE_REQUIRED:'Nhập đơn giá không âm; ô trống không phải số 0',DELIVERY_DATE_REQUIRED:'Chọn ngày giao từ hôm nay trở đi',CURRENCY_UNKNOWN:'Chưa xác định tiền tệ công ty'};
+        const body=`<p><b>${e(d.work_order_title)}</b><br>${e(d.item_name||d.item)} · Kho nhận: ${e(d.warehouse)}</p><p>Tổng nhu cầu: ${e(n(d.demand_quantity))} ${e(d.uom)}; đã phân bổ: ${e(n(d.allocated_quantity))}; cung ứng còn mở: ${e(n(d.open_supply))}. <b>Lượng chuẩn bị mua: ${e(n(d.order_quantity))} ${e(d.uom)}</b>.</p><div class="shd-cmp-table" tabindex="0" aria-label="Phần cần mua và tiền hàng dự kiến; có thể cuộn ngang"><table><caption>Đề nghị tạo đơn mua nháp</caption><thead><tr><th>Nhà cung cấp / ngày giao</th><th>Đơn giá nhập</th><th>Tiền hàng dự kiến trước thuế và làm tròn</th></tr></thead><tbody><tr><td>${e(d.supplier_name||'Chưa chọn')}<br>${e(window.shd_c_ui?.date(d.delivery_date)||d.delivery_date||'Chưa chọn ngày')}</td><td>${e(n(d.rate))} ${e(d.currency||'')}</td><td>${e(n(d.goods_value_unrounded))} ${e(d.currency||'')}</td></tr></tbody></table></div><p><b>Tiền tệ dự kiến từ mặc định đơn mua: ${e(d.currency||'Chưa xác định')}.</b> Đây là ước tính tiền hàng, chưa gồm thuế/phụ phí/tỷ giá hoặc làm tròn. Chứng từ native sẽ xác định tiền tệ và tổng thực tế; phải xem lại nội dung đơn nháp trước khi duyệt. Không tự coi đơn giá là VND.</p>${Number(d.rate)===0&&d.rate!==null?'<p><b>Đơn giá đang bằng 0.</b> Kiểm lại căn cứ miễn tiền trước khi tạo đơn.</p>':''}<p>Tạo nháp chưa đặt hàng, chưa nhận hàng và chưa thanh toán. Người chuẩn bị không tự duyệt; quản lý kiểm đúng nội dung native ở bước sau.</p>`;
+        if(d.can_prepare){snapshot={args,fingerprint,revision:d.source.revision};await dialog.set_value('expected_revision',d.source.revision);dialog.get_primary_btn().prop('disabled',false);}
+        show(d.can_prepare?'Đã đọc phần cần mua; kiểm lượng, đơn giá và tiền tệ trước khi tạo nháp.':d.problems.map(k=>issue[k]||'Chưa đủ căn cứ mua').join('; '),body);
+      }catch(_){if(id===turn){snapshot=null;dialog.get_primary_btn().prop('disabled',true);show('Chưa đọc đủ nguồn mua theo quyền hiện tại. Chọn lại nguồn hoặc tải lại; chưa thể tạo đơn.');}}
+    };
+    for(const k of keys){const control=f(k);if(!control)continue;const previous=control.df.onchange;control.df.onchange=function(){const result=previous?.apply(this,arguments);invalidate();return result;};}
+    dialog.$body?.on?.('input','[data-fieldname="demand"] input,[data-fieldname="supplier"] input,[data-fieldname="rate"] input,[data-fieldname="delivery_date"] input,[data-fieldname="reason"] textarea',()=>invalidate(true));
+    dialog.$body?.on?.('click','.shd-purchase-prepare',preview);invalidate();
+    return {apply(payload){if(!snapshot||stamp(payload)!==snapshot.fingerprint||stamp(values())!==snapshot.fingerprint)return false;payload.rate=snapshot.args.rate;payload.expected_revision=snapshot.revision;return true;}};
+  }
   async function openCommand(current, refresh, options = {}) {
     const catalog = options.catalog || (await frappe.call('smart_helpdesk.api.catalog')).message;
-    const relevant = current ? catalog.filter(c=>(actionsByType[current.doctype]||[]).includes(c.command)) : catalog.filter(c=>c.command!=='register');
+    let relevant = current ? catalog.filter(c=>(actionsByType[current.doctype]||[]).includes(c.command)) : catalog.filter(c=>c.command!=='register');
+    if(current)relevant=relevant.filter(c=>cActionAllowed(c.command,current));
+    let custodyContext=null;
+    if(current?.doctype==='SHD Reservation') {
+      try {
+        custodyContext=await reservationContext(current.name);
+        current={...current,revision:custodyContext.revision,status:custodyContext.status,
+          remaining_qty:custodyContext.remaining_qty};
+      } catch (_) {
+        frappe.msgprint('Chưa đọc được lượng còn giữ và vật tư chưa dùng. Tải lại phiếu trước khi thao tác ghi.');
+      }
+      relevant=relevant.filter(c=>c.command!=='reserve' && (!custodyWrites.includes(c.command)||custodyContext?.allowed[c.command]));
+    }
+    const domain=operationDomains[options.domain];
+    if(domain)relevant=relevant.filter(c=>domain.commands.includes(c.command));
     if(!relevant.length) {
-      frappe.msgprint('Không có thao tác phù hợp với vai trò và loại hồ sơ này.');
+      frappe.msgprint('Không có thao tác phù hợp với vai trò, loại hồ sơ và trạng thái hiện tại.');
       return;
     }
     async function openFields(selected) {
     const intent = commandIntent();
+    const profile=operationProfile(selected.command,current,options.domain);
     const fields = selected.arguments.map(arg=>argumentField(arg,current));
+    if(profile?.domain==='knowledge') {
+      const type=fields.find(f=>f.fieldname==='record_type');if(type){type.default='SHD Knowledge';type.read_only=1;}
+      const name=fields.find(f=>f.fieldname==='name');if(name)Object.assign(name,{fieldtype:'Link',options:'SHD Knowledge',label:'Tài liệu tri thức'});
+    }
+    if(current?.doctype==='SHD Charge'&&selected.command==='cancel_service_invoice') {
+      const invoice=fields.find(f=>f.fieldname==='invoice');if(invoice){invoice.default=current.sales_invoice;invoice.read_only=1;}
+    }
+    if(selected.command==='receive_purchase') {
+      const po=fields.find(f=>f.fieldname==='purchase_order');if(po)Object.assign(po,{fieldtype:'Select',options:[{value:'',label:'Chọn nhu cầu trước'}],default:'',reqd:1});
+      const reject=fields.find(f=>f.fieldname==='rejected_warehouse');if(reject)Object.assign(reject,{fieldtype:'Select',options:[{value:'',label:'Chọn nhu cầu trước'}],default:''});
+      for(const name of ['accepted_quantity','rejected_quantity']){const f=fields.find(f=>f.fieldname===name);if(f)Object.assign(f,{fieldtype:'Float',default:0,description:'Nhập lượng đếm thực tế; tổng tốt và lỗi không vượt lượng còn được nhận trên đơn đã chọn.'});}
+    }
+    let formCustody=custodyContext,formSource=null,formQuantity=null,formStock=null,formCount=null,formMaterial=null,formEstimate=null,formCharge=null,formPurchase=null;
+    if(['prepare_purchase_order','prepare_supplementary_purchase'].includes(selected.command)){
+      Object.assign(fields.find(f=>f.fieldname==='rate'),{fieldtype:'Data',default:'',label:'Đơn giá mua (theo tiền tệ đơn)',description:'Nhập số không âm, không dùng dấu phân tách hàng nghìn. Xem lại tiền tệ trước khi tạo nháp.'});
+      Object.assign(fields.find(f=>f.fieldname==='delivery_date'),{default:'',description:'Chọn ngày từ hôm nay trở đi; chưa chọn khác ngày hiện tại.'});
+      const revision=fields.find(f=>f.fieldname==='expected_revision');if(revision)Object.assign(revision,{fieldtype:'Data',read_only:1,default:''});
+      fields.push({fieldname:'shd_purchase_prepare',fieldtype:'HTML'});
+    }
+    if(selected.command==='reconcile_charge'){
+      fields.unshift({fieldname:'work_order_id',fieldtype:'Link',options:'SHD Work Order',label:'Gói công việc',reqd:1,default:options.work_order_id||current?.work_order||''});
+      Object.assign(fields.find(f=>f.fieldname==='source_type'),{default:current?.doctype==='SHD Time Log'?'Time':'Material'});
+      Object.assign(fields.find(f=>f.fieldname==='source_name'),{fieldtype:'Select',options:[{value:'',label:'Chọn công việc và loại nguồn'}],default:''});
+      Object.assign(fields.find(f=>f.fieldname==='item'),{fieldtype:'Data',read_only:1,default:'',description:'Tự lấy từ phiếu dùng; với giờ công, chọn dịch vụ ở ô riêng.'});
+      Object.assign(fields.find(f=>f.fieldname==='rate'),{fieldtype:'Data',read_only:1,default:'',label:'Giá bán theo chính sách (VND / đơn vị)',description:'Tự lấy từ dự toán hợp lệ hoặc bằng 0 khi bảo hành/hỗ trợ được phép.'});
+      Object.assign(fields.find(f=>f.fieldname==='labor_cost_rate'),{fieldtype:'Data',default:'',label:'Giá vốn một giờ thực tế (VND)',hidden:current?.doctype!=='SHD Time Log',description:'Chỉ cho giờ công. Ví dụ nhập 100000; không dùng dấu phân tách hàng nghìn.'});
+      Object.assign(fields.find(f=>f.fieldname==='billing_policy'),{default:'',options:[{value:'',label:'Chọn chính sách phí'},{value:'Billable',label:'Tính phí'},{value:'Warranty',label:'Bảo hành'},...((frappe.session.user==='Administrator'||(frappe.user_roles||[]).includes('AIS Service Manager'))?[{value:'Goodwill',label:'Hỗ trợ miễn phí'}]:[])]});
+      fields.push({fieldname:'service_item',fieldtype:'Link',options:'Item',label:'Dịch vụ tính giờ',hidden:current?.doctype!=='SHD Time Log',description:'Chọn dịch vụ không quản lý tồn kho, phù hợp dòng dự toán hoặc chính sách được phép.'},{fieldname:'shd_charge_preview',fieldtype:'HTML'});
+    }
+    if(selected.command==='propose_estimate'){
+      const lines=fields.find(f=>f.fieldname==='lines');lines.fields=lines.fields.map(f=>['quantity','rate'].includes(f.fieldname)?{...f,fieldtype:'Data',default:'',label:f.fieldname==='rate'?'Giá bán (VND / đơn vị)':'Số lượng'}:f);lines.description='Nhập giá150000 để chào150.000VND; không dùng dấu phân tách hàng nghìn. Giá bán khác giá vốn.';
+      Object.assign(fields.find(f=>f.fieldname==='currency'),{fieldtype:'Data',read_only:1,default:'VND',description:'Bản minh họa hiện hỗ trợ VND, chưa bao gồm thuế.'});
+      Object.assign(fields.find(f=>f.fieldname==='expires_at'),{default:'',description:'Chọn hạn sau hiện tại để khách còn thời gian xem và quyết định (giờ site).'});
+      const revision=fields.find(f=>f.fieldname==='expected_revision');if(revision)Object.assign(revision,{fieldtype:'Data',read_only:1,default:''});
+      fields.push({fieldname:'shd_selling_price_list',fieldtype:'Select',label:'Nguồn giá bán tham khảo',options:[{value:'',label:'Đang đọc nguồn giá'}],description:'Bảng giá có quyền đọc hoặc dự toán đã duyệt cùng khách, địa điểm, vật tư và số lượng. Không lấy giá vốn; không ghi đè giá bạn nhập.'},{fieldname:'shd_price_status',fieldtype:'HTML'},{fieldname:'shd_estimate_preview',fieldtype:'HTML'});
+    }
+    const materialInput=['reserve','create_demand'].includes(selected.command)&&['work_order_id','item','warehouse','quantity'].every(k=>fields.some(f=>f.fieldname===k));
+    if(materialInput){fields.push({fieldname:'shd_material_input',fieldtype:'HTML'});Object.assign(fields.find(f=>f.fieldname==='quantity'),{fieldtype:'Data',default:'',description:'Nhập lượng dương; đọc vật tư và đơn vị trước khi gửi. Không dùng dấu phân tách hàng nghìn.'});}
+    if(materialInput&&selected.command==='reserve'){const expiry=fields.find(f=>f.fieldname==='expires_at');if(expiry)Object.assign(expiry,{default:'',description:'Chọn thời điểm sau hiện tại và đủ bao phủ lúc công việc cần vật tư (giờ site). Không tự gia hạn giữ chỗ đã có.'});}
+    if(selected.command==='create_stock_count') {
+      const index=fields.findIndex(f=>f.fieldname==='counts');fields.splice(index+1,0,{fieldname:'shd_count_preview',fieldtype:'HTML',options:'<p role="status">Đối chiếu số đếm trước khi lưu nháp.</p>'});
+      const counts=fields.find(f=>f.fieldname==='counts');counts.description='Nhập số thực đếm, không nhập chênh lệch. Số0 là đã đếm không còn hàng; để trống là chưa đếm. Không dùng dấu phân tách hàng nghìn.';
+      counts.fields=counts.fields.map(f=>f.fieldname==='quantity'?{...f,fieldtype:'Data',default:'',columns:2}:{...f,columns:4});
+    }
+    if(stockContextCommands.includes(selected.command)) {
+      fields.unshift({fieldname:'shd_stock_context',fieldtype:'HTML',options:'<p role="status">Đang đọc nội dung kiểm kê…</p>'});
+      for(const field of fields)if(['binding_hash','expected_modified','expected_revision'].includes(field.fieldname))Object.assign(field,{fieldtype:'Data',read_only:1});
+      const reason=fields.find(f=>f.fieldname==='reason');if(reason)reason.default='';
+      if(selected.command==='review_stock_reconciliation'){const evidence=fields.find(f=>f.fieldname==='evidence_refs');if(evidence){Object.assign(evidence,{read_only:1,cannot_add_rows:1,cannot_delete_rows:1});evidence.fields=evidence.fields.map(field=>({...field,read_only:1}));}}
+      const quantities=fields.find(f=>f.fieldname==='quantities');if(quantities){quantities.cannot_add_rows=1;quantities.cannot_delete_rows=1;quantities.fields=quantities.fields.map(f=>f.fieldname==='row'?{...f,hidden:1,read_only:1}:f.fieldname==='quantity'?{...f,fieldtype:'Data',default:''}:f);quantities.fields.unshift({fieldname:'item_label',fieldtype:'Data',label:'Vật tư / kho / đơn vị',read_only:1,in_list_view:1});}
+    }
+    if(quantitySourceCommands.includes(selected.command)) {
+      fields.unshift({fieldname:'shd_quantity_source',fieldtype:'HTML',options:'<p role="status">Đang đọc nguồn và lượng hợp lệ…</p>'});
+      const quantity=fields.find(f=>f.fieldname==='quantity');if(quantity)Object.assign(quantity,{fieldtype:'Float',default:0,description:'Nhập lượng thực tế lớn hơn0 trong giới hạn nguồn đang chọn.'});
+      const choice=fields.find(f=>f.fieldname===(selected.command==='allocate_demand_supply'?'reservation':'purchase_receipt'));if(choice)Object.assign(choice,{fieldtype:'Select',options:[{value:'',label:'Đang đọc nguồn phù hợp'}],default:''});
+      const revision=fields.find(f=>f.fieldname==='expected_revision');if(revision)Object.assign(revision,{fieldtype:'Data',read_only:1,default:''});
+    }
+    if(cSourceSpecs[selected.command]){
+      fields.unshift({fieldname:'shd_source_state',fieldtype:'HTML',options:'<p role="status">Chọn nguồn để tự lấy phiên bản và nội dung duyệt.</p>'});
+      const revision=fields.find(f=>f.fieldname==='expected_revision');if(revision)revision.fieldtype='Data';
+    }
+    if(custodyWrites.includes(selected.command)) {
+      fields.unshift({fieldname:'shd_custody_balance',fieldtype:'HTML',options:'<p role="status">Chọn phiếu giữ chỗ để đọc lượng hợp lệ trước khi gửi.</p>'});
+      const quantity=fields.find(f=>f.fieldname==='quantity');
+      if(quantity) {
+        quantity.fieldtype='Data';quantity.default='';
+        quantity.description='Nhập lượng thực tế cần ghi, không tự lấy toàn bộ còn giữ. Đọc đơn vị và giới hạn phía trên; không dùng dấu phân tách hàng nghìn.';
+      }
+      const revision=fields.find(f=>f.fieldname==='expected_revision');
+      if(revision){revision.read_only=1;revision.description='Phiên bản tự lấy từ nguồn; tải lại phiếu nếu nguồn đã thay đổi.';}
+      if(selected.command==='consume'){const visit=fields.find(f=>f.fieldname==='visit');if(visit)Object.assign(visit,{fieldtype:'Select',options:[{value:'',label:'Đọc phiếu giữ chỗ trước'}],default:''});}
+    }
+    const workOrder=fields.find(f=>f.fieldname==='work_order_id');
+    if(workOrder&&!workOrder.default&&options.work_order_id)workOrder.default=options.work_order_id;
     if (selected.command === 'close_purchase_supply') {
       const order = fields.find(field => field.fieldname === 'purchase_order');
       Object.assign(order, {fieldtype:'Data', options:undefined, label:'Đơn mua cần kết thúc'});
@@ -741,10 +1490,32 @@
     }
     const dialog = commandDialog({
       title: labels[selected.command] || selected.command,
-      fields,
+      fields:profile?operationFields(fields,profile,current||options.context,options.work_order_id):fields,
       size: 'large',
-      primary_action_label: activatingPlan?'Kích hoạt kế hoạch':confirmation?.action || 'Ghi nhận',
+      primary_action_label: activatingPlan?'Kích hoạt kế hoạch':confirmation?.action || (profile?labels[selected.command]:'Ghi nhận'),
       async primary_action(payload){
+        if(selected.command==='propose_estimate'){delete payload.shd_selling_price_list;delete payload.shd_price_status;}
+        if(['prepare_purchase_order','prepare_supplementary_purchase'].includes(selected.command)&&(!formPurchase||!formPurchase.apply(payload))){frappe.msgprint('Nguồn hoặc nội dung mua đã đổi. Xem lại phần cần mua trước khi tạo nháp.');return;}
+        if(selected.command==='reconcile_charge'&&(!formCharge||!formCharge.apply(payload))){frappe.msgprint('Nguồn, chính sách hoặc căn cứ đã đổi. Đối chiếu lại khoản phí trước khi ghi.');return;}
+        if(selected.command==='propose_estimate'&&(!formEstimate||!formEstimate.apply(payload))){frappe.msgprint('Dự toán đã đổi hoặc chưa được đối chiếu. Xem lại tổng tiền và hạn hiệu lực trước khi gửi.');return;}
+        if(materialInput&&(!formMaterial||!formMaterial.apply(payload))){frappe.msgprint('Nguồn hoặc số lượng chưa hợp lệ. Đọc lại nguồn và nhập lượng dương theo đúng đơn vị.');return;}
+        if(selected.command==='create_stock_count'&&(!formCount||!formCount.apply(payload))){frappe.msgprint('Số đếm hoặc nguồn đã thay đổi. Đối chiếu số đếm lại trước khi lưu nháp.');return;}
+        if(stockContextCommands.includes(selected.command)&&(!formStock||!formStock.apply(payload))){frappe.msgprint('Nội dung kiểm kê, số đếm lại hoặc bằng chứng chưa hợp lệ. Đọc lại nguồn trước khi gửi.');return;}
+        if(quantitySourceCommands.includes(selected.command)&&(!formQuantity||!formQuantity.apply(payload))){frappe.msgprint('Nguồn hoặc số lượng chưa hợp lệ. Chọn lại nguồn và nhập trong giới hạn.');return;}
+        if(cSourceSpecs[selected.command]&&(!formSource||!formSource.apply(payload))){frappe.msgprint('Hồ sơ nguồn chưa được đọc hợp lệ. Chọn lại nguồn trước khi ghi.');return;}
+        if(custodyWrites.includes(selected.command)) {
+          if(!formCustody || formCustody.reservation!==payload.reservation || !formCustody.allowed[selected.command]) {
+            frappe.msgprint('Phiếu chưa có lượng hợp lệ cho thao tác này. Chọn lại nguồn hoặc tải lại phiếu.');return;
+          }
+          if('quantity' in payload) {
+            if(!custodyQuantityValid(selected.command,formCustody,payload.quantity)) {
+              frappe.msgprint('Nhập lượng dương trong giới hạn và đúng đơn vị của nguồn.');return;
+            }
+            payload.quantity=custodyAmount(payload.quantity);
+          }
+          if(selected.command==='consume'&&(!formCustody.visits_complete||!formCustody.active_visits?.some(v=>v.name===payload.visit))){frappe.msgprint('Chọn lượt đang tác nghiệp của đúng công việc và trong quyền hiện tại.');return;}
+          if('expected_revision' in payload)payload.expected_revision=formCustody.revision;
+        }
         for(const name of Object.keys(tables)) {
           if(payload[name]) payload[name] = cleanRows(payload[name], tables[name]);
         }
@@ -756,15 +1527,68 @@
         }
         if (payload.evidence_refs) {
           try {
-            payload.evidence_refs = JSON.parse(payload.evidence_refs);
+            payload.evidence_refs = Array.isArray(payload.evidence_refs) ? payload.evidence_refs.map(row=>row.file) : JSON.parse(payload.evidence_refs);
           } catch {
-            frappe.msgprint('Nhập bằng chứng theo định dạng JSON.');
+            frappe.msgprint('Chọn các tệp bằng chứng hợp lệ trong bảng.');
             return;
           }
         }
         await submit(selected.command, payload, intent, dialog, refresh, options);
       }
-    });
+    },profile);
+
+    if(cSourceSpecs[selected.command])formSource=bindCSource(dialog,selected.command,current,options);
+    if(quantitySourceCommands.includes(selected.command))formQuantity=bindQuantitySource(dialog,selected.command,current,options);
+    if(stockContextCommands.includes(selected.command))formStock=bindStockContext(dialog,selected.command,current,options);
+    if(selected.command==='create_stock_count')formCount=bindCountInput(dialog);
+    if(materialInput)formMaterial=bindMaterialInput(dialog,selected.command,options);
+    if(selected.command==='propose_estimate')formEstimate=bindEstimatePreview(dialog);
+    if(selected.command==='reconcile_charge')formCharge=bindChargePreview(dialog,current,options);
+    if(['prepare_purchase_order','prepare_supplementary_purchase'].includes(selected.command))formPurchase=bindPurchasePreparation(dialog,selected.command,current,options);
+
+    if(custodyWrites.includes(selected.command)) {
+      const balance=dialog.get_field('shd_custody_balance'),source=dialog.get_field('reservation'),visit=dialog.get_field('visit'),quantity=dialog.get_field('quantity');
+      const sourceWorkOrder=options.work_order_id||current?.work_order;let custodyTurn=0;
+      const visitValid=()=>selected.command!=='consume'||Boolean(formCustody?.visits_complete&&formCustody?.active_visits?.some(v=>v.name===dialog.get_value('visit')));
+      const display=()=>{
+        const e=v=>frappe.utils.escape_html(String(v??'')),limit=formCustody?custodyLimit(selected.command,formCustody):null;
+        const message=formCustody?`Vật tư: ${e(formCustody.item_name||formCustody.item)} · Kho nguồn: ${e(formCustody.warehouse)}<br>Còn giữ: ${e(window.shd_c_ui?.number(formCustody.remaining_qty)||formCustody.remaining_qty)} ${e(formCustody.uom)} · Chưa dùng có thể trả: ${e(window.shd_c_ui?.number(formCustody.returnable_qty)||formCustody.returnable_qty)} ${e(formCustody.uom)}${selected.command==='consume'?' · Còn được dùng theo kế hoạch: '+e(window.shd_c_ui?.number(formCustody.consumable_qty)||formCustody.consumable_qty)+' '+e(formCustody.uom):''}${formCustody.expired?' · Giữ chỗ đã hết hạn':''}`:'Chưa xác định lượng hợp lệ. Chọn lại nguồn để đọc trước khi gửi.';
+        let validation='';
+        if(quantity&&formCustody){const v=custodyAmount(quantity.get_value());validation=v===''?'Chưa nhập lượng thực tế.':!Number.isFinite(Number(v))||Number(v)<=0?'Lượng phải lớn hơn0.':formCustody.whole_number&&!Number.isInteger(Number(v))?`Nhập số nguyên theo đơn vị ${formCustody.uom}.`:Number(v)>limit?`Tối đa ${limit.toLocaleString('vi-VN')} ${formCustody.uom} cho thao tác này.`:'Lượng hợp lệ trong giới hạn nguồn.';}
+        if(selected.command==='consume'&&!visitValid())validation+=' Chọn lượt đang tác nghiệp của đúng công việc; chưa đọc được lượt phù hợp thì chưa thể gửi.';
+        balance?.$wrapper?.html(`<p role="status" aria-live="polite">${message}</p><p role="status" aria-live="polite">${e(validation)}</p>`);
+        dialog.get_primary_btn().prop('disabled',!Boolean(formCustody?.allowed[selected.command]&&(!quantity||custodyQuantityValid(selected.command,formCustody,quantity.get_value()))&&visitValid()));
+      };
+      const setVisits=async()=>{
+        if(selected.command!=='consume'||!visit)return;
+        const rows=formCustody?.visits_complete?formCustody.active_visits||[]:[];
+        visit.df.options=[{value:'',label:'Chọn lượt đang tác nghiệp'},...rows.map(v=>({value:v.name,label:`${v.name} · ${v.technician} · bắt đầu ${window.shd_c_ui?.date(v.started_at)||v.started_at}`}))];visit.refresh?.();
+        await dialog.set_value('visit',rows.length===1?rows[0].name:'');
+      };
+      if(source&&sourceWorkOrder)source.get_query=()=>({filters:{work_order:sourceWorkOrder}});
+      if(source)source.df.onchange=async()=>{
+        const name=dialog.get_value('reservation'),id=++custodyTurn;formCustody=null;await setVisits();display();
+        if(!name)return;
+        try {
+          const context=await reservationContext(name);
+          if(id!==custodyTurn||dialog.get_value('reservation')!==name)return;
+          if(sourceWorkOrder&&context.work_order_id!==sourceWorkOrder){frappe.msgprint('Phiếu giữ chỗ thuộc công việc khác. Chọn đúng công việc đang xem.');return;}
+          formCustody=context;
+          if(dialog.get_field('expected_revision'))await dialog.set_value('expected_revision',context.revision);
+          await setVisits();
+        }catch(_){if(id!==custodyTurn)return;formCustody=null;}
+        display();
+      };
+      source?.$input?.on?.('input.shd_custody',()=>{++custodyTurn;formCustody=null;display();});
+      if(quantity)quantity.df.onchange=display;if(visit)visit.df.onchange=display;
+      dialog.$body?.on?.('input change','[data-fieldname="quantity"] input',display);
+      setVisits().then(display);display();
+    }
+
+    if(selected.command==='prepare_stock_review') {
+      const evidenceLink=dialog.get_field('evidence_refs')?.grid?.get_field('file');
+      if(evidenceLink)evidenceLink.get_query=()=>({filters:{is_private:1,attached_to_doctype:'Stock Reconciliation',attached_to_name:dialog.get_value('reconciliation')||'__select_stock_count__'}});
+    }
 
     // Preload PM checklist template observations when completing a PM occurrence
     if (current && selected.command === 'complete_pm' && current.plan) {
@@ -798,18 +1622,19 @@
       if (!selected) throw new Error('Thao tác này chưa khả dụng với quyền hoặc hồ sơ đang xem. Hãy làm mới yêu cầu.');
       return await openFields(selected);
     }
+    const choiceProfile=domain||(cWorkspaceTypes[current?.doctype]?operationProfile(relevant[0].command,current):null);
     const choose = commandDialog({
-      title: 'Thao tác nghiệp vụ',
-      fields: [{
+      title: choiceProfile ? 'Thao tác · '+choiceProfile.label : 'Thao tác nghiệp vụ',
+      fields: [...(choiceProfile?[{fieldname:'shd_operation_intro',fieldtype:'HTML',options:operationIntro(choiceProfile,current||options.context,options.work_order_id)}]:[]),{
         fieldname: 'command', label: 'Thao tác', fieldtype: 'Select',
-        options: relevant.map(c=>({value:c.command,label:labels[c.command]||c.command})), reqd: 1
+        options: relevant.map(c=>({value:c.command,label:labels[c.command]||c.command})), default:relevant.length===1&&(domain||operationProfile(relevant[0].command,current))?relevant[0].command:undefined, reqd: 1
       }],
       primary_action_label: 'Tiếp tục',
       primary_action(values) {
-        choose.hide();
-        openFields(relevant.find(c => c.command === values.command));
+        choose.shdDirty=false;choose.hide();
+        return openFields(relevant.find(c => c.command === values.command));
       }
-    });
+    },choiceProfile);
     choose.show();
   }
 
@@ -904,65 +1729,106 @@
     dialog.show();
   }
 
-  async function openMaster(refresh, initialType) {
+  async function openMaster(refresh, requestedType) {
     const {message:catalog} = await frappe.call('smart_helpdesk.api.master_catalog');
-    const choose = commandDialog({
-      title: 'Tạo hồ sơ nghiệp vụ',
-      fields: [{
-        fieldname: 'type', fieldtype: 'Select', label: 'Loại hồ sơ',
-        options: Object.keys(catalog).map(value=>({value,label:recordTitles[value.replace('SHD ','')] || value})), reqd: 1
-      }],
-      primary_action_label: 'Tiếp tục',
-      primary_action(values){
-        choose.hide();
-        const recordType = values.type;
-        const intent = commandIntent();
-        const fields = catalog[recordType].map(f=>({
-          ...f, label:fieldLabels[f.fieldname] || f.label,
-          fieldtype: f.fieldtype === 'JSON' ? 'Code' : f.fieldtype,
-          options: f.fieldtype === 'JSON' ? 'JSON' : f.options
-        }));
-        if (recordType === 'SHD PM Plan') {
-          const checklist=fields.find(f=>f.fieldname==='checklist');
-          Object.assign(checklist,{fieldtype:'Table',options:undefined,in_place_edit:true,data:[],
-            fields:[{fieldname:'label',label:'Bước kiểm tra',fieldtype:'Data',reqd:1,in_list_view:1},
-              {fieldname:'unit',label:'Đơn vị đo',fieldtype:'Data',in_list_view:1},
-              {fieldname:'min',label:'Tối thiểu',fieldtype:'Data',in_list_view:1},
-              {fieldname:'max',label:'Tối đa',fieldtype:'Data',in_list_view:1},
-              {fieldname:'key',label:'Mã bước (tự tạo nếu trống)',fieldtype:'Data'}]});
-        }
-        const dialog = commandDialog({
-          title: 'Tạo ' + (recordTitles[recordType.replace('SHD ','')] || recordType),
-          fields,
-          size: 'large',
-          primary_action_label: 'Lưu hồ sơ',
-          async primary_action(input){
-            const payload = { ...input };
-            for(const f of catalog[recordType]) {
-              if(recordType==='SHD PM Plan' && f.fieldname==='checklist') {
-                if((payload.checklist || []).some(row=>['min','max'].some(bound=>row[bound]!=='' && row[bound]!=null && !Number.isFinite(Number(row[bound]))))){
-                  frappe.msgprint('Ngưỡng đo phải là số; để trống nếu không giới hạn.');return;
-                }
-                payload.checklist=(payload.checklist || []).map((row,index)=>{
-                  const step={key:row.key || 'step-'+(index+1),label:row.label};
-                  if(row.unit)step.unit=row.unit;
-                  for(const bound of ['min','max'])if(row[bound]!=='' && row[bound]!=null){
-                    step[bound]=Number(row[bound]);
-                  }
-                  return step;
-                });
-              } else if(f.fieldtype==='JSON' && payload[f.fieldname]) {
-                payload[f.fieldname] = JSON.parse(payload[f.fieldname]);
-              }
-            }
-            await submit('register', { record_type: recordType, values: payload }, intent, dialog, refresh);
-          }
-        });
-        dialog.show();
+    function openFields(recordType) {
+      if(!catalog[recordType]){frappe.msgprint('Bạn chưa có quyền tạo loại hồ sơ này.');return;}
+      const knowledge=recordType==='SHD Knowledge',intent=commandIntent();let knowledgeScopes=null;
+      const titles={company:'Công ty',customer:'Khách hàng',site:'Địa điểm',title:'Tiêu đề tài liệu',model:'Model máy',document_version:'Phiên bản tài liệu',effective_from:'Có hiệu lực từ',effective_until:'Hết hiệu lực lúc',content:'Nội dung hướng dẫn',source_reference:'Nguồn và căn cứ',lesson_work_order:'Công việc nguồn bài học',facts:'Thông tin kỹ thuật có cấu trúc'};
+      const fields=catalog[recordType].filter(f=>!knowledge||!['version_key','reviewed_by'].includes(f.fieldname)).map(f=>({
+        ...f,label:knowledge?(titles[f.fieldname]||f.label):(fieldLabels[f.fieldname]||f.label),
+        fieldtype:f.fieldtype==='JSON'?'Code':f.fieldtype,options:f.fieldtype==='JSON'?'JSON':f.options
+      }));
+      if(recordType==='SHD PM Plan') {
+        const checklist=fields.find(f=>f.fieldname==='checklist');
+        Object.assign(checklist,{fieldtype:'Table',options:undefined,in_place_edit:true,data:[],
+          fields:[{fieldname:'label',label:'Bước kiểm tra',fieldtype:'Data',reqd:1,in_list_view:1},
+            {fieldname:'unit',label:'Đơn vị đo',fieldtype:'Data',in_list_view:1},
+            {fieldname:'min',label:'Tối thiểu',fieldtype:'Data',in_list_view:1},
+            {fieldname:'max',label:'Tối đa',fieldtype:'Data',in_list_view:1},
+            {fieldname:'key',label:'Mã bước (tự tạo nếu trống)',fieldtype:'Data'}]});
       }
-    });
-    if(initialType && catalog[initialType]) {await choose.set_value('type',initialType);choose.get_primary_btn().trigger('click');}
-    else choose.show();
+      if(knowledge) {
+        for(const k of ['company','customer','site'])Object.assign(fields.find(f=>f.fieldname===k),{fieldtype:'Data',read_only:1,default:''});
+        fields.unshift({fieldname:'knowledge_scope',fieldtype:'Select',label:'Phạm vi soạn tri thức',reqd:1,options:[{value:'',label:'Đang đọc phạm vi được phép'}],default:'',description:'Chỉ phạm vi bạn được phép soạn. Không cần quyền đọc danh mục Công ty native.'});
+        const facts=fields.find(f=>f.fieldname==='facts');
+        if(facts)Object.assign(facts,{fieldtype:'Table',options:undefined,in_place_edit:true,data:[],description:'Mỗi dòng là một thông tin hoặc giới hạn có nguồn. Có thể để trống; không cần nhập JSON.',fields:[{fieldname:'label',fieldtype:'Data',label:'Thông tin',in_list_view:1,reqd:1},{fieldname:'value',fieldtype:'Data',label:'Giá trị',in_list_view:1,reqd:1},{fieldname:'unit',fieldtype:'Data',label:'Đơn vị',in_list_view:1},{fieldname:'source',fieldtype:'Data',label:'Căn cứ',in_list_view:1}]});
+        const source=fields.find(f=>f.fieldname==='lesson_work_order');
+        if(source)source.description='Chỉ chọn công việc đã được khách nghiệm thu. Hệ thống kiểm model và phạm vi nguồn khi lưu/công bố; bỏ trống nếu là SOP độc lập.';
+        const version=fields.find(f=>f.fieldname==='document_version');if(version)version.description='Mã phiên bản nghiệp vụ, ví dụ 1.0 hoặc 2.0. Mã chống trùng được hệ thống tạo tự động.';
+        const until=fields.find(f=>f.fieldname==='effective_until');if(until)until.description='Phải sau thời điểm bắt đầu. Bản nháp chưa được dùng như hướng dẫn đã công bố.';
+      }
+      const profile=knowledge?{...operationDomains.knowledge,note:'Tạo bản nháp SOP hoặc bài học có nguồn. Người review khác tác giả sẽ quyết định công bố; lưu nháp không đồng nghĩa đã duyệt.'}:null;
+      const dialog=commandDialog({title:knowledge?'Soạn bản nháp tri thức':'Tạo '+(recordTitles[recordType.replace('SHD ','')]||recordType),
+        fields:knowledge?[{fieldname:'shd_operation_intro',fieldtype:'HTML',options:operationIntro(profile)},...fields]:fields,
+        size:'large',primary_action_label:knowledge?'Lưu bản nháp':'Lưu hồ sơ',
+        async primary_action(input) {
+          const payload={...input};
+          if(knowledge){const scope=knowledgeScopes?.find(row=>row.id===payload.knowledge_scope);if(!scope||['company','customer','site'].some(k=>(payload[k]||null)!==(scope[k]||null))){frappe.msgprint('Chọn phạm vi tri thức được phép trước khi lưu.');return;}delete payload.knowledge_scope;}
+          for(const f of catalog[recordType]) {
+            if(recordType==='SHD PM Plan'&&f.fieldname==='checklist') {
+              if((payload.checklist||[]).some(row=>['min','max'].some(bound=>row[bound]!==''&&row[bound]!=null&&!Number.isFinite(Number(row[bound]))))){frappe.msgprint('Ngưỡng đo phải là số; để trống nếu không giới hạn.');return;}
+              payload.checklist=(payload.checklist||[]).map((row,index)=>{
+                const step={key:row.key||'step-'+(index+1),label:row.label};
+                if(row.unit)step.unit=row.unit;
+                for(const bound of ['min','max'])if(row[bound]!==''&&row[bound]!=null)step[bound]=Number(row[bound]);
+                return step;
+              });
+            } else if(f.fieldtype==='JSON'&&payload[f.fieldname]) {
+              if(knowledge&&f.fieldname==='facts')payload.facts=payload.facts.map(row=>Object.fromEntries(['label','value','unit','source'].filter(key=>row[key]!=null&&row[key]!=='').map(key=>[key,row[key]])));
+              else payload[f.fieldname]=JSON.parse(payload[f.fieldname]);
+            }
+          }
+          if(knowledge) {
+            delete payload.version_key;delete payload.reviewed_by;
+            if(payload.effective_from&&payload.effective_until&&payload.effective_until<=payload.effective_from){frappe.msgprint('Hạn hiệu lực phải sau thời điểm bắt đầu.');return;}
+          }
+          await submit('register',{record_type:recordType,values:payload},intent,dialog,refresh);
+        }
+      },profile);
+      if(knowledge) {
+        const select=dialog.get_field('knowledge_scope');dialog.get_primary_btn().prop('disabled',true);
+        select.df.onchange=async()=>{const scope=knowledgeScopes?.find(row=>row.id===dialog.get_value('knowledge_scope'));dialog.get_primary_btn().prop('disabled',!scope);for(const k of ['company','customer','site'])await dialog.set_value(k,scope?.[k]||'');};
+        frappe.call({method:'smart_helpdesk.knowledge_queries.get_authoring_scopes',type:'POST',args:{}}).then(async response=>{const d=response.message?.data;if(!d?.complete||!Array.isArray(d.scopes))throw Error('Incomplete scopes');knowledgeScopes=d.scopes;select.df.options=[{value:'',label:knowledgeScopes.length?'Chọn phạm vi được phép':'Chưa có phạm vi được phép soạn'},...knowledgeScopes.map(row=>({value:row.id,label:[row.company,row.customer,row.site_title||'Toàn khách hàng theo quyền'].join(' · ')}))];select.refresh?.();select.$input?.attr('aria-label',select.df.label);if(knowledgeScopes.length===1)await dialog.set_value('knowledge_scope',knowledgeScopes[0].id);}).catch(()=>{knowledgeScopes=null;dialog.get_primary_btn().prop('disabled',true);select.df.options=[{value:'',label:'Chưa đọc được phạm vi; đóng và mở lại'}];select.refresh?.();select.$input?.attr('aria-label',select.df.label);});
+        dialog.get_field('content')?.$wrapper?.find?.('.ql-editor').attr?.({'role':'textbox','aria-label':'Nội dung hướng dẫn','aria-multiline':'true','aria-required':'true'});
+        dialog.get_field('content')?.quill?.on('text-change',(_delta,_old,source)=>{if(source==='user')dialog.shdDirty=true;});
+        const clipboard=dialog.get_field('content')?.quill?.clipboard;
+        if(clipboard&&!clipboard.shdHeaderPaste){
+          const convert=clipboard.convert.bind(clipboard);clipboard.shdHeaderPaste=true;
+          clipboard.convert=(input,...args)=>{
+            // Native Quill supports TD, but combines TH text. Normalize only this C editor's paste input before native sanitization.
+            if(typeof input?.html==='string'&&/<th(?:\s|>)/i.test(input.html)){
+              const template=document.createElement('template');template.innerHTML=input.html;
+              template.content.querySelectorAll('th').forEach(header=>{const cell=document.createElement('td'),strong=document.createElement('strong');while(header.firstChild)strong.appendChild(header.firstChild);cell.appendChild(strong);for(const k of ['colspan','rowspan']){const n=Number(header.getAttribute(k));if(Number.isInteger(n)&&n>0&&n<=50)cell.setAttribute(k,String(n));}header.replaceWith(cell);});
+              input={...input,html:template.innerHTML};
+            }
+            return convert(input,...args);
+          };
+        }
+
+        const source=dialog.get_field('lesson_work_order');if(source) {
+          source.get_query=()=>({filters:{status:'Customer accepted'}});
+          source.df.onchange=async()=>{
+            const name=dialog.get_value('lesson_work_order');if(!name)return;
+            const wo=(await frappe.call({method:'frappe.client.get',type:'GET',args:{doctype:'SHD Work Order',name},error:()=>{}})).message;
+            if(dialog.get_value('lesson_work_order')!==name)return;
+            if(wo?.status!=='Customer accepted'){frappe.msgprint('Công việc nguồn phải được khách nghiệm thu trước khi tạo bài học.');return;}
+            const scoped=knowledgeScopes?.find(row=>['company','customer','site'].every(k=>(row[k]||null)===(wo[k]||null)));
+            if(!scoped){dialog.get_primary_btn().prop('disabled',true);frappe.msgprint('Chưa có phạm vi soạn phù hợp công việc nguồn. Chọn lại phạm vi hoặc công việc.');return;}
+            await dialog.set_value('knowledge_scope',scoped.id);
+            const ws=await window.shd_c_ui?.getDoc('SHD Work Source',wo.source);
+            const kind=ws?.incident?'SHD Incident':ws?.request?'SHD Request':ws?.pm_occurrence?'SHD PM Occurrence':null;
+            const origin=kind?await window.shd_c_ui.getDoc(kind,ws.incident||ws.request||ws.pm_occurrence):null;
+            const equipment=origin?.equipment?await window.shd_c_ui.getDoc('SHD Equipment',origin.equipment):null;
+            if(dialog.get_value('lesson_work_order')===name&&equipment?.model)await dialog.set_value('model',equipment.model);
+          };
+        }
+      }
+      dialog.show();return dialog;
+    }
+    if(requestedType)return openFields(requestedType);
+    const choose=commandDialog({title:'Tạo hồ sơ nghiệp vụ',fields:[{fieldname:'type',fieldtype:'Select',label:'Loại hồ sơ',options:Object.keys(catalog).map(value=>({value,label:recordTitles[value.replace('SHD ','')]||value})),reqd:1}],primary_action_label:'Tiếp tục',primary_action(values){choose.hide();openFields(values.type);}});
+    choose.show();
   }
 
   async function openSlaQueue(refreshParent) {
@@ -4988,6 +5854,11 @@
   }
 
   window.shd_operations = {
+    estimateDestination,
+    accessibleWorkspaces,
+    cWorkspaceDestination,
+    validReceiptQuantities,
+    hasRecordActions:(doctype,doc,catalog)=>Boolean((actionsByType[doctype]||[]).some(command=>(!catalog||catalog.some(c=>c.command===command))&&cActionAllowed(command,{...doc,doctype}))),
     createPresentation,
     ui,
     readableLink,
@@ -5031,7 +5902,9 @@
     Estimate:'Dự toán', Charge:'Khoản phí', Knowledge:'Tri thức', Event:'Sự kiện', Command:'Lịch sử thao tác'
   };
   function workspaceActions(doctype, doc, refresh, listView) {
-    const actions = [{label:'Thao tác nghiệp vụ', run:() => openCommand(doc, refresh)}];
+    const cRoutes={'SHD Reservation':'shd-materials','SHD Material Use':'shd-materials','SHD Material Return':'shd-materials','SHD Material Plan Line':'shd-materials','SHD Stock Review':'shd-materials','SHD Demand':'shd-purchasing','SHD Demand Supply':'shd-purchasing','SHD Supply Allocation':'shd-purchasing','SHD Estimate':'shd-finance','SHD Charge':'shd-finance','SHD Knowledge':'shd-knowledge-catalog'};
+    const actions = !cRoutes[doctype]||(actionsByType[doctype]||[]).some(command=>cActionAllowed(command,{...doc,doctype}))?[{label:'Thao tác nghiệp vụ',run:()=>openCommand(doc,refresh)}]:[];
+    if(cRoutes[doctype]){const destination=cWorkspaceDestination(doctype,doc.work_order);actions.push({label:destination?.label||'Về màn làm việc',run:()=>window.location.assign(destination?.url||'/desk/'+cRoutes[doctype]+(doc.work_order?'?work_order_id='+encodeURIComponent(doc.work_order):''))});}
     const add = (types, label, run) => { if (types.includes(doctype)) actions.push({label, run}); };
     if (listView) actions.push({label:'Tạo hồ sơ', run:() => openMaster(refresh)});
     add(['SHD Request'], 'Hàng đợi SLA/ETA', () => frappe.set_route('shd-intake'));
@@ -5047,11 +5920,12 @@
     return actions;
   }
   function primaryWorkspace(doctype, actions) {
+    if(cWorkspaceTypes[doctype])return actions.find(action=>action.label===cWorkspaceDestination(doctype).label)||actions[0];
     const roles = frappe.user_roles || [];
     const canDispatch = frappe.session.user === 'Administrator' ||
       roles.some(role => ['AIS Dispatcher', 'AIS Service Manager'].includes(role));
     const technicianView = roles.includes('AIS Field Technician') && !canDispatch;
-    const preferred = {
+    const preferred = ['SHD Reservation','SHD Material Use','SHD Material Return','SHD Material Plan Line','SHD Stock Review','SHD Demand','SHD Demand Supply','SHD Supply Allocation','SHD Estimate','SHD Charge','SHD Knowledge'].includes(doctype)?'Về màn làm việc':{
       'SHD Request':'Hàng đợi SLA/ETA', 'SHD Incident':'Hàng đợi SLA/ETA',
       'SHD Work Order':technicianView ? 'Tác nghiệp KTV' : 'Lịch điều phối',
       'SHD Visit':'Tác nghiệp KTV', 'SHD Time Log':'Tác nghiệp KTV', 'SHD Technician':'Lịch điều phối',
@@ -5060,6 +5934,43 @@
       'SHD KPI Snapshot':'Báo cáo KPI', 'SHD Charge':'Báo cáo KPI'
     }[doctype];
     return actions.find(action => action.label === preferred) || actions[0];
+  }
+  function prepareCustodyDetail(frm) {
+    if (!['SHD Reservation','SHD Material Use','SHD Material Return'].includes(frm.doctype)) return;
+    frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-dc85d99b43b6.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-75d9478761ce.js','/assets/smart_helpdesk/js/custody_detail.js?v=c-ux-1443a9d109cb.js'], () => {
+      window.shd_custody_detail.render(frm).catch(error => {
+        console.error('C custody render failed:',error.name,error.message);
+        frm.layout.wrapper.show();
+        frm.page.main.find('.shd-custody-detail').text('Chưa tải được giao diện chi tiết. Các trường gốc bên dưới vẫn dùng để đối chiếu.');
+      });
+    });
+  }
+  function prepareDemandDetail(frm) {
+    if (frm.doctype !== 'SHD Demand') return;
+    frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-dc85d99b43b6.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-75d9478761ce.js','/assets/smart_helpdesk/js/demand_detail.js?v=c-ux-3f048016d68d.js'], () => {
+      window.shd_demand_detail.render(frm).catch(() => {
+        frm.layout.wrapper.show();
+        frm.page.main.find('.shd-demand-detail').text('Chưa tải được tổng hợp nhu cầu. Xem các trường gốc để đối chiếu; chưa kết luận số nhận hoặc còn thiếu.');
+      });
+    });
+  }
+  function prepareFinanceDetail(frm) {
+    if (!['SHD Estimate','SHD Charge'].includes(frm.doctype)) return;
+    frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-dc85d99b43b6.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-75d9478761ce.js','/assets/smart_helpdesk/js/finance_detail.js?v=c-ux-aebb21b0fbb5.js'], () => {
+      window.shd_finance_detail.render(frm).catch(() => {
+        frm.layout.wrapper.show();
+        frm.page.main.find('.shd-fin-detail').text('Chưa tải được trang tài chính. Xem trường gốc để đối chiếu; chưa kết luận giá trị hoặc công nợ.');
+      });
+    });
+  }
+  function prepareRemainingCRecord(frm) {
+    if (!['SHD Stock Review','SHD Demand Supply','SHD Knowledge','SHD Material Plan Line','SHD Supply Allocation'].includes(frm.doctype)) return;
+    frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-dc85d99b43b6.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-75d9478761ce.js','/assets/smart_helpdesk/js/c_records.js?v=c-ux-e1316dc7962e.js'], () => {
+      window.shd_c_records.render(frm).catch(() => {
+        frm.layout.wrapper.show();
+        frm.page.main.find('.shd-c-record').text('Chưa đọc được trang chi tiết. Các trường gốc vẫn dùng để đối chiếu; không kết luận số liệu bằng0.');
+      });
+    });
   }
   function prepareRecordForm(frm) {
     ensureWorkspaceStyles();
@@ -5098,6 +6009,10 @@
           return;
         }
         prepareRecordForm(frm);
+        prepareCustodyDetail(frm);
+        prepareDemandDetail(frm);
+        prepareFinanceDetail(frm);
+        prepareRemainingCRecord(frm);
         const actions = workspaceActions(doctype, frm.doc, undefined, false);
         actions.forEach(action => frm.add_custom_button(action.label, action.run, 'Chức năng'));
         const primary = primaryWorkspace(doctype, actions);

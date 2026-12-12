@@ -1,0 +1,64 @@
+/* C01–C06 workspaces, extending the shared M02/M03/M04 module layout. */
+.shd-delivery .shd-delivery-eyebrow{color:#1d4ed8;font-size:11px;font-weight:700;letter-spacing:.09em;margin-bottom:8px}
+.shd-delivery-navigation{padding-bottom:18px;border-bottom:1px solid #e2e8f0}
+.shd-delivery-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;padding:20px;background:#fff;border:1px solid #e2e8f0;border-radius:12px}
+.shd-delivery-filter .frappe-control{margin-bottom:0}
+.shd-delivery-filter .control-label{font-weight:600;color:#334155}
+.shd-delivery-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.shd-delivery-actions .btn{padding:9px 14px;font-weight:600}
+.shd-delivery-notice{margin:16px 0;color:#64748b;font-size:12px;overflow-wrap:anywhere}
+.shd-delivery-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}
+.shd-delivery-metric{padding:18px 20px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;border-top:3px solid #dbeafe}
+.shd-delivery-metric p{color:#475569;margin:0 0 8px;font-weight:600;font-size:12px}
+.shd-delivery-metric strong{display:block;font-size:25px;line-height:1.3;color:#0f172a;font-variant-numeric:tabular-nums}
+.shd-delivery-metric small{display:block;margin-top:8px;color:#64748b;font-size:12px}
+.shd-delivery-panel{padding:20px;background:#fff;border:1px solid #e2e8f0;border-radius:12px}
+.shd-delivery-panel h3{margin:0 0 18px;font-size:18px;font-weight:600}
+.shd-delivery-panel .table-responsive{border:1px solid #e2e8f0;border-radius:8px}
+.shd-delivery-table{margin:0!important;font-size:13px}
+.shd-delivery-table thead{background:#f1f5f9;color:#334155}
+.shd-delivery-table th,.shd-delivery-table td{padding:12px!important;border-top:0!important;border-bottom:1px solid #e2e8f0;vertical-align:middle!important}
+.shd-delivery-table tbody tr:last-child td{border-bottom:0}
+.shd-delivery-table tbody tr:hover{background:#f8fafc}
+.shd-delivery-table td{max-width:320px;overflow-wrap:anywhere}
+.shd-delivery-table td .btn-link{text-align:left;white-space:normal;font-size:12px}
+.shd-delivery-number{text-align:right;font-variant-numeric:tabular-nums}
+.shd-delivery-badge{display:inline-block;white-space:nowrap;font-size:11px;font-weight:600;border-radius:6px;background:#fffbeb;color:#92400e;padding:4px 8px}
+.shd-delivery-badge.is-good{background:#ecfdf5;color:#047857}
+.shd-delivery-badge.is-muted{background:#f1f5f9;color:#475569}
+.shd-delivery-empty{padding:36px 22px;text-align:center;color:#64748b;background:#fff;border:1px dashed #cbd5e1;border-radius:12px}
+.shd-delivery-pagination{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:18px}
+@media(max-width:600px){.shd-delivery-filters{grid-template-columns:1fr;padding:14px}.shd-delivery-summary{grid-template-columns:1fr 1fr;gap:8px}.shd-delivery-metric{padding:12px}.shd-delivery-metric strong{font-size:20px}.shd-delivery-panel{padding:12px}.shd-delivery-navigation .btn{flex:1 1 45%;white-space:normal}.shd-delivery-actions .btn{width:100%}}
+
+.shd-delivery .btn-primary{background:#1d4ed8!important;border-color:#1d4ed8!important;color:#fff!important}
+.shd-delivery .btn-primary:hover{background:#1e40af!important}
+
+.shd-delivery-case-context{font-size:15px;font-weight:600;color:#0f172a;overflow-wrap:anywhere;margin:12px 0}
+
+/* C-only accessibility/readability: source names, timelines, SOP structure and keyboard focus. */
+.shd-c-reference{display:block;font-size:11px;color:#52657d;overflow-wrap:anywhere}
+.shd-c-work-order-choice{display:block;width:100%;text-align:left;white-space:normal;margin:8px 0;padding:12px;line-height:1.6}
+.shd-c-journey{list-style:none;padding:0 0 0 18px;border-left:3px solid #bfdbfe;margin:18px 0}
+.shd-c-journey li{position:relative;padding:0 0 22px 18px;overflow-wrap:anywhere}
+.shd-c-journey li:before{content:'';position:absolute;left:-25px;top:6px;background:#1d4ed8;border:3px solid white;border-radius:50%;width:12px;height:12px;box-shadow:0 0 0 1px #bfdbfe}
+.shd-c-facts{display:grid;gap:10px}.shd-c-facts>div{padding:10px;background:#f8fafc;border-radius:8px}.shd-c-facts dd{margin:5px 0 0;overflow-wrap:anywhere}
+.shd-sop-content{overflow-wrap:anywhere}.shd-sop-content table{border-collapse:collapse;width:100%;margin:14px 0}.shd-sop-content td,.shd-sop-content th{border:1px solid #cbd5e1;padding:10px;vertical-align:top}.shd-sop-content pre{white-space:pre-wrap}
+:is(.shd-delivery,.shd-c-record,.shd-fin-detail,.shd-demand-detail,.shd-custody-detail) :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}
+:is(.shd-c-record,.shd-fin-detail,.shd-demand-detail,.shd-custody-detail) :is(a,summary){min-height:24px;line-height:1.65}
+.shd-delivery details summary{cursor:pointer;color:#164dba;min-height:28px}.shd-delivery details p{font-size:12px;margin:8px 0}
+@media(max-width:400px){.shd-delivery-summary{grid-template-columns:1fr}.shd-delivery-filter{min-width:0}.shd-delivery-filter .frappe-control{max-width:100%}}
+
+/* Read-only G4/G5 comparisons, within C cards and panels. */
+.shd-cmp-table{overflow:auto;max-width:100%;border:1px solid #dbe4ef;border-radius:8px;margin:14px 0}
+.shd-cmp-table table{width:100%;min-width:640px;border-collapse:collapse;font-size:13px}
+.shd-cmp-table th,.shd-cmp-table td{padding:12px;border-bottom:1px solid #dbe4ef;text-align:left;vertical-align:top}
+.shd-cmp-table th{background:#f1f5f9;color:#334155}.shd-cmp-table small{display:block;color:#52657d;margin-top:5px}
+.shd-cmp-muted{font-size:12px;color:#52657d}.shd-cmp-note{padding:12px;background:#fff7ed;color:#92400e;border-radius:8px}
+.shd-cmp-good{padding:12px;background:#ecfdf5;color:#166534;border-radius:8px}.shd-cmp-highlight{padding:14px;background:#eff6ff;border-radius:8px}
+.shd-estimate-compare-picker{margin:8px 0 16px;max-width:100%}.shd-estimate-diff{overflow-wrap:anywhere}
+.shd-delivery .shd-c-worklist{margin:18px 0;min-width:0}
+.shd-delivery .shd-c-worklist summary{font-size:16px;font-weight:600}
+.shd-delivery .shd-c-worklist .shd-c-table{overflow:auto;max-width:100%;margin-top:12px}
+.shd-delivery .shd-c-worklist table{min-width:720px;margin:0}
+.shd-delivery .shd-c-worklist :is(td,th){white-space:normal;overflow-wrap:anywhere;vertical-align:top;min-width:100px;max-width:320px}
+.shd-delivery .shd-c-worklist .form-control{width:min(100%,420px);min-width:0}

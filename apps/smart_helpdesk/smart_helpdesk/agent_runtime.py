@@ -320,12 +320,25 @@ def _finalize(run_id,token):
     ctx=agent_tools.Context(data(run.context))
     agent_tools.revalidate(ctx,data(run.versions))
     sources=data(run.sources) or []
+    if run.intent == "US-46":
+        sources = agent_tools.pm_finding_sources(
+            sources, data(run.observations) or [], ctx.values.get("pm_occurrence_id"),
+        )
     if contains_control_instruction(run.objective) or any(contains_control_instruction(source["text"]) for source in sources):
         raise ValueError("UNTRUSTED_MODEL_INPUT")
     model_sources=[]
     remaining=2200 if previous_attempts else 5000
     truncated=False
-    for source in sorted(sources,key=lambda s:0 if s["doctype"]=="SHD Knowledge Chunk" else 1):
+    history_ids = assistant.history_citations(sources) if run.intent == "US-42" else []
+    priority_ids = (
+        [source["source_id"] for source in sources if source["doctype"] == "SHD Finding"]
+        if run.intent == "US-46" else history_ids
+    )
+    priority = {source_id: index for index, source_id in enumerate(priority_ids)}
+    for source in sorted(sources, key=lambda row: priority.get(
+            row["source_id"], len(priority) + (row["doctype"] != "SHD Knowledge Chunk"))):
+        if source["doctype"] == "SHD Equipment":
+            continue
         body=source["text"][:1000].encode("utf-8")[:remaining].decode("utf-8",errors="ignore")
         truncated|=len(body)<len(source["text"])
         if body:
@@ -376,6 +389,10 @@ def _finalize(run_id,token):
             answer["missing"].append("UNSUPPORTED_CITATION: một số nhận định không khớp trích dẫn đã bị loại; cần xác minh lại.")
     else:
         answer,used={"claims":[],"missing":["Chưa có bằng chứng đủ quyền và hiệu lực."],"conflicts":[]},0
+    selected = [claim["source_id"] for claim in answer["claims"]]
+    answer["claims"] = assistant.render_citations(priority_ids + selected, sources)
+    if run.intent == "US-42" and not history_ids:
+        answer["missing"].insert(0, "Chưa tìm thấy hồ sơ khôi phục sau sửa chữa trong lịch sử đã kiểm tra.")
     frappe.db.commit()  # End the old read snapshot before checking revocation and lease.
     run=_leased(run_id,token)
     agent_tools.revalidate(agent_tools.Context(data(run.context)),data(run.versions))
@@ -383,20 +400,24 @@ def _finalize(run_id,token):
     for observation in data(run.observations) or []:
         if observation["result"]["status"]=="error":
             answer["missing"].append(observation["tool"]+": "+(observation.get("reason") or observation["result"]["code"]))
+        elif observation["tool"] == "get_pm_findings" and not observation["result"]["data"]["findings"]:
+            answer["missing"].insert(0, "Chưa ghi nhận phát hiện cho kỳ bảo trì đã chọn trong phạm vi đọc.")
     if flags.get("retrieval",{}).get("conflicts"):
         answer["conflicts"].append("Các nguồn đang hiệu lực có thông số mâu thuẫn; cần reviewer xác minh.")
     if flags.get("retrieval",{}).get("missing") or flags.get("retrieval",{}).get("hit_count")==0:
         answer["missing"].append("Chưa có chỉ mục tri thức hiệu lực phù hợp.")
-    if truncated or remaining==0 or flags.get("history_limited") or flags.get("retrieval",{}).get("limited"):
+    if truncated or remaining==0 or flags.get("history_limited") or flags.get("pm_findings_limited") or flags.get("retrieval",{}).get("limited"):
         answer["missing"].append("Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ.")
     answer["missing"]=list(dict.fromkeys(answer["missing"]))[:8]
     answer["conflicts"]=list(dict.fromkeys(answer["conflicts"]))[:8]
+    assistant.verify(answer, sources)
     counters=data(run.counters)
     counters["tokens"]=counters["tokens"]-reserve+used
     counters["active_ms"]+=int((time.monotonic()-started)*1000)
     _budget(counters)
     save(step,{"status":"Completed","error_code":None,"observation":{"token_count":used,"claim_count":len(answer["claims"])}})
-    save(run,{"answer":answer,"counters":counters})
+    save(run,{"answer":answer,"counters":counters,
+              "details": {**(data(run.details) or {}), "grounding_version": assistant.GROUNDING_VERSION}})
     checkpoint(run,"verified_answer")
     frappe.db.commit()
 

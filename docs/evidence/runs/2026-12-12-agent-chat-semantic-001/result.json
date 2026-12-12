@@ -1,0 +1,80 @@
+{
+  "run_id": "2026-12-12-agent-chat-semantic-001",
+  "started_at": "2026-12-12T03:24:34.703Z",
+  "finished_at": "2026-12-12T03:24:58.439Z",
+  "task_ids": [
+    "CHAT-CONTEXT-01",
+    "CHAT-CONTEXT-02",
+    "CHAT-CONTEXT-03",
+    "CHAT-CONTEXT-04",
+    "CHAT-CONTEXT-05",
+    "CHAT-CONTEXT-06"
+  ],
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "artifact_ref": "Bản nháp schema labels; các câu trả lời lưu trong archive của lần chạy."
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "transport": "Chrome DevTools Protocol",
+    "routing_provider": "AWS Bedrock Converse, configured demo model"
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --conversation-only",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "CHAT-CONTEXT-01",
+      "status": "FAIL",
+      "expected": "Trả lời mã WO là gì rồi dùng khung giờ và kỹ năng đã nhập",
+      "actual": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'clarify'\n- 'explain'\n"
+    },
+    {
+      "test_id": "CHAT-CONTEXT-02",
+      "status": "PASS",
+      "expected": "Hai câu hỏi đang dở giữ thông tin riêng khi chuyển nghiệp vụ",
+      "actual": "Ngày, giờ và kỹ năng chỉ thuộc câu hỏi lịch. Câu SOP vẫn yêu cầu mã thiết bị."
+    },
+    {
+      "test_id": "CHAT-CONTEXT-03",
+      "status": "PASS",
+      "expected": "Câu ngoài phạm vi và câu vượt quyền không tự nối lượt đang dở",
+      "actual": "Câu bị từ chối không chạy tra lịch. Câu quay lại khôi phục đúng thông tin chờ."
+    },
+    {
+      "test_id": "CHAT-CONTEXT-04",
+      "status": "PASS",
+      "expected": "Cuộc trò chuyện mới có ngữ cảnh riêng",
+      "actual": "Phiên mới cần nhập lại ngày, giờ, kỹ năng và mã lệnh."
+    },
+    {
+      "test_id": "CHAT-CONTEXT-05",
+      "status": "FAIL",
+      "expected": "Nhận ra lịch làm và hướng dẫn lấy mã qua cách diễn đạt mới",
+      "actual": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'clarify'\n- 'explain'\n"
+    },
+    {
+      "test_id": "CHAT-CONTEXT-06",
+      "status": "FAIL",
+      "expected": "Cách nói mới vẫn đi qua phân quyền và giới hạn nghiệp vụ",
+      "actual": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'clarify'\n- 'denied'\n"
+    }
+  ],
+  "overall_status": "FAIL",
+  "evidence_archive": {
+    "directory": "agent-chat-semantic-001",
+    "steps": "steps.json",
+    "screenshots": "screenshots/"
+  },
+  "limitations": [
+    "Bản nháp trước khi tách rõ loại câu hỏi và mã trường trong đầu ra Bedrock. Không dùng làm bằng chứng cho bản hiện hành."
+  ]
+}

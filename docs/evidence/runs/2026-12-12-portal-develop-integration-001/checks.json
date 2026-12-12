@@ -1,0 +1,92 @@
+{
+  "success": true,
+  "recorded_at": "2026-12-12T13:41:18.916110+07:00",
+  "checks": [
+    {
+      "command": "node scripts\\tests\\check_c_navigation.cjs",
+      "exit_code": 0,
+      "stdout": "{\"status\":\"PASS\",\"checks\":68,\"layer\":\"C navigation matched to shipped Page role JSON\",\"limitations\":\"Presentation only; does not prove user grants, server Page/API permissions or browser acceptance.\"}\n"
+    },
+    {
+      "command": "node scripts\\tests\\check_c_ui.cjs",
+      "exit_code": 0,
+      "stdout": "{\"status\":\"PASS\",\"checks\":18,\"layer\":\"offline C display\",\"limitations\":\"No DOM sanitizer, native permissions, browser or WCAG certification.\"}\n"
+    },
+    {
+      "command": "node scripts\\tests\\check_estimate_price_suggestions.cjs",
+      "exit_code": 0,
+      "stdout": "{\"status\":\"PASS\",\"cases\":[\"auto-fill-and-render\",\"manual-price-preserved\",\"manual-price-after-quantity-change\",\"auto-price-invalidated-on-quantity-change\",\"no-price-is-not-zero\",\"return-to-valid-quantity\",\"late-response-does-not-overwrite-manual-input\",\"ambiguous-price\",\"explicit-zero-price\",\"wrong-work-order-response\"],\"layer\":\"offline UI async\"}\n"
+    },
+    {
+      "command": "node scripts\\tests\\check_knowledge_family.cjs",
+      "exit_code": 0,
+      "stdout": "{\"status\":\"PASS\",\"checks\":14,\"layer\":\"pure Knowledge family filter\",\"limitations\":\"No native query permissions or browser acceptance inferred.\"}\n"
+    },
+    {
+      "command": "node scripts\\tests\\check_purchase_supply_dialog.cjs",
+      "exit_code": 0,
+      "stdout": "{\"status\":\"PASS\",\"layer\":\"offline JS forms\",\"checks\":414,\"limitations\":\"Mocked schema/default/menu and payload adapter; no live HTTP, native permission or DB writes.\"}\n"
+    },
+    {
+      "command": "node scripts\\tests\\test_input_assist_ui.cjs",
+      "exit_code": 0,
+      "stdout": "{\"scope\":\"input_assist_ui_helpers\",\"success\":true,\"checks\":{\"two_seconds_rounds_down_below_server_limit\":true,\"three_seconds_rounds_down\":true,\"subtract_confirmed_logs\":true,\"no_negative_time\":true,\"no_fabricated_time_without_timestamps\":true,\"cap_to_authorized_remaining\":true,\"retry_keeps_timestamp\":true,\"retry_keeps_key\":true,\"changed_business_input_gets_new_timestamp\":true,\"success_releases_timestamp\":true}}\n"
+    },
+    {
+      "command": "node scripts\\tests\\test_operations_ui.cjs",
+      "exit_code": 0,
+      "stdout": "{\"scope\":\"operations_ui_regression\",\"success\":true,\"checks\":{\"hidden_context_link_has_no_input_and_never_throws\":true,\"readonly_acceptance_link_has_no_input_and_never_throws\":true,\"section_control_is_ignored\":true,\"unsupported_native_control_is_not_modified\":true,\"user_title_keeps_native_search_and_original_id\":true,\"wait_owner_uses_service_owner_not_document_creator\":true,\"wait_owner_without_assignment_uses_current_operator\":true}}\n"
+    }
+  ],
+  "syntax": {
+    "python": 188,
+    "javascript": 26,
+    "conflict_markers": []
+  },
+  "native_checks": 33,
+  "merge": {
+    "base": "35b9f7472a62340d7643820dd3a4b1ea380bc2aa",
+    "snapshot_commit": "28b7a552d84cef327fc3a411fb9a420f90934d80",
+    "conflict_resolved": [
+      "apps/smart_helpdesk/smart_helpdesk/staff_home.py"
+    ],
+    "changed_from_initial_snapshot": [
+      "apps/smart_helpdesk/smart_helpdesk/hooks.py",
+      "apps/smart_helpdesk/smart_helpdesk/install.py",
+      "apps/smart_helpdesk/smart_helpdesk/staff_home.py",
+      "docs/decisions/customer-portal.md",
+      "docs/delivery/README.md",
+      "docs/delivery/customer-portal/acceptance.md",
+      "docs/delivery/customer-portal/plan.md"
+    ],
+    "incoming_changes_outside_remaining_snapshot_unchanged": true
+  },
+  "scope": "Seven offline source/component scripts, syntax checks and33 native/security/routing assertions passed. Browser harnesses were not rerun or installed; their initial dependency failures are retained separately.",
+  "not_run_browser_harnesses": [
+    {
+      "command": "node scripts\\tests\\check_agent_chat.cjs",
+      "status": "BLOCKED",
+      "actual": "Stopped at module loading: playwright is unavailable. No browser session, provider call or business write ran. Not retried with another browser/profile; user browser policy remains in force."
+    },
+    {
+      "command": "node scripts\\tests\\check_agent_ui.cjs",
+      "status": "BLOCKED",
+      "actual": "Stopped at module loading: playwright is unavailable. No browser session, provider call or business write ran. Not retried with another browser/profile; user browser policy remains in force."
+    },
+    {
+      "command": "node scripts\\tests\\check_business_chrome.cjs",
+      "status": "BLOCKED",
+      "actual": "Stopped at module loading: playwright is unavailable. No browser session, provider call or business write ran. Not retried with another browser/profile; user browser policy remains in force."
+    }
+  ],
+  "documentation": {
+    "exit_code": 0,
+    "stdout": "Documentation checks passed: 28 managed documents; manifest, local paths, authorities and redirects valid.\nScope: adopted legacy files checked for existence only; no remote URL, heading-anchor or runtime verification."
+  },
+  "publication": {
+    "secret_literal_findings": 0,
+    "staged_pr_diff_check": 0,
+    "unresolved_conflicts": [],
+    "scope": "Only remaining snapshot files plus new integration evidence; incoming develop code retained except documented shared-file integration."
+  }
+}

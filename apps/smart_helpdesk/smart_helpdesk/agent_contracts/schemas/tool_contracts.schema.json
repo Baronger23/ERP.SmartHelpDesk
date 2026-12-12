@@ -1178,21 +1178,29 @@
                         "maxLength": 128
                       },
                       "severity": {
-                        "type": "string",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
                         "enum": [
                           "LOW",
                           "MEDIUM",
                           "HIGH",
-                          "URGENT"
+                          "URGENT",
+                          null
                         ]
                       },
                       "outcome": {
-                        "type": "string",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
                         "enum": [
                           "OPEN",
                           "FOLLOW_UP",
                           "INCIDENT",
-                          "RESOLVED"
+                          "RESOLVED",
+                          null
                         ]
                       }
                     },
@@ -1417,7 +1425,10 @@
                         "maxLength": 128
                       },
                       "deadline": {
-                        "type": "string",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
                         "format": "date-time"
                       },
                       "source_event_refs": {

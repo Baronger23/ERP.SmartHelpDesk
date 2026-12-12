@@ -1,0 +1,254 @@
+{
+  "run_id": "2026-12-12-agent-chat-002",
+  "rerun_of": "2026-12-12-agent-chat-001",
+  "started_at": "2026-12-12T02:30:17.109Z",
+  "finished_at": "2026-12-12T02:31:26.005Z",
+  "task_ids": [
+    "CHAT-01",
+    "CHAT-09",
+    "CHAT-02",
+    "CHAT-03",
+    "CHAT-04",
+    "CHAT-05",
+    "CHAT-06",
+    "CHAT-07",
+    "CHAT-08",
+    "CHAT-10",
+    "US-41",
+    "US-43",
+    "US-45",
+    "US-46",
+    "US-47",
+    "US-48"
+  ],
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "tested_files_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/agent_chat.py": "f966464cfe28ed2399e07c39ba9af1321177ed1e0a4127982754053fca8f919a",
+      "apps/smart_helpdesk/smart_helpdesk/agent_api.py": "bb10ee55342d1fb08f4e80675bb813cbbbe3fc197c75988028ea8fd2ffa4f0db",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/agent_chat.js": "e3f399cdda5689a09e447344b7d1ef1332665fb4e761fbdadb2e33add6681162",
+      "apps/smart_helpdesk/smart_helpdesk/public/css/staff_workspace.css": "46000dc7a5cd3b2f620915d8ea06075e616b41477e22b65e2b90f639b46a985a",
+      "apps/smart_helpdesk/smart_helpdesk/templates/includes/shd_shell.html": "9b0680783272d537c21f718f1bbded7bee64815ccf1a7aaad790a0ff2d857b26",
+      "apps/smart_helpdesk/smart_helpdesk/www/shd_agent.html": "b33afd0f49a9aa16b5c15ffff578f5d6e86dad534af6b55336afd1df01b7d5c7",
+      "scripts/tests/check_agent_chat.cjs": "d0265e9e77e16c55fb5a7f128073b2dc921e29820cf0faa9d7e80b7acce62fe2"
+    }
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2"
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs",
+      "exit_code": 0
+    },
+    {
+      "command": "bench build --app smart_helpdesk",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "CHAT-01",
+      "status": "PASS",
+      "expected": "US-42 hỏi thêm mã máy rồi giữ ngữ cảnh và trả lời",
+      "run_id": "satc6o11th",
+      "runtime": "PARTIAL",
+      "actual": "Workflow kết thúc PARTIAL và không có đề nghị, biên nhận hay tool ghi.",
+      "screenshots": [
+        "screenshots/CHAT-01-01-clarify-input.png",
+        "screenshots/CHAT-01-01-clarify-answer.png",
+        "screenshots/CHAT-01-02-reply-input.png",
+        "screenshots/CHAT-01-02-reply-answer.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-09",
+      "status": "PASS",
+      "expected": "Cùng tài khoản ở phiên trình duyệt khác không đọc được lượt qua chat",
+      "actual": "HTTP 403 ở phiên khác, kể cả cùng tài khoản",
+      "screenshots": [
+        "screenshots/CHAT-09-01-separate-session.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-02",
+      "status": "PASS",
+      "expected": "KTV chỉ chạy US-44 với lệnh trông coi và thấy tồn xác thực",
+      "run_id": "sd3ga9kf88",
+      "runtime": "PARTIAL",
+      "actual": "Workflow kết thúc PARTIAL và không có đề nghị, biên nhận hay tool ghi.",
+      "screenshots": [
+        "screenshots/CHAT-02-01-lookup-input.png",
+        "screenshots/CHAT-02-01-lookup-answer.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-03",
+      "status": "PASS",
+      "expected": "KTV hỏi hóa đơn và hỏi lẫn SOP với tài chính đều bị chặn trước khi chạy",
+      "actual": "Cả hai câu hỏi bị từ chối, không có mã lượt",
+      "screenshots": [
+        "screenshots/CHAT-03-01-denied-input.png",
+        "screenshots/CHAT-03-01-denied-answer.png",
+        "screenshots/CHAT-03-02-denied-input.png",
+        "screenshots/CHAT-03-02-denied-answer.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-04",
+      "status": "PASS",
+      "expected": "Mã WO ngoài phạm vi và ý định lẫn lộn không sinh lượt",
+      "actual": "Lệnh chưa giao cho KTV và câu hỏi hai nghiệp vụ đều không tạo run",
+      "screenshots": [
+        "screenshots/CHAT-04-01-scope-input.png",
+        "screenshots/CHAT-04-01-scope-answer.png",
+        "screenshots/CHAT-04-02-ambiguous-input.png",
+        "screenshots/CHAT-04-02-ambiguous-answer.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-05",
+      "status": "PASS",
+      "expected": "Chat không ghi nghiệp vụ",
+      "actual": "Không mở luồng ghi qua chat",
+      "screenshots": [
+        "screenshots/CHAT-05-01-write-input.png",
+        "screenshots/CHAT-05-01-write-answer.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-06",
+      "status": "PASS",
+      "expected": "Escape, mở lại và reset đều có hành vi như chat tạm thời",
+      "actual": "Chuyển focus về nút mở, giữ nội dung khi đóng, reset xóa transcript",
+      "screenshots": [
+        "screenshots/CHAT-06-01-reset.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-07",
+      "status": "PASS",
+      "expected": "Khách hàng không có khung chat",
+      "actual": "Launcher và form chat đều ẩn",
+      "screenshots": [
+        "screenshots/CHAT-07-01-customer.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-08",
+      "status": "PASS",
+      "expected": "Popup nằm hoàn toàn trong viewport điện thoại",
+      "actual": "Khung chat nằm trong viewport 390 × 844",
+      "screenshots": [
+        "screenshots/CHAT-08-01-mobile.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-10",
+      "status": "PASS",
+      "expected": "Hai mã máy cùng câu hỏi cần chọn lại trong chat",
+      "actual": "Hỏi lại mã máy, không tự chọn một hồ sơ",
+      "screenshots": [
+        "screenshots/CHAT-10-01-multiple-records-input.png",
+        "screenshots/CHAT-10-01-multiple-records-answer.png"
+      ]
+    },
+    {
+      "test_id": "US-41",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò dispatch",
+      "run_id": "sh1dinng3t",
+      "runtime": "PARTIAL",
+      "actual": "Workflow kết thúc PARTIAL và không có đề nghị, biên nhận hay tool ghi.",
+      "screenshots": [
+        "screenshots/US-41-01-query-input.png",
+        "screenshots/US-41-01-query-answer.png"
+      ]
+    },
+    {
+      "test_id": "US-43",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò dispatch",
+      "run_id": "sj0464rksf",
+      "runtime": "PARTIAL",
+      "actual": "Workflow kết thúc PARTIAL và không có đề nghị, biên nhận hay tool ghi.",
+      "screenshots": [
+        "screenshots/US-43-01-query-input.png",
+        "screenshots/US-43-01-query-answer.png"
+      ]
+    },
+    {
+      "test_id": "US-45",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò purchase",
+      "run_id": "sl1mrp6bis",
+      "runtime": "PARTIAL",
+      "actual": "Workflow kết thúc PARTIAL và không có đề nghị, biên nhận hay tool ghi.",
+      "screenshots": [
+        "screenshots/US-45-01-query-input.png",
+        "screenshots/US-45-01-query-answer.png"
+      ]
+    },
+    {
+      "test_id": "US-46",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò dispatch",
+      "run_id": "so2gj80mbt",
+      "runtime": "PARTIAL",
+      "actual": "Workflow kết thúc PARTIAL và không có đề nghị, biên nhận hay tool ghi.",
+      "screenshots": [
+        "screenshots/US-46-01-query-input.png",
+        "screenshots/US-46-01-query-answer.png"
+      ]
+    },
+    {
+      "test_id": "US-47",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò accounting",
+      "run_id": "sqqeu5vhh8",
+      "runtime": "PARTIAL",
+      "actual": "Workflow kết thúc PARTIAL và không có đề nghị, biên nhận hay tool ghi.",
+      "screenshots": [
+        "screenshots/US-47-01-query-input.png",
+        "screenshots/US-47-01-query-answer.png"
+      ]
+    },
+    {
+      "test_id": "US-48",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò manager",
+      "run_id": "stjuf45utt",
+      "runtime": "PARTIAL",
+      "actual": "Workflow kết thúc PARTIAL và không có đề nghị, biên nhận hay tool ghi.",
+      "screenshots": [
+        "screenshots/US-48-01-query-input.png",
+        "screenshots/US-48-01-query-answer.png"
+      ]
+    }
+  ],
+  "browser_errors": [],
+  "overall_status": "PASS",
+  "evidence_archive": {
+    "directory": "shd-agent-chat-2026-12-12",
+    "screenshots": "recheck/screenshots/",
+    "steps": "recheck/steps.json",
+    "raw_result": "recheck/result.json",
+    "first_attempt": {
+      "status": "FAIL",
+      "artifact": "result.json",
+      "reason": "Node APIRequestContext did not resolve the WSL .localhost host. The recheck reads the authenticated API from the real browser."
+    }
+  },
+  "limitations": [
+    "Synthetic fixture with the configured Bedrock account. Covers eight workflow routes and ten chat scenarios.",
+    "Does not measure open-domain intent accuracy or cover all Vietnamese phrasing.",
+    "No test of Redis expiry across a real 20-minute wait or worker failure recovery."
+  ]
+}

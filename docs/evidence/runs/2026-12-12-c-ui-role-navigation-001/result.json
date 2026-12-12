@@ -1,0 +1,100 @@
+{
+  "run_id": "2026-12-12-c-ui-role-navigation-001",
+  "started_at": "2026-12-11T19:50:41.242Z",
+  "finished_at": "2026-12-11T19:53:46.599972+00:00",
+  "task_ids": [
+    "T42",
+    "UI-G1",
+    "UI-G7"
+  ],
+  "overall_status": "PARTIAL",
+  "layer": [
+    "offline",
+    "native-read",
+    "browser"
+  ],
+  "code_ref": {
+    "head": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/c-ui-workspaces",
+    "dirty": true,
+    "manifest": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-role-navigation\\source-manifest.json"
+  },
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "port": 8000,
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "browser": "Chrome extension 3"
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_c_navigation.cjs",
+      "exit_code": 0,
+      "checks": 68
+    },
+    {
+      "command": "node scripts/tests/check_purchase_supply_dialog.cjs",
+      "exit_code": 0,
+      "checks": 130
+    },
+    {
+      "command": "node scripts/tests/check_c_ui.cjs",
+      "exit_code": 0,
+      "checks": 18
+    },
+    {
+      "command": "node scripts/tests/check_knowledge_family.cjs",
+      "exit_code": 0,
+      "checks": 14
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "actual": "21 managed documents passed"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "C-NAV-LAN",
+      "status": "PASS",
+      "screens": [
+        1,
+        2,
+        3
+      ],
+      "actual": "Kho/mua only; demand back preserves WO"
+    },
+    {
+      "id": "C-NAV-THAO",
+      "status": "PASS",
+      "screens": [
+        4,
+        5,
+        6
+      ],
+      "actual": "Finance only; existing Material Use back preserves WO"
+    },
+    {
+      "id": "PRESERVATION",
+      "status": "PASS",
+      "artifact": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-role-navigation\\preservation.json"
+    }
+  ],
+  "browser": {
+    "screens": 6,
+    "steps": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-role-navigation\\steps.json",
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-role-navigation\\screens.html",
+    "new_transactions": 0,
+    "new_grants": 0
+  },
+  "limitations": [
+    "Other role combinations verified offline only; not all-persona browser acceptance",
+    "No new server authority or scope gate; presentation follows shipped Page roles",
+    "Full G1 quantities, purchase approval money context and G7 keyboard/responsive/errors remain",
+    "Network instability excluded"
+  ]
+}

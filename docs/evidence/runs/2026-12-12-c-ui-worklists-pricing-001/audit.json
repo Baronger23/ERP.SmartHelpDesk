@@ -1,0 +1,62 @@
+[
+  {
+    "ui": "M05 — kho và kế hoạch",
+    "finding": "Phải tự tìm WO; ca chưa khai vật tư dễ bị hiểu là đã đủ hàng.",
+    "solution": "Danh sách ca có tên và gợi ý chưa khai kế hoạch/kiểm kê/đối chiếu custody; mở ca điền đúng WO.",
+    "verification": "Browser Mai + native Lan/Nam. Lượng thực đếm, lượng giữ/dùng/trả vẫn do người thao tác xác nhận."
+  },
+  {
+    "ui": "Giữ chỗ, chuyển, dùng, trả",
+    "finding": "Nguồn mở từ detail đã tự điền item/kho/WO; lượng và nơi nhận có thể có nhiều lựa chọn hợp lệ.",
+    "solution": "Giữ cách lấy context và giới hạn nguồn hiện có; không tự điền lượng tiêu hao hoặc lượng trả từ lượng ban đầu.",
+    "verification": "Source audit trong operations.js/custody_detail.js; không chạy lại giao dịch C01."
+  },
+  {
+    "ui": "Kiểm kê và duyệt kiểm kê",
+    "finding": "Đã có preview số đếm, nguồn chứng từ, bằng chứng và revision; người dùng cần nhận biết hồ sơ đang chờ.",
+    "solution": "Danh sách M05 chỉ ra kiểm kê Pending; giữ số đếm trống khác0 và quyền duyệt chéo hiện có.",
+    "verification": "Source audit + native queue; không tạo/duyệt phiếu kiểm kê mới."
+  },
+  {
+    "ui": "M06 — nhu cầu, nguồn mua và phân bổ",
+    "finding": "Cũng phải nhớ WO; chưa có bước vào từ danh sách công việc.",
+    "solution": "Danh sách nêu ca có nhu cầu chưa kết thúc và ca chỉ tra cứu; mở ca có sẵn nguồn mua, không mặc định mua thêm.",
+    "verification": "Browser Mai chuyển M05→M06 + native Hùng."
+  },
+  {
+    "ui": "Chuẩn bị mua, duyệt, nhận tốt/lỗi, trả lỗi",
+    "finding": "Lượng thiếu, nguồn PO, kho lỗi, binding/revision đã được đọc; đơn giá và ngày giao còn nhập tay.",
+    "solution": "Giữ preview nguồn và tiền tệ. Giá mua cần báo giá nhà cung cấp; không dùng giá bán/giá vốn hoặc tự chọn ETA thay cam kết.",
+    "verification": "Source audit purchase_queries.py/operations.js; chưa thêm tích hợp báo giá nhà cung cấp."
+  },
+  {
+    "ui": "M07 — danh sách việc tài chính",
+    "finding": "Không thấy việc chưa dự toán/chờ duyệt/chờ đối soát/hóa đơn.",
+    "solution": "Gợi ý bước xử lý từ hồ sơ trong quyền; công việc có invoice ưu tiên xem công nợ, không suy invoice mất hiệu lực khi quote cũ hết hạn.",
+    "verification": "Browser Mai/Thảo + native tests. Gợi ý chưa phải lệnh được phép thực thi."
+  },
+  {
+    "ui": "Lập dự toán",
+    "finding": "Không tra giá, phải tìm mã và nhập giá tay.",
+    "solution": "WO lấy từ danh sách; nguồn giá bán tham khảo; gợi ý cho ô trống từ bảng giá native đọc được hoặc dự toán Approved hiện hành cùng company/customer/site/item/quantity. Có nguồn và hạn.",
+    "verification": "Browser Thảo:150000 tự điền, đổi lượng2 xóa giá, giữ giá tay170000, preview150000; native lịch sử giá."
+  },
+  {
+    "ui": "Đối soát phí / hóa đơn / thu tiền",
+    "finding": "Đối soát đã lấy nguồn và giá từ dự toán; bảng giá hóa đơn có default server; thanh toán vẫn native.",
+    "solution": "Danh sách hướng tới nguồn phí và invoice; giữ giá đã duyệt, không tự phân loại phí, submit invoice hay thu tiền.",
+    "verification": "Source audit commercial.py/finance_queries.py/operations.js; không tạo invoice/payment trong lượt này."
+  },
+  {
+    "ui": "M09 — catalog / nháp / công bố",
+    "finding": "Có danh mục nhưng phải tự đổi bộ lọc mới thấy nháp cần xem.",
+    "solution": "Thêm danh sách nháp/công bố theo quyền và gợi ý người khác duyệt; author scope và lesson-WO hiện có giữ nguyên.",
+    "verification": "Browser Mai + native Nam chỉ thấy Published hiện hành; chưa công bố/ghi Knowledge mới."
+  },
+  {
+    "ui": "11 trang chi tiết C và chuyển module",
+    "finding": "Detail có hồ sơ nguồn; chuyển bằng link giữa các workspace làm mất WO do router bỏ query.",
+    "solution": "Liên kết giữ WO và hook route_options/on_page_show của C; source/query permissions vẫn kiểm server.",
+    "verification": "Browser giữ TH02 khi M05→M06→M07; 11 detail chỉ rà mã nguồn, không tuyên bố browser retest hết."
+  }
+]

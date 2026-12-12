@@ -1,0 +1,76 @@
+{
+  "run_id": "2026-12-12-source-conflict-us42-001",
+  "started_at": "2026-12-12T04:01:48.469Z",
+  "finished_at": "2026-12-12T04:02:06.805Z",
+  "task_ids": [
+    "SRC-CONFLICT-42"
+  ],
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "tested_runtime_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/agent_chat.py": "be148261b497177c63b8dc096a5256f67f029b043d51d684f2edb6fc7b2f4610",
+      "apps/smart_helpdesk/smart_helpdesk/agent_runtime.py": "42185163591a6f915e9d4330b559a49b931b600479e7c29734521b5b4bba4537",
+      "apps/smart_helpdesk/smart_helpdesk/agent_tools.py": "cbf91787cd4cc6b0bc099dda429771c9b2b53b8080fd01d40693cbc796eb5e24",
+      "apps/smart_helpdesk/smart_helpdesk/agent_api.py": "cd843570591db8632a1aaa6c2f99e78834cf58cd6bb0078d3199ecbc273bb3e3",
+      "apps/smart_helpdesk/smart_helpdesk/assistant.py": "68c410349e5687d4c7f7d7c5f521cb109e02bf75a40a6887136db7885c43d440",
+      "apps/smart_helpdesk/smart_helpdesk/ai_context.py": "703d2a250d17ffe898e34459d2af44cca14b88f6507bceee033ac8b6a4afb346",
+      "apps/smart_helpdesk/smart_helpdesk/rag.py": "3f59c23857dc1137196a9d40fe7c37675c08ea21a06ea4926dc1b7148de44c8a"
+    }
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "transport": "Chrome DevTools Protocol"
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --source-conflict-only",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "SRC-CONFLICT-42",
+      "status": "PASS",
+      "expected": "Hai nguồn đã duyệt mâu thuẫn thì báo xung đột và giữ kết quả chưa đủ căn cứ",
+      "run_id": "i1pegd7d6d",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ],
+      "actual": "Hai nguồn hoạt động ghi hai giá trị, chat báo mâu thuẫn và không chọn một mã.",
+      "document_ids": [
+        "hvfs9bgf6r",
+        "hvi5qnujbh"
+      ]
+    }
+  ],
+  "overall_status": "PASS",
+  "evidence_archive": {
+    "directory": "source-conflict-us42-001",
+    "steps": "steps.json",
+    "screenshots": "screenshots/",
+    "step_count": 6,
+    "originals": "conflict-original-records.json",
+    "cleanup": "conflict-cleanup.json"
+  },
+  "limitations": [
+    "Hai nguồn tổng hợp cùng model/khách và có hai giá trị xung đột đã được thu hồi sau kiểm. Không đánh giá mâu thuẫn chỉ biểu đạt bằng văn bản tự do."
+  ],
+  "cleanup": [
+    {
+      "name": "hvfs9bgf6r",
+      "status": "Revoked"
+    },
+    {
+      "name": "hvi5qnujbh",
+      "status": "Revoked"
+    }
+  ]
+}

@@ -47,3 +47,12 @@ Thông tin đăng nhập lưu private files ngoài Git và bàn giao trực ti�
 dùng. Khi test browser, alias localhost đã xác nhận dùng cùng site/record IDs;
 cookie riêng giữ nguyên phiên nhân viên trên shd.localhost. Chỉ tạo một Request
 demo mới cho kiểm submit; không sửa trạng thái ca cũ.
+
+## Tích hợp develop sau bàn giao operations
+
+Theo CP-D04, giữ snapshot các thay đổi còn lại trước khi merge develop vào
+nhánh portal; ghép điều hướng với boot hook chat thay vì chọn nguyên một phía.
+Giữ tất cả thay đổi C UI, AI và bằng chứng của develop. Kiểm docs, cú pháp,
+JS helpers, portal native và route/chat theo role thực; luôn rollback ở site
+synthetic. Đối chiếu fingerprint main, so đúng các file PR, push nhánh mới và
+mở PR nháp tới develop; chưa tự merge PR hoặc tuyên bố browser/CI mới đạt.

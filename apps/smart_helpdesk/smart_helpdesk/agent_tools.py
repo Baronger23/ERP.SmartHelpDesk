@@ -115,21 +115,34 @@ def get_entitlement_snapshot(ctx, work_order_id):
 def get_work_history(ctx, equipment_id):
     from smart_helpdesk.ai_context import _history
     equipment=ctx.read("SHD Equipment",equipment_id)
-    history=_history(equipment)
-    ctx.flags["history_limited"]=history["work_orders"]["has_more"] or history["findings"]["has_more"]
+    pm_occurrence_id = ctx.values.get("pm_occurrence_id")
+    history = _history(equipment, pm_occurrence_id=pm_occurrence_id)
+    ctx.flags["history_limited"] = (
+        history["work_orders"]["has_more"] or (not pm_occurrence_id and history["findings"]["has_more"])
+        or any(row["visits"]["has_more"] for row in history["work_orders"]["items"])
+    )
     visits=[]
     for row in history["work_orders"]["items"]:
-        ctx.read("SHD Work Order",row["name"])
+        order = ctx.read("SHD Work Order", row["name"])
+        if row["restored_repair"]:
+            # Bind the conclusion to the restoration record and its origin.
+            _, _, origin = service_origin(ctx, order.name)
+            ctx.source(order, {"scope": origin.get("subject") or order.scope, "status": order.status,
+                               "restored_at": order.restored_at, "accepted_at": order.accepted_at,
+                               "measurements": (data(order.restoration_evidence) or {}).get("measurements")},
+                       "repair")
         for item in row["visits"]["items"]:
             doc=ctx.read("SHD Visit",item["name"])
             if doc.status not in {"Completed","Incomplete","Cancelled"}:
                 continue
-            ctx.source(doc,{"outcome":doc.outcome,"evidence":data(doc.evidence),"ended_at":doc.ended_at})
+            ctx.source(doc, {"work_order": order.name, "status": doc.status, "outcome": doc.outcome,
+                             "ended_at": doc.ended_at, "evidence": data(doc.evidence)})
             visits.append({"visit_id":doc.name,"outcome":doc.status.upper(),
                 "occurred_at":timestamp(doc.ended_at or doc.started_at),"source_version":version(doc)})
-    for item in history["findings"]["items"]:
-        doc=ctx.read("SHD Finding",item["name"])
-        ctx.source(doc,doc.description,"history")
+    if not pm_occurrence_id:
+        for item in history["findings"]["items"]:
+            doc = ctx.read("SHD Finding", item["name"])
+            ctx.source(doc, {"description": doc.description, "status": doc.status}, "history")
     return {"equipment_id":equipment_id,"visits":visits}
 
 
@@ -256,15 +269,42 @@ def get_eligible_technicians(ctx,work_order_id):
 def get_pm_findings(ctx,pm_occurrence_id):
     occurrence=ctx.read("SHD PM Occurrence",pm_occurrence_id)
     ctx.source(occurrence,{"checklist":data(occurrence.checklist),"observations":data(occurrence.observations),"status":occurrence.status})
-    names=frappe.get_list("SHD Finding",filters={"pm_occurrence":occurrence.name},pluck="name",limit_page_length=50)
+    names = frappe.get_list("SHD Finding", filters={**scope(occurrence), "equipment": occurrence.equipment,
+                            "pm_occurrence": occurrence.name}, pluck="name",
+                            order_by="creation desc, name desc", limit_page_length=51)
+    ctx.flags["pm_findings_limited"] = len(names) > 50
+    outcomes = {"Open": "OPEN", "Monitoring": "FOLLOW_UP", "Reviewed": "RESOLVED"}
     rows=[]
-    for name in names:
+    for name in names[:50]:
         doc=ctx.read("SHD Finding",name)
-        ctx.source(doc,{"description":doc.description,"severity":doc.severity,"service_owner":doc.service_owner,"due_at":doc.due_at,"status":doc.status,"incident":doc.incident})
-        rows.append({"finding_id":doc.name,"occurrence_id":occurrence.name,"equipment_id":doc.equipment,
-            "owner_id":doc.service_owner,"severity":doc.severity.upper() if doc.severity.upper() in {"LOW","MEDIUM","HIGH","URGENT"} else "MEDIUM",
-            "outcome":"INCIDENT" if doc.incident else "FOLLOW_UP" if doc.status=="Monitoring" else "OPEN" if doc.status=="Open" else "RESOLVED"})
+        ctx.source(doc,{"pm_occurrence": occurrence.name, "description":doc.description,"severity":doc.severity,
+                        "service_owner":doc.service_owner,"due_at":doc.due_at,"status":doc.status,"incident":doc.incident})
+        severity = (doc.severity or "").strip().upper()
+        outcome = "INCIDENT" if doc.status == "Repair pending" and doc.incident else outcomes.get(doc.status)
+        rows.append({
+            "finding_id": doc.name,
+            "occurrence_id": occurrence.name,
+            "equipment_id": doc.equipment,
+            "owner_id": doc.service_owner,
+            "severity": severity if severity in {"LOW", "MEDIUM", "HIGH", "URGENT"} else None,
+            "outcome": outcome,
+        })
     return {"findings":rows}
+
+
+def pm_finding_sources(sources, observations, pm_occurrence_id):
+    """Use the findings confirmed by the selected occurrence's successful read."""
+    allowed = {
+        finding["finding_id"]
+        for step in observations
+        if step["tool"] == "get_pm_findings" and step["result"]["status"] == "ok"
+        for finding in step["result"]["data"]["findings"]
+        if finding["occurrence_id"] == pm_occurrence_id
+    }
+    return [
+        source for source in sources
+        if source["doctype"] != "SHD Finding" or source.get("record_name") in allowed
+    ]
 
 
 def get_charge_reconciliation(ctx,work_order_id):
@@ -296,7 +336,7 @@ def get_operational_risks(ctx,snapshot_id):
         req=ctx.read("SHD Request",exception["name"])
         ctx.source(req,{"subject":req.subject,"status":req.status,"owner":req.service_owner,"restoration_due":req.restoration_due,"restored_at":req.restored_at})
         risks.append({"request_id":req.name,"reason":"UNASSIGNED" if not req.service_owner else "OVERDUE_AT_SNAPSHOT",
-            "deadline":timestamp(req.restoration_due or req.received_at),"source_event_refs":(data(snapshot.source_events) or [])[:20]})
+            "deadline":timestamp(req.restoration_due),"source_event_refs":(data(snapshot.source_events) or [])[:20]})
     return {"snapshot_id":snapshot.name,"formula_version":snapshot.formula_version,"as_of":timestamp(snapshot.as_of),"risks":risks}
 
 

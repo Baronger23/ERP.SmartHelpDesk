@@ -1,0 +1,39 @@
+{
+  "success": true,
+  "checks": [
+    {
+      "path": "/customer",
+      "status": 200,
+      "final_path": "/customer",
+      "success": true
+    },
+    {
+      "path": "/shd_portal",
+      "status": 200,
+      "final_path": "/login",
+      "success": true
+    },
+    {
+      "path": "/assets/smart_helpdesk/js/customer_portal.js",
+      "status": 200,
+      "final_path": "/assets/smart_helpdesk/js/customer_portal.js",
+      "success": true,
+      "source_sha_matches": true
+    },
+    {
+      "path": "/assets/smart_helpdesk/css/portal.css",
+      "status": 200,
+      "final_path": "/assets/smart_helpdesk/css/portal.css",
+      "success": true,
+      "source_sha_matches": true
+    },
+    {
+      "path": "/assets/smart_helpdesk/js/agent_chat.js",
+      "status": 200,
+      "final_path": "/assets/smart_helpdesk/js/agent_chat.js",
+      "success": true,
+      "source_sha_matches": true
+    }
+  ],
+  "scope": "Anonymous GETs on existing main; no credentials, model calls or business writes."
+}

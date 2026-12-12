@@ -36,3 +36,12 @@ CP10/CP11 bổ sung sau phản hồi người dùng: xem
 [run UI/account](../../evidence/runs/2026-12-11-customer-portal-ui-002/result.json).
 Đây là kiểm riêng trên site dev hiện tại theo yêu cầu, chỉ tạo user/grant/authority
 và một Request synthetic mới; không replay các ca đã hoàn tất.
+
+## Hồi quy tích hợp develop — CP-D04
+
+CP12 kiểm Guest/khách/nhân viên về đúng điểm đến và boot chat tuân policy đã
+có trên develop; dữ liệu main giữ nguyên. Run thực và giới hạn tại
+[kết quả tích hợp](../../evidence/runs/2026-12-12-portal-develop-integration-001/result.json).
+Các kết quả browser CP01–CP11 ở trên không được gọi là lượt browser mới cho
+bản merge này. Thiếu persona native cho Knowledge Reviewer được ghi NOT RUN;
+không tạo user hoặc nới quyền chỉ để lấp độ phủ.

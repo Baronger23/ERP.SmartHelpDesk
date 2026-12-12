@@ -1,0 +1,514 @@
+{
+  "run_id": "2026-12-11-c-command-forms-001",
+  "started_at": "2026-12-11T14:26:46.432653+00:00",
+  "finished_at": "2026-12-11T21:39:42.976411+07:00",
+  "task_ids": [
+    "C05",
+    "UX01",
+    "C01-C04-operation-forms"
+  ],
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "changed_app_files_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js": "efb73fe8e9ae73e1f1c652938d03daff6aaa67920b103b18a4b35e6406dd17a5",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/delivery.js": "de44c80f920311aa1ee5d7b6dffc22460577c0c0018d494c20dee61b24b36d47",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_materials/shd_materials.js": "c6e1c81f5a404d0275eef623fcef9a32df0bfbbc98a32a56931c1bbbe071c939",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_purchasing/shd_purchasing.js": "607b905cbcb062b13d9bb6ff87dba8b86f516ba066152e0f0116b743fc3fb7c1",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_finance/shd_finance.js": "c8347ab5bc0ff8b6a5b67d79a6633cfc9534298483ff6d08743985b3324c5bcf",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_knowledge_catalog/shd_knowledge_catalog.js": "07020da45e1718676ea2d23064bbaa977c7d76113a5224c1a3277a17c9f6ba07"
+    }
+  },
+  "layer": [
+    "browser",
+    "offline",
+    "native read-only"
+  ],
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "port": 8000,
+    "browser": "Chrome",
+    "persona": "acc.manager@example.invalid"
+  },
+  "overall_status": "PARTIAL",
+  "scope_result": "Shared C operation forms implemented; desktop manager form/input/discard smoke verified; no live command execution.",
+  "results": [
+    {
+      "step_id": 1,
+      "id": "purchasing-action-menu",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:27:15.613000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+      "purpose": "Menu mua hàng chỉ gồm các thao tác cung ứng của vai trò đang đăng nhập",
+      "expected": "Không lẫn thao tác kho, kế toán; giữ WO đang chọn",
+      "actual": "Menu chỉ có các thao tác mua hàng và hiển thị WO grpigjgt1f.",
+      "status": "PASS",
+      "screenshot": "01-purchasing-action-menu.jpg",
+      "case_id": "C-FORM-purchasing-action-menu",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "grpigjgt1f",
+        "grqlamov4k",
+        "PUR-ORD-2026-00007"
+      ]
+    },
+    {
+      "step_id": 2,
+      "id": "demand-context-form",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:27:22.293000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+      "purpose": "Ghi nhu cầu cần gắn đúng công việc trước khi chọn vật tư",
+      "expected": "WO tự điền, nguồn và nội dung tách nhóm",
+      "actual": "Form tự điền grpigjgt1f, có nhóm nguồn/nội dung và nút ghi đúng tên; không gửi.",
+      "status": "PASS",
+      "screenshot": "02-demand-context-form.jpg",
+      "case_id": "C-FORM-demand-context-form",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "grpigjgt1f",
+        "grqlamov4k",
+        "PUR-ORD-2026-00007"
+      ]
+    },
+    {
+      "step_id": 3,
+      "id": "demand-row-action-menu",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:27:31.350000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+      "purpose": "Thao tác từ một nhu cầu phải lọc theo loại hồ sơ nguồn",
+      "expected": "Chỉ các lệnh của SHD Demand còn đúng vai trò",
+      "actual": "Menu từ dòng nhu cầu giữ các lệnh mua hàng phù hợp, không lẫn duyệt nguồn bổ sung.",
+      "status": "PASS",
+      "screenshot": "03-demand-row-action-menu.jpg",
+      "case_id": "C-FORM-demand-row-action-menu",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "grpigjgt1f",
+        "grqlamov4k",
+        "PUR-ORD-2026-00007"
+      ]
+    },
+    {
+      "step_id": 4,
+      "id": "receive-source-form",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:27:47.352000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+      "purpose": "Nhận hàng phải tách hàng tốt và hàng lỗi theo đúng đơn mua",
+      "expected": "Demand và PO nguồn tự điền; kho cách ly riêng",
+      "actual": "Form giữ demand grqlamov4k, PO00007; có các ô đạt/lỗi/kho cách ly. Ca đã Fulfilled nên chỉ kiểm form, không gửi.",
+      "status": "PASS",
+      "screenshot": "04-receive-source-form.jpg",
+      "case_id": "C-FORM-receive-source-form",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "grpigjgt1f",
+        "grqlamov4k",
+        "PUR-ORD-2026-00007"
+      ]
+    },
+    {
+      "step_id": 5,
+      "id": "receive-filled-not-submitted",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:27:52.889000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+      "purpose": "Điền số lượng để kiểm nhập liệu, không nhận thêm hàng",
+      "expected": "Form giữ1 tốt/0 lỗi và chưa gửi",
+      "actual": "Số nhập hiển thị đúng; không bấm nút Nhận và kiểm tra hàng mua.",
+      "status": "PASS",
+      "screenshot": "05-receive-filled-not-submitted.jpg",
+      "case_id": "C-FORM-receive-filled-not-submitted",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "grpigjgt1f",
+        "grqlamov4k",
+        "PUR-ORD-2026-00007"
+      ]
+    },
+    {
+      "step_id": 6,
+      "id": "discard-confirmation",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:27:58.933000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+      "purpose": "Không làm mất nội dung nhập thử khi đóng nhầm",
+      "expected": "Hiện xác nhận tiếp tục nhập hoặc bỏ nội dung",
+      "actual": "Đóng form có số nhập mở xác nhận Có nội dung chưa gửi.",
+      "status": "PASS",
+      "screenshot": "06-discard-confirmation.jpg",
+      "case_id": "C-FORM-discard-confirmation",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": []
+    },
+    {
+      "step_id": 7,
+      "id": "continue-preserves-input",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:28:08.063000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+      "purpose": "Chọn tiếp tục nhập phải giữ nội dung form",
+      "expected": "Số nhận thử vẫn1 tốt/0 lỗi",
+      "actual": "Trở lại form, các giá trị thử còn nguyên.",
+      "status": "PASS",
+      "screenshot": "07-continue-preserves-input.jpg",
+      "case_id": "C-FORM-continue-preserves-input",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": []
+    },
+    {
+      "step_id": 8,
+      "id": "discarded-without-submit",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:28:19.431000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+      "purpose": "Bỏ nội dung thử để không tạo phiếu nhận mới",
+      "expected": "Form đóng, bảng nhu cầu cũ giữ nguyên",
+      "actual": "Đã bỏ số nhập thử và trở lại màn mua hàng.",
+      "status": "PASS",
+      "screenshot": "08-discarded-without-submit.jpg",
+      "case_id": "C-FORM-discarded-without-submit",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": []
+    },
+    {
+      "step_id": 9,
+      "id": "warehouse-action-menu",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:30:24.764000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Màn kho chỉ đưa ra thao tác kho và kiểm kê",
+      "expected": "Không có lệnh hóa đơn hay đặt mua",
+      "actual": "Menu kho có giữ chỗ, bàn giao, tiêu hao, trả thừa và kiểm kê; giữ WO ca học.",
+      "status": "PASS",
+      "screenshot": "09-warehouse-action-menu.jpg",
+      "case_id": "C-FORM-warehouse-action-menu",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "q5segem5qj"
+      ]
+    },
+    {
+      "step_id": 10,
+      "id": "reserve-context-form",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:30:35.463000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Giữ hàng dành cho công việc, chưa chuyển hàng vật lý",
+      "expected": "WO tự điền, có vật tư/kho/số lượng/hạn giữ và lời giải thích",
+      "actual": "Form kho tách nhóm và giữ đúng q5segem5qj; chỉ mở xem.",
+      "status": "PASS",
+      "screenshot": "10-reserve-context-form.jpg",
+      "case_id": "C-FORM-reserve-context-form",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "q5segem5qj"
+      ]
+    },
+    {
+      "step_id": 11,
+      "id": "stock-count-form",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:30:57.234000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Kiểm kê cần từng dòng vật tư, kho và lượng đếm thực tế",
+      "expected": "Có bảng dòng kiểm kê và lý do, không nhập JSON",
+      "actual": "Form có bảng counts và nhóm lý do; chưa lập phiếu kiểm kê.",
+      "status": "PASS",
+      "screenshot": "11-stock-count-form.jpg",
+      "case_id": "C-FORM-stock-count-form",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "q5segem5qj"
+      ]
+    },
+    {
+      "step_id": 12,
+      "id": "stock-review-evidence-grid",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:31:19.159000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Bằng chứng kiểm kê là các tệp nguồn có quyền đọc",
+      "expected": "Bảng chọn File thay ô JSON; giữ phiếu nguồn và lý do",
+      "actual": "Form có bảng Tệp bằng chứng riêng tư; không tải tệp mới hoặc gửi duyệt.",
+      "status": "PASS",
+      "screenshot": "12-stock-review-evidence-grid.jpg",
+      "case_id": "C-FORM-stock-review-evidence-grid",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "q5segem5qj"
+      ]
+    },
+    {
+      "step_id": 13,
+      "id": "finance-action-menu",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:31:58.368000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+      "purpose": "Kế toán chọn đúng bước dự toán, đối soát hoặc hóa đơn",
+      "expected": "Menu không lẫn thao tác kho/mua và giữ ngữ cảnh WO",
+      "actual": "Menu kế toán có6 lệnh phù hợp catalog manager, WO q5segem5qj.",
+      "status": "PASS",
+      "screenshot": "13-finance-action-menu.jpg",
+      "case_id": "C-FORM-finance-action-menu",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "q5segem5qj"
+      ]
+    },
+    {
+      "step_id": 14,
+      "id": "invoice-context-form",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:32:12.314000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+      "purpose": "Hóa đơn nháp lấy nguồn phí đã đối soát và không xuất kho lại",
+      "expected": "WO tự điền, bảng giá có hướng dẫn và nút lập hóa đơn rõ tên",
+      "actual": "Form hiển thị đúng WO ca học; không bấm lập hóa đơn mới.",
+      "status": "PASS",
+      "screenshot": "14-invoice-context-form.jpg",
+      "case_id": "C-FORM-invoice-context-form",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "q5segem5qj",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 15,
+      "id": "charge-reconciliation-form",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:32:39.339000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+      "purpose": "Đối soát phải giữ chứng từ nguồn và tách chính sách phí với giá bán",
+      "expected": "Nguồn ig8nu3etdi, ACC-PART, giá120 và chính sách tính phí được tự điền",
+      "actual": "Form nguồn/chi tiết/lý do hiển thị đúng khoản phí cũ; không đối soát lại.",
+      "status": "PASS",
+      "screenshot": "15-charge-reconciliation-form.jpg",
+      "case_id": "C-FORM-charge-reconciliation-form",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "q5segem5qj"
+      ]
+    },
+    {
+      "step_id": 16,
+      "id": "estimate-lines-form",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:33:00.111000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+      "purpose": "Dự toán dùng từng dòng số lượng/đơn giá và tiền tệ rõ ràng",
+      "expected": "Có bảng dòng dự toán, VND và hạn hiệu lực; WO ca học tự điền",
+      "actual": "Form dự toán hiện đúng cấu trúc và VND, chưa thêm dự toán.",
+      "status": "PASS",
+      "screenshot": "16-estimate-lines-form.jpg",
+      "case_id": "C-FORM-estimate-lines-form",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "q5segem5qj"
+      ]
+    },
+    {
+      "step_id": 17,
+      "id": "estimate-currency-screen",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:33:00.320000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+      "purpose": "Kiểm phần cuối form dự toán trước khi xác nhận",
+      "expected": "Nhìn được VND, hạn hiệu lực và nút thực hiện",
+      "actual": "Đã cuộn chụp phần bảng/tiền tệ/hạn; không gửi.",
+      "status": "PASS",
+      "screenshot": "17-estimate-currency-screen.jpg",
+      "case_id": "C-FORM-estimate-currency-screen",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "q5segem5qj"
+      ]
+    },
+    {
+      "step_id": 18,
+      "id": "close-source-render-error",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:34:06.074000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+      "purpose": "Form quản lý nguồn mua phải mở được với phiên bản hiện tại",
+      "expected": "Form hiện nhu cầu, PO, lý do và phiên bản",
+      "actual": "Phần đối chiếu dạng thu gọn gây TypeError trong Frappe Dialog, form chưa mở. Sẽ sửa cấu trúc hiển thị và retest; không gửi command.",
+      "status": "FAIL",
+      "screenshot": "18-close-source-render-error.jpg",
+      "case_id": "C-FORM-close-source-render-error",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "grpigjgt1f",
+        "grqlamov4k",
+        "PUR-ORD-2026-00007"
+      ],
+      "rerun_step": "close-source-form-retest",
+      "resolution": "Fixed: required audit fields are a normal Section Break; Frappe v16 cannot render this collapsible mandatory section without a layout doc."
+    },
+    {
+      "step_id": 19,
+      "id": "close-source-form-retest",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:35:22.337000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+      "purpose": "Quản lý đối chiếu đúng nguồn mua và phiên bản trước quyết định",
+      "expected": "Form mở được; PO là dữ liệu nguồn có sẵn, không đòi quyền đọc PO native",
+      "actual": "Retest đạt: demand grqlamov4k, PO00007, lý do và revision live11 đều hiển thị; không gửi kết thúc nguồn lần nữa.",
+      "status": "PASS",
+      "screenshot": "19-close-source-form-retest.jpg",
+      "case_id": "C-FORM-close-source-form-retest",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "grpigjgt1f",
+        "grqlamov4k",
+        "PUR-ORD-2026-00007"
+      ]
+    },
+    {
+      "step_id": 20,
+      "id": "close-source-version-screen",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:35:22.630000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+      "purpose": "Kiểm phần lý do và phiên bản ở cuối form",
+      "expected": "Phiên bản vẫn có mặt trong form sau đổi bố cục",
+      "actual": "Nhóm Thông tin đối chiếu hiện revision11; lỗi render đã sửa.",
+      "status": "PASS",
+      "screenshot": "20-close-source-version-screen.jpg",
+      "case_id": "C-FORM-close-source-version-screen",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "grpigjgt1f",
+        "grqlamov4k",
+        "PUR-ORD-2026-00007"
+      ]
+    },
+    {
+      "step_id": 21,
+      "id": "invoice-cancel-form-readonly",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:37:27.973000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+      "purpose": "Hủy hóa đơn phải xét các chứng từ thanh toán liên quan",
+      "expected": "Đúng invoice nguồn và lời nhắc xử lý dependency",
+      "actual": "Form mở đúng ACC-SINV-2026-00005 trạng thái Paid. Chỉ kiểm hiển thị, tuyệt đối không bấm hủy.",
+      "status": "PASS",
+      "screenshot": "21-invoice-cancel-form-readonly.jpg",
+      "case_id": "C-FORM-invoice-cancel-form-readonly",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "q5segem5qj",
+        "ACC-SINV-2026-00005"
+      ]
+    },
+    {
+      "step_id": 22,
+      "id": "invoice-modified-prefill",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:37:56.004000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+      "purpose": "Chứng từ nguồn cần giữ mốc đối chiếu khi mở form quản lý nháp",
+      "expected": "Invoice và expected_modified tự điền, không phải chép tay",
+      "actual": "Form điền đúng ACC-SINV-2026-00005 và mốc sửa hiện hành. Invoice này đã Paid nên chỉ kiểm form, không kiểm bỏ nháp thành công.",
+      "status": "PASS",
+      "screenshot": "22-invoice-modified-prefill.jpg",
+      "case_id": "C-FORM-invoice-modified-prefill",
+      "coverage": "UI form/read/input/discard only; no business submission",
+      "document_ids": [
+        "q5segem5qj",
+        "ACC-SINV-2026-00005"
+      ]
+    }
+  ],
+  "historical_step_counts": {
+    "PASS": 21,
+    "FAIL": 1
+  },
+  "offline_checks": {
+    "status": "PASS",
+    "layer": "offline mocked JS forms",
+    "checks": 32,
+    "command": "node scripts/tests/check_purchase_supply_dialog.cjs",
+    "limitations": "Mocked schema/default/menu/payload adapter only; no live HTTP or writes."
+  },
+  "business_unchanged": true,
+  "business_sha256": "bc6131cb47b919723d100f4743e903d6449f72f39047f5b2be6f4587e1fb00a7",
+  "business_counts_before": {
+    "SHD Command": 675,
+    "SHD Event": 963,
+    "SHD Material Use": 14,
+    "SHD Material Return": 4,
+    "SHD Visit": 15,
+    "Material Request": 9,
+    "Purchase Order": 8,
+    "Purchase Receipt": 8,
+    "Stock Entry": 48,
+    "Stock Ledger Entry": 78,
+    "Sales Invoice": 7,
+    "Payment Entry": 7
+  },
+  "business_counts_after": {
+    "SHD Command": 675,
+    "SHD Event": 963,
+    "SHD Material Use": 14,
+    "SHD Material Return": 4,
+    "SHD Visit": 15,
+    "Material Request": 9,
+    "Purchase Order": 8,
+    "Purchase Receipt": 8,
+    "Stock Entry": 48,
+    "Stock Ledger Entry": 78,
+    "Sales Invoice": 7,
+    "Payment Entry": 7
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_purchase_supply_dialog.cjs",
+      "status": "PASS",
+      "log": "offline-checks.json"
+    },
+    {
+      "command": "node --check operations.js, delivery.js and four page loaders",
+      "status": "PASS"
+    },
+    {
+      "command": "read_preserved_cases.py --compare native-before.json",
+      "status": "PASS",
+      "log": "native-after.json"
+    }
+  ],
+  "bugs": [
+    {
+      "id": "C-FORM-001",
+      "finding": "Collapsible mandatory audit Section Break throws TypeError when opening close_purchase_supply on current Frappe.",
+      "status": "FIXED; browser retest PASS",
+      "initial_step": "close-source-render-error",
+      "retest_steps": [
+        "close-source-form-retest",
+        "close-source-version-screen"
+      ]
+    }
+  ],
+  "limitations": [
+    "Browser verifies representative forms with manager, not every command and persona.",
+    "No business submit/create/receive/invoice/cancel/release/publish executed.",
+    "Paid/Fulfilled historical cases used only as form sources; successful state transitions are NOT RUN.",
+    "File table rendering verified in browser; exact File filter and array serialization verified offline; selecting a real eligible evidence file and submission not run.",
+    "No mobile viewport or network instability test.",
+    "Screens span incremental revisions; initial render failure retained, fixed final script identified by digest.",
+    "Existing uncommitted workspace UI changes preserved; no commit or push."
+  ],
+  "artifacts": {
+    "external_artifact_root": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-command-forms",
+    "screens": "screens.html",
+    "steps": "steps.json",
+    "native_before": "native-before.json",
+    "native_after": "native-after.json",
+    "offline": "offline-checks.json",
+    "previous_report": "../c-ui-refresh/screens.html"
+  }
+}

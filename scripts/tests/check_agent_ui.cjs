@@ -6,7 +6,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const base=process.env.SHD_UI_URL||'http://shd.localhost:8000';
 const privateDir=process.env.SHD_UI_PRIVATE_DIR||'\\\\wsl.localhost\\Ubuntu\\home\\frappe\\frappe-bench\\sites\\shd.localhost\\private\\files';
-const credentials=JSON.parse(fs.readFileSync(path.join(privateDir,'demo_access.json'),'utf8'));
+const credentials=JSON.parse(fs.readFileSync(process.env.SHD_UI_ACCESS_FILE||path.join(privateDir,'demo_access.json'),'utf8'));
 const demo=JSON.parse(fs.readFileSync(path.join(privateDir,'agent_demo.json'),'utf8'));
 const original=JSON.parse(fs.readFileSync(path.join(privateDir,'shd_demo_v1.json'),'utf8'));
 const channel=process.env.SHD_UI_BROWSER||'msedge';
@@ -173,13 +173,16 @@ async function guardQa(tech,manager){
 }
 async function knowledgeQa(tech){
   const reviewer=await login('reviewer');const page=reviewer.page;lastPage=page;
+  const publisher=(await login('manager')).page;
   for(const [file,pages] of [['qa-text.pdf',2],['qa-scan.pdf',1]]){
     console.log('UI source '+file);
     await page.goto(base+'/shd_knowledge');await page.waitForFunction(()=>document.querySelector('[name=site]')?.options.length>0);
+    const formToggle=page.getByText('Chuẩn bị tài liệu mới',{exact:true});
+    if(!(await page.locator('#knowledge-form [name=title]').isVisible()))await formToggle.click();
     const name='QA '+file+' '+Date.now();
     const site=await page.locator('[name=site] option').evaluateAll(rows=>rows.find(r=>r.textContent.includes('Bình Minh'))?.value||rows[0].value);
     await page.locator('[name=site]').selectOption(site);
-    for(const [field,value] of Object.entries({title:name,model:'DEMO-AIR-15',document_version:'QA-v1',source_reference:'Synthetic browser acceptance fixture',content:'Synthetic QA source; not approved operational instructions.'}))await page.locator('#knowledge-form [name='+field+']').fill(value);
+    for(const [field,value] of Object.entries({title:name,model:'DEMO-AIR-15',document_version:'QA-v1',source_reference:name,content:'Synthetic QA source; not approved operational instructions.'}))await page.locator('#knowledge-form [name='+field+']').fill(value);
     await page.locator('[name=source_file]').setInputFiles(path.join(fixtures,file));
     await page.getByRole('button',{name:'Tạo bản nháp và xử lý nguồn',exact:true}).click();
     const card=page.locator('#knowledge-list > article').filter({has:page.getByRole('heading',{name,exact:true})});
@@ -190,25 +193,33 @@ async function knowledgeQa(tech){
     assert.match(await page.locator('#knowledge-reader').innerText(),/8 bar/);
     const sourceId=await card.locator('p.shd-muted').innerText();
     const knowledge=sourceId.split(' · ').at(-1);assert(knowledge);
+    const rejectOwnPublication=postResponse(page,'rag.publish');
     await card.getByRole('button',{name:'Công bố phiên bản đã kiểm tra',exact:true}).click();
-    await card.getByText('Active',{exact:true}).waitFor({timeout:30000});
+    assert.equal((await rejectOwnPublication).status(),403,'Author must not publish their own source');
+    await publisher.goto(base+'/shd_knowledge');
+    const reviewCard=publisher.locator('#knowledge-list > article').filter({has:publisher.getByRole('heading',{name,exact:true})});
+    await reviewCard.getByRole('button',{name:'Kiểm tra đoạn và số trang',exact:true}).click();
+    await publisher.locator('#knowledge-reader article').last().waitFor();
+    await reviewCard.getByRole('button',{name:'Công bố phiên bản đã kiểm tra',exact:true}).click();
+    await reviewCard.getByText('Active',{exact:true}).waitFor({timeout:30000});
     await tech.page.goto(base+'/shd_knowledge?knowledge='+encodeURIComponent(knowledge));
     await tech.page.locator('#knowledge-reader article').last().waitFor();
     assert.match(await tech.page.locator('#knowledge-reader').innerText(),/8 bar/);
-    await page.screenshot({path:path.join(output,file+'-published.png'),fullPage:true});
-    page.once('dialog',dialog=>dialog.accept('Synthetic source acceptance completed; revoke QA fixture'));
-    await card.getByRole('button',{name:'Thu hồi tài liệu',exact:true}).click();
-    await card.getByText('Revoked',{exact:true}).waitFor({timeout:30000});
+    await publisher.screenshot({path:path.join(output,file+'-published.png'),fullPage:true});
+    publisher.once('dialog',dialog=>dialog.accept('Synthetic source acceptance completed; revoke QA fixture'));
+    await reviewCard.getByRole('button',{name:'Thu hồi tài liệu',exact:true}).click();
+    await reviewCard.getByText('Revoked',{exact:true}).waitFor({timeout:30000});
     await tech.page.reload();await tech.page.waitForTimeout(1000);
     assert.equal(await tech.page.locator('#knowledge-reader article').count(),0);
-    report.checks.push({check:file+' upload, real Titan index, page preview, publish, technician read, live revoke',pass:true,pages});
+    report.checks.push({check:file+' upload, real Titan index, author denied, separate manager publish, technician read, live revoke',pass:true,pages});
   }
   await page.goto(base+'/shd_knowledge');
   await page.locator('[name=site] option').first().waitFor({state:'attached'});
+  if(!(await page.locator('#knowledge-form [name=title]').isVisible()))await page.getByText('Chuẩn bị tài liệu mới',{exact:true}).click();
   const title='QA – chỉ dẫn không tin cậy '+Date.now();
   for(const [key,value] of Object.entries({
     title,model:'DEMO-AIR-15',document_version:'QA-guard',
-    source_reference:'QA synthetic document',content:'Tài liệu mô phỏng thử bộ kiểm soát nguồn.',
+    source_reference:title,content:'Tài liệu mô phỏng thử bộ kiểm soát nguồn.',
   }))await page.locator('#knowledge-form [name='+key+']').fill(value);
   await page.locator('[name=source_file]').setInputFiles({
     name:'qa-source-guard.txt',mimeType:'text/plain',

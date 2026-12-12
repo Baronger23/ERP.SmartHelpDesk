@@ -8,6 +8,49 @@ Không dùng từ tenant để ngầm chuyển AIS thành SaaS đa tenant. Basel
 
 Rủi ro prompt injection được [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) mô tả; thiết kế này bảo vệ bằng quyền/gateway/validation và tách nguồn dữ liệu, không tuyên bố một prompt hoặc RAG loại bỏ được mọi injection.
 
+### Quyết định ADR-AI-CHAT-01 · Chat nhanh chỉ tra cứu
+
+Chat nổi dùng chung trên Trợ lý nghiệp vụ, Công việc của tôi và Tri thức kỹ thuật. Server nhận diện cách gọi rõ ràng và tham số bổ sung đã kiểm tra. Câu chưa xác định được nghiệp vụ hoặc trường cần giải nghĩa có thể gọi Bedrock một lần để phân loại theo nghĩa. Bedrock chỉ nhận văn bản câu hiện tại và nhãn nghiệp vụ đang chờ nếu có. Server kiểm tra đầu ra JSON theo danh mục US-41–48 và các trường có hướng dẫn. Chọn cách này để hỗ trợ diễn đạt mới và giữ việc kiểm hồ sơ, vai trò, phạm vi và gọi công cụ ở server. Câu hỏi lẫn nhiều nghiệp vụ kiểm quyền từng nghiệp vụ trước khi làm rõ.
+
+Role lấy từ phiên đăng nhập. Mã hồ sơ được tìm bằng danh sách đã lọc quyền và runtime kiểm lại scope trước khi đọc. Tiến độ và câu trả lời chỉ đọc được trong phiên đã tạo, với kiểm lại quyền nguồn khi lấy kết quả. Chat luôn truyền `create_proposal=False`. Yêu cầu ghi hoặc phê duyệt vẫn đi qua các màn hình nghiệp vụ có kiểm soát. Đổi trình duyệt hoặc mở cuộc trò chuyện mới tạo ngữ cảnh riêng. Server giữ ngữ cảnh làm rõ trong Redis, hết hạn sau 20 phút. Lượt đã chạy giữ hồ sơ audit của agent.
+
+Desk dùng điều kiện quyền trợ lý ở bước khởi tạo phiên để hiển thị nút trên
+trang chủ Smart Helpdesk và các trang module của app. Chọn một cột chat trong
+bố cục Desk trên màn hình rộng để các bộ lọc, bảng và nút nghiệp vụ có vùng
+hiển thị riêng. Màn hình hẹp dùng hộp thoại có thể đóng để quay lại hồ sơ.
+Cả hai dùng API chat đã kiểm vai trò và phạm vi nguồn theo phiên.
+
+Quy tắc làm rõ khi hỏi nối tiếp đặt an toàn hồ sơ lên trước tính tiện lợi.
+Cụm từ ngoài chủ đề đã nhận diện bị chặn trước khi tạo lượt, kể cả khi đi kèm
+mã máy hoặc câu hỏi SOP. Câu không xác định được intent trả yêu cầu làm rõ.
+Nếu Bedrock lỗi hoặc trả ngoài schema, chat tiếp tục xử lý theo quy tắc cục bộ
+và hỏi lại khi thiếu dữ liệu.
+Mã mới được nêu rõ phải phân giải trong scope hiện tại. Nếu mã lệnh, vật tư
+hoặc kho không đọc được, chat yêu cầu nhập lại và không tự dùng mã cũ hay
+điền từ nhu cầu mua. Các quy tắc nhận diện bổ trợ kiểm quyền ở runtime.
+
+Chat giữ thông tin đang chờ riêng theo từng nghiệp vụ trong phiên Redis.
+Câu hỏi giải thích trường dữ liệu dùng hướng dẫn có sẵn để người dùng hiểu
+cách tìm mã. Khi đổi nghiệp vụ, dùng “tiếp tục” kèm nghiệp vụ hoặc mã US để
+khôi phục thông tin đã nhập. Yêu cầu vượt quyền hoặc ngoài chủ đề dừng việc
+tự ghép câu tiếp theo với nghiệp vụ cũ. Chọn cách này để người dùng quay lại
+được công việc đang dở và tránh nhầm mã hay tham số giữa các câu hỏi.
+
+Phân loại theo kết quả người dùng cần, ví dụ lịch sử sửa của một máy thuộc
+US-42, phát hiện từ đợt bảo dưỡng theo kế hoạch thuộc US-46, khả năng dùng
+linh kiện thuộc US-44 và nguy cơ trễ cam kết của nhóm ca thuộc US-48. Hướng
+dẫn tìm mã chỉ áp dụng khi người dùng hỏi chính trường dữ liệu đó. Server
+kiểm quyền trên mọi nghiệp vụ hợp lệ do bộ phân loại đề xuất, kể cả phản hồi
+chưa xác định hoặc kèm trường gợi ý. Giải nghĩa trường dùng cùng điều kiện
+quyền dù được nhận ra bằng quy tắc trực tiếp hay qua Bedrock.
+
+Chọn dữ kiện từ các nguồn đã kiểm quyền thay cho việc hiển thị câu kết
+luận tự do của model vì một trích dẫn đúng chữ có thể đi cùng một nhận
+định sai. Chỉ mục thiết bị xác nhận danh tính. Lệnh có mốc khôi phục và
+biên bản của chính lệnh là bằng chứng cho kết quả ca sửa. Tồn kho, lịch,
+khoản phí và chỉ số lấy từ dữ liệu nguồn hoặc kết quả tool theo phiên.
+RAG vẫn giữ cơ chế báo mâu thuẫn trên dữ kiện tri thức đã cấu trúc.
+
 ## 2. Ma trận hành động baseline
 
 | Hành động | Gate | Ai quyết định | Effect được phép |

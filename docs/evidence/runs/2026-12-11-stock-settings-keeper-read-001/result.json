@@ -1,0 +1,62 @@
+{
+  "run_id": "2026-12-11-stock-settings-keeper-read-001",
+  "finished_at": "2026-12-11T23:04:16.929018+07:00",
+  "task_ids": [
+    "C01",
+    "C05",
+    "T42-native-source"
+  ],
+  "overall_status": "PARTIAL",
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "install_sha256": "c734d7d203dd832ee5233b32aac293337e67e56d68493e98a850c4bb47391f41"
+  },
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "actor": "minhan.lan.kho@example.invalid"
+  },
+  "results": [
+    {
+      "id": "native-keeper-permission",
+      "status": "PASS",
+      "checks": 22,
+      "artifact": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-stock-settings-read\\permission-checks.json"
+    },
+    {
+      "id": "completed-cases-preserved",
+      "status": "PASS",
+      "artifact": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-stock-settings-read\\native-after.json",
+      "minh_an_unchanged": true
+    },
+    {
+      "id": "browser-retest-and-screenshots",
+      "status": "BLOCKED",
+      "reason": "Local browser access unavailable for this chat after earlier automatic-review credit failure; no new screenshots."
+    }
+  ],
+  "permission_change": {
+    "doctype": "Stock Settings",
+    "role": "AIS Warehouse Keeper",
+    "read": 1,
+    "all_other_explicit_rights": 0,
+    "existing_native_roles_preserved": true,
+    "settings_values_unchanged": true,
+    "user_roles_unchanged": true
+  },
+  "history": [
+    "Initial native assertion caught Frappe Custom DocPerm Export default; explicitly removed on dedicated keeper rule and retested.",
+    "Harness transaction setup corrected to a fresh connection; implicit Select from Read is expected, explicit Select remains0."
+  ],
+  "artifacts": {
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-stock-settings-read\\screens.html",
+    "checks": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-stock-settings-read\\permission-checks.json",
+    "before": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-stock-settings-read\\native-before.json",
+    "after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-stock-settings-read\\native-after.json"
+  },
+  "limitations": [
+    "No browser PASS or new screenshots claimed.",
+    "No new business transactions, site reset, permission expansion beyond Stock Settings Read, network testing, commit or push."
+  ]
+}

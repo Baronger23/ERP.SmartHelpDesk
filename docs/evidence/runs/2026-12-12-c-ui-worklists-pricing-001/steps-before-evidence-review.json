@@ -1,0 +1,447 @@
+[
+  {
+    "step": 1,
+    "label": "finance-queue",
+    "purpose": "Tìm việc cần lập dự toán mà không nhớ mã WO",
+    "expected": "Tên TH02 và gợi ý Chưa lập dự toán",
+    "actual": "Danh sách tìm TH02 có đúng dfbc289l4d, Chưa lập dự toán; không cần nhập mã",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "01-finance-queue.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 2,
+    "label": "finance-selected",
+    "purpose": "Mở ca từ danh sách có tên",
+    "expected": "Chọn đúng TH02, các liên kết giữ WO",
+    "actual": "WO đã tự điền dfbc289l4d, các liên kết M05/M06/M07 có work_order_id",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "02-finance-selected.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 3,
+    "label": "navigation-context-failed",
+    "purpose": "Chuyển M07 sang M05",
+    "expected": "M05 tự chọn TH02",
+    "actual": "Frappe chuyển route làm ô công việc trống dù liên kết có query; cần sửa cơ chế bàn giao ngữ cảnh",
+    "status": "FAIL",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "03-navigation-context-failed.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 4,
+    "label": "materials-queue",
+    "purpose": "Nhận biết ca chưa khai vật tư",
+    "expected": "TH02 không bị coi là đã giữ đủ",
+    "actual": "TH02 có gợi ý Chưa khai kế hoạch vật tư",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "04-materials-queue.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 5,
+    "label": "materials-no-plan",
+    "purpose": "Đọc đúng trạng thái vật tư",
+    "expected": "Chưa có kế hoạch khác với Đủ vật tư",
+    "actual": "M05 hiện Chưa có kế hoạch và chưa có dòng kế hoạch",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "05-materials-no-plan.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 6,
+    "label": "purchase-context-retest",
+    "purpose": "Chuyển module không tìm lại ca",
+    "expected": "M06 nhận đúng TH02",
+    "actual": "M06 tự điền dfbc289l4d sau nhấn liên kết; 0 nhu cầu, không tạo MR/PO",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "06-purchase-context-retest.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 7,
+    "label": "finance-context-retest",
+    "purpose": "Quay về kế toán tiếp tục ca",
+    "expected": "M07 giữ TH02",
+    "actual": "Đã trở về M07 và vẫn đọc đúng TH02",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "07-finance-context-retest.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 8,
+    "label": "knowledge-queue",
+    "purpose": "Phân biệt bản nháp cần người khác duyệt",
+    "expected": "Mai thấy nháp và tài liệu công bố trong quyền hiện có",
+    "actual": "Danh sách có nháp của Mai ghi cần người khác duyệt, không tự công bố",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "08-knowledge-queue.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-knowledge-catalog",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 9,
+    "label": "thao-inbox",
+    "purpose": "Kế toán biết việc cần làm khi vừa mở M07",
+    "expected": "TH02 xuất hiện với Chưa lập dự toán",
+    "actual": "Phiên Thảo tự thấy danh sách ca và bước cần chú ý, không nhập mã WO",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "09-thao-inbox.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 10,
+    "label": "price-native-permission-popup",
+    "purpose": "Tra giá không gây lỗi quyền cho người lập dự toán",
+    "expected": "Thảo được dùng nguồn dự toán đã duyệt mà không popup Price List",
+    "actual": "Nguồn tham khảo có sẵn nhưng popup Permission Error Price List do native get_list; cần kiểm quyền trước đọc",
+    "status": "FAIL",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "10-price-native-permission-popup.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 11,
+    "label": "price-permission-retest",
+    "purpose": "Người dùng không bị popup khi thiếu quyền bảng giá native",
+    "expected": "Nguồn dự toán cũ vẫn hoạt động, giữ quyền",
+    "actual": "Form mở không có Permission Error, giữ nguồn dự toán đã duyệt",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "11-price-permission-retest.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 12,
+    "label": "price-render-empty",
+    "purpose": "Giá tìm được phải nhìn thấy trong ô giá",
+    "expected": "Ô giá hiển thị 150000 sau tra nguồn",
+    "actual": "Thông báo tìm được 150000 nhưng ô giá còn trống do grid chưa cập nhật control đang mở",
+    "status": "FAIL",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "12-price-render-empty.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 13,
+    "label": "price-autofill-retest",
+    "purpose": "Chọn vật tư và lượng là có gợi ý giá có nguồn",
+    "expected": "Ô giá tự điền 150000 với nguồn và hạn",
+    "actual": "Thảo chọn G25 ×1, ô giá 150000; nguồn dự toán 1qi1v87e2i, hạn 18/12/2026, chưa gửi",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "13-price-autofill-retest.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 14,
+    "label": "price-no-match",
+    "purpose": "Không dùng giá lịch sử ngoài điều kiện",
+    "expected": "Đổi lượng2 phải xóa giá tự điền khi không có nguồn tương ứng",
+    "actual": "Ô giá trống; thông báo chưa có giá đúng điều kiện, không mặc định0",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "14-price-no-match.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 15,
+    "label": "manual-rate-preserved",
+    "purpose": "Kế toán vẫn quyết định giá thỏa thuận",
+    "expected": "Tra giá không ghi đè ô đã nhập170000",
+    "actual": "Ô giá giữ170000 sau tra lại, cần khách duyệt dự toán mới",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "15-manual-rate-preserved.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 16,
+    "label": "estimate-preview",
+    "purpose": "Đối chiếu giá và tổng trước tạo dự toán",
+    "expected": "1 ×150000 =150000, hiện hạn và revision; chưa có giao dịch",
+    "actual": "Bảng xem lại Hợp lệ, tổng150000VND, hạn13/12 18:00, revision1; chưa bấm tạo",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "16-estimate-preview.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 17,
+    "label": "estimate-320",
+    "purpose": "Form mới không làm trang tràn ngang trên màn nhỏ",
+    "expected": "Page320, dialog vừa màn",
+    "actual": "DOM đo page320 và dialog290px; bảng đối chiếu cuộn trong vùng, không xác nhận toàn WCAG",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "17-estimate-320.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 18,
+    "label": "preview-invalidated",
+    "purpose": "Không gửi bản tổng cũ sau thay giá",
+    "expected": "Sửa giá sau xem lại phải khóa gửi",
+    "actual": "Nút Lập dự toán phát sinh bị khóa sau đổi170000",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "18-preview-invalidated.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 19,
+    "label": "worklist-keyboard-320",
+    "purpose": "Người dùng bàn phím đọc bảng hẹp",
+    "expected": "Enter tìm được TH02, vùng bảng focus và ArrowRight cuộn",
+    "actual": "Enter trả TH02, page320, vùng260/scroll720; ArrowRight đã cuộn vùng bảng, không tràn trang",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screenshot": "19-worklist-keyboard-320.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ]
+  },
+  {
+    "step": 20,
+    "label": "thao-queue-correct-capture",
+    "purpose": "Tìm việc từ danh sách bằng Enter",
+    "expected": "TH02 có gợi ý Chưa lập dự toán",
+    "actual": "Đã lọc TH02; ảnh chụp trực tiếp tab Thảo, khác tab Mai",
+    "status": "PASS",
+    "actor": "minhan.thao.ketoan@example.invalid",
+    "screenshot": "20-thao-queue-correct-capture.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ],
+    "capture_target": "4"
+  },
+  {
+    "step": 21,
+    "label": "thao-form-no-popup",
+    "purpose": "Mở form không gặp lỗi quyền native",
+    "expected": "Nguồn giá hiện có, không popup Price List",
+    "actual": "Thảo mở form, nguồn dự toán đã duyệt được chọn; không Permission Error",
+    "status": "PASS",
+    "actor": "minhan.thao.ketoan@example.invalid",
+    "screenshot": "21-thao-form-no-popup.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ],
+    "capture_target": "4"
+  },
+  {
+    "step": 22,
+    "label": "thao-auto-price",
+    "purpose": "Tra giá có nguồn khi chọn G25 ×1",
+    "expected": "Ô giá150000 và nguồn1qi1v87e2i",
+    "actual": "Ô giá150000, thông báo nguồn dự toán và hạn18/12; chưa gửi",
+    "status": "PASS",
+    "actor": "minhan.thao.ketoan@example.invalid",
+    "screenshot": "22-thao-auto-price.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ],
+    "capture_target": "4"
+  },
+  {
+    "step": 23,
+    "label": "thao-no-price",
+    "purpose": "Đổi lượng ngoài điều kiện không giữ giá tự động",
+    "expected": "Giá trống khi không có nguồn cho2cái",
+    "actual": "Lượng2, giá trống và báo chưa có giá đúng điều kiện",
+    "status": "PASS",
+    "actor": "minhan.thao.ketoan@example.invalid",
+    "screenshot": "23-thao-no-price.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ],
+    "capture_target": "4"
+  },
+  {
+    "step": 24,
+    "label": "thao-manual-kept",
+    "purpose": "Không ghi đè giá thỏa thuận",
+    "expected": "Giữ170000 sau tra lại",
+    "actual": "Giá vẫn170000, thông báo giữ giá đã nhập",
+    "status": "PASS",
+    "actor": "minhan.thao.ketoan@example.invalid",
+    "screenshot": "24-thao-manual-kept.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ],
+    "capture_target": "4"
+  },
+  {
+    "step": 25,
+    "label": "thao-preview",
+    "purpose": "Xem lại giá gợi ý trước gửi",
+    "expected": "150000VND, hạn13/12 18:00 và revision1",
+    "actual": "Dòng hợp lệ và tổng150000VND, chưa gửi tạo dự toán",
+    "status": "PASS",
+    "actor": "minhan.thao.ketoan@example.invalid",
+    "screenshot": "25-thao-preview.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ],
+    "capture_target": "4"
+  },
+  {
+    "step": 26,
+    "label": "thao-form-320",
+    "purpose": "Form dự toán mới vừa màn hẹp",
+    "expected": "Không tràn trang320px",
+    "actual": "Đo viewport320, page320 và dialog290px",
+    "status": "PASS",
+    "actor": "minhan.thao.ketoan@example.invalid",
+    "screenshot": "26-thao-form-320.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ],
+    "capture_target": "4"
+  },
+  {
+    "step": 27,
+    "label": "thao-preview-final",
+    "purpose": "Đối chiếu đầy đủ trước gửi",
+    "expected": "150000VND, hạn13/12 18:00 và revision1",
+    "actual": "Preview hợp lệ, hạn đúng, nút gửi mở nhưng không bấm gửi",
+    "status": "PASS",
+    "actor": "minhan.thao.ketoan@example.invalid",
+    "screenshot": "27-thao-preview-final.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ],
+    "capture_target": "4"
+  },
+  {
+    "step": 28,
+    "label": "thao-preview-lock",
+    "purpose": "Ngăn gửi tổng cũ",
+    "expected": "Đổi giá khóa gửi",
+    "actual": "Nút Lập dự toán phát sinh disabled sau đổi170000",
+    "status": "PASS",
+    "actor": "minhan.thao.ketoan@example.invalid",
+    "screenshot": "28-thao-preview-lock.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ],
+    "capture_target": "4"
+  },
+  {
+    "step": 29,
+    "label": "thao-keyboard-320",
+    "purpose": "Tìm và đọc danh sách không cần chuột",
+    "expected": "Enter tìm TH02, page320; region focus và ArrowRight cuộn",
+    "actual": "TH02 trả về; page320, region260/content720, focus đúng và scrollLeft40",
+    "status": "PASS",
+    "actor": "minhan.thao.ketoan@example.invalid",
+    "screenshot": "29-thao-keyboard-320.png",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "source_ids": [
+      "dfbc289l4d",
+      "6fcofhp7fr"
+    ],
+    "capture_target": "4"
+  }
+]

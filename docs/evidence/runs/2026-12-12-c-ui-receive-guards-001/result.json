@@ -1,0 +1,94 @@
+{
+  "run_id": "2026-12-12-c-ui-receive-guards-001",
+  "overall_status": "PARTIAL",
+  "scope": "C UI receiving G1 and keeper G7 sample; bounded PO posting blocker fixed",
+  "site": "shd-test.final.localhost",
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "head": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "app_manifest": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-receive-guards\\app-source-manifest.json"
+  },
+  "browser": {
+    "actor": "minhan.lan.kho@example.invalid",
+    "screens": 15,
+    "passed_steps": 13,
+    "retained_reviewed_failed_steps": 2,
+    "original_statuses_retained": true,
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-receive-guards\\screens.html",
+    "steps": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-receive-guards\\steps.json",
+    "execute_receive_purchase_count": 1
+  },
+  "checks": {
+    "offline_forms": 130,
+    "native_before_browser": 12,
+    "native_after_browser": 14,
+    "schema_payloads": 2,
+    "preservation": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-receive-guards\\preservation.json"
+  },
+  "new_records": {
+    "Item": 1,
+    "SHD Compatibility": 1,
+    "SHD Request": 1,
+    "SHD Incident": 1,
+    "SHD Entitlement": 1,
+    "SHD Work Source": 1,
+    "SHD Work Order": 1,
+    "SHD Demand": 1,
+    "SHD Demand Supply": 2,
+    "SHD Reservation": 1,
+    "SHD Supply Allocation": 1,
+    "Material Request": 2,
+    "Purchase Order": 2,
+    "Purchase Receipt": 1,
+    "Stock Ledger Entry": 2,
+    "SHD Command": 14,
+    "SHD Event": 28,
+    "Warehouse": 1,
+    "SHD Access Grant": 1,
+    "SHD Material Plan Line": 1
+  },
+  "receipt": "MAT-PRE-2026-00009",
+  "receipt_currency": "INR",
+  "narrow_new_grant": {
+    "dataset_key": "DEMO-G1-RECEIVE-20261212-001",
+    "purpose": "UI-only quarantine scope, old C01 warehouses/grants unchanged",
+    "warehouse": "Minh An G30 - Kho cách ly UI - SAC",
+    "grant": "7umpf3rs02",
+    "user": "minhan.lan.kho@example.invalid",
+    "scope": {
+      "company": "SHD Acceptance",
+      "customer": "Công ty May Minh An — Minh hoạ",
+      "site": "1pt7sij923"
+    },
+    "actions": "read,operate",
+    "resource_type": "Inventory",
+    "valid_until": "2026-12-14 02:33:15.649144",
+    "created": {
+      "Warehouse": [
+        "Minh An G30 - Kho cách ly UI - SAC"
+      ],
+      "SHD Access Grant": [
+        "7umpf3rs02"
+      ],
+      "SHD Command": [
+        "8d31dd5ea388e9e5f42245bab73e48dbb601d6ce70cdbfd7fc430ab16fc9b32f"
+      ],
+      "SHD Event": [
+        "7um7npfi3v"
+      ]
+    }
+  },
+  "old_cases_unchanged": true,
+  "old_grants_unchanged": true,
+  "roles_unchanged": true,
+  "limitations": [
+    "PO approval/fixture preparation through API, not browser purchase-maker/checker acceptance",
+    "No VND buying/cost acceptance: source receipt uses INR, supplier default_currency absent",
+    "Other G1 quantities/forms and purchase approval money context remain",
+    "C module nav still contains destinations unavailable to some roles; G7 follow-up",
+    "No full mobile/accessibility or all-persona acceptance",
+    "No repeat transaction on completed old or new receipt"
+  ],
+  "network_instability": "NOT RUN by user request"
+}

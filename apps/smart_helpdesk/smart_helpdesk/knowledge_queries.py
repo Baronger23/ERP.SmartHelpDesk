@@ -10,9 +10,9 @@ from smart_helpdesk.supply_queries import _source, _timestamp, _unavailable, rea
 
 
 @frappe.whitelist(methods=["POST"])
-def get_catalog(model=None, query="", status="Published", effective="current", offset=0, limit=20, **unexpected):
+def get_catalog(model=None, query="", status="Published", effective="current", offset=0, limit=20, document_version=None, **unexpected):
     read_arguments("smart_helpdesk.knowledge_queries.get_catalog", unexpected,
-                   {"model", "query", "status", "effective", "offset", "limit"})
+                   {"model", "query", "status", "effective", "offset", "limit", "document_version"})
     user_roles = roles()
     if frappe.session.user != "Administrator" and not user_roles.intersection(
         {"AIS Knowledge Reviewer", "AIS Service Manager", "AIS Field Technician", "AIS Dispatcher"}
@@ -35,6 +35,11 @@ def get_catalog(model=None, query="", status="Published", effective="current", o
     filters = {"status": status}
     if model:
         filters["model"] = model
+    if document_version is not None:
+        if not isinstance(document_version, str) or len(document_version) > 140:
+            frappe.throw("Version must be a string up to 140 characters")
+        if document_version.strip():
+            filters["document_version"] = document_version.strip()
     if query:
         filters["title"] = ["like", "%" + query + "%"]
     now = now_datetime()
@@ -56,3 +61,30 @@ def get_catalog(model=None, query="", status="Published", effective="current", o
         "reviewed_by": r.reviewed_by, "author": r.owner, "lesson_work_order": r.lesson_work_order} for r in rows[:limit]]
     return {"contract_version": "1.0", "observed_at": datetime.now(UTC).isoformat(), "timezone": timezone,
             "data": {"items": items}, "page": {"offset": offset, "limit": limit, "has_more": len(rows) > limit}}
+
+
+@frappe.whitelist(methods=["POST"])
+def get_authoring_scopes(**unexpected):
+    from smart_helpdesk.core import digest
+    from smart_helpdesk.security import grants,permits
+    read_arguments('smart_helpdesk.knowledge_queries.get_authoring_scopes',unexpected,set())
+    if frappe.session.user=='Guest' or (frappe.session.user!='Administrator' and not roles().intersection({'AIS Field Technician','AIS Knowledge Reviewer','AIS Service Manager'})):_unavailable()
+    # Project only scopes this user may operate as Knowledge; no native Company/Customer grant is needed.
+    candidates=[]
+    for grant in grants():
+        if grant.resource_type in ('Knowledge','All') and grant.customer and not grant.site:
+            candidates.append({'company':grant.company,'customer':grant.customer,'site':None,'site_title':None})
+    sites=frappe.get_list('SHD Site',fields=['name','company','customer','title'],order_by='name',limit_page_length=201)
+    for site in sites[:200]:candidates.append({'company':site.company,'customer':site.customer,'site':site.name,'site_title':site.title})
+    output=[];seen=set()
+    for values in candidates:
+        key=tuple(values.get(k) for k in ('company','customer','site'))
+        if key in seen:continue
+        seen.add(key)
+        doc=frappe._dict(doctype='SHD Knowledge',name=None,status='Draft',owner=frappe.session.user,**{k:values.get(k) for k in ('company','customer','site')})
+        if not values.get('customer') or not permits(doc,'operate'):continue
+        if values['site']:
+            site=frappe.get_doc('SHD Site',values['site'])
+            if not permits(site,'read') or site.company!=values['company'] or site.customer!=values['customer']:continue
+        output.append({'id':digest(key),**values})
+    return {'contract_version':'1.0','observed_at':datetime.now(UTC).isoformat(),'timezone':get_system_timezone(),'data':{'scopes':output[:200],'complete':len(sites)<=200 and len(output)<=200}}

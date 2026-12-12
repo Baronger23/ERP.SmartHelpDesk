@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "checks": [
+    "SHD Stock Review: all old rows unchanged; exact new IDs",
+    "Stock Reconciliation: all old rows unchanged; exact new IDs",
+    "SHD Demand Supply: all old rows unchanged; exact new IDs",
+    "SHD Knowledge: all old rows unchanged; exact new IDs",
+    "SHD Material Plan Line: all old rows unchanged; exact new IDs",
+    "SHD Supply Allocation: all old rows unchanged; exact new IDs",
+    "SHD Estimate: all old rows unchanged; exact new IDs",
+    "SHD Charge: all old rows unchanged; exact new IDs",
+    "SHD Access Grant: all old rows unchanged; exact new IDs",
+    "Roles unchanged",
+    "Old native cases unchanged; count deltas exact manifest",
+    "Old G25 unchanged",
+    "Login file removed"
+  ],
+  "created_counts": {
+    "UOM": 0,
+    "Item": 1,
+    "SHD Request": 1,
+    "SHD Incident": 1,
+    "SHD Entitlement": 1,
+    "SHD Work Source": 1,
+    "SHD Work Order": 1,
+    "SHD Visit": 1,
+    "SHD Time Log": 1,
+    "SHD Estimate": 1,
+    "SHD Charge": 2,
+    "Stock Entry": 0,
+    "Stock Ledger Entry": 0,
+    "GL Entry": 0,
+    "SHD Command": 11,
+    "SHD Event": 19
+  },
+  "old_roles_grants_unchanged": true,
+  "new_grants": 0,
+  "native_counts": {
+    "SHD Command": 832,
+    "SHD Event": 1223,
+    "SHD Material Use": 17,
+    "SHD Material Return": 6,
+    "SHD Visit": 19,
+    "Material Request": 15,
+    "Purchase Order": 14,
+    "Purchase Receipt": 11,
+    "Stock Entry": 63,
+    "Stock Ledger Entry": 105,
+    "Sales Invoice": 7,
+    "Payment Entry": 7
+  }
+}

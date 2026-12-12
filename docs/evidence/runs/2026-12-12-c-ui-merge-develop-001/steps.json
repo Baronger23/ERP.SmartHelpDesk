@@ -1,0 +1,62 @@
+[
+  {
+    "step": 1,
+    "label": "c-queue",
+    "purpose": "Tìm bước cần xử lý của TH02",
+    "expected": "Danh sách có đúng TH02 chưa lập dự toán",
+    "actual": "Thảo tìm TH02 bằng tên, danh sách và nhãn việc vẫn hoạt động sau tích hợp",
+    "status": "PASS",
+    "actor": "minhan.thao.ketoan@example.invalid",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "screenshot": "01-c-queue.png",
+    "capture_target": "5"
+  },
+  {
+    "step": 2,
+    "label": "c-estimate-price",
+    "purpose": "Giữ hỗ trợ giá của phần C",
+    "expected": "G25×1 tự điền150000, có nguồn tham khảo",
+    "actual": "Giá150000 từ1qi1v87e2i, form C còn guard preview; chưa gửi",
+    "status": "PASS",
+    "actor": "minhan.thao.ketoan@example.invalid",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+    "screenshot": "02-c-estimate-price.png",
+    "capture_target": "5"
+  },
+  {
+    "step": 3,
+    "label": "knowledge-authoring",
+    "purpose": "Giữ form Knowledge của C khi ghép với form PM",
+    "expected": "Scope chỉ đọc, editor có tên và bảng facts",
+    "actual": "Mai mở thẳng Soạn bản nháp tri thức; scope tự chọn và bảng facts/editor còn nguyên, chưa lưu",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-knowledge-catalog",
+    "screenshot": "03-knowledge-authoring.png",
+    "capture_target": "823249132"
+  },
+  {
+    "step": 4,
+    "label": "pm-permission-block",
+    "purpose": "Kiểm tạo PM của develop trong site Minh An",
+    "expected": "Bảng checklist và ngưỡng còn nguyên; thử mở form không cấp quyền",
+    "actual": "Bảng checklist đúng; popup Company do Mai không có quyền đọc Company native, chưa thể xác nhận nhập/lưu PM trên site này",
+    "status": "BLOCKED",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-maintenance",
+    "screenshot": "04-pm-permission-block.png",
+    "capture_target": "823249132"
+  },
+  {
+    "step": 5,
+    "label": "pm-checklist-layout",
+    "purpose": "Giữ bảng checklist và nhãn của develop",
+    "expected": "Có Bước kiểm tra, Đơn vị đo, Tối thiểu, Tối đa và ngày đầu",
+    "actual": "Form PM hiển thị bảng thay JSON, nhãn ngày/chu kỳ đúng; chỉ xác nhận layout, không lưu vì thiếu Company read",
+    "status": "PASS",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "url": "http://shd-test.final.localhost:8000/desk/shd-maintenance",
+    "screenshot": "05-pm-checklist-layout.png",
+    "capture_target": "823249132"
+  }
+]

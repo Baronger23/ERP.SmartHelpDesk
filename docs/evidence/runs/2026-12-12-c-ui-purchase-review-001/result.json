@@ -1,0 +1,123 @@
+{
+  "run_id": "2026-12-12-c-ui-purchase-review-001",
+  "task_ids": [
+    "T42",
+    "UI-G1",
+    "UI-G2",
+    "UI-G7"
+  ],
+  "started_at": "2026-12-11T20:00:13.215Z",
+  "finished_at": "2026-12-11T20:06:08.746034+00:00",
+  "overall_status": "PARTIAL",
+  "layer": [
+    "offline",
+    "native",
+    "browser"
+  ],
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "head": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "source_manifest": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-purchase-review\\source-manifest.json"
+  },
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "web_port": 8000,
+    "browser": "Chrome extension3"
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_purchase_supply_dialog.cjs",
+      "exit_code": 0,
+      "checks": 151
+    },
+    {
+      "command": "native_review.py",
+      "exit_code": 0,
+      "checks": 18
+    },
+    {
+      "command": "check_after.py",
+      "exit_code": 0,
+      "checks": 20
+    },
+    {
+      "command": "final_checks.py",
+      "exit_code": 0,
+      "preservation_checks": 13,
+      "schema_payloads": 4
+    },
+    {
+      "command": "node scripts/tests/check_c_navigation.cjs",
+      "exit_code": 0,
+      "checks": 68
+    },
+    {
+      "command": "node scripts/tests/check_c_ui.cjs",
+      "exit_code": 0,
+      "checks": 18
+    },
+    {
+      "command": "node scripts/tests/check_knowledge_family.cjs",
+      "exit_code": 0,
+      "checks": 14
+    }
+  ],
+  "results": [
+    {
+      "id": "PRIMARY-APPROVAL",
+      "status": "PASS",
+      "purchase_order": "PUR-ORD-2026-00011",
+      "actual": "Mai approved2×400=800INR, open2, no receipt"
+    },
+    {
+      "id": "SUPPLEMENT-APPROVAL",
+      "status": "PASS",
+      "purchase_order": "PUR-ORD-2026-00013",
+      "actual": "Mai approved2×450=900INR, open2, no receipt"
+    },
+    {
+      "id": "REQUIRED-REASON",
+      "status": "PASS",
+      "step": 10
+    },
+    {
+      "id": "STATUS-LABEL",
+      "status": "PASS",
+      "retained_failed_step": 2,
+      "retest": 3
+    },
+    {
+      "id": "SMALL-VIEWPORT-KEYBOARD",
+      "status": "PASS",
+      "step": 8,
+      "limits": "320px sample, no whole WCAG claim"
+    },
+    {
+      "id": "PRESERVATION",
+      "status": "PASS",
+      "artifact": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-purchase-review\\preservation.json"
+    }
+  ],
+  "browser": {
+    "actor": "minhan.mai.quanly@example.invalid",
+    "screens": 12,
+    "passed_steps": 10,
+    "retained_failed_steps": 2,
+    "steps": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-purchase-review\\steps.json",
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-purchase-review\\screens.html",
+    "successful_execute_count": 2,
+    "native_after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-purchase-review\\native-after-browser.json"
+  },
+  "fixture": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-purchase-review\\fixture.json",
+  "preservation": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-purchase-review\\preservation.json",
+  "limitations": [
+    "Full G1 quantity forms and all G7 personas not finished",
+    "Not VND procurement/tax/FX accounting acceptance",
+    "Changed content/partial source/denied response guarded offline; no browser concurrency claim",
+    "Maker rejected in native preparation review; maker browser task still pending",
+    "Read advisory is not posting authority; command still rechecks scope, locks and binding"
+  ]
+}

@@ -69,3 +69,23 @@ trong CSS trước không khớp phần tử đó. Chọn override được gi�
 đọc của nội dung. Form có hai nhóm nhập liệu, thông tin máy, hướng dẫn, bộ đếm
 và vùng hành động; giữ payload, command và idempotency. Tiêu chí mới CP10/CP11
 không được gán ngược vào kết quả CP01–CP09 cũ.
+
+## CP-D04 — Tích hợp portal với develop và chatbot nhân viên
+
+**Selected — 2026-12-12. Authority:** người dùng yêu cầu đưa các thay đổi còn
+lại vào PR tới develop và tự giải quyết xung đột. PR operations #4 đã merge;
+phần portal, runbook demo và tài liệu bảo vệ được bàn giao tiếp trên nhánh mới.
+
+Xung đột ở `staff_home.py`: portal cần Guest về `/customer`, khách về
+`/shd_portal` và nhân viên SHD về Desk; develop thêm `extend_bootinfo` cho chat.
+Giữ điều hướng CP-D01/03, ưu tiên Desk khi user có cả role khách và role nhân
+viên, đồng thời giữ nguyên hook, assets và `staff_intents_for` của develop.
+Không chọn ghi đè toàn bộ file bằng một phía vì sẽ mất điều hướng hoặc chat.
+Các trang web tác nghiệp/AI/tri thức cũ vẫn còn; chỉ thay điểm đến sau login.
+
+Helper chuẩn hóa role khách vẫn idempotent qua native Role.save khi
+install/migrate; đợt Git integration không tự gọi migrate, seed hoặc reset
+site. Không sửa scope, authority, controller sổ kho/kế toán hay bật model live.
+Kiểm hồi quy portal trên site synthetic đã có, luôn rollback transaction;
+kiểm home/chat theo role thực và đối chiếu dữ liệu main trước/sau. Browser cũ
+giữ là bằng chứng lịch sử, không gán thành browser acceptance cho merge mới.

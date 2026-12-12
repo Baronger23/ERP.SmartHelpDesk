@@ -1,0 +1,112 @@
+{
+  "run_id": "2026-12-12-chat-dynamic-data-003",
+  "layer": "browser",
+  "started_at": "2026-12-12T04:22:31.120Z",
+  "finished_at": "2026-12-12T04:22:53.806Z",
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "transport": "Chrome DevTools Protocol",
+    "chrome_version": "158.0.8127.108"
+  },
+  "overall_status": "PASS",
+  "results": [
+    {
+      "test_id": "CHAT-FORMAT-SCHEDULE",
+      "status": "PASS",
+      "expected": "Chat hỏi định dạng lịch và cách tìm mã kỹ năng, sau đó đọc lịch từ hồ sơ",
+      "run_id": "u2pob7bvru",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_entitlement_snapshot",
+        "get_eligible_technicians"
+      ]
+    },
+    {
+      "test_id": "CHAT-FORMAT-MATERIAL",
+      "status": "PASS",
+      "expected": "Chat chỉ nơi lấy mã hàng và tên kho, sau đó đọc tồn từ hồ sơ",
+      "run_id": "u4sgug3pu5",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_entitlement_snapshot",
+        "get_work_history",
+        "search_approved_knowledge",
+        "verify_compatibility",
+        "get_available_stock",
+        "get_open_supply"
+      ]
+    },
+    {
+      "test_id": "CHAT-PM-UNKNOWN-LABELS",
+      "status": "PASS",
+      "expected": "US-46 giữ nhãn mới từ hồ sơ và để trống phân loại",
+      "run_id": "u7612cg4qj",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_pm_findings",
+        "get_work_history",
+        "search_approved_knowledge"
+      ],
+      "actual": "Cả hai nhãn gốc xuất hiện, phân loại null",
+      "document_ids": [
+        "u710l5qli1",
+        "u72vnecu58"
+      ],
+      "fixture": {
+        "pm": "u710l5qli1",
+        "finding": "u72vnecu58",
+        "severity": "Instrument class b32306e2",
+        "status": "External review b32306e2",
+        "description": "Synthetic instrument reading b32306e2"
+      }
+    }
+  ],
+  "errors": [],
+  "steps": "steps.json",
+  "task_ids": [
+    "CHAT-FORMAT-SCHEDULE",
+    "CHAT-FORMAT-MATERIAL",
+    "CHAT-PM-UNKNOWN-LABELS"
+  ],
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "tested_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/agent_chat.py": "304a269f518034c7f3860ca7f50f93d4e4dd40efd028b02ab44b59c0bae945ca",
+      "apps/smart_helpdesk/smart_helpdesk/agent_tools.py": "5a6cc643dbccedb117a37593790b5889bf1f7e109a26a677142968cb843dc75d",
+      "apps/smart_helpdesk/smart_helpdesk/assistant.py": "09aa194e7b11b80d6adf92b72e11b8daec3b85eb31fffb39f298c984a2e75cc2",
+      "apps/smart_helpdesk/smart_helpdesk/agent_contracts/schemas/tool_contracts.schema.json": "0441ada41cb83dd41514f876634772838825c7c3522e5a9bd7f4f93a2057f482",
+      "apps/smart_helpdesk/smart_helpdesk/tests/test_bedrock.py": "2cb2209222cc65a713b97320cac63a161184e447390f4002ca28c97825e72f0a",
+      "scripts/tests/check_agent_chat.cjs": "0363f2537eb5608e430ccb73a8715f037aa45980bdb842c5e98d4281964af50c"
+    }
+  },
+  "limitations": [
+    "US-43 và US-44 dùng hồ sơ kiểm thử trên site hiện có.",
+    "US-46 dùng kỳ và finding tổng hợp mới, nhãn sinh từng lần chạy. Cả hai hồ sơ tạm đã được xóa sau ca kiểm."
+  ],
+  "commands": [
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --dynamic-data-only",
+      "exit_code": 0
+    },
+    {
+      "command": "env/bin/python -m unittest smart_helpdesk.tests.test_bedrock",
+      "exit_code": 0,
+      "passed": 26
+    }
+  ],
+  "evidence_archive": {
+    "directory": "chat-dynamic-data-003",
+    "steps": "steps.json",
+    "screenshots": "screenshots/",
+    "step_count": 16
+  }
+}
