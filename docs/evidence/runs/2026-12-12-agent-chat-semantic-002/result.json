@@ -1,0 +1,92 @@
+{
+  "run_id": "2026-12-12-agent-chat-semantic-002",
+  "started_at": "2026-12-12T03:25:48.434Z",
+  "finished_at": "2026-12-12T03:26:21.839Z",
+  "task_ids": [
+    "CHAT-CONTEXT-01",
+    "CHAT-CONTEXT-02",
+    "CHAT-CONTEXT-03",
+    "CHAT-CONTEXT-04",
+    "CHAT-CONTEXT-05",
+    "CHAT-CONTEXT-06"
+  ],
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "tested_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/agent_chat.py": "a3190d3d0013621d95c76bea4a9ee7c04a7ea257ffdbdbf727f017ef3ab4fef6",
+      "apps/smart_helpdesk/smart_helpdesk/assistant.py": "f7cecb958d6383b88b5d1f408a343994daaf5ed94db728d95bc0a96602b6ccc4",
+      "scripts/tests/check_agent_chat.cjs": "076e0c1ff595bf9b2adcbe612579ccf58b6aeb9bc655759896385c831019cdd0"
+    }
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "transport": "Chrome DevTools Protocol",
+    "routing_provider": "AWS Bedrock Converse, configured demo model"
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --conversation-only",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "CHAT-CONTEXT-01",
+      "status": "PASS",
+      "expected": "Trả lời mã WO là gì rồi dùng khung giờ và kỹ năng đã nhập",
+      "run_id": "suhi9poigj",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_entitlement_snapshot",
+        "get_eligible_technicians"
+      ]
+    },
+    {
+      "test_id": "CHAT-CONTEXT-02",
+      "status": "PASS",
+      "expected": "Hai câu hỏi đang dở giữ thông tin riêng khi chuyển nghiệp vụ",
+      "actual": "Ngày, giờ và kỹ năng chỉ thuộc câu hỏi lịch. Câu SOP vẫn yêu cầu mã thiết bị."
+    },
+    {
+      "test_id": "CHAT-CONTEXT-03",
+      "status": "PASS",
+      "expected": "Câu ngoài phạm vi và câu vượt quyền không tự nối lượt đang dở",
+      "actual": "Câu bị từ chối không chạy tra lịch. Câu quay lại khôi phục đúng thông tin chờ."
+    },
+    {
+      "test_id": "CHAT-CONTEXT-04",
+      "status": "PASS",
+      "expected": "Cuộc trò chuyện mới có ngữ cảnh riêng",
+      "actual": "Phiên mới cần nhập lại ngày, giờ, kỹ năng và mã lệnh."
+    },
+    {
+      "test_id": "CHAT-CONTEXT-05",
+      "status": "PASS",
+      "expected": "Nhận ra lịch làm và hướng dẫn lấy mã qua cách diễn đạt mới",
+      "actual": "Câu hỏi về ca được phân loại US-43, câu hỏi về phiếu giao việc được giải thích mà chưa tra hồ sơ."
+    },
+    {
+      "test_id": "CHAT-CONTEXT-06",
+      "status": "PASS",
+      "expected": "Cách nói mới vẫn đi qua phân quyền và giới hạn nghiệp vụ",
+      "actual": "Không tạo lượt cho câu hỏi về nợ của KTV và câu hỏi ngoài nghiệp vụ."
+    }
+  ],
+  "overall_status": "PASS",
+  "evidence_archive": {
+    "directory": "agent-chat-semantic-002",
+    "steps": "steps.json",
+    "screenshots": "screenshots/"
+  },
+  "limitations": [
+    "Phạm vi là tập câu đã thử trên dữ liệu demo. Nội dung nghiệp vụ vẫn được kiểm theo hồ sơ, vai trò và phạm vi hiện tại."
+  ],
+  "rerun_of": "2026-12-12-agent-chat-semantic-001"
+}

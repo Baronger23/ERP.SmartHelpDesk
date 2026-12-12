@@ -19,8 +19,8 @@ window.SHD={
   focus(target){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});},
   payloadTable(values){const table=this.el('table');for(const [key,value] of Object.entries(values||{})){const tr=this.el('tr'),heading=this.el('th',key);heading.scope='row';tr.append(heading,this.el('td',typeof value==='object'?JSON.stringify(value):String(value)));table.append(tr);}return table;}
 };
-frappe.ready(()=>{
-  document.querySelectorAll('[data-logout]').forEach(button=>button.addEventListener('click',async()=>{
+frappe.ready?.(()=>{
+  document.querySelectorAll('.shd-workspace [data-logout]').forEach(button=>button.addEventListener('click',async()=>{
     button.disabled=true;
     try {
       await SHD.call('logout');

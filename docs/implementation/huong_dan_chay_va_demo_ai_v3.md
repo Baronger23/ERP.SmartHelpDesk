@@ -190,6 +190,61 @@ Giữ một phiên cho người làm và một phiên quản lý ở trình duy�
 Hai tab cùng profile dùng chung phiên. Có thể mở thêm
 [Công việc của tôi](http://shd-test.fresh.localhost:8001/shd_work) bằng tài khoản kỹ thuật viên.
 
+**Chat nhanh.** Bấm **Hỏi trợ lý** ở góc phải dưới trên Trợ lý nghiệp vụ,
+Công việc của tôi hoặc Tri thức kỹ thuật. Trong Desk, vào Smart Helpdesk hoặc
+một module của app rồi bấm **Hỏi trợ lý** ở hàng phía trên nội dung. Từ 1280 px,
+chat có cột riêng bên phải. Màn hình hẹp mở hộp thoại, bấm **Đóng khung chat**
+hoặc Escape để về hồ sơ. Đổi module trong Desk giữ cuộc trò chuyện đang mở.
+Nút hiện theo quyền trợ lý của tài khoản.
+Ví dụ dùng KTV hỏi
+“Tra SOP và lịch sử máy” rồi gửi `DEMO-AIR-001` khi chat hỏi mã. Với vật tư,
+có thể nhập “Kiểm tra 1 cái DEMO-FILTER-001 cho lệnh 8v5s03rbta tại DEMO Kho chính - SDM”.
+Để tìm kỹ thuật viên, dùng tài khoản điều phối và đưa mã WO, ngày, khoảng giờ và kỹ năng vào câu hỏi.
+Có thể bắt đầu bằng “Điều tra lịch làm”. Khi chat chờ mã WO, hỏi “Mã lệnh
+công việc là gì kiếm ở đâu?” để xem nghĩa và màn hình lấy mã. Sau đó gửi mã,
+chat dùng lại ngày, giờ và kỹ năng đã nhập. Nếu
+đổi sang nghiệp vụ khác giữa chừng, gõ “Tiếp tục tra lịch” hoặc “Tiếp tục US-43”
+để trở lại. Chọn **Cuộc trò chuyện mới** để bắt đầu với ngữ cảnh mới.
+Bạn có thể thử cách diễn đạt khác như “Tuần tới ai có thể nhận ca?”. Với câu
+chưa phân loại được bằng quy tắc có sẵn, site dùng cấu hình Bedrock hiện tại
+để nhận diện nghiệp vụ rồi hỏi phần còn thiếu.
+Với US-45, nếu lệnh chỉ có một nhu cầu mua đang mở trong phạm vi, chat có thể lấy mã vật tư, kho và lượng từ nhu cầu đó.
+Chat dùng để tra cứu. Muốn lưu đề nghị hoặc duyệt, dùng form nghiệp vụ bên dưới.
+
+Chạy lại bộ kiểm trình duyệt với `node scripts/tests/check_agent_chat.cjs` trên
+site demo hiện có. Có thể đặt `SHD_UI_URL`, `SHD_UI_ACCESS_FILE` và `SHD_UI_OUTPUT`
+theo môi trường. Bộ kiểm mặc định đọc thông tin đăng nhập demo từ WSL và ghi ảnh
+vào `output/playwright/agent-chat/`. Xem
+[kết quả 16 ca trên site demo](../evidence/runs/2026-12-12-agent-chat-002/result.json).
+
+Dùng `node scripts/tests/check_agent_chat.cjs --guardrails-only` để tập trung
+vào câu ngoài chủ đề, câu trộn nhiều nghiệp vụ, mã hồ sơ sai, câu hỏi nối tiếp
+và quyền của các tài khoản. Bộ kiểm dùng Chrome DevTools Protocol để chụp trạng thái
+thật và đối chiếu cả mã lượt lẫn danh sách tool của các ca hợp lệ.
+Dùng `--roles-only` để đối chiếu 64 tổ hợp vai trò và nghiệp vụ.
+Dùng `--routes-only` để kiểm popup trên cả ba trang và nút tạo cuộc trò chuyện mới.
+Dùng `--desk-only` để kiểm bố cục M01–M10, biểu mẫu, màn hình nhỏ và quyền chat Desk.
+Dùng `--conversation-only` để kiểm việc giải nghĩa trường, đổi nghiệp vụ và tiếp tục câu hỏi dở.
+Dùng `--grounding-only` để hỏi lại lịch sử máy demo có ca sửa cũ, kiểm trường hợp
+thiếu biên bản và mở lại lượt đã lưu.
+Dùng `--source-audit-only` để đối chiếu chat US-41–48 với hồ sơ demo và thử
+các trường hợp thiếu nguồn. `SHD_UI_SOURCE_CASES` nhận danh sách mã ca,
+phân cách bằng dấu phẩy, khi cần kiểm lại một nhóm.
+Dùng `--source-conflict-only` để tạo hai tài liệu tri thức tổng hợp riêng
+cho máy demo Bình Minh, duyệt bằng tài khoản khác người tạo và thu hồi
+hai nguồn sau lượt hỏi.
+Dùng `--scope-deadline-only` để kiểm lại phạm vi kỳ PM và hạn khôi phục sau
+khi seed. Bộ kiểm đọc danh sách của tài khoản demo để tìm hai kỳ cùng máy
+và snapshot có phiếu thiếu hạn. Ca thiếu dữ liệu đối chiếu được ghi
+`BLOCKED` cùng lý do.
+Dùng `--bedrock-matrix-only` để kiểm các cách hỏi tự nhiên của US-41–48.
+Bộ kiểm dùng năm cách hỏi cho mỗi US-42, US-44, US-48 và ba cách cho mỗi US còn lại.
+Mỗi câu bắt đầu trong một cuộc trò chuyện mới và được gửi từ tài khoản có
+quyền và tài khoản thiếu quyền. Bộ kiểm xác nhận các câu đi qua Bedrock,
+đối chiếu mã US và các trường còn thiếu, rồi kiểm rằng ca bị từ chối không
+có mã lượt xử lý.
+[Kết quả kiểm guardrail](../evidence/runs/2026-12-12-agent-chat-guardrails-002/result.json).
+
 Lấy tài khoản demo trên máy cá nhân bằng PowerShell. Đổi các vai trò trong danh sách để lấy đúng tài khoản cần dùng.
 
 ```powershell

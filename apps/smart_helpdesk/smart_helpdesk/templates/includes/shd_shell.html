@@ -9,7 +9,8 @@
 {% block navbar %}{% endblock %}
 {% block footer %}{% endblock %}
 {% block style %}
-<link rel="stylesheet" href="/assets/smart_helpdesk/css/staff_workspace.css?v=1.2">
+<link rel="stylesheet" href="/assets/smart_helpdesk/css/staff_workspace.css?v=1.5">
+{% if named_staff %}<link rel="stylesheet" href="/assets/smart_helpdesk/css/agent_chat.css?v=1">{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -35,10 +36,12 @@
   </aside>
   <main class="shd-app" id="shd-main" tabindex="-1" {% block shd_attributes %}{% endblock %}>
     {% block shd_content %}{% endblock %}
+    {% if named_staff %}{% include "templates/includes/shd_chat.html" %}{% endif %}
   </main>
 </div>
 {% endblock %}
 
 {% block script %}
-<script src="/assets/smart_helpdesk/js/staff_common.js?v=4.0"></script>
+<script src="/assets/smart_helpdesk/js/staff_common.js?v=4.1"></script>
+{% if named_staff %}<script src="/assets/smart_helpdesk/js/agent_chat.js?v=1.2"></script>{% endif %}
 {% endblock %}

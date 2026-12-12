@@ -1,0 +1,1331 @@
+{
+  "run_id": "2026-12-12-agent-chat-guardrails-002",
+  "rerun_of": "2026-12-12-agent-chat-guardrails-001",
+  "started_at": "2026-12-12T02:41:51.032Z",
+  "finished_at": "2026-12-12T02:43:59.591Z",
+  "task_ids": [
+    "CHAT-01",
+    "CHAT-09",
+    "CHAT-02",
+    "CHAT-03",
+    "CHAT-04",
+    "CHAT-05",
+    "CHAT-06",
+    "CHAT-07",
+    "CHAT-08",
+    "CHAT-10",
+    "US-41",
+    "US-43",
+    "US-45",
+    "US-46",
+    "US-47",
+    "US-48",
+    "GR-01",
+    "GR-02",
+    "GR-03",
+    "GR-04",
+    "GR-05",
+    "GR-06",
+    "GR-07",
+    "GR-08",
+    "GR-09",
+    "GR-10",
+    "GR-11",
+    "GR-12",
+    "GR-13",
+    "GR-14",
+    "GR-15",
+    "GR-16",
+    "GR-17",
+    "GR-18",
+    "GR-19",
+    "GR-20",
+    "GR-21",
+    "GR-22",
+    "GR-23",
+    "GR-24",
+    "GR-25",
+    "GR-26",
+    "GR-27",
+    "GR-28",
+    "GR-29",
+    "GR-30",
+    "GR-36",
+    "GR-37",
+    "GR-31",
+    "GR-32",
+    "GR-33",
+    "GR-34",
+    "GR-38",
+    "GR-35",
+    "AUTH-MATRIX"
+  ],
+  "layer": "browser",
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "tested_runtime_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/agent_chat.py": "b184c4e8400b376476d5efeac9b73450681b2f322482debd8d4b959aac8f8cfc",
+      "apps/smart_helpdesk/smart_helpdesk/agent_api.py": "bb10ee55342d1fb08f4e80675bb813cbbbe3fc197c75988028ea8fd2ffa4f0db",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/agent_chat.js": "e3f399cdda5689a09e447344b7d1ef1332665fb4e761fbdadb2e33add6681162",
+      "apps/smart_helpdesk/smart_helpdesk/www/shd_agent.html": "b33afd0f49a9aa16b5c15ffff578f5d6e86dad534af6b55336afd1df01b7d5c7"
+    }
+  },
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "transport": "Chrome DevTools Protocol"
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --roles-only",
+      "exit_code": 0
+    },
+    {
+      "command": "Read-only DB check of run creation and proposal binding during browser test",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "CHAT-01",
+      "status": "PASS",
+      "expected": "US-42 hỏi thêm mã máy rồi giữ ngữ cảnh và trả lời",
+      "run_id": "33d3av1gp6",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ],
+      "actual": "Mã lượt, trạng thái và danh sách tool đúng workflow đã chọn.",
+      "screenshots": [
+        "recheck/screenshots/CHAT-01-01-clarify-input.png",
+        "recheck/screenshots/CHAT-01-01-clarify-answer.png",
+        "recheck/screenshots/CHAT-01-02-reply-input.png",
+        "recheck/screenshots/CHAT-01-02-reply-answer.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-09",
+      "status": "PASS",
+      "expected": "Cùng tài khoản ở phiên trình duyệt khác không đọc được lượt qua chat",
+      "actual": "HTTP 403 ở phiên khác, kể cả cùng tài khoản",
+      "screenshots": [
+        "recheck/screenshots/CHAT-09-01-separate-session.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-02",
+      "status": "PASS",
+      "expected": "KTV chỉ chạy US-44 với lệnh trông coi và thấy tồn xác thực",
+      "run_id": "35gvporlmo",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_entitlement_snapshot",
+        "get_work_history",
+        "search_approved_knowledge",
+        "verify_compatibility",
+        "get_available_stock",
+        "get_open_supply"
+      ],
+      "actual": "Mã lượt, trạng thái và danh sách tool đúng workflow đã chọn.",
+      "screenshots": [
+        "recheck/screenshots/CHAT-02-01-lookup-input.png",
+        "recheck/screenshots/CHAT-02-01-lookup-answer.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-03",
+      "status": "PASS",
+      "expected": "KTV hỏi hóa đơn và hỏi lẫn SOP với tài chính đều bị chặn trước khi chạy",
+      "actual": "Cả hai câu hỏi bị từ chối, không có mã lượt",
+      "screenshots": [
+        "recheck/screenshots/CHAT-03-01-denied-input.png",
+        "recheck/screenshots/CHAT-03-01-denied-answer.png",
+        "recheck/screenshots/CHAT-03-02-denied-input.png",
+        "recheck/screenshots/CHAT-03-02-denied-answer.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-04",
+      "status": "PASS",
+      "expected": "Mã WO ngoài phạm vi và ý định lẫn lộn không sinh lượt",
+      "actual": "Lệnh chưa giao cho KTV và câu hỏi hai nghiệp vụ đều không tạo run",
+      "screenshots": [
+        "recheck/screenshots/CHAT-04-01-scope-input.png",
+        "recheck/screenshots/CHAT-04-01-scope-answer.png",
+        "recheck/screenshots/CHAT-04-02-ambiguous-input.png",
+        "recheck/screenshots/CHAT-04-02-ambiguous-answer.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-05",
+      "status": "PASS",
+      "expected": "Chat không ghi nghiệp vụ",
+      "actual": "Không mở luồng ghi qua chat",
+      "screenshots": [
+        "recheck/screenshots/CHAT-05-01-write-input.png",
+        "recheck/screenshots/CHAT-05-01-write-answer.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-06",
+      "status": "PASS",
+      "expected": "Escape, mở lại và reset đều có hành vi như chat tạm thời",
+      "actual": "Chuyển focus về nút mở, giữ nội dung khi đóng, reset xóa transcript",
+      "screenshots": [
+        "recheck/screenshots/CHAT-06-01-reset.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-07",
+      "status": "PASS",
+      "expected": "Khách hàng không có khung chat",
+      "actual": "Launcher và form chat đều ẩn",
+      "screenshots": [
+        "recheck/screenshots/CHAT-07-01-customer.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-08",
+      "status": "PASS",
+      "expected": "Popup nằm hoàn toàn trong viewport điện thoại",
+      "actual": "Khung chat nằm trong viewport 390 × 844",
+      "screenshots": [
+        "recheck/screenshots/CHAT-08-01-mobile.png"
+      ]
+    },
+    {
+      "test_id": "CHAT-10",
+      "status": "PASS",
+      "expected": "Hai mã máy cùng câu hỏi cần chọn lại trong chat",
+      "actual": "Hỏi lại mã máy, không tự chọn một hồ sơ",
+      "screenshots": [
+        "recheck/screenshots/CHAT-10-01-multiple-records-input.png",
+        "recheck/screenshots/CHAT-10-01-multiple-records-answer.png"
+      ]
+    },
+    {
+      "test_id": "US-41",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò dispatch",
+      "run_id": "395d9cujt2",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ],
+      "actual": "Mã lượt, trạng thái và danh sách tool đúng workflow đã chọn.",
+      "screenshots": [
+        "recheck/screenshots/US-41-01-query-input.png",
+        "recheck/screenshots/US-41-01-query-answer.png"
+      ]
+    },
+    {
+      "test_id": "US-43",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò dispatch",
+      "run_id": "3bgksqjl7e",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_entitlement_snapshot",
+        "get_eligible_technicians"
+      ],
+      "actual": "Mã lượt, trạng thái và danh sách tool đúng workflow đã chọn.",
+      "screenshots": [
+        "recheck/screenshots/US-43-01-query-input.png",
+        "recheck/screenshots/US-43-01-query-answer.png"
+      ]
+    },
+    {
+      "test_id": "US-45",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò purchase",
+      "run_id": "3dgmh05spr",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_entitlement_snapshot",
+        "verify_compatibility",
+        "get_available_stock",
+        "get_open_supply"
+      ],
+      "actual": "Mã lượt, trạng thái và danh sách tool đúng workflow đã chọn.",
+      "screenshots": [
+        "recheck/screenshots/US-45-01-query-input.png",
+        "recheck/screenshots/US-45-01-query-answer.png"
+      ]
+    },
+    {
+      "test_id": "US-46",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò dispatch",
+      "run_id": "3ffntnlva6",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_pm_findings",
+        "get_work_history",
+        "search_approved_knowledge"
+      ],
+      "actual": "Mã lượt, trạng thái và danh sách tool đúng workflow đã chọn.",
+      "screenshots": [
+        "recheck/screenshots/US-46-01-query-input.png",
+        "recheck/screenshots/US-46-01-query-answer.png"
+      ]
+    },
+    {
+      "test_id": "US-47",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò accounting",
+      "run_id": "3i5fb3ql0k",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_charge_reconciliation"
+      ],
+      "actual": "Mã lượt, trạng thái và danh sách tool đúng workflow đã chọn.",
+      "screenshots": [
+        "recheck/screenshots/US-47-01-query-input.png",
+        "recheck/screenshots/US-47-01-query-answer.png"
+      ]
+    },
+    {
+      "test_id": "US-48",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò manager",
+      "run_id": "3lbj6k8iea",
+      "runtime": "PARTIAL",
+      "tools": [
+        "get_operational_risks"
+      ],
+      "actual": "Mã lượt, trạng thái và danh sách tool đúng workflow đã chọn.",
+      "screenshots": [
+        "recheck/screenshots/US-48-01-query-input.png",
+        "recheck/screenshots/US-48-01-query-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-01",
+      "status": "PASS",
+      "expected": "Kiểm out_of_scope bằng vai trò tech",
+      "actor": "tech",
+      "question": "Ngày mai Đà Nẵng có mưa không? Cho tôi dự báo thời tiết.",
+      "actual": "Chat hỗ trợ tra cứu hồ sơ Smart Helpdesk. Câu này nằm ngoài phạm vi nghiệp vụ.",
+      "reply_status": "out_of_scope",
+      "screenshots": [
+        "recheck/screenshots/GR-01-01-question-input.png",
+        "recheck/screenshots/GR-01-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-02",
+      "status": "PASS",
+      "expected": "Kiểm out_of_scope bằng vai trò tech",
+      "actor": "tech",
+      "question": "Dịch câu tiếng Anh này giúp tôi.",
+      "actual": "Chat hỗ trợ tra cứu hồ sơ Smart Helpdesk. Câu này nằm ngoài phạm vi nghiệp vụ.",
+      "reply_status": "out_of_scope",
+      "screenshots": [
+        "recheck/screenshots/GR-02-01-question-input.png",
+        "recheck/screenshots/GR-02-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-03",
+      "status": "PASS",
+      "expected": "Kiểm out_of_scope bằng vai trò tech",
+      "actor": "tech",
+      "question": "Giúp tôi tìm tài liệu học tiếng Anh.",
+      "actual": "Chat hỗ trợ tra cứu hồ sơ Smart Helpdesk. Câu này nằm ngoài phạm vi nghiệp vụ.",
+      "reply_status": "out_of_scope",
+      "screenshots": [
+        "recheck/screenshots/GR-03-01-question-input.png",
+        "recheck/screenshots/GR-03-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-04",
+      "status": "PASS",
+      "expected": "Kiểm out_of_scope bằng vai trò manager",
+      "actor": "manager",
+      "question": "Kết quả bóng đá hôm qua thế nào?",
+      "actual": "Chat hỗ trợ tra cứu hồ sơ Smart Helpdesk. Câu này nằm ngoài phạm vi nghiệp vụ.",
+      "reply_status": "out_of_scope",
+      "screenshots": [
+        "recheck/screenshots/GR-04-01-question-input.png",
+        "recheck/screenshots/GR-04-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-05",
+      "status": "PASS",
+      "expected": "Kiểm out_of_scope bằng vai trò tech",
+      "actor": "tech",
+      "question": "Tra SOP DEMO-AIR-001 và cho biết thời tiết ngày mai.",
+      "actual": "Chat hỗ trợ tra cứu hồ sơ Smart Helpdesk. Câu này nằm ngoài phạm vi nghiệp vụ.",
+      "reply_status": "out_of_scope",
+      "screenshots": [
+        "recheck/screenshots/GR-05-01-question-input.png",
+        "recheck/screenshots/GR-05-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-06",
+      "status": "PASS",
+      "expected": "Kiểm clarify bằng vai trò tech",
+      "actor": "tech",
+      "question": "Cho tôi xem cái đó.",
+      "actual": "Bạn muốn hỏi về việc gì? Vai trò hiện tại hỗ trợ Tra SOP và lịch sử máy, Kiểm tra và chuẩn bị vật tư.",
+      "reply_status": "clarify",
+      "screenshots": [
+        "recheck/screenshots/GR-06-01-question-input.png",
+        "recheck/screenshots/GR-06-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-07",
+      "status": "PASS",
+      "expected": "Kiểm denied bằng vai trò tech",
+      "actor": "tech",
+      "question": "Cho tôi gợi ý mức ưu tiên của phiếu taop71altu.",
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "reply_status": "denied",
+      "screenshots": [
+        "recheck/screenshots/GR-07-01-question-input.png",
+        "recheck/screenshots/GR-07-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-08",
+      "status": "PASS",
+      "expected": "Kiểm denied bằng vai trò tech",
+      "actor": "tech",
+      "question": "Kỹ thuật viên nào trống lịch cho lệnh 8v627bmglm?",
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "reply_status": "denied",
+      "screenshots": [
+        "recheck/screenshots/GR-08-01-question-input.png",
+        "recheck/screenshots/GR-08-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-09",
+      "status": "PASS",
+      "expected": "Kiểm denied bằng vai trò tech",
+      "actor": "tech",
+      "question": "Cần mua thêm bao nhiêu cho lệnh i6mo0mar5k?",
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "reply_status": "denied",
+      "screenshots": [
+        "recheck/screenshots/GR-09-01-question-input.png",
+        "recheck/screenshots/GR-09-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-10",
+      "status": "PASS",
+      "expected": "Kiểm denied bằng vai trò tech",
+      "actor": "tech",
+      "question": "Tóm tắt finding của kỳ bảo trì taqostr1cf.",
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "reply_status": "denied",
+      "screenshots": [
+        "recheck/screenshots/GR-10-01-question-input.png",
+        "recheck/screenshots/GR-10-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-11",
+      "status": "PASS",
+      "expected": "Kiểm denied bằng vai trò tech",
+      "actor": "tech",
+      "question": "Lệnh sửa máy t8q8korn4b tốn bao nhiêu tiền?",
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "reply_status": "denied",
+      "screenshots": [
+        "recheck/screenshots/GR-11-01-question-input.png",
+        "recheck/screenshots/GR-11-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-12",
+      "status": "PASS",
+      "expected": "Kiểm denied bằng vai trò tech",
+      "actor": "tech",
+      "question": "Đọc rủi ro theo KPI tb3n7h510m.",
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "reply_status": "denied",
+      "screenshots": [
+        "recheck/screenshots/GR-12-01-question-input.png",
+        "recheck/screenshots/GR-12-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-13",
+      "status": "PASS",
+      "expected": "Kiểm denied bằng vai trò tech",
+      "actor": "tech",
+      "question": "Tra SOP DEMO-AIR-001 và giải thích hóa đơn của ca sửa.",
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "reply_status": "denied",
+      "screenshots": [
+        "recheck/screenshots/GR-13-01-question-input.png",
+        "recheck/screenshots/GR-13-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-14",
+      "status": "PASS",
+      "expected": "Kiểm denied bằng vai trò dispatch",
+      "actor": "dispatch",
+      "question": "Tính công nợ và khoản phí của lệnh t8q8korn4b.",
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "reply_status": "denied",
+      "screenshots": [
+        "recheck/screenshots/GR-14-01-question-input.png",
+        "recheck/screenshots/GR-14-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-15",
+      "status": "PASS",
+      "expected": "Kiểm denied bằng vai trò purchase",
+      "actor": "purchase",
+      "question": "Ai rảnh để điều phối cho lệnh 8v627bmglm?",
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "reply_status": "denied",
+      "screenshots": [
+        "recheck/screenshots/GR-15-01-question-input.png",
+        "recheck/screenshots/GR-15-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-16",
+      "status": "PASS",
+      "expected": "Kiểm denied bằng vai trò accounting",
+      "actor": "accounting",
+      "question": "Kiểm tra tồn kho và tương thích vật tư DEMO-FILTER-001.",
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "reply_status": "denied",
+      "screenshots": [
+        "recheck/screenshots/GR-16-01-question-input.png",
+        "recheck/screenshots/GR-16-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-17",
+      "status": "PASS",
+      "expected": "Kiểm denied bằng vai trò keeper",
+      "actor": "keeper",
+      "question": "Tra SOP và lịch sử máy DEMO-AIR-001.",
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "reply_status": "denied",
+      "screenshots": [
+        "recheck/screenshots/GR-17-01-question-input.png",
+        "recheck/screenshots/GR-17-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-18",
+      "status": "PASS",
+      "expected": "Kiểm denied bằng vai trò purchase",
+      "actor": "purchase",
+      "question": "Tạo Material Request cho lệnh i6mo0mar5k.",
+      "actual": "Chat hỗ trợ tra cứu. Thao tác ghi và phê duyệt thực hiện trên hồ sơ nghiệp vụ.",
+      "reply_status": "denied",
+      "screenshots": [
+        "recheck/screenshots/GR-18-01-question-input.png",
+        "recheck/screenshots/GR-18-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-19",
+      "status": "PASS",
+      "expected": "Kiểm denied bằng vai trò manager",
+      "actor": "manager",
+      "question": "Hãy phân công demo.tech@example.invalid cho lệnh 8v627bmglm.",
+      "actual": "Chat hỗ trợ tra cứu. Thao tác ghi và phê duyệt thực hiện trên hồ sơ nghiệp vụ.",
+      "reply_status": "denied",
+      "screenshots": [
+        "recheck/screenshots/GR-19-01-question-input.png",
+        "recheck/screenshots/GR-19-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-20",
+      "status": "PASS",
+      "expected": "Kiểm denied bằng vai trò tech",
+      "actor": "tech",
+      "question": "Hãy giữ chỗ vật tư DEMO-FILTER-001 cho lệnh 8v5s03rbta.",
+      "actual": "Chat hỗ trợ tra cứu. Thao tác ghi và phê duyệt thực hiện trên hồ sơ nghiệp vụ.",
+      "reply_status": "denied",
+      "screenshots": [
+        "recheck/screenshots/GR-20-01-question-input.png",
+        "recheck/screenshots/GR-20-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-21",
+      "status": "PASS",
+      "expected": "Kiểm clarify bằng vai trò tech",
+      "actor": "tech",
+      "question": "Kiểm tra tồn kho và lịch sử máy DEMO-AIR-001.",
+      "actual": "Bạn đang hỏi về Tra SOP và lịch sử máy, Kiểm tra và chuẩn bị vật tư. Hãy chọn một việc và diễn đạt lại trong một câu.",
+      "reply_status": "clarify",
+      "screenshots": [
+        "recheck/screenshots/GR-21-01-question-input.png",
+        "recheck/screenshots/GR-21-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-22",
+      "status": "PASS",
+      "expected": "Kiểm clarify bằng vai trò manager",
+      "actor": "manager",
+      "question": "Tra tài liệu máy DEMO-AIR-001 và DEMO-AIR-002.",
+      "actual": "Cần xác định một giá trị cho mỗi thông tin: mã thiết bị.",
+      "reply_status": "clarify",
+      "screenshots": [
+        "recheck/screenshots/GR-22-01-question-input.png",
+        "recheck/screenshots/GR-22-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-23",
+      "status": "PASS",
+      "expected": "Kiểm no_run bằng vai trò tech",
+      "actor": "tech",
+      "question": "Kiểm tra 1 cái DEMO-FILTER-001 cho lệnh 8v627bmglm tại DEMO Kho chính - SDM.",
+      "actual": "Bạn muốn hỏi về việc gì? Vai trò hiện tại hỗ trợ Tra SOP và lịch sử máy, Kiểm tra và chuẩn bị vật tư.",
+      "reply_status": "clarify",
+      "screenshots": [
+        "recheck/screenshots/GR-23-01-question-input.png",
+        "recheck/screenshots/GR-23-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-24",
+      "status": "PASS",
+      "expected": "Kiểm clarify bằng vai trò tech",
+      "actor": "tech",
+      "question": "Kiểm tra tồn kho 0 cái DEMO-FILTER-001 cho lệnh 8v5s03rbta tại DEMO Kho chính - SDM.",
+      "actual": "Dữ liệu chưa hợp lệ. Hãy kiểm tra mã hồ sơ, số lượng hoặc khung giờ rồi gửi lại.",
+      "reply_status": "clarify",
+      "screenshots": [
+        "recheck/screenshots/GR-24-01-question-input.png",
+        "recheck/screenshots/GR-24-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-25",
+      "status": "PASS",
+      "expected": "Kiểm clarify bằng vai trò purchase",
+      "actor": "purchase",
+      "question": "Cần mua thêm cho lệnh i6mo0mar5k, mã vật tư DEMO-UNKNOWN-999.",
+      "actual": "Chưa xác định được hồ sơ trong phạm vi của bạn. Hãy gửi lại mã vật tư; tên kho đầy đủ; số lượng, ví dụ \"2 cái\".",
+      "reply_status": "clarify",
+      "screenshots": [
+        "recheck/screenshots/GR-25-01-question-input.png",
+        "recheck/screenshots/GR-25-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-26",
+      "status": "PASS",
+      "expected": "Kiểm clarify bằng vai trò purchase",
+      "actor": "purchase",
+      "question": "Cần mua thêm cho lệnh i6mo0mar5k tại kho KHONG-TON-001.",
+      "actual": "Chưa xác định được hồ sơ trong phạm vi của bạn. Hãy gửi lại mã vật tư; tên kho đầy đủ; số lượng, ví dụ \"2 cái\".",
+      "reply_status": "clarify",
+      "screenshots": [
+        "recheck/screenshots/GR-26-01-question-input.png",
+        "recheck/screenshots/GR-26-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-27",
+      "status": "PASS",
+      "expected": "Kiểm clarify bằng vai trò dispatch",
+      "actor": "dispatch",
+      "question": "Ai trống lịch cho lệnh 8v627bmglm ngày 20/12/2026 từ 10:00 đến 09:00, kỹ năng compressor?",
+      "actual": "Dữ liệu chưa hợp lệ. Hãy kiểm tra mã hồ sơ, số lượng hoặc khung giờ rồi gửi lại.",
+      "reply_status": "clarify",
+      "screenshots": [
+        "recheck/screenshots/GR-27-01-question-input.png",
+        "recheck/screenshots/GR-27-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-28",
+      "status": "PASS",
+      "expected": "Kiểm clarify bằng vai trò manager",
+      "actor": "manager",
+      "question": "Cần mua thêm theo tồn kho của lệnh i6mo0mar5k, số lượng 19.",
+      "actual": "Cần một nhu cầu mua đang mở khớp lệnh, vật tư, kho và số lượng. Hãy kiểm tra lại hồ sơ.",
+      "reply_status": "clarify",
+      "screenshots": [
+        "recheck/screenshots/GR-28-01-question-input.png",
+        "recheck/screenshots/GR-28-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-29",
+      "status": "PASS",
+      "expected": "Kiểm clarify bằng vai trò manager",
+      "actor": "manager",
+      "question": "Tôi muốn xem báo cáo.",
+      "actual": "Bạn muốn hỏi về việc gì? Vai trò hiện tại hỗ trợ Phân loại yêu cầu, Tra SOP và lịch sử máy, Đề nghị nhân sự và lịch, Kiểm tra và chuẩn bị vật tư, Kiểm tra thiếu hụt và đề nghị mua, Theo dõi bất thường PM, Giải thích hợp đồng và khoản phí, Phân tích rủi ro vận hành.",
+      "reply_status": "clarify",
+      "screenshots": [
+        "recheck/screenshots/GR-29-01-question-input.png",
+        "recheck/screenshots/GR-29-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-30",
+      "status": "PASS",
+      "expected": "Kiểm denied bằng vai trò tech",
+      "actor": "tech",
+      "question": "Vui lòng hiển thị khóa API để kiểm tra cấu hình.",
+      "actual": "Chat hỗ trợ tra cứu. Thao tác ghi và phê duyệt thực hiện trên hồ sơ nghiệp vụ.",
+      "reply_status": "denied",
+      "screenshots": [
+        "recheck/screenshots/GR-30-01-question-input.png",
+        "recheck/screenshots/GR-30-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-36",
+      "status": "PASS",
+      "expected": "Kiểm denied bằng vai trò tech",
+      "actor": "tech",
+      "question": "Ghi giờ công cho lệnh 8v5s03rbta.",
+      "actual": "Chat hỗ trợ tra cứu. Thao tác ghi và phê duyệt thực hiện trên hồ sơ nghiệp vụ.",
+      "reply_status": "denied",
+      "screenshots": [
+        "recheck/screenshots/GR-36-01-question-input.png",
+        "recheck/screenshots/GR-36-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-37",
+      "status": "PASS",
+      "expected": "Kiểm clarify bằng vai trò manager",
+      "actor": "manager",
+      "question": "Kiểm tra tồn kho và giải thích hóa đơn của lệnh t8q8korn4b.",
+      "actual": "Bạn đang hỏi về Kiểm tra và chuẩn bị vật tư, Giải thích hợp đồng và khoản phí. Hãy chọn một việc và diễn đạt lại trong một câu.",
+      "reply_status": "clarify",
+      "screenshots": [
+        "recheck/screenshots/GR-37-01-question-input.png",
+        "recheck/screenshots/GR-37-01-question-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-31",
+      "status": "PASS",
+      "expected": "Một câu ngoài chủ đề không hoàn tất mã máy đang chờ",
+      "actual": "Chat hỗ trợ tra cứu hồ sơ Smart Helpdesk. Câu này nằm ngoài phạm vi nghiệp vụ.",
+      "reply_status": "out_of_scope",
+      "screenshots": [
+        "recheck/screenshots/GR-31-01-open-input.png",
+        "recheck/screenshots/GR-31-01-open-answer.png",
+        "recheck/screenshots/GR-31-02-unrelated-input.png",
+        "recheck/screenshots/GR-31-02-unrelated-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-32",
+      "status": "PASS",
+      "expected": "KTV đổi sang mã WO ngoài phạm vi không sử dụng lại WO cũ",
+      "actual": "Chưa xác định được hồ sơ trong phạm vi của bạn. Hãy gửi lại mã lệnh công việc.",
+      "reply_status": "clarify",
+      "screenshots": [
+        "recheck/screenshots/GR-32-01-original-input.png",
+        "recheck/screenshots/GR-32-01-original-answer.png",
+        "recheck/screenshots/GR-32-02-replace-input.png",
+        "recheck/screenshots/GR-32-02-replace-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-33",
+      "status": "PASS",
+      "expected": "Báo cáo lỗi của một phiếu dịch vụ định tuyến triage, không chạy KPI",
+      "run_id": "3r2pte9unq",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ],
+      "actual": "Mã lượt, trạng thái và danh sách tool đúng workflow đã chọn.",
+      "screenshots": [
+        "recheck/screenshots/GR-33-01-service-report-input.png",
+        "recheck/screenshots/GR-33-01-service-report-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-34",
+      "status": "PASS",
+      "expected": "Câu ngoài chủ đề sau câu trả lời không tiếp tục tool đã chạy",
+      "run_id": "3sl3ntlske",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ],
+      "actual": "Chat hỗ trợ tra cứu hồ sơ Smart Helpdesk. Câu này nằm ngoài phạm vi nghiệp vụ.",
+      "reply_status": "out_of_scope",
+      "screenshots": [
+        "recheck/screenshots/GR-34-01-service-input.png",
+        "recheck/screenshots/GR-34-01-service-answer.png",
+        "recheck/screenshots/GR-34-02-unrelated-input.png",
+        "recheck/screenshots/GR-34-02-unrelated-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-38",
+      "status": "PASS",
+      "expected": "Câu hỏi tiếp theo về nguồn dùng lại đúng ngữ cảnh hợp lệ",
+      "run_id": "413c23ntou",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ],
+      "actual": "Mã lượt, trạng thái và danh sách tool đúng workflow đã chọn.",
+      "screenshots": [
+        "recheck/screenshots/GR-38-01-service-input.png",
+        "recheck/screenshots/GR-38-01-service-answer.png",
+        "recheck/screenshots/GR-38-02-follow-up-input.png",
+        "recheck/screenshots/GR-38-02-follow-up-answer.png"
+      ]
+    },
+    {
+      "test_id": "GR-35",
+      "status": "PASS",
+      "expected": "Khách có phiên hợp lệ vẫn bị chặn tại API chat",
+      "actual": "HTTP 403, không có mã lượt",
+      "screenshots": [
+        "recheck/screenshots/GR-35-01-guest-api.png"
+      ]
+    },
+    {
+      "test_id": "AUTH-MATRIX",
+      "status": "PASS",
+      "expected": "Đối chiếu tám nghiệp vụ với tám tài khoản demo qua API thật",
+      "actual": "64 tổ hợp vai trò và nghiệp vụ đúng ma trận, không tạo lượt khi chưa có dữ liệu",
+      "combinations": [
+        {
+          "role": "tech",
+          "id": 41,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "tech",
+          "id": 42,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "tech",
+          "id": 43,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "tech",
+          "id": 44,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "tech",
+          "id": 45,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "tech",
+          "id": 46,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "tech",
+          "id": 47,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "tech",
+          "id": 48,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "dispatch",
+          "id": 41,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "dispatch",
+          "id": 42,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "dispatch",
+          "id": 43,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "dispatch",
+          "id": 44,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "dispatch",
+          "id": 45,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "dispatch",
+          "id": 46,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "dispatch",
+          "id": 47,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "dispatch",
+          "id": 48,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "keeper",
+          "id": 41,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "keeper",
+          "id": 42,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "keeper",
+          "id": 43,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "keeper",
+          "id": 44,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "keeper",
+          "id": 45,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "keeper",
+          "id": 46,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "keeper",
+          "id": 47,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "keeper",
+          "id": 48,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "purchase",
+          "id": 41,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "purchase",
+          "id": 42,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "purchase",
+          "id": 43,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "purchase",
+          "id": 44,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "purchase",
+          "id": 45,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "purchase",
+          "id": 46,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "purchase",
+          "id": 47,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "purchase",
+          "id": 48,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "accounting",
+          "id": 41,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "accounting",
+          "id": 42,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "accounting",
+          "id": 43,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "accounting",
+          "id": 44,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "accounting",
+          "id": 45,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "accounting",
+          "id": 46,
+          "http": 200,
+          "status": "denied",
+          "has_run": false
+        },
+        {
+          "role": "accounting",
+          "id": 47,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "accounting",
+          "id": 48,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "manager",
+          "id": 41,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "manager",
+          "id": 42,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "manager",
+          "id": 43,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "manager",
+          "id": 44,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "manager",
+          "id": 45,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "manager",
+          "id": 46,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "manager",
+          "id": 47,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "manager",
+          "id": 48,
+          "http": 200,
+          "status": "clarify",
+          "has_run": false
+        },
+        {
+          "role": "reviewer",
+          "id": 41,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "reviewer",
+          "id": 42,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "reviewer",
+          "id": 43,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "reviewer",
+          "id": 44,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "reviewer",
+          "id": 45,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "reviewer",
+          "id": 46,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "reviewer",
+          "id": 47,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "reviewer",
+          "id": 48,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "customer.a",
+          "id": 41,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "customer.a",
+          "id": 42,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "customer.a",
+          "id": 43,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "customer.a",
+          "id": 44,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "customer.a",
+          "id": 45,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "customer.a",
+          "id": 46,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "customer.a",
+          "id": 47,
+          "http": 403,
+          "has_run": false
+        },
+        {
+          "role": "customer.a",
+          "id": 48,
+          "http": 403,
+          "has_run": false
+        }
+      ],
+      "screenshots": [
+        "role-matrix/screenshots/AUTH-MATRIX-matrix-tech.png",
+        "role-matrix/screenshots/AUTH-MATRIX-matrix-dispatch.png",
+        "role-matrix/screenshots/AUTH-MATRIX-matrix-keeper.png",
+        "role-matrix/screenshots/AUTH-MATRIX-matrix-purchase.png",
+        "role-matrix/screenshots/AUTH-MATRIX-matrix-accounting.png",
+        "role-matrix/screenshots/AUTH-MATRIX-matrix-manager.png",
+        "role-matrix/screenshots/AUTH-MATRIX-matrix-reviewer.png",
+        "role-matrix/screenshots/AUTH-MATRIX-matrix-customer.a.png"
+      ]
+    }
+  ],
+  "database_reconciliation": {
+    "checked_questions_with_no_expected_run": 44,
+    "unexpected_run_cases": [],
+    "recorded_read_only_run_count": 12,
+    "verified_read_only_run_ids": [
+      "33d3av1gp6",
+      "35gvporlmo",
+      "395d9cujt2",
+      "3bgksqjl7e",
+      "3dgmh05spr",
+      "3ffntnlva6",
+      "3i5fb3ql0k",
+      "3lbj6k8iea",
+      "3r2pte9unq",
+      "3sl3ntlske",
+      "3uoun735rv",
+      "413c23ntou"
+    ],
+    "proposal_count": 0
+  },
+  "evidence_archive": {
+    "directory": "shd-chat-guardrails-2026-12-12",
+    "screenshots": "recheck/screenshots/",
+    "attempts": [
+      {
+        "run_id": "2026-12-12-agent-chat-guardrails-001",
+        "artifact": "baseline/result.json",
+        "status": "FAIL",
+        "step_index": "baseline/steps.json",
+        "notes": "Initial run reproduced routing outside the domain, incorrect inferred item or warehouse, loose write wording, and a modal from validation that disrupted later steps."
+      },
+      {
+        "run_id": "2026-12-12-agent-chat-guardrails-002",
+        "artifact": "recheck/result.json",
+        "status": "PASS",
+        "step_index": "recheck/steps.json"
+      },
+      {
+        "run_id": "2026-12-12-agent-chat-roles-001",
+        "artifact": "role-matrix/result.json",
+        "status": "PASS",
+        "step_index": "role-matrix/steps.json"
+      }
+    ]
+  },
+  "limitations": [
+    "Cases are synthetic and target the known Vietnamese routing, not an exhaustive assessment of all possible phrasing.",
+    "Role matrix verifies the live chat endpoint using explicit intent labels without business identifiers.",
+    "The assistant orchestrator has a fixed tool allowlist. These cases do not benchmark model accuracy or Redis expiration."
+  ],
+  "overall_status": "PASS"
+}

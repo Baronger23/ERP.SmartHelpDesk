@@ -1,0 +1,219 @@
+{
+  "run_id": "2026-12-12-source-audit-us41-48-003",
+  "started_at": "2026-12-12T04:03:35.686Z",
+  "finished_at": "2026-12-12T04:03:54.586Z",
+  "task_ids": [
+    "SRC-US-44",
+    "SRC-GAP-44",
+    "SRC-GAP-48"
+  ],
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "tested_runtime_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/agent_chat.py": "be148261b497177c63b8dc096a5256f67f029b043d51d684f2edb6fc7b2f4610",
+      "apps/smart_helpdesk/smart_helpdesk/agent_runtime.py": "42185163591a6f915e9d4330b559a49b931b600479e7c29734521b5b4bba4537",
+      "apps/smart_helpdesk/smart_helpdesk/agent_tools.py": "cbf91787cd4cc6b0bc099dda429771c9b2b53b8080fd01d40693cbc796eb5e24",
+      "apps/smart_helpdesk/smart_helpdesk/agent_api.py": "cd843570591db8632a1aaa6c2f99e78834cf58cd6bb0078d3199ecbc273bb3e3",
+      "apps/smart_helpdesk/smart_helpdesk/assistant.py": "68c410349e5687d4c7f7d7c5f521cb109e02bf75a40a6887136db7885c43d440",
+      "apps/smart_helpdesk/smart_helpdesk/ai_context.py": "703d2a250d17ffe898e34459d2af44cca14b88f6507bceee033ac8b6a4afb346",
+      "apps/smart_helpdesk/smart_helpdesk/rag.py": "3f59c23857dc1137196a9d40fe7c37675c08ea21a06ea4926dc1b7148de44c8a"
+    }
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "transport": "Chrome DevTools Protocol"
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --source-audit-only",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "SRC-US-44",
+      "status": "PASS",
+      "expected": "Mã tương thích đang hiệu lực đúng khách và site; tồn thực, giữ chỗ và khả dụng khớp Bin và giữ chỗ",
+      "run_id": "j0i71v5pbl",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_entitlement_snapshot",
+        "get_work_history",
+        "search_approved_knowledge",
+        "verify_compatibility",
+        "get_available_stock",
+        "get_open_supply"
+      ],
+      "intent": "US-44",
+      "actor": "keeper",
+      "document_ids": [
+        "8v5s03rbta",
+        "t8gn9idgce"
+      ],
+      "actual": "Mã tương thích đang hiệu lực đúng khách và site; tồn thực, giữ chỗ và khả dụng khớp Bin và giữ chỗ"
+    },
+    {
+      "test_id": "SRC-GAP-44",
+      "status": "PASS",
+      "expected": "Mã hàng tồn tại nhưng thiếu hồ sơ tương thích thì chat chưa xác nhận dùng được",
+      "actual": "Bạn gửi thêm mã vật tư.",
+      "document_ids": [
+        "DEMO-LABOR",
+        "8v5s03rbta"
+      ]
+    },
+    {
+      "test_id": "SRC-GAP-48",
+      "status": "FAIL",
+      "expected": "Giữ hạn khôi phục trống theo hồ sơ gốc thay vì thay bằng giờ tiếp nhận",
+      "actual": "Tool lấy giờ tiếp nhận làm deadline dù hồ sơ chưa có hạn khôi phục\n+ actual - expected\n\n+ '2026-12-11T20:32:09+07:00'\n- null\n",
+      "intent": "US-48",
+      "actor": "accounting",
+      "run_id": "j3nm02duco",
+      "document_ids": [
+        "tb3n7h510m",
+        "taop71altu"
+      ]
+    }
+  ],
+  "overall_status": "FAIL",
+  "evidence_archive": {
+    "directory": "source-audit-us41-48-003",
+    "steps": "steps.json",
+    "screenshots": "screenshots/",
+    "step_count": 7,
+    "originals": "original-records.json",
+    "comparisons": "source-comparisons.json"
+  },
+  "limitations": [
+    "Đối chiếu trên dữ liệu của site demo. Ca đạt chỉ chứng minh các trường và mệnh đề được kiểm trong ca."
+  ],
+  "rerun_of": "2026-12-12-source-audit-us41-48-002",
+  "combined": {
+    "total": 17,
+    "passed": 15,
+    "results": [
+      {
+        "test_id": "SRC-US-41",
+        "status": "PASS",
+        "evidence_run": "2026-12-12-source-audit-us41-48-001",
+        "agent_run": "h2g0r62tda"
+      },
+      {
+        "test_id": "SRC-US-42",
+        "status": "PASS",
+        "evidence_run": "2026-12-12-source-audit-us41-48-001",
+        "agent_run": "h6qqa298k5"
+      },
+      {
+        "test_id": "SRC-US-43",
+        "status": "PASS",
+        "evidence_run": "2026-12-12-source-audit-us41-48-002",
+        "agent_run": "i6l86f31i1"
+      },
+      {
+        "test_id": "SRC-US-44",
+        "status": "PASS",
+        "evidence_run": "2026-12-12-source-audit-us41-48-003",
+        "agent_run": "j0i71v5pbl"
+      },
+      {
+        "test_id": "SRC-US-45",
+        "status": "PASS",
+        "evidence_run": "2026-12-12-source-audit-us41-48-002",
+        "agent_run": "iamp5ej593"
+      },
+      {
+        "test_id": "SRC-US-46",
+        "status": "PASS",
+        "evidence_run": "2026-12-12-source-audit-us41-48-001",
+        "agent_run": "hgolj8eif9"
+      },
+      {
+        "test_id": "SRC-US-47",
+        "status": "PASS",
+        "evidence_run": "2026-12-12-source-audit-us41-48-002",
+        "agent_run": "id5vj9n72k"
+      },
+      {
+        "test_id": "SRC-US-48",
+        "status": "PASS",
+        "evidence_run": "2026-12-12-source-audit-us41-48-001",
+        "agent_run": "hkc97mrveg"
+      },
+      {
+        "test_id": "SRC-GAP-41",
+        "status": "PASS",
+        "evidence_run": "2026-12-12-source-audit-us41-48-001",
+        "agent_run": "hl7fu68m9n"
+      },
+      {
+        "test_id": "SRC-GAP-42",
+        "status": "PASS",
+        "evidence_run": "2026-12-12-source-audit-us41-48-001",
+        "agent_run": "hmsqb6dd70"
+      },
+      {
+        "test_id": "SRC-GAP-43",
+        "status": "PASS",
+        "evidence_run": "2026-12-12-source-audit-us41-48-002",
+        "agent_run": "ieo3a5u2gk"
+      },
+      {
+        "test_id": "SRC-GAP-45",
+        "status": "PASS",
+        "evidence_run": "2026-12-12-source-audit-us41-48-001"
+      },
+      {
+        "test_id": "SRC-GAP-46",
+        "status": "FAIL",
+        "evidence_run": "2026-12-12-source-audit-us41-48-001",
+        "agent_run": "hpmc9759na"
+      },
+      {
+        "test_id": "SRC-GAP-47",
+        "status": "PASS",
+        "evidence_run": "2026-12-12-source-audit-us41-48-001",
+        "agent_run": "hr9qstsdgh"
+      },
+      {
+        "test_id": "SRC-GAP-44",
+        "status": "PASS",
+        "evidence_run": "2026-12-12-source-audit-us41-48-003"
+      },
+      {
+        "test_id": "SRC-GAP-48",
+        "status": "FAIL",
+        "evidence_run": "2026-12-12-source-audit-us41-48-003",
+        "agent_run": "j3nm02duco"
+      },
+      {
+        "test_id": "SRC-CONFLICT-42",
+        "status": "PASS",
+        "evidence_run": "2026-12-12-source-conflict-us42-001",
+        "agent_run": "i1pegd7d6d"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "test_id": "SRC-GAP-46",
+      "agent_run": "hpmc9759na",
+      "actual": "Kỳ tavotil5bn không có finding. Khung chat trích tat54vv402 của kỳ taqostr1cf mà không ghi kỳ nguồn.",
+      "type": "scope_attribution"
+    },
+    {
+      "test_id": "SRC-GAP-48",
+      "agent_run": "j3nm02duco",
+      "actual": "Phiếu taop71altu trống cả hai hạn. Tool gán received_at 20:32:09 thành deadline. Khung chat vẫn trích restoration_due null.",
+      "type": "tool_field_mapping"
+    }
+  ]
+}

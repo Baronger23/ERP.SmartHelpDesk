@@ -2,13 +2,13 @@
 import frappe
 from frappe.utils import get_datetime, now_datetime
 
-from smart_helpdesk.agent_policy import INTENTS, intents_for
+from smart_helpdesk.agent_policy import INTENTS, intents_for, staff_intents_for
 from smart_helpdesk.core import data, scope
 from smart_helpdesk.security import require, roles
 
 
 def staff():
-    if frappe.session.user in {"Administrator","Guest"} or not intents_for(roles()):
+    if not staff_intents_for(frappe.session.user, roles()):
         frappe.throw("Sign in with a named staff demo account",frappe.PermissionError)
 
 
@@ -30,6 +30,11 @@ def catalog():
         "can_review":"AIS Service Manager" in roles(),"can_index":bool(roles() & {"AIS Service Manager","AIS Knowledge Reviewer"})}
     compatibility=_list("SHD Compatibility",["name","item","model","company"],100)
     output["items"]=sorted({row.item for row in compatibility})
+    output["warehouses"]=inventory_warehouses()
+    return output
+
+
+def inventory_warehouses():
     from smart_helpdesk.security import grants
     now = now_datetime()
     inventory_grants = [
@@ -44,8 +49,7 @@ def catalog():
         for row in frappe.get_all("Warehouse",filters={"company":["in",list(companies)],"is_group":0,"disabled":0},fields=["name","company"]):
             if any(grant.company==row.company and (not grant.warehouse or grant.warehouse==row.name) for grant in inventory_grants):
                 warehouses.append(row)
-    output["warehouses"]=warehouses
-    return output
+    return warehouses
 
 
 def _source_access(run):
@@ -65,13 +69,37 @@ def get_run(run_id):
     run=frappe.get_doc("SHD Agent Run",run_id)
     require(run,"read")
     source_access=_source_access(run)
+    sources = data(run.sources) if source_access else []
+    answer = data(run.answer) if source_access else {
+        "claims": [], "missing": ["Nguồn/quyền đã thay đổi; câu trả lời cũ được ẩn. Hãy chạy một lượt mới."], "conflicts": [],
+    }
+    if source_access and answer:
+        from smart_helpdesk import assistant
+        details = data(run.details) or {}
+        if run.intent == "US-46":
+            from smart_helpdesk.agent_tools import pm_finding_sources
+
+            sources = pm_finding_sources(
+                sources or [], data(run.observations) or [], (data(run.context) or {}).get("pm_occurrence_id"),
+            )
+            visible = {source["source_id"] for source in sources}
+            answer["claims"] = [claim for claim in answer.get("claims", []) if claim["source_id"] in visible]
+        if details.get("grounding_version") != assistant.GROUNDING_VERSION:
+            ids = [claim["source_id"] for claim in answer.get("claims", [])]
+            answer = {
+                "claims": assistant.render_citations(ids, sources or []),
+                "missing": ["Lượt cũ có giới hạn về bằng chứng. Hãy chạy lại để đọc hồ sơ hiện tại."],
+                "conflicts": (
+                    ["Các nguồn đang hiệu lực có thông số mâu thuẫn; cần reviewer xác minh."]
+                    if (details.get("flags") or {}).get("retrieval", {}).get("conflicts") else []
+                ),
+            }
     result={"name":run.name,"intent":run.intent,"objective":run.objective,"actor":run.actor,"status":run.status,
         "state_version":run.state_version,"next_step":run.next_step,"plan":data(run.plan),"counters":data(run.counters),
         "resumes":run.resumes,"error_code":run.error_code,"created":str(run.creation),"source_access_current":source_access,
         "execution_mode":(data(run.context) or {}).get("execution_mode","queued"),
         "worker_active":bool(run.lease_until and get_datetime(run.lease_until)>now_datetime()),
-        "answer":data(run.answer) if source_access else {"claims":[],"missing":["Nguồn/quyền đã thay đổi; câu trả lời cũ được ẩn. Hãy chạy một lượt mới."],"conflicts":[]},
-        "sources":data(run.sources) if source_access else [],"proposal":None,"receipt":None}
+        "answer":answer, "sources":sources, "proposal":None,"receipt":None}
     names=frappe.get_list("SHD Agent Step",filters={"run":run.name},pluck="name",order_by="creation asc",limit_page_length=30)
     result["steps"]=[]
     for name in names:

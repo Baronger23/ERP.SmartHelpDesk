@@ -1,0 +1,19 @@
+<button id="agent-chat-open" class="shd-chat-launch" type="button" aria-haspopup="dialog" aria-controls="agent-chat" aria-expanded="false">
+  <span class="shd-chat-icon" aria-hidden="true"></span> Hỏi trợ lý
+</button>
+<dialog id="agent-chat" class="shd-chat" aria-labelledby="agent-chat-title">
+  <header class="shd-chat-header">
+    <div><h2 id="agent-chat-title">Hỏi trợ lý</h2><p>Tra cứu hồ sơ trong phạm vi của bạn</p></div>
+    <button id="agent-chat-close" type="button" aria-label="Đóng khung chat">×</button>
+  </header>
+  <div id="agent-chat-log" class="shd-chat-log" role="log" aria-label="Cuộc trò chuyện">
+    <p class="shd-chat-bubble">Bạn muốn tra cứu gì? Gửi câu hỏi và mã hồ sơ nếu bạn biết.</p>
+  </div>
+  <div class="shd-chat-compose">
+    <form id="agent-chat-form">
+      <textarea name="message" aria-label="Câu hỏi cho trợ lý" placeholder="Nhập câu hỏi…" maxlength="1000" rows="2" required></textarea>
+      <button type="submit">Gửi</button>
+    </form>
+    <button id="agent-chat-reset" class="shd-chat-reset" type="button">Cuộc trò chuyện mới</button>
+  </div>
+</dialog>
