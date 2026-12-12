@@ -1,0 +1,404 @@
+{
+  "dataset": "operations-demo-v2",
+  "generator_version": "2.1",
+  "site": "shd.localhost",
+  "anchor": "2026-12-12 09:53:50",
+  "company": "GlowUP (Demo)",
+  "profile": {
+    "customers": 10,
+    "sites": 20,
+    "equipment": 60,
+    "technicians": 16,
+    "requests": 400,
+    "pm_occurrences": 240,
+    "history_months": 6
+  },
+  "synthetic": true,
+  "success": true,
+  "counts": {
+    "SHD AI Run": 0,
+    "SHD Site": 20,
+    "SHD Access Grant": 106,
+    "SHD Contact Authority": 40,
+    "SHD Equipment": 60,
+    "SHD Agreement": 20,
+    "SHD Entitlement": 382,
+    "SHD Request": 400,
+    "SHD Incident": 393,
+    "SHD Work Source": 613,
+    "SHD Work Order": 613,
+    "SHD Technician": 16,
+    "SHD Visit": 518,
+    "SHD Time Log": 526,
+    "SHD Acceptance": 479,
+    "SHD Wait Interval": 20,
+    "SHD PM Plan": 44,
+    "SHD PM Occurrence": 240,
+    "SHD Finding": 45,
+    "SHD Reservation": 296,
+    "SHD Material Use": 296,
+    "SHD Material Plan Line": 316,
+    "SHD Material Return": 0,
+    "SHD Stock Review": 0,
+    "SHD Supply Allocation": 0,
+    "SHD Demand Supply": 0,
+    "SHD Compatibility": 80,
+    "SHD Demand": 12,
+    "SHD Estimate": 307,
+    "SHD Charge": 562,
+    "SHD Knowledge": 0,
+    "SHD KPI Snapshot": 30,
+    "SHD Event": 14455,
+    "SHD Command": 8222,
+    "SHD Agent Run": 0,
+    "SHD Agent Step": 0,
+    "SHD Agent Checkpoint": 0,
+    "SHD Agent Proposal": 0,
+    "SHD Agent Approval": 0,
+    "SHD Agent Receipt": 0,
+    "SHD Agent Draft": 0,
+    "SHD Knowledge Generation": 0,
+    "SHD Knowledge Chunk": 0
+  },
+  "native_counts": {
+    "Sales Invoice": 234,
+    "Payment Entry": 168,
+    "Stock Entry": 297,
+    "GL Entry": 1406
+  },
+  "invoice_states": {
+    "0": 19,
+    "1": 192,
+    "2": 23
+  },
+  "scenarios": {
+    "paid": 43,
+    "partial": 24,
+    "unpaid": 24,
+    "draft": 19,
+    "multi_visit": 23,
+    "late_restore": 23,
+    "cancelled": 23,
+    "unpriced": 18,
+    "unbilled": 23,
+    "goodwill": 23,
+    "late_invoice": 23,
+    "callback": 14,
+    "received": 18,
+    "ready": 12,
+    "unacknowledged": 8,
+    "planned": 16,
+    "assigned": 16,
+    "in_progress": 6,
+    "waiting_material": 12,
+    "waiting_customer": 8,
+    "awaiting_approval": 8,
+    "rejected_estimate": 6,
+    "restored": 6,
+    "accepted": 4
+  },
+  "examples": {
+    "paid": {
+      "request": "a6eomh1n8k",
+      "incident": "a6g8hplqa1",
+      "work_order": "a6h5m1dlmj",
+      "estimate": "a6ioqvak9h",
+      "reservation": "a6l4cdri65",
+      "visit": "a6m1f82ntc",
+      "invoice": "ACC-SINV-2026-00006",
+      "payment": "ACC-PAY-2026-00006"
+    },
+    "partial": {
+      "request": "a77g828n1s",
+      "incident": "a77fa84qed",
+      "work_order": "a780lvdpef",
+      "estimate": "a78tbfcjvt",
+      "reservation": "a79jba9evm",
+      "visit": "a79q99psq0",
+      "invoice": "ACC-SINV-2026-00007",
+      "payment": "ACC-PAY-2026-00007"
+    },
+    "unpaid": {
+      "request": "a7hhgu5d3v",
+      "incident": "a7i7c5ilaj",
+      "work_order": "a7igtql20j",
+      "estimate": "a7i5k6kg4n",
+      "reservation": "a7j39fnqna",
+      "visit": "a7j9motn2e",
+      "invoice": "ACC-SINV-2026-00008"
+    },
+    "draft": {
+      "request": "a7p9bk8mr8",
+      "incident": "a7p7f71kc5",
+      "work_order": "a7quh5koc7",
+      "estimate": "a7q10h16jd",
+      "reservation": "a7rsakf2lp",
+      "visit": "a7st5hm2p6",
+      "invoice": "ACC-SINV-2026-00009"
+    },
+    "multi_visit": {
+      "request": "a81jrl8917",
+      "incident": "a81brmu1ae",
+      "work_order": "a839dqmtd3",
+      "estimate": "a83uggpj0m",
+      "reservation": "a84m3o3m9j",
+      "visit": "a85jr0b32o",
+      "invoice": "ACC-SINV-2026-00010",
+      "payment": "ACC-PAY-2026-00008"
+    },
+    "late_restore": {
+      "request": "a8eu3271vq",
+      "incident": "a8eppjmmn8",
+      "work_order": "a8ed9gjbir",
+      "estimate": "a8eolsvirm",
+      "reservation": "a8fn21sea4",
+      "visit": "a8gfhomodb",
+      "invoice": "ACC-SINV-2026-00011",
+      "payment": "ACC-PAY-2026-00009"
+    },
+    "cancelled": {
+      "request": "a8n4obj5q9",
+      "incident": "a8nocnpgn2",
+      "work_order": "a8nkmraqqp",
+      "estimate": "a8otc62o2j",
+      "reservation": "a993mg1frd",
+      "visit": "a99rc2838m",
+      "invoice": "ACC-SINV-2026-00012"
+    },
+    "unpriced": {
+      "request": "a9nmiptpsa",
+      "incident": "a9ng1nka1f",
+      "work_order": "a9ocmtldl6",
+      "estimate": "a9ok9oq8t2",
+      "reservation": "a9plsjoueu",
+      "visit": "a9p652qd96",
+      "invoice": "ACC-SINV-2026-00013",
+      "payment": "ACC-PAY-2026-00010"
+    },
+    "unbilled": {
+      "request": "aa2k0gilkk",
+      "incident": "aa20frv4i1",
+      "work_order": "aa2vbd6oie",
+      "estimate": "aa36h7doqc",
+      "reservation": "aa39vfqe3t",
+      "visit": "aa4v9entgd"
+    },
+    "goodwill": {
+      "request": "aa7hfvvmmt",
+      "incident": "aa7tj5hevk",
+      "work_order": "aa831nsbeo",
+      "reservation": "aa8rvlsuqa",
+      "visit": "aa9hk8nvt4"
+    },
+    "late_invoice": {
+      "request": "aahdgmddlg",
+      "incident": "aah87bdth5",
+      "work_order": "aaikdtr9tf",
+      "estimate": "aailvgossc",
+      "reservation": "aaj9qvct7e",
+      "visit": "aaj9r8cs13"
+    },
+    "callback": {
+      "request": "ad1d65h3e0",
+      "incident": "ad1b5q90fv",
+      "work_order": "ad29i4rp7j",
+      "estimate": "ad2qejeboo",
+      "reservation": "ad3bo7c3ed",
+      "visit": "ad3fr3k5k4",
+      "invoice": "ACC-SINV-2026-00022",
+      "payment": "ACC-PAY-2026-00016"
+    },
+    "received": {
+      "request": "cusslgi3h8"
+    },
+    "ready": {
+      "request": "cv1bl6b1j3",
+      "incident": "cv1mcdpfno"
+    },
+    "unacknowledged": {
+      "request": "cv9oov9fsl",
+      "incident": "cv967bh5nd"
+    },
+    "planned": {
+      "request": "cvemqgvdvs",
+      "incident": "cveo9hic8l",
+      "work_order": "cvei51l5qk"
+    },
+    "assigned": {
+      "request": "d0582jf3mr",
+      "incident": "d052sqlh14",
+      "work_order": "d05fe7en7v"
+    },
+    "in_progress": {
+      "request": "d10bdmlgve",
+      "incident": "d10d5g715t",
+      "work_order": "d11nu47pmk",
+      "estimate": "d117qhqb3i",
+      "reservation": "d12u16e5i1",
+      "visit": "d13vvdl0nj"
+    },
+    "waiting_material": {
+      "request": "d1s8097cfu",
+      "incident": "d1tqa5j7ks",
+      "work_order": "d1t4dberpr",
+      "estimate": "d1uo2ni30d"
+    },
+    "waiting_customer": {
+      "request": "d3fc5m2vvh",
+      "incident": "d3ftq0j48s",
+      "work_order": "d3glgae9s4",
+      "estimate": "d3hmab2f0r"
+    },
+    "awaiting_approval": {
+      "request": "d48ip1r1r4",
+      "incident": "d48v9meb68",
+      "work_order": "d49pt8ifl2",
+      "estimate": "d490v262d6"
+    },
+    "rejected_estimate": {
+      "request": "d4no28hger",
+      "incident": "d4nff78653",
+      "work_order": "d4ogrodp0i",
+      "estimate": "d4o9gk2jcf"
+    },
+    "restored": {
+      "request": "d546vtc78q",
+      "incident": "d5439hs8h8",
+      "work_order": "d55m6o5pnn",
+      "estimate": "d55vi2tr5f",
+      "reservation": "d56m7d28i1",
+      "visit": "d56mije0gp"
+    },
+    "accepted": {
+      "request": "d6asrn36gc",
+      "incident": "d6bl5jaqc5",
+      "work_order": "d6bdde60hs",
+      "estimate": "d6c1je6o50",
+      "reservation": "d6cidtojh2",
+      "visit": "d6dn4bne7r"
+    },
+    "pm_completed_late": {
+      "plan": "d766aoh8d1",
+      "occurrence": "d776bfvsrm",
+      "work_order": "d7769cbnio"
+    },
+    "finding_open": {
+      "plan": "d766aoh8d1",
+      "occurrence": "d776bfvsrm",
+      "work_order": "d7769cbnio",
+      "finding": "d79vvc9bqg"
+    },
+    "pm_completed_on_time": {
+      "plan": "d766aoh8d1",
+      "occurrence": "d7a02v8gfi",
+      "work_order": "d7akq126rm"
+    },
+    "pm_postponed": {
+      "plan": "d766aoh8d1",
+      "occurrence": "d7k788bh3c",
+      "work_order": "d7kt3jdbd1"
+    },
+    "pm_scheduled": {
+      "plan": "d766aoh8d1",
+      "occurrence": "d7k788bh3c",
+      "work_order": "d7kt3jdbd1"
+    },
+    "finding_repair": {
+      "plan": "d7l183r26a",
+      "occurrence": "d7vcjh9847",
+      "work_order": "d7vhun3bao",
+      "finding": "d80cv9g1a0",
+      "repair_incident": "d81ndctsq9",
+      "repair_work_order": "d829grtkvc"
+    },
+    "finding_no_fault": {
+      "plan": "d86f5bvc1b",
+      "occurrence": "d8b45sar0s",
+      "work_order": "d8bneul4lq",
+      "finding": "d8cv9933oe"
+    },
+    "pm_in_progress": {
+      "plan": "d86f5bvc1b",
+      "occurrence": "d9519rm9i2",
+      "work_order": "d954r2s0oe",
+      "visit": "d96qecusu6",
+      "technician": "demo.ops.tech.14@example.invalid"
+    },
+    "finding_monitor": {
+      "plan": "d96gnlo8ck",
+      "occurrence": "d99kvppjo1",
+      "work_order": "d99av60u7l",
+      "finding": "d9ag5s8l12"
+    },
+    "pm_draft_plan": {
+      "plan": "dqmkoo95ru"
+    },
+    "late_finance": {
+      "request": "aahdgmddlg",
+      "work_order": "aaikdtr9tf",
+      "invoice": "ACC-SINV-2026-00217",
+      "payment": "ACC-PAY-2026-00151"
+    },
+    "customer_finance": {
+      "snapshot": "eumt7dps2e",
+      "customer": "Bao bì An Phúc (Demo)"
+    }
+  },
+  "periods": [
+    {
+      "period_start": "2026-07-01 00:00:00",
+      "period_end": "2026-08-01 00:00:00",
+      "v1": "dt707ui0sb",
+      "v1_metrics_sha256": "05cd2e3e7f4929ff1edf88d227f35131dcfc1cf814a782627e57c15ebffd7358",
+      "v1_as_of": "2026-12-12 10:00:11.888921",
+      "v2": "eguip7hla7"
+    },
+    {
+      "period_start": "2026-08-01 00:00:00",
+      "period_end": "2026-09-01 00:00:00",
+      "v1": "e08va57svf",
+      "v1_metrics_sha256": "4f013babff91b63934e310e749bd45935a68ed4aaa6e1d71b22bf702deebf3f8",
+      "v1_as_of": "2026-12-12 10:00:19.999826",
+      "v2": "ek09mkekc6"
+    },
+    {
+      "period_start": "2026-09-01 00:00:00",
+      "period_end": "2026-10-01 00:00:00",
+      "v1": "e2o8mjdr5o",
+      "v1_metrics_sha256": "14faf625fe3b0a359f716f2ddae486d30acf2d2d4cafc8635f4c572034006bd3",
+      "v1_as_of": "2026-12-12 10:00:29.686517",
+      "v2": "emf567gift"
+    },
+    {
+      "period_start": "2026-10-01 00:00:00",
+      "period_end": "2026-11-01 00:00:00",
+      "v1": "e550cr22ud",
+      "v1_metrics_sha256": "354616caa430cd0fd2f76aa42ef9d8ed9dd9191ebd46274e2591e6d5aff8eb15",
+      "v1_as_of": "2026-12-12 10:00:37.709794",
+      "v2": "eou3rducju"
+    },
+    {
+      "period_start": "2026-11-01 00:00:00",
+      "period_end": "2026-12-01 00:00:00",
+      "v1": "e7hh4afl1m",
+      "v1_metrics_sha256": "8e069fc3ebce4efaa4961bdbdc77e18540efeff485258e7b0aabac71a509f9b2",
+      "v1_as_of": "2026-12-12 10:00:45.387701",
+      "v2": "erdgij3uac"
+    },
+    {
+      "period_start": "2026-12-01 00:00:00",
+      "period_end": "2027-01-01 00:00:00",
+      "v1": "eaha7vs1n3",
+      "v1_metrics_sha256": "c1dc1d9f63e4d3e139119f6c693072583eeafe0d90aa32d2ada1494b17f6723d",
+      "v1_as_of": "2026-12-12 10:00:53.013085",
+      "v2": "eud9mgtb93"
+    }
+  ],
+  "login_file": "shd.localhost/private/files/operations_demo_v2_logins.json",
+  "notes": [
+    "Native timestamps of import/approval/recording remain real; no audit timestamps are rewritten.",
+    "All names, measurements, prices and acceptance texts are synthetic.",
+    "VND untaxed demo profile; not a statement of real tax or operating policy.",
+    "PM/Finding work is independent of the request cohort used by financial KPI."
+  ]
+}

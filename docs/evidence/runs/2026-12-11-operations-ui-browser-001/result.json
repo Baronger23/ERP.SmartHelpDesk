@@ -1,0 +1,511 @@
+{
+  "run_id": "2026-12-11-operations-ui-browser-001",
+  "started_at": "2026-12-11T22:52:54.032+07:00",
+  "finished_at": "2026-12-12T00:15:08.680345+07:00",
+  "task_ids": [
+    "OI-D03",
+    "UX-ID",
+    "UX-NAV",
+    "UX-FORM",
+    "UX-WRITE",
+    "UX-PM",
+    "UX-KPI",
+    "UX-ACCESS",
+    "UX-DATA"
+  ],
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/operations-input-assist",
+    "dirty": true,
+    "file_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/presentation.py": "789e3222d6c2ea0b74f59b525ac70ddb238a96394e344b10a97107e098cab772",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js": "a658b1d39661dfe445f8011d13f8bf68863bbee2345b9ac6350d66abf5d87bef",
+      "apps/smart_helpdesk/smart_helpdesk/public/css/operations_ui.css": "397b70eaf84ae868f23ecb5e9309d91a9fec5e4756798ddc0aaf7061eaf5d55b",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_intake/shd_intake.js": "501147f8646c83264e051b7a135a72cdc335ab8806324834985b7548487602ad",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_dispatch/shd_dispatch.js": "672f20d82e96510016d4fa77331586532f3157620fda4c10086c9e555906c42e",
+      "apps/smart_helpdesk/smart_helpdesk/tests/operations_ui.py": "ded29e369c514fded4087f630b8c705b44058ef8beb2226d1fb25fecf09513b7",
+      "scripts/tests/test_operations_ui.cjs": "a408a10df5dfc3c56dc357c25ca148864b4542106c36d5ff106bd43809e6bccf"
+    },
+    "tracked_patch_sha256": "1764a0e214341c8f801745d9fb545c61bf4f7ca4395e47acfe20ccfcd0e51ff6",
+    "snapshot": "Final working tree captured at finish. Earlier development FAILs predate this source; no exact per-step source snapshot was captured."
+  },
+  "layer": "browser",
+  "environment": {
+    "browser": "Microsoft Edge 158 via chrome-devtools autoConnect, existing visible window, background control",
+    "main_url": "http://shd.localhost:8000",
+    "synthetic_url": "http://shd-test.operations-ui-1211.localhost:8010",
+    "roles": [
+      "Administrator (main read-only)",
+      "Service Manager",
+      "Scoped Dispatcher",
+      "Field Technician"
+    ],
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "database": "MariaDB 10.11.14"
+  },
+  "commands": [
+    {
+      "command": "chrome-devtools evaluate/click/native Link/press_key/screenshot",
+      "exit_code": 0,
+      "log_reference": "steps.json"
+    }
+  ],
+  "results": [
+    {
+      "test_id": "U04-MAIN-01",
+      "status": "PASS",
+      "expected": "Mã máy còn nguyên; công việc có tên, KTV có tên, ID truy vết trong thông tin nguồn.",
+      "actual": "Mã máy/serial giữ nguyên; tên gói bảo trì theo máy/ngày hạn, tên KTV và nguồn mở thêm; không cuộn ngang.",
+      "actor": "Administrator",
+      "document_ids": [
+        "i742692m09",
+        "vcl49redmp"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U04-MAIN-02",
+      "status": "PASS",
+      "expected": "Nhìn thấy vùng chọn kỳ, checklist; khối chuẩn bị kỳ và lịch sử không mở sẵn.",
+      "actual": "Kỳ bảo trì và Bất thường cần xử lý tách vùng; checklist có bước chưa đánh giá, đơn vị bên số đo, Lịch sử/hoãn lịch riêng.",
+      "actor": "Administrator",
+      "document_ids": [
+        "vcl49redmp"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U04-MAIN-03",
+      "status": "PASS",
+      "expected": "Giữ hạn gốc 14/12, hạn điều chỉnh 15/12 và lý do cũ; form hoãn có thể mở.",
+      "actual": "Lịch sử và form hoãn nằm riêng; dữ liệu ngày gốc/điều chỉnh và người duyệt giữ nguyên.",
+      "actor": "Administrator",
+      "document_ids": [
+        "vcl49redmp"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U04-MAIN-04",
+      "status": "PASS",
+      "expected": "Bất thường đã có vẫn hiện với mô tả, người, hạn và ca sửa.",
+      "actual": "Tên bất thường thay hash, người phụ trách có tên; ca sửa/điều phối vẫn có đường vào và không đóng bất thường.",
+      "actor": "Administrator",
+      "document_ids": [
+        "01ods96lvn",
+        "01tqr5nvh6"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U08-MAIN-01",
+      "status": "PASS",
+      "expected": "Tổng quan mặc định, tài chính/bản lưu/nguồn có tab riêng, tử và mẫu còn rõ.",
+      "actual": "Bốn vùng riêng, kỳ hiện tại và tử/mẫu giữ nguyên; các định nghĩa mở khi cần, không cuộn ngang.",
+      "actor": "Administrator",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U08-MAIN-02",
+      "status": "PASS",
+      "expected": "Thông báo giải thích cần bản lưu, không gán nhầm thành thiếu quyền.",
+      "actual": "Thông báo theo chế độ được hiển thị trong tab Tài chính; các tab khác vẫn giữ kỳ và số liệu.",
+      "actor": "Administrator",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U08-MAIN-03",
+      "status": "PASS",
+      "expected": "Nhãn kỳ/phiên bản thay hash; dữ liệu/as_of không đổi.",
+      "actual": "Bản 2, kỳ 30/11–07/12 hiển thị rõ; finance bản lưu còn đủ các nhóm và nguồn.",
+      "actor": "Administrator",
+      "document_ids": [
+        "0l9m9ngor2"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U02-DISP-01",
+      "status": "PASS",
+      "expected": "Nội dung yêu cầu/máy/địa điểm và hạn SLA dễ đọc, không có khách B.",
+      "actual": "Danh sách có tiêu đề nghiệp vụ, mã máy, địa điểm; ID nằm trong nguồn; dữ liệu theo phạm vi A.",
+      "actor": "b03.dispatch.a@example.invalid",
+      "document_ids": [
+        "8oo7a3slcv"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U02-DISP-02",
+      "status": "PASS",
+      "expected": "Ngữ cảnh là tên yêu cầu, hợp đồng và owner có tên; nguồn ID được giữ ngầm.",
+      "actual": "Form dùng tên yêu cầu, ACC maintenance agreement và Điều phối xưởng A; request ID không phải trường nhập.",
+      "actor": "b03.dispatch.a@example.invalid",
+      "document_ids": [
+        "8oo7a3slcv"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U02-DISP-03",
+      "status": "PASS",
+      "expected": "Yêu cầu được phân loại, có hợp đồng/owner/hạn SLA.",
+      "actual": "Đã phân loại, owner là Điều phối xưởng A, hai hạn SLA được hiển thị; chờ nhầm nhãn Sẵn sàng xử lý gây timeout công cụ, không gửi lại giao dịch.",
+      "actor": "b03.dispatch.a@example.invalid",
+      "document_ids": [
+        "8oo7a3slcv"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U02-DISP-04-FAIL",
+      "status": "FAIL",
+      "expected": "Dropdown ưu tiên tên/model/mã máy.",
+      "actual": "Sau debounce, handler Frappe gốc ghi đè danh sách và đưa hash lên đầu. Phát hiện lỗi binding, chưa gửi request nghiệp vụ.",
+      "actor": "b03.dispatch.a@example.invalid",
+      "document_ids": [
+        "7qr5mn4p83"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": true
+    },
+    {
+      "test_id": "U02-DISP-05-FIXED",
+      "status": "PASS",
+      "expected": "Hiển thị tên/model/mã máy và tên địa điểm; giá trị gửi vẫn là ID gốc.",
+      "actual": "Handler cũ đã được thay đúng trên control; kiểm giá trị gốc và nhãn đã chọn trước gửi.",
+      "actor": "b03.dispatch.a@example.invalid",
+      "document_ids": [
+        "7qr5mn4p83",
+        "7qqdlddr86"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U02-DISP-06",
+      "status": "PASS",
+      "expected": "Yêu cầu mới đúng máy/site/customer, hiện tên và trạng thái Mới tiếp nhận.",
+      "actual": "Lưu thành công qua receive_request; danh sách/chi tiết giữ nội dung và máy/địa điểm đã chọn.",
+      "actor": "b03.dispatch.a@example.invalid",
+      "document_ids": [
+        "7qr5mn4p83"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U03-DISP-01-RESTRICTED",
+      "status": "PASS",
+      "expected": "Không tự lấy danh sách KTV nếu quyền hồ sơ KTV chưa có; server vẫn là nguồn quyền.",
+      "actual": "Danh sách KTV không khả dụng, không nới grant hoặc nhập thay ID để vượt quyền. Sẽ kiểm nhánh phân công dương tính bằng Manager hiện có quyền.",
+      "actor": "b03.dispatch.a@example.invalid",
+      "document_ids": [
+        "8ooismlhne"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U03-MGR-01",
+      "status": "PASS",
+      "expected": "Tên KTV rõ, slot hợp lệ; work_order và technician gốc còn trong form.",
+      "actual": "Gợi ý theo tên, lịch đã điền; dữ liệu form giữ tài khoản KTV gốc. Nguồn/revision mở thêm.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "8ooismlhne"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U03-MGR-02",
+      "status": "FAIL",
+      "expected": "Gói Đã phân công cho đúng KTV/slot; revision được server kiểm.",
+      "actual": "Click bị từ chối vì UID đã cũ; inspector đã tải lại. Chưa có bằng chứng assign thành công; kiểm trạng thái server trước khi thử lại.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "8ooismlhne"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": true
+    },
+    {
+      "test_id": "U03-MGR-03-RETRY",
+      "status": "PASS",
+      "expected": "Gói nguồn đúng và không có giao dịch trước bị gửi trùng.",
+      "actual": "Server trước thử lại là Planned revision 1; bản nhập đúng tài khoản KTV gốc và slot mới.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "8ooismlhne"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U03-MGR-04",
+      "status": "PASS",
+      "expected": "Assigned, đúng KTV, 18/12 09–11h, revision 2.",
+      "actual": "Server xác nhận Assigned, b03.tech1, slot đúng và revision 2; không gửi lại lần đã thành công.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "8ooismlhne"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U04-MGR-01-PLAN-FORM",
+      "status": "PASS",
+      "expected": "Có bước kiểm tra, đơn vị, min/max và mã bước tùy chọn, nguồn máy chọn được bằng tên.",
+      "actual": "Checklist là bảng Table với đủ cột; các trường scope/chu kỳ/ngày đầu/owner còn nguyên. Không gửi tạo kế hoạch trong bước này.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U04-TECH-01",
+      "status": "PASS",
+      "expected": "Hai kết quả ban đầu trống; đơn vị cố định; chỉ thao tác hợp lệ được mở.",
+      "actual": "Kỳ nguồn đúng, hai bước chưa đánh giá, đơn vị bar/mm/s theo kế hoạch; nút hoàn thành khả dụng cho lượt đang mở.",
+      "actor": "b03.tech1@example.invalid",
+      "document_ids": [
+        "8ofgp47av9",
+        "8oi307s7ge"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U04-TECH-02-DRAFT-GUARD",
+      "status": "PASS",
+      "expected": "Đổi tab giữ bản nhập; chọn kỳ khác phải hỏi trước khi bỏ.",
+      "actual": "Cảnh báo nội dung chưa lưu xuất hiện trước khi đổi kỳ; chưa gửi hoàn thành PM.",
+      "actor": "b03.tech1@example.invalid",
+      "document_ids": [
+        "8ofgp47av9"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U04-TECH-03-BEFORE-SAVE",
+      "status": "PASS",
+      "expected": "0 được giữ khác trống, 2 vượt ngưỡng gợi ý Abnormal; đủ một Finding có owner/hạn.",
+      "actual": "Bản nhập còn nguyên sau đổi tab/hủy đổi kỳ; số đo 0 và 2, Passed/Abnormal, mô tả/owner/hạn đủ.",
+      "actor": "b03.tech1@example.invalid",
+      "document_ids": [
+        "8ofgp47av9"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U04-TECH-04-SAVED",
+      "status": "PASS",
+      "expected": "Completed, số đo 0/2 và Passed/Abnormal đúng, hạn gốc không đổi, Finding tồn tại.",
+      "actual": "Server ghi Completed, pressure-ui=0 Passed, vibration-ui=2 Abnormal, hạn gốc 12/12 không đổi; bất thường được giữ độc lập.",
+      "actor": "b03.tech1@example.invalid",
+      "document_ids": [
+        "8ofgp47av9"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U03-TECH-01-FINISH-FORM",
+      "status": "PASS",
+      "expected": "Form riêng, completion ban đầu trống, timestamp tự lúc bấm.",
+      "actual": "Người dùng chọn completion rõ; bản nhập đủ và không lẫn với bước nghiệm thu.",
+      "actor": "b03.tech1@example.invalid",
+      "document_ids": [
+        "8oi307s7ge"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U03-TECH-02-PRIORITY-FAIL",
+      "status": "FAIL",
+      "expected": "Mở Giờ công khi còn thời lượng chưa ghi.",
+      "actual": "Lượt đã hoàn thành và form giờ công có số còn lại, nhưng tab mặc định ưu tiên Bắt đầu lượt mới. Chức năng còn đủ; cần sửa thứ tự ưu tiên UI.",
+      "actor": "b03.tech1@example.invalid",
+      "document_ids": [
+        "8oi307s7ge"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": true
+    },
+    {
+      "test_id": "U03-TECH-03-TIME-FIXED",
+      "status": "PASS",
+      "expected": "Mặc định Giờ công khi còn thời lượng chưa ghi, không tự tính phí.",
+      "actual": "Bản sửa ưu tiên Giờ công; số thực lấy từ lượt, billable vẫn 0; không replay finish_visit.",
+      "actor": "b03.tech1@example.invalid",
+      "document_ids": [
+        "8oi307s7ge"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U03-TECH-04-TIME-SAVED",
+      "status": "PASS",
+      "expected": "Không còn thời lượng chưa ghi, mở Thử máy; giá trị thực tế trống.",
+      "actual": "Giờ công đã ghi đủ, tab Thử máy được ưu tiên; ba trường chỉ tiêu/giá trị/đơn vị đều trống, không có 8.0/bar tự điền.",
+      "actor": "b03.tech1@example.invalid",
+      "document_ids": [
+        "8oi307s7ge"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U03-TECH-05-RESTORE-FORM",
+      "status": "PASS",
+      "expected": "Thêm/xóa được dòng; số đo thật không bị thay bằng mẫu; giờ ghi tại lúc bấm.",
+      "actual": "Hai dòng 0 bar và 2 mm/s được nhập trong UI; criteria riêng; không có nghiệm thu tự động.",
+      "actor": "b03.tech1@example.invalid",
+      "document_ids": [
+        "8oi307s7ge"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U03-TECH-06-RESTORED",
+      "status": "PASS",
+      "expected": "Technically complete, đủ hai số đo, accepted_at vẫn trống.",
+      "actual": "Server giữ criteria và hai dòng 0 bar/2 mm/s; trạng thái Technically complete, chưa tự nghiệm thu.",
+      "actor": "b03.tech1@example.invalid",
+      "document_ids": [
+        "8oi307s7ge"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U03-TECH-07-NO-SELF-ACCEPT",
+      "status": "PASS",
+      "expected": "Xem kết quả được giao nhưng không có nút ghi nghiệm thu nếu thiếu quyền.",
+      "actual": "Giao diện giải thích thẩm quyền và không đưa nút nghiệm thu cho KTV; trạng thái nguồn vẫn chưa accepted.",
+      "actor": "b03.tech1@example.invalid",
+      "document_ids": [
+        "8oi307s7ge"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U04-MGR-02-PLAN-BEFORE-SAVE",
+      "status": "FAIL",
+      "expected": "Bảng cho nhập bằng nhãn; dữ liệu chuẩn bị giữ key/unit và ngưỡng số.",
+      "actual": "Tự động điền qua dialog.set_values không thêm được hàng Table; checklist thực tế rỗng. Chưa có kế hoạch được tạo; lần xác nhận bị required validation chặn.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "7qr5mn4p83"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": true
+    },
+    {
+      "test_id": "U04-MGR-03-PLAN-REQUIRED",
+      "status": "PASS",
+      "expected": "Thiếu danh mục kiểm tra phải bị chặn, không có register thành công.",
+      "actual": "Thông báo Vui lòng nhập: Danh mục kiểm tra; chưa tạo dữ liệu. Đây là lỗi cách điền của kiểm thử, không bỏ kiểm tra required.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U04-MGR-04-PLAN-ROWS",
+      "status": "PASS",
+      "expected": "Một hàng hợp lệ, min là chuỗi 0 để serializer đổi thành số 0; đủ scope và máy.",
+      "actual": "Một hàng UI kiểm tra ngưỡng bằng 0, bar, min=0 max=2; field máy giữ ID gốc, tên hiển thị dễ đọc.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "7qr5mn4p83"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    },
+    {
+      "test_id": "U04-MGR-05-PLAN-SAVED",
+      "status": "PASS",
+      "expected": "Checklist chỉ có key/label/unit/min/max; min=0 đúng số; không tự activate.",
+      "actual": "Kế hoạch nssmchtebo tạo Draft qua register; dữ liệu checklist được chuẩn hóa và không ghi đè kế hoạch cũ.",
+      "actor": "acc.manager@example.invalid",
+      "document_ids": [
+        "nssmchtebo",
+        "8oe9t9skoh"
+      ],
+      "artifact": "steps.json",
+      "screenshot_valid": true,
+      "historical_development_step": false
+    }
+  ],
+  "limitations": [
+    "No employee UAT, screen reader, tablet or mobile writes. Duplicate-name and revoke-after-read scenarios not fully exercised.",
+    "Native baseline is from its recorded earlier source snapshot; business command code was preserved. UI retries, stale revision and double click not exhaustively repeated.",
+    "Main site had three Administrator assign commands on one work order while work was ongoing; no deletion/reset/rollback. Absolute main fingerprint is not equal.",
+    "Browser screenshots are private local artifacts outside Git; exact intermediate code fingerprints were not captured per step."
+  ],
+  "overall_status": "PARTIAL",
+  "final_functional_status": "PASS for the observed paths; not all UX acceptance gates",
+  "artifacts": {
+    "steps": "steps.json",
+    "valid_screenshots": 34,
+    "invalid_screenshots": [],
+    "native_baseline": "../2026-12-11-operations-ui-native-001/result.json"
+  },
+  "history_note": "FAIL steps and superseded claims remain intact. Final observations follow after fixes; no completed business transaction was replayed to obtain missing images.",
+  "superseded_by": "../2026-12-11-operations-ui-simplify-browser-002/result.json"
+}

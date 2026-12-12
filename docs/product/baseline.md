@@ -1,6 +1,6 @@
 # Baseline sản phẩm Smart HelpDesk
 
-Status: Active | Scope: whole product | Updated: 2026-11-30
+Status: Active | Scope: whole product | Updated: 2026-12-12
 
 ## Sản phẩm và nguồn yêu cầu
 
@@ -17,6 +17,36 @@ Quyết định thực hiện C trong [sổ C](../decisions/c01-c06.md) cụ th�
 giữ compatibility với [contract liên nhóm](../implementation/contract_tich_hop_nhom_3_nguoi.md).
 
 ## Phạm vi hoàn thiện
+
+Ngày 12/12/2026, người dùng giao tiếp tục tinh gọn chi tiết M03/M04 theo
+[OI-D06](../decisions/operations-input-assist.md): lịch sử máy/số đếm trước,
+rồi chi tiết M03 và PM/bất thường. Giữ dữ liệu demo vừa nạp, đủ khả năng và
+kiểm trên Edge hiện có; không áp lại quyền thay dữ liệu của đợt seed vào
+lượt UI này. Bố cục ở [thiết kế](../design/operations-ui-ux.md), trạng thái
+và giới hạn kiểm thực ở tracker.
+
+Ngày 12/12/2026, người dùng chọn bộ seed đầy đặn cho M02/M03/M04/M08 và tài
+chính: 10 khách, 20 địa điểm, 60 máy, 16 KTV, 400 yêu cầu, 240 kỳ PM trong
+sáu tháng. Cho phép thay dữ liệu nghiệp vụ/demo trên `shd.localhost` sau backup,
+giữ tài khoản/mật khẩu và cấu hình hệ thống/AI; cho phép riêng hồ sơ tiền VND
+cần thiết. Theo [OI-D05](../decisions/operations-input-assist.md) và
+[runbook demo](../implementation/demo_local.md). Không thay dữ liệu bằng cách
+giả event, sửa tỷ lệ KPI hoặc bỏ guard native.
+
+Ngày 11/12/2026, người dùng giao giảm nhập liệu M04/M08 rồi M02/M03, giữ dữ liệu
+hiện có và kiểm trên Edge. Phạm vi, quyền gợi ý và cutover tự động hóa theo
+[OI-D01/02](../decisions/operations-input-assist.md),
+[kế hoạch](../delivery/operations-input-assist/plan.md) và
+[nghiệm thu](../delivery/operations-input-assist/acceptance.md).
+
+Ngày 11–12/12/2026, người dùng giao triển khai UI/UX M02/M03/M04/M08 theo
+bản phân tích, rồi yêu cầu bỏ bố cục chia đôi và sửa nút M02 không mở được.
+Phạm vi gồm nhãn nghiệp vụ dùng chung, danh sách → màn chi tiết toàn chiều
+rộng, form theo trạng thái và tổng quan KPI gọn; giữ mọi capability, native
+secondary lists, command, ID, quyền và dữ liệu gốc. Theo
+[OI-D03/04](../decisions/operations-input-assist.md) và
+[thiết kế UI/UX](../design/operations-ui-ux.md). Không đồng nghĩa toàn bộ UAT,
+mobile ghi hoặc screen reader đã được nghiệm thu.
 
 | Phần | Ownership theo phân công | Tài liệu thực hiện |
 |---|---|---|

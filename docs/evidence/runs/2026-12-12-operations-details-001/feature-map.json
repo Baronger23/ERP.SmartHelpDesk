@@ -1,0 +1,11 @@
+{
+  "machine_history":{"entry":"M04 Công việc → Đang xử lý / Chờ nghiệm thu / Lịch sử → one row","detail":"Shared work reader → Kết quả/Thực hiện, Các lượt, Hồ sơ","source":"Native Form/ID remains inside Thông tin nguồn"},
+  "assignment":{"entry":"Shared detail Phân công/Đổi lịch or M03 schedule → explicit form","kept":["skills","roster/availability","suggestions","material precheck","revision","assign command"]},
+  "technician":{"entry":"Shared detail → one permitted start/finish/time/restore/material/evidence form","kept":["multiple visits","private upload/download","native stock issue","actual/billable/travel/waiting time","custom timestamps","zero and multiple measurements","retry receipts"]},
+  "acceptance":{"entry":"M03 Nghiệm thu or permitted shared-detail action","kept":["test criteria/measurements","evidence","effective Contact Authority","separate accept_work command"]},
+  "pm":{"entry":"M04 Bảo trì → one occurrence","kept":["template version","original/adjusted due","checklist results and zero/null","findings with owner/due","completion guard","postponement audit","generate next period"]},
+  "finding":{"entry":"M04 Bất thường or PM occurrence → open one finding","kept":["Repair/Monitor/No fault disposition","reason","incident link","create existing repair WO idempotently","read/dispatch repair according to state"]},
+  "plan":{"entry":"M04 Bảo trì → Kế hoạch; Draft activation by role","kept":["create plan from module tools","explicit activate","native source/edit capabilities"]},
+  "return_context":{"entry":"M03 return control","kept":["machine","work order","PM occurrence/finding","filter/page in retained module","unsaved form guard"]},
+  "boundary":"Visibility uses backend projections; every command still rechecks native permission/scope/authority/revision/stock/ledger. UI tests in this run are HTTP-backed DOM, not Edge visual acceptance."
+}

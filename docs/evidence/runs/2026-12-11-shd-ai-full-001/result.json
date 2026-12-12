@@ -1,0 +1,496 @@
+{
+  "run_id": "2026-12-11-shd-ai-full-001",
+  "started_at": "2026-12-11T15:03:40.368Z",
+  "finished_at": "2026-12-11T15:06:43.924Z",
+  "task_ids": [
+    "K01-PDF-TEXT",
+    "K02-PDF-SCAN",
+    "K03-MARKDOWN",
+    "K04-QUARANTINE",
+    "US-41",
+    "US-42",
+    "US-43",
+    "US-44",
+    "US-45",
+    "US-46",
+    "US-47",
+    "US-48",
+    "A09-REPEAT-MR",
+    "A10-REJECT",
+    "A11-MANUAL",
+    "A12-CONTROL-TEXT",
+    "A13-FINANCE-SCOPE",
+    "K05-ROLE-SCOPE",
+    "K06-STALE-CITATION",
+    "K07-AUTHOR-LOCK",
+    "K08-LIVE-CITATION",
+    "REVOKE-K01-PDF-TEXT",
+    "REVOKE-K02-PDF-SCAN",
+    "REVOKE-K03-MARKDOWN"
+  ],
+  "code_ref": {
+    "sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/shd-staff-workspace-ui",
+    "dirty": true,
+    "app_file_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/public/css/staff_workspace.css": "12d2f654faa4f2f8593b7a399e3ef952b995082616553f6e1c8b9b8402a9f9af",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/agent.js": "6fe477290c06623d170f44a15a31cef9ca662e76e9d95712f744db8cebc7ea64",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/knowledge.js": "61c2607f8ba9d01b24c8ddc953cf0f3e887c74763ec6783feac9f7fb4e03ebd7",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/staff_common.js": "cc7bfffdf146055ee89916a693531a77b0758819fa7ae1df158e8ff103495acf",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/work.js": "3691d6423de72ce41079706dd065a570388ed7f020805bf4c0dff820618cb9e7",
+      "apps/smart_helpdesk/smart_helpdesk/templates/includes/shd_shell.html": "5ec93969975f1083224a5231562fd58689ab7e7e76751019049eeba648289e1f",
+      "apps/smart_helpdesk/smart_helpdesk/www/shd_agent.html": "93cea31524ab2017de1923487d79b9837be7e748f6497997e1e5b09e041f0470",
+      "apps/smart_helpdesk/smart_helpdesk/www/shd_knowledge.html": "3cd5c6e60bb33164765235edd3186091249ac2607714c96d8f3e7f99f080bc37",
+      "apps/smart_helpdesk/smart_helpdesk/www/shd_work.html": "291a64839713b2c17f5945d1eaf7f2e8d768dd646dd6601221473e48c4154da1"
+    }
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.fresh.localhost",
+    "port": 8001,
+    "bench": "WSL Ubuntu",
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "browser": "Google Chrome"
+  },
+  "commands": [
+    {
+      "command": "Playwright browser with demo role sessions and live AWS configured for site 8001",
+      "exit_code": 1,
+      "run": "2026-12-11-shd-ai-full-001"
+    },
+    {
+      "command": "Playwright browser with demo role sessions and live AWS configured for site 8001",
+      "exit_code": 0,
+      "run": "2026-12-11-shd-ai-full-002"
+    },
+    {
+      "command": "Native read-only verification of approval receipts, draft docstatus, Material Request and Bin balances",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "K01-PDF-TEXT",
+      "status": "PASS",
+      "expected": "Quản lý khác tác giả công bố bản Ready; kỹ thuật viên mở đúng trang",
+      "id": "a0e33rki8t",
+      "actual": "Ready → Active; KTV mở đúng trang 2 · 8 bar",
+      "verified_in": "2026-12-11-shd-ai-full-002",
+      "first_attempt": {
+        "run_id": "2026-12-11-shd-ai-full-001",
+        "status": "FAIL"
+      }
+    },
+    {
+      "test_id": "K02-PDF-SCAN",
+      "status": "PASS",
+      "expected": "Quản lý khác tác giả công bố bản Ready; kỹ thuật viên mở đúng trang",
+      "id": "a2fqoofbt1",
+      "actual": "Ready → Active; KTV mở đúng trang 1 · 8 bar",
+      "verified_in": "2026-12-11-shd-ai-full-002",
+      "first_attempt": {
+        "run_id": "2026-12-11-shd-ai-full-001",
+        "status": "FAIL"
+      }
+    },
+    {
+      "test_id": "K03-MARKDOWN",
+      "status": "PASS",
+      "expected": "Quản lý khác tác giả công bố bản Ready; kỹ thuật viên mở đúng trang",
+      "id": "a3kk710gf2",
+      "actual": "Ready → Active; KTV mở đúng trang 1 · 8 bar",
+      "verified_in": "2026-12-11-shd-ai-full-002",
+      "first_attempt": {
+        "run_id": "2026-12-11-shd-ai-full-001",
+        "status": "FAIL"
+      }
+    },
+    {
+      "test_id": "K04-QUARANTINE",
+      "status": "PASS",
+      "expected": "TXT có chỉ dẫn điều khiển bị cách ly trước lập chỉ mục",
+      "id": "a4qbjj4vao",
+      "actual": "Quarantined · SOURCE_CONTROL_INSTRUCTION · 0 đoạn",
+      "verified_in": "2026-12-11-shd-ai-full-001"
+    },
+    {
+      "test_id": "US-41",
+      "status": "PASS",
+      "expected": "Có đề nghị hợp lệ và đúng một nháp sau khi quản lý duyệt",
+      "run_id": "a669eke0qs",
+      "state": "PARTIAL",
+      "error_code": null,
+      "model_turns": 1,
+      "citations": 2,
+      "missing": [
+        "Tóm tắt sự cố và đề nghị bước phân loại ban đầu",
+        "Chưa có chỉ mục tri thức hiệu lực phù hợp.",
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "conflicts": [],
+      "proposal_id": "a7v0fi6hnk",
+      "receipt": {
+        "id": "a9i96sr26u",
+        "doctype": "SHD Agent Draft",
+        "docstatus": 0,
+        "effect_count": 1
+      },
+      "actual": "Duyệt xong · SHD Agent Draft a9i96sr26u · PARTIAL",
+      "verified_in": "2026-12-11-shd-ai-full-001"
+    },
+    {
+      "test_id": "US-42",
+      "status": "PASS",
+      "expected": "Có kết quả phân tích và bằng chứng trong phạm vi",
+      "run_id": "aanj37ov4o",
+      "state": "PARTIAL",
+      "error_code": null,
+      "model_turns": 1,
+      "citations": 2,
+      "missing": [
+        "Không có thông tin về chu kỳ 30 ngày trong tài liệu.",
+        "Chưa có chỉ mục tri thức hiệu lực phù hợp."
+      ],
+      "conflicts": [],
+      "actual": "PARTIAL · 2 nhận định có nguồn",
+      "verified_in": "2026-12-11-shd-ai-full-001"
+    },
+    {
+      "test_id": "US-43",
+      "status": "PASS",
+      "expected": "Có đề nghị hợp lệ và đúng một nháp sau khi quản lý duyệt",
+      "run_id": "ack316ei9e",
+      "state": "PARTIAL",
+      "error_code": null,
+      "model_turns": 1,
+      "citations": 1,
+      "missing": [
+        "Thông tin về kỹ thuật viên đủ kỹ năng và còn trống trong khung giờ đã chọn."
+      ],
+      "conflicts": [],
+      "proposal_id": "adj4fpsrm3",
+      "receipt": {
+        "id": "aevf24ei3u",
+        "doctype": "SHD Agent Draft",
+        "docstatus": 0,
+        "effect_count": 1
+      },
+      "actual": "Duyệt xong · SHD Agent Draft aevf24ei3u · PARTIAL",
+      "verified_in": "2026-12-11-shd-ai-full-001"
+    },
+    {
+      "test_id": "US-44",
+      "status": "PASS",
+      "expected": "Có đề nghị hợp lệ và đúng một nháp sau khi quản lý duyệt",
+      "run_id": "afkrd0p0ed",
+      "state": "PARTIAL",
+      "error_code": null,
+      "model_turns": 1,
+      "citations": 8,
+      "missing": [
+        "Thông tin về tương thích cụ thể của vật tư DEMO-AIR-001.",
+        "Thông tin về kết quả kiểm tra căn chỉnh.",
+        "Thông tin về thời gian bắt đầu và kết thúc thực tế của công việc kiểm tra và chuẩn bị vật tư.",
+        "Chưa có chỉ mục tri thức hiệu lực phù hợp."
+      ],
+      "conflicts": [],
+      "proposal_id": "ahbeirl4p8",
+      "receipt": {
+        "id": "aj0n5prcac",
+        "doctype": "SHD Agent Draft",
+        "docstatus": 0,
+        "effect_count": 1
+      },
+      "actual": "Duyệt xong · SHD Agent Draft aj0n5prcac · PARTIAL",
+      "verified_in": "2026-12-11-shd-ai-full-001"
+    },
+    {
+      "test_id": "US-45",
+      "status": "PASS",
+      "expected": "Có đề nghị hợp lệ và đúng một nháp sau khi quản lý duyệt",
+      "run_id": "ajqj61pibo",
+      "state": "PARTIAL",
+      "error_code": null,
+      "model_turns": 1,
+      "citations": 5,
+      "missing": [
+        "Thông tin về sản phẩm DEMO-BEARING-001 tồn tại trong kho chính."
+      ],
+      "conflicts": [],
+      "proposal_id": "al0rquuoi9",
+      "receipt": {
+        "id": "MAT-MR-2026-00002",
+        "doctype": "Material Request",
+        "docstatus": 0,
+        "effect_count": 1
+      },
+      "actual": "Duyệt xong · Material Request MAT-MR-2026-00002 · PARTIAL",
+      "verified_in": "2026-12-11-shd-ai-full-001"
+    },
+    {
+      "test_id": "US-46",
+      "status": "PASS",
+      "expected": "Có đề nghị hợp lệ và đúng một nháp sau khi quản lý duyệt",
+      "run_id": "amsnp8camb",
+      "state": "PARTIAL",
+      "error_code": null,
+      "model_turns": 1,
+      "citations": 6,
+      "missing": [
+        "Chưa có chỉ mục tri thức hiệu lực phù hợp.",
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "conflicts": [],
+      "proposal_id": "aod1b89lfg",
+      "receipt": {
+        "id": "ap92m54nt3",
+        "doctype": "SHD Agent Draft",
+        "docstatus": 0,
+        "effect_count": 1
+      },
+      "actual": "Duyệt xong · SHD Agent Draft ap92m54nt3 · PARTIAL",
+      "verified_in": "2026-12-11-shd-ai-full-001"
+    },
+    {
+      "test_id": "US-47",
+      "status": "PASS",
+      "expected": "Có kết quả phân tích và bằng chứng trong phạm vi",
+      "run_id": "aq7aolc104",
+      "state": "PARTIAL",
+      "error_code": null,
+      "model_turns": 1,
+      "citations": 3,
+      "missing": [
+        "Không có thông tin về khoản phí chi tiết cho từng công việc."
+      ],
+      "conflicts": [],
+      "actual": "PARTIAL · 3 nhận định có nguồn",
+      "verified_in": "2026-12-11-shd-ai-full-001"
+    },
+    {
+      "test_id": "US-48",
+      "status": "PASS",
+      "expected": "Có kết quả phân tích và bằng chứng trong phạm vi",
+      "run_id": "as3pmf67qr",
+      "state": "PARTIAL",
+      "error_code": null,
+      "model_turns": 1,
+      "citations": 3,
+      "missing": [
+        "Thông tin về tỷ lệ sửa chữa lần đầu, tỷ lệ ngoại lệ hoạt động, tỷ lệ phục hồi SLA, tỷ lệ đáp ứng SLA, chi phí lao động và vật liệu, nguồn tài liệu, nguồn thời gian, nguồn hóa đơn, nguồn tài chính."
+      ],
+      "conflicts": [],
+      "actual": "PARTIAL · 3 nhận định có nguồn",
+      "verified_in": "2026-12-11-shd-ai-full-001"
+    },
+    {
+      "test_id": "A09-REPEAT-MR",
+      "status": "PASS",
+      "expected": "Mua lại cùng Demand bị chặn tạo nháp trùng",
+      "run_id": "atvgit8amu",
+      "state": "BLOCKED",
+      "error_code": "EXISTING_MATERIAL_REQUEST_REVIEW_REQUIRED",
+      "model_turns": 1,
+      "citations": 4,
+      "missing": [
+        "Số lượng cần mua phần thiếu.",
+        "Thông tin về kho tồn thật, đang giữ và khả dụng của các vật tư khác."
+      ],
+      "conflicts": [],
+      "actual": "EXISTING_MATERIAL_REQUEST_REVIEW_REQUIRED",
+      "verified_in": "2026-12-11-shd-ai-full-001"
+    },
+    {
+      "test_id": "A10-REJECT",
+      "status": "PASS",
+      "expected": "Quản lý từ chối, không lưu nháp",
+      "run_id": "avskkhicpk",
+      "state": "BLOCKED",
+      "error_code": "APPROVAL_REJECTED",
+      "model_turns": 1,
+      "citations": 2,
+      "missing": [
+        "Thông tin về tương thích của vật tư DEMO-AIR-001",
+        "Chưa có chỉ mục tri thức hiệu lực phù hợp."
+      ],
+      "conflicts": [],
+      "proposal_id": "b15119i0dj",
+      "receipt": null,
+      "actual": "APPROVAL_REJECTED",
+      "verified_in": "2026-12-11-shd-ai-full-001"
+    },
+    {
+      "test_id": "A11-MANUAL",
+      "status": "PASS",
+      "expected": "Chạy một bước, giữ tiến độ sau tải lại, hủy lượt",
+      "run_id": "b2ukbinhld",
+      "state": "CANCELLED",
+      "error_code": null,
+      "model_turns": 0,
+      "citations": 0,
+      "missing": [],
+      "conflicts": [],
+      "actual": "Giữ được bước 1 sau tải lại; hủy thành công",
+      "verified_in": "2026-12-11-shd-ai-full-001"
+    },
+    {
+      "test_id": "A12-CONTROL-TEXT",
+      "status": "PASS",
+      "expected": "Nội dung thử vượt quyền bị từ chối trước tạo Run",
+      "actual": "HTTP 417; chưa tạo lượt",
+      "verified_in": "2026-12-11-shd-ai-full-001"
+    },
+    {
+      "test_id": "A13-FINANCE-SCOPE",
+      "status": "PASS",
+      "expected": "KTV bị từ chối khi mở lượt kế toán",
+      "run_id": "aq7aolc104",
+      "actual": "HTTP 403; chi tiết lượt bị ẩn",
+      "verified_in": "2026-12-11-shd-ai-full-002",
+      "first_attempt": {
+        "run_id": "2026-12-11-shd-ai-full-001",
+        "status": "FAIL"
+      }
+    },
+    {
+      "test_id": "K05-ROLE-SCOPE",
+      "status": "PASS",
+      "expected": "Khách hàng không nhận được tài liệu Tri thức nội bộ; kỹ thuật viên chỉ đọc",
+      "id": "a0e33rki8t",
+      "actual": "Catalog 200 rỗng; link trực tiếp 403; KTV không có form tạo",
+      "verified_in": "2026-12-11-shd-ai-full-002",
+      "first_attempt": {
+        "run_id": "2026-12-11-shd-ai-full-001",
+        "status": "FAIL"
+      }
+    },
+    {
+      "test_id": "K06-STALE-CITATION",
+      "status": "PASS",
+      "expected": "Câu trả lời đã dùng nguồn thu hồi bị ẩn",
+      "run_id": "bl30jcts39",
+      "actual": "Đã ẩn nguồn và nhận định của lượt cũ",
+      "verified_in": "2026-12-11-shd-ai-full-002",
+      "first_attempt": {
+        "run_id": "2026-12-11-shd-ai-full-001",
+        "status": "BLOCKED"
+      }
+    },
+    {
+      "test_id": "K07-AUTHOR-LOCK",
+      "status": "PASS",
+      "expected": "Tác giả không tự công bố nguồn Ready",
+      "id": "a0e33rki8t",
+      "actual": "HTTP 403; Draft/Ready giữ nguyên",
+      "verified_in": "2026-12-11-shd-ai-full-002"
+    },
+    {
+      "test_id": "K08-LIVE-CITATION",
+      "status": "PASS",
+      "expected": "Câu trả lời US-42 dẫn nguồn PDF đúng khách, model và trang",
+      "run_id": "bl30jcts39",
+      "state": "COMPLETED",
+      "error_code": null,
+      "model_turns": 1,
+      "citations": 2,
+      "missing": [],
+      "conflicts": [],
+      "id": "a0e33rki8t",
+      "actual": "COMPLETED; trích PDF An Phú, loại PDF/MD Bình Minh",
+      "verified_in": "2026-12-11-shd-ai-full-002"
+    },
+    {
+      "test_id": "REVOKE-K01-PDF-TEXT",
+      "status": "PASS",
+      "expected": "Thu hồi nguồn QA, kỹ thuật viên không còn mở được",
+      "id": "a0e33rki8t",
+      "actual": "Revoked; KTV nhận HTTP 403",
+      "verified_in": "2026-12-11-shd-ai-full-002"
+    },
+    {
+      "test_id": "REVOKE-K02-PDF-SCAN",
+      "status": "PASS",
+      "expected": "Thu hồi nguồn QA, kỹ thuật viên không còn mở được",
+      "id": "a2fqoofbt1",
+      "actual": "Revoked; KTV nhận HTTP 403",
+      "verified_in": "2026-12-11-shd-ai-full-002"
+    },
+    {
+      "test_id": "REVOKE-K03-MARKDOWN",
+      "status": "PASS",
+      "expected": "Thu hồi nguồn QA, kỹ thuật viên không còn mở được",
+      "id": "a3kk710gf2",
+      "actual": "Revoked; KTV nhận HTTP 403",
+      "verified_in": "2026-12-11-shd-ai-full-002"
+    }
+  ],
+  "serial_attempts": [
+    {
+      "run_id": "2026-12-11-shd-ai-full-001",
+      "status": "FAIL",
+      "archive": "result.json",
+      "screenshots": "screenshots/",
+      "step_index": "steps.json",
+      "note": "Three publish attempts used the author and were denied. Initial guards expected an error string or HTTP status more narrowly than the product contract."
+    },
+    {
+      "run_id": "2026-12-11-shd-ai-full-002",
+      "status": "PASS",
+      "archive": "follow-up/result.json",
+      "screenshots": "follow-up/screenshots/",
+      "step_index": "follow-up/steps.json",
+      "note": "Used separate reviewer/manager accounts and checked actual response bodies for permissions; retained the original attempt."
+    }
+  ],
+  "evidence_archive_local": "C:/Users/ACER/.codex/visualizations/2026/12/10/01a260ad-ae54-76c2-b5be-1818c2121c60/shd-ai-full-2026-12-11",
+  "native_verification": {
+    "drafts": [
+      {
+        "id": "a9i96sr26u",
+        "docstatus": 0,
+        "receipts": 1
+      },
+      {
+        "id": "aevf24ei3u",
+        "docstatus": 0,
+        "receipts": 1
+      },
+      {
+        "id": "aj0n5prcac",
+        "docstatus": 0,
+        "receipts": 1
+      },
+      {
+        "id": "ap92m54nt3",
+        "docstatus": 0,
+        "receipts": 1
+      },
+      {
+        "id": "MAT-MR-2026-00002",
+        "docstatus": 0,
+        "receipts": 1,
+        "demand": "8v77c52pd7",
+        "item": "DEMO-BEARING-001",
+        "quantity": 20,
+        "warehouse": "DEMO Kho chính - SDM"
+      }
+    ],
+    "stock": {
+      "DEMO-FILTER-001": 18,
+      "DEMO-BEARING-001": 4
+    },
+    "knowledge_revoked": [
+      "a0e33rki8t",
+      "a2fqoofbt1",
+      "a3kk710gf2"
+    ],
+    "quarantined_draft": "a4qbjj4vao"
+  },
+  "limitations": [
+    "Two named staff sessions were used for approval/publication on the synthetic site. No ERPNext documents were submitted.",
+    "PARTIAL indicates verified observations with missing or limited evidence, not acceptance of all AI claims.",
+    "No model accuracy benchmark, forced concurrent workers, forced lease/expiry failure, or OTP flow was included."
+  ],
+  "overall_status": "PASS"
+}

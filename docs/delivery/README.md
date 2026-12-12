@@ -1,10 +1,209 @@
 # Delivery tracker
 
-Status: Active | Scope: whole product | Updated: 2026-12-08
+Status: Active | Scope: whole product | Updated: 2026-12-12
 
 Đây là nơi duy nhất duy trì trạng thái hiện tại và bước tiếp. Plan giữ thiết
 kế/thứ tự, decision giữ lý do, evidence giữ kết quả từng lần chạy. Cập nhật bảng
 này khi code/check/bằng chứng thay đổi; không tạo status report theo ngày cạnh tranh.
+
+## Rà soát nhập liệu M02/M03/M04/M08 — 11/12/2026
+
+Đã khảo sát chỉ đọc trên `shd.localhost:8000` và đối chiếu source/runtime trong
+[run nhập liệu](../evidence/runs/2026-12-11-manual-entry-audit-001/result.json).
+M02 đã kế thừa scope và nguồn WO; M03 còn nhập lịch/giờ công; M04 còn hiện số kỳ
+kỹ thuật và mặc định checklist Đạt; M08 tự tính nhưng mở snapshot cũ theo mặc định.
+Site chưa cấu hình `shd_scheduler_user`/`shd_report_user`, nên job PM/KPI bỏ qua.
+Đây là finding và đề xuất UX/vận hành, chưa triển khai thay đổi hoặc bật job;
+không thay bằng chứng nghiệm thu vai trò/giao dịch. Có giới hạn ảnh ở bước đầu.
+
+### Đã triển khai giảm nhập liệu theo OI-D01/02
+
+**Implemented / Verified local** trên `codex/operations-input-assist`, theo
+[kế hoạch](operations-input-assist/plan.md) và
+[nghiệm thu](operations-input-assist/acceptance.md). M04 kế thừa máy/hạn kỳ tiếp,
+checklist chưa đánh giá, unit cố định và gợi ý vượt ngưỡng. M08 mặc định live
+tháng hiện tại, preset ngày/tuần/tháng, refresh giữ bản chốt. M02 tìm máy theo
+serial rồi kế thừa scope; hợp đồng/owner phù hợp được gợi ý; nguồn WO đưa vào
+chi tiết. M03 gợi ý slot/người có quyền, timestamp lúc bấm và công theo lượt,
+giữ phần tính phí riêng. Tài khoản job được loại khỏi owner công việc của người.
+
+[Native baseline](../evidence/runs/2026-12-11-input-assist-native-001/result.json)
+đạt bộ acceptance hiện có, 5 calendar và 15 adapter tests. Run
+[UI và đối chiếu](../evidence/runs/2026-12-11-input-assist-browser-001/result.json)
+ghi 25 focused native, 5 Link/owner regression, 10 pure JS và 18 đối chiếu native
+sau browser đạt; Edge dùng Manager, Dispatcher giới hạn và KTV trên site mới
+`shd-test.operations-1211.localhost:8008`. Giữ lỗi tool, setup wizard và lỗi Link
+validation giữa lần phát triển, cùng ảnh/mục lục và bản sửa; không xóa lịch sử.
+Main site chỉ đọc UI; cấu hình PM/KPI có tài khoản riêng và cutover **12/12**,
+horizon PM7 ngày, report ngày hoàn chỉnh từ cutover; scheduler/2 job đang enabled.
+Chưa có bằng chứng lần daily đầu trong tương lai đã thực thi.
+
+Mọi bản ghi gốc vẫn còn; Bin/SLE/GL/invoice/payment/snapshot/PM không thay đổi.
+Fingerprint toàn site không trùng do có hoạt động tương tác/portal song song:
+WO `01tqr5nvh6` được phân công bởi command tương tác lúc21:48, thêm request/
+authority/grant ngoài phần automation; giữ nguyên toàn bộ, không rollback hoặc
+gán PASS cho điều kiện site tuyệt đối bất biến. Xem preservation/diagnostics
+trong run UI. Không chạy ghi nghiệp vụ thử lên main, không reset site cũ,
+không commit/push/merge và giữ diff portal đang có.
+
+### UI/UX theo OI-D03/04 — triển khai và kiểm tại chỗ
+
+**Implemented / Verified local cho các luồng đã ghi bằng chứng**, không phải
+nghiệm thu toàn bộ UX-ACCESS/UAT. Đã làm nền label theo quyền → M04 → M08 → M02
+→ M03 theo [thiết kế](../design/operations-ui-ux.md). Phản hồi tiếp theo thay
+bố cục hai cột bằng danh sách → chi tiết toàn chiều rộng có Quay lại. Không tự
+mở record đầu. M04 tách hồ sơ/kỳ/bất thường; M08 bốn tỷ lệ ở Tổng quan, các chế
+độ Tài chính/Bản lưu/Nguồn; M02 một hành động chính và menu thao tác phụ; M03
+chọn danh sách hoặc lịch, mở form phân công/tác nghiệp/nghiệm thu riêng.
+
+Tên nghiệp vụ thay ID ở vùng chính; nguồn/copy/native list giữ ID gốc.
+`presentation` chỉ đọc parent được phép; User fullname theo ngữ cảnh hoặc native
+Link, không thêm quyền tìm User tùy ý. Bản vá M02 sửa Link ẩn/read-only không
+có `$input` làm nút không mở; sửa default owner dùng `service_owner` thay người
+tạo hồ sơ. CSS có selector ưu tiên ổn định, tránh Page CSS dựng lại hai cột. Khối mở
+thêm đặt nội dung sau summary, sửa lỗi jQuery.wrap làm nội dung vẫn hiện
+khi details đóng; đã đối chiếu đóng/mở thực tế trên M04/M08.
+
+[Native baseline](../evidence/runs/2026-12-11-operations-ui-native-001/result.json)
+đạt acceptance/B02–B06, calendar và adapter trên site mới. Run
+[UI chức năng](../evidence/runs/2026-12-11-operations-ui-browser-001/result.json)
+ghi phân loại/tiếp nhận, phân công, checklist PM/bất thường, kết thúc chuyến,
+công, thử máy với số 0 và nhiều chỉ tiêu, plan Draft có ngưỡng 0; giữ các FAIL
+trung gian. Run [bố cục và sửa nút](../evidence/runs/2026-12-11-operations-ui-simplify-browser-002/result.json)
+ghi đủ bảy thao tác M02, tạo/refresh snapshot, desktop 1366×768 và màn 390×844
+chỉ đọc, phím chuyển tab KPI. Các bước/ảnh/source ID trong từng steps.json;
+ảnh riêng ngoài Git. Giữ một ảnh lỗi, không replay giao dịch để bổ sung ảnh.
+
+Mọi record gốc site chính còn nguyên; kho/kế toán/invoice/snapshot/PM không đổi.
+Fingerprint tuyệt đối **không trùng**: một WO `01tqr5nvh6` được phân công ba lần
+bằng command Administrator lúc23:14:14–23:14:22 ngày11/12, trong thời gian làm
+việc song song. Không quy nguồn thao tác chỉ từ actor, không rollback. UI test
+ghi chỉ trên `shd-test.operations-ui-1211.localhost:8010`; main chỉ đọc. Chưa
+kiểm đầy đủ screen reader, tablet, mobile ghi, revoke-after-read/trùng tên và
+retry/stale/double-click UI từng form; chưa có UAT nhân viên thực. Không gán
+PASS toàn bộ UX gates, không commit/push/merge/reset hoặc bỏ diff portal.
+
+[Run khảo sát trước triển khai](../evidence/runs/2026-12-11-ui-ux-review-001/result.json)
+được giữ làm lịch sử; nó không chứng minh bản UI mới.
+
+### Chi tiết M03/M04 theo OI-D06 — 12/12/2026
+
+**Implemented / Verified native, HTTP, DOM và luồng Edge chính; bộ bằng chứng Edge còn thiếu ảnh.**
+Đã thực hiện thứ tự lịch sử máy/số đếm → chi tiết M03 → PM/bất thường theo
+[thiết kế](../design/operations-ui-ux.md) và
+[OI-D06](../decisions/operations-input-assist.md). [Run triển khai](../evidence/runs/2026-12-12-operations-details-001/result.json)
+giữ source/task patch, test thật, mapping chức năng, bảo toàn và lỗi trung gian.
+[Run phân tích trước](../evidence/runs/2026-12-12-m03-m04-detail-audit-001/result.json)
+là finding lịch sử, không bị ghi đè.
+
+M04 có Công việc/Bảo trì/Bất thường/Hồ sơ; dòng lịch sử mở một chi tiết công
+việc, có kết quả/số lượt/ngày nghiệp vụ. Số đang xử lý/chờ nghiệm thu/lịch sử
+riêng: BOM-02-01 hiển thị3 việc đang xử lý thay vì gọi13 WO chưa Closed là
+đang xử lý; 10 việc đã nghiệm thu vẫn giữ nguyên dữ liệu và nằm trong lịch sử.
+API `open_work_orders` cũ không đổi. M03 các điểm vào dùng chung chi tiết,
+một bước tiếp theo, mở đúng form; phân công chỉ mở khi chọn, nguồn/native
+lists vẫn có. Ca đã xong còn công có tác vụ bổ sung tùy chọn theo quyền.
+
+PM trước điều kiện chỉ đọc checklist và chỉ đúng bước cần làm; đang kiểm có
+tiến độ/số 0, đã hoàn thành xem kết quả. Header gọn, version/source/hoãn vào
+Hồ sơ & lịch sử. Finding mở từng mục và đọc đúng form vừa bấm trong kỳ hoặc
+hàng đợi. Giữ input checklist qua nghiệp vụ liên quan cùng kỳ; đây là giữ ở
+client, không phải lưu nháp server. Trong lúc ghi/tải trạng thái mới có busy
+guard để không mất input hoặc bỏ qua lượt bấm. Handoff M04↔M03 giữ máy/kỳ/
+công việc/bộ lọc và cảnh báo draft. Plan Draft có điểm kích hoạt theo quyền.
+
+Đạt **17 kiểm projection/security native**, bộ B04 và B05 native; B05 gồm số
+0, finding/ca sửa/hoãn và hai kết nối MariaDB sinh cùng kỳ trả một ID. Đạt
+**29 ca HTTP-backed DOM** (13 đọc, 7 ghi, 8 điều hướng/focus/số đếm, 1 chọn máy), gửi thực sáu command
+start/finish/time/restore/classify/complete PM qua handler giao diện; có thử
+nhiều số đo và số 0. Hai bộ JS helper17 kiểm, syntax/Python compile và design
+lint (0 lỗi/0 warning) đạt. Main có15 kiểm HTTP hồi quy và6 kiểm API/assets
+mới đạt; fingerprint **59 bảng/33.129 row** nghiệp vụ, kho/kế toán và auth
+trùng trước/sau. Không sửa schema/core/cấu hình chính, seed/reset main hoặc
+commit/push/merge; diff portal trước đó được giữ.
+
+Chỉ ghi thử trên `shd-test.details-1212.localhost:8014` và
+`shd-test.details-regression-1212.localhost`, clone mới từ backup đầy đủ tại
+`sites/shd.localhost/private/operations_demo_backups/before_details_*`.
+B04/B05 fixture xung đột coverage và horizon/cutover được sửa trong harness,
+không nới invariant ứng dụng; các FAIL và lần DOM chờ kết quả chưa đúng được
+giữ trong development-history. Các site cũ không bị reset; HTTP helper của
+tác vụ được dừng, các clone đặt maintenance/scheduler disabled.
+
+**Đã kiểm Edge thực:** kết nối được cửa sổ hiện có bằng bản MCP riêng lọc
+tab nội bộ Edge; không đổi cấu hình công cụ chung hoặc mở profile khác. Chỉ
+đưa riêng tab thử lên trước một lần theo quyền đã được người dùng cho phép.
+Có 50 ảnh thực trong [mục lục bước](../evidence/runs/2026-12-12-operations-details-001/steps.json).
+Đã xem lịch sử/trang2/kết quả lượt/quay lại đúng dòng, mở form phân công theo
+yêu cầu và giữ draft; ghi kết thúc lượt,0,1 giờ thực/0 tính phí, bắt đầu PM,
+hoàn thành PM có số0. Bốn giao dịch UI có receipt Applied, đối chiếu native.
+Finding cũ vẫn mở; Xem ca sửa dùng WO đã có và quay lại đúng máy/kỳ/finding.
+Viewport390×844 không overflow ở các màn đã xem; phím thực1366×768 giữ focus.
+
+Browser bắt được và đã sửa lỗi chọn máy thiếu nhóm lọc, số PM bị cache sau
+khi hoàn thành và focus mất sau đổi mục; hồi quy tương ứng đạt. Scope PM
+tự sinh được trình bày bằng lời, bản gốc vẫn trong Hồ sơ/Thông tin nguồn.
+Lỗi và lần thử đầu vào chồng lúc capture được giữ trong development-history.
+
+**Chưa đóng toàn bộ gate Edge:** thiếu 5 ảnh do capture tab nền timeout; không
+replay giao dịch để bổ sung. Luồng ghi Edge dùng Manager; đầy đủ vai trò UI,
+thiết bị cảm ứng thật và screen reader chưa chạy. Một thông báo validation
+native PM còn tiếng Anh. 50 ảnh cùng các kiểm chức năng không thay bằng chứng
+chưa có; overall run vẫn BLOCKED theo quy ước. Tất cả helper của tác vụ đã
+dừng, emulation được xóa, chỉ đóng tab thử đã tạo, giữ nguyên Edge/tab cá nhân.
+
+<a id="seed-demo-day-du-theo-oi-d05"></a>
+
+### Seed demo đầy đủ theo OI-D05 — 12/12/2026
+
+**Implemented / Verified native, HTTP và restore; Edge BLOCKED.** Đã thay dữ
+liệu nghiệp vụ trên `shd.localhost:8000` bằng `operations-demo-v2`, generator
+2.1, sau kiểm bản sao staging và backup mới. Đây là lần thay được người dùng
+cho phép ở [OI-D05](../decisions/operations-input-assist.md), không sửa kết
+luận bảo toàn ở các run UI trước. [Run thực](../evidence/runs/2026-12-12-operations-demo-v2-001/result.json)
+giữ nguồn, số liệu, lần lỗi trong phát triển, đối soát và giới hạn.
+
+Đủ **10 khách, 20 địa điểm, 60 máy, 16 KTV, 400 yêu cầu, 240 kỳ PM** từ
+tháng7–12/2026; phát sinh **613 WO, 518 lượt, 526 dòng công, 45 finding,
+307 dự toán, 30 bản chốt KPI**. Có 120 ca mở, ngày chờ/công/vật tư khác nhau,
+ca nhiều lượt và tái phát; PM có kỳ đang làm/hoãn/hoàn thành đúng và trễ hạn,
+plan Draft, finding theo dõi/sửa chữa. Tài chính dùng chứng từ native:
+**234 hóa đơn** (19 nháp, 192 ghi sổ, 23 hủy), **168 phiếu thu**, thu đủ/một
+phần/chưa thu, 297 Stock Entry. M08 chọn bản tháng hiện tại Bản2 để xem tài
+chính, nguồn doanh thu/giá vốn/công nợ; dữ liệu thiếu giá vốn vẫn hiện thiếu.
+
+Đạt **29/29** kiểm native trên main sau restore và **15/15** HTTP bằng phiên
+Manager/KTV/khách/Guest thực. Rerun staging giữ nguyên **58 bảng** và auth;
+snapshot v1 giữ metrics/as_of sau v2; SLA/PM/revenue/labor đối chiếu độc lập,
+GL cân, Bin khớp SLE, payment khớp outstanding, không xuất kho hai lần.
+368 ID nghiệp vụ gốc đã được thay; **8 user gốc, roles/auth/password và cấu
+hình trên 34 bảng** được giữ, ngoại lệ đúng hồ sơ VND đã duyệt. Thêm32 user
+demo với mật khẩu ngẫu nhiên private; scheduler và site config được trả về
+trạng thái gốc. Không sửa core, commit/push/merge hoặc bỏ diff portal.
+
+Backup đủ DB/config/public/private trước và ngay khi chuyển nằm ở
+`sites/shd.localhost/private/operations_demo_backups/`; tên file/hash và CRC/
+archive checks trong [audit](../evidence/runs/2026-12-12-operations-demo-v2-001/replacement-audit.json)
+và [integrity](../evidence/runs/2026-12-12-operations-demo-v2-001/backup-integrity.json).
+Giữ bản đầu và các staging cũ; không xóa lịch sử hoặc thử rollback bằng cách
+reset main. Lượt backup đầu lúc cutover lỗi do native cleanup coi thư mục con
+trong `private/backups` là file; chưa restore lúc đó. Đã chuyển nguyên vẹn4
+file backup sang thư mục riêng, so hash không đổi rồi backup/restore thành công.
+
+**SD-07 còn BLOCKED:** `chrome-devtools.list_pages` quá hạn60 giây dù người
+dùng đã chọn cho phép kết nối Edge. Không có ảnh/thao tác UI trong run seed
+này; HTTP không thay nghiệm thu browser. Không khởi động lại Edge hoặc mở
+profile khác. Bước còn lại là kiểm đọc M02/M03/M04/M08 và tài chính trên Edge
+khi kết nối dùng được. [Runbook demo](../implementation/demo_local.md) giữ lệnh
+chạy, file tài khoản và danh sách ca có điểm tiếp tục; không cần seed khi mở Bench.
+
+### PR vào develop — 12/12/2026
+
+Người dùng đã yêu cầu push và mở PR vào `develop` sau khi xem kết quả OI-D06.
+Phạm vi gửi gồm OI-D01–06, các UI M02/M03/M04/M08, bộ demo theo OI-D05,
+hướng dẫn Bench và bằng chứng kiểm thực. Portal đang chỉnh riêng được giữ
+ngoài commit này. Tạo PR nháp để review; chưa merge, chưa suy CI/UAT đạt.
+Phát hành source không chạy seed, migrate hoặc đổi dữ liệu site chính.
 
 ## Baseline được biết
 
@@ -14,6 +213,111 @@ bằng chứng kiểm thử; dùng Git/remote để lấy SHA và trạng thái 
 Chưa ghi nhận merge hoặc triển khai live. Agent phải kiểm Git/runtime
 lại trước thao tác tiếp theo. Code nằm ở `D:\PROJECT\ERP.SmartHelpDesk`; workspace
 ERPNext upstream trước đó là repo khác, không dùng để viết custom app này.
+
+## Chat nhanh cho Trợ lý nghiệp vụ — 12/12/2026
+
+Đã triển khai popup chỉ tra cứu, nhận diện US-41–48 phía server và hỏi lại khi
+thiếu hoặc trùng mã hồ sơ. Chrome trên site demo `8001` xác minh 16 ca, gồm
+quyền KTV, ranh giới phiên, số liệu kho và bố cục mobile. Xem
+[quyết định phân quyền](../design/ai_architecture/07_security_and_human_approval.md)
+và [kết quả kiểm](../evidence/runs/2026-12-12-agent-chat-002/result.json).
+
+Lượt rà guardrail bổ sung sửa câu ngoài chủ đề lẫn mã máy, phân biệt báo cáo
+lỗi với KPI, ngăn dùng lại mã cũ hoặc tự điền sai vật tư/kho khi người dùng
+đã nêu mã. Chrome DevTools kiểm 54 ca và thêm 64 tổ hợp vai trò–nghiệp vụ
+qua API thật. Đối chiếu MariaDB xác nhận 44 câu hỏi cần chặn hoặc làm rõ
+không phát sinh lượt, còn 12 lượt chạy đều chỉ đọc.
+[Bằng chứng guardrail](../evidence/runs/2026-12-12-agent-chat-guardrails-002/result.json).
+
+Popup nay dùng chung trên Trợ lý nghiệp vụ, Công việc của tôi và Tri thức kỹ
+thuật. Chrome xác nhận bốn ca về bố cục, gửi câu hỏi và hiển thị theo quyền.
+Ma trận quyền 64 tổ hợp đạt sau khi dùng chung điều kiện hiển thị.
+[Bằng chứng dùng chung popup](../evidence/runs/2026-12-12-agent-chat-pages-001/result.json).
+
+Desk có nút **Hỏi trợ lý** ở Smart Helpdesk, M01–M10 và các trang chuyên biệt
+của app. Chrome kiểm bốn ca về điều hướng, vùng thao tác cạnh cột chat, biểu mẫu
+ở 1280 px, hộp thoại ở 390 px và quyền KTV. Bốn ca hồi quy trên các trang nhân
+viên cũng đạt.
+[Kiểm Desk](../evidence/runs/2026-12-12-agent-chat-desk-003/result.json) ·
+[Hồi quy trang nhân viên](../evidence/runs/2026-12-12-agent-chat-desk-web-regression/result.json).
+
+Chat trả lời câu hỏi giải nghĩa mã và giữ riêng thông tin đang chờ của từng
+nghiệp vụ. Chrome kiểm bốn ca, gồm đối chiếu đúng WO, khoảng giờ và kỹ năng
+sau khi tiếp tục tra lịch. 38 ca hồi quy guardrail đạt.
+[Kiểm ngữ cảnh](../evidence/runs/2026-12-12-agent-chat-context-001/result.json) ·
+[Hồi quy guardrail](../evidence/runs/2026-12-12-agent-chat-context-guardrails/result.json).
+
+Đã xử lý cách nói “điều tra lịch làm” và câu gộp “mã lệnh công việc là gì
+kiếm ở đâu”. Chrome kiểm lại bốn ca giữ ngữ cảnh và 38 ca guardrail.
+[Kiểm câu hỏi thực tế](../evidence/runs/2026-12-12-agent-chat-context-002/result.json) ·
+[Hồi quy guardrail](../evidence/runs/2026-12-12-agent-chat-context-guardrails-002/result.json).
+
+Các câu chưa nhận diện được bằng quy tắc cục bộ dùng Bedrock để phân loại
+nghiệp vụ hoặc trường cần giải nghĩa. Server kiểm JSON, quyền và tham số trước
+khi tra cứu. Chrome đã kiểm sáu ca ngữ cảnh và diễn đạt, cùng 38 ca hồi quy.
+17 kiểm thử Bedrock có mô phỏng đạt, gồm đầu ra sai schema và lỗi nhà cung cấp.
+[Kiểm diễn đạt mới](../evidence/runs/2026-12-12-agent-chat-semantic-002/result.json) ·
+[Hồi quy guardrail](../evidence/runs/2026-12-12-agent-chat-semantic-guardrails-002/result.json).
+
+Ma trận Chrome với ba cách hỏi tự nhiên cho mỗi US-41–48 đạt 42/48.
+US-42, US-44 và US-48 có ca định tuyến sai hoặc làm rõ chung. Ba ca thiếu
+quyền trả làm rõ chung thay vì từ chối. MariaDB xác nhận không có lượt xử lý
+được tạo cho các câu trong lần chạy này.
+[Ma trận Bedrock US-41–48](../evidence/runs/2026-12-12-bedrock-us41-48-001/result.json).
+
+Tiêu chí Bedrock tách lịch sử một máy khỏi phát hiện PM, kiểm độ phù hợp
+linh kiện khỏi tính lượng cần mua, và nguy cơ trễ cam kết khỏi lịch nhân sự.
+Máy chủ giữ mã nghiệp vụ để kiểm quyền kể cả khi model kèm trường gợi ý.
+Trên cổng 8001, lượt kiểm lại đạt 60/60, gồm cả sáu ca lỗi cũ và 12 lượt với
+cách diễn đạt mới. MariaDB ghi nhận 0 lượt tra cứu cho 30 câu thử. Bộ
+guardrail đạt 38/38 và kiểm thử Bedrock đạt 21/21. Bộ hội thoại đạt 5/6
+trong lượt kiểm cuối. Câu ngoài nghiệp vụ về nấu ăn nhận câu hỏi làm rõ
+và dừng trước tra cứu.
+[Ma trận sau sửa](../evidence/runs/2026-12-12-bedrock-us41-48-004/result.json) ·
+[Guardrail](../evidence/runs/2026-12-12-bedrock-route-guardrails-002/result.json) ·
+[Hội thoại](../evidence/runs/2026-12-12-bedrock-route-conversation-002/result.json).
+
+US-42 giữ lệnh sửa có thời điểm khôi phục gần nhất trong cửa sổ lịch sử 5 lệnh.
+Lớp trả lời US-41–48 dùng mã nguồn do Bedrock xếp và dữ kiện do server dựng.
+Chrome cổng 8001 xác minh cả ba ca, gồm máy DEMO-AIR-001 có biên bản thay lọc,
+máy thiếu biên bản và mở lại lượt cũ. 16 ca hồi quy trình duyệt và 23 kiểm thử
+Bedrock đạt. API US-42 trực tiếp cũng trả đúng biên bản ca sửa qua HTTP.
+[Kiểm lịch sử sửa](../evidence/runs/2026-12-12-grounding-repair-001/result.json) ·
+[Hồi quy US-41–48](../evidence/runs/2026-12-12-grounding-us41-48-regression/result.json).
+
+Đối chiếu Chrome với hồ sơ gốc trên cổng 8001 đạt 15/17 ca. Tám ca chuẩn
+US-41–48 khớp trường đối chiếu. Hai nguồn tri thức mâu thuẫn được báo rõ
+và đã thu hồi sau kiểm. Còn lỗi US-46 dẫn finding của kỳ khác vào kỳ
+chưa có finding, và US-48 gán giờ tiếp nhận vào `deadline` của tool khi
+hạn khôi phục đang trống. Mã lượt, dữ liệu đối chiếu và ảnh lưu trong
+[bằng chứng tổng hợp](../evidence/runs/2026-12-12-source-audit-us41-48-003/result.json).
+
+US-46 đã giới hạn finding và biên bản theo kỳ được chọn. US-48 dùng
+trường hạn khôi phục và trả `null` khi hồ sơ trống. Browser cổng 8001
+đạt cả ba ca chọn tự động từ dữ liệu trong quyền đọc. Bộ hồi quy
+US-41–48 đạt 16/16 và bộ kiểm Python đạt 25/25, gồm trường hợp có hạn
+và trường hợp trống hạn qua JSON Schema.
+[Phạm vi kỳ và hạn](../evidence/runs/2026-12-12-scope-deadline-001/result.json) ·
+[Hồi quy](../evidence/runs/2026-12-12-scope-deadline-regression/result.json).
+
+Gợi ý trong chat dùng định dạng và cách tìm trường trên site hiện tại.
+US-46 dẫn nhãn mức độ và trạng thái gốc, với phân loại `null` khi chưa có
+ánh xạ. Chrome cổng 8001 đạt ba ca về nhập lịch, tra vật tư và finding có
+nhãn mới sinh khi kiểm. Ba ca hồi quy phạm vi kỳ và hạn, 54 ca hồi quy
+chat và phân quyền, cùng 26 kiểm thử Python đều đạt. Ma trận Bedrock đạt
+60/60 khi hỏi 30 cách diễn đạt với vai trò đủ quyền và thiếu quyền.
+[Gợi ý và nhãn mới](../evidence/runs/2026-12-12-chat-dynamic-data-003/result.json) ·
+[Phạm vi kỳ và hạn](../evidence/runs/2026-12-12-chat-dynamic-pm-regression-002/result.json) ·
+[Hồi quy chat](../evidence/runs/2026-12-12-chat-dynamic-regression-003/result.json) ·
+[Ma trận Bedrock](../evidence/runs/2026-12-12-chat-dynamic-bedrock-matrix-002/result.json).
+
+## Nghiệm thu Trợ lý và Tri thức trên site demo — 11/12/2026
+
+Trên `shd-test.fresh.localhost:8001`, Chrome kiểm đủ US-41–48, năm luồng duyệt
+và lưu nháp, các ca chặn truy cập và vòng đời nguồn PDF chữ, PDF scan, Markdown.
+Hai lượt đối chiếu hoàn tất 24 ca theo phạm vi demo. Quy tắc tách tác giả khỏi
+người công bố đã được xác nhận. Nguồn QA đã thu hồi sau khi kiểm trích dẫn và
+quyền đọc lại. [Kết quả và giới hạn](../evidence/runs/2026-12-11-shd-ai-full-001/result.json).
 
 ## Nhánh tích hợp nhóm — 08/12/2026
 
@@ -1012,3 +1316,29 @@ ca cũ và quyền/chứng từ giữ nguyên. Hướng dẫn thực hành tiế
 không tự gửi thay hoặc mở lại mục tiêu rộng đã tạm dừng. Người dùng sau đó yêu
 cầu đẩy C-D42 lên chính nhánh bàn giao rồi tiếp tục hướng dẫn TH02 từng bước;
 commit/push được phép cho lát này, không phải quyền tự chạy ca thay người học.
+
+## PR #5 — tích hợp develop và giữ UI C — 12/12/2026
+
+Người dùng yêu cầu giải quyết xung đột rồi cập nhật PR, chưa merge vào develop.
+Tích hợp `origin/develop` tại `a1df998` vào nhánh C; bốn block xung đột của
+operations.js được ghép theo chức năng, không chọn nguyên một phía. Giữ nhãn/
+readableLink, triage/dispatch suggestions, timestamp retry, checklist PM, tab/
+chi tiết M02/M03/M04/M08 và các export develop; đồng thời giữ profile/dirty guard,
+source/quantity/price preview, Knowledge scope/editor/facts và export C.
+Form PM dùng bảng checklist/ngưỡng như develop; Knowledge đi thẳng vào form riêng.
+Callback mở form trả promise để kiểm và caller chờ nhãn nguồn tải xong.
+
+[Bằng chứng tích hợp](../evidence/runs/2026-12-12-c-ui-merge-develop-001/result.json)
+ghi414form,68nav,18display,14family,10asyncprice,10inputassist và7operations UI
+offline; checker25tài liệu. Browser Thảo kiểm danh sách/giá C, Mai mở form tri thức
+và bảng checklist PM, không gửi form. Nhập/lưu PM bằng Mai BLOCKED vì thiếu native
+Company read trên site Minh An; không cấp quyền hay sửa scope để che lỗi.
+Hai script agent UI không chạy được vì thiếu module Playwright; không suy đạt.
+
+Trong khoảng kiểm, audit ghi một propose_estimate Applied từ tài khoản Thảo lúc
+11:56:33: Estimate`i0a6evhn1h`,150000VND,Awaiting approval,hạn13/12 18:00;
+TH02 WO`dfbc289l4d` Planned rev2. Người dùng đã xác nhận chính họ tạo dự toán;
+các bước CUA kiểm thử không bấm submit. Giữ phát sinh đồng thời này,
+không rollback hoặc tạo lại dự toán. Snapshot54bảng có50bảng bất biến,4bảng C đổi
+phù hợp checkpoint mới; báo cáo không chốt toàn snapshot unchanged.
+PR được cập nhật trên nhánh C, không merge/đẩy vào develop hoặc chạy seed/migrate.

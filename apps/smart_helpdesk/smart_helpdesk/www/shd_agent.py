@@ -1,5 +1,5 @@
 import frappe
-from smart_helpdesk.agent_policy import intents_for
+from smart_helpdesk.agent_policy import staff_intents_for
 
 
 def get_context(context):
@@ -8,4 +8,4 @@ def get_context(context):
         frappe.local.flags.redirect_location="/login?redirect-to=/shd_agent"
         raise frappe.Redirect
     context.title="Trợ lý nghiệp vụ"
-    context.named_staff=frappe.session.user!="Administrator" and bool(intents_for(set(frappe.get_roles())))
+    context.named_staff=bool(staff_intents_for(frappe.session.user, set(frappe.get_roles())))

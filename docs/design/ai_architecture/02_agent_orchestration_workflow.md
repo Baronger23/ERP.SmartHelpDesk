@@ -37,6 +37,46 @@ COMPLETED nghĩa objective đã đạt theo success predicate, có thể chỉ �
 
 ## 2. Luồng chính nhiều bước
 
+Chat nhanh bổ sung điểm vào `agent_chat.ask` (POST) và `agent_chat.result` (GET).
+POST nhận mã cuộc trò chuyện, câu hỏi và khóa lượt từ trình duyệt. Phản hồi
+`clarify` yêu cầu thông tin còn thiếu trước khi tạo run. Phản hồi `denied` báo
+nghiệp vụ vượt quyền. Phản hồi `running` có mã lượt đã tạo và dùng cùng luồng
+worker như form. GET chỉ trả kết quả khi mã lượt thuộc cuộc trò chuyện của
+phiên hiện tại và người hỏi vẫn đọc được nguồn. Số liệu tồn, tương thích và
+lịch lấy từ kết quả công cụ đã kiểm, với phần tổng hợp model mở riêng để đọc.
+Desk và các trang nhân viên dùng chung hai điểm vào này. Trong Desk, chat giữ
+ngữ cảnh khi chuyển giữa các module trong cùng phiên SPA.
+Phản hồi `explain` giải nghĩa trường dữ liệu theo quyền hiện tại, giữ câu hỏi
+đang dở và không có mã lượt. “Tiếp tục” kèm nghiệp vụ lấy lại các tham số của
+nghiệp vụ đó. `clarify` hỏi phần còn thiếu, rồi runtime kiểm scope trước khi tra cứu.
+Gợi ý nhập liệu nêu định dạng và nơi lấy mã từ site đang dùng. Mã, kho, kỹ năng,
+số lượng và thời điểm cụ thể đến từ yêu cầu hoặc hồ sơ trong phạm vi đọc.
+Khi phân tuyến cần Bedrock, server chỉ nhận một trong các dạng đã khai báo
+trong JSON, gồm loại yêu cầu, mã US liên quan và mã trường cần giải nghĩa.
+Giới hạn đọc phản hồi phân tuyến là tám giây. Hồ sơ và tham số được kiểm
+bằng nguồn Frappe ở bước riêng. Workflow tra cứu vẫn dùng ngân sách model
+của chính lượt chạy.
+Khi Bedrock chọn workflow kèm trường cần bổ sung, server giữ mã nghiệp vụ
+để kiểm quyền và xác định lại trường còn thiếu từ schema. Trường gợi ý của
+model không được sử dụng như một giá trị đầu vào.
+
+Ở bước tổng hợp dùng chung US-41–48, Bedrock trả mã nguồn đã cấp và cờ
+thiếu bằng chứng. Máy chủ dựng phần hiển thị từ đoạn trích hoặc dữ kiện
+có cấu trúc trong hồ sơ. US-42 ưu tiên nguồn khôi phục và biên bản cùng
+lệnh sửa gần nhất trước tập nguồn gửi đi. Kết quả cũ được dựng lại từ
+nguồn còn quyền khi mở. Dữ liệu và kết quả audit đã lưu giữ nguyên.
+
+Trong US-46, kỳ bảo trì đã chọn xác định tập finding và biên bản. Lịch sử
+của luồng này chỉ đọc công việc đi từ Work Source của chính kỳ đó. Câu
+trả lời dẫn finding đã được tool xác nhận thuộc kỳ, kể cả khi mở lại lượt
+cũ. Tool chuẩn hóa mức độ theo danh mục hiện hành và phân loại kết quả theo
+trạng thái của M04. `severity` hoặc `outcome` là JSON `null` khi giá trị
+tương ứng chưa xác định được. Trạng thái chờ sửa chỉ có outcome `INCIDENT`
+khi hồ sơ có sự cố liên kết. Câu trả lời trích mức độ và trạng thái gốc từ
+finding. Nếu lượt đọc thành công và tập finding rỗng thì báo kỳ chưa có
+phát hiện trong phạm vi đọc. Trong US-48, `deadline` dùng hạn khôi phục của
+phiếu theo trường `restoration_due`, với giá trị JSON `null` khi bỏ trống.
+
 ```mermaid
 sequenceDiagram
     actor U as User

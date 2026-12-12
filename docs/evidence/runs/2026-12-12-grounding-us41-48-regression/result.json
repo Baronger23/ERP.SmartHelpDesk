@@ -1,0 +1,214 @@
+{
+  "run_id": "2026-12-12-grounding-us41-48-regression",
+  "started_at": "2026-12-12T03:54:44.467Z",
+  "finished_at": "2026-12-12T03:55:34.576Z",
+  "task_ids": [
+    "CHAT-01",
+    "CHAT-09",
+    "CHAT-02",
+    "CHAT-03",
+    "CHAT-04",
+    "CHAT-05",
+    "CHAT-06",
+    "CHAT-07",
+    "CHAT-08",
+    "CHAT-10",
+    "US-41",
+    "US-43",
+    "US-45",
+    "US-46",
+    "US-47",
+    "US-48"
+  ],
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "tested_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/ai_context.py": "703d2a250d17ffe898e34459d2af44cca14b88f6507bceee033ac8b6a4afb346",
+      "apps/smart_helpdesk/smart_helpdesk/agent_tools.py": "cbf91787cd4cc6b0bc099dda429771c9b2b53b8080fd01d40693cbc796eb5e24",
+      "apps/smart_helpdesk/smart_helpdesk/assistant.py": "68c410349e5687d4c7f7d7c5f521cb109e02bf75a40a6887136db7885c43d440",
+      "apps/smart_helpdesk/smart_helpdesk/agent_runtime.py": "42185163591a6f915e9d4330b559a49b931b600479e7c29734521b5b4bba4537",
+      "apps/smart_helpdesk/smart_helpdesk/agent_api.py": "cd843570591db8632a1aaa6c2f99e78834cf58cd6bb0078d3199ecbc273bb3e3",
+      "apps/smart_helpdesk/smart_helpdesk/tests/test_bedrock.py": "4e2fbddf2f9765cb9514f80bba0ca2856a55817f1940087776ee398238346bac",
+      "scripts/tests/check_agent_chat.cjs": "25dd8dc9728aa5a1e48a82a4b17e3c86c9d889d723cf397ab19a134182faf1ee"
+    }
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "transport": "Chrome DevTools Protocol"
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --core-only",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "CHAT-01",
+      "status": "PASS",
+      "expected": "US-42 hỏi thêm mã máy rồi giữ ngữ cảnh và trả lời",
+      "run_id": "dppe5vmhs4",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ]
+    },
+    {
+      "test_id": "CHAT-09",
+      "status": "PASS",
+      "expected": "Cùng tài khoản ở phiên trình duyệt khác không đọc được lượt qua chat",
+      "actual": "HTTP 403 ở phiên khác, kể cả cùng tài khoản"
+    },
+    {
+      "test_id": "CHAT-02",
+      "status": "PASS",
+      "expected": "KTV chỉ chạy US-44 với lệnh trông coi và thấy tồn xác thực",
+      "run_id": "druca329l2",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_entitlement_snapshot",
+        "get_work_history",
+        "search_approved_knowledge",
+        "verify_compatibility",
+        "get_available_stock",
+        "get_open_supply"
+      ]
+    },
+    {
+      "test_id": "CHAT-03",
+      "status": "PASS",
+      "expected": "KTV hỏi hóa đơn và hỏi lẫn SOP với tài chính đều bị chặn trước khi chạy",
+      "actual": "Cả hai câu hỏi bị từ chối, không có mã lượt"
+    },
+    {
+      "test_id": "CHAT-04",
+      "status": "PASS",
+      "expected": "Mã WO ngoài phạm vi và ý định lẫn lộn không sinh lượt",
+      "actual": "Lệnh chưa giao cho KTV và câu hỏi hai nghiệp vụ đều không tạo run"
+    },
+    {
+      "test_id": "CHAT-05",
+      "status": "PASS",
+      "expected": "Chat không ghi nghiệp vụ",
+      "actual": "Không mở luồng ghi qua chat"
+    },
+    {
+      "test_id": "CHAT-06",
+      "status": "PASS",
+      "expected": "Escape, mở lại và reset đều có hành vi như chat tạm thời",
+      "actual": "Chuyển focus về nút mở, giữ nội dung khi đóng, reset xóa transcript"
+    },
+    {
+      "test_id": "CHAT-07",
+      "status": "PASS",
+      "expected": "Khách hàng không có khung chat",
+      "actual": "Launcher và form chat đều ẩn"
+    },
+    {
+      "test_id": "CHAT-08",
+      "status": "PASS",
+      "expected": "Popup nằm hoàn toàn trong viewport điện thoại",
+      "actual": "Khung chat nằm trong viewport 390 × 844"
+    },
+    {
+      "test_id": "CHAT-10",
+      "status": "PASS",
+      "expected": "Hai mã máy cùng câu hỏi cần chọn lại trong chat",
+      "actual": "Hỏi lại mã máy, không tự chọn một hồ sơ"
+    },
+    {
+      "test_id": "US-41",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò dispatch",
+      "run_id": "dv21k4ueek",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ]
+    },
+    {
+      "test_id": "US-43",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò dispatch",
+      "run_id": "e06s8f316e",
+      "runtime": "COMPLETED",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_entitlement_snapshot",
+        "get_eligible_technicians"
+      ]
+    },
+    {
+      "test_id": "US-45",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò purchase",
+      "run_id": "e24argguss",
+      "runtime": "COMPLETED",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_entitlement_snapshot",
+        "verify_compatibility",
+        "get_available_stock",
+        "get_open_supply"
+      ]
+    },
+    {
+      "test_id": "US-46",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò dispatch",
+      "run_id": "e42khhgn31",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_pm_findings",
+        "get_work_history",
+        "search_approved_knowledge"
+      ]
+    },
+    {
+      "test_id": "US-47",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò accounting",
+      "run_id": "e67r9f3t6o",
+      "runtime": "COMPLETED",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_charge_reconciliation"
+      ]
+    },
+    {
+      "test_id": "US-48",
+      "status": "PASS",
+      "expected": "Định tuyến bằng câu tự nhiên và tra cứu theo vai trò manager",
+      "run_id": "e87uect9bm",
+      "runtime": "COMPLETED",
+      "tools": [
+        "get_operational_risks"
+      ]
+    }
+  ],
+  "overall_status": "PASS",
+  "evidence_archive": {
+    "directory": "grounding-us41-48-regression",
+    "steps": "steps.json",
+    "screenshots": "screenshots/",
+    "step_count": 34
+  },
+  "limitations": [
+    "Kiểm hồi quy các luồng đọc của US-41 đến US-48 bằng dữ liệu demo; không phải đánh giá độ chính xác của hồ sơ gốc."
+  ]
+}

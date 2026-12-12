@@ -1,0 +1,124 @@
+{
+  "success": true,
+  "site": "shd-test.details-1212.localhost",
+  "checks": {
+    "four_ui_commands_have_applied_receipts": true,
+    "partial_visit_outcome_preserved": true,
+    "pm_completed": true,
+    "pm_zero_preserved": true,
+    "machine_pm_count_updated": true,
+    "historical_finding_remains_open": true
+  },
+  "receipts": [
+    {
+      "command": "finish_visit",
+      "receipt": "efa740daa94456655073cac137540a9f1ebace17faec61ec62b3b1b1419fac44",
+      "status": "Applied",
+      "result": {
+        "doctype": "SHD Visit",
+        "name": "ag37fm4e78",
+        "revision": 2,
+        "status": "Incomplete"
+      },
+      "creation": "2026-12-12 11:18:56.153443"
+    },
+    {
+      "command": "log_time",
+      "receipt": "33aafe4e97b6c15061af82c1994c44fb2021e5974d8be98964cbfe70acb02cb0",
+      "status": "Applied",
+      "result": {
+        "doctype": "SHD Time Log",
+        "name": "sg8lbcdp8b",
+        "revision": 1,
+        "status": "Confirmed"
+      },
+      "creation": "2026-12-12 11:19:51.287183"
+    },
+    {
+      "command": "start_visit",
+      "receipt": "8702c592fe25af8501ed23ecd4f3826a05c953a7c059fbea745af89df584e707",
+      "status": "Applied",
+      "result": {
+        "doctype": "SHD Visit",
+        "name": "tf08uum5gu",
+        "revision": 1,
+        "status": "Started"
+      },
+      "creation": "2026-12-12 11:21:29.654976"
+    },
+    {
+      "command": "complete_pm",
+      "receipt": "aa1c7b57f75384879e194d14e78fd22e98301e1b9cc124149a80122b4381ef3a",
+      "status": "Applied",
+      "result": {
+        "doctype": "SHD PM Occurrence",
+        "findings": [],
+        "name": "d852ur5unb",
+        "revision": 2,
+        "status": "Completed"
+      },
+      "creation": "2026-12-12 11:23:20.145508"
+    }
+  ],
+  "pm": {
+    "id": "d852ur5unb",
+    "status": "Completed",
+    "observations": [
+      {
+        "key": "operating",
+        "result": "Passed",
+        "unit": "m3/h",
+        "value": 50
+      },
+      {
+        "key": "vibration",
+        "result": "Passed",
+        "unit": "mm/s",
+        "value": 0
+      },
+      {
+        "key": "visual",
+        "result": "Passed"
+      },
+      {
+        "key": "cleanliness",
+        "result": "Passed"
+      }
+    ]
+  },
+  "visits": [
+    {
+      "name": "tf08uum5gu",
+      "work_order": "d858fmu31b",
+      "status": "Started",
+      "outcome": null,
+      "started_at": "2026-12-12 11:21:27",
+      "ended_at": null
+    },
+    {
+      "name": "ag37fm4e78",
+      "work_order": "d05fe7en7v",
+      "status": "Incomplete",
+      "outcome": "Kiểm thử Edge: đã kiểm tra túi lọc, cần quay lại thay vật tư theo kế hoạch.",
+      "started_at": "2026-12-12 10:49:06",
+      "ended_at": "2026-12-12 11:18:54"
+    }
+  ],
+  "time_logs": [
+    {
+      "name": "sg8lbcdp8b",
+      "visit": "ag37fm4e78",
+      "hours": 0.1,
+      "billable_hours": 0.0
+    }
+  ],
+  "summary": {
+    "open_work_orders": 13,
+    "active_work_orders": 3,
+    "awaiting_acceptance": 0,
+    "historical_work_orders": 10,
+    "open_pm_occurrences": 0,
+    "open_findings": 1,
+    "active_pm_plans": 1
+  }
+}

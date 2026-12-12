@@ -1,0 +1,613 @@
+[
+  {
+    "case_id": "U04-MAIN-01",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:52:54.032+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U04-MAIN-01.jpg",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Nhận diện đúng máy và lịch sử công việc qua tên dễ đọc.",
+    "action": "Mở Hồ sơ thiết bị, chỉ đọc.",
+    "expected": "Mã máy còn nguyên; công việc có tên, KTV có tên, ID truy vết trong thông tin nguồn.",
+    "actual": "Mã máy/serial giữ nguyên; tên gói bảo trì theo máy/ngày hạn, tên KTV và nguồn mở thêm; không cuộn ngang.",
+    "status": "PASS",
+    "document_ids": [
+      "i742692m09",
+      "vcl49redmp"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U04-MAIN-02",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:53:11.852+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U04-MAIN-02.jpg",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Làm việc với kỳ bảo trì hiện hành mà không bị lẫn với hàng đợi bất thường.",
+    "action": "Chọn tab Kỳ bảo trì & bất thường; chỉ đọc.",
+    "expected": "Nhìn thấy vùng chọn kỳ, checklist; khối chuẩn bị kỳ và lịch sử không mở sẵn.",
+    "actual": "Kỳ bảo trì và Bất thường cần xử lý tách vùng; checklist có bước chưa đánh giá, đơn vị bên số đo, Lịch sử/hoãn lịch riêng.",
+    "status": "PASS",
+    "document_ids": [
+      "vcl49redmp"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U04-MAIN-03",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:55:46.601+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U04-MAIN-03.jpg",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Xem lịch sử hoãn mà không lẫn với form checklist.",
+    "action": "Mở Lịch sử & hoãn lịch; không gửi lệnh.",
+    "expected": "Giữ hạn gốc 14/12, hạn điều chỉnh 15/12 và lý do cũ; form hoãn có thể mở.",
+    "actual": "Lịch sử và form hoãn nằm riêng; dữ liệu ngày gốc/điều chỉnh và người duyệt giữ nguyên.",
+    "status": "PASS",
+    "document_ids": [
+      "vcl49redmp"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U04-MAIN-04",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:55:47.290+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U04-MAIN-04.jpg",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Theo dõi bất thường độc lập với kỳ bảo trì.",
+    "action": "Mở Bất thường cần xử lý; chỉ đọc.",
+    "expected": "Bất thường đã có vẫn hiện với mô tả, người, hạn và ca sửa.",
+    "actual": "Tên bất thường thay hash, người phụ trách có tên; ca sửa/điều phối vẫn có đường vào và không đóng bất thường.",
+    "status": "PASS",
+    "document_ids": [
+      "01ods96lvn",
+      "01tqr5nvh6"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U08-MAIN-01",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:56:43.581+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U08-MAIN-01.jpg",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-kpi",
+    "business_purpose": "Đọc các chỉ số hiện tại theo kỳ và chọn đúng vùng báo cáo.",
+    "action": "Mở M08 mặc định; chỉ đọc.",
+    "expected": "Tổng quan mặc định, tài chính/bản lưu/nguồn có tab riêng, tử và mẫu còn rõ.",
+    "actual": "Bốn vùng riêng, kỳ hiện tại và tử/mẫu giữ nguyên; các định nghĩa mở khi cần, không cuộn ngang.",
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U08-MAIN-02",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:58:06.502+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U08-MAIN-02.jpg",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-kpi",
+    "business_purpose": "Phân biệt tài chính của bản lưu với dữ liệu vận hành hiện tại.",
+    "action": "Chọn Tài chính ở chế độ hiện tại, chỉ đọc.",
+    "expected": "Thông báo giải thích cần bản lưu, không gán nhầm thành thiếu quyền.",
+    "actual": "Thông báo theo chế độ được hiển thị trong tab Tài chính; các tab khác vẫn giữ kỳ và số liệu.",
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U08-MAIN-03",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:59:04.474+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U08-MAIN-03.jpg",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "/desk/shd-kpi",
+    "business_purpose": "Đọc lại bản lưu với nhãn kỳ/phiên bản dễ hiểu.",
+    "action": "Chọn bản lưu v2 sẵn có; không tạo báo cáo.",
+    "expected": "Nhãn kỳ/phiên bản thay hash; dữ liệu/as_of không đổi.",
+    "actual": "Bản 2, kỳ 30/11–07/12 hiển thị rõ; finance bản lưu còn đủ các nhóm và nguồn.",
+    "status": "PASS",
+    "document_ids": [
+      "0l9m9ngor2"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U02-DISP-01",
+    "step_id": "01",
+    "timestamp": "2026-12-11T22:59:51.391+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U02-DISP-01.jpg",
+    "actor": "b03.dispatch.a@example.invalid",
+    "role": "AIS Dispatcher (site A)",
+    "route": "/desk/shd-intake",
+    "business_purpose": "Kiểm tra hàng đợi được giới hạn địa điểm và đọc tên thay ID.",
+    "action": "Đăng nhập điều phối xưởng A, mở M02.",
+    "expected": "Nội dung yêu cầu/máy/địa điểm và hạn SLA dễ đọc, không có khách B.",
+    "actual": "Danh sách có tiêu đề nghiệp vụ, mã máy, địa điểm; ID nằm trong nguồn; dữ liệu theo phạm vi A.",
+    "status": "PASS",
+    "document_ids": [
+      "8oo7a3slcv"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U02-DISP-02",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:00:25.312+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U02-DISP-02.jpg",
+    "actor": "b03.dispatch.a@example.invalid",
+    "role": "AIS Dispatcher (site A)",
+    "route": "/desk/shd-intake",
+    "business_purpose": "Phân loại yêu cầu bằng tên hợp đồng/người và căn cứ rõ.",
+    "action": "Mở form, nhập lý do; kiểm tra gợi ý hợp đồng/owner trước gửi.",
+    "expected": "Ngữ cảnh là tên yêu cầu, hợp đồng và owner có tên; nguồn ID được giữ ngầm.",
+    "actual": "Form dùng tên yêu cầu, ACC maintenance agreement và Điều phối xưởng A; request ID không phải trường nhập.",
+    "status": "PASS",
+    "document_ids": [
+      "8oo7a3slcv"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U02-DISP-03",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:00:58.520+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U02-DISP-03.jpg",
+    "actor": "b03.dispatch.a@example.invalid",
+    "role": "AIS Dispatcher (site A)",
+    "route": "/desk/shd-intake",
+    "business_purpose": "Xác nhận phân loại vẫn ghi được bằng lệnh cũ.",
+    "action": "Gửi form phân loại một lần, đọc trạng thái và hạn.",
+    "expected": "Yêu cầu được phân loại, có hợp đồng/owner/hạn SLA.",
+    "actual": "Đã phân loại, owner là Điều phối xưởng A, hai hạn SLA được hiển thị; chờ nhầm nhãn Sẵn sàng xử lý gây timeout công cụ, không gửi lại giao dịch.",
+    "status": "PASS",
+    "document_ids": [
+      "8oo7a3slcv"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U02-DISP-04-FAIL",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:01:53.250+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U02-DISP-04-FAIL.jpg",
+    "actor": "b03.dispatch.a@example.invalid",
+    "role": "AIS Dispatcher (site A)",
+    "route": "/desk/shd-intake",
+    "business_purpose": "Tìm máy bằng mã/serial và đọc nhãn kết quả.",
+    "action": "Nhập ACC-EQ-001 trong form tiếp nhận; chưa chọn, chưa lưu.",
+    "expected": "Dropdown ưu tiên tên/model/mã máy.",
+    "actual": "Sau debounce, handler Frappe gốc ghi đè danh sách và đưa hash lên đầu. Phát hiện lỗi binding, chưa gửi request nghiệp vụ.",
+    "status": "FAIL",
+    "document_ids": [
+      "7qr5mn4p83"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U02-DISP-05-FIXED",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:03:46.405+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U02-DISP-05-FIXED.jpg",
+    "actor": "b03.dispatch.a@example.invalid",
+    "role": "AIS Dispatcher (site A)",
+    "route": "/desk/shd-intake",
+    "business_purpose": "Kiểm bản sửa nhãn ô lựa chọn vẫn giữ ID đúng và kế thừa địa điểm.",
+    "action": "Tìm ACC-EQ-001, chọn bằng Tab, kiểm máy/địa điểm và bản nhập trước lưu.",
+    "expected": "Hiển thị tên/model/mã máy và tên địa điểm; giá trị gửi vẫn là ID gốc.",
+    "actual": "Handler cũ đã được thay đúng trên control; kiểm giá trị gốc và nhãn đã chọn trước gửi.",
+    "status": "PASS",
+    "document_ids": [
+      "7qr5mn4p83",
+      "7qqdlddr86"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U02-DISP-06",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:03:57.984+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U02-DISP-06.jpg",
+    "actor": "b03.dispatch.a@example.invalid",
+    "role": "AIS Dispatcher (site A)",
+    "route": "/desk/shd-intake",
+    "business_purpose": "Lưu tiếp nhận từ lựa chọn có nhãn, giữ scope và định danh dữ liệu.",
+    "action": "Lưu yêu cầu đúng một lần, đọc kết quả.",
+    "expected": "Yêu cầu mới đúng máy/site/customer, hiện tên và trạng thái Mới tiếp nhận.",
+    "actual": "Lưu thành công qua receive_request; danh sách/chi tiết giữ nội dung và máy/địa điểm đã chọn.",
+    "status": "PASS",
+    "document_ids": [
+      "7qr5mn4p83"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U03-DISP-01-RESTRICTED",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:04:57.824+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U03-DISP-01-RESTRICTED.jpg",
+    "actor": "b03.dispatch.a@example.invalid",
+    "role": "AIS Dispatcher (site A)",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Kiểm giao diện không tự mở rộng quyền roster để lấy nhãn KTV.",
+    "action": "Chọn gói cần phân công bằng tài khoản chỉ có scope Service A.",
+    "expected": "Không tự lấy danh sách KTV nếu quyền hồ sơ KTV chưa có; server vẫn là nguồn quyền.",
+    "actual": "Danh sách KTV không khả dụng, không nới grant hoặc nhập thay ID để vượt quyền. Sẽ kiểm nhánh phân công dương tính bằng Manager hiện có quyền.",
+    "status": "PASS",
+    "document_ids": [
+      "8ooismlhne"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U03-MGR-01",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:06:41.980+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U03-MGR-01.jpg",
+    "actor": "acc.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Phân công bằng người/slot gợi ý vẫn phải xác nhận.",
+    "action": "Chọn gói, xem gợi ý và chọn Kỹ thuật viên An ngày 14/12 09–11h; chưa gửi.",
+    "expected": "Tên KTV rõ, slot hợp lệ; work_order và technician gốc còn trong form.",
+    "actual": "Gợi ý theo tên, lịch đã điền; dữ liệu form giữ tài khoản KTV gốc. Nguồn/revision mở thêm.",
+    "status": "PASS",
+    "document_ids": [
+      "8ooismlhne"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U03-MGR-02",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:06:52.639+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U03-MGR-02.jpg",
+    "actor": "acc.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Xác nhận lệnh phân công và kiểm việc đổi lịch vẫn có đường vào.",
+    "action": "Gửi xác nhận một lần, đọc lịch và trạng thái.",
+    "expected": "Gói Đã phân công cho đúng KTV/slot; revision được server kiểm.",
+    "actual": "Click bị từ chối vì UID đã cũ; inspector đã tải lại. Chưa có bằng chứng assign thành công; kiểm trạng thái server trước khi thử lại.",
+    "status": "FAIL",
+    "document_ids": [
+      "8ooismlhne"
+    ],
+    "superseded_claim": "Lệnh assign thành công, gói có KTV và lịch; nút cập nhật lịch/đổi KTV còn hiện.",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U03-MGR-03-RETRY",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:09:32.348+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U03-MGR-03-RETRY.jpg",
+    "actor": "acc.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Xác nhận phân công sau khi kiểm server vẫn Planned và tab kiểm thử đã kết nối lại.",
+    "action": "Chọn gói và điền KTV/slot 18/12 09–11; chưa gửi.",
+    "expected": "Gói nguồn đúng và không có giao dịch trước bị gửi trùng.",
+    "actual": "Server trước thử lại là Planned revision 1; bản nhập đúng tài khoản KTV gốc và slot mới.",
+    "status": "PASS",
+    "document_ids": [
+      "8ooismlhne"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U03-MGR-04",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:09:53.956+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U03-MGR-04.jpg",
+    "actor": "acc.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Đối chiếu phân công đã lưu với lịch/nhân sự gốc.",
+    "action": "Đọc UI và bản ghi sau một lần xác nhận.",
+    "expected": "Assigned, đúng KTV, 18/12 09–11h, revision 2.",
+    "actual": "Server xác nhận Assigned, b03.tech1, slot đúng và revision 2; không gửi lại lần đã thành công.",
+    "status": "PASS",
+    "document_ids": [
+      "8ooismlhne"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U04-MGR-01-PLAN-FORM",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:10:13.312+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U04-MGR-01-PLAN-FORM.jpg",
+    "actor": "acc.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Soạn kế hoạch qua bảng checklist thay nhập JSON.",
+    "action": "Mở Tạo kế hoạch bảo trì; kiểm loại trường và các cột; chưa lưu.",
+    "expected": "Có bước kiểm tra, đơn vị, min/max và mã bước tùy chọn, nguồn máy chọn được bằng tên.",
+    "actual": "Checklist là bảng Table với đủ cột; các trường scope/chu kỳ/ngày đầu/owner còn nguyên. Không gửi tạo kế hoạch trong bước này.",
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U04-TECH-01",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:10:56.675+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U04-TECH-01.jpg",
+    "actor": "b03.tech1@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Thực hiện checklist đúng máy/kỳ được giao, không đánh giá sẵn.",
+    "action": "Mở kỳ PM thử của KTV có Visit đang thực hiện.",
+    "expected": "Hai kết quả ban đầu trống; đơn vị cố định; chỉ thao tác hợp lệ được mở.",
+    "actual": "Kỳ nguồn đúng, hai bước chưa đánh giá, đơn vị bar/mm/s theo kế hoạch; nút hoàn thành khả dụng cho lượt đang mở.",
+    "status": "PASS",
+    "document_ids": [
+      "8ofgp47av9",
+      "8oi307s7ge"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U04-TECH-02-DRAFT-GUARD",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:11:38.202+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U04-TECH-02-DRAFT-GUARD.jpg",
+    "actor": "b03.tech1@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Bảo vệ số đo và bất thường chưa lưu khi chuyển kỳ.",
+    "action": "Điền 0/Đạt, 2/Bất thường và mô tả; đổi tab nội bộ rồi thử chọn kỳ khác.",
+    "expected": "Đổi tab giữ bản nhập; chọn kỳ khác phải hỏi trước khi bỏ.",
+    "actual": "Cảnh báo nội dung chưa lưu xuất hiện trước khi đổi kỳ; chưa gửi hoàn thành PM.",
+    "status": "PASS",
+    "document_ids": [
+      "8ofgp47av9"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U04-TECH-03-BEFORE-SAVE",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:11:40.266+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U04-TECH-03-BEFORE-SAVE.jpg",
+    "actor": "b03.tech1@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Xác nhận kết quả đo thật và bất thường trước khi lưu checklist.",
+    "action": "Chọn tiếp tục nhập sau cảnh báo; kiểm số đo, kết quả, owner và hạn.",
+    "expected": "0 được giữ khác trống, 2 vượt ngưỡng gợi ý Abnormal; đủ một Finding có owner/hạn.",
+    "actual": "Bản nhập còn nguyên sau đổi tab/hủy đổi kỳ; số đo 0 và 2, Passed/Abnormal, mô tả/owner/hạn đủ.",
+    "status": "PASS",
+    "document_ids": [
+      "8ofgp47av9"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U04-TECH-04-SAVED",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:12:40.149+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U04-TECH-04-SAVED.jpg",
+    "actor": "b03.tech1@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Đối chiếu PM đã hoàn thành nhưng bất thường vẫn theo tiếp.",
+    "action": "Đọc kết quả sau một lần hoàn thành checklist.",
+    "expected": "Completed, số đo 0/2 và Passed/Abnormal đúng, hạn gốc không đổi, Finding tồn tại.",
+    "actual": "Server ghi Completed, pressure-ui=0 Passed, vibration-ui=2 Abnormal, hạn gốc 12/12 không đổi; bất thường được giữ độc lập.",
+    "status": "PASS",
+    "document_ids": [
+      "8ofgp47av9"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U03-TECH-01-FINISH-FORM",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:13:13.339+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U03-TECH-01-FINISH-FORM.jpg",
+    "actor": "b03.tech1@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Kết thúc lượt với lựa chọn hoàn thành rõ ràng, không mặc định thay người dùng.",
+    "action": "Chọn tab Kết thúc lượt, nhập outcome/bằng chứng và chọn Đã hoàn thành lượt.",
+    "expected": "Form riêng, completion ban đầu trống, timestamp tự lúc bấm.",
+    "actual": "Người dùng chọn completion rõ; bản nhập đủ và không lẫn với bước nghiệm thu.",
+    "status": "PASS",
+    "document_ids": [
+      "8oi307s7ge"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U03-TECH-02-PRIORITY-FAIL",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:13:42.596+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U03-TECH-02-PRIORITY-FAIL.jpg",
+    "actor": "b03.tech1@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Ưu tiên ghi giờ công của lượt vừa kết thúc.",
+    "action": "Đọc trạng thái sau finish_visit đã thành công.",
+    "expected": "Mở Giờ công khi còn thời lượng chưa ghi.",
+    "actual": "Lượt đã hoàn thành và form giờ công có số còn lại, nhưng tab mặc định ưu tiên Bắt đầu lượt mới. Chức năng còn đủ; cần sửa thứ tự ưu tiên UI.",
+    "status": "FAIL",
+    "document_ids": [
+      "8oi307s7ge"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U03-TECH-03-TIME-FIXED",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:14:21.338+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U03-TECH-03-TIME-FIXED.jpg",
+    "actor": "b03.tech1@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Ghi giờ thực và giờ tính phí tách riêng sau khi kết thúc lượt.",
+    "action": "Mở lại gói đã kết thúc, đọc gợi ý giờ công và 0 giờ tính phí trước lưu.",
+    "expected": "Mặc định Giờ công khi còn thời lượng chưa ghi, không tự tính phí.",
+    "actual": "Bản sửa ưu tiên Giờ công; số thực lấy từ lượt, billable vẫn 0; không replay finish_visit.",
+    "status": "PASS",
+    "document_ids": [
+      "8oi307s7ge"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U03-TECH-04-TIME-SAVED",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:14:44.130+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U03-TECH-04-TIME-SAVED.jpg",
+    "actor": "b03.tech1@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Đối chiếu giờ công đã ghi và form thử máy không có kết quả mẫu.",
+    "action": "Đọc sau log_time thành công.",
+    "expected": "Không còn thời lượng chưa ghi, mở Thử máy; giá trị thực tế trống.",
+    "actual": "Giờ công đã ghi đủ, tab Thử máy được ưu tiên; ba trường chỉ tiêu/giá trị/đơn vị đều trống, không có 8.0/bar tự điền.",
+    "status": "PASS",
+    "document_ids": [
+      "8oi307s7ge"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U03-TECH-05-RESTORE-FORM",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:15:22.996+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U03-TECH-05-RESTORE-FORM.jpg",
+    "actor": "b03.tech1@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Ghi nhiều kết quả đo thực tế trước hoàn tất kỹ thuật.",
+    "action": "Nhập criteria và hai chỉ tiêu đo, gồm giá trị 0; chưa xác nhận.",
+    "expected": "Thêm/xóa được dòng; số đo thật không bị thay bằng mẫu; giờ ghi tại lúc bấm.",
+    "actual": "Hai dòng 0 bar và 2 mm/s được nhập trong UI; criteria riêng; không có nghiệm thu tự động.",
+    "status": "PASS",
+    "document_ids": [
+      "8oi307s7ge"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U03-TECH-06-RESTORED",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:15:57.859+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U03-TECH-06-RESTORED.jpg",
+    "actor": "b03.tech1@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "Đối chiếu hoàn tất kỹ thuật với bằng chứng và bước nghiệm thu riêng.",
+    "action": "Đọc sau restore thành công.",
+    "expected": "Technically complete, đủ hai số đo, accepted_at vẫn trống.",
+    "actual": "Server giữ criteria và hai dòng 0 bar/2 mm/s; trạng thái Technically complete, chưa tự nghiệm thu.",
+    "status": "PASS",
+    "document_ids": [
+      "8oi307s7ge"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U03-TECH-07-NO-SELF-ACCEPT",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:15:59.193+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U03-TECH-07-NO-SELF-ACCEPT.jpg",
+    "actor": "b03.tech1@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/desk/shd-dispatch",
+    "business_purpose": "KTV không nghiệm thu thay khách khi chưa có thẩm quyền.",
+    "action": "Mở tab Nghiệm thu bằng KTV sau hoàn tất kỹ thuật.",
+    "expected": "Xem kết quả được giao nhưng không có nút ghi nghiệm thu nếu thiếu quyền.",
+    "actual": "Giao diện giải thích thẩm quyền và không đưa nút nghiệm thu cho KTV; trạng thái nguồn vẫn chưa accepted.",
+    "status": "PASS",
+    "document_ids": [
+      "8oi307s7ge"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U04-MGR-02-PLAN-BEFORE-SAVE",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:21:09.420+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U04-MGR-02-PLAN-BEFORE-SAVE.jpg",
+    "actor": "acc.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Lưu kế hoạch bằng bảng checklist, giữ ngưỡng số 0.",
+    "action": "Điền scope/máy/ngày/chu kỳ/owner và một bước có min=0 max=2; chưa gửi.",
+    "expected": "Bảng cho nhập bằng nhãn; dữ liệu chuẩn bị giữ key/unit và ngưỡng số.",
+    "actual": "Tự động điền qua dialog.set_values không thêm được hàng Table; checklist thực tế rỗng. Chưa có kế hoạch được tạo; lần xác nhận bị required validation chặn.",
+    "status": "FAIL",
+    "document_ids": [
+      "7qr5mn4p83"
+    ],
+    "superseded_claim": "Bản nhập có bước UI kiểm tra ngưỡng bằng 0, đủ scope/máy/owner; native Link giữ ID gốc.",
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U04-MGR-03-PLAN-REQUIRED",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:21:45.872+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U04-MGR-03-PLAN-REQUIRED.jpg",
+    "actor": "acc.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Không tạo kế hoạch thiếu checklist bắt buộc.",
+    "action": "Đọc cảnh báo sau lần điền bảng qua API dialog không tạo hàng.",
+    "expected": "Thiếu danh mục kiểm tra phải bị chặn, không có register thành công.",
+    "actual": "Thông báo Vui lòng nhập: Danh mục kiểm tra; chưa tạo dữ liệu. Đây là lỗi cách điền của kiểm thử, không bỏ kiểm tra required.",
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U04-MGR-04-PLAN-ROWS",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:22:00.139+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U04-MGR-04-PLAN-ROWS.jpg",
+    "actor": "acc.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "/desk/shd-maintenance",
+    "business_purpose": "Lưu kế hoạch có checklist dạng bảng và ngưỡng 0.",
+    "action": "Thêm hàng Table, điền tên bước/đơn vị/min/max/key; kiểm get_values trước gửi.",
+    "expected": "Một hàng hợp lệ, min là chuỗi 0 để serializer đổi thành số 0; đủ scope và máy.",
+    "actual": "Một hàng UI kiểm tra ngưỡng bằng 0, bar, min=0 max=2; field máy giữ ID gốc, tên hiển thị dễ đọc.",
+    "status": "PASS",
+    "document_ids": [
+      "7qr5mn4p83"
+    ],
+    "screenshot_valid": true
+  },
+  {
+    "case_id": "U04-MGR-05-PLAN-SAVED",
+    "step_id": "01",
+    "timestamp": "2026-12-11T23:22:16.281+07:00",
+    "screenshot": "C:/Users/ACER/.codex/visualizations/2026/12/11/01a26575-1c65-71a2-acce-50b6ddaeaca7/operations-ui-implementation/screenshots/U04-MGR-05-PLAN-SAVED.jpg",
+    "actor": "acc.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "/desk/shd-pm-plan",
+    "business_purpose": "Đối chiếu bảng kế hoạch đã lưu với schema JSON hiện có.",
+    "action": "Đọc bản kế hoạch Draft vừa tạo.",
+    "expected": "Checklist chỉ có key/label/unit/min/max; min=0 đúng số; không tự activate.",
+    "actual": "Kế hoạch nssmchtebo tạo Draft qua register; dữ liệu checklist được chuẩn hóa và không ghi đè kế hoạch cũ.",
+    "status": "PASS",
+    "document_ids": [
+      "nssmchtebo",
+      "8oe9t9skoh"
+    ],
+    "screenshot_valid": true
+  }
+]

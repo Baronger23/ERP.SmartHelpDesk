@@ -1,0 +1,164 @@
+{
+  "site": "shd.localhost",
+  "actor": "demo.ops.manager@example.invalid",
+  "read_only": true,
+  "equipment_profiles": [
+    {
+      "equipment": "a589m43hv1",
+      "equipment_code": "BOM-02-01",
+      "summary": {
+        "open_work_orders": 13,
+        "open_pm_occurrences": 1,
+        "open_findings": 1,
+        "active_pm_plans": 1
+      },
+      "work_order_status_counts": {
+        "Assigned": 1,
+        "Customer accepted": 10,
+        "Planned": 2
+      },
+      "history_row_fields": [
+        "accepted_at",
+        "origin_doctype",
+        "origin_id",
+        "origin_kind",
+        "package_key",
+        "required_for_restoration",
+        "restored_at",
+        "scheduled_end",
+        "scheduled_start",
+        "scope",
+        "source",
+        "status",
+        "technician",
+        "work_order"
+      ],
+      "historical_work_details": [
+        {
+          "work_order": "d83h30a6qr",
+          "state": "Customer accepted",
+          "workflow_state": {
+            "active_visit_id": null,
+            "can_start_visit": false,
+            "can_finish_visit": false,
+            "can_log_time": false,
+            "can_restore": false,
+            "can_upload_evidence": false,
+            "can_consume_material": false,
+            "is_technically_complete": true,
+            "awaiting_customer_acceptance": false,
+            "is_customer_accepted": true,
+            "is_closed": false,
+            "can_accept_work": false
+          },
+          "visits": 1,
+          "has_restoration_evidence": true
+        }
+      ]
+    },
+    {
+      "equipment": "a5n3plq6li",
+      "equipment_code": "BOM-02-03",
+      "summary": {
+        "open_work_orders": 5,
+        "open_pm_occurrences": 0,
+        "open_findings": 0,
+        "active_pm_plans": 0
+      },
+      "work_order_status_counts": {
+        "Assigned": 1,
+        "Customer accepted": 4
+      },
+      "history_row_fields": [
+        "accepted_at",
+        "origin_doctype",
+        "origin_id",
+        "origin_kind",
+        "package_key",
+        "required_for_restoration",
+        "restored_at",
+        "scheduled_end",
+        "scheduled_start",
+        "scope",
+        "source",
+        "status",
+        "technician",
+        "work_order"
+      ],
+      "historical_work_details": [
+        {
+          "work_order": "caso3uksgl",
+          "state": "Customer accepted",
+          "workflow_state": {
+            "active_visit_id": null,
+            "can_start_visit": false,
+            "can_finish_visit": false,
+            "can_log_time": true,
+            "can_restore": false,
+            "can_upload_evidence": false,
+            "can_consume_material": false,
+            "is_technically_complete": true,
+            "awaiting_customer_acceptance": false,
+            "is_customer_accepted": true,
+            "is_closed": false,
+            "can_accept_work": false
+          },
+          "visits": 1,
+          "has_restoration_evidence": true
+        }
+      ]
+    },
+    {
+      "equipment": "a5g268qe9v",
+      "equipment_code": "BOM-05-02",
+      "summary": {
+        "open_work_orders": 13,
+        "open_pm_occurrences": 2,
+        "open_findings": 1,
+        "active_pm_plans": 1
+      },
+      "work_order_status_counts": {
+        "Planned": 4,
+        "Customer accepted": 9
+      },
+      "history_row_fields": [
+        "accepted_at",
+        "origin_doctype",
+        "origin_id",
+        "origin_kind",
+        "package_key",
+        "required_for_restoration",
+        "restored_at",
+        "scheduled_end",
+        "scheduled_start",
+        "scope",
+        "source",
+        "status",
+        "technician",
+        "work_order"
+      ],
+      "historical_work_details": [
+        {
+          "work_order": "diuudm5bgm",
+          "state": "Customer accepted",
+          "workflow_state": {
+            "active_visit_id": null,
+            "can_start_visit": false,
+            "can_finish_visit": false,
+            "can_log_time": false,
+            "can_restore": false,
+            "can_upload_evidence": false,
+            "can_consume_material": false,
+            "is_technically_complete": true,
+            "awaiting_customer_acceptance": false,
+            "is_customer_accepted": true,
+            "is_closed": false,
+            "can_accept_work": false
+          },
+          "visits": 1,
+          "has_restoration_evidence": true
+        }
+      ]
+    }
+  ]
+}

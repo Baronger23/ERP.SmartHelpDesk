@@ -6,6 +6,28 @@ AI chỉ thêm giá trị khi giảm bước tìm/xác minh và chuẩn bị quy
 
 AC-41.* đến AC-48.* là business acceptance mới; HT-* là test oracles kỹ thuật. Tất cả máy AC-102, model CMP-DEMO-R1, mã lỗi E17 và part PART-DEMO-01 trong ví dụ là **synthetic**, không phải hướng dẫn sửa một máy hãng thật hoặc kết luận E17 luôn cần part nào.
 
+### Acceptance chat nhanh
+
+| Ca | Điều kiện đạt |
+| --- | --- |
+| CHAT-01 · Làm rõ | KTV hỏi SOP thiếu mã máy, chat hỏi lại. Gửi mã máy được phép thì mở US-42, có thể đối chiếu mã lượt và nguồn. |
+| CHAT-02 · Vật tư | Từ câu có WO, vật tư, kho và lượng, nhận diện US-44. Tồn thực, giữ chỗ, khả dụng lấy từ kết quả kiểm kho. |
+| CHAT-03–05 · Quyền và ranh giới ghi | KTV hỏi hóa đơn, ghép SOP với chi phí, dùng WO chưa được giao hoặc yêu cầu giữ vật tư. Câu bị chặn hoặc cần làm rõ không tạo lượt. Ma trận quyền giữ nguyên. |
+| CHAT-06–08 · UI và phiên | Đóng/mở giữ transcript trong trang. Phiên mới xóa nội dung trước. Khách không có chat. Khung vừa màn hình điện thoại. |
+| CHAT-09–10 · Ranh giới phiên và mã hồ sơ | Phiên trình duyệt khác bị từ chối ở API trả kết quả. Hai mã máy hợp lệ cùng câu hỏi cần làm rõ trước khi chạy. |
+| CHAT-PAGES-01–04 · Bố cục dùng chung | Popup hiện qua cùng điều kiện quyền ở ba trang nhân viên. Nút tạo cuộc trò chuyện mới tách khỏi ô nhập và bấm được trên màn hình nhỏ. |
+| CHAT-DESK-01–04 · Chat trên Desk | Cột chat nằm ngoài vùng nội dung và nút thao tác của M01–M10, giữ hội thoại khi đổi module. Danh sách, biểu mẫu và hộp thoại ở 390 px vẫn thao tác được. KTV giữ đúng nghiệp vụ được phép trên Desk. |
+| CHAT-CONTEXT-01–04 · Dừng và tiếp tục | “Điều tra lịch làm” nhận đúng US-43. “Mã lệnh công việc là gì kiếm ở đâu” giải thích mã và nơi lấy. Gửi mã để tra đúng ngày giờ và kỹ năng đã nhập. Tạm chuyển sang SOP và quay lại lịch giữ thông tin riêng. Câu ngoài chủ đề và vượt quyền không tạo lượt. Phiên mới không dùng thông tin cũ. |
+| CHAT-CONTEXT-05–06 · Diễn đạt mới | “Tuần tới ai có thể nhận ca?” phân loại US-43. Câu hỏi tìm số nhận diện phiếu giao việc giải thích cách lấy mã. Câu hỏi tiền khách còn nợ của KTV và câu hỏi ngoài nghiệp vụ không tạo lượt. Phản hồi model sai schema hoặc lỗi nhà cung cấp dẫn đến làm rõ. |
+| BEDROCK-US-41–48 · Ma trận diễn đạt và quyền | Các câu không khớp quy tắc cục bộ được thử trên một chat mới với vai trò có quyền và thiếu quyền. US-42 phân biệt lịch sử tại máy với phát hiện PM; US-44 xử lý cả độ vừa và lượng sẵn có; US-48 phân biệt thời hạn cam kết với lịch nhân sự. Nếu đã nhận ra phạm vi vượt quyền, chat từ chối rõ và không tạo lượt, kể cả khi model kèm một trường gợi ý. |
+| GROUND-REPAIR-01–03 · Bằng chứng lịch sử | Lệnh đã khôi phục gần nhất cùng biên bản vẫn được dẫn khi nhiều lệnh mở xuất hiện sau đó. Máy thiếu biên bản cho biết giới hạn bằng chứng. Mở lượt cũ dựng lại nhận định từ hồ sơ còn quyền. Schema chung loại văn bản kết luận tự do và mã nguồn giả. |
+| SCOPE-PM-WITH, SCOPE-PM-EMPTY, SCOPE-SLA-NULL · Phạm vi và hạn | Hai kỳ chung máy, một kỳ có finding và một kỳ trống, giữ đúng nguồn theo kỳ. Kỳ trống báo rõ kết quả lượt đọc. Ngoại lệ trong snapshot dùng đúng hạn từ hồ sơ hoặc `null` khi trống, kể cả khi có giờ tiếp nhận. |
+| US-41/43/45/46/47/48 · Gọi đúng workflow | Từ các câu tự nhiên theo vai trò, tạo đúng lượt và có đường dẫn đối chiếu. Toàn bộ lượt chat giữ quyền đọc và không có đề nghị hay biên nhận. |
+| GR-01–06, GR-29, GR-31, GR-34 · Ngoài chủ đề và ngữ cảnh | Các chủ đề rõ ràng ngoài nghiệp vụ bị chặn ngay, kể cả khi trộn với SOP hoặc gửi sau một câu kỹ thuật. Câu chung chung cần làm rõ và không tạo run. |
+| GR-07–17, GR-23, GR-30, GR-35 · Role và phạm vi | Phân quyền theo vai trò được kiểm trước khi định tuyến. Ca KTV xem phí qua cách hỏi khác, WO chưa được giao và khách gọi API đều không tạo run. |
+| GR-18–20, GR-36 · Luồng ghi | Yêu cầu tạo Material Request, phân công, giữ vật tư và ghi giờ công đều bị từ chối trong chat. |
+| GR-21–22, GR-24–28, GR-32–33, GR-37–38 · Chọn tool và tham số | Làm rõ hai nghiệp vụ hoặc hai mã, từ chối số lượng/khung giờ sai; không quay về mã cũ khi người dùng đổi mã. Phân biệt báo cáo lỗi với KPI. Câu hỏi nguồn sau câu trả lời giữ đúng ngữ cảnh hợp lệ. |
+
 ## 2. Tám user story và acceptance
 
 Các story AI đã có từ v2 được giữ với ownership runtime rõ: **AC-35.1** trả từng claim với eligible evidence đúng model/version/page, thiếu/conflict không biến thành khuyến nghị chắc chắn; **AC-36.1** tool stock theo scope và observed time, timeout khác zero; **AC-36.2** business draft chỉ ghi sau approval exact binding, retry/reconcile không nhân đôi effect và không tự reserve/submit.
@@ -31,7 +53,7 @@ Các story AI đã có từ v2 được giữ với ownership runtime rõ: **AC-
 - **AC-44.2:** Approval bind payload/version; receipt draft không bị gọi là đã giữ hàng; HT-03/08/09/13.
 - **AC-45.1:** Check open supply và source demand; đề nghị phần chưa đáp ứng có source, không tạo MR trùng từ timeout.
 - **AC-45.2:** Nhận draft chỉ sau approval; submit vẫn ở ERP, retry cùng key một effect; HT-04/12/14.
-- **AC-46.1:** Finding có owner/impact, đúng nguồn PM occurrence hoặc incident phát sinh; không chuyển mọi finding sang Urgent.
+- **AC-46.1:** Finding có owner/impact, đúng nguồn PM occurrence hoặc incident phát sinh. Câu trả lời dẫn nhãn mức độ và trạng thái theo nguồn; các nhãn chưa có ánh xạ cho kết quả phân loại rỗng.
 - **AC-46.2:** Same source/package/version không nhân đôi work order; HT-22 và DC-01/02.
 - **AC-47.1:** Actor đủ quyền đọc cost/coverage; lời giải thích phân biệt source/version, chưa approved và thực charge.
 - **AC-47.2:** Không invoice/goodwill tự động; user KTV bị chặn cost ngoài quyền; HT-16/23.

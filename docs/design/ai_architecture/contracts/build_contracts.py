@@ -59,11 +59,13 @@ def build():
     tool('get_open_supply','M06',{'item_code':ID,'work_order_id':ID},obj({'orders':array(supply)}))
     eligible=obj({'user_id':ID,'skill_refs':STRINGS,'available':{'type':'boolean'},'slot_ref':ID})
     tool('get_eligible_technicians','M03',{'work_order_id':ID},obj({'eligible':array(eligible),'availability_version':VERSION}))
-    finding=obj({'finding_id':ID,'occurrence_id':ID,'equipment_id':ID,'owner_id':ID,'severity':enum('LOW','MEDIUM','HIGH','URGENT'),'outcome':enum('OPEN','FOLLOW_UP','INCIDENT','RESOLVED')})
+    finding=obj({'finding_id':ID,'occurrence_id':ID,'equipment_id':ID,'owner_id':ID,
+                 'severity':{'type':['string','null'],'enum':['LOW','MEDIUM','HIGH','URGENT',None]},
+                 'outcome':{'type':['string','null'],'enum':['OPEN','FOLLOW_UP','INCIDENT','RESOLVED',None]}})
     tool('get_pm_findings','M04',{'pm_occurrence_id':ID},obj({'findings':array(finding)}))
     charge=obj({'charge_id':ID,'amount':{'type':'string','pattern':'^-?[0-9]+(\\.[0-9]{1,3})?$'},'currency':ID,'reconciled':{'type':'boolean'},'source_ref':ID})
     tool('get_charge_reconciliation','M07',{'work_order_id':ID},obj({'coverage_snapshot_id':ID,'charges':array(charge)}))
-    risk=obj({'request_id':ID,'reason':ID,'deadline':TIME,'source_event_refs':STRINGS})
+    risk=obj({'request_id':ID,'reason':ID,'deadline':{**TIME,'type':['string','null']},'source_event_refs':STRINGS})
     tool('get_operational_risks','M08',{'snapshot_id':ID},obj({'snapshot_id':ID,'formula_version':VERSION,'as_of':TIME,'risks':array(risk)}))
     payload=obj({'work_order_id':ID,'equipment_id':ID,'item_code':ID,'warehouse_id':ID,'quantity':QTY,'uom':ID,'reason_ref':ID})
     kinds=enum('MATERIAL_ALLOCATION_DRAFT','MATERIAL_REQUEST_DRAFT','WORK_ORDER_DRAFT','TRIAGE_RECOMMENDATION','DISPATCH_RECOMMENDATION')

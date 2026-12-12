@@ -1,0 +1,81 @@
+{
+  "run_id": "2026-12-12-agent-chat-context-002",
+  "started_at": "2026-12-12T03:21:05.557Z",
+  "finished_at": "2026-12-12T03:21:24.720Z",
+  "task_ids": [
+    "CHAT-CONTEXT-01",
+    "CHAT-CONTEXT-02",
+    "CHAT-CONTEXT-03",
+    "CHAT-CONTEXT-04"
+  ],
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "tested_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/agent_chat.py": "89148a9cb66c6cfaa4fd1c7bb5af7431b95137527840e0662e63e9f294a252c8",
+      "scripts/tests/check_agent_chat.cjs": "b509fe13aa9643409ecce2c9dfb3311dc56515364f7a9eae1da1130043fb635a"
+    }
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "transport": "Chrome DevTools Protocol"
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --conversation-only",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "CHAT-CONTEXT-01",
+      "status": "PASS",
+      "expected": "Trả lời mã WO là gì rồi dùng khung giờ và kỹ năng đã nhập",
+      "run_id": "q499nkbuf1",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_entitlement_snapshot",
+        "get_eligible_technicians"
+      ],
+      "actual": "“điều tra lịch làm” nhận US-43, “mã lệnh công việc là gì kiếm ở đâu” trả lời đúng. Bổ sung WO chạy đúng lịch 20/12/2026 09:00–10:00 và compressor.",
+      "document_ids": [
+        "8v627bmglm",
+        "q499nkbuf1"
+      ]
+    },
+    {
+      "test_id": "CHAT-CONTEXT-02",
+      "status": "PASS",
+      "expected": "Hai câu hỏi đang dở giữ thông tin riêng khi chuyển nghiệp vụ",
+      "actual": "Ngày, giờ và kỹ năng chỉ thuộc câu hỏi lịch. Câu SOP vẫn yêu cầu mã thiết bị."
+    },
+    {
+      "test_id": "CHAT-CONTEXT-03",
+      "status": "PASS",
+      "expected": "Câu ngoài phạm vi và câu vượt quyền không tự nối lượt đang dở",
+      "actual": "Câu bị từ chối không chạy tra lịch. Câu quay lại khôi phục đúng thông tin chờ."
+    },
+    {
+      "test_id": "CHAT-CONTEXT-04",
+      "status": "PASS",
+      "expected": "Cuộc trò chuyện mới có ngữ cảnh riêng",
+      "actual": "Phiên mới cần nhập lại ngày, giờ, kỹ năng và mã lệnh."
+    }
+  ],
+  "overall_status": "PASS",
+  "rerun_of": "2026-12-12-agent-chat-context-001",
+  "evidence_archive": {
+    "directory": "agent-chat-context-002",
+    "steps": "steps.json",
+    "screenshots": "screenshots/"
+  },
+  "limitations": [
+    "Phần tổng hợp US-43 còn trạng thái PARTIAL. Bằng chứng đọc từ tool xác nhận đúng khung giờ, kỹ năng và ứng viên."
+  ]
+}

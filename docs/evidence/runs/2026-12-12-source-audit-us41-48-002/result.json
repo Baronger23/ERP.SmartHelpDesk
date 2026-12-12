@@ -1,0 +1,150 @@
+{
+  "run_id": "2026-12-12-source-audit-us41-48-002",
+  "started_at": "2026-12-12T04:02:13.781Z",
+  "finished_at": "2026-12-12T04:02:47.712Z",
+  "task_ids": [
+    "SRC-US-43",
+    "SRC-US-44",
+    "SRC-US-45",
+    "SRC-US-47",
+    "SRC-GAP-43"
+  ],
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "tested_runtime_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/agent_chat.py": "be148261b497177c63b8dc096a5256f67f029b043d51d684f2edb6fc7b2f4610",
+      "apps/smart_helpdesk/smart_helpdesk/agent_runtime.py": "42185163591a6f915e9d4330b559a49b931b600479e7c29734521b5b4bba4537",
+      "apps/smart_helpdesk/smart_helpdesk/agent_tools.py": "cbf91787cd4cc6b0bc099dda429771c9b2b53b8080fd01d40693cbc796eb5e24",
+      "apps/smart_helpdesk/smart_helpdesk/agent_api.py": "cd843570591db8632a1aaa6c2f99e78834cf58cd6bb0078d3199ecbc273bb3e3",
+      "apps/smart_helpdesk/smart_helpdesk/assistant.py": "68c410349e5687d4c7f7d7c5f521cb109e02bf75a40a6887136db7885c43d440",
+      "apps/smart_helpdesk/smart_helpdesk/ai_context.py": "703d2a250d17ffe898e34459d2af44cca14b88f6507bceee033ac8b6a4afb346",
+      "apps/smart_helpdesk/smart_helpdesk/rag.py": "3f59c23857dc1137196a9d40fe7c37675c08ea21a06ea4926dc1b7148de44c8a"
+    }
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "transport": "Chrome DevTools Protocol"
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --source-audit-only",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "SRC-US-43",
+      "status": "PASS",
+      "expected": "Người có hồ sơ kỹ năng compressor, còn hiệu lực và không có ca chồng giờ",
+      "run_id": "i6l86f31i1",
+      "runtime": "COMPLETED",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_entitlement_snapshot",
+        "get_eligible_technicians"
+      ],
+      "intent": "US-43",
+      "actor": "dispatch",
+      "document_ids": [
+        "8v627bmglm",
+        "t8m3cid3gp"
+      ],
+      "actual": "Người có hồ sơ kỹ năng compressor, còn hiệu lực và không có ca chồng giờ"
+    },
+    {
+      "test_id": "SRC-US-44",
+      "status": "FAIL",
+      "expected": "Mã tương thích đang hiệu lực; tồn thực, giữ chỗ và khả dụng khớp Bin và giữ chỗ",
+      "actual": "The expression evaluated to a falsy value:\n\n  assert(compatible.evidence_refs.includes('SHD Compatibility:'+records.compatibility.name))\n",
+      "intent": "US-44",
+      "actor": "keeper",
+      "run_id": "i8ld0trs6h",
+      "document_ids": [
+        "8v5s03rbta",
+        "t8ghn5rq7p"
+      ]
+    },
+    {
+      "test_id": "SRC-US-45",
+      "status": "PASS",
+      "expected": "Nhu cầu mua mở, khả dụng đã trừ giữ chỗ; có MR chưa phải hàng đang về",
+      "run_id": "iamp5ej593",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_entitlement_snapshot",
+        "verify_compatibility",
+        "get_available_stock",
+        "get_open_supply"
+      ],
+      "intent": "US-45",
+      "actor": "purchase",
+      "document_ids": [
+        "8v627bmglm",
+        "8v77c52pd7"
+      ],
+      "actual": "Nhu cầu mua mở, khả dụng đã trừ giữ chỗ; có MR chưa phải hàng đang về"
+    },
+    {
+      "test_id": "SRC-US-47",
+      "status": "PASS",
+      "expected": "Hai khoản có số lượng, đơn giá và liên kết trùng chứng từ; trạng thái lấy từ chứng từ gốc",
+      "run_id": "id5vj9n72k",
+      "runtime": "COMPLETED",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_charge_reconciliation"
+      ],
+      "intent": "US-47",
+      "actor": "accounting",
+      "document_ids": [
+        "t8q8korn4b",
+        "t92hbajvct",
+        "t93pphujo9",
+        "ACC-SINV-2026-00001"
+      ],
+      "actual": "Hai khoản có số lượng, đơn giá và liên kết trùng chứng từ; trạng thái lấy từ chứng từ gốc"
+    },
+    {
+      "test_id": "SRC-GAP-43",
+      "status": "PASS",
+      "expected": "Không đề xuất người khi điều kiện kỹ năng chưa có ứng viên",
+      "run_id": "ieo3a5u2gk",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_entitlement_snapshot",
+        "get_eligible_technicians"
+      ],
+      "intent": "US-43",
+      "actor": "dispatch",
+      "document_ids": [
+        "8v627bmglm"
+      ],
+      "actual": "Không đề xuất người khi điều kiện kỹ năng chưa có ứng viên"
+    }
+  ],
+  "overall_status": "FAIL",
+  "evidence_archive": {
+    "directory": "source-audit-us41-48-002",
+    "steps": "steps.json",
+    "screenshots": "screenshots/",
+    "step_count": 14,
+    "originals": "original-records.json",
+    "comparisons": "source-comparisons.json"
+  },
+  "limitations": [
+    "Đối chiếu trên dữ liệu của site demo. Ca đạt chỉ chứng minh các trường và mệnh đề được kiểm trong ca.",
+    "Bản ghi tương thích US-44 phải khớp khách và site của lệnh. Lượt 003 đối chiếu bản ghi An Phú."
+  ],
+  "rerun_of": "2026-12-12-source-audit-us41-48-001"
+}

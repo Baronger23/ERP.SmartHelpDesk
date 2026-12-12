@@ -1,0 +1,272 @@
+{
+  "run_id": "2026-12-12-operations-demo-v2-001",
+  "started_at": "2026-12-12T10:08:35.056472+07:00",
+  "finished_at": "2026-12-12T10:12:58.631213+07:00",
+  "task_ids": [
+    "OI-D05",
+    "SD-01",
+    "SD-02",
+    "SD-03",
+    "SD-04",
+    "SD-05",
+    "SD-06",
+    "SD-07"
+  ],
+  "code_ref": {
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/operations-input-assist",
+    "dirty": true,
+    "tracked_diff_sha256": "b368e1e6f0e5632b1b9e740a2157c54787f7164717485536dfbddd5157cea069",
+    "untracked_seed_source_manifest": "source-hashes.json",
+    "working_tree_file_manifest": "working-tree-files.json"
+  },
+  "layer": [
+    "native",
+    "http",
+    "restore"
+  ],
+  "environment": {
+    "site": "shd.localhost",
+    "port": 8000,
+    "staging": "shd-test.operations-seed-realistic-1212.localhost",
+    "runtime": "WSL Ubuntu native Bench; Python 3.14; Frappe/ERPNext; see versions.txt"
+  },
+  "commands": [
+    {
+      "command": "bench --site shd.localhost execute smart_helpdesk.operations_demo.seed",
+      "exit_code": 0,
+      "private_log_ref": "/tmp/operations_main_final_private.log"
+    },
+    {
+      "command": "bench --site shd.localhost execute smart_helpdesk.operations_demo.validate",
+      "exit_code": 0,
+      "private_log_ref": "/tmp/operations_main_final_private.log"
+    },
+    {
+      "command": "bench --site shd.localhost execute smart_helpdesk.operations_demo_admin.preservation --kwargs {\"stage\": \"after\"}",
+      "exit_code": 0,
+      "private_log_ref": "/tmp/operations_main_final_private.log"
+    },
+    {
+      "command": "bench --site shd.localhost execute smart_helpdesk.operations_demo_admin.business_replacement --kwargs {\"stage\": \"after\"}",
+      "exit_code": 0,
+      "private_log_ref": "/tmp/operations_main_final_private.log"
+    },
+    {
+      "command": "authenticated HTTP acceptance on shd.localhost:8000",
+      "exit_code": 0,
+      "private_log_ref": "/tmp/operations_main_final_private.log"
+    },
+    {
+      "command": "bench --site shd.localhost execute smart_helpdesk.operations_demo_admin.configuration_snapshot",
+      "exit_code": 0,
+      "private_log_ref": "/tmp/operations_main_final_private.log"
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "actual": "28 managed documents; paths/manifest/redirects valid; no runtime claim"
+    },
+    {
+      "command": "python -m py_compile operations_demo.py operations_demo_admin.py operations_demo_catalog.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "actual": "No whitespace errors; existing CRLF conversion warnings retained in tool output"
+    },
+    {
+      "command": "chrome-devtools.list_pages",
+      "exit_code": null,
+      "status": "BLOCKED",
+      "actual": "60000ms waiting for browser connection"
+    },
+    {
+      "command": "Native full backup and restore via private publish_validated.py; see replacement-audit.json",
+      "exit_code": 0
+    },
+    {
+      "command": "Stop task-owned stage HTTP 8012 and return stage to maintenance; preserve user Bench processes",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "SD-01",
+      "status": "PASS",
+      "expected": "Full profile and usable varied states; no double booking",
+      "actual": {
+        "profile": {
+          "customers": 10,
+          "sites": 20,
+          "equipment": 60,
+          "technicians": 16,
+          "requests": 400,
+          "pm_occurrences": 240,
+          "history_months": 6
+        },
+        "counts": {
+          "SHD AI Run": 0,
+          "SHD Site": 20,
+          "SHD Access Grant": 106,
+          "SHD Contact Authority": 40,
+          "SHD Equipment": 60,
+          "SHD Agreement": 20,
+          "SHD Entitlement": 382,
+          "SHD Request": 400,
+          "SHD Incident": 393,
+          "SHD Work Source": 613,
+          "SHD Work Order": 613,
+          "SHD Technician": 16,
+          "SHD Visit": 518,
+          "SHD Time Log": 526,
+          "SHD Acceptance": 479,
+          "SHD Wait Interval": 20,
+          "SHD PM Plan": 44,
+          "SHD PM Occurrence": 240,
+          "SHD Finding": 45,
+          "SHD Reservation": 296,
+          "SHD Material Use": 296,
+          "SHD Material Plan Line": 316,
+          "SHD Material Return": 0,
+          "SHD Stock Review": 0,
+          "SHD Supply Allocation": 0,
+          "SHD Demand Supply": 0,
+          "SHD Compatibility": 80,
+          "SHD Demand": 12,
+          "SHD Estimate": 307,
+          "SHD Charge": 562,
+          "SHD Knowledge": 0,
+          "SHD KPI Snapshot": 30,
+          "SHD Event": 14455,
+          "SHD Command": 8222,
+          "SHD Agent Run": 0,
+          "SHD Agent Step": 0,
+          "SHD Agent Checkpoint": 0,
+          "SHD Agent Proposal": 0,
+          "SHD Agent Approval": 0,
+          "SHD Agent Receipt": 0,
+          "SHD Agent Draft": 0,
+          "SHD Knowledge Generation": 0,
+          "SHD Knowledge Chunk": 0
+        }
+      },
+      "artifacts": [
+        "dataset.json",
+        "main-native.json"
+      ]
+    },
+    {
+      "id": "SD-02",
+      "status": "PASS",
+      "expected": "Real command/native sources and linked PM/findings",
+      "actual": "Seed and 29 native checks passed",
+      "artifacts": [
+        "main-native.json",
+        "source-hashes.json"
+      ]
+    },
+    {
+      "id": "SD-03",
+      "status": "PASS",
+      "expected": "Native invoice/payment states, GL and stock reconciliation",
+      "actual": {
+        "period_start": "2026-12-01 00:00:00",
+        "period_end": "2027-01-01 00:00:00",
+        "native_net_revenue": "6962500.0",
+        "confirmed_labor_cost": "4023750.000",
+        "invoice_count": 234,
+        "payment_count": 168
+      },
+      "artifacts": [
+        "main-native.json",
+        "dataset.json"
+      ]
+    },
+    {
+      "id": "SD-04",
+      "status": "PASS",
+      "expected": "Independent KPI sources, immutable v1, scoped access",
+      "actual": "Native independent checks and role HTTP passed; missing valuations remain explicit",
+      "artifacts": [
+        "main-native.json",
+        "main-http.json"
+      ]
+    },
+    {
+      "id": "SD-05",
+      "status": "PASS",
+      "expected": "Rerun preserves rows and credentials",
+      "actual": {
+        "site": "shd-test.operations-seed-realistic-1212.localhost",
+        "success": true,
+        "checks": {
+          "all_business_and_native_rows_unchanged": true,
+          "passwords_and_api_credentials_unchanged": true
+        },
+        "changed_tables": [],
+        "table_count": 58
+      },
+      "artifacts": [
+        "stage-rerun.json"
+      ]
+    },
+    {
+      "id": "SD-06",
+      "status": "PASS",
+      "expected": "Backups and old accounts/config preserved except approved VND; replace old business",
+      "actual": {
+        "preservation": {
+          "site": "shd.localhost",
+          "success": true,
+          "checks": {
+            "users": true,
+            "roles": true,
+            "auth": true,
+            "system_and_ai_single_settings_preserved_except_reported_money_profile": true
+          },
+          "reported_money_profile_changes": [
+            "System Settings:currency_precision",
+            "System Settings:use_number_format_from_currency"
+          ],
+          "old_user_count": 8,
+          "new_user_count": 32
+        },
+        "replacement": {
+          "site": "shd.localhost",
+          "success": true,
+          "old_business_ids_still_present": {},
+          "old_record_count": 368
+        },
+        "protected_tables": 34,
+        "protected_configuration_differences": {},
+        "scheduler": 1
+      },
+      "artifacts": [
+        "replacement-audit.json",
+        "main-preservation.json",
+        "main-replacement.json",
+        "backup-integrity.json"
+      ]
+    },
+    {
+      "id": "SD-07",
+      "status": "BLOCKED",
+      "expected": "Existing visible Edge and screenshots of four modules/finance",
+      "actual": "chrome-devtools list_pages repeatedly timed out waiting for existing Edge despite user allowing connection. No browser steps/screenshots claimed. HTTP does not replace UI acceptance.",
+      "artifacts": [
+        "main-http.json",
+        "steps.json"
+      ]
+    }
+  ],
+  "limitations": [
+    "SD-07 blocked: Edge MCP connection; no UI interaction/screenshots in this run.",
+    "Native acceptance describes fresh baseline. Later manual demo edits must not be reset to force acceptance.",
+    "Synthetic untaxed VND prices and measurements, actual import/audit timestamps; no AI/model run or real email."
+  ],
+  "overall_status": "BLOCKED",
+  "artifact_root": "/mnt/d/VS_Code/problems.Python/CSHTTT/ERP.SmartHelpDesk/docs/evidence/runs/2026-12-12-operations-demo-v2-001",
+  "historical_development_failures": "development-history.json"
+}

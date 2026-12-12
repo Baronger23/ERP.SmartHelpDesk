@@ -1,0 +1,77 @@
+{
+  "success": true,
+  "checks": {
+    "start_visit_through_single_action_form": true,
+    "finish_visit_saves_actual_outcome": true,
+    "time_entry_preserves_actual_and_billable_difference": true,
+    "restoration_form_saves_zero_and_multiple_measurements": true,
+    "finding_uses_clicked_form_and_keeps_checklist_draft": true,
+    "complete_pm_retains_zero_and_all_checklist_steps": true,
+    "completed_pm_switches_to_read_only_result": true
+  },
+  "site": "shd-test.details-1212.localhost",
+  "layer": "http-backed-dom",
+  "commands": [
+    {
+      "command": "start_visit",
+      "result": {
+        "doctype": "SHD Visit",
+        "name": "cdksma13v8",
+        "status": "Started",
+        "revision": 1
+      },
+      "recorded_at": "2026-12-12T03:52:23.600Z"
+    },
+    {
+      "command": "finish_visit",
+      "result": {
+        "doctype": "SHD Visit",
+        "name": "d172jdiakv",
+        "status": "Completed",
+        "revision": 2
+      },
+      "recorded_at": "2026-12-12T03:52:25.020Z"
+    },
+    {
+      "command": "log_time",
+      "result": {
+        "doctype": "SHD Time Log",
+        "name": "cef1qi08sl",
+        "status": "Confirmed",
+        "revision": 1
+      },
+      "recorded_at": "2026-12-12T03:52:26.475Z"
+    },
+    {
+      "command": "restore",
+      "result": {
+        "doctype": "SHD Work Order",
+        "name": "d15juib8em",
+        "status": "Technically complete",
+        "revision": 6
+      },
+      "recorded_at": "2026-12-12T03:52:28.041Z"
+    },
+    {
+      "command": "classify_finding",
+      "result": {
+        "doctype": "SHD Finding",
+        "name": "dmjgm4fe5i",
+        "status": "Monitoring",
+        "revision": 2
+      },
+      "recorded_at": "2026-12-12T03:52:29.558Z"
+    },
+    {
+      "command": "complete_pm",
+      "result": {
+        "doctype": "SHD PM Occurrence",
+        "name": "d9519rm9i2",
+        "status": "Completed",
+        "revision": 2,
+        "findings": []
+      },
+      "recorded_at": "2026-12-12T03:52:30.985Z"
+    }
+  ]
+}

@@ -895,3 +895,16 @@ phân biệt rà source với browser Mai/Thảo và native Lan/Hùng/Nam. Khôn
 command; TH02 Request6fcofhp7fr/WOdfbc289l4d vẫn Planned rev1, chưa estimate.
 Giữ lỗi/chụp lại chỉ đọc, không replay ca cũ. Không đóng gap facts hoặc full G7
 từ lát này; không tự tiếp tục mục tiêu rộng đã được người dùng tạm dừng.
+
+### 21.21 Tích hợp xung đột operations.js của PR #5
+
+Theo yêu cầu người dùng, merge develop`a1df998` vào nhánh PR rồi kiểm lại, chưa
+merge PR vào develop. Bốn điểm ghép: commandDialog giữ readableDialog và profile
+C; nhãn activation PM và action C cùng tồn tại; openMaster giữ bảng PM và form
+Knowledge riêng; hợp nhất export hai phía. Không thiết kế lại nghiệp vụ A/B.
+414form cùng test10inputassist/7operations UI và các kiểm C đạt; browser giữ ảnh
+danh sách/dự toán/tri thức và layout PM. Lưu PM bằng Mai chưa kiểm do Company read.
+Không chạy hai script agent UI thiếu dependency, không gọi full acceptance.
+Đối chiếu snapshot giữ chứng từ/quyền nhưng phát hiện dự toán TH02 được gửi đồng
+thời từ tài khoản Thảo: i0a6evhn1h, Awaiting approval, WOrev2. Giữ phát sinh;
+không replay/sửa snapshot để gán unchanged. [Run](../../evidence/runs/2026-12-12-c-ui-merge-develop-001/result.json).

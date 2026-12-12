@@ -1,0 +1,63 @@
+{
+  "status": "CONCURRENT_WRITE_OBSERVED",
+  "unchanged_doctypes": 50,
+  "changed": {
+    "SHD Work Order": {
+      "before": {
+        "count": 46,
+        "sha256": "d905219ad935f868f63f642486a5654225f73b027e295adedaaf1974b9b78a52"
+      },
+      "after": {
+        "count": 46,
+        "sha256": "9b9e89c7aca8796fde97743df7fccad83a96b89923d3d1015f796f232991ff59"
+      }
+    },
+    "SHD Estimate": {
+      "before": {
+        "count": 20,
+        "sha256": "aab82471c0bcf1c58e073f3737f3c717e65ec7db3500b5fab924903d6cda97f7"
+      },
+      "after": {
+        "count": 21,
+        "sha256": "eec7e5373f3d58f639c5f589ef153966d6fcd8b0abaa870228248fb4570ce9e4"
+      }
+    },
+    "SHD Event": {
+      "before": {
+        "count": 1269,
+        "sha256": "a04406a568a1a3a9e2ff7010d57e8d0626a07c4b945ca543aa91ad2625b5cf19"
+      },
+      "after": {
+        "count": 1271,
+        "sha256": "c9fc6f901d46c88ba22995a9bb7a92853f1a143c95708319d60147218594e1ae"
+      }
+    },
+    "SHD Command": {
+      "before": {
+        "count": 855,
+        "sha256": "0bf45bb86252ab190dc8348be6440572bcc4841a9b55dee111e855e1e84b6e4f"
+      },
+      "after": {
+        "count": 856,
+        "sha256": "e05a39f09ea9709f5e0628126071e47c66b92faf00c4dafdf4375853beebeb2a"
+      }
+    },
+    "TH02": {
+      "before": {
+        "name": "dfbc289l4d",
+        "status": "Planned",
+        "revision": 1,
+        "estimate": null
+      },
+      "after": {
+        "name": "dfbc289l4d",
+        "status": "Planned",
+        "revision": 2,
+        "estimate": "i0a6evhn1h"
+      }
+    }
+  },
+  "audit": "concurrent-write.json",
+  "attribution": "User confirmed they created the estimate. Audit actor Thao; +1 command, +1 estimate, +2 events, WO rev1 to2. CUA actions did not submit business commands.",
+  "action": "Preserved new estimate. Did not rollback or replay. Not claiming whole-state unchanged."
+}

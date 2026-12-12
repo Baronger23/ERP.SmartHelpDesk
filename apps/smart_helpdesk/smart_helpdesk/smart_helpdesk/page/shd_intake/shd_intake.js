@@ -23,6 +23,7 @@
 
   class IntakeQueue {
     constructor(page) {
+      this.view = shd_operations.createPresentation();
       this.catalog = [];
       this.items = [];
       this.locations = new Map();
@@ -35,10 +36,12 @@
       this.search = '';
       this.loadRevision = 0;
       this.detailRevision = 0;
+      this.detailOpen = false;
+      this.actionBusy = false;
       this.root = $(`
         <div class="shd-m02">
           <div class="m02-heading">
-            <div><h2>Hàng đợi dịch vụ</h2><p>Xem yêu cầu đang mở, hạn phản hồi và hạn khôi phục.</p></div>
+            <div><h2>Yêu cầu dịch vụ</h2></div>
             <div class="m02-heading-actions">
               ${button('Làm mới', 'refresh')}
               <button class="btn btn-sm btn-primary m02-intake" type="button" data-action="intake" hidden>＋ Tiếp nhận yêu cầu</button>
@@ -53,8 +56,7 @@
               <span>${slaLabels[key]}</span><strong>—</strong>
             </button>`).join('')}</div>
           <div class="m02-layout">
-            <section class="m02-panel">
-              <header class="m02-panel-heading"><h3>Yêu cầu dịch vụ</h3></header>
+            <section class="m02-panel m02-queue">
               <div class="m02-filters">
                 <input class="form-control m02-search" type="search" placeholder="Tìm mã ca, nội dung, khách hàng…" aria-label="Tìm yêu cầu">
                 <select class="form-control m02-sla" aria-label="Lọc theo SLA">${Object.entries(slaLabels).map(([key, label]) =>
@@ -91,10 +93,9 @@
         this.searchTimer = setTimeout(() => this.load(), 250);
       });
       this.root.on('click', '.m02-record', e => {
+        this.detailOpen = true;
         this.select(e.currentTarget.dataset.request);
-        if (matchMedia('(max-width: 800px)').matches) {
-          this.root.find('.m02-detail')[0].scrollIntoView({block:'start'});
-        }
+        this.showCanvas();
       });
       this.root.on('click', '[data-action]', e => this.run(e.currentTarget.dataset));
       this.loadCatalog();
@@ -115,6 +116,12 @@
       return this.catalog.find(item => item.command === 'receive_request');
     }
 
+    showCanvas() {
+      this.root.toggleClass('m02-show-detail',this.detailOpen);
+      this.root.find('.m02-queue').prop('hidden',this.detailOpen);
+      this.root.find('.m02-detail').prop('hidden',!this.detailOpen);
+    }
+
     filter(key) {
       this.sla = key;
       this.page = 1;
@@ -128,6 +135,7 @@
       this.mode = mode;
       this.page = 1;
       this.items = [];
+      this.detailOpen = Boolean(name);
       this.select(undefined);
       this.search = name || this.modeSearch[mode];
       this.root.find('.m02-search').val(this.search);
@@ -187,6 +195,8 @@
         if (revision !== this.loadRevision) return;
         this.locations = locations;
         this.equipment = equipment;
+        await this.view.load(data);
+        if (revision !== this.loadRevision) return;
         this.items = data.items;
         this.timezone = data.timezone;
         this.root.find('[data-sla]').each((_, el) => {
@@ -200,7 +210,10 @@
         pagination.find('span').text(pages ? `Trang ${this.page} / ${pages}` : `Trang ${this.page}`);
         pagination.find('[data-action="prev"]').prop('disabled', this.page <= 1);
         pagination.find('[data-action="next"]').prop('disabled', !hasNext);
-        this.select(this.items.some(item => item.request === this.selected) ? this.selected : this.items[0]?.request);
+        const selected=this.items.find(item=>item.request===this.selected);
+        if(this.detailOpen && !selected)this.detailOpen=false;
+        await this.select(this.detailOpen && selected ? this.selected : undefined);
+        this.showCanvas();
       } catch {
         if (revision !== this.loadRevision) return;
         this.items = [];
@@ -233,6 +246,7 @@
       const items = this.root.find('.m02-items').html(this.items.map(item => this.renderRow(item)).join(''));
       if (restoreFocus && name) items.children('[aria-pressed="true"]').trigger('focus');
       this.renderDetail();
+      this.showCanvas();
       if (!name) return;
       try {
         const doc = await frappe.db.get_doc(requestType, name);
@@ -246,17 +260,15 @@
     }
 
     renderRow(item) {
-      const due = item.time_remaining_response_min != null ? ['Hạn phản hồi', item.response_due] :
-        item.time_remaining_restoration_min != null ? ['Hạn khôi phục', item.restoration_due] : [];
+      const due = item.time_remaining_response_min != null ? ['Hạn phản hồi', shd_operations.ui.time(item.response_due)] :
+        item.time_remaining_restoration_min != null ? ['Hạn khôi phục', shd_operations.ui.time(item.restoration_due)] : [];
       return `<button type="button" class="m02-record" data-request="${esc(item.request)}" aria-pressed="${item.request === this.selected}">
-        <span class="m02-record-top"><code>${esc(item.request)}</code>${item.sla_status
-          ? badge(slaLabels[item.sla_status] || item.sla_label, tone(item.sla_status))
-          : badge(historyStatuses[item.status] || item.status)}</span>
-        <strong>${esc(item.subject || 'Yêu cầu dịch vụ')}</strong>
-        <small>${[this.equipment.get(item.equipment) || item.equipment, this.locations.get(item.site) || item.site, item.customer].filter(Boolean).map(esc).join(' · ')}</small>
-        <small>${esc(item.owner || 'Chưa phân công')}${due.length ? ' · ' + esc(due.join(' ')) : ''}</small>
-        ${item.closed_at ? `<small>Đóng lúc ${esc(item.closed_at)}</small>` : ''}
-        ${item.is_waiting ? `<small>Đang chờ: ${display(item.wait_reason)} · ETA ${display(item.current_eta)}</small>` : ''}
+        <span class="m02-row-title"><strong>${esc(item.subject || 'Yêu cầu dịch vụ')}</strong>
+          <small>${[this.equipment.get(item.equipment),this.locations.get(item.site)].filter(Boolean).map(esc).join(' · ') || esc(item.customer || '')}</small></span>
+        <span class="m02-row-status">${item.sla_status
+          ? badge(slaLabels[item.sla_status] || item.sla_label,tone(item.sla_status))
+          : badge(historyStatuses[item.status] || shd_operations.statusLabel(item.status))}</span>
+        <span class="m02-row-due">${esc(item.closed_at ? shd_operations.ui.time(item.closed_at) : due.length ? due[1] : 'Chưa có hạn')}<span aria-hidden="true"> ›</span></span>
       </button>`;
     }
 
@@ -264,17 +276,15 @@
       const item = this.items.find(row => row.request === this.selected);
       const detail = this.root.find('.m02-detail');
       if (!item) {
-        detail.html('<p class="m02-feedback">Chọn yêu cầu để xem chi tiết.</p>');
+        detail.empty();
         return;
       }
       const fields = [
-        ['Khách hàng', item.customer], ['Địa điểm', this.locations.get(item.site) || item.site],
-        ['Thiết bị', this.equipment.get(item.equipment) || item.equipment],
         ['Ưu tiên', item.status === 'Received' ? 'Chưa phân loại' : shd_operations.statusLabel(item.priority)],
-        ['Người phụ trách', item.owner], ['Hạn phản hồi', item.response_due],
-        ['Hạn khôi phục', item.restoration_due]
+        ['Người phụ trách', this.view.person(item.owner)], ['Hạn phản hồi', shd_operations.ui.time(item.response_due)],
+        ['Hạn khôi phục', shd_operations.ui.time(item.restoration_due)]
       ];
-      if (item.is_waiting) fields.push(['Lý do chờ', item.wait_reason], ['Dự kiến tiếp tục', item.current_eta]);
+      if (item.is_waiting) fields.push(['Lý do chờ', item.wait_reason], ['Dự kiến tiếp tục', shd_operations.ui.time(item.current_eta)]);
       const doc = this.doc;
       const timeline = doc ? [
         ['Khách báo', doc.reported_at], ['AIS nhận yêu cầu', doc.received_at],
@@ -286,61 +296,85 @@
       if (doc?.status === 'Closed' && doc.details) {
         const details = typeof doc.details === 'string' ? JSON.parse(doc.details) : doc.details;
         if (details?.closure_reason) fields.push(['Lý do đóng', details.closure_reason]);
-        if (details?.closed_by) fields.push(['Người đóng', details.closed_by]);
+        if (details?.closed_by) fields.push(['Người đóng', this.view.person(details.closed_by)]);
       }
       const waits = item.waits || [];
       const waitDetails = waits.map(wait => `
-        <li>${display(wait.reason)}<small>${display(wait.owner)} · ETA ${display(wait.eta_display)}</small>
+        <li>${display(wait.reason)}<small>${display(this.view.person(wait.owner))} · Dự kiến ${display(shd_operations.ui.time(wait.eta_display))}</small>
           ${doc && allowed('end_wait') ?
             `<button class="btn btn-sm btn-default" type="button" data-action="end_wait" data-interval="${esc(wait.source.name)}">Kết thúc chờ</button>` : ''}
         </li>`).join('');
       const actions = [
         doc && ['Received', 'Triage'].includes(doc.status) && allowed('triage') && button('Phân loại', 'triage', 'btn-primary'),
         doc && !history && !doc.acknowledged_at && allowed('acknowledge') && button('Phản hồi khách', 'acknowledge'),
-        doc && !history && !item.is_waiting && allowed('wait') && button('Ghi nhận chờ', 'wait'),
         doc && (doc.status === 'Ready' || doc.incident && doc.status === 'Active') && allowed('create_work_order') &&
           button('Tạo gói công việc', 'create_work_order'),
         doc?.status === 'Accepted' && !waits.length && allowed('close_request') &&
           button('Đóng yêu cầu', 'close_request', 'btn-primary'),
-        button('Mở hồ sơ', 'record')
-      ].filter(Boolean).join('');
+        doc && !history && !item.is_waiting && allowed('wait') && button('Ghi nhận chờ', 'wait'),
+        button('Mở hồ sơ gốc', 'record')
+      ].filter(Boolean);
+      const primary=actions.shift() || '';
+      const secondary=actions.length ? `<details class="m02-more"><summary>Thao tác khác</summary><div class="m02-other-actions">${actions.join('')}</div></details>` : '';
       detail.html(`
-        <div class="m02-record-top"><code>${esc(item.request)}</code>${badge(historyStatuses[item.status] || shd_operations.statusLabel(item.status))}</div>
-        <h3>${esc(item.subject || 'Yêu cầu dịch vụ')}</h3>
+        <div class="m02-detail-toolbar">${button('← Danh sách yêu cầu','back')}<div class="m02-actions">${primary}${secondary}</div></div>
+        <div class="m02-record-top"><h3>${esc(item.subject || 'Yêu cầu dịch vụ')}</h3>${badge(historyStatuses[item.status] || shd_operations.statusLabel(item.status))}</div>
+        <p class="m02-context">${[this.equipment.get(item.equipment),this.locations.get(item.site),item.customer].filter(Boolean).map(esc).join(' · ')}</p>
+        ${!doc ? `<p role="status">${this.detailError ? 'Chưa tải được yêu cầu. Bấm Làm mới để thử lại.' : 'Đang tải thao tác…'}</p>` : ''}
         <dl>${fields.map(([label, value]) => `<dt>${label}</dt><dd>${display(value)}</dd>`).join('')}</dl>
         ${waitDetails ? `<h4>Các lượt đang chờ</h4><ul class="m02-waits">${waitDetails}</ul>` : ''}
-        <h4>Tiến trình yêu cầu</h4>
+        <details class="m02-progress"><summary>Tiến trình yêu cầu</summary>
         <small class="m02-timezone">${esc(this.timezone)}</small>
         ${doc ? `<ol class="m02-timeline">${timeline.map(([label, at]) =>
-          `<li>${label}<time>${esc(at)}</time></li>`).join('')}</ol>` :
+          `<li>${label}<time>${esc(shd_operations.ui.time(at))}</time></li>`).join('')}</ol>` :
           `<p class="m02-feedback">${this.detailError ? 'Không tải được tiến trình. Thử mở hồ sơ.' : 'Đang tải tiến trình…'}</p>`}
-        <div class="m02-actions">${actions}</div>`);
+        </details>${this.view.source(requestType,item.request)}`);
+      if(this.actionBusy)detail.find('[data-action]:not([data-action="back"])').prop('disabled',true);
     }
 
-    run({action, interval}) {
+    async run({action, interval}) {
+      if(action==='back'){this.detailOpen=false;this.showCanvas();return;}
+      if(this.actionBusy)return;
       if (action === 'record') return frappe.set_route('Form', requestType, this.selected);
       if (action === 'intake') return shd_operations.openIntake(this.intakeCommand(), record => {
         this.selected = record.name;
+        this.detailOpen = true;
         this.search = record.name;
         this.root.find('.m02-search').val(record.name);
         this.filter('');
       });
       if (['prev', 'next', 'refresh'].includes(action)) {
+        if(action==='refresh')await this.loadCatalog();
         if (action !== 'refresh') this.page += action === 'prev' ? -1 : 1;
         return this.load();
       }
       if (action === 'end_wait') {
         const wait = this.items.find(item => item.request === this.selected)?.waits?.find(entry => entry.source.name === interval);
-        if (wait) shd_operations.openCommand({doctype: wait.source.doctype, name: wait.source.name}, () => this.load(), {
-          command: action, catalog: this.catalog, stayOnPage: true
-        });
+        if (wait) return this.openAction({doctype: wait.source.doctype, name: wait.source.name},action,()=>this.load());
+        frappe.msgprint('Khoảng chờ này không còn mở. Làm mới yêu cầu để xem trạng thái hiện tại.');
         return;
       }
-      if (this.doc) shd_operations.openCommand(this.doc, record => {
-        if (action === 'create_work_order') return shd_operations.routeToDispatch(record.name);
-        if (action === 'close_request') return this.showMode('history', record.name);
-        this.load();
-      }, {command: action, catalog: this.catalog, stayOnPage: true});
+      if(!this.doc){frappe.msgprint('Yêu cầu chưa tải xong. Bấm Làm mới để thử lại.');return;}
+      return this.openAction(this.doc,action,record=>{
+        if(action==='create_work_order')return shd_operations.routeToDispatch(record.name);
+        if(action==='close_request')return this.showMode('history',record.name);
+        return this.load();
+      });
+    }
+
+    async openAction(doc,action,refresh){
+      this.actionBusy=true;
+      this.renderDetail();
+      try {
+        return await shd_operations.openCommand(doc,refresh,{
+          command: action, catalog: this.catalog, stayOnPage: true
+        });
+      } catch(error){
+        frappe.msgprint({title:'Chưa mở được thao tác',indicator:'red',message:esc(error.message || 'Không tải được biểu mẫu. Làm mới và thử lại.')});
+      } finally {
+        this.actionBusy=false;
+        this.renderDetail();
+      }
     }
   }
 

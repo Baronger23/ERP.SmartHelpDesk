@@ -93,4 +93,43 @@ Không có người đủ năng lực → hàng đợi exception có owner; khá
 
 ## 9. Phân kỳ
 
+Theo [OI-D01](../../decisions/operations-input-assist.md), POST
+`workflow_assist.dispatch_suggestions(work_order_id,required_skill,starts_at,
+duration_minutes=120)` dành cho Dispatcher/Manager, chỉ gợi ý tối đa 6 slot
+trong 7 ngày, duration 15–480 phút. Dùng roster, booking và kiểm IC-02 hiện có;
+không ghi và không bảo đảm slot còn trống khi người dùng xác nhận. `assign`
+giữ lock/revision, kỹ năng/availability/vật tư và quyền server.
+Start/finish lấy giờ server khi bấm, cho khai báo mốc thực tế khác bằng picker;
+retry cùng nội dung giữ timestamp/key. Giờ công gợi ý theo thời lượng lượt còn
+chưa phân loại, giờ tính phí không tự bằng toàn bộ giờ thực tế; người ghi xác
+nhận phần công/di chuyển/chờ và căn cứ hợp đồng trước command `log_time`.
+
 P1 work order đơn giản, nhiều visit, gán có thông tin, nghiệm thu và time log; nhu cầu vật tư cần cam kết sử dụng reservation atomic P1 của M05. P2 availability chi tiết, bàn giao vật tư sâu và quality review nâng cao. P3 tối ưu lịch/tuyến và offline đồng bộ. Cửa sổ callback, cách tính travel và người xác nhận thử máy là quyết định nghiệp vụ còn mở.
+
+## Hợp đồng UI hiện hành theo OI-D03/04
+
+Điều phối chọn danh sách hoặc lịch; form phân công mở riêng, giữ precheck và
+revision. KTV chọn việc rồi mở màn thực hiện toàn chiều rộng, các form theo
+workflow state; nghiệm thu/lịch sử cũng dùng danh sách → chi tiết. Nút Quay lại
+có bảo vệ nội dung chưa lưu; native list và deep-link nguồn vẫn có điểm vào.
+Kết thúc chuyến yêu cầu chọn kết quả, không mặc định hoàn thành. Khôi phục
+cho thêm/bớt chỉ tiêu đo thực tế, không gán sẵn 8 bar; số 0 hợp lệ. Giờ công,
+vật tư, file riêng tư, sửa mốc và authority nghiệm thu giữ hợp đồng cũ. Nhãn
+người/việc thay ID trên phần chính; ID nằm trong nguồn/payload. Xem
+[tracker](../../delivery/README.md) cho bằng chứng từng lớp.
+
+## Chi tiết công việc theo OI-D06
+
+Điều phối/Tác nghiệp/Nghiệm thu/Lịch sử dùng cùng chi tiết đọc từ
+`work_details.get_work_order_detail(work_order_id)` v1.1: parent được kiểm
+quyền, các lượt/công/vật tư/bằng chứng/khôi phục/nghiệm thu và capability hiện
+tại. Không trả giá vốn nội bộ; private evidence giữ ranh giới staff của API
+cũ. Tên người được resolve từ tham chiếu đã đọc, không cấp quyền tìm User.
+
+Header nêu việc tiếp theo; form chỉ mở khi chọn hành động. Phân công/đổi lịch
+giữ precheck/revision cũ, không dựng form disabled trên việc đã xong. Công
+việc hoàn tất kỹ thuật/đã nghiệm thu có thể còn quyền bổ sung công; đây là
+tác vụ tùy chọn, không yêu cầu ghi mọi thời gian trôi qua thành công tính phí.
+Khôi phục và xác nhận khách tiếp tục tách riêng. Handoff giữ máy/kỳ/bộ lọc
+và bảo vệ input; request đang gửi/tải kết quả mới chặn tương tác tạm thời.
+Native list, nguồn, nhiều lượt, tệp riêng tư và command cũ vẫn được giữ.

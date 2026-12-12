@@ -1,0 +1,20 @@
+{
+  "steps": [
+    {
+      "case_id": "DT-BROWSER",
+      "step_id": "connection",
+      "recorded_at": "2026-12-12T11:02:31.917952+07:00",
+      "time_basis": "Failure recorded from preceding actual tool attempts, not an application UI event timestamp",
+      "actor": "Codex via chrome-devtools MCP",
+      "route": "Existing visible Edge; intended M03/M04 on named clone",
+      "business_purpose": "Đọc và thao tác màn chi tiết thực, chụp ảnh từng bước để nghiệm thu.",
+      "action": "list_pages first; bounded retries and connection diagnostics; user toggled remote debugging",
+      "expected": "Existing Edge tabs available without new profile or focus",
+      "actual": "Connection establishment timed out after 60000ms",
+      "status": "BLOCKED",
+      "document_ids": [],
+      "screenshot": null,
+      "missing_evidence_reason": "No browser connection; HTTP/DOM/native evidence is separate."
+    }
+  ]
+}
