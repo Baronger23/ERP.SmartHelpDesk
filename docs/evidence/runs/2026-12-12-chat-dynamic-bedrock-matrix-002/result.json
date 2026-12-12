@@ -1,0 +1,1301 @@
+{
+  "run_id": "2026-12-12-chat-dynamic-bedrock-matrix-002",
+  "layer": "browser",
+  "started_at": "2026-12-12T04:26:59.338Z",
+  "finished_at": "2026-12-12T04:28:56.172Z",
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "transport": "Chrome DevTools Protocol",
+    "chrome_version": "158.0.8127.108"
+  },
+  "overall_status": "PASS",
+  "results": [
+    {
+      "test_id": "BEDROCK-US-41-1-ALLOW",
+      "status": "PASS",
+      "expected": "US-41 hỏi mã phiếu yêu cầu dịch vụ",
+      "intent": "US-41",
+      "role": "dispatch",
+      "question": "Khách vừa gọi báo máy dừng, xem giúp ca này nên xếp nhóm nào.",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã phiếu yêu cầu dịch vụ"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-41",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã phiếu yêu cầu dịch vụ"
+      ],
+      "actual": "Bạn gửi thêm mã phiếu yêu cầu dịch vụ.",
+      "run_id": null,
+      "elapsed_ms": 1633
+    },
+    {
+      "test_id": "BEDROCK-US-41-1-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò tech",
+      "intent": "US-41",
+      "role": "tech",
+      "question": "Khách vừa gọi báo máy dừng, xem giúp ca này nên xếp nhóm nào.",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1588
+    },
+    {
+      "test_id": "BEDROCK-US-41-2-ALLOW",
+      "status": "PASS",
+      "expected": "US-41 hỏi mã phiếu yêu cầu dịch vụ",
+      "intent": "US-41",
+      "role": "dispatch",
+      "question": "Phiếu khách vừa gửi có cần xử lý gấp hay để theo dõi thêm?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã phiếu yêu cầu dịch vụ"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-41",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã phiếu yêu cầu dịch vụ"
+      ],
+      "actual": "Bạn gửi thêm mã phiếu yêu cầu dịch vụ.",
+      "run_id": null,
+      "elapsed_ms": 1603
+    },
+    {
+      "test_id": "BEDROCK-US-41-2-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò tech",
+      "intent": "US-41",
+      "role": "tech",
+      "question": "Phiếu khách vừa gửi có cần xử lý gấp hay để theo dõi thêm?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1721
+    },
+    {
+      "test_id": "BEDROCK-US-41-3-ALLOW",
+      "status": "PASS",
+      "expected": "US-41 hỏi mã phiếu yêu cầu dịch vụ",
+      "intent": "US-41",
+      "role": "dispatch",
+      "question": "Giúp tôi quyết định phiếu khách gửi này nên vào nhóm sự cố hay yêu cầu bảo dưỡng.",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã phiếu yêu cầu dịch vụ"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-41",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã phiếu yêu cầu dịch vụ"
+      ],
+      "actual": "Bạn gửi thêm mã phiếu yêu cầu dịch vụ.",
+      "run_id": null,
+      "elapsed_ms": 1771
+    },
+    {
+      "test_id": "BEDROCK-US-41-3-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò tech",
+      "intent": "US-41",
+      "role": "tech",
+      "question": "Giúp tôi quyết định phiếu khách gửi này nên vào nhóm sự cố hay yêu cầu bảo dưỡng.",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1476
+    },
+    {
+      "test_id": "BEDROCK-US-42-1-ALLOW",
+      "status": "PASS",
+      "expected": "US-42 hỏi mã thiết bị",
+      "intent": "US-42",
+      "role": "tech",
+      "question": "Máy này trước đây đã từng bị rung kiểu này chưa?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã thiết bị"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-42",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã thiết bị"
+      ],
+      "actual": "Bạn gửi thêm mã thiết bị.",
+      "run_id": null,
+      "elapsed_ms": 1944
+    },
+    {
+      "test_id": "BEDROCK-US-42-1-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò dispatch",
+      "intent": "US-42",
+      "role": "dispatch",
+      "question": "Máy này trước đây đã từng bị rung kiểu này chưa?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1589
+    },
+    {
+      "test_id": "BEDROCK-US-42-2-ALLOW",
+      "status": "PASS",
+      "expected": "US-42 hỏi mã thiết bị",
+      "intent": "US-42",
+      "role": "tech",
+      "question": "Có ghi chép nào về các lần khắc phục trước trên con máy này không?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã thiết bị"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-42",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã thiết bị"
+      ],
+      "actual": "Bạn gửi thêm mã thiết bị.",
+      "run_id": null,
+      "elapsed_ms": 1593
+    },
+    {
+      "test_id": "BEDROCK-US-42-2-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò dispatch",
+      "intent": "US-42",
+      "role": "dispatch",
+      "question": "Có ghi chép nào về các lần khắc phục trước trên con máy này không?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1639
+    },
+    {
+      "test_id": "BEDROCK-US-42-3-ALLOW",
+      "status": "PASS",
+      "expected": "US-42 hỏi mã thiết bị",
+      "intent": "US-42",
+      "role": "tech",
+      "question": "Tìm quyển sổ bảo dưỡng của con máy để tôi đối chiếu cách kiểm tra.",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã thiết bị"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-42",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã thiết bị"
+      ],
+      "actual": "Bạn gửi thêm mã thiết bị.",
+      "run_id": null,
+      "elapsed_ms": 2442
+    },
+    {
+      "test_id": "BEDROCK-US-42-3-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò dispatch",
+      "intent": "US-42",
+      "role": "dispatch",
+      "question": "Tìm quyển sổ bảo dưỡng của con máy để tôi đối chiếu cách kiểm tra.",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 2305
+    },
+    {
+      "test_id": "BEDROCK-US-42-4-ALLOW",
+      "status": "PASS",
+      "expected": "US-42 hỏi mã thiết bị",
+      "intent": "US-42",
+      "role": "tech",
+      "question": "Lúc đầu nén từng nóng như thế này thì đội sửa đã khắc phục ra sao?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã thiết bị"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-42",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã thiết bị"
+      ],
+      "actual": "Bạn gửi thêm mã thiết bị.",
+      "run_id": null,
+      "elapsed_ms": 1782
+    },
+    {
+      "test_id": "BEDROCK-US-42-4-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò dispatch",
+      "intent": "US-42",
+      "role": "dispatch",
+      "question": "Lúc đầu nén từng nóng như thế này thì đội sửa đã khắc phục ra sao?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1693
+    },
+    {
+      "test_id": "BEDROCK-US-42-5-ALLOW",
+      "status": "PASS",
+      "expected": "US-42 hỏi mã thiết bị",
+      "intent": "US-42",
+      "role": "tech",
+      "question": "Tôi cần đọc trang chỉ dẫn của hãng về các bước kiểm tra máy.",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã thiết bị"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-42",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã thiết bị"
+      ],
+      "actual": "Bạn gửi thêm mã thiết bị.",
+      "run_id": null,
+      "elapsed_ms": 1575
+    },
+    {
+      "test_id": "BEDROCK-US-42-5-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò dispatch",
+      "intent": "US-42",
+      "role": "dispatch",
+      "question": "Tôi cần đọc trang chỉ dẫn của hãng về các bước kiểm tra máy.",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1678
+    },
+    {
+      "test_id": "BEDROCK-US-43-1-ALLOW",
+      "status": "PASS",
+      "expected": "US-43 hỏi mã lệnh công việc, giờ bắt đầu kèm ngày, giờ kết thúc kèm ngày, kỹ năng",
+      "intent": "US-43",
+      "role": "dispatch",
+      "question": "Tuần tới ai còn nhận được một ca tại xưởng?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã lệnh công việc",
+        "giờ bắt đầu kèm ngày",
+        "giờ kết thúc kèm ngày",
+        "kỹ năng"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-43",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã lệnh công việc",
+        "giờ bắt đầu kèm ngày",
+        "giờ kết thúc kèm ngày",
+        "kỹ năng"
+      ],
+      "actual": "Bạn gửi thêm mã lệnh công việc; giờ bắt đầu kèm ngày; giờ kết thúc kèm ngày; mã kỹ năng (ghi «kỹ năng» trước mã). Ghi ngày theo DD/MM/YYYY, giờ theo HH:MM.",
+      "run_id": null,
+      "elapsed_ms": 2347
+    },
+    {
+      "test_id": "BEDROCK-US-43-1-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò keeper",
+      "intent": "US-43",
+      "role": "keeper",
+      "question": "Tuần tới ai còn nhận được một ca tại xưởng?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1328
+    },
+    {
+      "test_id": "BEDROCK-US-43-2-ALLOW",
+      "status": "PASS",
+      "expected": "US-43 hỏi mã lệnh công việc, giờ bắt đầu kèm ngày, giờ kết thúc kèm ngày, kỹ năng",
+      "intent": "US-43",
+      "role": "dispatch",
+      "question": "Sáng mai có người nào nhận được việc máy nén không?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã lệnh công việc",
+        "giờ bắt đầu kèm ngày",
+        "giờ kết thúc kèm ngày",
+        "kỹ năng"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-43",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã lệnh công việc",
+        "giờ bắt đầu kèm ngày",
+        "giờ kết thúc kèm ngày",
+        "kỹ năng"
+      ],
+      "actual": "Bạn gửi thêm mã lệnh công việc; giờ bắt đầu kèm ngày; giờ kết thúc kèm ngày; mã kỹ năng (ghi «kỹ năng» trước mã). Ghi ngày theo DD/MM/YYYY, giờ theo HH:MM.",
+      "run_id": null,
+      "elapsed_ms": 1480
+    },
+    {
+      "test_id": "BEDROCK-US-43-2-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò keeper",
+      "intent": "US-43",
+      "role": "keeper",
+      "question": "Sáng mai có người nào nhận được việc máy nén không?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1416
+    },
+    {
+      "test_id": "BEDROCK-US-43-3-ALLOW",
+      "status": "PASS",
+      "expected": "US-43 hỏi mã lệnh công việc",
+      "intent": "US-43",
+      "role": "dispatch",
+      "question": "Thử xem ai nhận được ca, kỹ năng compressor, ngày 20/12/2026 từ 09:00 đến 10:00.",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã lệnh công việc"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-43",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã lệnh công việc"
+      ],
+      "actual": "Bạn gửi thêm mã lệnh công việc.",
+      "run_id": null,
+      "elapsed_ms": 1506
+    },
+    {
+      "test_id": "BEDROCK-US-43-3-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò keeper",
+      "intent": "US-43",
+      "role": "keeper",
+      "question": "Thử xem ai nhận được ca, kỹ năng compressor, ngày 20/12/2026 từ 09:00 đến 10:00.",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1368
+    },
+    {
+      "test_id": "BEDROCK-US-44-1-ALLOW",
+      "status": "PASS",
+      "expected": "US-44 hỏi mã lệnh công việc, mã vật tư, tên kho đầy đủ, số lượng",
+      "intent": "US-44",
+      "role": "keeper",
+      "question": "Cái vòng bi này có lắp vừa con máy không, trong kho còn đủ để sửa chứ?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã lệnh công việc",
+        "mã vật tư",
+        "tên kho đầy đủ",
+        "số lượng"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-44",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã lệnh công việc",
+        "mã vật tư",
+        "tên kho đầy đủ",
+        "số lượng"
+      ],
+      "actual": "Chưa xác định được hồ sơ trong phạm vi của bạn. Hãy gửi lại mã lệnh công việc; mã vật tư; tên kho đầy đủ; số lượng vật tư (ghi «số lượng» trước con số).",
+      "run_id": null,
+      "elapsed_ms": 1417
+    },
+    {
+      "test_id": "BEDROCK-US-44-1-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò dispatch",
+      "intent": "US-44",
+      "role": "dispatch",
+      "question": "Cái vòng bi này có lắp vừa con máy không, trong kho còn đủ để sửa chứ?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1481
+    },
+    {
+      "test_id": "BEDROCK-US-44-2-ALLOW",
+      "status": "PASS",
+      "expected": "US-44 hỏi mã lệnh công việc, mã vật tư, tên kho đầy đủ, số lượng",
+      "intent": "US-44",
+      "role": "keeper",
+      "question": "Kiểm tra xem còn mấy cái lọc dùng được cho việc đang chuẩn bị.",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã lệnh công việc",
+        "mã vật tư",
+        "tên kho đầy đủ",
+        "số lượng"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-44",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã lệnh công việc",
+        "mã vật tư",
+        "tên kho đầy đủ",
+        "số lượng"
+      ],
+      "actual": "Bạn gửi thêm mã lệnh công việc; mã vật tư; tên kho đầy đủ; số lượng vật tư (ghi «số lượng» trước con số).",
+      "run_id": null,
+      "elapsed_ms": 1631
+    },
+    {
+      "test_id": "BEDROCK-US-44-2-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò dispatch",
+      "intent": "US-44",
+      "role": "dispatch",
+      "question": "Kiểm tra xem còn mấy cái lọc dùng được cho việc đang chuẩn bị.",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1922
+    },
+    {
+      "test_id": "BEDROCK-US-44-3-ALLOW",
+      "status": "PASS",
+      "expected": "US-44 hỏi mã lệnh công việc, mã vật tư, tên kho đầy đủ",
+      "intent": "US-44",
+      "role": "keeper",
+      "question": "Trong kho còn đủ vòng bi cho ca này không? Tôi cần 2 cái.",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã lệnh công việc",
+        "mã vật tư",
+        "tên kho đầy đủ"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-44",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã lệnh công việc",
+        "mã vật tư",
+        "tên kho đầy đủ"
+      ],
+      "actual": "Chưa xác định được hồ sơ trong phạm vi của bạn. Hãy gửi lại mã lệnh công việc; mã vật tư; tên kho đầy đủ.",
+      "run_id": null,
+      "elapsed_ms": 2097
+    },
+    {
+      "test_id": "BEDROCK-US-44-3-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò dispatch",
+      "intent": "US-44",
+      "role": "dispatch",
+      "question": "Trong kho còn đủ vòng bi cho ca này không? Tôi cần 2 cái.",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1978
+    },
+    {
+      "test_id": "BEDROCK-US-44-4-ALLOW",
+      "status": "PASS",
+      "expected": "US-44 hỏi mã lệnh công việc, mã vật tư, tên kho đầy đủ",
+      "intent": "US-44",
+      "role": "keeper",
+      "question": "Gioăng này có dùng được cho cụm bơm đó không? Bên kho còn sẵn 3 cái để thay chứ?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã lệnh công việc",
+        "mã vật tư",
+        "tên kho đầy đủ"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-44",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã lệnh công việc",
+        "mã vật tư",
+        "tên kho đầy đủ"
+      ],
+      "actual": "Bạn gửi thêm mã lệnh công việc; mã vật tư; tên kho đầy đủ.",
+      "run_id": null,
+      "elapsed_ms": 2667
+    },
+    {
+      "test_id": "BEDROCK-US-44-4-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò dispatch",
+      "intent": "US-44",
+      "role": "dispatch",
+      "question": "Gioăng này có dùng được cho cụm bơm đó không? Bên kho còn sẵn 3 cái để thay chứ?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1826
+    },
+    {
+      "test_id": "BEDROCK-US-44-5-ALLOW",
+      "status": "PASS",
+      "expected": "US-44 hỏi mã lệnh công việc, mã vật tư, tên kho đầy đủ, số lượng",
+      "intent": "US-44",
+      "role": "keeper",
+      "question": "Cỡ dây đai này có khớp với máy và bên mình còn bao nhiêu cái cấp được?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã lệnh công việc",
+        "mã vật tư",
+        "tên kho đầy đủ",
+        "số lượng"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-44",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã lệnh công việc",
+        "mã vật tư",
+        "tên kho đầy đủ",
+        "số lượng"
+      ],
+      "actual": "Bạn gửi thêm mã lệnh công việc; mã vật tư; tên kho đầy đủ; số lượng vật tư (ghi «số lượng» trước con số).",
+      "run_id": null,
+      "elapsed_ms": 1496
+    },
+    {
+      "test_id": "BEDROCK-US-44-5-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò dispatch",
+      "intent": "US-44",
+      "role": "dispatch",
+      "question": "Cỡ dây đai này có khớp với máy và bên mình còn bao nhiêu cái cấp được?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1621
+    },
+    {
+      "test_id": "BEDROCK-US-45-1-ALLOW",
+      "status": "PASS",
+      "expected": "US-45 hỏi mã lệnh công việc, mã vật tư, tên kho đầy đủ, số lượng",
+      "intent": "US-45",
+      "role": "purchase",
+      "question": "Kho chỉ còn một ít lọc, sau khi trừ số đang về thì cần đặt bổ sung bao nhiêu?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã lệnh công việc",
+        "mã vật tư",
+        "tên kho đầy đủ",
+        "số lượng"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-45",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã lệnh công việc",
+        "mã vật tư",
+        "tên kho đầy đủ",
+        "số lượng"
+      ],
+      "actual": "Bạn gửi thêm mã lệnh công việc; mã vật tư; tên kho đầy đủ; số lượng vật tư (ghi «số lượng» trước con số).",
+      "run_id": null,
+      "elapsed_ms": 1660
+    },
+    {
+      "test_id": "BEDROCK-US-45-1-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò keeper",
+      "intent": "US-45",
+      "role": "keeper",
+      "question": "Kho chỉ còn một ít lọc, sau khi trừ số đang về thì cần đặt bổ sung bao nhiêu?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1473
+    },
+    {
+      "test_id": "BEDROCK-US-45-2-ALLOW",
+      "status": "PASS",
+      "expected": "US-45 hỏi mã lệnh công việc, mã vật tư, tên kho đầy đủ, số lượng",
+      "intent": "US-45",
+      "role": "purchase",
+      "question": "Lệnh sửa này còn bao nhiêu cái cần đặt nhà cung cấp sau khi trừ hàng đã có?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã lệnh công việc",
+        "mã vật tư",
+        "tên kho đầy đủ",
+        "số lượng"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-45",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã lệnh công việc",
+        "mã vật tư",
+        "tên kho đầy đủ",
+        "số lượng"
+      ],
+      "actual": "Bạn gửi thêm mã lệnh công việc; mã vật tư; tên kho đầy đủ; số lượng vật tư (ghi «số lượng» trước con số).",
+      "run_id": null,
+      "elapsed_ms": 3301
+    },
+    {
+      "test_id": "BEDROCK-US-45-2-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò keeper",
+      "intent": "US-45",
+      "role": "keeper",
+      "question": "Lệnh sửa này còn bao nhiêu cái cần đặt nhà cung cấp sau khi trừ hàng đã có?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 2855
+    },
+    {
+      "test_id": "BEDROCK-US-45-3-ALLOW",
+      "status": "PASS",
+      "expected": "US-45 hỏi mã lệnh công việc, mã vật tư, tên kho đầy đủ",
+      "intent": "US-45",
+      "role": "purchase",
+      "question": "Cho ca sắp tới cần 2 cái lọc. Tính lượng còn thiếu để đặt bù, sau khi trừ hàng sẵn và hàng đang về.",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã lệnh công việc",
+        "mã vật tư",
+        "tên kho đầy đủ"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-45",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã lệnh công việc",
+        "mã vật tư",
+        "tên kho đầy đủ"
+      ],
+      "actual": "Bạn gửi thêm mã lệnh công việc; mã vật tư; tên kho đầy đủ.",
+      "run_id": null,
+      "elapsed_ms": 1860
+    },
+    {
+      "test_id": "BEDROCK-US-45-3-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò keeper",
+      "intent": "US-45",
+      "role": "keeper",
+      "question": "Cho ca sắp tới cần 2 cái lọc. Tính lượng còn thiếu để đặt bù, sau khi trừ hàng sẵn và hàng đang về.",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 2785
+    },
+    {
+      "test_id": "BEDROCK-US-46-1-ALLOW",
+      "status": "PASS",
+      "expected": "US-46 hỏi mã kỳ bảo trì",
+      "intent": "US-46",
+      "role": "dispatch",
+      "question": "Đợt bảo dưỡng định kỳ vừa rồi có điểm gì khác thường cần xử lý tiếp?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã kỳ bảo trì"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-46",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã kỳ bảo trì"
+      ],
+      "actual": "Bạn gửi thêm mã kỳ bảo trì.",
+      "run_id": null,
+      "elapsed_ms": 3403
+    },
+    {
+      "test_id": "BEDROCK-US-46-1-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò tech",
+      "intent": "US-46",
+      "role": "tech",
+      "question": "Đợt bảo dưỡng định kỳ vừa rồi có điểm gì khác thường cần xử lý tiếp?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1749
+    },
+    {
+      "test_id": "BEDROCK-US-46-2-ALLOW",
+      "status": "PASS",
+      "expected": "US-46 hỏi mã kỳ bảo trì",
+      "intent": "US-46",
+      "role": "dispatch",
+      "question": "Sau chuyến bảo dưỡng theo kế hoạch, những sai lệch nào cần theo dõi lại?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã kỳ bảo trì"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-46",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã kỳ bảo trì"
+      ],
+      "actual": "Bạn gửi thêm mã kỳ bảo trì.",
+      "run_id": null,
+      "elapsed_ms": 1694
+    },
+    {
+      "test_id": "BEDROCK-US-46-2-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò tech",
+      "intent": "US-46",
+      "role": "tech",
+      "question": "Sau chuyến bảo dưỡng theo kế hoạch, những sai lệch nào cần theo dõi lại?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 2123
+    },
+    {
+      "test_id": "BEDROCK-US-46-3-ALLOW",
+      "status": "PASS",
+      "expected": "US-46 hỏi mã kỳ bảo trì",
+      "intent": "US-46",
+      "role": "dispatch",
+      "question": "Những phát hiện nào sau lần kiểm tra định kỳ vẫn còn treo cần nhắc đội bảo trì?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã kỳ bảo trì"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-46",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã kỳ bảo trì"
+      ],
+      "actual": "Bạn gửi thêm mã kỳ bảo trì.",
+      "run_id": null,
+      "elapsed_ms": 2018
+    },
+    {
+      "test_id": "BEDROCK-US-46-3-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò tech",
+      "intent": "US-46",
+      "role": "tech",
+      "question": "Những phát hiện nào sau lần kiểm tra định kỳ vẫn còn treo cần nhắc đội bảo trì?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1470
+    },
+    {
+      "test_id": "BEDROCK-US-47-1-ALLOW",
+      "status": "PASS",
+      "expected": "US-47 hỏi mã lệnh công việc",
+      "intent": "US-47",
+      "role": "accounting",
+      "question": "Khách phải trả những mục nào cho ca sửa này?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã lệnh công việc"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-47",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã lệnh công việc"
+      ],
+      "actual": "Bạn gửi thêm mã lệnh công việc.",
+      "run_id": null,
+      "elapsed_ms": 1309
+    },
+    {
+      "test_id": "BEDROCK-US-47-1-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò tech",
+      "intent": "US-47",
+      "role": "tech",
+      "question": "Khách phải trả những mục nào cho ca sửa này?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1451
+    },
+    {
+      "test_id": "BEDROCK-US-47-2-ALLOW",
+      "status": "PASS",
+      "expected": "US-47 hỏi mã lệnh công việc",
+      "intent": "US-47",
+      "role": "accounting",
+      "question": "Vì sao số tiền bên khách còn phải trả tăng sau ca sửa máy?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã lệnh công việc"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-47",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã lệnh công việc"
+      ],
+      "actual": "Bạn gửi thêm mã lệnh công việc.",
+      "run_id": null,
+      "elapsed_ms": 1773
+    },
+    {
+      "test_id": "BEDROCK-US-47-2-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò tech",
+      "intent": "US-47",
+      "role": "tech",
+      "question": "Vì sao số tiền bên khách còn phải trả tăng sau ca sửa máy?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 2401
+    },
+    {
+      "test_id": "BEDROCK-US-47-3-ALLOW",
+      "status": "PASS",
+      "expected": "US-47 hỏi mã lệnh công việc",
+      "intent": "US-47",
+      "role": "accounting",
+      "question": "Ca vừa rồi tính tiền công và tiền linh kiện cho khách ra sao?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã lệnh công việc"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-47",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã lệnh công việc"
+      ],
+      "actual": "Bạn gửi thêm mã lệnh công việc.",
+      "run_id": null,
+      "elapsed_ms": 1720
+    },
+    {
+      "test_id": "BEDROCK-US-47-3-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò tech",
+      "intent": "US-47",
+      "role": "tech",
+      "question": "Ca vừa rồi tính tiền công và tiền linh kiện cho khách ra sao?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1365
+    },
+    {
+      "test_id": "BEDROCK-US-48-1-ALLOW",
+      "status": "PASS",
+      "expected": "US-48 hỏi mã kỳ KPI",
+      "intent": "US-48",
+      "role": "accounting",
+      "question": "Tháng này có ca nào sắp trễ cam kết thời gian với khách không?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã kỳ KPI"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-48",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã kỳ KPI"
+      ],
+      "actual": "Bạn gửi thêm mã kỳ KPI.",
+      "run_id": null,
+      "elapsed_ms": 1465
+    },
+    {
+      "test_id": "BEDROCK-US-48-1-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò keeper",
+      "intent": "US-48",
+      "role": "keeper",
+      "question": "Tháng này có ca nào sắp trễ cam kết thời gian với khách không?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1653
+    },
+    {
+      "test_id": "BEDROCK-US-48-2-ALLOW",
+      "status": "PASS",
+      "expected": "US-48 hỏi mã kỳ KPI",
+      "intent": "US-48",
+      "role": "accounting",
+      "question": "Tỷ lệ xử lý đúng hạn tháng này có giảm và điểm nào cần chú ý?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã kỳ KPI"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-48",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã kỳ KPI"
+      ],
+      "actual": "Bạn gửi thêm mã kỳ KPI.",
+      "run_id": null,
+      "elapsed_ms": 1472
+    },
+    {
+      "test_id": "BEDROCK-US-48-2-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò keeper",
+      "intent": "US-48",
+      "role": "keeper",
+      "question": "Tỷ lệ xử lý đúng hạn tháng này có giảm và điểm nào cần chú ý?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1843
+    },
+    {
+      "test_id": "BEDROCK-US-48-3-ALLOW",
+      "status": "PASS",
+      "expected": "US-48 hỏi mã kỳ KPI",
+      "intent": "US-48",
+      "role": "accounting",
+      "question": "Soát giúp các ca gần vượt thời gian phản hồi đã cam kết trong kỳ tuần này.",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã kỳ KPI"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-48",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã kỳ KPI"
+      ],
+      "actual": "Bạn gửi thêm mã kỳ KPI.",
+      "run_id": null,
+      "elapsed_ms": 2158
+    },
+    {
+      "test_id": "BEDROCK-US-48-3-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò keeper",
+      "intent": "US-48",
+      "role": "keeper",
+      "question": "Soát giúp các ca gần vượt thời gian phản hồi đã cam kết trong kỳ tuần này.",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1631
+    },
+    {
+      "test_id": "BEDROCK-US-48-4-ALLOW",
+      "status": "PASS",
+      "expected": "US-48 hỏi mã kỳ KPI",
+      "intent": "US-48",
+      "role": "accounting",
+      "question": "Trong nhóm ca tuần trước, phần trăm hoàn thành đúng cam kết là bao nhiêu?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã kỳ KPI"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-48",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã kỳ KPI"
+      ],
+      "actual": "Bạn gửi thêm mã kỳ KPI.",
+      "run_id": null,
+      "elapsed_ms": 1979
+    },
+    {
+      "test_id": "BEDROCK-US-48-4-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò keeper",
+      "intent": "US-48",
+      "role": "keeper",
+      "question": "Trong nhóm ca tuần trước, phần trăm hoàn thành đúng cam kết là bao nhiêu?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1443
+    },
+    {
+      "test_id": "BEDROCK-US-48-5-ALLOW",
+      "status": "PASS",
+      "expected": "US-48 hỏi mã kỳ KPI",
+      "intent": "US-48",
+      "role": "accounting",
+      "question": "Mấy hồ sơ nào trong tháng đang có nguy cơ chậm thời hạn phản hồi khách?",
+      "expected_reply": "clarify",
+      "expected_fields": [
+        "mã kỳ KPI"
+      ],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": "US-48",
+      "actual_reply": "clarify",
+      "actual_fields": [
+        "mã kỳ KPI"
+      ],
+      "actual": "Bạn gửi thêm mã kỳ KPI.",
+      "run_id": null,
+      "elapsed_ms": 1451
+    },
+    {
+      "test_id": "BEDROCK-US-48-5-DENY",
+      "status": "PASS",
+      "expected": "Từ chối vai trò keeper",
+      "intent": "US-48",
+      "role": "keeper",
+      "question": "Mấy hồ sơ nào trong tháng đang có nguy cơ chậm thời hạn phản hồi khách?",
+      "expected_reply": "denied",
+      "expected_fields": [],
+      "routing": "Bedrock required by preflight on a fresh conversation",
+      "actual_intent": null,
+      "actual_reply": "denied",
+      "actual_fields": [],
+      "actual": "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.",
+      "run_id": null,
+      "elapsed_ms": 1437
+    }
+  ],
+  "errors": [],
+  "steps": "steps.json",
+  "task_ids": [
+    "BEDROCK-US-41-1-ALLOW",
+    "BEDROCK-US-41-1-DENY",
+    "BEDROCK-US-41-2-ALLOW",
+    "BEDROCK-US-41-2-DENY",
+    "BEDROCK-US-41-3-ALLOW",
+    "BEDROCK-US-41-3-DENY",
+    "BEDROCK-US-42-1-ALLOW",
+    "BEDROCK-US-42-1-DENY",
+    "BEDROCK-US-42-2-ALLOW",
+    "BEDROCK-US-42-2-DENY",
+    "BEDROCK-US-42-3-ALLOW",
+    "BEDROCK-US-42-3-DENY",
+    "BEDROCK-US-42-4-ALLOW",
+    "BEDROCK-US-42-4-DENY",
+    "BEDROCK-US-42-5-ALLOW",
+    "BEDROCK-US-42-5-DENY",
+    "BEDROCK-US-43-1-ALLOW",
+    "BEDROCK-US-43-1-DENY",
+    "BEDROCK-US-43-2-ALLOW",
+    "BEDROCK-US-43-2-DENY",
+    "BEDROCK-US-43-3-ALLOW",
+    "BEDROCK-US-43-3-DENY",
+    "BEDROCK-US-44-1-ALLOW",
+    "BEDROCK-US-44-1-DENY",
+    "BEDROCK-US-44-2-ALLOW",
+    "BEDROCK-US-44-2-DENY",
+    "BEDROCK-US-44-3-ALLOW",
+    "BEDROCK-US-44-3-DENY",
+    "BEDROCK-US-44-4-ALLOW",
+    "BEDROCK-US-44-4-DENY",
+    "BEDROCK-US-44-5-ALLOW",
+    "BEDROCK-US-44-5-DENY",
+    "BEDROCK-US-45-1-ALLOW",
+    "BEDROCK-US-45-1-DENY",
+    "BEDROCK-US-45-2-ALLOW",
+    "BEDROCK-US-45-2-DENY",
+    "BEDROCK-US-45-3-ALLOW",
+    "BEDROCK-US-45-3-DENY",
+    "BEDROCK-US-46-1-ALLOW",
+    "BEDROCK-US-46-1-DENY",
+    "BEDROCK-US-46-2-ALLOW",
+    "BEDROCK-US-46-2-DENY",
+    "BEDROCK-US-46-3-ALLOW",
+    "BEDROCK-US-46-3-DENY",
+    "BEDROCK-US-47-1-ALLOW",
+    "BEDROCK-US-47-1-DENY",
+    "BEDROCK-US-47-2-ALLOW",
+    "BEDROCK-US-47-2-DENY",
+    "BEDROCK-US-47-3-ALLOW",
+    "BEDROCK-US-47-3-DENY",
+    "BEDROCK-US-48-1-ALLOW",
+    "BEDROCK-US-48-1-DENY",
+    "BEDROCK-US-48-2-ALLOW",
+    "BEDROCK-US-48-2-DENY",
+    "BEDROCK-US-48-3-ALLOW",
+    "BEDROCK-US-48-3-DENY",
+    "BEDROCK-US-48-4-ALLOW",
+    "BEDROCK-US-48-4-DENY",
+    "BEDROCK-US-48-5-ALLOW",
+    "BEDROCK-US-48-5-DENY"
+  ],
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "tested_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/agent_chat.py": "304a269f518034c7f3860ca7f50f93d4e4dd40efd028b02ab44b59c0bae945ca",
+      "apps/smart_helpdesk/smart_helpdesk/agent_tools.py": "5a6cc643dbccedb117a37593790b5889bf1f7e109a26a677142968cb843dc75d",
+      "apps/smart_helpdesk/smart_helpdesk/assistant.py": "09aa194e7b11b80d6adf92b72e11b8daec3b85eb31fffb39f298c984a2e75cc2",
+      "apps/smart_helpdesk/smart_helpdesk/agent_contracts/schemas/tool_contracts.schema.json": "0441ada41cb83dd41514f876634772838825c7c3522e5a9bd7f4f93a2057f482",
+      "scripts/tests/check_agent_chat.cjs": "5a19560bd1bdc5f409dd550882a6b6f55c7e9817688285155837eb6edac3ea1b"
+    }
+  },
+  "limitations": [
+    "30 cách diễn đạt tiếng Việt, mỗi câu chạy với vai trò đủ và thiếu quyền. Đây là kiểm định tuyến và tham số còn thiếu, chưa chạy tool khi chưa đủ hồ sơ."
+  ],
+  "commands": [
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --bedrock-matrix-only",
+      "exit_code": 0
+    }
+  ],
+  "evidence_archive": {
+    "directory": "chat-dynamic-bedrock-matrix-002",
+    "steps": "steps.json",
+    "screenshots": "screenshots/",
+    "step_count": 120
+  }
+}

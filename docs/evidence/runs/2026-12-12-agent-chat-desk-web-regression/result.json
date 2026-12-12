@@ -1,0 +1,81 @@
+{
+  "run_id": "2026-12-12-agent-chat-desk-web-regression",
+  "started_at": "2026-12-12T02:58:34.755Z",
+  "finished_at": "2026-12-12T02:58:45.289Z",
+  "task_ids": [
+    "CHAT-PAGES-01",
+    "CHAT-PAGES-02",
+    "CHAT-PAGES-03",
+    "CHAT-PAGES-04"
+  ],
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "tested_runtime_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/hooks.py": "a3e0c398919888a406d0b79be601a2127f262583e23b0348ae499922f666cca3",
+      "apps/smart_helpdesk/smart_helpdesk/staff_home.py": "e47a58265723c47660bba82ba695e45ae2f8a84218819bfb81452efa78a9aecf",
+      "apps/smart_helpdesk/smart_helpdesk/agent_policy.py": "4ea661bc27ec621833f34c4a6c6ff8abfb3ea38cc6edb4f98303cf89c8289042",
+      "apps/smart_helpdesk/smart_helpdesk/agent_chat.py": "b184c4e8400b376476d5efeac9b73450681b2f322482debd8d4b959aac8f8cfc",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/staff_common.js": "c6e7d888cd246dd50ca31dbd39d32fa60a939224b71d94d83f948f40ec185f4d",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/agent_chat.js": "5442b78ce5a3143dd4337d43ec23702647e60bbc5f0b08a91534f66552bf40d9",
+      "apps/smart_helpdesk/smart_helpdesk/public/css/agent_chat.css": "458fb890fc76f5cf29df100b8be54694d27b164ca06e8cd33176d33e153117a9",
+      "apps/smart_helpdesk/smart_helpdesk/public/css/staff_workspace.css": "7346fb6af6956d725eb1fd38ebd30cfc2f670bb16e193927b48d96790be65049",
+      "apps/smart_helpdesk/smart_helpdesk/templates/includes/shd_shell.html": "478c33a4de39ec8c35c8ca8688195e420a515f45cb317c1d8d9076d89a670bf5",
+      "apps/smart_helpdesk/smart_helpdesk/templates/includes/shd_chat.html": "a4dcc8a215ba1eec79d03efe28073cbce7abd2533d900b742c9c34ab9c3235ce"
+    }
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "transport": "Chrome DevTools Protocol"
+  },
+  "commands": [
+    {
+      "command": "bench build --app smart_helpdesk",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --routes-only",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "CHAT-PAGES-01",
+      "status": "PASS",
+      "expected": "KTV mở cùng popup từ cả ba trang",
+      "actual": "Popup duy nhất trên cả ba trang, nút reset tách khỏi khung nhập"
+    },
+    {
+      "test_id": "CHAT-PAGES-02",
+      "status": "PASS",
+      "expected": "Gửi từ trang Công việc và trang Tri thức dùng cùng luồng chat",
+      "actual": "Cùng API nhận câu hỏi và hỏi bổ sung theo đúng US"
+    },
+    {
+      "test_id": "CHAT-PAGES-03",
+      "status": "PASS",
+      "expected": "Trang Tri thức vẫn dựa trên quyền trợ lý của tài khoản",
+      "actual": "Quản lý có chat; reviewer và khách không có workflow trợ lý thì không thấy nút"
+    },
+    {
+      "test_id": "CHAT-PAGES-04",
+      "status": "PASS",
+      "expected": "Khung chat và nút reset ở màn hình nhỏ",
+      "actual": "Không tràn ở 390 px và reset bấm được"
+    }
+  ],
+  "overall_status": "PASS",
+  "errors": [],
+  "evidence_archive": {
+    "directory": "agent-chat-desk-web-regression",
+    "steps": "steps.json",
+    "screenshots": "screenshots/"
+  },
+  "limitations": [
+    "Kiểm bố cục và quyền trình duyệt trên dữ liệu demo. Các luồng ghi nghiệp vụ nằm ngoài phạm vi lần chạy."
+  ]
+}

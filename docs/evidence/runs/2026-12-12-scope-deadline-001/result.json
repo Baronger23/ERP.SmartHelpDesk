@@ -1,0 +1,113 @@
+{
+  "run_id": "2026-12-12-scope-deadline-001",
+  "started_at": "2026-12-12T04:09:53.457Z",
+  "finished_at": "2026-12-12T04:10:15.301Z",
+  "task_ids": [
+    "SCOPE-PM-WITH",
+    "SCOPE-PM-EMPTY",
+    "SCOPE-SLA-NULL"
+  ],
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "tested_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/ai_context.py": "60ff1767b76c7522be5018046588bd43a1d2556e3c652f53f5bbd3d1603898a1",
+      "apps/smart_helpdesk/smart_helpdesk/agent_tools.py": "26601eb8a7477d7f834b7180cd6af511102e86e5ff71b17140f3d8f208be2cd1",
+      "apps/smart_helpdesk/smart_helpdesk/agent_runtime.py": "3036f8e832b8c888985d01435233a58fabf9d26a5949f192fd83ba2af6c6287b",
+      "apps/smart_helpdesk/smart_helpdesk/agent_api.py": "3407d99a226533c37e203536983416e16f59c1ae727ed440c5795d6a4d18dc9d",
+      "apps/smart_helpdesk/smart_helpdesk/agent_contracts/schemas/tool_contracts.schema.json": "b5ff0b71b9b624f37dd53f22fb1d85054f4ec1755d9fdbca83198a9cd178e685",
+      "apps/smart_helpdesk/smart_helpdesk/tests/test_bedrock.py": "4aea3fd891142fb7ff4b806cfe3f925043642c7fd196fe2feb9573520c541f13",
+      "scripts/tests/check_agent_chat.cjs": "1b0c1f4b1c8efdac5061a7a44928bf8d426c773614885f7ea9d42bcb145c305e"
+    }
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "transport": "Chrome DevTools Protocol"
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --scope-deadline-only",
+      "exit_code": 0
+    },
+    {
+      "command": "Read completed scoped runs and archived PM result through agent_api.get_run",
+      "exit_code": 0,
+      "artifact": "run-readback.json"
+    },
+    {
+      "command": "env/bin/python -m unittest smart_helpdesk.tests.test_bedrock",
+      "exit_code": 0,
+      "passed": 25
+    }
+  ],
+  "results": [
+    {
+      "test_id": "SCOPE-PM-WITH",
+      "status": "PASS",
+      "expected": "Chỉ đọc finding và biên bản của kỳ bảo trì đang hỏi",
+      "run_id": "mmt85rabur",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_pm_findings",
+        "get_work_history",
+        "search_approved_knowledge"
+      ],
+      "actual": "Finding dẫn đúng mã kỳ và các biên bản cùng kỳ",
+      "document_ids": [
+        "taqostr1cf",
+        "tat54vv402"
+      ]
+    },
+    {
+      "test_id": "SCOPE-PM-EMPTY",
+      "status": "PASS",
+      "expected": "Chỉ đọc finding và biên bản của kỳ bảo trì đang hỏi",
+      "run_id": "mol0f6mhh7",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_pm_findings",
+        "get_work_history",
+        "search_approved_knowledge"
+      ],
+      "actual": "Kỳ trống trả thông báo rõ, dù cùng máy có finding ở kỳ khác",
+      "document_ids": [
+        "tavotil5bn"
+      ]
+    },
+    {
+      "test_id": "SCOPE-SLA-NULL",
+      "status": "PASS",
+      "expected": "Hạn khôi phục giữ nguyên theo hồ sơ gốc, kể cả khi chưa có hạn",
+      "run_id": "mqmqgffg8o",
+      "runtime": "PARTIAL",
+      "tools": [
+        "get_operational_risks"
+      ],
+      "actual": "Hạn của từng phiếu trùng hồ sơ gốc, giữ null khi hồ sơ trống",
+      "checked_present_deadlines": 0,
+      "document_ids": [
+        "tb3n7h510m",
+        "taop71altu"
+      ]
+    }
+  ],
+  "overall_status": "PASS",
+  "evidence_archive": {
+    "directory": "scope-deadline-001",
+    "steps": "steps.json",
+    "screenshots": "screenshots/",
+    "step_count": 6,
+    "originals": "scoped-originals.json",
+    "readback": "run-readback.json",
+    "historical_readback": "historical-readback.json"
+  },
+  "limitations": [
+    "Data được chọn theo phạm vi tài khoản và mối liên hệ giữa bản ghi. Snapshot hiện có chỉ chứa ca chưa có hạn; nhánh có hạn đã kiểm bằng unit test qua JSON Schema."
+  ]
+}

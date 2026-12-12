@@ -1,0 +1,81 @@
+{
+  "run_id": "2026-12-12-agent-chat-context-001",
+  "started_at": "2026-12-12T03:14:46.303Z",
+  "finished_at": "2026-12-12T03:15:03.997Z",
+  "task_ids": [
+    "CHAT-CONTEXT-01",
+    "CHAT-CONTEXT-02",
+    "CHAT-CONTEXT-03",
+    "CHAT-CONTEXT-04"
+  ],
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "tested_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/agent_chat.py": "93b5e4f79195640d3396a92680c41594e0077dbc3196298fb0d960bcb664f12d",
+      "apps/smart_helpdesk/smart_helpdesk/agent_policy.py": "4ea661bc27ec621833f34c4a6c6ff8abfb3ea38cc6edb4f98303cf89c8289042",
+      "scripts/tests/check_agent_chat.cjs": "88efe17b9a876c2a9bfe333acd64b03762aa6260cfcd92d94e22a7e137f3c563"
+    }
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "transport": "Chrome DevTools Protocol"
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --conversation-only",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "test_id": "CHAT-CONTEXT-01",
+      "status": "PASS",
+      "expected": "Trả lời mã WO là gì rồi dùng khung giờ và kỹ năng đã nhập",
+      "run_id": "mdr6v7ermt",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_entitlement_snapshot",
+        "get_eligible_technicians"
+      ],
+      "actual": "Tool kiểm lịch dùng đúng WO, 09:00–10:00 và compressor dù đã trả lời hai câu hỏi giải nghĩa.",
+      "document_ids": [
+        "8v627bmglm",
+        "mdr6v7ermt"
+      ]
+    },
+    {
+      "test_id": "CHAT-CONTEXT-02",
+      "status": "PASS",
+      "expected": "Hai câu hỏi đang dở giữ thông tin riêng khi chuyển nghiệp vụ",
+      "actual": "Ngày, giờ và kỹ năng chỉ thuộc câu hỏi lịch. Câu SOP vẫn yêu cầu mã thiết bị."
+    },
+    {
+      "test_id": "CHAT-CONTEXT-03",
+      "status": "PASS",
+      "expected": "Câu ngoài phạm vi và câu vượt quyền không tự nối lượt đang dở",
+      "actual": "Câu bị từ chối không chạy tra lịch. Câu quay lại khôi phục đúng thông tin chờ."
+    },
+    {
+      "test_id": "CHAT-CONTEXT-04",
+      "status": "PASS",
+      "expected": "Cuộc trò chuyện mới có ngữ cảnh riêng",
+      "actual": "Phiên mới cần nhập lại ngày, giờ, kỹ năng và mã lệnh."
+    }
+  ],
+  "evidence_archive": {
+    "directory": "agent-chat-context-001",
+    "steps": "steps.json",
+    "screenshots": "screenshots/"
+  },
+  "overall_status": "PASS",
+  "limitations": [
+    "Lượt kiểm lịch có trạng thái PARTIAL ở phần tổng hợp. Kiểm đã đối chiếu độc lập dữ liệu ngày giờ và kỹ năng do tool trả về."
+  ]
+}

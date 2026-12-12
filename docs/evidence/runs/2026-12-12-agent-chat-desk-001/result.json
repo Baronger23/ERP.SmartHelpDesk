@@ -1,0 +1,82 @@
+{
+  "run_id": "2026-12-12-agent-chat-desk-001",
+  "started_at": "2026-12-12T02:58:34.747Z",
+  "finished_at": "2026-12-12T02:59:22.165Z",
+  "task_ids": [
+    "CHAT-DESK-01",
+    "CHAT-DESK-02",
+    "CHAT-DESK-03",
+    "CHAT-DESK-04"
+  ],
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "tested_runtime_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/hooks.py": "a3e0c398919888a406d0b79be601a2127f262583e23b0348ae499922f666cca3",
+      "apps/smart_helpdesk/smart_helpdesk/staff_home.py": "e47a58265723c47660bba82ba695e45ae2f8a84218819bfb81452efa78a9aecf",
+      "apps/smart_helpdesk/smart_helpdesk/agent_policy.py": "4ea661bc27ec621833f34c4a6c6ff8abfb3ea38cc6edb4f98303cf89c8289042",
+      "apps/smart_helpdesk/smart_helpdesk/agent_chat.py": "b184c4e8400b376476d5efeac9b73450681b2f322482debd8d4b959aac8f8cfc",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/staff_common.js": "c6e7d888cd246dd50ca31dbd39d32fa60a939224b71d94d83f948f40ec185f4d",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/agent_chat.js": "5442b78ce5a3143dd4337d43ec23702647e60bbc5f0b08a91534f66552bf40d9",
+      "apps/smart_helpdesk/smart_helpdesk/public/css/agent_chat.css": "458fb890fc76f5cf29df100b8be54694d27b164ca06e8cd33176d33e153117a9",
+      "apps/smart_helpdesk/smart_helpdesk/public/css/staff_workspace.css": "7346fb6af6956d725eb1fd38ebd30cfc2f670bb16e193927b48d96790be65049",
+      "apps/smart_helpdesk/smart_helpdesk/templates/includes/shd_shell.html": "478c33a4de39ec8c35c8ca8688195e420a515f45cb317c1d8d9076d89a670bf5",
+      "apps/smart_helpdesk/smart_helpdesk/templates/includes/shd_chat.html": "a4dcc8a215ba1eec79d03efe28073cbce7abd2533d900b742c9c34ab9c3235ce"
+    }
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "transport": "Chrome DevTools Protocol"
+  },
+  "commands": [
+    {
+      "command": "bench build --app smart_helpdesk",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --desk-only",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "CHAT-DESK-01",
+      "status": "FAIL",
+      "expected": "Chat và nút thao tác nằm cạnh nhau trên trang chủ Desk và M01–M10",
+      "actual": "locator.waitFor: Timeout 18000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#body .page-head:visible .title-text').first() to be visible\u001b[22m\n"
+    },
+    {
+      "test_id": "CHAT-DESK-02",
+      "status": "FAIL",
+      "expected": "Mở chat khi xem trang danh sách và biểu mẫu nghiệp vụ ở 1280 px",
+      "actual": "Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "test_id": "CHAT-DESK-03",
+      "status": "PASS",
+      "expected": "Ở 390 px hộp chat nằm trong màn hình và trả lại trang module khi đóng",
+      "actual": "Hộp thoại ở 390 px và đóng về đúng module M05"
+    },
+    {
+      "test_id": "CHAT-DESK-04",
+      "status": "FAIL",
+      "expected": "Chat Desk dùng đúng quyền và giữ hội thoại khi đổi module",
+      "actual": "locator.waitFor: Timeout 18000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#body .page-head:visible .title-text').first() to be visible\u001b[22m\n"
+    }
+  ],
+  "overall_status": "FAIL",
+  "errors": [],
+  "evidence_archive": {
+    "directory": "agent-chat-desk-001",
+    "steps": "steps.json",
+    "screenshots": "screenshots/"
+  },
+  "limitations": [
+    "Kiểm bố cục và quyền trình duyệt trên dữ liệu demo. Các luồng ghi nghiệp vụ nằm ngoài phạm vi lần chạy.",
+    "Bộ kiểm cũ đợi lớp tiêu đề không có trên Workspace và gửi Escape khi focus đã rời chat."
+  ]
+}

@@ -15,6 +15,111 @@ Chưa ghi nhận merge hoặc triển khai live. Agent phải kiểm Git/runtime
 lại trước thao tác tiếp theo. Code nằm ở `D:\PROJECT\ERP.SmartHelpDesk`; workspace
 ERPNext upstream trước đó là repo khác, không dùng để viết custom app này.
 
+## Chat nhanh cho Trợ lý nghiệp vụ — 12/12/2026
+
+Đã triển khai popup chỉ tra cứu, nhận diện US-41–48 phía server và hỏi lại khi
+thiếu hoặc trùng mã hồ sơ. Chrome trên site demo `8001` xác minh 16 ca, gồm
+quyền KTV, ranh giới phiên, số liệu kho và bố cục mobile. Xem
+[quyết định phân quyền](../design/ai_architecture/07_security_and_human_approval.md)
+và [kết quả kiểm](../evidence/runs/2026-12-12-agent-chat-002/result.json).
+
+Lượt rà guardrail bổ sung sửa câu ngoài chủ đề lẫn mã máy, phân biệt báo cáo
+lỗi với KPI, ngăn dùng lại mã cũ hoặc tự điền sai vật tư/kho khi người dùng
+đã nêu mã. Chrome DevTools kiểm 54 ca và thêm 64 tổ hợp vai trò–nghiệp vụ
+qua API thật. Đối chiếu MariaDB xác nhận 44 câu hỏi cần chặn hoặc làm rõ
+không phát sinh lượt, còn 12 lượt chạy đều chỉ đọc.
+[Bằng chứng guardrail](../evidence/runs/2026-12-12-agent-chat-guardrails-002/result.json).
+
+Popup nay dùng chung trên Trợ lý nghiệp vụ, Công việc của tôi và Tri thức kỹ
+thuật. Chrome xác nhận bốn ca về bố cục, gửi câu hỏi và hiển thị theo quyền.
+Ma trận quyền 64 tổ hợp đạt sau khi dùng chung điều kiện hiển thị.
+[Bằng chứng dùng chung popup](../evidence/runs/2026-12-12-agent-chat-pages-001/result.json).
+
+Desk có nút **Hỏi trợ lý** ở Smart Helpdesk, M01–M10 và các trang chuyên biệt
+của app. Chrome kiểm bốn ca về điều hướng, vùng thao tác cạnh cột chat, biểu mẫu
+ở 1280 px, hộp thoại ở 390 px và quyền KTV. Bốn ca hồi quy trên các trang nhân
+viên cũng đạt.
+[Kiểm Desk](../evidence/runs/2026-12-12-agent-chat-desk-003/result.json) ·
+[Hồi quy trang nhân viên](../evidence/runs/2026-12-12-agent-chat-desk-web-regression/result.json).
+
+Chat trả lời câu hỏi giải nghĩa mã và giữ riêng thông tin đang chờ của từng
+nghiệp vụ. Chrome kiểm bốn ca, gồm đối chiếu đúng WO, khoảng giờ và kỹ năng
+sau khi tiếp tục tra lịch. 38 ca hồi quy guardrail đạt.
+[Kiểm ngữ cảnh](../evidence/runs/2026-12-12-agent-chat-context-001/result.json) ·
+[Hồi quy guardrail](../evidence/runs/2026-12-12-agent-chat-context-guardrails/result.json).
+
+Đã xử lý cách nói “điều tra lịch làm” và câu gộp “mã lệnh công việc là gì
+kiếm ở đâu”. Chrome kiểm lại bốn ca giữ ngữ cảnh và 38 ca guardrail.
+[Kiểm câu hỏi thực tế](../evidence/runs/2026-12-12-agent-chat-context-002/result.json) ·
+[Hồi quy guardrail](../evidence/runs/2026-12-12-agent-chat-context-guardrails-002/result.json).
+
+Các câu chưa nhận diện được bằng quy tắc cục bộ dùng Bedrock để phân loại
+nghiệp vụ hoặc trường cần giải nghĩa. Server kiểm JSON, quyền và tham số trước
+khi tra cứu. Chrome đã kiểm sáu ca ngữ cảnh và diễn đạt, cùng 38 ca hồi quy.
+17 kiểm thử Bedrock có mô phỏng đạt, gồm đầu ra sai schema và lỗi nhà cung cấp.
+[Kiểm diễn đạt mới](../evidence/runs/2026-12-12-agent-chat-semantic-002/result.json) ·
+[Hồi quy guardrail](../evidence/runs/2026-12-12-agent-chat-semantic-guardrails-002/result.json).
+
+Ma trận Chrome với ba cách hỏi tự nhiên cho mỗi US-41–48 đạt 42/48.
+US-42, US-44 và US-48 có ca định tuyến sai hoặc làm rõ chung. Ba ca thiếu
+quyền trả làm rõ chung thay vì từ chối. MariaDB xác nhận không có lượt xử lý
+được tạo cho các câu trong lần chạy này.
+[Ma trận Bedrock US-41–48](../evidence/runs/2026-12-12-bedrock-us41-48-001/result.json).
+
+Tiêu chí Bedrock tách lịch sử một máy khỏi phát hiện PM, kiểm độ phù hợp
+linh kiện khỏi tính lượng cần mua, và nguy cơ trễ cam kết khỏi lịch nhân sự.
+Máy chủ giữ mã nghiệp vụ để kiểm quyền kể cả khi model kèm trường gợi ý.
+Trên cổng 8001, lượt kiểm lại đạt 60/60, gồm cả sáu ca lỗi cũ và 12 lượt với
+cách diễn đạt mới. MariaDB ghi nhận 0 lượt tra cứu cho 30 câu thử. Bộ
+guardrail đạt 38/38 và kiểm thử Bedrock đạt 21/21. Bộ hội thoại đạt 5/6
+trong lượt kiểm cuối. Câu ngoài nghiệp vụ về nấu ăn nhận câu hỏi làm rõ
+và dừng trước tra cứu.
+[Ma trận sau sửa](../evidence/runs/2026-12-12-bedrock-us41-48-004/result.json) ·
+[Guardrail](../evidence/runs/2026-12-12-bedrock-route-guardrails-002/result.json) ·
+[Hội thoại](../evidence/runs/2026-12-12-bedrock-route-conversation-002/result.json).
+
+US-42 giữ lệnh sửa có thời điểm khôi phục gần nhất trong cửa sổ lịch sử 5 lệnh.
+Lớp trả lời US-41–48 dùng mã nguồn do Bedrock xếp và dữ kiện do server dựng.
+Chrome cổng 8001 xác minh cả ba ca, gồm máy DEMO-AIR-001 có biên bản thay lọc,
+máy thiếu biên bản và mở lại lượt cũ. 16 ca hồi quy trình duyệt và 23 kiểm thử
+Bedrock đạt. API US-42 trực tiếp cũng trả đúng biên bản ca sửa qua HTTP.
+[Kiểm lịch sử sửa](../evidence/runs/2026-12-12-grounding-repair-001/result.json) ·
+[Hồi quy US-41–48](../evidence/runs/2026-12-12-grounding-us41-48-regression/result.json).
+
+Đối chiếu Chrome với hồ sơ gốc trên cổng 8001 đạt 15/17 ca. Tám ca chuẩn
+US-41–48 khớp trường đối chiếu. Hai nguồn tri thức mâu thuẫn được báo rõ
+và đã thu hồi sau kiểm. Còn lỗi US-46 dẫn finding của kỳ khác vào kỳ
+chưa có finding, và US-48 gán giờ tiếp nhận vào `deadline` của tool khi
+hạn khôi phục đang trống. Mã lượt, dữ liệu đối chiếu và ảnh lưu trong
+[bằng chứng tổng hợp](../evidence/runs/2026-12-12-source-audit-us41-48-003/result.json).
+
+US-46 đã giới hạn finding và biên bản theo kỳ được chọn. US-48 dùng
+trường hạn khôi phục và trả `null` khi hồ sơ trống. Browser cổng 8001
+đạt cả ba ca chọn tự động từ dữ liệu trong quyền đọc. Bộ hồi quy
+US-41–48 đạt 16/16 và bộ kiểm Python đạt 25/25, gồm trường hợp có hạn
+và trường hợp trống hạn qua JSON Schema.
+[Phạm vi kỳ và hạn](../evidence/runs/2026-12-12-scope-deadline-001/result.json) ·
+[Hồi quy](../evidence/runs/2026-12-12-scope-deadline-regression/result.json).
+
+Gợi ý trong chat dùng định dạng và cách tìm trường trên site hiện tại.
+US-46 dẫn nhãn mức độ và trạng thái gốc, với phân loại `null` khi chưa có
+ánh xạ. Chrome cổng 8001 đạt ba ca về nhập lịch, tra vật tư và finding có
+nhãn mới sinh khi kiểm. Ba ca hồi quy phạm vi kỳ và hạn, 54 ca hồi quy
+chat và phân quyền, cùng 26 kiểm thử Python đều đạt. Ma trận Bedrock đạt
+60/60 khi hỏi 30 cách diễn đạt với vai trò đủ quyền và thiếu quyền.
+[Gợi ý và nhãn mới](../evidence/runs/2026-12-12-chat-dynamic-data-003/result.json) ·
+[Phạm vi kỳ và hạn](../evidence/runs/2026-12-12-chat-dynamic-pm-regression-002/result.json) ·
+[Hồi quy chat](../evidence/runs/2026-12-12-chat-dynamic-regression-003/result.json) ·
+[Ma trận Bedrock](../evidence/runs/2026-12-12-chat-dynamic-bedrock-matrix-002/result.json).
+
+## Nghiệm thu Trợ lý và Tri thức trên site demo — 11/12/2026
+
+Trên `shd-test.fresh.localhost:8001`, Chrome kiểm đủ US-41–48, năm luồng duyệt
+và lưu nháp, các ca chặn truy cập và vòng đời nguồn PDF chữ, PDF scan, Markdown.
+Hai lượt đối chiếu hoàn tất 24 ca theo phạm vi demo. Quy tắc tách tác giả khỏi
+người công bố đã được xác nhận. Nguồn QA đã thu hồi sau khi kiểm trích dẫn và
+quyền đọc lại. [Kết quả và giới hạn](../evidence/runs/2026-12-11-shd-ai-full-001/result.json).
+
 ## Nhánh tích hợp nhóm — 08/12/2026
 
 `codex/team-integration` chứa Portal và AI tại `4b9135b`, nhánh B tại

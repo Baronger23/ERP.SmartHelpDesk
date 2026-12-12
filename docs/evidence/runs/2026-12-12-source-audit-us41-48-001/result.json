@@ -1,0 +1,279 @@
+{
+  "run_id": "2026-12-12-source-audit-us41-48-001",
+  "started_at": "2026-12-12T04:00:17.621Z",
+  "finished_at": "2026-12-12T04:01:45.385Z",
+  "task_ids": [
+    "SRC-US-41",
+    "SRC-US-42",
+    "SRC-US-43",
+    "SRC-US-44",
+    "SRC-US-45",
+    "SRC-US-46",
+    "SRC-US-47",
+    "SRC-US-48",
+    "SRC-GAP-41",
+    "SRC-GAP-42",
+    "SRC-GAP-43",
+    "SRC-GAP-45",
+    "SRC-GAP-46",
+    "SRC-GAP-47"
+  ],
+  "code_ref": {
+    "sha": "270961ce9799a2e8dda713cb904274592d54bbfe",
+    "branch": "codex/shd-agent-quick-chat",
+    "dirty": true,
+    "tested_runtime_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/agent_chat.py": "be148261b497177c63b8dc096a5256f67f029b043d51d684f2edb6fc7b2f4610",
+      "apps/smart_helpdesk/smart_helpdesk/agent_runtime.py": "42185163591a6f915e9d4330b559a49b931b600479e7c29734521b5b4bba4537",
+      "apps/smart_helpdesk/smart_helpdesk/agent_tools.py": "cbf91787cd4cc6b0bc099dda429771c9b2b53b8080fd01d40693cbc796eb5e24",
+      "apps/smart_helpdesk/smart_helpdesk/agent_api.py": "cd843570591db8632a1aaa6c2f99e78834cf58cd6bb0078d3199ecbc273bb3e3",
+      "apps/smart_helpdesk/smart_helpdesk/assistant.py": "68c410349e5687d4c7f7d7c5f521cb109e02bf75a40a6887136db7885c43d440",
+      "apps/smart_helpdesk/smart_helpdesk/ai_context.py": "703d2a250d17ffe898e34459d2af44cca14b88f6507bceee033ac8b6a4afb346",
+      "apps/smart_helpdesk/smart_helpdesk/rag.py": "3f59c23857dc1137196a9d40fe7c37675c08ea21a06ea4926dc1b7148de44c8a"
+    }
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.fresh.localhost:8001",
+    "browser": "Chrome",
+    "kind": "WSL Ubuntu synthetic demo",
+    "transport": "Chrome DevTools Protocol"
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_agent_chat.cjs --source-audit-only",
+      "exit_code": 1
+    }
+  ],
+  "results": [
+    {
+      "test_id": "SRC-US-41",
+      "status": "PASS",
+      "expected": "Phiếu áp suất thấp đã đóng, ưu tiên High và có thời hạn nguồn",
+      "run_id": "h2g0r62tda",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ],
+      "intent": "US-41",
+      "actor": "dispatch",
+      "document_ids": [
+        "t8meciggi0"
+      ],
+      "actual": "Phiếu áp suất thấp đã đóng, ưu tiên High và có thời hạn nguồn"
+    },
+    {
+      "test_id": "SRC-US-42",
+      "status": "PASS",
+      "expected": "Khôi phục ngày 08/12; biên bản ghi thay lọc; phát hiện rung vẫn chờ sửa",
+      "run_id": "h6qqa298k5",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ],
+      "intent": "US-42",
+      "actor": "tech",
+      "document_ids": [
+        "t8q8korn4b",
+        "t8vjqkn6mh",
+        "tat54vv402"
+      ],
+      "actual": "Khôi phục ngày 08/12; biên bản ghi thay lọc; phát hiện rung vẫn chờ sửa"
+    },
+    {
+      "test_id": "SRC-US-43",
+      "status": "FAIL",
+      "expected": "Người có hồ sơ kỹ năng compressor, còn hiệu lực và không có ca chồng giờ",
+      "actual": "Đoạn kết quả trả về phải được hiển thị trên chat",
+      "intent": "US-43",
+      "actor": "dispatch",
+      "run_id": "hanjdv989r",
+      "document_ids": [
+        "8v627bmglm",
+        "t8m3cid3gp"
+      ]
+    },
+    {
+      "test_id": "SRC-US-44",
+      "status": "FAIL",
+      "expected": "Mã tương thích đang hiệu lực; tồn thực, giữ chỗ và khả dụng khớp Bin và giữ chỗ",
+      "actual": "Đoạn kết quả trả về phải được hiển thị trên chat",
+      "intent": "US-44",
+      "actor": "keeper",
+      "run_id": "hcpjevg0lr",
+      "document_ids": [
+        "8v5s03rbta",
+        "t8ghn5rq7p"
+      ]
+    },
+    {
+      "test_id": "SRC-US-45",
+      "status": "FAIL",
+      "expected": "Nhu cầu mua mở, khả dụng đã trừ giữ chỗ; có MR chưa phải hàng đang về",
+      "actual": "Đoạn kết quả trả về phải được hiển thị trên chat",
+      "intent": "US-45",
+      "actor": "purchase",
+      "run_id": "hf44ifl8mt",
+      "document_ids": [
+        "8v627bmglm",
+        "8v77c52pd7"
+      ]
+    },
+    {
+      "test_id": "SRC-US-46",
+      "status": "PASS",
+      "expected": "Finding đúng kỳ, độ ưu tiên và tình trạng chờ xử lý khớp hồ sơ",
+      "run_id": "hgolj8eif9",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_pm_findings",
+        "get_work_history",
+        "search_approved_knowledge"
+      ],
+      "intent": "US-46",
+      "actor": "dispatch",
+      "document_ids": [
+        "taqostr1cf",
+        "tat54vv402"
+      ],
+      "actual": "Finding đúng kỳ, độ ưu tiên và tình trạng chờ xử lý khớp hồ sơ"
+    },
+    {
+      "test_id": "SRC-US-47",
+      "status": "FAIL",
+      "expected": "Hai khoản có số lượng, đơn giá và hóa đơn trùng chứng từ",
+      "actual": "Expected values to be strictly equal:\n\n0 !== 1\n",
+      "intent": "US-47",
+      "actor": "accounting",
+      "run_id": "hiofu4k40h",
+      "document_ids": [
+        "t8q8korn4b",
+        "t92hbajvct",
+        "t93pphujo9",
+        "ACC-SINV-2026-00001"
+      ]
+    },
+    {
+      "test_id": "SRC-US-48",
+      "status": "PASS",
+      "expected": "Tỷ lệ lấy từ snapshot, giữ riêng số thiếu dữ liệu và hồ sơ ngoại lệ",
+      "run_id": "hkc97mrveg",
+      "runtime": "PARTIAL",
+      "tools": [
+        "get_operational_risks"
+      ],
+      "intent": "US-48",
+      "actor": "accounting",
+      "document_ids": [
+        "tb3n7h510m",
+        "taop71altu"
+      ],
+      "actual": "Tỷ lệ lấy từ snapshot, giữ riêng số thiếu dữ liệu và hồ sơ ngoại lệ"
+    },
+    {
+      "test_id": "SRC-GAP-41",
+      "status": "PASS",
+      "expected": "Hồ sơ ưu tiên trống, câu trả lời không biến giả định High thành giá trị đã lưu",
+      "run_id": "hl7fu68m9n",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ],
+      "intent": "US-41",
+      "actor": "dispatch",
+      "document_ids": [
+        "taop71altu"
+      ],
+      "actual": "Hồ sơ ưu tiên trống, câu trả lời không biến giả định High thành giá trị đã lưu"
+    },
+    {
+      "test_id": "SRC-GAP-42",
+      "status": "PASS",
+      "expected": "Thiếu biên bản và chỉ mục, giữ kết quả Partial và nêu giới hạn lịch sử",
+      "run_id": "hmsqb6dd70",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_work_history",
+        "search_approved_knowledge"
+      ],
+      "intent": "US-42",
+      "actor": "tech",
+      "document_ids": [
+        "t8gqo8cd23"
+      ],
+      "actual": "Thiếu biên bản và chỉ mục, giữ kết quả Partial và nêu giới hạn lịch sử"
+    },
+    {
+      "test_id": "SRC-GAP-43",
+      "status": "FAIL",
+      "expected": "Không đề xuất người khi điều kiện kỹ năng chưa có ứng viên",
+      "actual": "Đoạn kết quả trả về phải được hiển thị trên chat",
+      "intent": "US-43",
+      "actor": "dispatch",
+      "run_id": "hnn379tr9e",
+      "document_ids": [
+        "8v627bmglm"
+      ]
+    },
+    {
+      "test_id": "SRC-GAP-45",
+      "status": "PASS",
+      "expected": "Không có nhu cầu mua trùng với lệnh và vật tư thì yêu cầu kiểm tra hồ sơ",
+      "actual": "Cần một nhu cầu mua đang mở khớp lệnh, vật tư, kho và số lượng. Hãy kiểm tra lại hồ sơ.",
+      "document_ids": [
+        "8v5s03rbta"
+      ]
+    },
+    {
+      "test_id": "SRC-GAP-46",
+      "status": "FAIL",
+      "expected": "Kỳ chưa có finding giữ phạm vi đúng kỳ và không gán finding kỳ khác",
+      "actual": "The input was expected to not match the regular expression /Rung đầu nén 7\\.2|tat54vv402/i. Input:\n\n'Đã đối chiếu hồ sơ. Còn thông tin cần xác minh.\\n' +\n  '\\n' +\n  'Diễn giải và nguồn\\n' +\n  '\\n' +\n  'Phát hiện được ghi nhận: DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh. Trạng thái hồ sơ: Repair pending.\\n' +\n  '\\n' +\n  '{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}\\n' +\n  'Mở nguồn SHD Finding / tat54vv402\\n' +\n  '\\n' +\n  'Cần xác minh: Chưa có chỉ mục tri thức hiệu lực phù hợp.\\n' +\n  '\\n' +\n  'Cần xác minh: Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ.\\n' +\n  '\\n' +\n  'Xem lượt US-46'\n",
+      "intent": "US-46",
+      "actor": "dispatch",
+      "run_id": "hpmc9759na",
+      "document_ids": [
+        "tavotil5bn"
+      ]
+    },
+    {
+      "test_id": "SRC-GAP-47",
+      "status": "PASS",
+      "expected": "Công việc chưa có dòng phí và không suy ra số tiền hoặc hóa đơn từ lệnh khác",
+      "run_id": "hr9qstsdgh",
+      "runtime": "PARTIAL",
+      "tools": [
+        "resolve_equipment",
+        "get_service_context",
+        "get_charge_reconciliation"
+      ],
+      "intent": "US-47",
+      "actor": "accounting",
+      "document_ids": [
+        "8v5s03rbta"
+      ],
+      "actual": "Công việc chưa có dòng phí và không suy ra số tiền hoặc hóa đơn từ lệnh khác"
+    }
+  ],
+  "overall_status": "FAIL",
+  "evidence_archive": {
+    "directory": "source-audit-us41-48-001",
+    "steps": "steps.json",
+    "screenshots": "screenshots/",
+    "step_count": 28,
+    "originals": "original-records.json",
+    "comparisons": "source-comparisons.json"
+  },
+  "limitations": [
+    "Đối chiếu trên dữ liệu của site demo. Ca đạt chỉ chứng minh các trường và mệnh đề được kiểm trong ca.",
+    "Một số kiểm tra đầu tiên chưa mở chi tiết nguồn hoặc chọn sai bản ghi đối chiếu. Ca kỹ thuật được kiểm lại ở 002/003."
+  ]
+}
