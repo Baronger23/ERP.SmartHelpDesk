@@ -1,0 +1,801 @@
+{
+  "checks": [
+    {
+      "check": "Material exact source and scope",
+      "status": "PASS"
+    },
+    {
+      "check": "Material quantity cost rate correct",
+      "status": "PASS"
+    },
+    {
+      "check": "Material actor and status",
+      "status": "PASS"
+    },
+    {
+      "check": "Material one charge no invoice",
+      "status": "PASS"
+    },
+    {
+      "check": "Time exact source and scope",
+      "status": "PASS"
+    },
+    {
+      "check": "Time quantity cost rate correct",
+      "status": "PASS"
+    },
+    {
+      "check": "Time actor and status",
+      "status": "PASS"
+    },
+    {
+      "check": "Time one charge no invoice",
+      "status": "PASS"
+    },
+    {
+      "check": "Time actual vs billable hours retained",
+      "status": "PASS"
+    },
+    {
+      "check": "Time cost confirmed by accountant with basis",
+      "status": "PASS"
+    },
+    {
+      "check": "Material use and issue unchanged",
+      "status": "PASS"
+    },
+    {
+      "check": "G37 spare hold retained",
+      "status": "PASS"
+    },
+    {
+      "check": "Exactly two browser commands by Thao",
+      "status": "PASS"
+    },
+    {
+      "check": "Three events charge and labor basis",
+      "status": "PASS"
+    },
+    {
+      "check": "Material source list closed after charge",
+      "status": "PASS"
+    },
+    {
+      "check": "Material direct preview already reconciled locked",
+      "status": "PASS"
+    },
+    {
+      "check": "Time source list closed after charge",
+      "status": "PASS"
+    },
+    {
+      "check": "Time direct preview already reconciled locked",
+      "status": "PASS"
+    },
+    {
+      "check": "Post queries create no records",
+      "status": "PASS"
+    },
+    {
+      "check": "No leftover login file",
+      "status": "PASS"
+    }
+  ],
+  "sources": [
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:04:53.353391+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "work_order_id": "mfarpqigkm",
+        "work_order_title": "Minh An G5 — Báo giá thay1gioăng G-37, mang1dự phòng",
+        "source_type": "Material",
+        "complete": true,
+        "sources": []
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:04:53.515489+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "work_order_id": "va2kkorsqn",
+        "work_order_title": "Minh An G38 — Đối soát công thay gioăng theo giờ",
+        "source_type": "Time",
+        "complete": true,
+        "sources": []
+      }
+    }
+  ],
+  "responses": [
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:04:53.499606+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "work_order": {
+          "doctype": "SHD Work Order",
+          "name": "mfarpqigkm",
+          "revision": 5,
+          "modified": "2026-12-12T04:49:56.264005+07:00"
+        },
+        "work_order_title": "Minh An G5 — Báo giá thay1gioăng G-37, mang1dự phòng",
+        "source": {
+          "doctype": "SHD Material Use",
+          "name": "pcoo6b2iug",
+          "revision": 1,
+          "modified": "2026-12-12T04:52:15.262594+07:00"
+        },
+        "source_type": "Material",
+        "item": "GIOANG-G37-UI-001",
+        "item_name": "Gioăng G-37 — Dự toán và đối soát",
+        "uom": "Cái",
+        "quantity": "1.0",
+        "actual_hours": null,
+        "currency": "VND",
+        "unit_cost": "100000.0",
+        "labor_cost_rate": null,
+        "cost": "100000.00",
+        "recommended_rate": "150000",
+        "fee_value_unrounded": "150000.0",
+        "billing_policy": "Billable",
+        "policies": [
+          {
+            "value": "Billable",
+            "allowed": false,
+            "problems": [
+              "APPROVED_QUANTITY_EXCEEDED"
+            ]
+          },
+          {
+            "value": "Warranty",
+            "allowed": false,
+            "problems": [
+              "NOT_INCLUDED_IN_ENTITLEMENT"
+            ]
+          },
+          {
+            "value": "Goodwill",
+            "allowed": false,
+            "problems": [
+              "MANAGER_REQUIRED"
+            ]
+          }
+        ],
+        "estimate": {
+          "doctype": "SHD Estimate",
+          "name": "o1a8gtnrlt",
+          "revision": 2,
+          "modified": "2026-12-12T04:51:08.409073+07:00"
+        },
+        "approval": {
+          "is_current": true,
+          "within_time": true,
+          "binding_matches": true,
+          "money_profile_matches": true,
+          "authority_valid": true,
+          "valid": true,
+          "reason_codes": []
+        },
+        "approved_quantity": "1",
+        "already_billable_quantity": "1.0",
+        "can_reconcile": false,
+        "problems": [
+          "APPROVED_QUANTITY_EXCEEDED",
+          "SOURCE_ALREADY_RECONCILED"
+        ],
+        "existing_charge": {
+          "doctype": "SHD Charge",
+          "name": "ba2vembldr",
+          "revision": 1,
+          "modified": "2026-12-12T09:01:17.055291+07:00"
+        }
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:04:53.523448+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "work_order": {
+          "doctype": "SHD Work Order",
+          "name": "va2kkorsqn",
+          "revision": 4,
+          "modified": "2026-12-12T05:02:21.217570+07:00"
+        },
+        "work_order_title": "Minh An G38 — Đối soát công thay gioăng theo giờ",
+        "source": {
+          "doctype": "SHD Time Log",
+          "name": "7hbqcuc89q",
+          "revision": 2,
+          "modified": "2026-12-12T09:03:23.805803+07:00"
+        },
+        "source_type": "Time",
+        "item": "GIO-CONG-G38-UI-001",
+        "item_name": "Công thay gioăng — tính theo giờ",
+        "uom": "giờ",
+        "quantity": "0.05",
+        "actual_hours": "0.1",
+        "currency": "VND",
+        "unit_cost": null,
+        "labor_cost_rate": "100000",
+        "cost": "10000.0",
+        "recommended_rate": "300000",
+        "fee_value_unrounded": "15000.00",
+        "billing_policy": "Billable",
+        "policies": [
+          {
+            "value": "Billable",
+            "allowed": true,
+            "problems": []
+          },
+          {
+            "value": "Warranty",
+            "allowed": false,
+            "problems": [
+              "NOT_INCLUDED_IN_ENTITLEMENT"
+            ]
+          },
+          {
+            "value": "Goodwill",
+            "allowed": false,
+            "problems": [
+              "MANAGER_REQUIRED"
+            ]
+          }
+        ],
+        "estimate": {
+          "doctype": "SHD Estimate",
+          "name": "va3pc9didr",
+          "revision": 2,
+          "modified": "2026-12-12T05:02:21.121567+07:00"
+        },
+        "approval": {
+          "is_current": true,
+          "within_time": true,
+          "binding_matches": true,
+          "money_profile_matches": true,
+          "authority_valid": true,
+          "valid": true,
+          "reason_codes": []
+        },
+        "approved_quantity": "1",
+        "already_billable_quantity": "0.05",
+        "can_reconcile": false,
+        "problems": [
+          "SOURCE_ALREADY_RECONCILED"
+        ],
+        "existing_charge": {
+          "doctype": "SHD Charge",
+          "name": "chmr2rks94",
+          "revision": 1,
+          "modified": "2026-12-12T09:03:23.844468+07:00"
+        }
+      }
+    }
+  ],
+  "finance": [
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:04:53.510499+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "work_order": {
+          "doctype": "SHD Work Order",
+          "name": "mfarpqigkm",
+          "revision": 5,
+          "modified": "2026-12-12T04:49:56.264005+07:00"
+        },
+        "currency": "VND",
+        "charges": [
+          {
+            "source": {
+              "doctype": "SHD Charge",
+              "name": "ba2vembldr",
+              "revision": 1,
+              "modified": "2026-12-12T09:01:17.055291+07:00"
+            },
+            "status": "Reconciled",
+            "source_type": "Material",
+            "source_name": "pcoo6b2iug",
+            "item": "GIOANG-G37-UI-001",
+            "item_name": "Gioăng G-37 — Dự toán và đối soát",
+            "uom": "Cái",
+            "billing_policy": "Billable",
+            "quantity": "1.0",
+            "rate": "150000.0",
+            "cost": "100000.0",
+            "invoice": null
+          }
+        ],
+        "invoices": [],
+        "comparison": {
+          "complete": true,
+          "current_estimate_id": "o1a8gtnrlt",
+          "current_estimate": {
+            "source": {
+              "doctype": "SHD Estimate",
+              "name": "o1a8gtnrlt",
+              "revision": 2,
+              "modified": "2026-12-12T04:51:08.409073+07:00"
+            },
+            "status": "Approved",
+            "amount": "150000.0",
+            "currency": "VND",
+            "expires_at": "2026-12-14 18:00:00",
+            "approved_by": "minhan.linh.khach@example.invalid",
+            "approved_at": "2026-12-12 04:51:08.408694",
+            "approval": {
+              "is_current": true,
+              "within_time": true,
+              "binding_matches": true,
+              "money_profile_matches": true,
+              "authority_valid": true,
+              "valid": true,
+              "reason_codes": []
+            },
+            "lines_valid": true,
+            "lines": [
+              {
+                "item": "GIOANG-G37-UI-001",
+                "quantity": "1",
+                "rate": "150000",
+                "uom": "Cái",
+                "item_name": "Gioăng G-37 — Dự toán và đối soát",
+                "item_source": {
+                  "doctype": "Item",
+                  "name": "GIOANG-G37-UI-001",
+                  "revision": null,
+                  "modified": "2026-12-12T04:47:15.525470+07:00"
+                }
+              }
+            ],
+            "previous_source": null,
+            "comparison": null
+          },
+          "estimates": [
+            {
+              "source": {
+                "doctype": "SHD Estimate",
+                "name": "o1a8gtnrlt",
+                "revision": 2,
+                "modified": "2026-12-12T04:51:08.409073+07:00"
+              },
+              "status": "Approved",
+              "amount": "150000.0",
+              "currency": "VND",
+              "expires_at": "2026-12-14 18:00:00",
+              "approved_by": "minhan.linh.khach@example.invalid",
+              "approved_at": "2026-12-12 04:51:08.408694",
+              "approval": {
+                "is_current": true,
+                "within_time": true,
+                "binding_matches": true,
+                "money_profile_matches": true,
+                "authority_valid": true,
+                "valid": true,
+                "reason_codes": []
+              },
+              "lines_valid": true,
+              "lines": [
+                {
+                  "item": "GIOANG-G37-UI-001",
+                  "quantity": "1",
+                  "rate": "150000",
+                  "uom": "Cái",
+                  "item_name": "Gioăng G-37 — Dự toán và đối soát",
+                  "item_source": {
+                    "doctype": "Item",
+                    "name": "GIOANG-G37-UI-001",
+                    "revision": null,
+                    "modified": "2026-12-12T04:47:15.525470+07:00"
+                  }
+                }
+              ],
+              "previous_source": null,
+              "comparison": null
+            }
+          ],
+          "has_more_estimates": false,
+          "lines": [
+            {
+              "item": "GIOANG-G37-UI-001",
+              "item_name": "Gioăng G-37 — Dự toán và đối soát",
+              "item_source": {
+                "doctype": "Item",
+                "name": "GIOANG-G37-UI-001",
+                "revision": null,
+                "modified": "2026-12-12T04:47:15.525470+07:00"
+              },
+              "uom": "Cái",
+              "reference_qty": "1",
+              "reference_rate": "150000",
+              "billable_qty": "1.0",
+              "draft_linked_qty": "0",
+              "submitted_linked_qty": "0",
+              "remaining_reference_qty": "0",
+              "exceeds_quantity": false,
+              "rates_match": true,
+              "currency_consistent": true,
+              "fee_value_unrounded": "150000.00"
+            }
+          ],
+          "invoice_totals": []
+        }
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:04:53.532597+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "work_order": {
+          "doctype": "SHD Work Order",
+          "name": "va2kkorsqn",
+          "revision": 4,
+          "modified": "2026-12-12T05:02:21.217570+07:00"
+        },
+        "currency": "VND",
+        "charges": [
+          {
+            "source": {
+              "doctype": "SHD Charge",
+              "name": "chmr2rks94",
+              "revision": 1,
+              "modified": "2026-12-12T09:03:23.844468+07:00"
+            },
+            "status": "Reconciled",
+            "source_type": "Time",
+            "source_name": "7hbqcuc89q",
+            "item": "GIO-CONG-G38-UI-001",
+            "item_name": "Công thay gioăng — tính theo giờ",
+            "uom": "giờ",
+            "billing_policy": "Billable",
+            "quantity": "0.05",
+            "rate": "300000.0",
+            "cost": "10000.0",
+            "invoice": null
+          }
+        ],
+        "invoices": [],
+        "comparison": {
+          "complete": true,
+          "current_estimate_id": "va3pc9didr",
+          "current_estimate": {
+            "source": {
+              "doctype": "SHD Estimate",
+              "name": "va3pc9didr",
+              "revision": 2,
+              "modified": "2026-12-12T05:02:21.121567+07:00"
+            },
+            "status": "Approved",
+            "amount": "300000.0",
+            "currency": "VND",
+            "expires_at": "2026-12-14 05:02:20.609143",
+            "approved_by": "minhan.linh.khach@example.invalid",
+            "approved_at": "2026-12-12 05:02:21.121385",
+            "approval": {
+              "is_current": true,
+              "within_time": true,
+              "binding_matches": true,
+              "money_profile_matches": true,
+              "authority_valid": true,
+              "valid": true,
+              "reason_codes": []
+            },
+            "lines_valid": true,
+            "lines": [
+              {
+                "item": "GIO-CONG-G38-UI-001",
+                "quantity": "1",
+                "rate": "300000",
+                "uom": "Hour",
+                "item_name": "Công thay gioăng — tính theo giờ",
+                "item_source": {
+                  "doctype": "Item",
+                  "name": "GIO-CONG-G38-UI-001",
+                  "revision": null,
+                  "modified": "2026-12-12T05:02:20.528845+07:00"
+                }
+              }
+            ],
+            "previous_source": null,
+            "comparison": null
+          },
+          "estimates": [
+            {
+              "source": {
+                "doctype": "SHD Estimate",
+                "name": "va3pc9didr",
+                "revision": 2,
+                "modified": "2026-12-12T05:02:21.121567+07:00"
+              },
+              "status": "Approved",
+              "amount": "300000.0",
+              "currency": "VND",
+              "expires_at": "2026-12-14 05:02:20.609143",
+              "approved_by": "minhan.linh.khach@example.invalid",
+              "approved_at": "2026-12-12 05:02:21.121385",
+              "approval": {
+                "is_current": true,
+                "within_time": true,
+                "binding_matches": true,
+                "money_profile_matches": true,
+                "authority_valid": true,
+                "valid": true,
+                "reason_codes": []
+              },
+              "lines_valid": true,
+              "lines": [
+                {
+                  "item": "GIO-CONG-G38-UI-001",
+                  "quantity": "1",
+                  "rate": "300000",
+                  "uom": "Hour",
+                  "item_name": "Công thay gioăng — tính theo giờ",
+                  "item_source": {
+                    "doctype": "Item",
+                    "name": "GIO-CONG-G38-UI-001",
+                    "revision": null,
+                    "modified": "2026-12-12T05:02:20.528845+07:00"
+                  }
+                }
+              ],
+              "previous_source": null,
+              "comparison": null
+            }
+          ],
+          "has_more_estimates": false,
+          "lines": [
+            {
+              "item": "GIO-CONG-G38-UI-001",
+              "item_name": "Công thay gioăng — tính theo giờ",
+              "item_source": {
+                "doctype": "Item",
+                "name": "GIO-CONG-G38-UI-001",
+                "revision": null,
+                "modified": "2026-12-12T05:02:20.528845+07:00"
+              },
+              "uom": "Hour",
+              "reference_qty": "1",
+              "reference_rate": "300000",
+              "billable_qty": "0.05",
+              "draft_linked_qty": "0",
+              "submitted_linked_qty": "0",
+              "remaining_reference_qty": "0.95",
+              "exceeds_quantity": false,
+              "rates_match": true,
+              "currency_consistent": true,
+              "fee_value_unrounded": "15000.000"
+            }
+          ],
+          "invoice_totals": []
+        }
+      }
+    }
+  ],
+  "charges": [
+    {
+      "name": "ba2vembldr",
+      "owner": "minhan.thao.ketoan@example.invalid",
+      "creation": "2026-12-12 09:01:17.055291",
+      "modified": "2026-12-12 09:01:17.055291",
+      "modified_by": "minhan.thao.ketoan@example.invalid",
+      "docstatus": 0,
+      "idx": 0,
+      "company": "SHD Acceptance",
+      "customer": "Công ty May Minh An — Minh hoạ",
+      "site": "1pt7sij923",
+      "status": "Reconciled",
+      "revision": 1,
+      "details": "{\n \"policy_reason\": \"M\\u1ed9t gio\\u0103ng G37 \\u0111\\u00e3 d\\u00f9ng; \\u00e1p d\\u1ee5ng d\\u1ef1 to\\u00e1n \\u0111\\u00e3 duy\\u1ec7t, gi\\u00e1 v\\u1ed1n l\\u1ea5y t\\u1eeb phi\\u1ebfu xu\\u1ea5t d\\u00f9ng, kh\\u00f4ng bao g\\u1ed3m gio\\u0103ng d\\u1ef1 ph\\u00f2ng.\"\n}",
+      "work_order": "mfarpqigkm",
+      "source_type": "Material",
+      "source_name": "pcoo6b2iug",
+      "source_key": "Material:pcoo6b2iug",
+      "item": "GIOANG-G37-UI-001",
+      "quantity": 1.0,
+      "cost": 100000.0,
+      "rate": 150000.0,
+      "billing_policy": "Billable",
+      "estimate": "o1a8gtnrlt",
+      "sales_invoice": null,
+      "doctype": "SHD Charge"
+    },
+    {
+      "name": "chmr2rks94",
+      "owner": "minhan.thao.ketoan@example.invalid",
+      "creation": "2026-12-12 09:03:23.844468",
+      "modified": "2026-12-12 09:03:23.844468",
+      "modified_by": "minhan.thao.ketoan@example.invalid",
+      "docstatus": 0,
+      "idx": 0,
+      "company": "SHD Acceptance",
+      "customer": "Công ty May Minh An — Minh hoạ",
+      "site": "1pt7sij923",
+      "status": "Reconciled",
+      "revision": 1,
+      "details": "{\n \"policy_reason\": \"C\\u0103n c\\u1ee9 minh h\\u1ecda: th\\u1ef1c t\\u1ebf 0,1 gi\\u1edd, t\\u00ednh kh\\u00e1ch 0,05 gi\\u1edd; gi\\u00e1 v\\u1ed1n 100000 VND cho m\\u1ed7i gi\\u1edd th\\u1ef1c t\\u1ebf, gi\\u00e1 b\\u00e1n theo d\\u1ef1 to\\u00e1n \\u0111\\u01b0\\u1ee3c duy\\u1ec7t.\"\n}",
+      "work_order": "va2kkorsqn",
+      "source_type": "Time",
+      "source_name": "7hbqcuc89q",
+      "source_key": "Time:7hbqcuc89q",
+      "item": "GIO-CONG-G38-UI-001",
+      "quantity": 0.05,
+      "cost": 10000.0,
+      "rate": 300000.0,
+      "billing_policy": "Billable",
+      "estimate": "va3pc9didr",
+      "sales_invoice": null,
+      "doctype": "SHD Charge"
+    }
+  ],
+  "time_log": {
+    "name": "7hbqcuc89q",
+    "owner": "minhan.nam.ktv@example.invalid",
+    "creation": "2026-12-12 08:54:50.703239",
+    "modified": "2026-12-12 09:03:23.805803",
+    "modified_by": "minhan.thao.ketoan@example.invalid",
+    "docstatus": 0,
+    "idx": 0,
+    "company": "SHD Acceptance",
+    "customer": "Công ty May Minh An — Minh hoạ",
+    "site": "1pt7sij923",
+    "status": "Confirmed",
+    "revision": 2,
+    "details": "{\n \"cost_basis\": \"C\\u0103n c\\u1ee9 minh h\\u1ecda: th\\u1ef1c t\\u1ebf 0,1 gi\\u1edd, t\\u00ednh kh\\u00e1ch 0,05 gi\\u1edd; gi\\u00e1 v\\u1ed1n 100000 VND cho m\\u1ed7i gi\\u1edd th\\u1ef1c t\\u1ebf, gi\\u00e1 b\\u00e1n theo d\\u1ef1 to\\u00e1n \\u0111\\u01b0\\u1ee3c duy\\u1ec7t.\"\n}",
+    "work_order": "va2kkorsqn",
+    "visit": "va4i6hnvef",
+    "technician": "minhan.nam.ktv@example.invalid",
+    "hours": 0.1,
+    "billable_hours": 0.05,
+    "cost_rate": 100000.0,
+    "work_kind": "Labor",
+    "doctype": "SHD Time Log"
+  },
+  "material_use": {
+    "name": "pcoo6b2iug",
+    "owner": "minhan.nam.ktv@example.invalid",
+    "creation": "2026-12-12 04:52:15.262594",
+    "modified": "2026-12-12 04:52:15.262594",
+    "modified_by": "minhan.nam.ktv@example.invalid",
+    "docstatus": 0,
+    "idx": 0,
+    "company": "SHD Acceptance",
+    "customer": "Công ty May Minh An — Minh hoạ",
+    "site": "1pt7sij923",
+    "status": "Consumed",
+    "revision": 1,
+    "details": null,
+    "work_order": "mfarpqigkm",
+    "visit": "mfi9d62f9m",
+    "reservation": "mfi0v5o1ue",
+    "item": "GIOANG-G37-UI-001",
+    "warehouse": "Minh An C01 - Kho xe kỹ thuật 01 - SAC",
+    "quantity": 1.0,
+    "unit_cost": 100000.0,
+    "stock_entry": "MAT-STE-2026-00063",
+    "plan_line": "mfbrskq96p",
+    "doctype": "SHD Material Use"
+  },
+  "commands": [
+    {
+      "name": "9a63a47676a6088b656de12920cf323ac565f2c11e9f1ffefe9cb234409f8c60",
+      "actor": "minhan.thao.ketoan@example.invalid",
+      "status": "Applied",
+      "command_type": "reconcile_charge",
+      "result": "{\n \"doctype\": \"SHD Charge\",\n \"name\": \"chmr2rks94\",\n \"revision\": 1,\n \"status\": \"Reconciled\"\n}",
+      "binding_hash": "82a6a72c542e2a4e709f63a5b024e49b6bb7ae02355ec15adcde65ac128bda4c"
+    },
+    {
+      "name": "9594cdd98da888365386e3e4ab142ef418f0eab55ceee6e5cc0e4180d1bbbb2e",
+      "actor": "minhan.thao.ketoan@example.invalid",
+      "status": "Applied",
+      "command_type": "reconcile_charge",
+      "result": "{\n \"doctype\": \"SHD Charge\",\n \"name\": \"ba2vembldr\",\n \"revision\": 1,\n \"status\": \"Reconciled\"\n}",
+      "binding_hash": "fa2b5791245d5caa5b876d39dd4a76f71325dc19935c3cb428aeb56c83b15dac"
+    }
+  ],
+  "events": [
+    {
+      "name": "chmdt28ngp",
+      "event_type": "Created",
+      "actor": "minhan.thao.ketoan@example.invalid",
+      "aggregate_id": "chmr2rks94"
+    },
+    {
+      "name": "chmd73p6hb",
+      "event_type": "LaborCostConfirmed",
+      "actor": "minhan.thao.ketoan@example.invalid",
+      "aggregate_id": "7hbqcuc89q"
+    },
+    {
+      "name": "ba3s1nh608",
+      "event_type": "Created",
+      "actor": "minhan.thao.ketoan@example.invalid",
+      "aggregate_id": "ba2vembldr"
+    }
+  ],
+  "created": {
+    "UOM": [],
+    "Item": [
+      "GIO-CONG-G38-UI-001"
+    ],
+    "SHD Request": [
+      "va09dep0h6"
+    ],
+    "SHD Incident": [
+      "va1g78lvqc"
+    ],
+    "SHD Entitlement": [
+      "va1t5suj5v"
+    ],
+    "SHD Work Source": [
+      "va245a7arl"
+    ],
+    "SHD Work Order": [
+      "va2kkorsqn"
+    ],
+    "SHD Visit": [
+      "va4i6hnvef"
+    ],
+    "SHD Time Log": [
+      "7hbqcuc89q"
+    ],
+    "SHD Estimate": [
+      "va3pc9didr"
+    ],
+    "SHD Charge": [
+      "ba2vembldr",
+      "chmr2rks94"
+    ],
+    "Stock Entry": [],
+    "Stock Ledger Entry": [],
+    "GL Entry": [],
+    "SHD Command": [
+      "32bba69d020164131f15ebf7f621c1e981c7e8bbbef2882aba6c55ac4958f335",
+      "34e6c447e8e3ecf082ae7af0dd49b903b5741bbf8ddf259a7f4ecca49dc5601a",
+      "44fa3818d54ef11870e93bfc0dc4b0b3dbf108db57a715d02715676bcbeca06d",
+      "4e972d059c27bda410cdf8089d021c418a17cb53277b60d2fc0004a018c24657",
+      "a938c41db4d38603915f106610962588a76068323a4c13a37b13b5fa4821960b",
+      "b053da3b2d2e9f7bb7d8b84d8b3892188a1f800b79d0d967e30e2583d6524ea2",
+      "fa7adfb0eddf7a51c0087744d92a480e3ca111df9ac2e97b451d79a8cff1888a",
+      "732b6df3e07e78943cfaf19dc168afc650ebda686c5fe51250fee6483ee598e6",
+      "d2c7f1f58e237631d3e8c7febb4cd604f4490a08ea0894a8aa6471241b7f1182",
+      "9a63a47676a6088b656de12920cf323ac565f2c11e9f1ffefe9cb234409f8c60",
+      "9594cdd98da888365386e3e4ab142ef418f0eab55ceee6e5cc0e4180d1bbbb2e"
+    ],
+    "SHD Event": [
+      "va0vm3shpb",
+      "va10ndmc3u",
+      "va1cr02rjc",
+      "va1e0kaqhb",
+      "va2a1d2ojo",
+      "va2g8h71fn",
+      "va2om18s4g",
+      "va2vppvnum",
+      "va330gl2qg",
+      "va3bm3080n",
+      "va3ddchj5t",
+      "va3tm2c83g",
+      "va4fheu8rd",
+      "va4tkeegqr",
+      "7haaafi0i6",
+      "7hbqfcng7e",
+      "chmdt28ngp",
+      "chmd73p6hb",
+      "ba3s1nh608"
+    ]
+  },
+  "counts": {
+    "SHD Command": 832,
+    "SHD Event": 1223,
+    "SHD Charge": 8,
+    "Stock Entry": 63,
+    "Stock Ledger Entry": 105,
+    "GL Entry": 146,
+    "Sales Invoice": 7,
+    "Payment Entry": 7
+  },
+  "query_only": true
+}

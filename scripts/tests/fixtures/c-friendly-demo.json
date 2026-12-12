@@ -1,0 +1,154 @@
+{
+  "dataset_key": "c-demo-minh-an-v1",
+  "status": "FIXTURE_DEFINITION",
+  "synthetic": true,
+  "description": "Bộ dữ liệu học nghiệp vụ C01–C06, tên tiếng Việt dễ hiểu. Toàn bộ tổ chức, người, thiết bị, số lượng và giá là minh hoạ.",
+  "runtime_policy": {
+    "create_site_records": "Only on a named test site with explicit --apply",
+    "create_business_transactions": "Only NEW fixture prerequisites explicitly requested by the learner",
+    "rename_existing_records": false,
+    "modify_old_cases": false,
+    "passwords_or_grants_in_this_file": false,
+    "explicit_apply_required": true
+  },
+  "naming_policy": {
+    "display": "Tên mô tả tiếng Việt trước, mã chứng từ/ID dùng để đối chiếu ở bên cạnh.",
+    "source_ids": "Giữ nguyên ID nội bộ, không thay mã ngẫu nhiên của ca cũ bằng nhãn giả.",
+    "isolation": "Khi có lượt thực hành mới được phép ghi, dùng dữ liệu riêng có dataset_key; không tái chạy ca cũ."
+  },
+  "entities": {
+    "customer": {
+      "label": "Công ty May Minh An — Minh hoạ"
+    },
+    "site": {
+      "label": "Xưởng đóng gói Minh An — Minh hoạ"
+    },
+    "equipment": {
+      "code": "BOM-P01-DEMO",
+      "label": "Cụm bơm tuần hoàn P-01 — Minh hoạ",
+      "model": "BOM-THUC-HANH-01",
+      "technical_note": "Cấu hình giả lập để học quy trình; không phải thông số hoặc xác nhận tương thích của thiết bị thực."
+    },
+    "item": {
+      "code": "GIOANG-G25-DEMO",
+      "label": "Gioăng làm kín G-25 — Minh hoạ",
+      "uom_label": "Cái"
+    },
+    "supplier": {
+      "label": "Nhà cung cấp Vật tư An Phát — Minh hoạ"
+    },
+    "warehouses": [
+      {
+        "key": "central",
+        "label": "Kho vật tư trung tâm"
+      },
+      {
+        "key": "vehicle",
+        "label": "Kho xe kỹ thuật 01"
+      },
+      {
+        "key": "quarantine",
+        "label": "Kho cách ly hàng lỗi",
+        "quarantine": true
+      }
+    ],
+    "people": [
+      {
+        "label": "Lan — Thủ kho",
+        "role": "AIS Warehouse Keeper"
+      },
+      {
+        "label": "Hùng — Mua hàng",
+        "role": "AIS Purchasing"
+      },
+      {
+        "label": "Mai — Quản lý dịch vụ",
+        "role": "AIS Service Manager"
+      },
+      {
+        "label": "Thảo — Kế toán",
+        "role": "AIS Billing Accountant"
+      },
+      {
+        "label": "Nam — Kỹ thuật viên",
+        "role": "AIS Field Technician"
+      },
+      {
+        "label": "Linh — Đại diện khách hàng",
+        "role": "AIS Customer Portal"
+      }
+    ],
+    "work_order": {
+      "label": "Bảo dưỡng cụm bơm P-01 — thay gioăng làm kín",
+      "readable_case_key": "CA-BOM-P01-01"
+    },
+    "knowledge": {
+      "label": "Hướng dẫn thay gioăng cụm bơm P-01 — Tài liệu minh hoạ",
+      "model": "BOM-THUC-HANH-01",
+      "version": "1.0",
+      "review_note": "Chỉ được coi là đã duyệt sau khi reviewer thực hiện bước duyệt; hiện mới là định nghĩa fixture."
+    }
+  },
+  "scenario": {
+    "supply": {
+      "required_quantity": 5,
+      "initial_usable_allocated": 1,
+      "initial_purchase_quantity": 4,
+      "first_receipt_good": 3,
+      "first_receipt_rejected": 1,
+      "usable_after_first_receipt": 4,
+      "remaining_after_first_receipt": 1,
+      "supplier_return_rejected": 1,
+      "supplementary_purchase_quantity": 1,
+      "supplementary_receipt_good": 1,
+      "final_usable_allocated": 5,
+      "final_remaining": 0,
+      "note": "Đóng cam kết nguồn mua cũ trước khi mua bù chỉ khi nhà cung cấp không giao thay thế và nguồn còn mở; dùng quyết định manager đúng nghiệp vụ."
+    },
+    "custody_example": {
+      "reserved": 2,
+      "transferred_to_vehicle": 2,
+      "consumed": 1,
+      "unused_returned_to_central": 1,
+      "note": "Ví dụ C01 độc lập với phép tính supply; không coi việc giải phóng giữ chỗ là chuyển hàng.",
+      "opening_stock": 2,
+      "planned_consumption": 1,
+      "spare_carried": 1
+    },
+    "finance_example": {
+      "currency": "VND",
+      "billable_quantity": 5,
+      "unit_sale_price": 150000,
+      "illustrative_unit_cost": 100000,
+      "sale_total": 750000,
+      "illustrative_cost_total": 500000,
+      "payments": [
+        300000,
+        450000
+      ],
+      "outstanding_after_payments": [
+        450000,
+        0
+      ],
+      "note": "Giá mô phỏng, chưa tính phí công/thuế. Dự toán phải được duyệt, hóa đơn ghi sổ và phiếu thu native mới tạo số liệu thực; đây không phải ledger đã có."
+    }
+  },
+  "protected_existing_cases": {
+    "request": "lrm5vku72r",
+    "work_orders": [
+      "q5segem5qj",
+      "h772ad5fk7",
+      "gmnc6lq6fs",
+      "grpigjgt1f"
+    ],
+    "invoice": "ACC-SINV-2026-00005"
+  },
+  "acceptance_mapping": {
+    "C01": "Tồn, giữ chỗ, bàn giao, tiêu hao và trả phần chưa dùng",
+    "C02": "Quá hạn giữ chỗ, kho cách ly, kiểm kê có duyệt",
+    "C03": "Hàng tốt/lỗi, thiếu hàng, ETA, thay thế hoặc mua bù",
+    "C04": "Dự toán, đối soát phí, hóa đơn và công nợ",
+    "C05": "Người dùng thực hiện đúng vai trò trên UI; có ảnh và chứng từ nguồn",
+    "C06": "SOP theo model/phiên bản/hiệu lực và bài học có kiểm duyệt"
+  }
+}

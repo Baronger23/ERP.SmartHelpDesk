@@ -57,9 +57,10 @@ def get_work_order_finance(work_order_id=None, **unexpected):
         _unavailable()
     timezone = get_system_timezone()
     zone = ZoneInfo(timezone)
-    invoices, charges = [], []
+    invoices, charges, charge_docs = [], [], []
     for row in frappe.get_list("SHD Charge", filters={"work_order": wo.name}, fields=["name"], limit_page_length=0):
         charge = frappe.get_doc("SHD Charge", row.name)
+        charge_docs.append(charge)
         invoice = None
         if charge.sales_invoice:
             native = frappe.get_doc("Sales Invoice", charge.sales_invoice)
@@ -67,7 +68,8 @@ def get_work_order_finance(work_order_id=None, **unexpected):
                 _unavailable()
             invoice = native_source(native, zone)
         charges.append({"source": _source(charge, zone), "status": charge.status, "source_type": charge.source_type,
-            "source_name": charge.source_name, "billing_policy": charge.billing_policy, "quantity": _decimal(charge.quantity),
+            "source_name": charge.source_name, "item": charge.item, "item_name": frappe.db.get_value("Item", charge.item, "item_name"), "uom": "giờ" if charge.source_type == "Time" else frappe.db.get_value("Item", charge.item, "stock_uom"),
+            "billing_policy": charge.billing_policy, "quantity": _decimal(charge.quantity),
             "rate": _decimal(charge.rate), "cost": _decimal(charge.cost) if charge.cost is not None else None,
             "invoice": invoice})
     native_invoices = [
@@ -88,6 +90,191 @@ def get_work_order_finance(work_order_id=None, **unexpected):
             "outstanding_amount": _decimal(doc.outstanding_amount), "abandoned": bool(doc.get("custom_shd_abandoned")),
             "payment_sources": [native_source(frappe.get_doc("Payment Entry", name), zone) for name in payments],
             "paid_amount": _decimal(paid)})
+    from smart_helpdesk.ui_readmodels import finance_breakdown
+    comparison = finance_breakdown(wo, charge_docs, native_invoices, invoices, zone)
     return {"contract_version": "1.0", "observed_at": datetime.now(UTC).isoformat(), "timezone": timezone,
             "data": {"work_order": _source(wo, zone), "currency": frappe.db.get_value("Company", wo.company, "default_currency"),
-                     "charges": charges, "invoices": invoices}}
+                     "charges": charges, "invoices": invoices, "comparison": comparison}}
+
+
+def _read_estimate(name):
+    from smart_helpdesk.security import roles
+    if frappe.session.user == "Guest" or (frappe.session.user != "Administrator" and not roles().intersection(
+        {"AIS Service Manager", "AIS Billing Accountant", "AIS Customer Portal", "AIS Dispatcher"}
+    )):
+        _unavailable()
+    if not isinstance(name, str) or not 1 <= len(name.strip()) <= 140:
+        frappe.throw("Valid estimate required")
+    try:
+        estimate = frappe.get_doc("SHD Estimate", name.strip())
+    except frappe.DoesNotExistError:
+        _unavailable()
+    wo = scoped_order(estimate.work_order, {"AIS Service Manager", "AIS Billing Accountant", "AIS Customer Portal", "AIS Dispatcher"})
+    if not permits(estimate, "read") or any(estimate.get(key) != wo.get(key) for key in ("company", "customer", "site")):
+        _unavailable()
+    return estimate, wo
+
+
+@frappe.whitelist(methods=["POST"])
+def get_estimate_versions(estimate=None, **unexpected):
+    read_arguments("smart_helpdesk.finance_queries.get_estimate_versions", unexpected, {"estimate"})
+    doc, wo = _read_estimate(estimate)
+    from smart_helpdesk.ui_readmodels import estimate_versions
+    timezone = get_system_timezone()
+    versions, _ = estimate_versions(wo, ZoneInfo(timezone))
+    return {"contract_version": "1.0", "observed_at": datetime.now(UTC).isoformat(), "timezone": timezone,
+            "data": {"work_order": _source(wo, ZoneInfo(timezone)), "selected_estimate_id": doc.name, **versions}}
+
+
+@frappe.whitelist(methods=["POST"])
+def compare_estimate_versions(left_estimate=None, right_estimate=None, **unexpected):
+    read_arguments("smart_helpdesk.finance_queries.compare_estimate_versions", unexpected, {"left_estimate", "right_estimate"})
+    left, wo = _read_estimate(left_estimate)
+    right, right_wo = _read_estimate(right_estimate)
+    if wo.name != right_wo.name:
+        _unavailable()
+    from smart_helpdesk.ui_readmodels import compare_estimates
+    comparison = compare_estimates(left, right)
+    for row in comparison.get("lines", []):
+        row["item_name"] = frappe.db.get_value("Item", row["item"], "item_name")
+        row["uom"] = frappe.db.get_value("Item", row["item"], "stock_uom")
+        from smart_helpdesk.ui_readmodels import item_reference
+        row["item_source"] = item_reference(row["item"], ZoneInfo(get_system_timezone()))
+    timezone = get_system_timezone()
+    zone = ZoneInfo(timezone)
+    return {"contract_version": "1.0", "observed_at": datetime.now(UTC).isoformat(), "timezone": timezone,
+            "data": {"left": _source(left, zone), "right": _source(right, zone), "comparison": comparison}}
+
+@frappe.whitelist(methods=["POST"])
+def preview_estimate(work_order_id=None, lines=None, currency=None, expires_at=None, **unexpected):
+    """Read a draft proposal with the same decimal/rounding profile as the command."""
+    from decimal import ROUND_HALF_EVEN
+    from frappe.utils import now_datetime
+    from smart_helpdesk.core import data
+    from smart_helpdesk.ui_readmodels import dec
+    from smart_helpdesk.supply_queries import _timestamp
+    from smart_helpdesk.commercial import money_profile
+    read_arguments('smart_helpdesk.finance_queries.preview_estimate',unexpected,{'work_order_id','lines','currency','expires_at'})
+    wo=scoped_order(work_order_id,{'AIS Billing Accountant','AIS Dispatcher','AIS Service Manager'})
+    if not permits(wo,'operate') or not permits(frappe._dict(doctype='SHD Estimate',**scope(wo),work_order=wo.name),'read'):_unavailable()
+    if currency!='VND':frappe.throw('MONEY_PROFILE_UNAVAILABLE: this demo uses VND')
+    profile=money_profile(currency)
+    entries=data(lines)
+    if not isinstance(entries,list) or not 1<=len(entries)<=200:frappe.throw('Estimate preview requires1to200 lines')
+    zone=ZoneInfo(get_system_timezone());problems=[];expiry=None
+    try:
+        if not isinstance(expires_at,str) or not expires_at.strip():raise ValueError()
+        expiry=_timestamp(expires_at,zone)
+        if expiry<=_timestamp(now_datetime(),zone):problems.append('EXPIRY_NOT_FUTURE')
+    except (TypeError,ValueError,OverflowError):problems.append('EXPIRY_REQUIRED')
+    if wo.status in ('Closed','Cancelled','Technically complete','Customer accepted'):problems.append('SCOPE_CLOSED')
+    output=[];seen=set();total=Decimal(0)
+    for index,row in enumerate(entries):
+        if not isinstance(row,dict) or set(row)!={'item','quantity','rate'}:frappe.throw('Only item,quantity,rate are supported')
+        item=row.get('item');issues=[];native=None
+        if not isinstance(item,str) or not item.strip():issues.append('ITEM_REQUIRED')
+        else:
+            if item in seen:issues.append('DUPLICATE_ITEM')
+            seen.add(item)
+            if not frappe.db.exists('Item',item):issues.append('ITEM_UNAVAILABLE')
+            else:
+                native=frappe.get_doc('Item',item)
+                if native.disabled:issues.append('ITEM_DISABLED')
+        quantity,rate=dec(row.get('quantity')),dec(row.get('rate'))
+        if quantity is None or quantity<=0:issues.append('QUANTITY_POSITIVE_REQUIRED')
+        if rate is None or rate<0:issues.append('RATE_NONNEGATIVE_REQUIRED')
+        amount=(quantity*rate).quantize(Decimal(1),rounding=ROUND_HALF_EVEN) if not issues else None
+        if amount is not None:total+=amount
+        output.append({'row_index':index,'item':item or '', 'item_name':native.item_name if native else None,'uom':native.stock_uom if native else None,'quantity':format(quantity,'f') if quantity is not None else None,'rate':format(rate,'f') if rate is not None else None,'amount':format(amount,'f') if amount is not None else None,'problems':issues})
+    valid=not problems and all(not row['problems'] for row in output)
+    return {'contract_version':'1.0','observed_at':datetime.now(UTC).isoformat(),'timezone':get_system_timezone(),'data':{'source':_source(wo,zone),'work_order_title':wo.scope,'currency':currency,'expires_at':expiry.isoformat() if expiry else None,'current_estimate':wo.estimate or None,'lines':output,'total':format(total,'f') if all(not row['problems'] for row in output) else None,'can_propose':valid,'problems':problems,'rounding_policy':profile['rounding_method'],'tax_policy':profile['tax_policy']}}
+
+def _charge_order(work_order_id):
+    wo=scoped_order(work_order_id,{'AIS Billing Accountant','AIS Service Manager'})
+    if not permits(frappe._dict(doctype='SHD Charge',**scope(wo),work_order=wo.name),'read'):_unavailable()
+    return wo
+
+
+@frappe.whitelist(methods=["POST"])
+def get_charge_sources(work_order_id=None, source_type=None, **unexpected):
+    read_arguments('smart_helpdesk.finance_queries.get_charge_sources',unexpected,{'work_order_id','source_type'})
+    wo=_charge_order(work_order_id)
+    if source_type not in ('Material','Time'):frappe.throw('Unsupported charge source type')
+    doctype='SHD Material Use' if source_type=='Material' else 'SHD Time Log'
+    rows=frappe.get_list(doctype,filters={'work_order':wo.name},fields=['name'],order_by='creation desc,name',limit_page_length=201)
+    output=[];zone=ZoneInfo(get_system_timezone())
+    for row in rows[:200]:
+        doc=frappe.get_doc(doctype,row.name)
+        if not permits(doc,'read') or any(doc.get(k)!=wo.get(k) for k in ('company','customer','site')):_unavailable()
+        if frappe.db.exists('SHD Charge',{'source_key':source_type+':'+doc.name}):continue
+        quantity=Decimal(str(doc.quantity if source_type=='Material' else doc.billable_hours))
+        if quantity<=0 or doc.status!=('Consumed' if source_type=='Material' else 'Confirmed'):continue
+        output.append({'source':_source(doc,zone),'item':doc.item if source_type=='Material' else None,'label':frappe.db.get_value('Item',doc.item,'item_name') if source_type=='Material' else 'Giờ công đã xác nhận','quantity':format(quantity,'f'),'uom':frappe.db.get_value('Item',doc.item,'stock_uom') if source_type=='Material' else 'giờ','created_at':str(doc.creation)})
+    return {'contract_version':'1.0','observed_at':datetime.now(UTC).isoformat(),'timezone':get_system_timezone(),'data':{'work_order_id':wo.name,'work_order_title':wo.scope,'source_type':source_type,'complete':len(rows)<=200,'sources':output}}
+
+
+@frappe.whitelist(methods=["POST"])
+def preview_charge(work_order_id=None, source_type=None, source_name=None, item=None, billing_policy=None, labor_cost_rate=None, reason=None, **unexpected):
+    from smart_helpdesk.core import data
+    from smart_helpdesk.security import roles
+    from smart_helpdesk.ui_readmodels import dec,approval_state,estimate_lines
+    read_arguments('smart_helpdesk.finance_queries.preview_charge',unexpected,{'work_order_id','source_type','source_name','item','billing_policy','labor_cost_rate','reason'})
+    wo=_charge_order(work_order_id)
+    if source_type not in ('Material','Time') or not isinstance(source_name,str) or not 1<=len(source_name.strip())<=140:_unavailable()
+    doctype='SHD Material Use' if source_type=='Material' else 'SHD Time Log'
+    try:source=frappe.get_doc(doctype,source_name.strip())
+    except frappe.DoesNotExistError:_unavailable()
+    if source.work_order!=wo.name or not permits(source,'read') or any(source.get(k)!=wo.get(k) for k in ('company','customer','site')):_unavailable()
+    zone=ZoneInfo(get_system_timezone());problems=[];selected=source.item if source_type=='Material' else item
+    if source.status!=('Consumed' if source_type=='Material' else 'Confirmed'):problems.append('SOURCE_STATUS_INVALID')
+    if wo.status in ('Closed','Cancelled'):problems.append('WORK_ORDER_TERMINAL')
+    if not permits(wo,'operate') or not permits(source,'operate') or not permits(frappe._dict(doctype='SHD Charge',**scope(wo),work_order=wo.name),'operate'):problems.append('OPERATE_DENIED')
+    existing_name=frappe.db.get_value('SHD Charge',{'source_key':source_type+':'+source.name},'name');existing=None
+    if existing_name:
+        problems.append('SOURCE_ALREADY_RECONCILED');record=frappe.get_doc('SHD Charge',existing_name)
+        if record.work_order==wo.name and permits(record,'read'):existing=_source(record,zone)
+    native_item=None
+    if isinstance(selected,str) and selected.strip() and frappe.db.exists('Item',selected):
+        native_item=frappe.get_doc('Item',selected)
+        if source_type=='Time' and (native_item.disabled or native_item.is_stock_item):problems.append('SERVICE_ITEM_REQUIRED')
+    else:problems.append('SERVICE_ITEM_REQUIRED' if source_type=='Time' else 'ITEM_UNAVAILABLE')
+    quantity=dec(source.quantity if source_type=='Material' else source.billable_hours)
+    if quantity is None or quantity<=0:problems.append('BILLABLE_QUANTITY_REQUIRED')
+    actual_hours=dec(source.hours) if source_type=='Time' else None
+    labor=dec(labor_cost_rate) if source_type=='Time' else None
+    unit_cost=dec(source.unit_cost) if source_type=='Material' else None
+    if source_type=='Time' and (labor is None or labor<0):problems.append('LABOR_COST_REQUIRED')
+    cost=quantity*unit_cost if source_type=='Material' and quantity is not None and unit_cost is not None else actual_hours*labor if source_type=='Time' and actual_hours is not None and labor is not None and labor>=0 else None
+    if cost is None:problems.append('COST_UNCONFIRMED')
+    if not isinstance(reason,str):reason=''
+    if (source_type=='Time' or billing_policy in ('Warranty','Goodwill')) and not reason.strip():problems.append('REASON_REQUIRED')
+    estimate=None;approval=None;approved_line=None;already=Decimal(0)
+    if wo.estimate:
+        estimate=frappe.get_doc('SHD Estimate',wo.estimate)
+        if not permits(estimate,'read') or any(estimate.get(k)!=wo.get(k) for k in ('company','customer','site')):_unavailable()
+        approval=approval_state(wo,estimate);approved_line=(estimate_lines(estimate) or {}).get(selected)
+        if selected:
+            already=sum((Decimal(str(q)) for q in frappe.get_all('SHD Charge',filters={'work_order':wo.name,'item':selected,'billing_policy':'Billable'},pluck='quantity')),Decimal(0))
+    billable=[]
+    if not estimate or not approval or not approval['valid']:billable.append('CURRENT_APPROVAL_REQUIRED')
+    if not approved_line:billable.append('ITEM_NOT_APPROVED')
+    if approved_line and quantity is not None and already+quantity>approved_line['quantity']:billable.append('APPROVED_QUANTITY_EXCEEDED')
+    warranty=False
+    source_ref=frappe.get_doc('SHD Work Source',wo.source)
+    if permits(source_ref,'read'):
+        req=frappe.db.get_value('SHD Request',{'incident':source_ref.incident},'name') if source_ref.incident else source_ref.request
+        if req:
+            request=frappe.get_doc('SHD Request',req)
+            if permits(request,'read') and request.entitlement:
+                entitlement=frappe.get_doc('SHD Entitlement',request.entitlement)
+                if permits(entitlement,'read'):warranty=selected in (data(entitlement.policy) or {}).get('included_items',[])
+    policies=[{'value':'Billable','allowed':not billable,'problems':billable},{'value':'Warranty','allowed':warranty,'problems':[] if warranty else ['NOT_INCLUDED_IN_ENTITLEMENT']},{'value':'Goodwill','allowed':frappe.session.user=='Administrator' or 'AIS Service Manager' in roles(),'problems':[] if frappe.session.user=='Administrator' or 'AIS Service Manager' in roles() else ['MANAGER_REQUIRED']}]
+    policy=next((p for p in policies if p['value']==billing_policy),None)
+    if not policy:problems.append('POLICY_REQUIRED')
+    elif not policy['allowed']:problems+=policy['problems']
+    currency=estimate.currency if billing_policy=='Billable' and estimate else frappe.db.get_value('Company',wo.company,'default_currency')
+    if currency!='VND':problems.append('CURRENCY_UNSUPPORTED')
+    rate=approved_line['rate'] if billing_policy=='Billable' and approved_line else Decimal(0) if billing_policy in ('Warranty','Goodwill') else None
+    fee=quantity*rate if quantity is not None and rate is not None else None
+    fmt=lambda v:format(v,'f') if v is not None else None
+    return {'contract_version':'1.0','observed_at':datetime.now(UTC).isoformat(),'timezone':get_system_timezone(),'data':{'work_order':_source(wo,zone),'work_order_title':wo.scope,'source':_source(source,zone),'source_type':source_type,'item':selected or None,'item_name':native_item.item_name if native_item else None,'uom':native_item.stock_uom if source_type=='Material' and native_item else 'giờ' if source_type=='Time' else None,'quantity':fmt(quantity),'actual_hours':fmt(actual_hours),'currency':currency,'unit_cost':fmt(unit_cost),'labor_cost_rate':fmt(labor),'cost':fmt(cost),'recommended_rate':fmt(rate),'fee_value_unrounded':fmt(fee),'billing_policy':billing_policy,'policies':policies,'estimate':_source(estimate,zone) if estimate else None,'approval':approval,'approved_quantity':fmt(approved_line['quantity']) if approved_line else None,'already_billable_quantity':fmt(already),'can_reconcile':not problems,'problems':sorted(set(problems)),'existing_charge':existing}}

@@ -70,6 +70,7 @@ def sync():
             permission = frappe.get_doc("Custom DocPerm", name)
             permission.update({"read": 1, "write": 1, "create": 1, "submit": 0, "cancel": 0, "delete": 0})
             permission.save(ignore_permissions=True)
+        sync_keeper_stock_settings_read()
         # Client Scripts are no longer created here: the SHD DocTypes are now
         # standard (non-custom) DocTypes, so the doctype_js / doctype_list_js
         # hooks in hooks.py load public/js/operations.js directly. (The old
@@ -103,6 +104,10 @@ def sync_module_navigation():
     _sync_module_links("M03 · Điều phối & tác nghiệp", "SHD Work Order", "shd-dispatch")
     _sync_module_links("M04 · Thiết bị & bảo trì", "SHD PM Occurrence", "shd-maintenance")
     _sync_module_links("M08 · Báo cáo & KPI", "SHD KPI Snapshot", "shd-kpi")
+    _sync_module_links("M05 · Kho & vật tư", "SHD Reservation", "shd-materials")
+    _sync_module_links("M06 · Mua hàng", "SHD Demand", "shd-purchasing")
+    _sync_module_links("M07 · Chi phí & hóa đơn", "SHD Charge", "shd-finance")
+    _sync_module_links("M09 · Tri thức kỹ thuật", "SHD Knowledge", "shd-knowledge-catalog")
 
 
 def sync_workspace():
@@ -165,3 +170,31 @@ def sync_delivery_shortcuts():
                 sidebar_changed = True
         if sidebar_changed:
             sidebar.save(ignore_permissions=True)
+
+
+def sync_keeper_stock_settings_read():
+    """Let keepers read native stock form settings without administering them.
+
+    ERPNext Stock Entry setup calls client.get_value/get_single_value, both of
+    which require Read (Select alone does not work). Custom DocPerm preserves
+    existing native rules; no Stock User/Manager or accounting role is granted.
+    Only this dedicated role gets one additive level-0, non-owner Read rule.
+    """
+    from frappe.permissions import add_permission
+
+    filters = {"parent": "Stock Settings", "role": "AIS Warehouse Keeper",
+               "permlevel": 0, "if_owner": 0}
+    name = frappe.db.get_value("Custom DocPerm", filters, "name")
+    if not name:
+        name = add_permission("Stock Settings", "AIS Warehouse Keeper", ptype="read")
+    permission = frappe.get_doc("Custom DocPerm", name)
+    # Custom DocPerm defaults may enable Export even for a Single. Keep the
+    # dedicated keeper rule strictly Read-only, including on repeat migration.
+    wanted = {right: 0 for right in ("select", "write", "create", "delete",
+              "submit", "cancel", "amend", "report", "export", "import",
+              "share", "print", "email", "mask")}
+    wanted["read"] = 1
+    if any(int(permission.get(right) or 0) != value for right, value in wanted.items()):
+        permission.update(wanted)
+        permission.save(ignore_permissions=True)
+    return name

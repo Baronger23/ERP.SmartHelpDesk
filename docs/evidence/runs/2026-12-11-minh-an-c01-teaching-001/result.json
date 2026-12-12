@@ -1,0 +1,325 @@
+{
+  "run_id": "2026-12-11-minh-an-c01-teaching-001",
+  "started_at": "2026-12-11T14:49:44.655360+00:00",
+  "finished_at": "2026-12-11T21:55:46.407547+07:00",
+  "task_ids": [
+    "C01-teaching",
+    "C05-friendly-fixture"
+  ],
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "changed_source_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/install.py": "e32b5fb97e5a2ec897f865483e41e272d56fec43053fd461f9c644367f08338f",
+      "apps/smart_helpdesk/smart_helpdesk/public/css/delivery.css": "4571ac123c862ba9b4114518cff3b301ec7243a33dfba6f43f33e8c3d28f10b9",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/delivery.js": "a79715e203dc89491f2b05692efc42b72400f58f515ea63375a9b1b4263f19c1",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js": "6ed507b7527962f464edc2a3c29f52687ff1093313297120ed73aebf15154d77",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_finance/shd_finance.js": "d56efd4a397dccbfe52ede4944985e92160479b1ed5c3bf066e214811dd04cb5",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_knowledge_catalog/shd_knowledge_catalog.js": "f54e926c754fadba374e8d390d13f010782c1c13b9c6d9e6d375a8de32a7594e",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_materials/shd_materials.js": "9b2d5ed0c6b78d8f65d1355faac8fb81dc38561bd750f302c80c4da5446a8829",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_purchasing/shd_purchasing.js": "c2b1df83a8c07b9932a85b6ea4f72772668ca8143866407cfa82e5eca76de0d2",
+      "scripts/tests/fixtures/c-friendly-demo.json": "d06c4ecbe55142826f73288c4e7cc87d37f568d85e88e8ea09fe47cd905f7439",
+      "scripts/tests/prepare_minh_an_c01.py": "dcc8e0b9ca353a58f7febf1d624d55867f7034e37f717cfe6a8cf95c9ee38579",
+      "scripts/tests/read_minh_an_c01.py": "3f559f7a1fabdee504f3dcd6b247efeae45b631e4e35fa05395c450bac092c40"
+    }
+  },
+  "layer": [
+    "native fixture setup",
+    "native read-only",
+    "browser teaching preparation"
+  ],
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "port": 8000,
+    "browser": "Chrome"
+  },
+  "overall_status": "PARTIAL",
+  "setup_status": "PASS — named masters and C01 prerequisites loaded",
+  "learner_status": "READY_FOR_FIRST_STEP; reserve NOT RUN",
+  "native_setup_checks": [
+    {
+      "id": "work_order_planned",
+      "success": true
+    },
+    {
+      "id": "no_reservations",
+      "success": true
+    },
+    {
+      "id": "no_visits",
+      "success": true
+    },
+    {
+      "id": "no_material_use",
+      "success": true
+    },
+    {
+      "id": "opening_2",
+      "success": true
+    },
+    {
+      "id": "estimate_approved",
+      "success": true
+    },
+    {
+      "id": "keeper_no_accounts_user",
+      "success": true
+    },
+    {
+      "id": "keeper_commands",
+      "success": true
+    },
+    {
+      "id": "keeper_can_read_c01",
+      "success": true
+    },
+    {
+      "id": "not_reserved_yet",
+      "success": true
+    },
+    {
+      "id": "keeper_denied_old_case",
+      "success": true
+    }
+  ],
+  "browser_steps": [
+    {
+      "step_id": 1,
+      "id": "lan-login",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T21:52:19.014000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Thủ kho làm đúng vai trò trên dữ liệu Minh An riêng",
+      "expected": "Menu tài khoản hiện Lan, không dùng Administrator",
+      "actual": "Đã vào màn Kho và vật tư bằng Lan Thủ kho Minh An.",
+      "status": "PASS",
+      "screenshot": "01-lan-login.jpg",
+      "case_id": "MINHAN-C01",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "GIOANG-G25-DEMO",
+        "MAT-STE-2026-00049"
+      ],
+      "coverage": "Setup/read/form preparation; learner has not submitted reserve"
+    },
+    {
+      "step_id": 2,
+      "id": "opening-stock",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T21:52:32.829000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Phân biệt tồn có sẵn với lượng đã dành riêng cho ca",
+      "expected": "Kho trung tâm có2, giữ0, khả dụng2; ca chưa được giữ hàng",
+      "actual": "Bảng hiện đúng2/0/2, tên công việc và khách Minh An đọc được.",
+      "status": "PASS",
+      "screenshot": "02-opening-stock.jpg",
+      "case_id": "MINHAN-C01",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "GIOANG-G25-DEMO",
+        "MAT-STE-2026-00049"
+      ],
+      "coverage": "Setup/read/form preparation; learner has not submitted reserve"
+    },
+    {
+      "step_id": 3,
+      "id": "planned-one-spare-one",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T21:52:40.462000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Dùng một gioăng, mang thêm một dự phòng nên phần thừa sẽ trả lại",
+      "expected": "Kế hoạch dùng1, đã dùng0, chưa có giữ chỗ",
+      "actual": "Bảng kế hoạch xác nhận1/0/1; không dùng ví dụ5 gioăng của bài mua hàng ở đây.",
+      "status": "PASS",
+      "screenshot": "03-planned-one-spare-one.jpg",
+      "case_id": "MINHAN-C01",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "GIOANG-G25-DEMO",
+        "MAT-STE-2026-00049"
+      ],
+      "coverage": "Setup/read/form preparation; learner has not submitted reserve"
+    },
+    {
+      "step_id": 4,
+      "id": "keeper-menu",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T21:52:48.235000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Lan được làm thao tác kho, không được duyệt kiểm kê như quản lý",
+      "expected": "Menu chỉ các lệnh kho do catalog cấp cho Lan",
+      "actual": "Có giữ chỗ/bàn giao/tiêu hao/trả; không có duyệt kiểm kê hoặc khai kế hoạch.",
+      "status": "PASS",
+      "screenshot": "04-keeper-menu.jpg",
+      "case_id": "MINHAN-C01",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "GIOANG-G25-DEMO",
+        "MAT-STE-2026-00049"
+      ],
+      "coverage": "Setup/read/form preparation; learner has not submitted reserve"
+    },
+    {
+      "step_id": 5,
+      "id": "reserve-form-before-fill",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T21:53:11.595000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Nhận diện form giữ chỗ và đúng tên công việc",
+      "expected": "Nguồn Minh An tự điền, các ô vật tư/kho/lượng/hạn sẵn sàng nhập",
+      "actual": "Form mở đúng ca mới, chưa có phiếu giữ chỗ được tạo.",
+      "status": "PASS",
+      "screenshot": "05-reserve-form-before-fill.jpg",
+      "case_id": "MINHAN-C01",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "GIOANG-G25-DEMO",
+        "MAT-STE-2026-00049"
+      ],
+      "coverage": "Setup/read/form preparation; learner has not submitted reserve"
+    },
+    {
+      "step_id": 6,
+      "id": "reserve-ready-not-submitted",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T21:53:22.568000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Chuẩn bị giữ2 gioăng cho ca Minh An, một dùng một dự phòng",
+      "expected": "Đúng vật tư/kho/lượng2 và hạn giữ tương lai; chưa gửi",
+      "actual": "Đã điền sẵn form, chưa bấm Giữ chỗ vật tư.",
+      "status": "PASS",
+      "screenshot": "06-reserve-ready-not-submitted.jpg",
+      "case_id": "MINHAN-C01",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "GIOANG-G25-DEMO",
+        "MAT-STE-2026-00049"
+      ],
+      "coverage": "Setup/read/form preparation; learner has not submitted reserve"
+    },
+    {
+      "step_id": 7,
+      "id": "reserve-filled-values",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T21:53:22.791000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Đọc lại các giá trị trước khi người học xác nhận",
+      "expected": "GIOANG-G25-DEMO, kho trung tâm Minh An,2 cái, hạn12/12/2026 21:49:40",
+      "actual": "Các giá trị trong form đúng; nút Giữ chỗ vật tư đang chờ người học.",
+      "status": "PASS",
+      "screenshot": "07-reserve-filled-values.jpg",
+      "case_id": "MINHAN-C01",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "GIOANG-G25-DEMO",
+        "MAT-STE-2026-00049"
+      ],
+      "coverage": "Setup/read/form preparation; learner has not submitted reserve"
+    }
+  ],
+  "lesson_plan": [
+    {
+      "step": "Giữ2 ở kho trung tâm",
+      "actor": "Lan — Thủ kho",
+      "status": "NOT RUN",
+      "expected": "Tồn2 / giữ2 / khả dụng0; không chuyển hàng vật lý."
+    },
+    {
+      "step": "Phân công Nam",
+      "actor": "Mai — Quản lý",
+      "status": "NOT RUN",
+      "expected": "Điều kiện phụ cho lượt tác nghiệp, sau khi đã giữ đủ hàng."
+    },
+    {
+      "step": "Bàn giao2 sang kho xe",
+      "actor": "Lan — Thủ kho",
+      "status": "NOT RUN",
+      "expected": "Kho trung tâm0, kho xe2; giữ hàng chuyển theo kho xe."
+    },
+    {
+      "step": "Bắt đầu lượt",
+      "actor": "Nam — KTV",
+      "status": "NOT RUN",
+      "expected": "Có visit Started đúng công việc để ghi tiêu hao."
+    },
+    {
+      "step": "Dùng1",
+      "actor": "Nam — KTV",
+      "status": "NOT RUN",
+      "expected": "Kho xe còn1, giữ còn1, tổng thực dùng1."
+    },
+    {
+      "step": "Trả1 chưa dùng về kho trung tâm",
+      "actor": "Lan — Thủ kho",
+      "status": "NOT RUN",
+      "expected": "Kho trung tâm1, kho xe0, không còn giữ; kế hoạch dùng1 đã đủ."
+    }
+  ],
+  "preservation": {
+    "protected_old_cases_unchanged": true,
+    "protected_sha256": "8a01b91cc943b192a42d558cf22d60ba8cc5b58db4e3ac7f733d1acd7d087d79",
+    "count_deltas": {
+      "SHD Command": 36,
+      "SHD Event": 43,
+      "SHD Material Use": 0,
+      "SHD Material Return": 0,
+      "SHD Visit": 0,
+      "Material Request": 0,
+      "Purchase Order": 0,
+      "Purchase Receipt": 0,
+      "Stock Entry": 1,
+      "Stock Ledger Entry": 1,
+      "Sales Invoice": 0,
+      "Payment Entry": 0
+    },
+    "note": "Global counts increase from the authorized new fixture. Old snapshots compared without global counts."
+  },
+  "ui_after_load_no_business_writes": true,
+  "commands": [
+    {
+      "command": "prepare_minh_an_c01.py --site shd-test.final.localhost --output <artifact-root> --apply",
+      "exit_code": 0
+    },
+    {
+      "command": "read_minh_an_c01.py --manifest scenario-inputs.json --output c01-before-learner.json",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/tests/check_purchase_supply_dialog.cjs",
+      "status": "PASS",
+      "checks": 32
+    },
+    {
+      "command": "node --check operations.js and delivery.js",
+      "status": "PASS"
+    }
+  ],
+  "limitations": [
+    "Prerequisite masters, request/WO, material plan, approved estimate and opening Stock Entry seeded natively; not browser business acceptance.",
+    "C01 writes are reserved for the learner. No reserve/assign/visit/transfer/consume/return performed.",
+    "C03 5-unit purchase and C04 five-unit billing are separate future cases.",
+    "Credentials kept outside Git; screenshots omit password entry.",
+    "Old case records/roles/grants/stock documents compared unchanged. Global counts increased only with authorized fixture setup.",
+    "No network instability tests, no reset and no commit/push."
+  ],
+  "artifacts": {
+    "external_artifact_root": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\minh-an-c01-teaching",
+    "scenario_inputs": "scenario-inputs.json",
+    "screens": "screens-prepare-phase.html",
+    "steps": "steps-prepare-phase.json",
+    "before": "native-before.json",
+    "after_load": "native-after-load.json",
+    "preservation": "preservation.json",
+    "c01_state": "c01-before-learner.json",
+    "after_ui": "native-after-ui.json",
+    "handoff": "handoff.md"
+  }
+}

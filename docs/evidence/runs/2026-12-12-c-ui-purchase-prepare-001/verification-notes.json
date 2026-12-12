@@ -1,0 +1,23 @@
+{
+  "issues": [
+    {
+      "issue": "Company currency differs from default Purchase Order currency",
+      "actual": "CompanyVND, native new_doc default and actual PO INR",
+      "fix": "Preview reads native draft currency default without saving; labels estimate only; actual draft read in browser"
+    },
+    {
+      "issue": "Step16 observation not settled",
+      "actual": "No completed result visible at first observation; retained FAIL",
+      "retest": "Step17 full valid inputs, only DRAFT_ALREADY_EXISTS shown; no code change or duplicate transaction"
+    },
+    {
+      "issue": "Initial created manifest omitted setup allocation ID",
+      "fix": "Read-only verifier v2 adds exact allocation; v1 kept"
+    }
+  ],
+  "limits": [
+    "Primary legacy four-argument signature binds; not full legacy runtime regression",
+    "No claim exact native tax/FX preview",
+    "Maker cannot approve verified by native readonly query, not new self-submit attempt"
+  ]
+}

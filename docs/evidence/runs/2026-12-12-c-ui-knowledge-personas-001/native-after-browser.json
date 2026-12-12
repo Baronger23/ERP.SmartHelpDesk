@@ -1,0 +1,359 @@
+{
+  "checks": [
+    {
+      "check": "One new SOP published by independent reviewer",
+      "status": "PASS"
+    },
+    {
+      "check": "Scope and model exact",
+      "status": "PASS"
+    },
+    {
+      "check": "Independent SOP not fake accepted lesson",
+      "status": "PASS"
+    },
+    {
+      "check": "Exact effective dates",
+      "status": "PASS"
+    },
+    {
+      "check": "Server generated version key",
+      "status": "PASS"
+    },
+    {
+      "check": "Published SOP facts absent before schema repair, not rewritten",
+      "status": "PASS"
+    },
+    {
+      "check": "Content ordered steps and table retained",
+      "status": "PASS"
+    },
+    {
+      "check": "Exactly two browser commands",
+      "status": "PASS"
+    },
+    {
+      "check": "Exactly two events",
+      "status": "PASS"
+    },
+    {
+      "check": "Nam catalog exactly published SOP",
+      "status": "PASS"
+    },
+    {
+      "check": "Nam may read published SOP",
+      "status": "PASS"
+    },
+    {
+      "check": "Nam still cannot read old draft",
+      "status": "PASS"
+    },
+    {
+      "check": "Nam Draft history query denied",
+      "status": "PASS"
+    },
+    {
+      "check": "Nam Revoked history query denied",
+      "status": "PASS"
+    },
+    {
+      "check": "Mai Company read still denied",
+      "status": "PASS"
+    },
+    {
+      "check": "All post reads write nothing",
+      "status": "PASS"
+    },
+    {
+      "check": "Missing facts schema now fails explicitly",
+      "status": "PASS"
+    },
+    {
+      "check": "After targeted schema repair facts DB roundtrip exact",
+      "status": "PASS"
+    },
+    {
+      "check": "Native roundtrip rolled back, no extra persisted command/knowledge",
+      "status": "PASS"
+    },
+    {
+      "check": "All one-shot credential files removed",
+      "status": "PASS"
+    }
+  ],
+  "knowledge": {
+    "name": "qk7cb2j6it",
+    "owner": "minhan.mai.quanly@example.invalid",
+    "creation": "2026-12-12 09:27:25.529662",
+    "modified": "2026-12-12 09:29:26.965371",
+    "modified_by": "acc.manager@example.invalid",
+    "docstatus": 0,
+    "idx": 0,
+    "company": "SHD Acceptance",
+    "customer": "Công ty May Minh An — Minh hoạ",
+    "site": "1pt7sij923",
+    "status": "Published",
+    "revision": 2,
+    "details": null,
+    "title": "Minh An G41 — Cách đọc phiếu giữ chỗ (SOP minh họa)",
+    "model": "BOM-THUC-HANH-01",
+    "document_version": "G41.1",
+    "effective_from": "2026-12-12 09:00:00",
+    "effective_until": "2026-12-14 18:00:00",
+    "content": "<div class=\"ql-editor read-mode\"><h3>SOP minh họa: đọc phiếu giữ chỗ</h3><p>Chỉ dùng cho học kiểm thử phần C. Không thay quy trình vận hành thiết bị.</p><ol><li data-list=\"ordered\"><span class=\"ql-ui\" contenteditable=\"false\"></span>Đọc đúng tên vật tư, kho và công việc nguồn.</li><li data-list=\"ordered\"><span class=\"ql-ui\" contenteditable=\"false\"></span>Đối chiếu lượng đang giữ với lượng đã dùng và phần chưa dùng.</li><li data-list=\"ordered\"><span class=\"ql-ui\" contenteditable=\"false\"></span>Giữ chỗ không đồng nghĩa đã dùng; trả dự phòng cần đúng kho nhận.</li></ol><table class=\"table table-bordered\"><tbody><tr><td data-row=\"1\"><strong>Thông tin</strong></td><td data-row=\"1\"><strong>Ý nghĩa</strong></td></tr><tr><td data-row=\"2\">Đang giữ</td><td data-row=\"2\">Cam kết cho công việc</td></tr><tr><td data-row=\"3\">Đã dùng</td><td data-row=\"3\">Có phiếu xuất dùng</td></tr></tbody></table><p><br></p></div>",
+    "source_reference": "DEMO-G41-UI-20261212 — SOP mô phỏng học kiểm thử, không dùng làm quy trình kỹ thuật vận hành thật.",
+    "reviewed_by": "acc.manager@example.invalid",
+    "lesson_work_order": null,
+    "facts": null,
+    "version_key": "f3dbbf6c02bae18e6571a7b7ae900a170b36c2ca19406b1552bd3fa53f779ea4",
+    "doctype": "SHD Knowledge"
+  },
+  "catalog": {
+    "contract_version": "1.0",
+    "observed_at": "2026-12-12T02:36:10.984094+00:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "data": {
+      "items": [
+        {
+          "source": {
+            "doctype": "SHD Knowledge",
+            "name": "qk7cb2j6it",
+            "revision": 2,
+            "modified": "2026-12-12T09:29:26.965371+07:00"
+          },
+          "title": "Minh An G41 — Cách đọc phiếu giữ chỗ (SOP minh họa)",
+          "model": "BOM-THUC-HANH-01",
+          "document_version": "G41.1",
+          "status": "Published",
+          "effective_from": "2026-12-12T09:00:00+07:00",
+          "effective_until": "2026-12-14T18:00:00+07:00",
+          "source_reference": "DEMO-G41-UI-20261212 — SOP mô phỏng học kiểm thử, không dùng làm quy trình kỹ thuật vận hành thật.",
+          "reviewed_by": "acc.manager@example.invalid",
+          "author": "minhan.mai.quanly@example.invalid",
+          "lesson_work_order": null
+        }
+      ]
+    },
+    "page": {
+      "offset": 0,
+      "limit": 20,
+      "has_more": false
+    }
+  },
+  "authoring_scopes": [
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:36:11.037354+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "scopes": [
+          {
+            "id": "b3b522bdf4b0288854fa3b845c74d193db17e02ff346aa39b518140e65b3d9a8",
+            "company": "SHD Acceptance",
+            "customer": "Công ty May Minh An — Minh hoạ",
+            "site": "1pt7sij923",
+            "site_title": "Xưởng đóng gói Minh An — Minh hoạ"
+          }
+        ],
+        "complete": true
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:36:11.041235+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "scopes": [
+          {
+            "id": "b3b522bdf4b0288854fa3b845c74d193db17e02ff346aa39b518140e65b3d9a8",
+            "company": "SHD Acceptance",
+            "customer": "Công ty May Minh An — Minh hoạ",
+            "site": "1pt7sij923",
+            "site_title": "Xưởng đóng gói Minh An — Minh hoạ"
+          }
+        ],
+        "complete": true
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:36:11.061538+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "scopes": [
+          {
+            "id": "2897c116d38424215dd9d408efda3b6b4ab37ee15322f2e753ab8b222bd5e682",
+            "company": "SHD Acceptance",
+            "customer": "ACC Customer A",
+            "site": "079tc98na5",
+            "site_title": "Inventory browser 7b6a2775"
+          },
+          {
+            "id": "b3b522bdf4b0288854fa3b845c74d193db17e02ff346aa39b518140e65b3d9a8",
+            "company": "SHD Acceptance",
+            "customer": "Công ty May Minh An — Minh hoạ",
+            "site": "1pt7sij923",
+            "site_title": "Xưởng đóng gói Minh An — Minh hoạ"
+          },
+          {
+            "id": "aef6e59dd7e2b7c7d471b3b7aed3039910ee20399390d3b1be660db1902cbff6",
+            "company": "SHD Acceptance",
+            "customer": "ACC Customer A",
+            "site": "28puhbll8g",
+            "site_title": "ACC Factory A"
+          },
+          {
+            "id": "d549b0229a74a0b7a79c1908a733dd8e66efa93f099ad40c379abfca70e48db9",
+            "company": "SHD Acceptance",
+            "customer": "ACC Customer B",
+            "site": "28qha5efa8",
+            "site_title": "ACC Factory B"
+          },
+          {
+            "id": "2295220179dc624f676196a5c5261a9ef6316665267181ef94496d3586ec0cb5",
+            "company": "SHD Acceptance",
+            "customer": "ACC Customer A",
+            "site": "6b7g0l8fe3",
+            "site_title": "Inventory browser ed99afd0"
+          },
+          {
+            "id": "72e4e6d0b5b847bb8f40d81fc002f509e53e10c489a4c9fac0ce1dbd4ee55958",
+            "company": "SHD Acceptance",
+            "customer": "ACC Customer A",
+            "site": "8vv2gbo4r8",
+            "site_title": "Browser R01 387027fc"
+          },
+          {
+            "id": "7ba3e7726a2101d7182e74efb31073baf6df0bb50296decb12b8c33950089a60",
+            "company": "SHD Acceptance",
+            "customer": "ACC Customer A",
+            "site": "9355aldfha",
+            "site_title": "Inventory browser 4b6ffa13"
+          },
+          {
+            "id": "7c72be04cd63e6e6612ef889f821adb7ec34c03114008aa4ca4906381501f2f4",
+            "company": "SHD Acceptance",
+            "customer": "ACC Customer A",
+            "site": "gmch1ut3r6",
+            "site_title": "Inventory browser 85e11808"
+          },
+          {
+            "id": "e15f9f1d88be2101c03ff71151dd61b61b8ee52db041c1f89dd82b8a7cb051c7",
+            "company": "SHD Acceptance",
+            "customer": "ACC Customer A",
+            "site": "grhble475t",
+            "site_title": "Inventory browser 51faa76d"
+          },
+          {
+            "id": "82be016731d59b3ef3fef027c65625bb93e9939b388280ac3380118a31562710",
+            "company": "SHD Acceptance",
+            "customer": "ACC Customer A",
+            "site": "h1dti7sem7",
+            "site_title": "Học test P-01 / c9dc1b"
+          },
+          {
+            "id": "771cca703b61a50af97a92f65ab298f6a5077293b911978ee0ed6709a3585d45",
+            "company": "SHD Acceptance",
+            "customer": "ACC Customer A",
+            "site": "h6v13f7n8u",
+            "site_title": "Inventory browser 8c1856f3"
+          },
+          {
+            "id": "9d0736969ae0868735a29354b25e69119cfd69549bbe7ddcf067e3af57351176",
+            "company": "SHD Acceptance",
+            "customer": "ACC Customer B",
+            "site": "h9vffiht2i",
+            "site_title": "Followup 37aa86fe B"
+          },
+          {
+            "id": "2cc3abd7c26da4fb13f884487a4fd8a829a4dd1fd7b809833dfe3fa0221f8b69",
+            "company": "SHD Acceptance",
+            "customer": "ACC Customer A",
+            "site": "h9vqpb2i6o",
+            "site_title": "Followup 37aa86fe A"
+          },
+          {
+            "id": "e953760b49b4b2bf1e6cfcc5ad9b6b33e2518cf3bc15e895268f1d4ccc79e7fe",
+            "company": "SHD Acceptance",
+            "customer": "ACC Customer A",
+            "site": "kq4l440rgb",
+            "site_title": "Inventory browser d9036602"
+          },
+          {
+            "id": "48ac44c780930c97f0037e51f9930bd48f9cbf5c0fa95868bf30b6b0a29d364f",
+            "company": "SHD Acceptance",
+            "customer": "ACC Customer A",
+            "site": "v8ch82o45p",
+            "site_title": "Followup d897b842 A"
+          },
+          {
+            "id": "0abc4e005f781f0295dfd8d7d34e94b1c53e7d24211f0cf0b44cfe87e02aa332",
+            "company": "SHD Acceptance",
+            "customer": "ACC Customer B",
+            "site": "v8ci5t30d9",
+            "site_title": "Followup d897b842 B"
+          }
+        ],
+        "complete": true
+      }
+    }
+  ],
+  "commands": [
+    {
+      "name": "6af904a2b25067c3677da8fb16f424cde7069fd0b3b6fb433628bc6440b9ce40",
+      "actor": "acc.manager@example.invalid",
+      "status": "Applied",
+      "command_type": "activate",
+      "result": "{\n \"doctype\": \"SHD Knowledge\",\n \"name\": \"qk7cb2j6it\",\n \"revision\": 2,\n \"status\": \"Published\"\n}",
+      "binding_hash": "0e2971d2876580b9389033099a54b1eb395f73204277b6c4da139157d177cd0b"
+    },
+    {
+      "name": "40083ad118206f7547b9dbc5b2bab9072ded81854e02ed572fc42fcff2f75b14",
+      "actor": "minhan.mai.quanly@example.invalid",
+      "status": "Applied",
+      "command_type": "register",
+      "result": "{\n \"doctype\": \"SHD Knowledge\",\n \"name\": \"qk7cb2j6it\",\n \"revision\": 1,\n \"status\": \"Draft\"\n}",
+      "binding_hash": "b91d5823e5705eeadbe9047155db3041fcea52bdc7aa2b0df941a72d29a16b07"
+    }
+  ],
+  "events": [
+    {
+      "name": "rq5sblrrtv",
+      "actor": "acc.manager@example.invalid",
+      "event_type": "Published"
+    },
+    {
+      "name": "qk8ai364gn",
+      "actor": "minhan.mai.quanly@example.invalid",
+      "event_type": "Created"
+    }
+  ],
+  "created": {
+    "SHD Knowledge": [
+      "qk7cb2j6it"
+    ],
+    "SHD Command": [
+      "6af904a2b25067c3677da8fb16f424cde7069fd0b3b6fb433628bc6440b9ce40",
+      "40083ad118206f7547b9dbc5b2bab9072ded81854e02ed572fc42fcff2f75b14"
+    ],
+    "SHD Event": [
+      "rq5sblrrtv",
+      "qk8ai364gn"
+    ]
+  },
+  "counts": {
+    "SHD Knowledge": 18,
+    "SHD Command": 851,
+    "SHD Event": 1260,
+    "SHD Access Grant": 206,
+    "Stock Entry": 64,
+    "Stock Ledger Entry": 106,
+    "GL Entry": 148,
+    "Sales Invoice": 7,
+    "Payment Entry": 7
+  },
+  "query_only": false,
+  "native_roundtrip_rolled_back": true,
+  "published_browser_facts_before_schema_missing": true,
+  "facts_after_repair_browser_write": "NOT RUN; closing at user request, native DB roundtrip only"
+}

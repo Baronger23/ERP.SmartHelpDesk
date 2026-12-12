@@ -1,0 +1,22 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Kiểm DOM trình bày C</title><style>body{font:16px/1.6 system-ui;max-width:1000px;margin:32px auto;padding:16px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding:10px;text-align:left}.pass{color:#166534}.fail{color:#b91c1c}#sample{border:1px solid #cbd5e1;padding:18px;margin-top:20px}</style><h1>Kiểm DOM trình bày phần C</h1><p>Fixture cô lập, dữ liệu tổng hợp. Không gọi API, không đăng nhập hoặc ghi chứng từ; dùng parser và renderer browser thật.</p><p id="status" role="status">Đang chạy…</p><table><thead><tr><th>Ca</th><th>Kết quả</th></tr></thead><tbody id="results"></tbody></table><section id="sample"><h2>SOP mẫu sau làm sạch</h2><div id="content"></div></section><script>window.frappe={utils:{escape_html:v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')},boot:{time_zone:{system:'Asia/Ho_Chi_Minh'}},call:()=>{throw Error('No API permitted in presentation fixture');}};</script><script src="/assets/smart_helpdesk/js/c_ui.js?v=c-ux-bf5e1936b2d1.js"></script><script>
+const ui=window.shd_c_ui,results=[];
+function check(name,condition){results.push({name,pass:Boolean(condition)});}
+function clean(input){const holder=document.createElement('div');holder.innerHTML=ui.safeContent(input);return holder;}
+const rich=clean('<h2>Thay gioăng — minh họa</h2><ol><li>Kiểm vật tư</li><li>Đối chiếu nguồn</li></ol><table><thead><tr><th>Vật tư</th><th>Lượng</th></tr></thead><tbody><tr><td>Gioăng G25</td><td>1 Cái</td></tr></tbody></table>');
+check('Giữ tiêu đề và thứ tự bước',rich.querySelectorAll('h2').length===1&&rich.querySelectorAll('ol>li').length===2);
+check('Giữ bảng và header có scope',rich.querySelectorAll('table td').length===2&&rich.querySelector('th').getAttribute('scope')==='col');
+const dirty=clean('<scr'+'ipt>window.untrusted=1</scr'+'ipt><style>body{display:none}</style><iframe src="https://example.invalid/"></iframe><object data="https://example.invalid/"></object><svg><a href="javascript:alert(1)">x</a></svg><img src="https://example.invalid/pixel" onerror="window.untrusted=1" alt="Sơ đồ minh họa"><p onclick="window.untrusted=1" style="color:red">Nội dung</p>');
+check('Loại script/style/iframe/object/svg/img',!dirty.querySelector('script,style,iframe,object,svg,img'));
+check('Không giữ event hoặc style',!Array.from(dirty.querySelectorAll('*')).some(e=>Array.from(e.attributes).some(a=>a.name.startsWith('on')||a.name==='style')));
+check('Giữ mô tả hình dưới dạng chữ',dirty.textContent.includes('[Hình: Sơ đồ minh họa]'));
+check('Không thực thi script lạ',window.untrusted===undefined);
+const links=clean('<a href="javascript:alert(1)">x</a><a href="&#x6a;avascript:alert(1)">y</a><a href="/desk/../../api/method/logout">z</a><a href="/desk/shd-knowledge/demo">Nguồn</a><a href="https://example.invalid/source">Căn cứ</a>');
+check('Loại javascript/entity và đường thoát desk',Array.from(links.querySelectorAll('a')).slice(0,3).every(a=>!a.hasAttribute('href')));
+check('Giữ link nguồn rõ và rel an toàn',links.querySelectorAll('a[href]').length===2&&Array.from(links.querySelectorAll('a[href]')).every(a=>a.rel==='noopener noreferrer'));
+const span=clean('<table><tr><td colspan="999" rowspan="2">x</td></tr></table>');check('Giới hạn colspan/rowspan',!span.querySelector('td').hasAttribute('colspan')&&span.querySelector('td').getAttribute('rowspan')==='2');
+check('Mốc ISO và giờ site cùng kết quả',ui.date('2026-12-11T17:30:00Z')===ui.date('2026-12-12 00:30:00'));
+check('Facts không biến chuỗi thành HTML',!clean(ui.facts({note:'<img src=x>'})).querySelector('img'));
+document.getElementById('content').append(...rich.childNodes);
+for(const r of results){const tr=document.createElement('tr'),name=document.createElement('td'),state=document.createElement('td');name.textContent=r.name;state.textContent=r.pass?'PASS':'FAIL';state.className=r.pass?'pass':'fail';tr.append(name,state);document.getElementById('results').appendChild(tr);}
+document.getElementById('status').textContent=results.every(r=>r.pass)?'PASS · '+results.length+' kiểm tra DOM':'FAIL · '+results.filter(r=>!r.pass).length+' ca';
+</script></html>

@@ -425,3 +425,265 @@ và đường mở list khi còn. Số remaining trên hold là dữ liệu ngu�
 tồn khả dụng; không tính số tiền/shortage từ bảng này. URL/native Form nguồn giữ
 nguyên. Rollout chỉ reload Page shd_case, sync shortcut/sidebar và clear-cache;
 không migrate site hoặc ghi giao dịch. Browser matrix rộng còn ở acceptance.
+
+#### IC-04 bổ sung hiển thị C-D23
+
+Charge DTO1.0 thêm `item` string và `uom` string|null tùy chọn cho lớp đọc C;
+Time dùng giờ, Material dùng stock_uom nguồn. Currency vẫn ở data.currency.
+Consumer cũ không phải gửi argument mới hoặc yêu cầu hai trường này ở response
+lịch sử. Quyền và phép tính tài chính không thay; schema c-delivery đã thêm
+properties optional, response thật được kiểm tại run UI readability12/12.
+
+Catalog C06 nội bộ `smart_helpdesk.knowledge_queries.get_catalog` nhận thêm
+`document_version` optional string tối đa140; blank tương đương không lọc,
+exactfilter áp dụng trước offset/limit. Không mở thêm Draft/Revoked/expired
+cho KTV; scope/status/effective gates giữ nguyên. Không thay retrieval IC05.
+
+
+#### IC-03/IC-04 bổ sung projection UI — C-D24
+
+Giữ contract_version1.0 và các trường cũ; optional fields không đổi command.
+IC03 demand thêm supply_breakdown {items,complete,open_qty}, từng nguồn có
+planned/ordered/accepted/rejected/open dạng decimal-string, native PO source
+chỉ khi đọc native được, quyết định nguồn theo permits/scope. history chỉ
+allowlist business event cùng demand/scope, actor/time/reason/ETA/waived/PO;
+không trả raw payload hoặc mở quyền SHD Event. Receipt/return lấy PO từ phiếu
+của sự kiện, không từ primary PO; không đủ linkage không giả số0.
+
+IC04 data.comparison optional gồm current_estimate, estimates bounded50,
+line quantity/rate/fee đối chiếu và invoice_totals theo currency; phí Billable
+cùng WO, invoice cancelled không cộng tổng, paid/outstanding toàninvoice.
+Chênh money chỉ khi currency trùng, Decimal server. Schema c-delivery có các
+defs supplyBreakdown/demandHistory/financeComparison/estimateVersions.
+
+POST nội bộ smart_helpdesk.finance_queries.get_estimate_versions(estimate)
+và compare_estimate_versions(left_estimate,right_estimate): Guest denied,
+role Manager/Billing/CustomerPortal/Dispatcher + scoped WO/Estimate read; so
+sánh phải cùng WO. Trả envelope1.0/timezone/observed_at, lịch sử duyệt và diff
+qty/rate/tổng/hạn, không cost/charges/invoices/authority limits. Đây là query
+chỉ đọc, không replacement IC04 hoặc command duyệt; không thêm grant/role.
+Native Item link chỉ khi has_permission(read), metadata dòng từ scope được
+phép đọc. Limits50versions/200events báo has_more, không claim full history.
+
+
+#### UI C source context — C-D25
+
+Không đổi API/schema/version. Form C dùng native get_doc theo quyền đang có,
+chọn nguồn đúng WO và tự mang expected_revision/binding_hash/expected_modified
+chỉ đọc; input đổi/xóa vô hiệu context cũ. Refresh purchase đọc modified của
+PO draft, review giữ binding/native_modified đã chuẩn bị. Không dùng state
+advisory thay native lock/approval/authority/scope. Không thêm grant để lấy mã.
+UI guard không được coi là bằng chứng server cho phép hoặc nghiệp vụ đã ghi.
+
+
+#### UI Knowledge family — C-D26
+
+Không thêm API/schema/quyền. Bảng các bản cùng nguồn dùng native get_list với
+exact company/customer/site/model/source_reference; nullcustomer/site dùng
+is-not-set. Nguồn lấy từ hồ sơ đã được phép đọc, không lookup rộng theo title.
+Tối đa51 để báo cắt50; query permissions và status/effective gate hiện hành giữ.
+Identity register vốn gồm scope/model/document_version/source_reference;
+UI không suy directed supersession, nhất là khi source_reference đã đổi.
+Catalog dùng author/reviewed_by sẵn có trong DTO1.0; nullreviewer là chưa ghi
+nhận, undefined là chưa xác định. Không tự đọc User hoặc mở quyền để lấy tên.
+
+
+#### UI Estimate theo persona — C-D27
+
+Không thêm API/schema/version. Form quyết định dùng get_estimate_versions1.0
+để lấy label/UOM và kiểm source.revision cùng snapshot native, current/hạn/lines;
+missing/deny/stale không bật gửi. Original decide_estimate vẫn kiểm authority/
+lock/binding. Manager/Billing/Admin linkM07, Customer linkcổnghiệncó, readerkhác
+listEstimate. Không thay code Portal hoặc thêm grant cho native Item.
+Optional native permission probes dùng print_logs=False để không xuất popup
+khi link không đọc được; false vẫn không phát SourceRef. Native deny bắt buộc
+và dữ liệu nội bộ finance không được đổi thành success hoặc trả cho customer.
+
+
+#### IC-03 receiving advisory và native PO posting — C-D28/C-D29
+
+IC03 giữversion1.0, thêm optional demand.receiving_warehouses string[] và
+supply_breakdown.items[].receive_supported boolean. receive_supported chỉ
+structural submitted one-item đúng demand/item/kho, không đồng nghĩa còn
+lượng; consumer phải kết hợp open_qty>0 và status. receiving_warehouses là
+active leaf markedquarantine cùngcompany/khác khotốt, có permits operate
+trong scope Demand; thiếu quyền thì không chào lựa chọn, không đọc theo tên.
+UI đọc same Demand revision và đếm tổng tốt+lỗi dương trong open; command giữ
+native mapping/remaining/warehouse/scope guard, không thay payload command.
+
+approve_purchase_order và approve_supplementary_purchase giữ maker/checker/
+scope/revision/hash/remaining trước posting. Chỉ native po.submit ở bounded
+system context hiện có, sau đó restore actor trước change/event. Không cấp
+Accountread cho manager hoặc đổi binding. Native metadata postingagent tách
+business approved_by; không coi Accountdeny là lý do nới role rộng.
+
+
+#### UI điều hướng theo vai trò — C-D30
+
+Không thêm API/schema/grant. C nav và destination dùng role matrix khớp Page
+JSON của M05/M06/M07/M09; nhiều roles lấy hợp, Administrator tất cả. C detail
+chọn workspace của module nếu được vào, nếu không dùng workspace C được vào;
+không có thì về native list. Estimate giữ C-D27. Link giữ WO, Knowledge không
+thêm WO. Đây là advisory presentation, không thay Page/API scope hoặc quyền
+đọc nguồn; không thay menu A/B hoặc cho phép truy cập chỉ do ẩn/hiện liên kết.
+
+
+#### UI purchaseDecision1.0 — C-D31
+
+POST smart_helpdesk.purchase_queries.get_purchase_decision nhận source_type
+SHD Demand hoặc SHD Demand Supply và source ID, không tham số khác. Chỉ
+Manager/Purchasing/Admin, permits read nguồn/demand/WO cùngscope; PO.company/
+custom_shd_demand phải khớp. Projection hẹp của đơn mua đang gắn nguồn, không
+native PO/Account grant; keeper/customer/technician/accountant không có readrole
+này. purchaseDecision trong c-delivery.schema.json mô tả envelope1.0 và data.
+Binding dùng purchase_binding của handler, giữ decimals string/currency thật;
+labels/UOM/amount/net thêm để đọc, không thay hash algorithm. complete false
+khi quá200items/taxes hoặc thiếucurrency; không duyệt qua bản rút gọn.
+can_approve/blockers chỉ advisory role/maker/state/content/remaining, không
+thay lock/scope/binding tại execute. Client phải khớp snapshot và khóa khi đọc
+deny/missing/stale; source đổi phải đọc lại. Không đổi command payload/IC03.
+
+
+#### UI allocationOptions/rejectedPurchaseOptions1.0 — C-D32
+
+POST smart_helpdesk.quantity_queries.get_allocation_options(demand): read/
+operate Demand và WOread cùngscope, rolesPurchasing/Keeper/Dispatcher/Manager.
+Trả source Demand/revision, stockUOM/whole flag, observed allocated/remaining,
+initial_allocation, complete và hold options hợp lệ; root chưa allocation.
+Không thay scope hoặc initialize từ một query. Chưainit và chưaallocation
+được tách rõ initial, không mặc định mọi unavailable thành0.
+
+POST get_rejected_purchase_options(work_order_id XOR purchase_receipt): chỉ
+Keeper/Manager cùng quyền nguồn/kho. Receipt một dòng originalsubmitted đúng
+demand/item/warehouse, kho lỗi markedquarantine/operate. Native returned-map
+đúng row/warehouse giữ semantics đã trả; remaining và physical stock/factor
+quy về PR UOM, stockUOM trả riêng. Chỉ đọc, không native posting/makeBin.
+Hai named schema trong c-delivery.schema.json, envelope1.0, decimal string,
+snapshot advisory. Trên200 nguồn completefalse khóa form; không mở rộng native
+PR/Account/grant. Commands vẫn kiểm lock/revision/scope/remaining như cũ.
+
+
+#### UI stockCountContext1.0 — C-D33
+
+POST smart_helpdesk.stock_queries.get_stock_count_context nhận reconciliation
+XOR review, không tham số khác; Keeper/Manager, nativecountread, WO/source/scope
+và warehouse read. canprepare/recount/approve còn kiểm operate/nativewrite/
+submit/maker/binding/evidence/held; advisory không thay originalcommands.
+DTO stockCountContext trong c-delivery.schema.json: decimalstring, source
+reviewnullable, linesUOM/count/sổ/diff/physical/holds, evidence private refs,
+canflags/blockers. Có trên200dòng thì incomplete, không mở gửi bản rút gọn.
+history optional additive, chỉ originalevents của đúng review/scope/count/WO,
+kind/actor/time/reason/has_more; không trả rawpayload hoặc quyền Event tổngquát.
+Fallback actorđếmlại/evidencehash từ sự kiện có matchingbinding khi mutable
+details bị thay, không sửa dữliệu/event hoặc cấp grant. Command duyệt vẫn
+reconciliation/expected_modified/binding_hash/reason/evidence_refs; không có
+review argument. Recount nhận IDdòng tự mang, phiếu native và audit chỉ đọc.
+
+
+#### UI stockCountPreview1.0 — C-D34
+
+POST smart_helpdesk.stock_queries.preview_stock_count nhận work_order_id và
+counts1..200 dòng, mỗi dòng đúng item/warehouse/quantity; cấm tham sốkhác.
+Keeper/Manager, WOoperate và Warehouse read+operate; samecompany activeleaf.
+DTO stockCountPreview có WOsource/title, can_create_draft/native_create_allowed,
+row_index/item/name/kho/UOM/whole, nullablecount/diff, actual/held, below_holds,
+problems. Nguồn thiếu trả rowINCOMPLETE_SOURCE tối thiểu, không mặc định0.
+Không tạo Bin/native/review/ledger/command; source seal chỉadvisory. Original
+create_stock_count recheck nguyên, chưaposttồn. Form trim/decimalcomma không
+hỗ trợ thousandsseparator và không gửi các metadata dùng hiển thị.
+
+
+#### UI materialInputContext1.0 — C-D35
+
+POST smart_helpdesk.stock_queries.get_material_input_context nhận work_order_id,
+item,warehouse,mode reserve/create_demand; cấm tham sốkhác. Rolematch original
+command, WOread+operate/warehouse read+operate, samecompanyactiveleaf và approved
+compatibility. DTO materialInputContext: WOsource/title/mode,item/name/kho/UOM/
+whole, decimal actual/held/available, maxnullable (demandkhông cắt bởi tồn),
+eligible/problems/existing_demand. Quarantine/unsupported/frozen/duplicatedemand
+không eligible. Querykhông tạoBin/lệnh/ledger. Formseal3nguồn vàquantitypositive/
+whole/max; server kiểm lại originalgate/tồn/compatibility/expiry khi ghi.
+
+
+#### UI custody actions/link metadata — C-D36/C-D37
+
+get_reservation_actions thêm optional item_name/whole_number/active_visits/
+visits_complete/consumable_qty, flatDTOschema reservationActions. VisitsStarted
+đúngWO, permitsread+operate, <=200; incompletekhôngbậtconsume. Consumablemin
+remaininghold và activeplanqty−alluses khi cóplan;0khikhôngcònhợp lệ. Còn giữ/
+returnable tracedphysical táchriêng. Native command/ledger giữ nguyên.
+POST get_custody_link_access(doctype,name) và batch(links1..100{doctype,name})
+chỉchấpnhậnSHDReservation/Use/Return đãpermitsread. Source/revision/stock_entry/
+can_read_stock_entry, envelope1.0; khôngđọc native tùyý hoặc trảnội dungStockEntry.
+Quyền native dùnghas_permission(print_logs=False), falsegiữnguyên. UIđúngbinding
+mới chàolink, unknown/deniedgiữmã; không cachedroleinference hoặc grantmới.
+Bổ sungdefs custodyLinkAccess/custodyLinkAccessBatch trongschema, backwardadditive.
+
+
+#### UI estimatePreview1.0 và optional revision — C-D38
+
+POST smart_helpdesk.finance_queries.preview_estimate nhận work_order_id, lines
+1..200 dòng đúng item/quantity/rate, currency VND, expires_at; cấm tham số khác.
+Billing/Dispatcher/Manager, WO read+operate và Estimate read trong scope.
+DTO estimatePreview: WOsource/title, currency, expiry ISOnullable, current_estimate,
+lines có tên/UOM/decimalnullable/amount/problemlist, totalnullable, can_propose,
+problems và profile rounding/tax. Decimal và rounded lineamount dùng cùng
+money_profile của command; query không create/save/ledger/command.
+propose_estimate có expected_revision=None tùy chọn, kiểm dưới WOlock trước
+create. UI mới truyền revision từ preview; legacy4đối số vẫn bind được. Payload
+không nhận metadata hiển thị. Scope/approval/binding/tax/ledger gốc giữ nguyên.
+
+
+#### UI chargeSources/chargePreview 1.0 — C-D39
+
+POST finance_queries.get_charge_sources(work_order_id, source_type) và
+preview_charge(work_order_id, source_type, source_name, item=None,
+billing_policy=None, labor_cost_rate=None, reason=None), module smart_helpdesk.
+Cấm tham số ngoài. Billing Accountant/Service Manager, WO và Charge read trong
+scope; source cùng WO/company/customer/site và read. Preview can_reconcile
+còn kiểm operate, trạng thái và nguồn chưa có Charge. List tối đa 200 nguồn;
+incomplete không cho ghi. Envelope 1.0 + observed_at/timezone; DTO chargeSources
+và chargePreview trong c-delivery.schema.json. Decimal dạng chuỗi/null.
+Material quantity/unit_cost từ nguồn; Time quantity=billable_hours, cost=hours
+× labor_cost_rate với căn cứ không rỗng. Billable cần approval hiện hành và
+giá/lượng được duyệt; Warranty cần included_items; Goodwill cần quản lý.
+Policies.allowed là căn cứ chính sách riêng, không thay can_reconcile chung.
+UI VND, giá chỉ đọc, metadata work_order_id/service_item bỏ trước native payload.
+Queries không save/command/ledger, reconcile_charge gốc không đổi; server vẫn
+kiểm lại khi ghi. Không cấp thêm quyền native Item/Account hoặc role/grant.
+
+
+#### UI purchasePreparationPreview 1.0 — C-D40
+
+POST smart_helpdesk.purchase_queries.preview_purchase_preparation nhận demand,
+mode Primary|Supplement, supplier, rate, delivery_date, reason; cấm tham số lạ.
+AIS Purchasing, Demand/WO read và cùng scope; can_prepare còn kiểm operate,
+source status, allocation/MR/draft, supplier read/active, nonnegative rate và
+ngày giao từ hôm nay. Primary lượng theo MR một dòng đúng demand/company/item/
+warehouse, không vượt phần thiếu; Supplement trừ allocation/open_supply.
+DTO purchasePreparationPreview trong schema chung: source/revision, WO context,
+lượng/UOM, supplier, date, decimal nullable, native default currency và
+currency_basis=native-draft-default-estimate, goods_value_unrounded,
+tax_policy=not-included-preview, can_prepare/problems. Query dùng new_doc PO
+trong bộ nhớ đọc header default, không insert/save/command/ledger. Ước tính
+không thay native tax/FX/rounding, duyệt luôn đọc nội dung PO đã tạo.
+prepare_purchase_order thêm expected_revision=None tùy chọn, check_revision/
+check_open dưới lock trước submit MR; legacy bốn đối số giữ binding chữ ký.
+UI bỏ metadata hiển thị; giữ source/currency/approval/idempotency server gốc.
+
+
+#### UI knowledgeAuthoringScopes 1.0 và facts capability — C-D41
+
+POST smart_helpdesk.knowledge_queries.get_authoring_scopes không nhận args.
+Field Technician/Knowledge Reviewer/Service Manager; chỉ projection quyền
+Knowledge operate của chính user và site read hợp scope. Candidate từ own
+grants hoặc SHD Site get_list được đọc; customer bắt buộc, site nullable,
+limit200/complete; incomplete UI không cho ghi. DTO knowledgeAuthoringScopes
+với id digest cùng company/customer/site/site_title; id chọn không phải token
+ủy quyền. Form bỏ knowledge_scope trước register, kiểm ba scope ID khớp;
+server vẫn tự require Knowledge và validate source như cũ. Không grant native.
+register Knowledge nếu facts không rỗng phải có cả meta field và DB column;
+thiếu thì từ chối rõ, không lặng bỏ facts. Schema source đã có optional JSON
+facts; site test được reload riêng Knowledge sau chứng minh các field/quyền
+khác đồng nhất. Cũ facts=NULL, không backfill Published. Adapter TH/dirty/aria
+chỉ Knowledge form; native sanitization/read-only SOP policy giữ nguyên.

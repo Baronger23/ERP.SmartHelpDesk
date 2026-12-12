@@ -1,0 +1,65 @@
+{
+  "issues": [
+    {
+      "issue": "Delayed unchanged onchange erased first preview",
+      "observed_step": 3,
+      "fix": "Deduplicate committed input stamps; input edits still immediately lock submission",
+      "retest_steps": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "issue": "Mode refresh removed virtual field accessible names",
+      "observed_step": 11,
+      "fix": "Restore aria-label after refresh for service, cost and reason",
+      "retest_steps": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "issue": "Readonly verification used invoice instead of sales_invoice",
+      "fix": "Verifier corrected to documented schema; no product mutation or replay"
+    },
+    {
+      "issue": "Automatic approval transiently rejected WSL process verification due credits",
+      "fix": "Same approval mechanism succeeded after user resumed; no bypass; verified exact serve process before restart"
+    },
+    {
+      "issue": "Early attempt to finish time fixture returned NOT_READY",
+      "fix": "No write at early attempt; completed after actual 3.874929260277778 elapsed hours; logged 0.1 actual/0.05 billable via original commands"
+    },
+    {
+      "issue": "EOF normalization",
+      "fix": "Removed extra blank line only after checks; no semantic change"
+    }
+  ],
+  "code_phases": [
+    {
+      "steps": [
+        1,
+        4
+      ],
+      "code": "Initial form, before onchange fix"
+    },
+    {
+      "steps": [
+        5,
+        12
+      ],
+      "code": "Onchange fixed, before accessibility labels patch"
+    },
+    {
+      "steps": [
+        13,
+        19
+      ],
+      "code": "Final code, accessible labels restored; new Time charge; Material only readonly checks, no replay"
+    }
+  ]
+}

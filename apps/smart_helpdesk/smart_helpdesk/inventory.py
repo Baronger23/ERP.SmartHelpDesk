@@ -207,6 +207,21 @@ def transfer_reserved(reservation, target_warehouse, quantity):
     return {**result(target), "stock_entry": entry.name}
 
 
+def traced_unused_quantity(doc):
+    """Physical quantity still traced to this custody, independently of held status.
+
+    Callers must authorize the reservation first. Do not filter dependent rows by
+    current visibility: an outbound movement remains relevant in another warehouse.
+    This is shared by return validation and its read-only UI projection.
+    """
+    custody = frappe.get_all("SHD Reservation", filters={"work_order": doc.work_order},
+                             fields=["quantity", "source_reservation", "details"])
+    moved = [r.quantity for r in custody if (r.source_reservation or (data(r.details) or {}).get("source_reservation")) == doc.name]
+    used = frappe.get_all("SHD Material Use", filters={"reservation": doc.name}, pluck="quantity")
+    returned = frappe.get_all("SHD Material Return", filters={"reservation": doc.name}, pluck="quantity")
+    return Decimal(str(doc.quantity)) - sum((Decimal(str(q)) for q in moved + used + returned), Decimal(0))
+
+
 @command("AIS Warehouse Keeper")
 def return_unused_material(reservation, expected_revision, target_warehouse, quantity, reason):
     initial = read("SHD Reservation", reservation)
@@ -221,12 +236,7 @@ def return_unused_material(reservation, expected_revision, target_warehouse, qua
     if isinstance(expected_revision, bool) or str(expected_revision) != str(doc.revision):
         frappe.throw("STALE_VERSION: reservation changed")
     qty = number(quantity)
-    custody = frappe.get_all("SHD Reservation", filters={"work_order": wo.name},
-                             fields=["quantity", "source_reservation", "details"])
-    moved = [r.quantity for r in custody if (r.source_reservation or (data(r.details) or {}).get("source_reservation")) == doc.name]
-    used = frappe.get_all("SHD Material Use", filters={"reservation": doc.name}, pluck="quantity")
-    returned = frappe.get_all("SHD Material Return", filters={"reservation": doc.name}, pluck="quantity")
-    unconsumed = Decimal(str(doc.quantity)) - sum((Decimal(str(q)) for q in moved + used + returned), Decimal(0))
+    unconsumed = traced_unused_quantity(doc)
     if qty > unconsumed:
         frappe.throw("Return exceeds traced unused material at this custody location")
     remaining = Decimal(str(doc.remaining_qty)) if doc.status in ("Held", "Partially consumed") else Decimal(0)
@@ -351,8 +361,12 @@ def requisition(demand):
 
 
 @command("AIS Purchasing")
-def prepare_purchase_order(demand, supplier, rate, delivery_date):
+def prepare_purchase_order(demand, supplier, rate, delivery_date, expected_revision=None):
     doc = locked("SHD Demand", demand)
+    if expected_revision is not None:
+        from smart_helpdesk.procurement import check_revision, check_open
+        check_revision(doc, expected_revision)
+        check_open(doc)
     if not doc.material_request or doc.purchase_order:
         frappe.throw("An unallocated material request is required")
     mr = frappe.get_doc("Material Request", doc.material_request)
@@ -412,7 +426,8 @@ def approve_purchase_order(demand, binding_hash, reason):
         if ordered > remaining:
             frappe.throw("STALE_APPROVAL: demand allocation changed; refresh the purchase decision")
     po.flags.ignore_permissions = True
-    po.submit()
+    with _native_purchase_posting():
+        po.submit()
     supply = frappe.db.get_value("SHD Demand Supply", {"purchase_order": po.name})
     if supply:
         record = locked("SHD Demand Supply", supply)

@@ -1,0 +1,105 @@
+{
+  "run_id": "2026-12-12-c-ui-charge-reconcile-001",
+  "task_ids": [
+    "T42",
+    "UI-G1",
+    "UI-G2",
+    "UI-G5",
+    "UI-G7"
+  ],
+  "started_at": "2026-12-11T22:03:54.776964+00:00",
+  "finished_at": "2026-12-12T02:07:17.818126+00:00",
+  "overall_status": "PASS",
+  "layer": [
+    "offline",
+    "native",
+    "browser"
+  ],
+  "code_ref": {
+    "head": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/c-ui-workspaces",
+    "dirty": true,
+    "source_manifest": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-charge-reconcile\\source-manifest.json",
+    "code_phases": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-charge-reconcile\\verification-notes.json"
+  },
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "web_port": 8000,
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "browser": "Chrome extension, browser3",
+    "personas": [
+      "Thảo Kế toán Minh An"
+    ]
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_purchase_supply_dialog.cjs",
+      "exit_code": 0,
+      "checks": 362
+    },
+    {
+      "command": "native_before.py",
+      "exit_code": 0,
+      "checks": 25
+    },
+    {
+      "command": "native_after.py",
+      "exit_code": 0,
+      "checks": 20
+    },
+    {
+      "command": "schema_preservation.py",
+      "exit_code": 0,
+      "schema_payloads": 14,
+      "preservation_checks": 13
+    }
+  ],
+  "results": [
+    {
+      "id": "G37-CHARGE-MATERIAL",
+      "status": "PASS",
+      "expected": "One consumed gasket, cost100000, fee150000VND; no invoice",
+      "actual": "Charge ba2vembldr, exact source and actor; duplicate list closed",
+      "documents": [
+        "mfarpqigkm",
+        "pcoo6b2iug",
+        "ba2vembldr"
+      ]
+    },
+    {
+      "id": "G38-CHARGE-TIME",
+      "status": "PASS",
+      "expected": "0.1actual hours cost10000;0.05billable hours fee15000VND",
+      "actual": "Charge chmr2rks94, TimeLog cost confirmed, no duplicate or invoice",
+      "documents": [
+        "va2kkorsqn",
+        "7hbqcuc89q",
+        "chmr2rks94"
+      ]
+    },
+    {
+      "id": "GUARDS-READONLY-RESPONSIVE",
+      "status": "PASS",
+      "expected": "Explicit policy, unavailable cost locked, input edit invalidates, single click preview, named inputs, table keyboard scroll",
+      "actual": "Browser retests recorded; two initial FAIL observations retained"
+    }
+  ],
+  "browser": {
+    "steps": 19,
+    "observed_pass": 17,
+    "observed_fail_fixed": 2,
+    "steps_ref": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-charge-reconcile\\steps.json",
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-charge-reconcile\\screens.html"
+  },
+  "fixture": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-charge-reconcile\\fixture.json",
+  "native_after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-charge-reconcile\\native-after-browser.json",
+  "preservation": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-charge-reconcile\\preservation.json",
+  "limitations": [
+    "PASS only two charge flows; goal G1-G7 active",
+    "Material positive before final aria-only patch; final native readonly source checked; no replay",
+    "Warranty denied branch and manager Goodwill native preview only; no positive UI free charge claimed",
+    "No invoice/payment acceptance, multi-currency/tax production or all-WCAG claim",
+    "No network instability; no roles/grants/reset/migrate/commit/push"
+  ]
+}

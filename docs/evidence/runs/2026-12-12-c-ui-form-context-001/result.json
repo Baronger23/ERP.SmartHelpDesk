@@ -1,0 +1,40 @@
+{
+  "run_id": "2026-12-12-c-ui-form-context-001",
+  "overall_status": "PARTIAL",
+  "scope": "G1 C source/revision/binding and read-only form checks; goal remains active",
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "head": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "operations_sha256": "fb4f8b269a8722fc5f50672b0280cb8ee9ebf9a9e3618c73d5e9187a352e4d99"
+  },
+  "runtime": {
+    "site": "shd-test.final.localhost",
+    "browser": "Chrome",
+    "actor": "acc.manager@example.invalid"
+  },
+  "browser": {
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-form-context\\screens.html",
+    "steps": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-form-context\\steps.json",
+    "screens": 10,
+    "passed_steps": 9,
+    "retained_failed_steps": 1,
+    "writes": 0
+  },
+  "checks": {
+    "offline_forms": 99,
+    "javascript_syntax": "PASS",
+    "state_preservation": true,
+    "native_preservation": true
+  },
+  "limitations": [
+    "Manager persona only; pure role catalog not native role UAT",
+    "No browser submit or write; terminal/no-source UI checked only",
+    "Other source types/refresh PO and stock review not browser-verified in this run",
+    "Estimate summary still item code/quantity without UOM; G2 follow-up",
+    "G1 quantity/source preparation for additional forms and G6/G7 remain open"
+  ],
+  "network_instability": "NOT RUN user excluded",
+  "new_transactions": 0,
+  "new_grants": 0
+}

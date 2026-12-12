@@ -1,0 +1,538 @@
+{
+  "run_id": "2026-12-11-c-custody-detail-ui-001",
+  "started_at": "2026-12-11T22:52:46.627000+07:00",
+  "finished_at": "2026-12-11T22:58:24.950462+07:00",
+  "task_ids": [
+    "C01",
+    "C05",
+    "T42-read-only-detail"
+  ],
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "final_app_sha256": {
+      "public/js/custody_detail.js": "01cd21890088c0df6e4c21f21b895d84e8c917d999bc7607d8ad03822513274f",
+      "public/js/operations.js": "69c7e666274b6e63c341f26c8a97fb06a62415b5185df6a983673be59887e0b2",
+      "public/js/delivery.js": "5657d64e675427eaf2b9c8b788f10a19095f023abe92b1001b904957df3a30cc",
+      "smart_helpdesk/page/shd_materials/shd_materials.js": "8e5d30dac94d6a474b93902ac16e3642dec8672d807ab196763ba649fbad9296"
+    }
+  },
+  "layer": [
+    "browser",
+    "native read-only",
+    "offline forms"
+  ],
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "browser": "Chrome",
+    "actor": "minhan.lan.kho@example.invalid"
+  },
+  "overall_status": "PARTIAL",
+  "selected_three_detail_pages": "PASS",
+  "results": [
+    {
+      "id": "reservation-context-quantities",
+      "status": "PASS"
+    },
+    {
+      "id": "material-use-source",
+      "status": "PASS"
+    },
+    {
+      "id": "material-return-route-reason",
+      "status": "PASS"
+    },
+    {
+      "id": "related-record-navigation",
+      "status": "PASS"
+    },
+    {
+      "id": "original-read-only-fields",
+      "status": "PASS"
+    },
+    {
+      "id": "return-to-same-work-order",
+      "status": "PASS"
+    },
+    {
+      "id": "no-business-mutation",
+      "status": "PASS"
+    },
+    {
+      "id": "native-stock-entry-page",
+      "status": "BLOCKED",
+      "reason": "Native Stock Settings permission message for keeper; no grant changes."
+    }
+  ],
+  "historical_step_counts": {
+    "PASS": 15,
+    "FAIL": 2,
+    "BLOCKED": 3
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "id": "before",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:52:46.627000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-reservation/fhoq9r0ip8",
+      "purpose": "Đối chiếu giao diện cũ của phiếu đã hoàn tất",
+      "expected": "Chỉ đọc Released, còn giữ0",
+      "actual": "Form dọc mặc định; tên địa điểm và ca vẫn là ID",
+      "status": "PASS",
+      "screenshot": "01-before.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 2,
+      "id": "cached-native",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:53:58.219000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-reservation/fhoq9r0ip8",
+      "purpose": "Kiểm bản UI sau reload",
+      "expected": "Trang chi tiết mới xuất hiện",
+      "actual": "Browser còn bản operations cũ từ metadata; chưa áp dụng UI mới",
+      "status": "BLOCKED",
+      "screenshot": "02-cached-native.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 3,
+      "id": "hold-new",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:54:27.727000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-reservation/fhoq9r0ip8",
+      "purpose": "Đọc phiếu giữ chỗ trên xe sau khi dùng và trả",
+      "expected": "Ban đầu2, còn giữ0, Released; các liên kết dùng1/trả1",
+      "actual": "Đối chiếu phần hiển thị thật",
+      "status": "PASS",
+      "screenshot": "03-hold-new.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 4,
+      "id": "hold-context",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:54:38.064000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-reservation/fhoq9r0ip8",
+      "purpose": "Xem nơi giữ và chuỗi chứng từ",
+      "expected": "Tên Minh An, nguồn giữ chỗ và4 phiếu liên quan",
+      "actual": "Hiện đúng tên công việc/địa điểm/vật tư;2 giữ chỗ,1 dùng,1 trả",
+      "status": "PASS",
+      "screenshot": "04-hold-context.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 5,
+      "id": "hold-flow",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:54:38.933000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-reservation/fhoq9r0ip8",
+      "purpose": "Đọc luồng chứng từ đã có",
+      "expected": "Giữ2→dùng1→trả1; liên kết đúng ID",
+      "actual": "Danh sách hiển thị2 hold, dùng h3r16ns3jj1, trả jqr6pblj7u1",
+      "status": "PASS",
+      "screenshot": "05-hold-flow.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 6,
+      "id": "use-detail",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:54:43.027000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-material-use/h3r16ns3jj",
+      "purpose": "Đọc phần tiêu hao thực tế",
+      "expected": "Dùng1 cái, nguồn Stock Entry00051",
+      "actual": "Quan sát ban đầu trước lỗi User ở bước8. Không dùng ảnh này kết luận đạt; bản sửa được kiểm lại ở bước9.",
+      "status": "BLOCKED",
+      "screenshot": "06-use-detail.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 7,
+      "id": "native-source-permission",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:54:56.105000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/stock-entry/MAT-STE-2026-00051",
+      "purpose": "Xem nguồn ERPNext theo quyền thủ kho",
+      "expected": "Mở phiếu nguồn chỉ đọc nếu native cho phép",
+      "actual": "Stock Entry00051 Submitted hiện ra nhưng native báo No permission for Stock Settings; không cấp thêm quyền",
+      "status": "BLOCKED",
+      "screenshot": "07-native-source-permission.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 8,
+      "id": "user-lookup-denied",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:55:02.229000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-material-use/h3r16ns3jj",
+      "purpose": "Kiểm việc bổ sung tên người",
+      "expected": "UI không đòi thêm quyền User",
+      "actual": "Lookup User để lấy tên bị chặn với thủ kho; cần bỏ lookup không cần thiết",
+      "status": "FAIL",
+      "screenshot": "08-user-lookup-denied.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 9,
+      "id": "use-retest",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:55:38.491000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-material-use/h3r16ns3jj",
+      "purpose": "Kiểm lại phiếu dùng sau bỏ lookup User",
+      "expected": "Dùng1, Stock Entry00051, không hộp lỗi User",
+      "actual": "Hiện đầy đủ phiếu dùng1, không có dialog; trạng thái tiếng Việt",
+      "status": "PASS",
+      "screenshot": "09-use-retest.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 10,
+      "id": "use-context",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:55:38.873000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-material-use/h3r16ns3jj",
+      "purpose": "Xem ngữ cảnh xuất dùng",
+      "expected": "Đúng kho xe, phiếu giữ chỗ và lượt Nam",
+      "actual": "Hiện kho xe01, hold fhoq9r0ip8, visit gp8r9k3k5o",
+      "status": "PASS",
+      "screenshot": "10-use-context.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 11,
+      "id": "use-original",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:55:43.422000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-material-use/h3r16ns3jj",
+      "purpose": "Mở lại các trường gốc để đối chiếu",
+      "expected": "Trường gốc readonly, lịch sử Nam giữ nguyên",
+      "actual": "Nút mở trường gốc hoạt động; không có Lưu trên phiếu SHD",
+      "status": "PASS",
+      "screenshot": "11-use-original.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 12,
+      "id": "return-detail",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:55:50.026000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-material-return/jqr6pblj7u",
+      "purpose": "Đọc phần trả dự phòng chưa dùng",
+      "expected": "Trả1; nguồn00052; Đã trả",
+      "actual": "Phiếu trả1 Cái, trạng thái Đã trả, nguồn00052",
+      "status": "PASS",
+      "screenshot": "12-return-detail.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 13,
+      "id": "return-route",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:55:50.422000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-material-return/jqr6pblj7u",
+      "purpose": "Kiểm nơi xuất trả, nơi nhận và lý do",
+      "expected": "Kho xe→trung tâm, đúng lý do trả dự phòng",
+      "actual": "Đúng hai kho và lý do đã thay1, trả1 dự phòng; người nhận lưu ID thật",
+      "status": "PASS",
+      "screenshot": "13-return-route.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 14,
+      "id": "return-flow",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:55:50.510000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-material-return/jqr6pblj7u",
+      "purpose": "Kiểm luồng liên quan từ phiếu trả",
+      "expected": "Giữ2 và dùng1 vẫn được truy vết",
+      "actual": "Hiện đủ4 phiếu cũ, không tạo mới",
+      "status": "PASS",
+      "screenshot": "14-return-flow.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 15,
+      "id": "root-hold",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:55:57.137000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-reservation/7blpl5hhht",
+      "purpose": "Đối chiếu phiếu giữ chỗ ban đầu",
+      "expected": "Đã bàn giao2, còn giữ0; không suy rằng đã dùng2",
+      "actual": "Hiện Đã bàn giao2 tại trung tâm, còn giữ0 và liên kết tới dùng1/trả1",
+      "status": "PASS",
+      "screenshot": "15-root-hold.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 16,
+      "id": "back-context-missing",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:56:01.113000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Trở về màn kho trong cùng ca",
+      "expected": "Tự chọn đúng công việc Minh An",
+      "actual": "Đường quay về mở M05 nhưng chưa tự nhận work_order_id; cần nối bộ lọc",
+      "status": "FAIL",
+      "screenshot": "16-back-context-missing.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 17,
+      "id": "hold-final",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:56:48.251000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-reservation/7blpl5hhht",
+      "purpose": "Kiểm phiên bản cuối phiếu giữ chỗ",
+      "expected": "Đã bàn giao2, còn0; tiêu đề tiếng Việt",
+      "actual": "Hiện đúng bản cuối, không dialog lỗi",
+      "status": "PASS",
+      "screenshot": "17-hold-final.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 18,
+      "id": "back-context-retest",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:56:54.436000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials?work_order_id=1qdtb5mval",
+      "purpose": "Trở về kho và kiểm tồn giữ nguyên",
+      "expected": "Chọn Minh An tự động; trung tâm1, xe0",
+      "actual": "Đúng công việc được điền tự động; tồn1/0 và giữ0",
+      "status": "PASS",
+      "screenshot": "18-back-context-retest.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 19,
+      "id": "return-final",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:57:06.012000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-material-return/jqr6pblj7u",
+      "purpose": "Xác nhận trang trả bản cuối",
+      "expected": "Trả1, nguồn00052, không lỗi User",
+      "actual": "Đã trả1 Cái; mã nguồn đúng; không dialog",
+      "status": "PASS",
+      "screenshot": "19-return-final.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "step_id": 20,
+      "id": "return-final-context",
+      "actor": "minhan.lan.kho@example.invalid",
+      "time": "2026-12-11T22:57:06.097000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-material-return/jqr6pblj7u",
+      "purpose": "Đọc đủ màn ngữ cảnh và kho trả",
+      "expected": "Kho xe→trung tâm, lý do và người nhận giữ nguyên",
+      "actual": "Đúng hành trình và lý do từ phiếu đã có",
+      "status": "PASS",
+      "screenshot": "20-return-final-context.jpg",
+      "case_id": "C05-CUSTODY-DETAIL",
+      "role": "Lan — Thủ kho Minh An",
+      "document_ids": [
+        "1qdtb5mval",
+        "7blpl5hhht",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    }
+  ],
+  "preservation": {
+    "old_cases_and_counts_unchanged": true,
+    "business_sha256": "438e7a17c5887a91c805d3243c6ba99dee7f097b0ebd8d3d2e30128e2cf6a955",
+    "minh_an_reader_state_matches_completed_case": true,
+    "counts": {
+      "SHD Command": 719,
+      "SHD Event": 1016,
+      "SHD Material Use": 15,
+      "SHD Material Return": 5,
+      "SHD Visit": 16,
+      "Material Request": 9,
+      "Purchase Order": 8,
+      "Purchase Receipt": 8,
+      "Stock Entry": 52,
+      "Stock Ledger Entry": 84,
+      "Sales Invoice": 7,
+      "Payment Entry": 7
+    }
+  },
+  "fixes": [
+    {
+      "id": "unneeded-user-lookup",
+      "status": "FIXED / browser retested step9"
+    },
+    {
+      "id": "back-link-missing-work-order",
+      "status": "FIXED / browser retested step18"
+    }
+  ],
+  "limitations": [
+    "Keeper desktop read-only only; mobile and persona matrix NOT RUN.",
+    "No new transactions, network instability tests, account/grant changes, commit or push.",
+    "Original timeline remains visible; toggle controls original fields.",
+    "User IDs remain where no authorized display name is available."
+  ],
+  "artifacts": {
+    "directory": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-custody-detail",
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-custody-detail\\screens.html",
+    "steps": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-custody-detail\\steps.json",
+    "before": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-custody-detail\\native-before.json",
+    "after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-custody-detail\\native-after.json",
+    "minh_an": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-custody-detail\\minh-an-after.json"
+  }
+}

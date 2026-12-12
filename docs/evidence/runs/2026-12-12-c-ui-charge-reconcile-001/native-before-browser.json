@@ -1,0 +1,766 @@
+{
+  "checks": [
+    {
+      "check": "Material one scoped unreconciled source",
+      "status": "PASS"
+    },
+    {
+      "check": "Time one scoped unreconciled source",
+      "status": "PASS"
+    },
+    {
+      "check": "Material Billable eligible",
+      "status": "PASS"
+    },
+    {
+      "check": "Material exact cost/sell distinction",
+      "status": "PASS"
+    },
+    {
+      "check": "Material approved rate exact",
+      "status": "PASS"
+    },
+    {
+      "check": "Time Billable eligible",
+      "status": "PASS"
+    },
+    {
+      "check": "Time exact cost/sell distinction",
+      "status": "PASS"
+    },
+    {
+      "check": "Time approved rate exact",
+      "status": "PASS"
+    },
+    {
+      "check": "Time blocks LABOR_COST_REQUIRED",
+      "status": "PASS"
+    },
+    {
+      "check": "Time blocks REASON_REQUIRED",
+      "status": "PASS"
+    },
+    {
+      "check": "Time blocks SERVICE_ITEM_REQUIRED",
+      "status": "PASS"
+    },
+    {
+      "check": "Warranty denied for accountant on this source",
+      "status": "PASS"
+    },
+    {
+      "check": "Goodwill denied for accountant on this source",
+      "status": "PASS"
+    },
+    {
+      "check": "Cross-WO source refused",
+      "status": "PASS"
+    },
+    {
+      "check": "minhan.lan.kho@example.invalid finance preview denied",
+      "status": "PASS"
+    },
+    {
+      "check": "minhan.hung.mua@example.invalid finance preview denied",
+      "status": "PASS"
+    },
+    {
+      "check": "minhan.nam.ktv@example.invalid finance preview denied",
+      "status": "PASS"
+    },
+    {
+      "check": "minhan.linh.khach@example.invalid finance preview denied",
+      "status": "PASS"
+    },
+    {
+      "check": "Guest finance preview denied",
+      "status": "PASS"
+    },
+    {
+      "check": "inv-manager-51faa76d@example.invalid finance preview denied",
+      "status": "PASS"
+    },
+    {
+      "check": "Existing manager may preview Goodwill, not posted",
+      "status": "PASS"
+    },
+    {
+      "check": "Preview/list write nothing",
+      "status": "PASS"
+    },
+    {
+      "check": "Native original Billable rejects invalid price/policy",
+      "status": "PASS"
+    },
+    {
+      "check": "Native original Warranty rejects invalid price/policy",
+      "status": "PASS"
+    },
+    {
+      "check": "Negative attempts leave no records",
+      "status": "PASS"
+    }
+  ],
+  "sources": [
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T01:55:53.716382+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "work_order_id": "mfarpqigkm",
+        "work_order_title": "Minh An G5 — Báo giá thay1gioăng G-37, mang1dự phòng",
+        "source_type": "Material",
+        "complete": true,
+        "sources": [
+          {
+            "source": {
+              "doctype": "SHD Material Use",
+              "name": "pcoo6b2iug",
+              "revision": 1,
+              "modified": "2026-12-12T04:52:15.262594+07:00"
+            },
+            "item": "GIOANG-G37-UI-001",
+            "label": "Gioăng G-37 — Dự toán và đối soát",
+            "quantity": "1.0",
+            "uom": "Cái",
+            "created_at": "2026-12-12 04:52:15.262594"
+          }
+        ]
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T01:55:53.745899+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "work_order_id": "va2kkorsqn",
+        "work_order_title": "Minh An G38 — Đối soát công thay gioăng theo giờ",
+        "source_type": "Time",
+        "complete": true,
+        "sources": [
+          {
+            "source": {
+              "doctype": "SHD Time Log",
+              "name": "7hbqcuc89q",
+              "revision": 1,
+              "modified": "2026-12-12T08:54:50.703239+07:00"
+            },
+            "item": null,
+            "label": "Giờ công đã xác nhận",
+            "quantity": "0.05",
+            "uom": "giờ",
+            "created_at": "2026-12-12 08:54:50.703239"
+          }
+        ]
+      }
+    }
+  ],
+  "responses": [
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T01:55:53.951038+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "work_order": {
+          "doctype": "SHD Work Order",
+          "name": "mfarpqigkm",
+          "revision": 5,
+          "modified": "2026-12-12T04:49:56.264005+07:00"
+        },
+        "work_order_title": "Minh An G5 — Báo giá thay1gioăng G-37, mang1dự phòng",
+        "source": {
+          "doctype": "SHD Material Use",
+          "name": "pcoo6b2iug",
+          "revision": 1,
+          "modified": "2026-12-12T04:52:15.262594+07:00"
+        },
+        "source_type": "Material",
+        "item": "GIOANG-G37-UI-001",
+        "item_name": "Gioăng G-37 — Dự toán và đối soát",
+        "uom": "Cái",
+        "quantity": "1.0",
+        "actual_hours": null,
+        "currency": "VND",
+        "unit_cost": "100000.0",
+        "labor_cost_rate": null,
+        "cost": "100000.00",
+        "recommended_rate": "150000",
+        "fee_value_unrounded": "150000.0",
+        "billing_policy": "Billable",
+        "policies": [
+          {
+            "value": "Billable",
+            "allowed": true,
+            "problems": []
+          },
+          {
+            "value": "Warranty",
+            "allowed": false,
+            "problems": [
+              "NOT_INCLUDED_IN_ENTITLEMENT"
+            ]
+          },
+          {
+            "value": "Goodwill",
+            "allowed": false,
+            "problems": [
+              "MANAGER_REQUIRED"
+            ]
+          }
+        ],
+        "estimate": {
+          "doctype": "SHD Estimate",
+          "name": "o1a8gtnrlt",
+          "revision": 2,
+          "modified": "2026-12-12T04:51:08.409073+07:00"
+        },
+        "approval": {
+          "is_current": true,
+          "within_time": true,
+          "binding_matches": true,
+          "money_profile_matches": true,
+          "authority_valid": true,
+          "valid": true,
+          "reason_codes": []
+        },
+        "approved_quantity": "1",
+        "already_billable_quantity": "0",
+        "can_reconcile": true,
+        "problems": [],
+        "existing_charge": null
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T01:55:53.960159+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "work_order": {
+          "doctype": "SHD Work Order",
+          "name": "va2kkorsqn",
+          "revision": 4,
+          "modified": "2026-12-12T05:02:21.217570+07:00"
+        },
+        "work_order_title": "Minh An G38 — Đối soát công thay gioăng theo giờ",
+        "source": {
+          "doctype": "SHD Time Log",
+          "name": "7hbqcuc89q",
+          "revision": 1,
+          "modified": "2026-12-12T08:54:50.703239+07:00"
+        },
+        "source_type": "Time",
+        "item": "GIO-CONG-G38-UI-001",
+        "item_name": "Công thay gioăng — tính theo giờ",
+        "uom": "giờ",
+        "quantity": "0.05",
+        "actual_hours": "0.1",
+        "currency": "VND",
+        "unit_cost": null,
+        "labor_cost_rate": "100000",
+        "cost": "10000.0",
+        "recommended_rate": "300000",
+        "fee_value_unrounded": "15000.00",
+        "billing_policy": "Billable",
+        "policies": [
+          {
+            "value": "Billable",
+            "allowed": true,
+            "problems": []
+          },
+          {
+            "value": "Warranty",
+            "allowed": false,
+            "problems": [
+              "NOT_INCLUDED_IN_ENTITLEMENT"
+            ]
+          },
+          {
+            "value": "Goodwill",
+            "allowed": false,
+            "problems": [
+              "MANAGER_REQUIRED"
+            ]
+          }
+        ],
+        "estimate": {
+          "doctype": "SHD Estimate",
+          "name": "va3pc9didr",
+          "revision": 2,
+          "modified": "2026-12-12T05:02:21.121567+07:00"
+        },
+        "approval": {
+          "is_current": true,
+          "within_time": true,
+          "binding_matches": true,
+          "money_profile_matches": true,
+          "authority_valid": true,
+          "valid": true,
+          "reason_codes": []
+        },
+        "approved_quantity": "1",
+        "already_billable_quantity": "0",
+        "can_reconcile": true,
+        "problems": [],
+        "existing_charge": null
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T01:55:53.967747+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "work_order": {
+          "doctype": "SHD Work Order",
+          "name": "va2kkorsqn",
+          "revision": 4,
+          "modified": "2026-12-12T05:02:21.217570+07:00"
+        },
+        "work_order_title": "Minh An G38 — Đối soát công thay gioăng theo giờ",
+        "source": {
+          "doctype": "SHD Time Log",
+          "name": "7hbqcuc89q",
+          "revision": 1,
+          "modified": "2026-12-12T08:54:50.703239+07:00"
+        },
+        "source_type": "Time",
+        "item": "GIO-CONG-G38-UI-001",
+        "item_name": "Công thay gioăng — tính theo giờ",
+        "uom": "giờ",
+        "quantity": "0.05",
+        "actual_hours": "0.1",
+        "currency": "VND",
+        "unit_cost": null,
+        "labor_cost_rate": null,
+        "cost": null,
+        "recommended_rate": "300000",
+        "fee_value_unrounded": "15000.00",
+        "billing_policy": "Billable",
+        "policies": [
+          {
+            "value": "Billable",
+            "allowed": true,
+            "problems": []
+          },
+          {
+            "value": "Warranty",
+            "allowed": false,
+            "problems": [
+              "NOT_INCLUDED_IN_ENTITLEMENT"
+            ]
+          },
+          {
+            "value": "Goodwill",
+            "allowed": false,
+            "problems": [
+              "MANAGER_REQUIRED"
+            ]
+          }
+        ],
+        "estimate": {
+          "doctype": "SHD Estimate",
+          "name": "va3pc9didr",
+          "revision": 2,
+          "modified": "2026-12-12T05:02:21.121567+07:00"
+        },
+        "approval": {
+          "is_current": true,
+          "within_time": true,
+          "binding_matches": true,
+          "money_profile_matches": true,
+          "authority_valid": true,
+          "valid": true,
+          "reason_codes": []
+        },
+        "approved_quantity": "1",
+        "already_billable_quantity": "0",
+        "can_reconcile": false,
+        "problems": [
+          "COST_UNCONFIRMED",
+          "LABOR_COST_REQUIRED"
+        ],
+        "existing_charge": null
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T01:55:53.974882+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "work_order": {
+          "doctype": "SHD Work Order",
+          "name": "va2kkorsqn",
+          "revision": 4,
+          "modified": "2026-12-12T05:02:21.217570+07:00"
+        },
+        "work_order_title": "Minh An G38 — Đối soát công thay gioăng theo giờ",
+        "source": {
+          "doctype": "SHD Time Log",
+          "name": "7hbqcuc89q",
+          "revision": 1,
+          "modified": "2026-12-12T08:54:50.703239+07:00"
+        },
+        "source_type": "Time",
+        "item": "GIO-CONG-G38-UI-001",
+        "item_name": "Công thay gioăng — tính theo giờ",
+        "uom": "giờ",
+        "quantity": "0.05",
+        "actual_hours": "0.1",
+        "currency": "VND",
+        "unit_cost": null,
+        "labor_cost_rate": "100000",
+        "cost": "10000.0",
+        "recommended_rate": "300000",
+        "fee_value_unrounded": "15000.00",
+        "billing_policy": "Billable",
+        "policies": [
+          {
+            "value": "Billable",
+            "allowed": true,
+            "problems": []
+          },
+          {
+            "value": "Warranty",
+            "allowed": false,
+            "problems": [
+              "NOT_INCLUDED_IN_ENTITLEMENT"
+            ]
+          },
+          {
+            "value": "Goodwill",
+            "allowed": false,
+            "problems": [
+              "MANAGER_REQUIRED"
+            ]
+          }
+        ],
+        "estimate": {
+          "doctype": "SHD Estimate",
+          "name": "va3pc9didr",
+          "revision": 2,
+          "modified": "2026-12-12T05:02:21.121567+07:00"
+        },
+        "approval": {
+          "is_current": true,
+          "within_time": true,
+          "binding_matches": true,
+          "money_profile_matches": true,
+          "authority_valid": true,
+          "valid": true,
+          "reason_codes": []
+        },
+        "approved_quantity": "1",
+        "already_billable_quantity": "0",
+        "can_reconcile": false,
+        "problems": [
+          "REASON_REQUIRED"
+        ],
+        "existing_charge": null
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T01:55:53.981966+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "work_order": {
+          "doctype": "SHD Work Order",
+          "name": "va2kkorsqn",
+          "revision": 4,
+          "modified": "2026-12-12T05:02:21.217570+07:00"
+        },
+        "work_order_title": "Minh An G38 — Đối soát công thay gioăng theo giờ",
+        "source": {
+          "doctype": "SHD Time Log",
+          "name": "7hbqcuc89q",
+          "revision": 1,
+          "modified": "2026-12-12T08:54:50.703239+07:00"
+        },
+        "source_type": "Time",
+        "item": "GIOANG-G37-UI-001",
+        "item_name": "Gioăng G-37 — Dự toán và đối soát",
+        "uom": "giờ",
+        "quantity": "0.05",
+        "actual_hours": "0.1",
+        "currency": "VND",
+        "unit_cost": null,
+        "labor_cost_rate": "100000",
+        "cost": "10000.0",
+        "recommended_rate": null,
+        "fee_value_unrounded": null,
+        "billing_policy": "Billable",
+        "policies": [
+          {
+            "value": "Billable",
+            "allowed": false,
+            "problems": [
+              "ITEM_NOT_APPROVED"
+            ]
+          },
+          {
+            "value": "Warranty",
+            "allowed": false,
+            "problems": [
+              "NOT_INCLUDED_IN_ENTITLEMENT"
+            ]
+          },
+          {
+            "value": "Goodwill",
+            "allowed": false,
+            "problems": [
+              "MANAGER_REQUIRED"
+            ]
+          }
+        ],
+        "estimate": {
+          "doctype": "SHD Estimate",
+          "name": "va3pc9didr",
+          "revision": 2,
+          "modified": "2026-12-12T05:02:21.121567+07:00"
+        },
+        "approval": {
+          "is_current": true,
+          "within_time": true,
+          "binding_matches": true,
+          "money_profile_matches": true,
+          "authority_valid": true,
+          "valid": true,
+          "reason_codes": []
+        },
+        "approved_quantity": null,
+        "already_billable_quantity": "0",
+        "can_reconcile": false,
+        "problems": [
+          "ITEM_NOT_APPROVED",
+          "SERVICE_ITEM_REQUIRED"
+        ],
+        "existing_charge": null
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T01:55:53.993157+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "work_order": {
+          "doctype": "SHD Work Order",
+          "name": "mfarpqigkm",
+          "revision": 5,
+          "modified": "2026-12-12T04:49:56.264005+07:00"
+        },
+        "work_order_title": "Minh An G5 — Báo giá thay1gioăng G-37, mang1dự phòng",
+        "source": {
+          "doctype": "SHD Material Use",
+          "name": "pcoo6b2iug",
+          "revision": 1,
+          "modified": "2026-12-12T04:52:15.262594+07:00"
+        },
+        "source_type": "Material",
+        "item": "GIOANG-G37-UI-001",
+        "item_name": "Gioăng G-37 — Dự toán và đối soát",
+        "uom": "Cái",
+        "quantity": "1.0",
+        "actual_hours": null,
+        "currency": "VND",
+        "unit_cost": "100000.0",
+        "labor_cost_rate": null,
+        "cost": "100000.00",
+        "recommended_rate": "0",
+        "fee_value_unrounded": "0.0",
+        "billing_policy": "Warranty",
+        "policies": [
+          {
+            "value": "Billable",
+            "allowed": true,
+            "problems": []
+          },
+          {
+            "value": "Warranty",
+            "allowed": false,
+            "problems": [
+              "NOT_INCLUDED_IN_ENTITLEMENT"
+            ]
+          },
+          {
+            "value": "Goodwill",
+            "allowed": false,
+            "problems": [
+              "MANAGER_REQUIRED"
+            ]
+          }
+        ],
+        "estimate": {
+          "doctype": "SHD Estimate",
+          "name": "o1a8gtnrlt",
+          "revision": 2,
+          "modified": "2026-12-12T04:51:08.409073+07:00"
+        },
+        "approval": {
+          "is_current": true,
+          "within_time": true,
+          "binding_matches": true,
+          "money_profile_matches": true,
+          "authority_valid": true,
+          "valid": true,
+          "reason_codes": []
+        },
+        "approved_quantity": "1",
+        "already_billable_quantity": "0",
+        "can_reconcile": false,
+        "problems": [
+          "NOT_INCLUDED_IN_ENTITLEMENT"
+        ],
+        "existing_charge": null
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T01:55:54.001023+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "work_order": {
+          "doctype": "SHD Work Order",
+          "name": "mfarpqigkm",
+          "revision": 5,
+          "modified": "2026-12-12T04:49:56.264005+07:00"
+        },
+        "work_order_title": "Minh An G5 — Báo giá thay1gioăng G-37, mang1dự phòng",
+        "source": {
+          "doctype": "SHD Material Use",
+          "name": "pcoo6b2iug",
+          "revision": 1,
+          "modified": "2026-12-12T04:52:15.262594+07:00"
+        },
+        "source_type": "Material",
+        "item": "GIOANG-G37-UI-001",
+        "item_name": "Gioăng G-37 — Dự toán và đối soát",
+        "uom": "Cái",
+        "quantity": "1.0",
+        "actual_hours": null,
+        "currency": "VND",
+        "unit_cost": "100000.0",
+        "labor_cost_rate": null,
+        "cost": "100000.00",
+        "recommended_rate": "0",
+        "fee_value_unrounded": "0.0",
+        "billing_policy": "Goodwill",
+        "policies": [
+          {
+            "value": "Billable",
+            "allowed": true,
+            "problems": []
+          },
+          {
+            "value": "Warranty",
+            "allowed": false,
+            "problems": [
+              "NOT_INCLUDED_IN_ENTITLEMENT"
+            ]
+          },
+          {
+            "value": "Goodwill",
+            "allowed": false,
+            "problems": [
+              "MANAGER_REQUIRED"
+            ]
+          }
+        ],
+        "estimate": {
+          "doctype": "SHD Estimate",
+          "name": "o1a8gtnrlt",
+          "revision": 2,
+          "modified": "2026-12-12T04:51:08.409073+07:00"
+        },
+        "approval": {
+          "is_current": true,
+          "within_time": true,
+          "binding_matches": true,
+          "money_profile_matches": true,
+          "authority_valid": true,
+          "valid": true,
+          "reason_codes": []
+        },
+        "approved_quantity": "1",
+        "already_billable_quantity": "0",
+        "can_reconcile": false,
+        "problems": [
+          "MANAGER_REQUIRED"
+        ],
+        "existing_charge": null
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T01:55:54.018921+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "work_order": {
+          "doctype": "SHD Work Order",
+          "name": "va2kkorsqn",
+          "revision": 4,
+          "modified": "2026-12-12T05:02:21.217570+07:00"
+        },
+        "work_order_title": "Minh An G38 — Đối soát công thay gioăng theo giờ",
+        "source": {
+          "doctype": "SHD Time Log",
+          "name": "7hbqcuc89q",
+          "revision": 1,
+          "modified": "2026-12-12T08:54:50.703239+07:00"
+        },
+        "source_type": "Time",
+        "item": "GIO-CONG-G38-UI-001",
+        "item_name": "Công thay gioăng — tính theo giờ",
+        "uom": "giờ",
+        "quantity": "0.05",
+        "actual_hours": "0.1",
+        "currency": "VND",
+        "unit_cost": null,
+        "labor_cost_rate": "100000",
+        "cost": "10000.0",
+        "recommended_rate": "0",
+        "fee_value_unrounded": "0.00",
+        "billing_policy": "Goodwill",
+        "policies": [
+          {
+            "value": "Billable",
+            "allowed": true,
+            "problems": []
+          },
+          {
+            "value": "Warranty",
+            "allowed": false,
+            "problems": [
+              "NOT_INCLUDED_IN_ENTITLEMENT"
+            ]
+          },
+          {
+            "value": "Goodwill",
+            "allowed": true,
+            "problems": []
+          }
+        ],
+        "estimate": {
+          "doctype": "SHD Estimate",
+          "name": "va3pc9didr",
+          "revision": 2,
+          "modified": "2026-12-12T05:02:21.121567+07:00"
+        },
+        "approval": {
+          "is_current": true,
+          "within_time": true,
+          "binding_matches": true,
+          "money_profile_matches": true,
+          "authority_valid": true,
+          "valid": true,
+          "reason_codes": []
+        },
+        "approved_quantity": "1",
+        "already_billable_quantity": "0",
+        "can_reconcile": true,
+        "problems": [],
+        "existing_charge": null
+      }
+    }
+  ],
+  "no_query_writes": true,
+  "negative_execute_attempts_rolled_back": 2
+}

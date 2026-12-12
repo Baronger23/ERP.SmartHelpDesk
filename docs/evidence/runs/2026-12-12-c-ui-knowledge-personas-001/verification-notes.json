@@ -1,0 +1,96 @@
+{
+  "issues": [
+    {
+      "id": "G41-EDITOR-NAME",
+      "observed_step": 2,
+      "status": "FIXED, browser retested4+18+19"
+    },
+    {
+      "id": "G41-COMPANY-LINK",
+      "observed_step": 3,
+      "status": "FIXED, scoped projection and readonly scope fields; no Company grant"
+    },
+    {
+      "id": "G41-TH-PASTE",
+      "observed_step": 5,
+      "status": "FIXED, C-instance clipboard normalize TH to bold TD before native pipeline, browser18+19"
+    },
+    {
+      "id": "G41-CHOOSER",
+      "observed_step": 9,
+      "status": "FIXED, profile only for C detail; no A/B chooser change, browser10"
+    },
+    {
+      "id": "G41-EDITOR-DIRTY",
+      "observation": "Editor-only paste initially closed without confirmation",
+      "status": "FIXED, user text-change marks dialog dirty, browser19"
+    },
+    {
+      "id": "G41-FACTS-SCHEMA",
+      "observation": "Native post read: metadata/DB facts field absent; published browser facts lost",
+      "status": "TARGETED SCHEMA FIX + GUARD + NATIVE ROUNDTRIP VERIFIED; final browser facts write NOT RUN",
+      "old_document": "qk7cb2j6it retained Published, facts NULL; never backfilled"
+    },
+    {
+      "id": "VERIFIER",
+      "observation": "frappe.has_permission keyword print_logs mismatch",
+      "fix": "Use frappe.permissions.has_permission"
+    },
+    {
+      "id": "VERIFIER-FACTS",
+      "observation": "AttributeError reading absent facts exposed real schema drift",
+      "fix": "Record real finding; targeted additive schema repair; do not pretend browser facts had persisted"
+    },
+    {
+      "id": "EOF-NORMALIZATION",
+      "fix": "Removed extra blank EOF in test script only; source manifest refreshed; no semantic change"
+    }
+  ],
+  "code_phases": [
+    {
+      "steps": [
+        1,
+        2
+      ],
+      "phase": "Before editor name fix"
+    },
+    {
+      "steps": [
+        3,
+        3
+      ],
+      "phase": "Editor label fixed, native Company Link error observed"
+    },
+    {
+      "steps": [
+        4,
+        9
+      ],
+      "phase": "Scope projection + readonly fields + editor names; draft created; paste TH flaw and chooser flaw observed"
+    },
+    {
+      "steps": [
+        10,
+        17
+      ],
+      "phase": "C chooser fixed; reviewer publishes and Nam reads"
+    },
+    {
+      "steps": [
+        18,
+        18
+      ],
+      "phase": "TH adapter final unsaved retest"
+    },
+    {
+      "steps": [
+        19,
+        19
+      ],
+      "phase": "Dirty-state final unsaved retest"
+    },
+    {
+      "after_browser": "Facts schema repaired and server guard added; native roundtrip only, no browser re-save"
+    }
+  ]
+}
