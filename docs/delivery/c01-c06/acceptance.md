@@ -537,3 +537,12 @@ timestamp native cả khoảng browser đạt. Không có command/giao dịch/qu
 đúng tab20 trở đi. Không lấy ảnh sai để chứng minh actor hoặc trạng thái form.
 Native positive Price List path chưa browser-test bằng Thảo vì không có quyền;
 không cấp quyền để biến kiểm thử thành PASS. Không kết luận full persona/state.
+
+
+### T43/UI-C-D43 — Kho lập kế hoạch trong phạm vi
+
+[Run](../../evidence/runs/2026-12-12-c-ui-warehouse-picker-001/result.json): Mai không có native
+Warehouse read vẫn chọn được đúng hai kho đã có Inventory read,operate; form G25×1
+không báo lỗi quyền. Linh/Guest/Lan không có role lập kế hoạch bị chặn query.
+15 ca async/payload offline đạt, cùng414form hồi quy;54bảng/TH02 giữ nguyên.
+Không submit kế hoạch trên browser; không suy PASS toàn bộ persona hay ghi nghiệp vụ.

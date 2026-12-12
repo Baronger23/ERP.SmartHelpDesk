@@ -1,0 +1,73 @@
+{
+  "actor": "minhan.mai.quanly@example.invalid",
+  "roles": [
+    "AIS Service Manager",
+    "Stock Manager",
+    "All",
+    "Guest",
+    "Desk User"
+  ],
+  "explicit_inventory_grants": [
+    {
+      "warehouse": "Minh An C01 - Kho xe kỹ thuật 01 - SAC",
+      "actions": "read,operate"
+    },
+    {
+      "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+      "actions": "read,operate"
+    }
+  ],
+  "warehouse_permissions": {
+    "read": false,
+    "select": false
+  },
+  "warehouse_document_permissions": {
+    "read": false,
+    "select": false
+  },
+  "custom_docperm": [],
+  "default_docperm": [
+    {
+      "role": "Item Manager",
+      "read": 1,
+      "select": 0,
+      "permlevel": 0
+    },
+    {
+      "role": "Sales User",
+      "read": 1,
+      "select": 0,
+      "permlevel": 0
+    },
+    {
+      "role": "Purchase User",
+      "read": 1,
+      "select": 0,
+      "permlevel": 0
+    },
+    {
+      "role": "Stock User",
+      "read": 1,
+      "select": 0,
+      "permlevel": 0
+    },
+    {
+      "role": "Manufacturing User",
+      "read": 1,
+      "select": 0,
+      "permlevel": 0
+    },
+    {
+      "role": "Accounts User",
+      "read": 1,
+      "select": 0,
+      "permlevel": 0
+    }
+  ],
+  "warehouse_user_permissions": [],
+  "th02": {
+    "status": "Planned",
+    "revision": 2,
+    "estimate": "i0a6evhn1h"
+  }
+}

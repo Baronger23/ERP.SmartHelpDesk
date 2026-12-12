@@ -1,0 +1,51 @@
+[
+  {
+    "actor": "minhan.mai.quanly@example.invalid",
+    "status": "PASS",
+    "data": {
+      "source": {
+        "doctype": "SHD Work Order",
+        "name": "dfbc289l4d",
+        "revision": 2,
+        "modified": "2026-12-12T11:56:33.138098+07:00"
+      },
+      "warehouses": [
+        {
+          "name": "Minh An C01 - Kho vật tư trung tâm - SAC",
+          "title": "Minh An C01 - Kho vật tư trung tâm"
+        },
+        {
+          "name": "Minh An C01 - Kho xe kỹ thuật 01 - SAC",
+          "title": "Minh An C01 - Kho xe kỹ thuật 01"
+        }
+      ],
+      "complete": true,
+      "can_declare": true
+    },
+    "native_warehouse_read": false
+  },
+  {
+    "actor": "minhan.lan.kho@example.invalid",
+    "status": "PASS",
+    "result": "DENIED: planning role required"
+  },
+  {
+    "actor": "minhan.linh.khach@example.invalid",
+    "status": "PASS",
+    "result": "DENIED: planning role required"
+  },
+  {
+    "actor": "Guest",
+    "status": "PASS",
+    "result": "DENIED: planning role required"
+  },
+  {
+    "status": "PASS",
+    "case": "unknown work order denied"
+  },
+  {
+    "estimate": {
+      "status": "Approved"
+    }
+  }
+]
