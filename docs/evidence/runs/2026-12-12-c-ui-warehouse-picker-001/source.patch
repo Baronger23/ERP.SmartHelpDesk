@@ -1,0 +1,178 @@
+diff --git a/apps/smart_helpdesk/smart_helpdesk/public/js/operations.js b/apps/smart_helpdesk/smart_helpdesk/public/js/operations.js
+index 51089b2..1b0104d 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/public/js/operations.js
++++ b/apps/smart_helpdesk/smart_helpdesk/public/js/operations.js
+@@ -1115,6 +1115,43 @@
+     invalidate();
+     return {apply(payload){if(!snapshot||signature(payload.work_order_id,payload.counts)!==snapshot.fingerprint||signature(work.get_value(),table.get_value())!==snapshot.fingerprint)return false;payload.counts=snapshot.rows.map(row=>({...row}));return true;}};
+   }
++  function bindMaterialPlanWarehouses(dialog,options) {
++    const work=dialog.get_field('work_order_id'),table=dialog.get_field('requirements');
++    if(!work||!table)return {apply:()=>false};
++    let turn=0,snapshot=null;
++    const e=v=>frappe.utils.escape_html(String(v??''));
++    const show=text=>dialog.get_field('shd_plan_warehouses')?.$wrapper?.html(`<button type="button" class="btn btn-default shd-plan-warehouses">Đọc lại kho được phép</button><p role="status" aria-live="polite">${e(text)}</p><p>Số lượng là lượng dự kiến dùng thực tế, không phải đơn giá. Vật tư mang dự phòng được ghi ở bước giữ chỗ; khai kế hoạch chưa xuất hàng.</p>`);
++    const setChoices=rows=>{
++      const choices=[{value:'',label:'Chọn kho được phép'},...rows.map(r=>({value:r.name,label:r.title===r.name?r.name:`${r.title} · ${r.name}`}))];
++      const field=table.df.fields.find(f=>f.fieldname==='warehouse');field.options=choices;
++      table.grid?.update_docfield_property?.('warehouse','options',choices);
++      table.grid?.refresh?.();
++    };
++    const load=async()=>{
++      const name=work.get_value(),id=++turn;snapshot=null;setChoices([]);dialog.get_primary_btn().prop('disabled',true);
++      if(!name||(options.work_order_id&&name!==options.work_order_id)){show('Chọn đúng công việc trước khi đọc kho.');return;}
++      show('Đang đọc các kho đã có quyền nghiệp vụ…');
++      try{
++        const d=(await frappe.call({method:'smart_helpdesk.stock_queries.get_material_plan_warehouses',type:'POST',args:{work_order_id:name}})).message?.data;
++        if(id!==turn||work.get_value()!==name)return;
++        if(d?.source?.doctype!=='SHD Work Order'||d.source.name!==name||!Array.isArray(d.warehouses)||!d.complete||!d.can_declare||!d.warehouses.length)throw Error('Unavailable planning source');
++        snapshot={name,warehouses:d.warehouses.map(r=>r.name)};setChoices(d.warehouses);
++        show(`Có ${d.warehouses.length} kho phù hợp trong quyền hiện tại. Chọn kho và nhập lượng dự kiến sử dụng; kiểm lại trước khi gửi.`);
++        dialog.get_primary_btn().prop('disabled',false);
++      }catch(_){if(id===turn){show('Chưa đọc được kho phù hợp hoặc công việc không còn chờ lập kế hoạch. Không thể gửi; đọc lại nguồn hoặc nhờ người phụ trách kiểm quyền kho cụ thể.');}}
++    };
++    work.df.onchange=load;
++    dialog.$body?.on?.('click','.shd-plan-warehouses',load);load();
++    return {apply(payload){
++      const rows=payload.requirements;
++      if(!snapshot||payload.work_order_id!==snapshot.name||work.get_value()!==snapshot.name||!Array.isArray(rows)||!rows.length)return false;
++      return rows.every(row=>{
++        const quantity=String(row.quantity??'').trim().replace(',','.');
++        if(!snapshot.warehouses.includes(row.warehouse)||!row.item||!/^\d+(\.\d+)?$/.test(quantity)||Number(quantity)<=0||!Number.isFinite(Number(quantity)))return false;
++        row.quantity=quantity;return true;
++      });
++    }};
++  }
+   function bindMaterialInput(dialog,command,options) {
+     let snapshot=null,turn=0;
+     const keys=['work_order_id','item','warehouse'],values=()=>Object.fromEntries(keys.map(k=>[k,dialog.get_value(k)||''])),signature=v=>JSON.stringify(keys.map(k=>v[k]||''));
+@@ -1349,7 +1386,13 @@
+       const reject=fields.find(f=>f.fieldname==='rejected_warehouse');if(reject)Object.assign(reject,{fieldtype:'Select',options:[{value:'',label:'Chọn nhu cầu trước'}],default:''});
+       for(const name of ['accepted_quantity','rejected_quantity']){const f=fields.find(f=>f.fieldname===name);if(f)Object.assign(f,{fieldtype:'Float',default:0,description:'Nhập lượng đếm thực tế; tổng tốt và lỗi không vượt lượng còn được nhận trên đơn đã chọn.'});}
+     }
+-    let formCustody=custodyContext,formSource=null,formQuantity=null,formStock=null,formCount=null,formMaterial=null,formEstimate=null,formCharge=null,formPurchase=null;
++    let formCustody=custodyContext,formSource=null,formQuantity=null,formStock=null,formCount=null,formMaterial=null,formEstimate=null,formCharge=null,formPurchase=null,formPlan=null;
++    if(selected.command==='declare_materials'){
++      const requirements=fields.find(f=>f.fieldname==='requirements');
++      requirements.description='Nhập số lượng dự kiến sử dụng thực tế, không nhập giá bán. Ví dụ thay 1 gioăng thì khai 1; giữ thêm dự phòng ở bước giữ chỗ.';
++      requirements.fields=requirements.fields.map(f=>f.fieldname==='warehouse'?{...f,fieldtype:'Select',options:[{value:'',label:'Đang đọc kho được phép'}]}:f.fieldname==='quantity'?{...f,fieldtype:'Data',label:'Dự kiến dùng',default:''}:f);
++      fields.push({fieldname:'shd_plan_warehouses',fieldtype:'HTML'});
++    }
+     if(['prepare_purchase_order','prepare_supplementary_purchase'].includes(selected.command)){
+       Object.assign(fields.find(f=>f.fieldname==='rate'),{fieldtype:'Data',default:'',label:'Đơn giá mua (theo tiền tệ đơn)',description:'Nhập số không âm, không dùng dấu phân tách hàng nghìn. Xem lại tiền tệ trước khi tạo nháp.'});
+       Object.assign(fields.find(f=>f.fieldname==='delivery_date'),{default:'',description:'Chọn ngày từ hôm nay trở đi; chưa chọn khác ngày hiện tại.'});
+@@ -1494,6 +1537,7 @@
+       size: 'large',
+       primary_action_label: activatingPlan?'Kích hoạt kế hoạch':confirmation?.action || (profile?labels[selected.command]:'Ghi nhận'),
+       async primary_action(payload){
++        if(selected.command==='declare_materials'&&(!formPlan||!formPlan.apply(payload))){frappe.msgprint('Chọn kho đã được phép và nhập lượng dự kiến dùng lớn hơn 0, không dùng dấu phân tách hàng nghìn.');return;}
+         if(selected.command==='propose_estimate'){delete payload.shd_selling_price_list;delete payload.shd_price_status;}
+         if(['prepare_purchase_order','prepare_supplementary_purchase'].includes(selected.command)&&(!formPurchase||!formPurchase.apply(payload))){frappe.msgprint('Nguồn hoặc nội dung mua đã đổi. Xem lại phần cần mua trước khi tạo nháp.');return;}
+         if(selected.command==='reconcile_charge'&&(!formCharge||!formCharge.apply(payload))){frappe.msgprint('Nguồn, chính sách hoặc căn cứ đã đổi. Đối chiếu lại khoản phí trước khi ghi.');return;}
+@@ -1541,6 +1585,7 @@
+     if(quantitySourceCommands.includes(selected.command))formQuantity=bindQuantitySource(dialog,selected.command,current,options);
+     if(stockContextCommands.includes(selected.command))formStock=bindStockContext(dialog,selected.command,current,options);
+     if(selected.command==='create_stock_count')formCount=bindCountInput(dialog);
++    if(selected.command==='declare_materials')formPlan=bindMaterialPlanWarehouses(dialog,options);
+     if(materialInput)formMaterial=bindMaterialInput(dialog,selected.command,options);
+     if(selected.command==='propose_estimate')formEstimate=bindEstimatePreview(dialog);
+     if(selected.command==='reconcile_charge')formCharge=bindChargePreview(dialog,current,options);
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_finance/shd_finance.js b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_finance/shd_finance.js
+index 5e97138..f06ccf5 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_finance/shd_finance.js
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_finance/shd_finance.js
+@@ -1,6 +1,6 @@
+ // Frappe v16 detects the asset type from the query suffix; retain .js/.css in v.
+ frappe.pages['shd-finance'].on_page_load = function(wrapper) {
+-  frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/shd_module.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-75d9478761ce.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-dc85d99b43b6.css','/assets/smart_helpdesk/js/operations.js?v=c-ux-a89841362c22.js','/assets/smart_helpdesk/js/delivery.js?v=c-ux-5e777c1e49c5.js'], () => {
++  frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/shd_module.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-75d9478761ce.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-dc85d99b43b6.css','/assets/smart_helpdesk/js/operations.js?v=c-ux-09bb4e7ff8fc.js','/assets/smart_helpdesk/js/delivery.js?v=c-ux-5e777c1e49c5.js'], () => {
+     window.shd_delivery.mount(wrapper,'finance');
+   });
+ };
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_knowledge_catalog/shd_knowledge_catalog.js b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_knowledge_catalog/shd_knowledge_catalog.js
+index c04ef02..538b875 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_knowledge_catalog/shd_knowledge_catalog.js
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_knowledge_catalog/shd_knowledge_catalog.js
+@@ -1,6 +1,6 @@
+ // Frappe v16 detects the asset type from the query suffix; retain .js/.css in v.
+ frappe.pages['shd-knowledge-catalog'].on_page_load = function(wrapper) {
+-  frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/shd_module.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-75d9478761ce.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-dc85d99b43b6.css','/assets/smart_helpdesk/js/operations.js?v=c-ux-a89841362c22.js','/assets/smart_helpdesk/js/delivery.js?v=c-ux-5e777c1e49c5.js'], () => {
++  frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/shd_module.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-75d9478761ce.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-dc85d99b43b6.css','/assets/smart_helpdesk/js/operations.js?v=c-ux-09bb4e7ff8fc.js','/assets/smart_helpdesk/js/delivery.js?v=c-ux-5e777c1e49c5.js'], () => {
+     window.shd_delivery.mount(wrapper,'knowledge');
+   });
+ };
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_materials/shd_materials.js b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_materials/shd_materials.js
+index 4148aea..ca43bca 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_materials/shd_materials.js
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_materials/shd_materials.js
+@@ -1,6 +1,6 @@
+ // Frappe v16 detects the asset type from the query suffix; retain .js/.css in v.
+ frappe.pages['shd-materials'].on_page_load = function(wrapper) {
+-  frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/shd_module.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-75d9478761ce.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-dc85d99b43b6.css','/assets/smart_helpdesk/js/operations.js?v=c-ux-a89841362c22.js','/assets/smart_helpdesk/js/delivery.js?v=c-ux-5e777c1e49c5.js'], () => {
++  frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/shd_module.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-75d9478761ce.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-dc85d99b43b6.css','/assets/smart_helpdesk/js/operations.js?v=c-ux-09bb4e7ff8fc.js','/assets/smart_helpdesk/js/delivery.js?v=c-ux-5e777c1e49c5.js'], () => {
+     window.shd_delivery.mount(wrapper,'materials');
+   });
+ };
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_purchasing/shd_purchasing.js b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_purchasing/shd_purchasing.js
+index f3ffcec..a50bdf9 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_purchasing/shd_purchasing.js
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_purchasing/shd_purchasing.js
+@@ -1,6 +1,6 @@
+ // Frappe v16 detects the asset type from the query suffix; retain .js/.css in v.
+ frappe.pages['shd-purchasing'].on_page_load = function(wrapper) {
+-  frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/shd_module.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-75d9478761ce.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-dc85d99b43b6.css','/assets/smart_helpdesk/js/operations.js?v=c-ux-a89841362c22.js','/assets/smart_helpdesk/js/delivery.js?v=c-ux-5e777c1e49c5.js'], () => {
++  frappe.require(['/assets/smart_helpdesk/js/c_reconciliation.js?v=c-ux-ede362f75f14.js','/assets/smart_helpdesk/css/shd_module.css','/assets/smart_helpdesk/js/c_ui.js?v=c-ux-75d9478761ce.js','/assets/smart_helpdesk/css/delivery.css?v=c-ux-dc85d99b43b6.css','/assets/smart_helpdesk/js/operations.js?v=c-ux-09bb4e7ff8fc.js','/assets/smart_helpdesk/js/delivery.js?v=c-ux-5e777c1e49c5.js'], () => {
+     window.shd_delivery.mount(wrapper,'purchasing');
+   });
+ };
+diff --git a/apps/smart_helpdesk/smart_helpdesk/stock_queries.py b/apps/smart_helpdesk/smart_helpdesk/stock_queries.py
+index 6f34ecd..bf7295f 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/stock_queries.py
++++ b/apps/smart_helpdesk/smart_helpdesk/stock_queries.py
+@@ -11,6 +11,46 @@ from smart_helpdesk.supply_queries import read_arguments, _source, _unavailable
+ from smart_helpdesk.quantity_queries import stock_scope, same
+ 
+ 
++@frappe.whitelist(methods=["POST"])
++def get_material_plan_warehouses(work_order_id=None, **unexpected):
++    """Project existing inventory authority; never grant native Warehouse access."""
++    from frappe.utils import get_datetime, now_datetime
++    from smart_helpdesk.security import grants
++    from smart_helpdesk.supply_queries import scoped_order
++    read_arguments('smart_helpdesk.stock_queries.get_material_plan_warehouses', unexpected, {'work_order_id'})
++    wo = scoped_order(work_order_id, {'AIS Dispatcher', 'AIS Service Manager'})
++    if not permits(wo, 'operate'):
++        _unavailable()
++    candidates = set()
++    for grant in grants():
++        if (grant.resource_type not in ('Inventory', 'All') or not grant.warehouse
++                or grant.company != wo.company
++                or any(grant.get(k) and grant.get(k) != wo.get(k) for k in ('customer', 'site'))
++                or not {'read', 'operate'}.issubset({v.strip() for v in grant.actions.split(',')})
++                or (grant.valid_until and get_datetime(grant.valid_until) <= now_datetime())):
++            continue
++        candidates.add(grant.warehouse)
++    complete = len(candidates) <= 200
++    # Actors with native access retain native list filtering; no unrestricted enumeration.
++    if has_permission('Warehouse', 'read', print_logs=False):
++        native = frappe.get_list('Warehouse', filters={'company': wo.company, 'is_group': 0, 'disabled': 0},
++                                 fields=['name'], order_by='name', limit_page_length=201)
++        complete = complete and len(native) <= 200
++        candidates.update(row.name for row in native[:200])
++    warehouses = []
++    for name in sorted(candidates)[:200]:
++        if not stock_scope(wo, name, 'read') or not stock_scope(wo, name, 'operate'):
++            continue
++        wh = frappe.db.get_value('Warehouse', name,
++            ['name', 'warehouse_name', 'company', 'is_group', 'disabled', 'is_rejected_warehouse'], as_dict=True)
++        if not wh or wh.company != wo.company or wh.is_group or wh.disabled or wh.is_rejected_warehouse:
++            continue
++        warehouses.append({'name': wh.name, 'title': wh.warehouse_name or wh.name})
++    return {'contract_version': '1.0', 'data': {
++        'source': _source(wo, ZoneInfo(get_system_timezone())), 'warehouses': warehouses,
++        'complete': complete and len(candidates) <= 200, 'can_declare': wo.status == 'Planned'}}
++
++
+ @frappe.whitelist(methods=["POST"])
+ def get_stock_count_context(reconciliation=None, review=None, **unexpected):
+     read_arguments("smart_helpdesk.stock_queries.get_stock_count_context",unexpected,{"reconciliation","review"})

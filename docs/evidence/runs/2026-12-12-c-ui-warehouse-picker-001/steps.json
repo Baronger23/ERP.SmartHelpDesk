@@ -1,0 +1,121 @@
+[
+  {
+    "case_id": "UI-C-D43",
+    "step_id": 1,
+    "timestamp": "2026-12-12T12:11:43.207724+07:00",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "route": "/desk/shd-materials?work_order_id=dfbc289l4d",
+    "purpose": "Lỗi ban đầu",
+    "action": "Ô Link kho native yêu cầu quyền Warehouse mà Mai không có; giữ nguyên form người dùng.",
+    "expected": "Ô Link kho native yêu cầu quyền Warehouse mà Mai không có; giữ nguyên form người dùng.",
+    "actual": "Ô Link kho native yêu cầu quyền Warehouse mà Mai không có; giữ nguyên form người dùng.",
+    "status": "FAIL",
+    "document_ids": [
+      "dfbc289l4d",
+      "i0a6evhn1h"
+    ],
+    "screenshot": "screenshots/01-before-error.png"
+  },
+  {
+    "case_id": "UI-C-D43",
+    "step_id": 2,
+    "timestamp": "2026-12-12T12:18:23.845686+07:00",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "route": "/desk/shd-materials?work_order_id=dfbc289l4d",
+    "purpose": "Mở tab kiểm riêng",
+    "action": "Mai mở TH02, chưa có kế hoạch vật tư. Không sửa tab nháp của người dùng.",
+    "expected": "Mai mở TH02, chưa có kế hoạch vật tư. Không sửa tab nháp của người dùng.",
+    "actual": "Mai mở TH02, chưa có kế hoạch vật tư. Không sửa tab nháp của người dùng.",
+    "status": "PASS",
+    "document_ids": [
+      "dfbc289l4d",
+      "i0a6evhn1h"
+    ],
+    "screenshot": "screenshots/02-mai-th02-before.png"
+  },
+  {
+    "case_id": "UI-C-D43",
+    "step_id": 3,
+    "timestamp": "2026-12-12T12:18:53.106216+07:00",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "route": "/desk/shd-materials?work_order_id=dfbc289l4d",
+    "purpose": "Đọc kho được phép",
+    "action": "Form mới trả đúng hai kho đã có quyền nghiệp vụ, không cấp thêm quyền Warehouse.",
+    "expected": "Form mới trả đúng hai kho đã có quyền nghiệp vụ, không cấp thêm quyền Warehouse.",
+    "actual": "Form mới trả đúng hai kho đã có quyền nghiệp vụ, không cấp thêm quyền Warehouse.",
+    "status": "PASS",
+    "document_ids": [
+      "dfbc289l4d",
+      "i0a6evhn1h"
+    ],
+    "screenshot": "screenshots/03-scoped-warehouses-loaded.png"
+  },
+  {
+    "case_id": "UI-C-D43",
+    "step_id": 4,
+    "timestamp": "2026-12-12T12:19:29.226766+07:00",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "route": "/desk/shd-materials?work_order_id=dfbc289l4d",
+    "purpose": "Nhập kế hoạch chưa gửi",
+    "action": "Chọn GIOANG-G25-DEMO, kho trung tâm và dự kiến dùng 1. Không bấm khai báo.",
+    "expected": "Chọn GIOANG-G25-DEMO, kho trung tâm và dự kiến dùng 1. Không bấm khai báo.",
+    "actual": "Chọn GIOANG-G25-DEMO, kho trung tâm và dự kiến dùng 1. Không bấm khai báo.",
+    "status": "PASS",
+    "document_ids": [
+      "dfbc289l4d",
+      "i0a6evhn1h"
+    ],
+    "screenshot": "screenshots/04-selected-central-quantity-one.png"
+  },
+  {
+    "case_id": "UI-C-D43",
+    "step_id": 5,
+    "timestamp": "2026-12-12T12:19:40.586982+07:00",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "route": "/desk/shd-materials?work_order_id=dfbc289l4d",
+    "purpose": "Đọc lại quyền kho",
+    "action": "Dữ liệu 1 gioăng và kho đã chọn vẫn còn sau đọc lại.",
+    "expected": "Dữ liệu 1 gioăng và kho đã chọn vẫn còn sau đọc lại.",
+    "actual": "Dữ liệu 1 gioăng và kho đã chọn vẫn còn sau đọc lại.",
+    "status": "PASS",
+    "document_ids": [
+      "dfbc289l4d",
+      "i0a6evhn1h"
+    ],
+    "screenshot": "screenshots/05-reread-preserves-draft.png"
+  },
+  {
+    "case_id": "UI-C-D43",
+    "step_id": 6,
+    "timestamp": "2026-12-12T12:19:44.912825+07:00",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "route": "/desk/shd-materials?work_order_id=dfbc289l4d",
+    "purpose": "Đóng bản nháp kiểm",
+    "action": "Hộp xác nhận bảo vệ nội dung chưa gửi. Chỉ bỏ bản nháp do Codex nhập trong tab riêng.",
+    "expected": "Hộp xác nhận bảo vệ nội dung chưa gửi. Chỉ bỏ bản nháp do Codex nhập trong tab riêng.",
+    "actual": "Hộp xác nhận bảo vệ nội dung chưa gửi. Chỉ bỏ bản nháp do Codex nhập trong tab riêng.",
+    "status": "PASS",
+    "document_ids": [
+      "dfbc289l4d",
+      "i0a6evhn1h"
+    ],
+    "screenshot": "screenshots/06-discard-test-draft-only.png"
+  },
+  {
+    "case_id": "UI-C-D43",
+    "step_id": 7,
+    "timestamp": "2026-12-12T12:19:51.444847+07:00",
+    "actor": "minhan.mai.quanly@example.invalid",
+    "route": "/desk/shd-materials?work_order_id=dfbc289l4d",
+    "purpose": "Kết thúc kiểm",
+    "action": "Đã đóng form; TH02 vẫn chưa có kế hoạch. Native 54 bảng và checkpoint TH02 không đổi.",
+    "expected": "Đã đóng form; TH02 vẫn chưa có kế hoạch. Native 54 bảng và checkpoint TH02 không đổi.",
+    "actual": "Đã đóng form; TH02 vẫn chưa có kế hoạch. Native 54 bảng và checkpoint TH02 không đổi.",
+    "status": "PASS",
+    "document_ids": [
+      "dfbc289l4d",
+      "i0a6evhn1h"
+    ],
+    "screenshot": "screenshots/08-closed-confirmed-no-plan.png"
+  }
+]

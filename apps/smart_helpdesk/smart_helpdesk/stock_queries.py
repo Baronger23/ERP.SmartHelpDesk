@@ -12,6 +12,46 @@ from smart_helpdesk.quantity_queries import stock_scope, same
 
 
 @frappe.whitelist(methods=["POST"])
+def get_material_plan_warehouses(work_order_id=None, **unexpected):
+    """Project existing inventory authority; never grant native Warehouse access."""
+    from frappe.utils import get_datetime, now_datetime
+    from smart_helpdesk.security import grants
+    from smart_helpdesk.supply_queries import scoped_order
+    read_arguments('smart_helpdesk.stock_queries.get_material_plan_warehouses', unexpected, {'work_order_id'})
+    wo = scoped_order(work_order_id, {'AIS Dispatcher', 'AIS Service Manager'})
+    if not permits(wo, 'operate'):
+        _unavailable()
+    candidates = set()
+    for grant in grants():
+        if (grant.resource_type not in ('Inventory', 'All') or not grant.warehouse
+                or grant.company != wo.company
+                or any(grant.get(k) and grant.get(k) != wo.get(k) for k in ('customer', 'site'))
+                or not {'read', 'operate'}.issubset({v.strip() for v in grant.actions.split(',')})
+                or (grant.valid_until and get_datetime(grant.valid_until) <= now_datetime())):
+            continue
+        candidates.add(grant.warehouse)
+    complete = len(candidates) <= 200
+    # Actors with native access retain native list filtering; no unrestricted enumeration.
+    if has_permission('Warehouse', 'read', print_logs=False):
+        native = frappe.get_list('Warehouse', filters={'company': wo.company, 'is_group': 0, 'disabled': 0},
+                                 fields=['name'], order_by='name', limit_page_length=201)
+        complete = complete and len(native) <= 200
+        candidates.update(row.name for row in native[:200])
+    warehouses = []
+    for name in sorted(candidates)[:200]:
+        if not stock_scope(wo, name, 'read') or not stock_scope(wo, name, 'operate'):
+            continue
+        wh = frappe.db.get_value('Warehouse', name,
+            ['name', 'warehouse_name', 'company', 'is_group', 'disabled', 'is_rejected_warehouse'], as_dict=True)
+        if not wh or wh.company != wo.company or wh.is_group or wh.disabled or wh.is_rejected_warehouse:
+            continue
+        warehouses.append({'name': wh.name, 'title': wh.warehouse_name or wh.name})
+    return {'contract_version': '1.0', 'data': {
+        'source': _source(wo, ZoneInfo(get_system_timezone())), 'warehouses': warehouses,
+        'complete': complete and len(candidates) <= 200, 'can_declare': wo.status == 'Planned'}}
+
+
+@frappe.whitelist(methods=["POST"])
 def get_stock_count_context(reconciliation=None, review=None, **unexpected):
     read_arguments("smart_helpdesk.stock_queries.get_stock_count_context",unexpected,{"reconciliation","review"})
     if frappe.session.user=="Guest" or (frappe.session.user!="Administrator" and not roles().intersection({"AIS Warehouse Keeper","AIS Service Manager"})):

@@ -1380,3 +1380,14 @@ các bước CUA kiểm thử không bấm submit. Giữ phát sinh đồng th�
 không rollback hoặc tạo lại dự toán. Snapshot54bảng có50bảng bất biến,4bảng C đổi
 phù hợp checkpoint mới; báo cáo không chốt toàn snapshot unchanged.
 PR được cập nhật trên nhánh C, không merge/đẩy vào develop hoặc chạy seed/migrate.
+
+
+### TH02: lỗi chọn kho lập kế hoạch — C-D43,12/12/2026
+
+Đã sửa và kiểm chỉ đọc trên browser Mai: dùng đúng hai kho được cấp Inventory
+sẵn có, không thêm quyền native Warehouse. Dự toán i0a6evhn1h Approved; TH02
+dfbc289l4d vẫn Planned rev2 chưa khai vật tư. 54 bảng và checkpoint TH02 trùng
+trước/sau; không tạo giao dịch. [Luồng ảnh](../evidence/runs/2026-12-12-c-ui-warehouse-picker-001/screens.html),
+[run](../evidence/runs/2026-12-12-c-ui-warehouse-picker-001/result.json). 15ca picker/414form và các hồi quy đạt;
+submit nghiệp vụ chưa chạy, dành bước đó cho người học. PR5 đã merge lúc12:05;
+bản sửa mới giữ local theo yêu cầu test trước, chưa commit/push/tạo PR mới.

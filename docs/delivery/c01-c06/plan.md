@@ -908,3 +908,11 @@ Không chạy hai script agent UI thiếu dependency, không gọi full acceptan
 Đối chiếu snapshot giữ chứng từ/quyền nhưng phát hiện dự toán TH02 được gửi đồng
 thời từ tài khoản Thảo: i0a6evhn1h, Awaiting approval, WOrev2. Giữ phát sinh;
 không replay/sửa snapshot để gán unchanged. [Run](../../evidence/runs/2026-12-12-c-ui-merge-develop-001/result.json).
+
+
+### 21.22 Chọn kho lập kế hoạch — C-D43
+
+Đã sửa ô kho declare_materials theo quyền Inventory được cấp sẵn, không thêm
+quyền native. Browser Mai mở/điền/đọc lại/đóng nháp kiểm đạt; không gửi giao dịch.
+54 bảng và TH02 không đổi. [Run](../../evidence/runs/2026-12-12-c-ui-warehouse-picker-001/result.json).
+PR5 đã merge; bản sửa phát hiện sau merge giữ local theo yêu cầu kiểm tiếp trước.
