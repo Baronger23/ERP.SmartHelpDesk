@@ -1,0 +1,184 @@
+[
+  {
+    "case_id": "RW07-mobile-tech-fixed",
+    "step_id": 1,
+    "timestamp": "2026-12-12T07:27:33.300Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "demo.ops.manager@example.invalid",
+    "route": "http://localhost:8002/tech",
+    "purpose": "Quản lý xem lịch trên điện thoại sau sửa giới hạn bảng",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Toàn trang không tràn ngang; bảng cuộn trong vùng riêng",
+    "actual": {
+      "headings": [
+        "Điều phối & tác nghiệp",
+        "Lịch điều phối"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW07-mobile-tech-fixed.png"
+  },
+  {
+    "case_id": "RW04-materials-timezone-fixed",
+    "step_id": 2,
+    "timestamp": "2026-12-12T07:27:35.686Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "demo.ops.manager@example.invalid",
+    "route": "http://localhost:8002/ops?module=M05",
+    "purpose": "Thủ kho dùng bộ lọc ngày giờ theo múi giờ site",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "DateTime dựng được, không lỗi JavaScript",
+    "actual": {
+      "headings": [
+        "Kho và vật tư",
+        "Kho và vật tư"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW04-materials-timezone-fixed.png"
+  },
+  {
+    "case_id": "RW11-desk-entry",
+    "step_id": 3,
+    "timestamp": "2026-12-12T07:27:37.548Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "demo.ops.manager@example.invalid",
+    "route": "http://localhost:8002/desk/shd-home",
+    "purpose": "Kiểm tra liên kết Desk được thay bằng ứng dụng",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "GET Desk chuyển về /tech",
+    "actual": {
+      "headings": [],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "passed": false
+    },
+    "status": "FAIL",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW11-desk-entry.png"
+  },
+  {
+    "case_id": "RW10-manager-permission",
+    "step_id": 4,
+    "timestamp": "2026-12-12T07:27:39.531Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "demo.ops.manager@example.invalid",
+    "route": "http://localhost:8002/ops?module=M10",
+    "purpose": "Quản lý SHD xem phạm vi mà không có quyền sửa role hệ thống",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Có quản trị phạm vi; không có nút chọn vai trò hệ thống",
+    "actual": {
+      "headings": [
+        "Quản trị & kiểm soát",
+        "Quản trị & kiểm soát"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "passed": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW10-manager-permission.png"
+  },
+  {
+    "case_id": "RW11-portal-legacy-fixed",
+    "step_id": 5,
+    "timestamp": "2026-12-12T07:27:41.972Z",
+    "actor": "demo.ops.customer.01@example.invalid",
+    "role": "demo.ops.customer.01@example.invalid",
+    "route": "http://localhost:8002/customer",
+    "purpose": "Khách mở liên kết Portal đã lưu",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Đến /customer với dashboard",
+    "actual": {
+      "headings": [
+        "Tổng quan dịch vụ",
+        "Công nợ dịch vụ",
+        "Yêu cầu gần đây"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "passed": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW11-portal-legacy-fixed.png"
+  },
+  {
+    "case_id": "RW11-logout",
+    "step_id": 6,
+    "timestamp": "2026-12-12T07:27:42.560Z",
+    "actor": "demo.ops.customer.01@example.invalid",
+    "role": "demo.ops.customer.01@example.invalid",
+    "route": "http://localhost:8002/login?redirect-to=%2Fapp-entry",
+    "purpose": "Khách đăng xuất khỏi ứng dụng",
+    "action": "Bấm Đăng xuất và quan sát kết quả",
+    "expected": "Trở về login chung, phiên khách đã kết thúc",
+    "actual": {
+      "headings": [
+        "Một tài khoản.Đúng không gian làm việc."
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "action": "Bấm Đăng xuất và quan sát kết quả"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW11-logout.png"
+  },
+  {
+    "case_id": "RW10-role-list",
+    "step_id": 7,
+    "timestamp": "2026-12-12T07:27:46.754Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "http://localhost:8002/ops?module=M10",
+    "purpose": "Quản trị hệ thống xem các tài khoản và điểm đến",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Có danh sách và vai trò; không thông tin mật",
+    "actual": {
+      "headings": [
+        "Tài khoản & vai trò"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW10-role-list.png"
+  }
+]

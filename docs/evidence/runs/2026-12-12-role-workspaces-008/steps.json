@@ -1,0 +1,53 @@
+[
+  {
+    "case_id": "RW09-submitted-invoice",
+    "step_id": 1,
+    "timestamp": "2026-12-12T07:33:23.517Z",
+    "actor": "demo.ops.accounting@example.invalid",
+    "role": "AIS Billing Accountant",
+    "route": "http://localhost:8002/ops?doctype=Sales+Invoice&name=ACC-SINV-2026-00210",
+    "purpose": "Kế toán xem công nợ native trước khi ghi nhận thu tiền",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Hóa đơn đã phát hành, có outstanding và nút thu tiền",
+    "actual": {
+      "headings": [
+        "ACC-SINV-2026-00210"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW09-submitted-invoice.png"
+  },
+  {
+    "case_id": "RW09-payment-form",
+    "step_id": 2,
+    "timestamp": "2026-12-12T07:33:25.339Z",
+    "actor": "demo.ops.accounting@example.invalid",
+    "role": "AIS Billing Accountant",
+    "route": "http://localhost:8002/ops?doctype=Sales+Invoice&name=ACC-SINV-2026-00210",
+    "purpose": "Kế toán mở form thu tiền ngay trong ứng dụng",
+    "action": "Bấm Ghi nhận thu tiền; chỉ kiểm form, không submit ca lịch sử",
+    "expected": "Có số tiền, Cash/Bank theo công ty, ngày/tham chiếu giao dịch; chưa ghi sổ",
+    "actual": {
+      "headings": [
+        "ACC-SINV-2026-00210"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "action": "Bấm Ghi nhận thu tiền; chỉ kiểm form, không submit ca lịch sử"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW09-payment-form.png"
+  }
+]

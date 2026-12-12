@@ -30,6 +30,7 @@ phiên làm việc. Không cần đọc mọi file hoặc lịch sử chat trư�
 | Kết quả đã kiểm chứng | [Evidence convention](evidence/README.md), report run có metadata | Giữ từng lần chạy và giới hạn, không ghi đè lịch sử. |
 | Chia kiểm thử browser cho Muse | [Testing rule](governance/testing.md), [phiếu C](delivery/c01-c06/muse.md) | Một gói theo batch, input thật và mẫu kết quả; không phải gửi DOM sau từng click. |
 | UI và design tokens | [DESIGN.md](../DESIGN.md) | Dùng trong Desk hiện có; không tạo một frontend riêng chỉ vì có bộ token. |
+| Đăng nhập và ba khu vực ứng dụng | [Quyết định](decisions/role-workspaces.md), [plan/contract](delivery/role-workspaces/plan.md), [acceptance](delivery/role-workspaces/acceptance.md) | Customer/Tech/Ops theo yêu cầu mới, controller dùng chung và quyền server. |
 
 Danh sách file được quản lý và vai trò nằm trong [manifest.json](manifest.json).
 `python scripts/docs/check_docs.py` kiểm manifest, liên kết, redirect và cấu trúc.

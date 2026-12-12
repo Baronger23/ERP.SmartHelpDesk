@@ -1,0 +1,52 @@
+{
+ "commands": [
+  {
+   "actor": "demo.ops.dispatch.1@example.invalid",
+   "command_type": "receive_request",
+   "creation": "2026-12-12 14:32:16.176722",
+   "name": "6a3c6cb37ed8cfaa6012b1d93b6fdb8e853b6c597240a26abdeae041f1a0cf25",
+   "result": "{\n \"doctype\": \"SHD Request\",\n \"name\": \"d82h28b769\",\n \"revision\": 1,\n \"status\": \"Received\"\n}",
+   "status": "Applied"
+  }
+ ],
+ "invoice235_docstatus": 0,
+ "payment_form_source": [
+  {
+   "name": "ACC-SINV-2026-00210",
+   "outstanding_amount": 1047500.0
+  }
+ ],
+ "requests": [
+  {
+   "creation": "2026-12-12 14:32:16.210208",
+   "name": "d82h28b769",
+   "owner": "demo.ops.dispatch.1@example.invalid",
+   "site": "sue05q314s",
+   "status": "Received",
+   "subject": "[QA WORKSPACE 1212] Ki\u1ec3m tra \u0111\u01b0\u1eddng ti\u1ebfp nh\u1eadn qua \u1ee9ng d\u1ee5ng m\u1edbi"
+  }
+ ],
+ "role_commands": [
+  {
+   "actor": "Administrator",
+   "name": "a35b480427bc4de6798ed390f291091b7e16b67d460b620ac30497312324e3a8",
+   "result": "{\n \"landing\": \"ops\",\n \"roles\": [\n  \"AIS Dispatcher\"\n ],\n \"user\": \"shd.workspace.qa.1212@example.invalid\"\n}",
+   "status": "Applied"
+  }
+ ],
+ "role_fixture": {
+  "roles": [
+   "AIS Dispatcher",
+   "All",
+   "Guest",
+   "Desk User"
+  ]
+ },
+ "runtime": {
+  "erpnext": "16.34.2",
+  "frappe": "16.33.1",
+  "mariadb": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+  "python": "3.14.10"
+ },
+ "test_payments_persisted": 0
+}

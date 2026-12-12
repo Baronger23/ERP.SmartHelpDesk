@@ -820,6 +820,7 @@
     return Object.keys(workspaceRoles).filter(key=>user==='Administrator'||workspaceRoles[key].some(role=>roles.includes(role)));
   }
   function estimateDestination(workOrderId,roles=frappe.user_roles||[],user=frappe.session.user) {
+    if(window.shd_workspace_url)return {url:window.shd_workspace_url('/desk/shd-finance'+(workOrderId?'?work_order_id='+encodeURIComponent(workOrderId):'')),label:'Về chi phí và công nợ'};
     if(user==='Administrator'||roles.some(role=>['AIS Service Manager','AIS Billing Accountant'].includes(role)))return {url:'/desk/shd-finance'+(workOrderId?'?work_order_id='+encodeURIComponent(workOrderId):''),label:'Về chi phí và công nợ'};
     if(roles.includes('AIS Customer Portal'))return {url:'/shd_portal',label:'Về cổng khách hàng'};
     return {url:'/desk/shd-estimate',label:'Về danh sách dự toán'};
@@ -835,7 +836,8 @@
     if(!key)return {url:'/desk/'+frappe.router.slug(doctype),label:'Về danh sách hồ sơ'};
     const routes={materials:'shd-materials',purchasing:'shd-purchasing',finance:'shd-finance',knowledge:'shd-knowledge-catalog'};
     const labels={materials:'Về kho và vật tư',purchasing:'Về nhu cầu và mua hàng',finance:'Về chi phí và công nợ',knowledge:'Về catalog tri thức'};
-    return {url:'/desk/'+routes[key]+(workOrderId&&key!=='knowledge'?'?work_order_id='+encodeURIComponent(workOrderId):''),label:labels[key]};
+    const path='/desk/'+routes[key]+(workOrderId&&key!=='knowledge'?'?work_order_id='+encodeURIComponent(workOrderId):'');
+    return {url:window.shd_workspace_url?.(path)||path,label:labels[key]};
   }
   const cSourceSpecs={
     requisition:['demand','SHD Demand'],prepare_purchase_order:['demand','SHD Demand'],
@@ -3814,7 +3816,8 @@
     const slug = (frappe.router && frappe.router.slug)
       ? frappe.router.slug(doctype)
       : String(doctype).toLowerCase().replace(/\s+/g, '-');
-    return `/desk/${slug}/${encodeURIComponent(name)}`;
+    const path=`/desk/${slug}/${encodeURIComponent(name)}`;
+    return window.shd_workspace_url?.(path)||path;
   }
 
   function pmDueBadgeHtml(dueState) {

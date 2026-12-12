@@ -1,0 +1,891 @@
+[
+  {
+    "case_id": "RW01-login",
+    "step_id": 1,
+    "timestamp": "2026-12-12T07:10:28.780Z",
+    "actor": "Guest",
+    "role": "Guest",
+    "route": "http://localhost:8002/login?redirect-to=%2Fapp-entry",
+    "purpose": "Kiểm tra một điểm đăng nhập chung cho ba nhóm người dùng",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Hiển thị form đăng nhập native và mô tả ba khu vực",
+    "actual": {
+      "headings": [
+        "Một tài khoản.Đúng không gian làm việc."
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW01-login.png"
+  },
+  {
+    "case_id": "RW02-manager-login",
+    "step_id": 2,
+    "timestamp": "2026-12-12T07:10:31.520Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/tech",
+    "purpose": "Quản lý đăng nhập và được điều hướng tự động",
+    "action": "Nhập tài khoản demo quản lý và đăng nhập; không chụp ô mật khẩu",
+    "expected": "Đến /tech với màn công việc, không ghé Desk",
+    "actual": {
+      "headings": [
+        "Điều phối & tác nghiệp",
+        "Lịch điều phối"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "passed": true,
+      "action": "Nhập tài khoản demo quản lý và đăng nhập; không chụp ô mật khẩu"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW02-manager-login.png"
+  },
+  {
+    "case_id": "RW03-tech-assistant",
+    "step_id": 3,
+    "timestamp": "2026-12-12T07:10:33.322Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/tech?view=assistant",
+    "purpose": "Quản lý mở trợ lý trong không gian kỹ thuật",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Màn hình tải được và giữ điều hướng /tech",
+    "actual": {
+      "headings": [
+        "Trợ lý nghiệp vụ",
+        "Yêu cầu hỗ trợ",
+        "Các lượt xử lý"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW03-tech-assistant.png"
+  },
+  {
+    "case_id": "RW03-tech-knowledge",
+    "step_id": 4,
+    "timestamp": "2026-12-12T07:10:35.115Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/tech?view=knowledge",
+    "purpose": "Quản lý mở tri thức trong không gian kỹ thuật",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Màn hình tải được và giữ điều hướng /tech",
+    "actual": {
+      "headings": [
+        "Tri thức kỹ thuật",
+        "Danh mục tài liệu",
+        "Nguồn revoked để kiểm ranh giới hiệu lực",
+        "Nguồn expired để kiểm ranh giới hiệu lực",
+        "Hồ sơ tham khảo giả lập — TDC-19-02",
+        "Hồ sơ tham khảo giả lập — TDC-16-03",
+        "Hồ sơ tham khảo giả lập — TDC-16-01",
+        "Hồ sơ tham khảo giả lập — TDC-13-02",
+        "Hồ sơ tham khảo giả lập — TDC-10-03",
+        "Hồ sơ tham khảo giả lập — TDC-10-01",
+        "Hồ sơ tham khảo giả lập — TDC-07-02",
+        "Hồ sơ tham khảo giả lập — TDC-04-03",
+        "Hồ sơ tham khảo giả lập — TDC-04-01",
+        "Hồ sơ tham khảo giả lập — TDC-01-02",
+        "Hồ sơ tham khảo giả lập — QHT-18-03",
+        "Hồ sơ tham khảo giả lập — QHT-18-01",
+        "Hồ sơ tham khảo giả lập — QHT-15-02",
+        "Hồ sơ tham khảo giả lập — QHT-12-03",
+        "Hồ sơ tham khảo giả lập — QHT-12-01",
+        "Hồ sơ tham khảo giả lập — QHT-09-02"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW03-tech-knowledge.png"
+  },
+  {
+    "case_id": "RW04-M01",
+    "step_id": 5,
+    "timestamp": "2026-12-12T07:10:37.146Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops?module=M01",
+    "purpose": "Quản lý mở module M01 để xử lý nghiệp vụ theo quyền",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+    "actual": {
+      "headings": [
+        "Khách hàng & hợp đồng",
+        "Khách hàng & hợp đồng"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW04-M01.png"
+  },
+  {
+    "case_id": "RW04-M02",
+    "step_id": 6,
+    "timestamp": "2026-12-12T07:10:39.018Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops?module=M02",
+    "purpose": "Quản lý mở module M02 để xử lý nghiệp vụ theo quyền",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+    "actual": {
+      "headings": [
+        "Tiếp nhận & SLA",
+        "Yêu cầu dịch vụ"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [
+        "v5rju7mm7v",
+        "v5q7st6343",
+        "v5qm8t7gti",
+        "v5pd2244ut",
+        "v5os30n1rn",
+        "v61kn2kvsm",
+        "v5o3akslg4",
+        "v60jntdn50",
+        "v5nrujvc3b",
+        "v5vij1fujl",
+        "v5mbtfa0qv",
+        "v5vjj4gmm1"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "v5rju7mm7v",
+      "v5q7st6343",
+      "v5qm8t7gti",
+      "v5pd2244ut",
+      "v5os30n1rn",
+      "v61kn2kvsm",
+      "v5o3akslg4",
+      "v60jntdn50",
+      "v5nrujvc3b",
+      "v5vij1fujl",
+      "v5mbtfa0qv",
+      "v5vjj4gmm1"
+    ],
+    "screenshot": "screenshots/RW04-M02.png"
+  },
+  {
+    "case_id": "RW04-M03",
+    "step_id": 7,
+    "timestamp": "2026-12-12T07:10:40.847Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops?module=M03",
+    "purpose": "Quản lý mở module M03 để xử lý nghiệp vụ theo quyền",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+    "actual": {
+      "headings": [
+        "Điều phối & tác nghiệp",
+        "Lịch điều phối"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW04-M03.png"
+  },
+  {
+    "case_id": "RW04-M04",
+    "step_id": 8,
+    "timestamp": "2026-12-12T07:10:42.653Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops?module=M04",
+    "purpose": "Quản lý mở module M04 để xử lý nghiệp vụ theo quyền",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+    "actual": {
+      "headings": [
+        "Thiết bị & bảo trì",
+        "Thiết bị & bảo trì"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW04-M04.png"
+  },
+  {
+    "case_id": "RW04-M05",
+    "step_id": 9,
+    "timestamp": "2026-12-12T07:10:44.459Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops?module=M05",
+    "purpose": "Quản lý mở module M05 để xử lý nghiệp vụ theo quyền",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+    "actual": {
+      "headings": [
+        "Kho và vật tư",
+        "Kho và vật tư"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW04-M05.png"
+  },
+  {
+    "case_id": "RW04-M06",
+    "step_id": 10,
+    "timestamp": "2026-12-12T07:10:46.264Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops?module=M06",
+    "purpose": "Quản lý mở module M06 để xử lý nghiệp vụ theo quyền",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+    "actual": {
+      "headings": [
+        "Nhu cầu và mua hàng",
+        "Nhu cầu và mua hàng"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW04-M06.png"
+  },
+  {
+    "case_id": "RW04-M07",
+    "step_id": 11,
+    "timestamp": "2026-12-12T07:10:48.068Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops?module=M07",
+    "purpose": "Quản lý mở module M07 để xử lý nghiệp vụ theo quyền",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+    "actual": {
+      "headings": [
+        "Chi phí và công nợ",
+        "Chi phí và công nợ"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW04-M07.png"
+  },
+  {
+    "case_id": "RW04-M08",
+    "step_id": 12,
+    "timestamp": "2026-12-12T07:10:49.875Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops?module=M08",
+    "purpose": "Quản lý mở module M08 để xử lý nghiệp vụ theo quyền",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+    "actual": {
+      "headings": [
+        "Báo cáo & KPI",
+        "Báo cáo dịch vụ"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW04-M08.png"
+  },
+  {
+    "case_id": "RW04-M09",
+    "step_id": 13,
+    "timestamp": "2026-12-12T07:10:51.697Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops?module=M09",
+    "purpose": "Quản lý mở module M09 để xử lý nghiệp vụ theo quyền",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+    "actual": {
+      "headings": [
+        "Tri thức kỹ thuật",
+        "Tri thức kỹ thuật",
+        "Tài liệu"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW04-M09.png"
+  },
+  {
+    "case_id": "RW04-M10",
+    "step_id": 14,
+    "timestamp": "2026-12-12T07:10:53.521Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops?module=M10",
+    "purpose": "Quản lý mở module M10 để xử lý nghiệp vụ theo quyền",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+    "actual": {
+      "headings": [
+        "Quản trị & kiểm soát",
+        "Quản trị & kiểm soát"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW04-M10.png"
+  },
+  {
+    "case_id": "RW05-source-list",
+    "step_id": 15,
+    "timestamp": "2026-12-12T07:10:55.412Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops?doctype=SHD%20Request",
+    "purpose": "Đọc danh sách hồ sơ nguồn trong ứng dụng",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Có danh sách có phân trang và liên kết nội bộ",
+    "actual": {
+      "headings": [
+        "Request"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW05-source-list.png"
+  },
+  {
+    "case_id": "RW06-source-detail",
+    "step_id": 16,
+    "timestamp": "2026-12-12T07:10:57.171Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops?doctype=SHD+Request&name=vdmvlrq1st",
+    "purpose": "Mở hồ sơ nguồn không cần Desk",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Hiển thị chi tiết nguồn cùng thao tác nghiệp vụ",
+    "actual": {
+      "headings": [
+        "Cảm biến đếm sản phẩm bỏ nhịp — BT-20-02"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "source_href": "/ops?doctype=SHD+Request&name=vdmvlrq1st"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW06-source-detail.png"
+  },
+  {
+    "case_id": "RW07-mobile-16",
+    "step_id": 17,
+    "timestamp": "2026-12-12T07:10:59.257Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/tech",
+    "purpose": "Kiểm tra thao tác trên điện thoại",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Không tràn ngang, có nút Menu",
+    "actual": {
+      "headings": [
+        "Điều phối & tác nghiệp",
+        "Lịch điều phối"
+      ],
+      "overflow": true,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "FAIL",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW07-mobile-16.png"
+  },
+  {
+    "case_id": "RW07-mobile-17",
+    "step_id": 18,
+    "timestamp": "2026-12-12T07:11:01.072Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops",
+    "purpose": "Kiểm tra thao tác trên điện thoại",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Không tràn ngang, có nút Menu",
+    "actual": {
+      "headings": [
+        "Trang chủ",
+        "Vận hành dịch vụ",
+        "Khách hàng & hợp đồng",
+        "Tiếp nhận & SLA",
+        "Điều phối & tác nghiệp",
+        "Thiết bị & bảo trì",
+        "Kho & vật tư",
+        "Mua hàng",
+        "Chi phí & hóa đơn",
+        "Báo cáo & KPI",
+        "Tri thức kỹ thuật",
+        "Quản trị & kiểm soát"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW07-mobile-17.png"
+  },
+  {
+    "case_id": "RW07-mobile-18",
+    "step_id": 19,
+    "timestamp": "2026-12-12T07:11:02.943Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops?module=M02",
+    "purpose": "Kiểm tra thao tác trên điện thoại",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Không tràn ngang, có nút Menu",
+    "actual": {
+      "headings": [
+        "Tiếp nhận & SLA",
+        "Yêu cầu dịch vụ"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [
+        "v5rju7mm7v",
+        "v5q7st6343",
+        "v5qm8t7gti",
+        "v5pd2244ut",
+        "v5os30n1rn",
+        "v61kn2kvsm",
+        "v5o3akslg4",
+        "v60jntdn50",
+        "v5nrujvc3b",
+        "v5vij1fujl",
+        "v5mbtfa0qv",
+        "v5vjj4gmm1"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "v5rju7mm7v",
+      "v5q7st6343",
+      "v5qm8t7gti",
+      "v5pd2244ut",
+      "v5os30n1rn",
+      "v61kn2kvsm",
+      "v5o3akslg4",
+      "v60jntdn50",
+      "v5nrujvc3b",
+      "v5vij1fujl",
+      "v5mbtfa0qv",
+      "v5vjj4gmm1"
+    ],
+    "screenshot": "screenshots/RW07-mobile-18.png"
+  },
+  {
+    "case_id": "RW07-mobile-19",
+    "step_id": 20,
+    "timestamp": "2026-12-12T07:11:04.835Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops?module=M05",
+    "purpose": "Kiểm tra thao tác trên điện thoại",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Không tràn ngang, có nút Menu",
+    "actual": {
+      "headings": [
+        "Kho và vật tư",
+        "Kho và vật tư"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW07-mobile-19.png"
+  },
+  {
+    "case_id": "RW08-mobile-menu",
+    "step_id": 21,
+    "timestamp": "2026-12-12T07:11:04.928Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops?module=M05",
+    "purpose": "Mở điều hướng trên điện thoại",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Menu hiển thị các module theo quyền",
+    "actual": {
+      "headings": [
+        "Kho và vật tư",
+        "Kho và vật tư"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW08-mobile-menu.png"
+  },
+  {
+    "case_id": "RW09-demo.tech",
+    "step_id": 22,
+    "timestamp": "2026-12-12T07:11:07.141Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "demo.tech@example.invalid",
+    "route": "http://localhost:8002/tech",
+    "purpose": "Kiểm tra điểm đến theo vai trò demo.tech",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Đến /tech với menu theo quyền",
+    "actual": {
+      "headings": [
+        "Công việc của tôi",
+        "Lịch được phân công",
+        "DEMO - AI - Kiểm tra và chuẩn bị vật tư",
+        "DEMO - Kiểm tra nhiệt độ đầu nén — đang thực hiện",
+        "PM checklist 1efpbh3b6o",
+        "DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu",
+        "DEMO - Bộ đầy đủ — ban-giao-va-tra-vat-tu"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "passed": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW09-demo.tech.png"
+  },
+  {
+    "case_id": "RW09-demo.ops.dispatch.1",
+    "step_id": 23,
+    "timestamp": "2026-12-12T07:11:09.634Z",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "role": "demo.ops.dispatch.1@example.invalid",
+    "route": "http://localhost:8002/ops",
+    "purpose": "Kiểm tra điểm đến theo vai trò demo.ops.dispatch.1",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Đến /ops với menu theo quyền",
+    "actual": {
+      "headings": [
+        "Trang chủ",
+        "Vận hành dịch vụ",
+        "Khách hàng & hợp đồng",
+        "Tiếp nhận & SLA",
+        "Điều phối & tác nghiệp",
+        "Thiết bị & bảo trì",
+        "Kho & vật tư",
+        "Mua hàng",
+        "Báo cáo & KPI",
+        "Tri thức kỹ thuật"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "passed": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW09-demo.ops.dispatch.1.png"
+  },
+  {
+    "case_id": "RW12-dispatch-denied-finance",
+    "step_id": 24,
+    "timestamp": "2026-12-12T07:11:11.393Z",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "role": "demo.ops.dispatch.1@example.invalid",
+    "route": "http://localhost:8002/ops?module=M07",
+    "purpose": "Điều phối thử mở tài chính bằng URL trực tiếp",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Server từ chối 403",
+    "actual": {
+      "headings": [],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "passed": true,
+      "http_status": 403
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW12-dispatch-denied-finance.png"
+  },
+  {
+    "case_id": "RW09-demo.ops.keeper",
+    "step_id": 25,
+    "timestamp": "2026-12-12T07:11:13.674Z",
+    "actor": "demo.ops.keeper@example.invalid",
+    "role": "demo.ops.keeper@example.invalid",
+    "route": "http://localhost:8002/ops",
+    "purpose": "Kiểm tra điểm đến theo vai trò demo.ops.keeper",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Đến /ops với menu theo quyền",
+    "actual": {
+      "headings": [
+        "Trang chủ",
+        "Vận hành dịch vụ",
+        "Tiếp nhận & SLA",
+        "Thiết bị & bảo trì",
+        "Kho & vật tư",
+        "Mua hàng"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "passed": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW09-demo.ops.keeper.png"
+  },
+  {
+    "case_id": "RW09-demo.ops.purchase",
+    "step_id": 26,
+    "timestamp": "2026-12-12T07:11:16.123Z",
+    "actor": "demo.ops.purchase@example.invalid",
+    "role": "demo.ops.purchase@example.invalid",
+    "route": "http://localhost:8002/ops",
+    "purpose": "Kiểm tra điểm đến theo vai trò demo.ops.purchase",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Đến /ops với menu theo quyền",
+    "actual": {
+      "headings": [
+        "Trang chủ",
+        "Vận hành dịch vụ",
+        "Tiếp nhận & SLA",
+        "Thiết bị & bảo trì",
+        "Mua hàng"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "passed": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW09-demo.ops.purchase.png"
+  },
+  {
+    "case_id": "RW09-demo.ops.accounting",
+    "step_id": 27,
+    "timestamp": "2026-12-12T07:11:18.529Z",
+    "actor": "demo.ops.accounting@example.invalid",
+    "role": "demo.ops.accounting@example.invalid",
+    "route": "http://localhost:8002/ops",
+    "purpose": "Kiểm tra điểm đến theo vai trò demo.ops.accounting",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Đến /ops với menu theo quyền",
+    "actual": {
+      "headings": [
+        "Trang chủ",
+        "Vận hành dịch vụ",
+        "Tiếp nhận & SLA",
+        "Thiết bị & bảo trì",
+        "Chi phí & hóa đơn",
+        "Báo cáo & KPI"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "passed": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW09-demo.ops.accounting.png"
+  },
+  {
+    "case_id": "RW09-demo.ops.customer.01",
+    "step_id": 28,
+    "timestamp": "2026-12-12T07:11:20.623Z",
+    "actor": "demo.ops.customer.01@example.invalid",
+    "role": "demo.ops.customer.01@example.invalid",
+    "route": "http://localhost:8002/customer",
+    "purpose": "Kiểm tra điểm đến theo vai trò demo.ops.customer.01",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Đến /customer với menu theo quyền",
+    "actual": {
+      "headings": [
+        "Tổng quan dịch vụ",
+        "Công nợ dịch vụ",
+        "Yêu cầu gần đây"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "passed": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW09-demo.ops.customer.01.png"
+  },
+  {
+    "case_id": "RW10-customer-denied-ops",
+    "step_id": 29,
+    "timestamp": "2026-12-12T07:11:22.364Z",
+    "actor": "demo.ops.customer.01@example.invalid",
+    "role": "demo.ops.customer.01@example.invalid",
+    "route": "http://localhost:8002/ops",
+    "purpose": "Khách không được vào khu vực vận hành",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Server từ chối 403",
+    "actual": {
+      "headings": [],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "passed": true,
+      "http_status": 403
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW10-customer-denied-ops.png"
+  },
+  {
+    "case_id": "RW11-legacy-customer",
+    "step_id": 30,
+    "timestamp": "2026-12-12T07:11:24.140Z",
+    "actor": "demo.ops.customer.01@example.invalid",
+    "role": "demo.ops.customer.01@example.invalid",
+    "route": "http://localhost:8002/shd_portal",
+    "purpose": "Giữ tương thích đường dẫn Portal cũ",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Chuyển sang /customer",
+    "actual": {
+      "headings": [],
+      "overflow": false,
+      "desk_links": [
+        "http://localhost:8002/desk"
+      ],
+      "error": "",
+      "ids": [],
+      "passed": false
+    },
+    "status": "FAIL",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW11-legacy-customer.png"
+  }
+]

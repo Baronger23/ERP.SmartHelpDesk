@@ -1,0 +1,6 @@
+{% extends "templates/web.html" %}
+{% block navbar %}{% endblock %}
+{% block page_content %}
+<main class="shd-unassigned"><h1>Chưa có quyền truy cập</h1><p>Tài khoản của bạn chưa được cấp vai trò Smart HelpDesk. Liên hệ quản lý để được cấp vai trò và phạm vi làm việc.</p><a href="/login?redirect-to=/app-entry">Kiểm tra lại quyền</a><button type="button" id="entry-logout">Đăng xuất</button></main>
+{% endblock %}
+{% block script %}<script>frappe.ready(()=>document.getElementById('entry-logout').addEventListener('click',async()=>{await frappe.call({method:'logout',type:'POST'});location.assign('/login');}));</script>{% endblock %}

@@ -153,3 +153,78 @@ Kiểm tra Edge phát hiện cần đặt lại đầy đủ nhóm lọc khi ch�
 được sửa ở lớp trình bày, không thay dữ liệu để làm khớp số. Scope checklist
 PM tự sinh dùng mô tả nghiệp vụ ở tóm tắt; giá trị gốc vẫn xem được trong
 Hồ sơ/Thông tin nguồn. Khi mở form, ẩn điểm mở trùng với thao tác đang nhập.
+
+## OI-D07 — Site mới và bộ dữ liệu để kiểm toàn bộ module
+
+Selected — 12/12/2026. Người dùng yêu cầu cập nhật `develop`, chạy một site mới
+và nạp bộ dữ liệu đầy đủ để tự kiểm từng tính năng. Người dùng đã làm rõ phạm
+vi gồm toàn bộ dữ liệu, không giới hạn ở một cách nhóm bốn trụ cột.
+
+Chọn `shd-test.full-dev.localhost`, web 8002, realtime 9002, queue Redis 11002
+và worker riêng trong Bench WSL đang có. App import trực tiếp source workspace
+đã đồng bộ `develop@35b9f7472a62340d7643820dd3a4b1ea380bc2aa`.
+Dùng profile `operations-demo-v2/full` có giới hạn được seeder hỗ trợ, cùng
+công ty `SHD Demo` cho ca học kho/mua/tài chính/tri thức và các ca bổ sung độc
+lập. Tái dùng các command, native controllers và receipt hiện có để giữ nguồn
+ledger, thẩm quyền, revision và khả năng tiếp tục khi gián đoạn.
+
+Hai công ty giúp giữ nguyên bộ kiểm số lượng của nền vận hành full và cung cấp
+ca nhỏ dễ theo dõi cho người học. Đánh đổi là cần chọn đúng company và persona
+khi kiểm. Một profile tùy ý lớn hơn seeder hiện có chưa có bộ đối chiếu phù hợp.
+Số lượng lớn được kết hợp với các trạng thái chờ thao tác và ca ngoại lệ có
+nguồn từ command và chứng từ native.
+
+Site mới dùng VND demo và cấu hình Bedrock từ site demo hiện có. Bí mật giữ
+trong cấu hình/private files ngoài Git. Nguồn tri thức là nội dung tổng hợp
+cho thử phần mềm, được lập chỉ mục qua pipeline thật và công bố bằng người
+khác tác giả. Cần kiểm số lượng, liên kết, GL/Bin/SLE, seed replay, nguồn tri
+thức và các entry point HTTP/browser. Bằng chứng seed và smoke chỉ áp cho lớp
+đã chạy. Nghiệm thu từng chức năng và toàn bộ ma trận vai trò cần lượt kiểm
+riêng. Xem lại lựa chọn quy mô khi có nhu cầu benchmark hoặc acceptance mới.
+
+Bổ sung cùng ngày sau phản hồi tải lại liên tục tại `/desk`. Bước kết thúc
+setup site phải đi qua `disable_future_access` của Frappe sau khi kiểm app và
+company đã sẵn sàng, rồi commit/clear-cache và xác nhận `desktop:home_page` là
+`workspace`. Điều này hoàn tất cấu hình khởi tạo cho site dữ liệu tổng hợp.
+Kiểm đăng nhập và `/desk` bằng browser là điều kiện bàn giao site mới. HTTP
+200 của trang Desk chưa chứng minh router phía trình duyệt ổn định.
+
+## OI-D08 — Home và giao diện module dùng chung hệ trình bày
+
+Selected — 12/12/2026. Người dùng yêu cầu chỉnh Home và các module còn dùng
+giao diện mặc định. Khảo sát trên `8002` xác nhận Home là workspace shortcut,
+M01/M10 mở List native và sidebar có các liên kết trùng, tên bị cắt.
+
+Chọn Home `shd-home` với số lượng theo quyền và bộ lọc company; M01
+`shd-customers` có hợp đồng/địa điểm/thẩm quyền; M10 `shd-administration` có
+grant/thẩm quyền/command/event. Các trang dùng Frappe Page và lớp Desk CSS
+chung theo `DESIGN.md`, gồm màu, typography, tiêu đề, bảng, nút và sidebar.
+Lựa chọn tái dùng form/command qua `openMaster` và native source giúp giữ
+đường nghiệp vụ hiện có. Một bộ chỉ đổi màu danh sách sẽ còn thiếu Home và
+cấu trúc theo công việc; dựng frontend riêng làm tăng lớp cần bảo trì.
+
+Hai endpoint đọc `desk_queries.overview/register` v1 dùng `frappe.get_list`,
+quyền Page và grant hiện hành. Count dùng aggregate có áp permission. Company
+ngoài scope bị chặn; M10 giới hạn manager, dispatcher không đọc tab authority.
+Audit list có các trường nhận diện/thời điểm, không trả payload command/event.
+Khách và Guest bị chặn. Contract đọc nằm trong thiết kế UI/UX.
+
+Sidebar đổi Home/M01/M10 sang Page và bỏ bốn mục Page trùng đã nhận diện theo
+cặp nhãn/đích chuẩn. Các tùy chỉnh khác giữ nguồn Workspace/Sidebar hiện có.
+Đường `/desk/smart-helpdesk` được router chuyển một lần tới Home mới. Các vai
+trò Desk có workflow AI vào Home sau đăng nhập; KTV giữ luồng công việc và
+khách giữ portal. Màn trợ lý tiếp tục được mở qua nút hiện có.
+
+Tích hợp sau đó cùng ngày với `develop@747a25a` thay quy tắc landing KTV
+ở trên bằng [CP-D04](customer-portal.md). Mọi nhân viên AIS và mixed role
+vào Desk; dùng `desk/shd-home` nếu Page đã cài, fallback
+`desk/smart-helpdesk` trên site chưa có Page. Guest về `/customer`, khách
+thuần về `/shd_portal`; `/shd_work` vẫn truy cập trực tiếp. Giữ boot chat
+theo policy develop. Chuẩn hóa role khách qua helper native CP-D03,
+không đổi mật khẩu hoặc scope. Điều này giữ Portal mới và Home Desk local
+trên cùng site thay vì loại một trong hai khi giải quyết xung đột.
+
+Kiểm cần có số liệu đúng nguồn, quyền/cross-company, sync lặp ổn định, đường
+Home cũ, M01/M10 tabs/search/source/create-dialog, M02–M09 hồi quy trình bày,
+desktop/mobile và bảo toàn dữ liệu. Đánh đổi là thêm ba Page và hai endpoint
+đọc trong app. Xem lại khi vai trò/module hoặc yêu cầu theme thay đổi.

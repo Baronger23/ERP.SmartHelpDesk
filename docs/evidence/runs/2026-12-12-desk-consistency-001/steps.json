@@ -1,0 +1,1273 @@
+[
+  {
+    "case_id": "BASELINE-home",
+    "step_id": 1,
+    "timestamp": "2026-12-12T06:04:02.465Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "Workspaces",
+      "Smart Helpdesk"
+    ],
+    "purpose": "Ghi hiện trạng để xác định các trang module và Home còn mặc định",
+    "action": "Mở màn hình chỉ đọc trên site tổng hợp",
+    "expected": "Quan sát kiểu trang và menu đang dùng",
+    "actual": {
+      "headings": [
+        "Smart Helpdesk",
+        "Hỏi trợ lý"
+      ],
+      "route": [
+        "Workspaces",
+        "Smart Helpdesk"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/before-home.png"
+  },
+  {
+    "case_id": "BASELINE-m01",
+    "step_id": 2,
+    "timestamp": "2026-12-12T06:04:03.974Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "List",
+      "SHD Agreement",
+      "List"
+    ],
+    "purpose": "Ghi hiện trạng để xác định các trang module và Home còn mặc định",
+    "action": "Mở màn hình chỉ đọc trên site tổng hợp",
+    "expected": "Quan sát kiểu trang và menu đang dùng",
+    "actual": {
+      "headings": [
+        "Smart Helpdesk\nSHD Agreement",
+        "Hỏi trợ lý"
+      ],
+      "route": [
+        "List",
+        "SHD Agreement",
+        "List"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/before-m01.png"
+  },
+  {
+    "case_id": "BASELINE-m02",
+    "step_id": 3,
+    "timestamp": "2026-12-12T06:04:05.412Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-intake"
+    ],
+    "purpose": "Ghi hiện trạng để xác định các trang module và Home còn mặc định",
+    "action": "Mở màn hình chỉ đọc trên site tổng hợp",
+    "expected": "Quan sát kiểu trang và menu đang dùng",
+    "actual": {
+      "headings": [
+        "Tiếp nhận & SLA",
+        "Yêu cầu dịch vụ",
+        "Hỏi trợ lý"
+      ],
+      "route": [
+        "shd-intake"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/before-m02.png"
+  },
+  {
+    "case_id": "BASELINE-m05",
+    "step_id": 4,
+    "timestamp": "2026-12-12T06:04:06.888Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-materials"
+    ],
+    "purpose": "Ghi hiện trạng để xác định các trang module và Home còn mặc định",
+    "action": "Mở màn hình chỉ đọc trên site tổng hợp",
+    "expected": "Quan sát kiểu trang và menu đang dùng",
+    "actual": {
+      "headings": [
+        "Kho và vật tư",
+        "Hỏi trợ lý"
+      ],
+      "route": [
+        "shd-materials"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/before-m05.png"
+  },
+  {
+    "case_id": "BASELINE-m10",
+    "step_id": 5,
+    "timestamp": "2026-12-12T06:04:08.341Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "List",
+      "SHD Access Grant",
+      "List"
+    ],
+    "purpose": "Ghi hiện trạng để xác định các trang module và Home còn mặc định",
+    "action": "Mở màn hình chỉ đọc trên site tổng hợp",
+    "expected": "Quan sát kiểu trang và menu đang dùng",
+    "actual": {
+      "headings": [
+        "Smart Helpdesk\nSHD Access Grant",
+        "Hỏi trợ lý"
+      ],
+      "route": [
+        "List",
+        "SHD Access Grant",
+        "List"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/before-m10.png"
+  },
+  {
+    "case_id": "DESKTOP-home",
+    "step_id": 6,
+    "timestamp": "2026-12-12T06:12:48.740Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-home"
+    ],
+    "purpose": "Kiểm tiêu đề, theme, menu đầy đủ và lỗi JavaScript tại desktop 1440×1000",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "DESKTOP-home",
+      "route": [
+        "shd-home"
+      ],
+      "theme": true,
+      "content": "Vận hành dịch vụ\n\nCông việc và hồ sơ trong phạm vi truy cập của bạn.\n\nCông ty\nToàn bộ phạm vi\nSHD Demo\ncompany\nYêu cầu đang mở\n13\nChờ phân công\n11\nĐang thực hiện\n2\nChờ nghiệm thu\n0\nM01\n2 hợp đồng\nKhách hàng & hợp đồng\n\nĐịa điểm, hợp đồng và thẩm quyền khách hàng.\n\nM02\n14 yêu cầu\nTiếp nhận & SLA\n\nTiếp nhận, phân loại và theo dõi hạn xử lý.\n\nM03\n16 công việc\nĐiều phối & tác nghiệp\n\nLịch kỹ thuật viên, các lượt làm việc và nghiệm thu.\n\nM04\n2 thiết bị\nThiết bị & bảo trì\n\nLịch sử máy, bảo trì định kỳ và bất thường.\n\nM05\n8 phiếu giữ\nKho & vật tư\n\nKế hoạch vật tư, bàn giao, xuất dùng và kiểm kê.\n\nM06",
+      "heading": "Vận hành dịch vụ",
+      "headingSize": "28px",
+      "overflow": false,
+      "truncated": [],
+      "homeCards": 10,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/desktop-home.png"
+  },
+  {
+    "case_id": "DESKTOP-m01",
+    "step_id": 7,
+    "timestamp": "2026-12-12T06:12:50.119Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-customers"
+    ],
+    "purpose": "Kiểm tiêu đề, theme, menu đầy đủ và lỗi JavaScript tại desktop 1440×1000",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "DESKTOP-m01",
+      "route": [
+        "shd-customers"
+      ],
+      "theme": true,
+      "content": "Khách hàng & hợp đồng\n\nTheo dõi địa điểm, hợp đồng và thẩm quyền khách hàng.\n\nHợp đồng\nĐịa điểm\nThẩm quyền khách hàng\nCông ty\nToàn bộ phạm vi\nSHD Demo\ncompany\nTìm hồ sơ\nquery\nTrạng thái\nTất cả trạng thái\nCó hiệu lực\nBản nháp\nĐã thu hồi\nĐã ghi nhận\nThất bại\nChờ xử lý\nstatus\nHợp đồng\tKhách hàng\tDịch vụ\tTừ ngày\tĐến ngày\tTrạng thái\tHồ sơ\nDEMO - Hợp đồng bảo trì Bình Minh\n1d356eh3hb\n\tDEMO - Nhà máy Bình Minh\tSửa chữa\t12/11/2026 12:22\t12/12/2027 12:22\tCó hiệu lực\tMở hồ sơ\nDEMO - Hợp đồng bảo trì An Phú\n1d1b2b0il3\n\tDEMO - Nhà máy An Phú\tSửa chữa\t12/11/2026 12:22\t12/12/2027 12:22\tCó hiệu lực\tMở hồ sơ\n",
+      "heading": "Khách hàng & hợp đồng",
+      "headingSize": "28px",
+      "overflow": false,
+      "truncated": [],
+      "homeCards": 0,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/desktop-m01.png"
+  },
+  {
+    "case_id": "DESKTOP-m02",
+    "step_id": 8,
+    "timestamp": "2026-12-12T06:12:51.524Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-intake"
+    ],
+    "purpose": "Kiểm tiêu đề, theme, menu đầy đủ và lỗi JavaScript tại desktop 1440×1000",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "DESKTOP-m02",
+      "route": [
+        "shd-intake"
+      ],
+      "theme": true,
+      "content": "Yêu cầu dịch vụ\nLàm mới\n＋ Tiếp nhận yêu cầu\nĐang mở\nLịch sử\nTất cả ca đang mở\n13\nTrễ phản hồi\n0\nTrễ khôi phục\n7\nĐang chờ theo SLA\n1\nTất cả ca đang mở\nTrễ phản hồi\nTrễ khôi phục\nĐang chờ theo SLA\nSắp đến hạn\nChưa có hạn SLA\nTrong hạn\n\n13 yêu cầu\n\nDEMO - Bộ đầy đủ — ban-giao-va-tra-vat-tu\nDEMO-AIR-001 · DEMO - Xưởng An Phú\nTrễ khôi phục\n28/11/2026 16:15 ›\nDEMO - Bộ đầy đủ — giu-cho-het-han\nDEMO-AIR-001 · DEMO - Xưởng An Phú\nTrễ khôi phục\n28/11/2026 19:15 ›\nDEMO - Bộ đầy đủ — mua-hang-demand\nDEMO-AIR-001 · DEMO - Xưởng An Phú\nTrễ khôi phục\n28/11/2026 22:15 ›\nDEMO - Bộ đầy đủ — mua-hang-draft_po\nD",
+      "heading": "Yêu cầu dịch vụ",
+      "headingSize": "28px",
+      "overflow": false,
+      "truncated": [],
+      "homeCards": 0,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/desktop-m02.png"
+  },
+  {
+    "case_id": "DESKTOP-m03",
+    "step_id": 9,
+    "timestamp": "2026-12-12T06:12:52.884Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-dispatch"
+    ],
+    "purpose": "Kiểm tiêu đề, theme, menu đầy đủ và lỗi JavaScript tại desktop 1440×1000",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "DESKTOP-m03",
+      "route": [
+        "shd-dispatch"
+      ],
+      "theme": true,
+      "content": "Lịch điều phối\n\nKiểm tra lịch trống và kỹ năng trước khi phân công.\n\nLịch điều phối\nTác nghiệp KTV\nNghiệm thu\nLịch sử gói\nTừ ngày\nĐến ngày\nHôm nay\n+3 ngày\n+7 ngày\nTrạng thái WO\nTất cả trạng thái\nChờ phân công\nĐã phân công\nĐang thực hiện\nHoàn tất kỹ thuật\nKhách đã nghiệm thu\nLàm mới\nXóa lọc\nBộ lọc thêm: kỹ năng, gói, khách hàng\nCông việc cần điều phối\nLịch kỹ thuật viên\nDanh sách gói công việc cần điều phối / đang mở\n12 gói việc\nGói công việc\tTrạng thái\tKhách hàng / Địa điểm\tKTV / Lịch hiện tại\tVật tư\nDEMO - Bộ đầy đủ — kiem-ke-cho-duyet\tChờ phân công\tDEMO - Nhà máy An Phú / DEMO - Xưởng An Phú",
+      "heading": "Lịch điều phối",
+      "headingSize": "28px",
+      "overflow": false,
+      "truncated": [],
+      "homeCards": 0,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/desktop-m03.png"
+  },
+  {
+    "case_id": "DESKTOP-m04",
+    "step_id": 10,
+    "timestamp": "2026-12-12T06:12:54.267Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-maintenance"
+    ],
+    "purpose": "Kiểm tiêu đề, theme, menu đầy đủ và lỗi JavaScript tại desktop 1440×1000",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "DESKTOP-m04",
+      "route": [
+        "shd-maintenance"
+      ],
+      "theme": true,
+      "content": "Thiết bị & bảo trì\n\nTìm thiết bị, xem lịch sử và xử lý các kỳ bảo trì cùng bất thường phát sinh.\n\nHồ sơ thiết bị\nKỳ bảo trì & bất thường\n← Danh sách\nTìm mã máy / model / serial\nMức độ quan trọng\nTất cả\nRất quan trọng\nCao\nTrung bình\nThấp\nTrạng thái máy\nTất cả\nĐang hoạt động\nĐã thu hồi\nTạo hồ sơ thiết bị\nTạo kế hoạch bảo trì\nLàm mới\nDanh sách thiết bị\n2 thiết bị\nDEMO-AIR-15 · DEMO-AIR-001\nDEMO - Xưởng An Phú · S/N DEMO-SN-2026-001\n1 bất thường\nĐang hoạt động ›\nDEMO-AIR-15 · DEMO-AIR-002\nDEMO - Xưởng Bình Minh · S/N DEMO-SN-2026-002\nĐang hoạt động ›\n← Trước\nSau →",
+      "heading": "Thiết bị & bảo trì",
+      "headingSize": "28px",
+      "overflow": false,
+      "truncated": [],
+      "homeCards": 0,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/desktop-m04.png"
+  },
+  {
+    "case_id": "DESKTOP-m05",
+    "step_id": 11,
+    "timestamp": "2026-12-12T06:12:55.643Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-materials"
+    ],
+    "purpose": "Kiểm tiêu đề, theme, menu đầy đủ và lỗi JavaScript tại desktop 1440×1000",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "DESKTOP-m05",
+      "route": [
+        "shd-materials"
+      ],
+      "theme": true,
+      "content": "Kho và vật tư\n\nKiểm tra lượng còn cần, tồn khả dụng và vật tư đang được giữ cho công việc.\n\nKho và vật tư\nNhu cầu và mua hàng\nChi phí và công nợ\nTri thức kỹ thuật\nCông việc cần chú ý và tra cứu\n\nDanh sách theo quyền hiện tại, 20 hồ sơ mỗi trang. Gợi ý giúp mở đúng nguồn; điều kiện thao tác được kiểm lại trong hồ sơ. Không phải tổng số việc tồn đọng.\n\nTìm / tải lại danh sách\n\nChọn “Mở ca” hoặc “Mở tài liệu” để xem và xử lý.\n\nCông việc / tài liệu\tKhách hàng\tTrạng thái\tCần chú ý\tMở hồ sơ\nDEMO - Bộ đầy đủ — kiem-ke-cho-duyet\n28b8qhk07p\n\tDEMO - Nhà máy An Phú\tChờ phân công\tCó kiểm kê chờ xử lý\tMở c",
+      "heading": "Kho và vật tư",
+      "headingSize": "28px",
+      "overflow": false,
+      "truncated": [],
+      "homeCards": 0,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/desktop-m05.png"
+  },
+  {
+    "case_id": "DESKTOP-m06",
+    "step_id": 12,
+    "timestamp": "2026-12-12T06:12:56.998Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-purchasing"
+    ],
+    "purpose": "Kiểm tiêu đề, theme, menu đầy đủ và lỗi JavaScript tại desktop 1440×1000",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "DESKTOP-m06",
+      "route": [
+        "shd-purchasing"
+      ],
+      "theme": true,
+      "content": "Nhu cầu và mua hàng\n\nTheo dõi nguồn cung, hàng tốt thực nhận và phần còn thiếu trước khi quyết định mua thêm.\n\nKho và vật tư\nNhu cầu và mua hàng\nChi phí và công nợ\nTri thức kỹ thuật\nCông việc cần chú ý và tra cứu\n\nDanh sách theo quyền hiện tại, 20 hồ sơ mỗi trang. Gợi ý giúp mở đúng nguồn; điều kiện thao tác được kiểm lại trong hồ sơ. Không phải tổng số việc tồn đọng.\n\nTìm / tải lại danh sách\n\nChọn “Mở ca” hoặc “Mở tài liệu” để xem và xử lý.\n\nCông việc / tài liệu\tKhách hàng\tTrạng thái\tCần chú ý\tMở hồ sơ\nDEMO - Bộ đầy đủ — kiem-ke-cho-duyet\n28b8qhk07p\n\tDEMO - Nhà máy An Phú\tChờ phân công\tChưa c",
+      "heading": "Nhu cầu và mua hàng",
+      "headingSize": "28px",
+      "overflow": false,
+      "truncated": [],
+      "homeCards": 0,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/desktop-m06.png"
+  },
+  {
+    "case_id": "DESKTOP-m07",
+    "step_id": 13,
+    "timestamp": "2026-12-12T06:12:58.380Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-finance"
+    ],
+    "purpose": "Kiểm tiêu đề, theme, menu đầy đủ và lỗi JavaScript tại desktop 1440×1000",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "DESKTOP-m07",
+      "route": [
+        "shd-finance"
+      ],
+      "theme": true,
+      "content": "Chi phí và công nợ\n\nĐối chiếu khoản phí với hóa đơn và số tiền còn phải thu của từng công việc.\n\nKho và vật tư\nNhu cầu và mua hàng\nChi phí và công nợ\nTri thức kỹ thuật\nCông việc cần chú ý và tra cứu\n\nDanh sách theo quyền hiện tại, 20 hồ sơ mỗi trang. Gợi ý giúp mở đúng nguồn; điều kiện thao tác được kiểm lại trong hồ sơ. Không phải tổng số việc tồn đọng.\n\nTìm / tải lại danh sách\n\nChọn “Mở ca” hoặc “Mở tài liệu” để xem và xử lý.\n\nCông việc / tài liệu\tKhách hàng\tTrạng thái\tCần chú ý\tMở hồ sơ\nDEMO - Bộ đầy đủ — kiem-ke-cho-duyet\n28b8qhk07p\n\tDEMO - Nhà máy An Phú\tChờ phân công\tChưa lập dự toán\tMở ",
+      "heading": "Chi phí và công nợ",
+      "headingSize": "28px",
+      "overflow": false,
+      "truncated": [],
+      "homeCards": 0,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/desktop-m07.png"
+  },
+  {
+    "case_id": "DESKTOP-m08",
+    "step_id": 14,
+    "timestamp": "2026-12-12T06:12:59.708Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-kpi"
+    ],
+    "purpose": "Kiểm tiêu đề, theme, menu đầy đủ và lỗi JavaScript tại desktop 1440×1000",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "DESKTOP-m08",
+      "route": [
+        "shd-kpi"
+      ],
+      "theme": true,
+      "content": "Báo cáo dịch vụ\n\nXem chỉ số theo kỳ, đối chiếu phiên bản và mở hồ sơ nguồn.\n\nPhạm vi: công ty, khách hàng, địa điểm\nTùy chỉnh kỳ / chọn bản lưu\nHôm nay\nTuần này\nTháng này\nĐang hiển thị số liệu tác nghiệp hiện tại.\nLàm mới\nTạo bản báo cáo mới\nNguồn dữ liệu: Tác nghiệp hiện tại\nKỳ: 00:00 01/12/2026 → 00:00 01/01/2027 · Dữ liệu đến: 13:12 12/12/2026\nTổng quan\nTài chính\nBản đã lưu\nChi tiết nguồn\nSLA phản hồi\n100.0%\n6 / 6 đạt\nThiếu mốc: 1\nSLA khôi phục\n100.0%\n1 / 1 đạt\nĐang chờ: 1\nSửa thành công lượt đầu\n100.0%\n1 / 1 đạt\nXem nguồn ›\nBảo trì đúng hạn gốc\n100.0%\n1 / 1 đạt\nBất thường mở: 1\nCách tính &",
+      "heading": "Báo cáo dịch vụ",
+      "headingSize": "28px",
+      "overflow": false,
+      "truncated": [],
+      "homeCards": 0,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/desktop-m08.png"
+  },
+  {
+    "case_id": "DESKTOP-m09",
+    "step_id": 15,
+    "timestamp": "2026-12-12T06:13:01.125Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-knowledge-catalog"
+    ],
+    "purpose": "Kiểm tiêu đề, theme, menu đầy đủ và lỗi JavaScript tại desktop 1440×1000",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "DESKTOP-m09",
+      "route": [
+        "shd-knowledge-catalog"
+      ],
+      "theme": true,
+      "content": "Tri thức kỹ thuật\n\nTìm hướng dẫn đúng model, phiên bản và hiệu lực; kiểm tra người duyệt và nguồn trước khi sử dụng.\n\nKho và vật tư\nNhu cầu và mua hàng\nChi phí và công nợ\nTri thức kỹ thuật\nTài liệu cần xem xét và tra cứu\n\nDanh sách theo quyền hiện tại, 20 hồ sơ mỗi trang. Gợi ý giúp mở đúng nguồn; điều kiện thao tác được kiểm lại trong hồ sơ. Không phải tổng số việc tồn đọng.\n\nTìm / tải lại danh sách\n\nChọn “Mở ca” hoặc “Mở tài liệu” để xem và xử lý.\n\nCông việc / tài liệu\tKhách hàng\tTrạng thái\tCần chú ý\tMở hồ sơ\nDEMO - Theo dõi rung và finding sau PM\n1ek2n4684p\n\tDEMO - Nhà máy An Phú\tPublished\t",
+      "heading": "Tri thức kỹ thuật",
+      "headingSize": "28px",
+      "overflow": false,
+      "truncated": [],
+      "homeCards": 0,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/desktop-m09.png"
+  },
+  {
+    "case_id": "DESKTOP-m10",
+    "step_id": 16,
+    "timestamp": "2026-12-12T06:13:02.476Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-administration"
+    ],
+    "purpose": "Kiểm tiêu đề, theme, menu đầy đủ và lỗi JavaScript tại desktop 1440×1000",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "DESKTOP-m10",
+      "route": [
+        "shd-administration"
+      ],
+      "theme": true,
+      "content": "Quản trị & kiểm soát\n\nKiểm tra quyền truy cập và truy vết thao tác nghiệp vụ.\n\nPhân quyền truy cập\nThẩm quyền khách hàng\nBiên nhận thao tác\nNhật ký nghiệp vụ\nCông ty\nToàn bộ phạm vi\nSHD Demo\ncompany\nTìm hồ sơ\nquery\nTrạng thái\nTất cả trạng thái\nCó hiệu lực\nBản nháp\nĐã thu hồi\nĐã ghi nhận\nThất bại\nChờ xử lý\nstatus\nTài khoản\tCông ty\tKhách hàng\tPhạm vi\tQuyền\tTrạng thái\tHồ sơ\nshd.kpi.automation@example.invalid\n4jnk6lq40h\n\tSHD Demo\tDEMO - Nhà máy An Phú\tTài chính\tXem, thao tác\tCó hiệu lực\tMở hồ sơ\nshd.kpi.automation@example.invalid\n4jnfbl5gr0\n\tSHD Demo\tDEMO - Nhà máy An Phú\tDịch vụ\tXem, thao tác\tCó ",
+      "heading": "Quản trị & kiểm soát",
+      "headingSize": "28px",
+      "overflow": false,
+      "truncated": [],
+      "homeCards": 0,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/desktop-m10.png"
+  },
+  {
+    "case_id": "M01-SITES",
+    "step_id": 17,
+    "timestamp": "2026-12-12T06:13:03.511Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "/desk/shd-customers",
+    "purpose": "Kiểm cách trình bày, điều hướng hoặc phạm vi hồ sơ theo tài khoản",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "M01-SITES",
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/m01-sites-tab.png"
+  },
+  {
+    "case_id": "M10-COMMANDS",
+    "step_id": 18,
+    "timestamp": "2026-12-12T06:13:04.489Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "/desk/shd-administration",
+    "purpose": "Kiểm cách trình bày, điều hướng hoặc phạm vi hồ sơ theo tài khoản",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "M10-COMMANDS",
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/m10-command-tab.png"
+  },
+  {
+    "case_id": "HOME-LEGACY-LINK",
+    "step_id": 19,
+    "timestamp": "2026-12-12T06:13:05.398Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "/desk/shd-administration",
+    "purpose": "Kiểm cách trình bày, điều hướng hoặc phạm vi hồ sơ theo tài khoản",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "HOME-LEGACY-LINK",
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/legacy-home-link.png"
+  },
+  {
+    "case_id": "MOBILE-home",
+    "step_id": 20,
+    "timestamp": "2026-12-12T06:13:06.417Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "shd-home",
+    "purpose": "Kiểm bố cục viewport 390×844 và vùng cuộn của module",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "MOBILE-home",
+      "route": "shd-home",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "theme": true,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/mobile-home.png"
+  },
+  {
+    "case_id": "MOBILE-m01",
+    "step_id": 21,
+    "timestamp": "2026-12-12T06:13:07.387Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "shd-customers",
+    "purpose": "Kiểm bố cục viewport 390×844 và vùng cuộn của module",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "MOBILE-m01",
+      "route": "shd-customers",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "theme": true,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/mobile-m01.png"
+  },
+  {
+    "case_id": "MOBILE-m02",
+    "step_id": 22,
+    "timestamp": "2026-12-12T06:13:08.396Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "shd-intake",
+    "purpose": "Kiểm bố cục viewport 390×844 và vùng cuộn của module",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "MOBILE-m02",
+      "route": "shd-intake",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "theme": true,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/mobile-m02.png"
+  },
+  {
+    "case_id": "MOBILE-m03",
+    "step_id": 23,
+    "timestamp": "2026-12-12T06:13:09.499Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "shd-dispatch",
+    "purpose": "Kiểm bố cục viewport 390×844 và vùng cuộn của module",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "MOBILE-m03",
+      "route": "shd-dispatch",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "theme": true,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/mobile-m03.png"
+  },
+  {
+    "case_id": "MOBILE-m04",
+    "step_id": 24,
+    "timestamp": "2026-12-12T06:13:10.472Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "shd-maintenance",
+    "purpose": "Kiểm bố cục viewport 390×844 và vùng cuộn của module",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "MOBILE-m04",
+      "route": "shd-maintenance",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "theme": true,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/mobile-m04.png"
+  },
+  {
+    "case_id": "MOBILE-m05",
+    "step_id": 25,
+    "timestamp": "2026-12-12T06:13:11.487Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "shd-materials",
+    "purpose": "Kiểm bố cục viewport 390×844 và vùng cuộn của module",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "MOBILE-m05",
+      "route": "shd-materials",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "theme": true,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/mobile-m05.png"
+  },
+  {
+    "case_id": "MOBILE-m06",
+    "step_id": 26,
+    "timestamp": "2026-12-12T06:13:12.505Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "shd-purchasing",
+    "purpose": "Kiểm bố cục viewport 390×844 và vùng cuộn của module",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "MOBILE-m06",
+      "route": "shd-purchasing",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "theme": true,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/mobile-m06.png"
+  },
+  {
+    "case_id": "MOBILE-m07",
+    "step_id": 27,
+    "timestamp": "2026-12-12T06:13:13.482Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "shd-finance",
+    "purpose": "Kiểm bố cục viewport 390×844 và vùng cuộn của module",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "MOBILE-m07",
+      "route": "shd-finance",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "theme": true,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/mobile-m07.png"
+  },
+  {
+    "case_id": "MOBILE-m08",
+    "step_id": 28,
+    "timestamp": "2026-12-12T06:13:14.525Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "shd-kpi",
+    "purpose": "Kiểm bố cục viewport 390×844 và vùng cuộn của module",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "MOBILE-m08",
+      "route": "shd-kpi",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "theme": true,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/mobile-m08.png"
+  },
+  {
+    "case_id": "MOBILE-m09",
+    "step_id": 29,
+    "timestamp": "2026-12-12T06:13:15.566Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "shd-knowledge-catalog",
+    "purpose": "Kiểm bố cục viewport 390×844 và vùng cuộn của module",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "MOBILE-m09",
+      "route": "shd-knowledge-catalog",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "theme": true,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/mobile-m09.png"
+  },
+  {
+    "case_id": "MOBILE-m10",
+    "step_id": 30,
+    "timestamp": "2026-12-12T06:13:16.625Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "shd-administration",
+    "purpose": "Kiểm bố cục viewport 390×844 và vùng cuộn của module",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "MOBILE-m10",
+      "route": "shd-administration",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "theme": true,
+      "errors": [],
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/mobile-m10.png"
+  },
+  {
+    "case_id": "m01-search",
+    "step_id": 31,
+    "timestamp": "2026-12-12T06:14:41.437Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "http://localhost:8002/desk/shd-customers",
+    "purpose": "Kiểm cách trình bày, điều hướng hoặc phạm vi hồ sơ theo tài khoản",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "m01-search",
+      "route": "http://localhost:8002/desk/shd-customers",
+      "success": true,
+      "details": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/m01-search.png"
+  },
+  {
+    "case_id": "m01-source-form",
+    "step_id": 32,
+    "timestamp": "2026-12-12T06:14:42.136Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "http://localhost:8002/desk/shd-agreement/1d356eh3hb",
+    "purpose": "Kiểm cách trình bày, điều hướng hoặc phạm vi hồ sơ theo tài khoản",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "m01-source-form",
+      "route": "http://localhost:8002/desk/shd-agreement/1d356eh3hb",
+      "success": true,
+      "details": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/m01-source-form.png"
+  },
+  {
+    "case_id": "m01-create-dialog",
+    "step_id": 33,
+    "timestamp": "2026-12-12T06:14:43.380Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "http://localhost:8002/desk/shd-customers",
+    "purpose": "Probe ban đầu của hộp tạo hợp đồng; tiêu chí caption bị sai",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "m01-create-dialog",
+      "route": "http://localhost:8002/desk/shd-customers",
+      "success": false,
+      "details": {}
+    },
+    "status": "FAIL",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/m01-create-dialog.png"
+  },
+  {
+    "case_id": "m10-pagination",
+    "step_id": 34,
+    "timestamp": "2026-12-12T06:14:44.471Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "http://localhost:8002/desk/shd-administration",
+    "purpose": "Kiểm cách trình bày, điều hướng hoặc phạm vi hồ sơ theo tài khoản",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "m10-pagination",
+      "route": "http://localhost:8002/desk/shd-administration",
+      "success": true,
+      "details": {
+        "first": 20,
+        "next": 3
+      }
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/m10-pagination.png"
+  },
+  {
+    "case_id": "m10-events",
+    "step_id": 35,
+    "timestamp": "2026-12-12T06:14:45.051Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "http://localhost:8002/desk/shd-administration",
+    "purpose": "Kiểm cách trình bày, điều hướng hoặc phạm vi hồ sơ theo tài khoản",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "m10-events",
+      "route": "http://localhost:8002/desk/shd-administration",
+      "success": true,
+      "details": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/m10-events.png"
+  },
+  {
+    "case_id": "home-company-filter",
+    "step_id": 36,
+    "timestamp": "2026-12-12T06:14:46.988Z",
+    "actor": "Administrator",
+    "route": "http://localhost:8002/desk/shd-home",
+    "purpose": "Kiểm cách trình bày, điều hướng hoặc phạm vi hồ sơ theo tài khoản",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "home-company-filter",
+      "route": "http://localhost:8002/desk/shd-home",
+      "success": true,
+      "details": {
+        "requestCount": "400 yêu cầu"
+      }
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/home-company-filter.png"
+  },
+  {
+    "case_id": "m01-dispatcher-scope",
+    "step_id": 37,
+    "timestamp": "2026-12-12T06:14:48.649Z",
+    "actor": "demo.dispatch@example.invalid",
+    "route": "http://localhost:8002/desk/shd-customers",
+    "purpose": "Kiểm cách trình bày, điều hướng hoặc phạm vi hồ sơ theo tài khoản",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "m01-dispatcher-scope",
+      "route": "http://localhost:8002/desk/shd-customers",
+      "success": true,
+      "details": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/m01-dispatcher-scope.png"
+  },
+  {
+    "case_id": "home-technician-scope",
+    "step_id": 38,
+    "timestamp": "2026-12-12T06:14:50.841Z",
+    "actor": "demo.tech@example.invalid",
+    "route": "http://localhost:8002/desk/shd-home",
+    "purpose": "Kiểm cách trình bày, điều hướng hoặc phạm vi hồ sơ theo tài khoản",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "home-technician-scope",
+      "route": "http://localhost:8002/desk/shd-home",
+      "success": true,
+      "details": {}
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/home-technician-scope.png"
+  },
+  {
+    "case_id": "m01-create-dialog-confirmed",
+    "step_id": 39,
+    "timestamp": "2026-12-12T06:15:25.271Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "http://localhost:8002/desk/shd-customers",
+    "purpose": "Kiểm cách trình bày, điều hướng hoặc phạm vi hồ sơ theo tài khoản",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "m01-create-dialog-confirmed",
+      "route": "http://localhost:8002/desk/shd-customers",
+      "success": true,
+      "details": {
+        "title": "Tạo Hợp đồng",
+        "hasPolicy": true
+      }
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/m01-create-dialog-confirmed.png"
+  },
+  {
+    "case_id": "LOGIN-HOME",
+    "step_id": 40,
+    "timestamp": "2026-12-12T06:20:58.079Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "http://localhost:8002/desk/shd-home",
+    "purpose": "Kiểm cách trình bày, điều hướng hoặc phạm vi hồ sơ theo tài khoản",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "LOGIN-HOME",
+      "route": "http://localhost:8002/desk/shd-home",
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/login-home.png"
+  },
+  {
+    "case_id": "HOME-LEGACY-CONFIRMED",
+    "step_id": 41,
+    "timestamp": "2026-12-12T06:20:59.424Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "http://localhost:8002/desk/shd-home",
+    "purpose": "Kiểm cách trình bày, điều hướng hoặc phạm vi hồ sơ theo tài khoản",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "HOME-LEGACY-CONFIRMED",
+      "route": "http://localhost:8002/desk/shd-home",
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/legacy-home-confirmed.png"
+  },
+  {
+    "case_id": "HOME-CARD-NAVIGATION",
+    "step_id": 42,
+    "timestamp": "2026-12-12T06:20:59.813Z",
+    "actor": "demo.manager@example.invalid",
+    "route": "http://localhost:8002/desk/shd-customers",
+    "purpose": "Kiểm cách trình bày, điều hướng hoặc phạm vi hồ sơ theo tài khoản",
+    "action": "Thao tác đọc, tìm kiếm, chọn tab/bộ lọc, phân trang hoặc mở hộp tạo; đóng hộp trước khi lưu",
+    "expected": "Màn hình và điều khiển đúng mục đích, theo quyền, không tràn trang hoặc có lỗi JavaScript",
+    "actual": {
+      "case_id": "HOME-CARD-NAVIGATION",
+      "route": "http://localhost:8002/desk/shd-customers",
+      "success": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/home-card-navigation.png"
+  },
+  {
+    "case_id": "INITIAL-PRESENTATION-home",
+    "step_id": 43,
+    "timestamp": "2026-12-12T06:10:38.466Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-home"
+    ],
+    "purpose": "Đối chiếu trình bày của module ở giai đoạn triển khai tương ứng",
+    "action": "Mở màn hình và quan sát tiêu đề, bảng, menu theo tài khoản quản lý",
+    "expected": "Màn hình đọc được và có đúng nhóm hồ sơ",
+    "actual": {
+      "headings": [
+        "Vận hành dịch vụ",
+        "Khách hàng & hợp đồng",
+        "Tiếp nhận & SLA",
+        "Điều phối & tác nghiệp",
+        "Thiết bị & bảo trì",
+        "Kho & vật tư",
+        "Mua hàng",
+        "Chi phí & hóa đơn"
+      ],
+      "route": [
+        "shd-home"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/after-home.png"
+  },
+  {
+    "case_id": "INITIAL-PRESENTATION-m01",
+    "step_id": 44,
+    "timestamp": "2026-12-12T06:10:40.224Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-customers"
+    ],
+    "purpose": "Đối chiếu trình bày của module ở giai đoạn triển khai tương ứng",
+    "action": "Mở màn hình và quan sát tiêu đề, bảng, menu theo tài khoản quản lý",
+    "expected": "Màn hình đọc được và có đúng nhóm hồ sơ",
+    "actual": {
+      "headings": [
+        "Khách hàng & hợp đồng",
+        "Hỏi trợ lý"
+      ],
+      "route": [
+        "shd-customers"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/after-m01.png"
+  },
+  {
+    "case_id": "INITIAL-PRESENTATION-m02",
+    "step_id": 45,
+    "timestamp": "2026-12-12T06:10:41.756Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-intake"
+    ],
+    "purpose": "Đối chiếu trình bày của module ở giai đoạn triển khai tương ứng",
+    "action": "Mở màn hình và quan sát tiêu đề, bảng, menu theo tài khoản quản lý",
+    "expected": "Màn hình đọc được và có đúng nhóm hồ sơ",
+    "actual": {
+      "headings": [
+        "Tiếp nhận & SLA",
+        "Yêu cầu dịch vụ",
+        "Hỏi trợ lý"
+      ],
+      "route": [
+        "shd-intake"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/after-m02.png"
+  },
+  {
+    "case_id": "INITIAL-PRESENTATION-m05",
+    "step_id": 46,
+    "timestamp": "2026-12-12T06:10:43.227Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-materials"
+    ],
+    "purpose": "Đối chiếu trình bày của module ở giai đoạn triển khai tương ứng",
+    "action": "Mở màn hình và quan sát tiêu đề, bảng, menu theo tài khoản quản lý",
+    "expected": "Màn hình đọc được và có đúng nhóm hồ sơ",
+    "actual": {
+      "headings": [
+        "Kho và vật tư",
+        "Hỏi trợ lý"
+      ],
+      "route": [
+        "shd-materials"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/after-m05.png"
+  },
+  {
+    "case_id": "INITIAL-PRESENTATION-m10",
+    "step_id": 47,
+    "timestamp": "2026-12-12T06:10:44.727Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-administration"
+    ],
+    "purpose": "Đối chiếu trình bày của module ở giai đoạn triển khai tương ứng",
+    "action": "Mở màn hình và quan sát tiêu đề, bảng, menu theo tài khoản quản lý",
+    "expected": "Màn hình đọc được và có đúng nhóm hồ sơ",
+    "actual": {
+      "headings": [
+        "Quản trị & kiểm soát",
+        "Hỏi trợ lý"
+      ],
+      "route": [
+        "shd-administration"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/after-m10.png"
+  },
+  {
+    "case_id": "FINAL-RECORD-PAGE-m01",
+    "step_id": 48,
+    "timestamp": "2026-12-12T06:24:07.552Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-customers"
+    ],
+    "purpose": "Đối chiếu trình bày của module ở giai đoạn triển khai tương ứng",
+    "action": "Mở màn hình và quan sát tiêu đề, bảng, menu theo tài khoản quản lý",
+    "expected": "Màn hình đọc được và có đúng nhóm hồ sơ",
+    "actual": {
+      "headings": [
+        "Khách hàng & hợp đồng",
+        "Hỏi trợ lý"
+      ],
+      "route": [
+        "shd-customers"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/final-m01.png"
+  },
+  {
+    "case_id": "FINAL-RECORD-PAGE-m10",
+    "step_id": 49,
+    "timestamp": "2026-12-12T06:24:09.284Z",
+    "actor": "demo.manager@example.invalid",
+    "route": [
+      "shd-administration"
+    ],
+    "purpose": "Đối chiếu trình bày của module ở giai đoạn triển khai tương ứng",
+    "action": "Mở màn hình và quan sát tiêu đề, bảng, menu theo tài khoản quản lý",
+    "expected": "Màn hình đọc được và có đúng nhóm hồ sơ",
+    "actual": {
+      "headings": [
+        "Quản trị & kiểm soát",
+        "Hỏi trợ lý"
+      ],
+      "route": [
+        "shd-administration"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/final-m10.png"
+  }
+]

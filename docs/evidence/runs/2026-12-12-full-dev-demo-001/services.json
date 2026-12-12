@@ -1,0 +1,49 @@
+{
+  "site": "shd-test.full-dev.localhost",
+  "ports": {
+    "8002": true,
+    "9002": true,
+    "11002": true,
+    "13000": true
+  },
+  "worker_count": 1,
+  "queues": {
+    "short": {
+      "pending": 0,
+      "failed": 0
+    },
+    "default": {
+      "pending": 0,
+      "failed": 0
+    },
+    "long": {
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "automation": {
+    "configuration": {
+      "pm_configured": true,
+      "pm_starts_on": "2026-12-13",
+      "pm_horizon_days": 7,
+      "reports_configured": true,
+      "reports_starts_on": "2026-12-13"
+    },
+    "scheduler_disabled": false,
+    "scheduler_inactive": false,
+    "jobs": [
+      {
+        "method": "smart_helpdesk.tasks.build_daily_reports",
+        "stopped": 0,
+        "last_execution": null
+      },
+      {
+        "method": "smart_helpdesk.tasks.generate_due_pm",
+        "stopped": 0,
+        "last_execution": null
+      }
+    ]
+  },
+  "checked_at": 1797053559.199499,
+  "success": true
+}

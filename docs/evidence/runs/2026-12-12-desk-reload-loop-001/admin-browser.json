@@ -1,0 +1,39 @@
+{
+  "login": {
+    "actor": "Administrator",
+    "route": "http://localhost:8002/desk",
+    "at": "2026-12-12T05:50:53.389Z",
+    "observation_seconds": 15,
+    "automatic_navigations": [],
+    "body_has_content": false
+  },
+  "direct": {
+    "actor": "Administrator",
+    "route": "http://localhost:8002/desk",
+    "at": "2026-12-12T05:51:10.542Z",
+    "observation_seconds": 15,
+    "automatic_navigations": [],
+    "body_has_content": false
+  },
+  "navigations": [
+    {
+      "url": "http://localhost:8002/login?redirect-to=%2Fdesk",
+      "at": "2026-12-12T05:50:48.426Z"
+    },
+    {
+      "url": "http://localhost:8002/desk",
+      "at": "2026-12-12T05:50:49.636Z"
+    },
+    {
+      "url": "http://localhost:8002/desk",
+      "at": "2026-12-12T05:51:08.489Z"
+    },
+    {
+      "url": "http://localhost:8002/desk/smart-helpdesk",
+      "at": "2026-12-12T05:51:25.653Z"
+    }
+  ],
+  "errors": [],
+  "smart_helpdesk": "http://localhost:8002/desk/smart-helpdesk",
+  "success": false
+}

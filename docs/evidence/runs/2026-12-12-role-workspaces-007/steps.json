@@ -1,0 +1,165 @@
+[
+  {
+    "case_id": "RW08-intake-form",
+    "step_id": 1,
+    "timestamp": "2026-12-12T07:32:14.194Z",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "role": "AIS Dispatcher",
+    "route": "http://localhost:8002/ops?module=M02",
+    "purpose": "Điều phối mở form tiếp nhận trong ứng dụng",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Form native mở được; địa điểm/thiết bị chọn theo quyền",
+    "actual": {
+      "headings": [
+        "Tiếp nhận & SLA",
+        "Yêu cầu dịch vụ"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [
+        "v5rju7mm7v",
+        "v5q7st6343",
+        "v5qm8t7gti",
+        "v5pd2244ut",
+        "v5os30n1rn",
+        "v61kn2kvsm",
+        "v5o3akslg4",
+        "v60jntdn50",
+        "v5nrujvc3b",
+        "v5vij1fujl",
+        "v5mbtfa0qv",
+        "v5vjj4gmm1"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "v5rju7mm7v",
+      "v5q7st6343",
+      "v5qm8t7gti",
+      "v5pd2244ut",
+      "v5os30n1rn",
+      "v61kn2kvsm",
+      "v5o3akslg4",
+      "v60jntdn50",
+      "v5nrujvc3b",
+      "v5vij1fujl",
+      "v5mbtfa0qv",
+      "v5vjj4gmm1"
+    ],
+    "screenshot": "screenshots/RW08-intake-form.png"
+  },
+  {
+    "case_id": "RW08-intake-before-submit",
+    "step_id": 2,
+    "timestamp": "2026-12-12T07:32:15.808Z",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "role": "AIS Dispatcher",
+    "route": "http://localhost:8002/ops?module=M02",
+    "purpose": "Xem lại yêu cầu và địa điểm trước khi lưu",
+    "action": "Nhập nội dung QA mới, chọn địa điểm An Phúc",
+    "expected": "Nội dung và phạm vi đúng khách synthetic; giờ lấy theo site",
+    "actual": {
+      "headings": [
+        "Tiếp nhận & SLA",
+        "Yêu cầu dịch vụ"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [
+        "v5rju7mm7v",
+        "v5q7st6343",
+        "v5qm8t7gti",
+        "v5pd2244ut",
+        "v5os30n1rn",
+        "v61kn2kvsm",
+        "v5o3akslg4",
+        "v60jntdn50",
+        "v5nrujvc3b",
+        "v5vij1fujl",
+        "v5mbtfa0qv",
+        "v5vjj4gmm1",
+        "sue05q314s"
+      ],
+      "action": "Nhập nội dung QA mới, chọn địa điểm An Phúc"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "v5rju7mm7v",
+      "v5q7st6343",
+      "v5qm8t7gti",
+      "v5pd2244ut",
+      "v5os30n1rn",
+      "v61kn2kvsm",
+      "v5o3akslg4",
+      "v60jntdn50",
+      "v5nrujvc3b",
+      "v5vij1fujl",
+      "v5mbtfa0qv",
+      "v5vjj4gmm1",
+      "sue05q314s"
+    ],
+    "screenshot": "screenshots/RW08-intake-before-submit.png"
+  },
+  {
+    "case_id": "RW08-intake-after-submit",
+    "step_id": 3,
+    "timestamp": "2026-12-12T07:32:18.313Z",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "role": "AIS Dispatcher",
+    "route": "http://localhost:8002/ops?module=M02",
+    "purpose": "Đối chiếu kết quả tiếp nhận trên ứng dụng",
+    "action": "Bấm Lưu yêu cầu và đọc hồ sơ vừa tạo",
+    "expected": "Yêu cầu mới hiển thị cùng mã hồ sơ, không mở Desk",
+    "actual": {
+      "headings": [
+        "Tiếp nhận & SLA",
+        "[QA WORKSPACE 1212] Kiểm tra đường tiếp nhận qua ứng dụng mới"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [
+        "d82h28b769",
+        "sue05q314s"
+      ],
+      "action": "Bấm Lưu yêu cầu và đọc hồ sơ vừa tạo",
+      "passed": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "d82h28b769",
+      "sue05q314s"
+    ],
+    "screenshot": "screenshots/RW08-intake-after-submit.png"
+  },
+  {
+    "case_id": "RW11-staff-logout",
+    "step_id": 4,
+    "timestamp": "2026-12-12T07:32:19.417Z",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "role": "AIS Dispatcher",
+    "route": "http://localhost:8002/login?redirect-to=%2Fapp-entry",
+    "purpose": "Điều phối kết thúc phiên làm việc",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Trở lại login chung",
+    "actual": {
+      "headings": [
+        "Một tài khoản.Đúng không gian làm việc."
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW11-staff-logout.png"
+  }
+]

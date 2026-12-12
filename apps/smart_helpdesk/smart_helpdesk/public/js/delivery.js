@@ -36,6 +36,7 @@
         const value=row[key];
         const types={item:'Item',stock_entry:'Stock Entry',reservation:'SHD Reservation',demand:'SHD Demand',purchase_order:'Purchase Order',purchase_receipt:'Purchase Receipt',reconciliation:'Stock Reconciliation',owner:'User',received_by:'User',reviewed_by:'User'};
         if(key==='stock_entry'&&value&&row.can_read_stock_entry!==true){text('span',value,cell);cell.title=row.stock_access_known?'Tài khoản này chưa có quyền mở chứng từ kho.':'Chưa xác nhận được quyền mở chứng từ kho.';}
+        else if(key==='item'&&value){text('span',row.item_name||value,cell);if(row.item_name&&row.item_name!==value)text('small',value,cell,'shd-c-reference');}
         else if(types[key]&&value&&typeof value==='string')sourceButton(cell,{doctype:types[key],name:value});
         else if(value && typeof value==='object' && value.doctype) sourceButton(cell,value);
         else if(Array.isArray(value)) value.forEach(ref=>sourceButton(cell,ref));
@@ -254,10 +255,15 @@
         const itemQuery=(controls.item_filter?.get_value()||'').trim().toLocaleLowerCase('vi');
         const warehouseQuery=(controls.warehouse_filter?.get_value()||'').trim().toLocaleLowerCase('vi');
         const itemCodes=[...new Set([...(raw.items||[]).map(x=>x.item),...(raw.locations||[]).map(x=>x.item),...(raw.demands||[]).map(x=>x.item),...related.flatMap(x=>(x.rows||[]).map(y=>y.item))].filter(Boolean))];
+        if(itemCodes.length&&['materials','purchasing'].includes(kind)) {
+          const info=(await frappe.call({method:'smart_helpdesk.supply_queries.get_material_item_info',type:'POST',args:{work_order_id:args.work_order_id,items:itemCodes}})).message;
+          window.shd_c_ui.primeItemReferences(itemCodes,info.items);
+        }
         const itemNames=new Map(await Promise.all(itemCodes.map(async code=>[code,await window.shd_c_ui.label('Item',code)])));
         if(turn!==version)return;
         const matches=row=>(!itemQuery||!row.item||((row.item+' '+(itemNames.get(row.item)||'')).toLocaleLowerCase('vi').includes(itemQuery)))&&(!warehouseQuery||!row.warehouse||(row.warehouse+' '+(row.target_warehouse||'')).toLocaleLowerCase('vi').includes(warehouseQuery));
         const data={...raw};
+        for(const row of [...(raw.items||[]),...(raw.locations||[]),...(raw.demands||[]),...related.flatMap(section=>section.rows||[])])if(row.item)row.item_name=itemNames.get(row.item)||row.item;
         if(kind==='materials'){data.items=(raw.items||[]).filter(row=>!itemQuery||matches({...row,warehouse:null}));data.locations=(raw.locations||[]).filter(matches);}
         if(kind==='purchasing')data.demands=(raw.demands||[]).filter(matches);
         if(itemQuery||warehouseQuery)notice.textContent+=' · Bảng đã lọc trong ca; tổng quan và kế hoạch vẫn tính toàn công việc. Lọc kho áp dụng vị trí và phiếu kho.';

@@ -17,7 +17,7 @@ from smart_helpdesk.core import (
     scope,
     work_order,
 )
-from smart_helpdesk.security import require
+from smart_helpdesk.security import require, roles
 
 
 def bin_balance(item, warehouse, company):
@@ -152,6 +152,9 @@ def consume(reservation, visit, quantity):
     bin_balance(initial.item, initial.warehouse, initial.company)
     doc = locked("SHD Reservation", reservation)
     v = locked("SHD Visit", visit)
+    if frappe.session.user != "Administrator" and not roles().intersection({"AIS Service Manager", "AIS Warehouse Keeper"}):
+        from smart_helpdesk.operations import require_assigned_operator
+        require_assigned_operator(wo, v)
     if v.work_order != doc.work_order or v.status != "Started":
         frappe.throw("Material use must belong to an active visit for this work order")
     if wo.estimate:

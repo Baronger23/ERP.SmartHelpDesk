@@ -8,6 +8,16 @@ liệu.** Kết quả 14 test giả lập IC-02 ở lượt trước là bằng 
 
 ## Điều kiện chung
 
+Điểm vào ứng dụng hiện theo [RW-D01–05](../../decisions/role-workspaces.md).
+RW14–RW17 bổ sung KTV chỉ Tech, vật tư/checklist theo assignment, không Ops/M05,
+và chặn ERP role còn sót khi đổi nhiệm vụ. Kết quả/giới hạn ở
+[acceptance ứng dụng](../role-workspaces/acceptance.md); không thay scope/ledger
+hoặc chứng minh toàn bộ giao dịch C bằng kiểm menu.
+T29–T35 giữ nguyên invariants; lớp web mới dùng command native có giới hạn theo
+[contract](../role-workspaces/plan.md), kiểm giao dịch/replay/quyền ở RW09 và
+điều hướng/form ở RW04/05/08. Evidence C cũ không tự trở thành browser evidence
+cho `/ops`; kết quả mới và giới hạn được dẫn từ tracker.
+
 Điều chỉnh02/12/2026 theo yêu cầu người dùng: không kiểm thử browser mô phỏng
 mạng chập chờn/mất response sau commit trong đợt hiện tại (R04/M19, nhánh mạng
 của T13/T42). Giữ NOT RUN và ghi ngoài phạm vi đợt này, không tính PASS hoặc

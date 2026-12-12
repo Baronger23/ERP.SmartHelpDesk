@@ -1,0 +1,6 @@
+Script ran on page and returned:
+```json
+{"actor":"Guest","checks":[{"method":"smart_helpdesk.workspace_api.bootstrap","status":403},{"method":"smart_helpdesk.portal_workspace.dashboard","status":403},{"method":"frappe.client.get_list","status":403}]}
+```
+## Console errors during this call
+msgid=2 [error] Failed to load resource: the server responded with a status of 403 (FORBIDDEN) (0 args) [3 times]

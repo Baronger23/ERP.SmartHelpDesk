@@ -18,6 +18,43 @@ giữ compatibility với [contract liên nhóm](../implementation/contract_tich
 
 ## Phạm vi hoàn thiện
 
+Ngày12/12/2026, người dùng yêu cầu kiểm lại giao diện bằng Chrome DevTools và
+toàn bộ quyền theo vai trò, đặc biệt kho của kỹ thuật viên. Phạm vi gồm quyền
+module/source/command/native, scope/assignment, chuẩn hóa quyền demo tối thiểu
+và sửa lỗi M02/M03/tham chiếu vật tư theo [RW-D04–05](../decisions/role-workspaces.md).
+Yêu cầu sửa toàn bộ quyền tiếp đó chốt KTV thuần chỉ dùng Tech, không Ops/M05;
+vật tư/checklist nằm trong ca được giao. Đồng bộ Page/module, doc/list assignment,
+command ownership và ngăn role ERP còn sót khi đổi nhiệm vụ theo RW-D05.
+Kết quả thực, delta cấu hình và giới hạn được ghi ở tracker/evidence; không
+thay toàn bộ UAT vòng đời của mười module bằng một ma trận quyền.
+
+Ngày12/12/2026, người dùng mở rộng phạm vi thành ứng dụng có ba khu vực sau
+đăng nhập: khách `/customer`, kỹ thuật/quản lý `/tech`, vận hành `/ops` theo
+quyền M01–M10, thao tác không cần Desk. Điều này thay chính sách landing Desk
+của CP-D01/04. Nguồn chuẩn ở [RW-D01–03](../decisions/role-workspaces.md),
+[plan/contract](../delivery/role-workspaces/plan.md) và
+[acceptance](../delivery/role-workspaces/acceptance.md); không thay native
+stock/accounting, auth hoặc data-scope engine. Trạng thái thực ở tracker.
+
+Ngày 12/12/2026, người dùng yêu cầu pull commit mới để kiểm tra Portal trên
+site full `8002`. Đã cập nhật `develop@747a25a` (PR #6), ghép Home Desk local
+với điều hướng CP-D04 và kiểm UI thực tế. Phạm vi lần cập nhật là Portal
+đọc/điều hướng và hồi quy Home; kết quả và giới hạn ở tracker.
+
+Ngày 12/12/2026, người dùng yêu cầu đồng bộ Home và giao diện module còn mặc
+định. Phạm vi gồm Home Desk riêng, trang M01/M10, điều hướng M01–M10 và lớp
+trình bày chung theo `DESIGN.md`. Theo
+[OI-D08](../decisions/operations-input-assist.md) và
+[thiết kế Desk](../design/operations-ui-ux.md); trạng thái kiểm ở tracker.
+
+Ngày 12/12/2026, người dùng yêu cầu dựng site mới từ `develop` mới nhất và
+nạp bộ dữ liệu đầy đủ để tự kiểm M01–M10, Portal và tám workflow AI. Chọn
+profile vận hành `full`, bổ sung ca kho/mua/kiểm kê và nguồn tri thức tổng hợp
+trên site `shd-test.full-dev.localhost`. Hướng dẫn ở
+[demo local](../implementation/demo_local.md), quyết định môi trường ở
+[OI-D07](../decisions/operations-input-assist.md). Khả năng sẵn sàng của dữ liệu
+và các lượt kiểm thực tế được ghi trong tracker.
+
 Ngày 12/12/2026, người dùng giao tiếp tục tinh gọn chi tiết M03/M04 theo
 [OI-D06](../decisions/operations-input-assist.md): lịch sử máy/số đếm trước,
 rồi chi tiết M03 và PM/bất thường. Giữ dữ liệu demo vừa nạp, đủ khả năng và

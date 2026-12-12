@@ -1,0 +1,17 @@
+{% extends "frappe/www/login.html" %}
+{% block page_content %}
+<div class="shd-login-layout">
+  <aside class="shd-login-story"><a class="shd-login-brand" href="/login">AIS <span>Smart HelpDesk</span></a><h1>Một tài khoản.<br>Đúng không gian làm việc.</h1><p>Quản lý dịch vụ bảo trì từ yêu cầu đầu tiên đến khi thiết bị hoạt động trở lại.</p><dl><div><dt>Khách hàng</dt><dd>Yêu cầu, hợp đồng, thiết bị và công nợ.</dd></div><div><dt>Kỹ thuật & quản lý</dt><dd>Công việc, trợ lý nghiệp vụ và tri thức kỹ thuật.</dd></div><div><dt>Vận hành</dt><dd>Điều phối, vật tư, mua hàng, tài chính và quản trị theo quyền.</dd></div></dl><p class="shd-login-note">Hệ thống tự mở khu vực theo vai trò đã được cấp.</p></aside>
+  <div class="shd-login-form">{{ super() }}</div>
+</div>
+{% endblock %}
+{% block style %}{{ super() }}<link rel="stylesheet" href="/assets/smart_helpdesk/css/workspaces.css?v=1">{% endblock %}
+{% block script %}
+<script>
+// Keep native password, MFA, recovery and provider flows; route their result
+// through the server's role resolver, including Website User last_visited.
+const shdLoginURL=new URL(location.href);shdLoginURL.searchParams.set('redirect-to','/app-entry');history.replaceState(null,'',shdLoginURL);
+try{localStorage.removeItem('last_visited');}catch{}
+</script>
+{{ super() }}
+{% endblock %}

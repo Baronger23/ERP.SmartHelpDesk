@@ -1,0 +1,1200 @@
+diff --git a/apps/smart_helpdesk/smart_helpdesk/demo.py b/apps/smart_helpdesk/smart_helpdesk/demo.py
+index 846cffa..75c970f 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/demo.py
++++ b/apps/smart_helpdesk/smart_helpdesk/demo.py
+@@ -369,7 +369,7 @@ def validate():
+     stock = {"filters": float(frappe.db.get_value("Bin", {"item_code": PART, "warehouse": STORE}, "actual_qty")),
+              "bearings": float(frappe.db.get_value("Bin", {"item_code": SPARE, "warehouse": STORE}, "actual_qty")),
+              "quarantined": float(frappe.db.get_value("Bin", {"item_code": SPARE, "warehouse": QUARANTINE}, "actual_qty"))}
+-    held = sum(frappe.get_all("SHD Reservation", filters={"company": COMPANY,
++    held = sum(frappe.get_all("SHD Reservation", filters={"company": COMPANY, "item": PART, "warehouse": STORE,
+         "status": ["in", ["Held", "Partially consumed"]]}, pluck="remaining_qty"))
+     checks = {
+         "two_active_agreements": frappe.db.count("SHD Agreement", {"company": COMPANY, "status": "Active"}) == 2,
+diff --git a/apps/smart_helpdesk/smart_helpdesk/hooks.py b/apps/smart_helpdesk/smart_helpdesk/hooks.py
+index de50a4a..435caaa 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/hooks.py
++++ b/apps/smart_helpdesk/smart_helpdesk/hooks.py
+@@ -8,10 +8,14 @@ required_apps = ["erpnext"]
+ role_home_page = {"AIS Customer Portal": "shd_portal"}
+ get_website_user_home_page = "smart_helpdesk.staff_home.home"
+ extend_bootinfo = "smart_helpdesk.staff_home.extend_bootinfo"
+-app_include_css = ["/assets/smart_helpdesk/css/agent_chat.css?v=1"]
++app_include_css = [
++    "/assets/smart_helpdesk/css/agent_chat.css?v=1",
++    "/assets/smart_helpdesk/css/desk.css?v=desk-2.css",
++]
+ app_include_js = [
+     "/assets/smart_helpdesk/js/staff_common.js?v=4.1",
+     "/assets/smart_helpdesk/js/agent_chat.js?v=1.2",
++    "/assets/smart_helpdesk/js/desk.js?v=desk-2.js",
+ ]
+ after_install = "smart_helpdesk.install.sync"
+ after_migrate = "smart_helpdesk.install.sync"
+diff --git a/apps/smart_helpdesk/smart_helpdesk/install.py b/apps/smart_helpdesk/smart_helpdesk/install.py
+index a923350..5daa192 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/install.py
++++ b/apps/smart_helpdesk/smart_helpdesk/install.py
+@@ -117,6 +117,7 @@ def _sync_module_links(label, previous_target, page):
+ 
+ 
+ def sync_module_navigation():
++    _sync_module_links("M01 · Khách hàng & hợp đồng", "SHD Agreement", "shd-customers")
+     _sync_module_links("M02 · Tiếp nhận & SLA", "SHD Request", "shd-intake")
+     _sync_module_links("M03 · Điều phối & tác nghiệp", "SHD Work Order", "shd-dispatch")
+     _sync_module_links("M04 · Thiết bị & bảo trì", "SHD PM Occurrence", "shd-maintenance")
+@@ -125,6 +126,31 @@ def sync_module_navigation():
+     _sync_module_links("M06 · Mua hàng", "SHD Demand", "shd-purchasing")
+     _sync_module_links("M07 · Chi phí & hóa đơn", "SHD Charge", "shd-finance")
+     _sync_module_links("M09 · Tri thức kỹ thuật", "SHD Knowledge", "shd-knowledge-catalog")
++    _sync_module_links("M10 · Quản trị & kiểm soát", "SHD Access Grant", "shd-administration")
++    sync_desk_sidebar()
++
++
++def sync_desk_sidebar():
++    if not frappe.db.exists("Page", "shd-home") or not frappe.db.exists("Workspace Sidebar", "Smart Helpdesk"):
++        return
++    sidebar = frappe.get_doc("Workspace Sidebar", "Smart Helpdesk")
++    legacy = {
++        ("Vật tư & giữ chỗ", "shd-materials"),
++        ("Nhu cầu & mua hàng", "shd-purchasing"),
++        ("Đối soát & công nợ", "shd-finance"),
++        ("Catalog tri thức", "shd-knowledge-catalog"),
++    }
++    changed = False
++    for row in list(sidebar.items):
++        if (row.label, row.link_to) in legacy and row.link_type == "Page":
++            sidebar.remove(row)
++            changed = True
++        elif row.label in ("Home", "Trang chủ") and row.link_to in ("Smart Helpdesk", "shd-home"):
++            if (row.label, row.link_type, row.link_to) != ("Trang chủ", "Page", "shd-home"):
++                row.update({"label": "Trang chủ", "link_type": "Page", "link_to": "shd-home"})
++                changed = True
++    if changed:
++        sidebar.save(ignore_permissions=True)
+ 
+ 
+ def sync_workspace():
+diff --git a/apps/smart_helpdesk/smart_helpdesk/staff_home.py b/apps/smart_helpdesk/smart_helpdesk/staff_home.py
+index f5da82d..2f9f6c9 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/staff_home.py
++++ b/apps/smart_helpdesk/smart_helpdesk/staff_home.py
+@@ -6,11 +6,12 @@ from smart_helpdesk.agent_policy import staff_intents_for
+ def home(user):
+     if user == "Guest":
+         return "customer"
++    desk_home = "desk/shd-home" if frappe.db.exists("Page", "shd-home") else "desk/smart-helpdesk"
+     if user == "Administrator":
+-        return "desk/smart-helpdesk"
++        return desk_home
+     roles = set(frappe.get_roles(user))
+     if roles.intersection(set(ROLES) - {"AIS Customer Portal"}):
+-        return "desk/smart-helpdesk"
++        return desk_home
+     if "AIS Customer Portal" in roles:
+         return "shd_portal"
+ 
+diff --git a/apps/smart_helpdesk/smart_helpdesk/tests/customer_portal.py b/apps/smart_helpdesk/smart_helpdesk/tests/customer_portal.py
+index 1c356ea..3c0b76a 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/tests/customer_portal.py
++++ b/apps/smart_helpdesk/smart_helpdesk/tests/customer_portal.py
+@@ -97,7 +97,8 @@ def run():
+     frappe.set_user(acc.DISPATCH)
+     checks['staff_cannot_use_customer_boundary'] = expect_denial(portal.dashboard)
+     from smart_helpdesk.staff_home import home
+-    checks['home_destinations'] = home('Guest') == 'customer' and home(acc.CUST_A) == 'shd_portal' and home(acc.DISPATCH) == 'desk/smart-helpdesk'
++    staff_home = 'desk/shd-home' if frappe.db.exists('Page', 'shd-home') else 'desk/smart-helpdesk'
++    checks['home_destinations'] = home('Guest') == 'customer' and home(acc.CUST_A) == 'shd_portal' and home(acc.DISPATCH) == staff_home
+     frappe.set_user('Administrator')
+     grants = frappe.get_all('SHD Access Grant', filters={'user': acc.CUST_A, 'resource_type': 'Finance', 'status': 'Active'}, pluck='name')
+     frappe.db.savepoint('portal_revoke')
+diff --git a/docs/decisions/operations-input-assist.md b/docs/decisions/operations-input-assist.md
+index 35470fe..1c90a2e 100644
+--- a/docs/decisions/operations-input-assist.md
++++ b/docs/decisions/operations-input-assist.md
+@@ -153,3 +153,78 @@ Kiểm tra Edge phát hiện cần đặt lại đầy đủ nhóm lọc khi ch
+ được sửa ở lớp trình bày, không thay dữ liệu để làm khớp số. Scope checklist
+ PM tự sinh dùng mô tả nghiệp vụ ở tóm tắt; giá trị gốc vẫn xem được trong
+ Hồ sơ/Thông tin nguồn. Khi mở form, ẩn điểm mở trùng với thao tác đang nhập.
++
++## OI-D07 — Site mới và bộ dữ liệu để kiểm toàn bộ module
++
++Selected — 12/12/2026. Người dùng yêu cầu cập nhật `develop`, chạy một site mới
++và nạp bộ dữ liệu đầy đủ để tự kiểm từng tính năng. Người dùng đã làm rõ phạm
++vi gồm toàn bộ dữ liệu, không giới hạn ở một cách nhóm bốn trụ cột.
++
++Chọn `shd-test.full-dev.localhost`, web 8002, realtime 9002, queue Redis 11002
++và worker riêng trong Bench WSL đang có. App import trực tiếp source workspace
++đã đồng bộ `develop@35b9f7472a62340d7643820dd3a4b1ea380bc2aa`.
++Dùng profile `operations-demo-v2/full` có giới hạn được seeder hỗ trợ, cùng
++công ty `SHD Demo` cho ca học kho/mua/tài chính/tri thức và các ca bổ sung độc
++lập. Tái dùng các command, native controllers và receipt hiện có để giữ nguồn
++ledger, thẩm quyền, revision và khả năng tiếp tục khi gián đoạn.
++
++Hai công ty giúp giữ nguyên bộ kiểm số lượng của nền vận hành full và cung cấp
++ca nhỏ dễ theo dõi cho người học. Đánh đổi là cần chọn đúng company và persona
++khi kiểm. Một profile tùy ý lớn hơn seeder hiện có chưa có bộ đối chiếu phù hợp.
++Số lượng lớn được kết hợp với các trạng thái chờ thao tác và ca ngoại lệ có
++nguồn từ command và chứng từ native.
++
++Site mới dùng VND demo và cấu hình Bedrock từ site demo hiện có. Bí mật giữ
++trong cấu hình/private files ngoài Git. Nguồn tri thức là nội dung tổng hợp
++cho thử phần mềm, được lập chỉ mục qua pipeline thật và công bố bằng người
++khác tác giả. Cần kiểm số lượng, liên kết, GL/Bin/SLE, seed replay, nguồn tri
++thức và các entry point HTTP/browser. Bằng chứng seed và smoke chỉ áp cho lớp
++đã chạy. Nghiệm thu từng chức năng và toàn bộ ma trận vai trò cần lượt kiểm
++riêng. Xem lại lựa chọn quy mô khi có nhu cầu benchmark hoặc acceptance mới.
++
++Bổ sung cùng ngày sau phản hồi tải lại liên tục tại `/desk`. Bước kết thúc
++setup site phải đi qua `disable_future_access` của Frappe sau khi kiểm app và
++company đã sẵn sàng, rồi commit/clear-cache và xác nhận `desktop:home_page` là
++`workspace`. Điều này hoàn tất cấu hình khởi tạo cho site dữ liệu tổng hợp.
++Kiểm đăng nhập và `/desk` bằng browser là điều kiện bàn giao site mới. HTTP
++200 của trang Desk chưa chứng minh router phía trình duyệt ổn định.
++
++## OI-D08 — Home và giao diện module dùng chung hệ trình bày
++
++Selected — 12/12/2026. Người dùng yêu cầu chỉnh Home và các module còn dùng
++giao diện mặc định. Khảo sát trên `8002` xác nhận Home là workspace shortcut,
++M01/M10 mở List native và sidebar có các liên kết trùng, tên bị cắt.
++
++Chọn Home `shd-home` với số lượng theo quyền và bộ lọc company; M01
++`shd-customers` có hợp đồng/địa điểm/thẩm quyền; M10 `shd-administration` có
++grant/thẩm quyền/command/event. Các trang dùng Frappe Page và lớp Desk CSS
++chung theo `DESIGN.md`, gồm màu, typography, tiêu đề, bảng, nút và sidebar.
++Lựa chọn tái dùng form/command qua `openMaster` và native source giúp giữ
++đường nghiệp vụ hiện có. Một bộ chỉ đổi màu danh sách sẽ còn thiếu Home và
++cấu trúc theo công việc; dựng frontend riêng làm tăng lớp cần bảo trì.
++
++Hai endpoint đọc `desk_queries.overview/register` v1 dùng `frappe.get_list`,
++quyền Page và grant hiện hành. Count dùng aggregate có áp permission. Company
++ngoài scope bị chặn; M10 giới hạn manager, dispatcher không đọc tab authority.
++Audit list có các trường nhận diện/thời điểm, không trả payload command/event.
++Khách và Guest bị chặn. Contract đọc nằm trong thiết kế UI/UX.
++
++Sidebar đổi Home/M01/M10 sang Page và bỏ bốn mục Page trùng đã nhận diện theo
++cặp nhãn/đích chuẩn. Các tùy chỉnh khác giữ nguồn Workspace/Sidebar hiện có.
++Đường `/desk/smart-helpdesk` được router chuyển một lần tới Home mới. Các vai
++trò Desk có workflow AI vào Home sau đăng nhập; KTV giữ luồng công việc và
++khách giữ portal. Màn trợ lý tiếp tục được mở qua nút hiện có.
++
++Tích hợp sau đó cùng ngày với `develop@747a25a` thay quy tắc landing KTV
++ở trên bằng [CP-D04](customer-portal.md). Mọi nhân viên AIS và mixed role
++vào Desk; dùng `desk/shd-home` nếu Page đã cài, fallback
++`desk/smart-helpdesk` trên site chưa có Page. Guest về `/customer`, khách
++thuần về `/shd_portal`; `/shd_work` vẫn truy cập trực tiếp. Giữ boot chat
++theo policy develop. Chuẩn hóa role khách qua helper native CP-D03,
++không đổi mật khẩu hoặc scope. Điều này giữ Portal mới và Home Desk local
++trên cùng site thay vì loại một trong hai khi giải quyết xung đột.
++
++Kiểm cần có số liệu đúng nguồn, quyền/cross-company, sync lặp ổn định, đường
++Home cũ, M01/M10 tabs/search/source/create-dialog, M02–M09 hồi quy trình bày,
++desktop/mobile và bảo toàn dữ liệu. Đánh đổi là thêm ba Page và hai endpoint
++đọc trong app. Xem lại khi vai trò/module hoặc yêu cầu theme thay đổi.
+diff --git a/docs/delivery/README.md b/docs/delivery/README.md
+index a6169c7..891ad7c 100644
+--- a/docs/delivery/README.md
++++ b/docs/delivery/README.md
+@@ -6,6 +6,85 @@ Status: Active | Scope: whole product | Updated: 2026-12-12
+ kế/thứ tự, decision giữ lý do, evidence giữ kết quả từng lần chạy. Cập nhật bảng
+ này khi code/check/bằng chứng thay đổi; không tạo status report theo ngày cạnh tranh.
+ 
++## Pull Portal mới trên site full — 12/12/2026
++
++Đã fast-forward nhánh task và local `develop` tới `747a25a`, PR #6, giữ các
++chỉnh sửa Home/module Desk local. Site `8002` đang phục vụ Portal mới của PR,
++có sidebar, dashboard, yêu cầu, hợp đồng, thiết bị và hóa đơn/công nợ.
++Xung đột `staff_home.py` giữ CP-D04 và dùng Home Desk local khi Page đã có;
++nhân viên AIS gồm KTV vào Desk, khách vào Portal. Đã chạy helper native
++chuẩn hóa role khách và sync navigation, giữ nguyên auth; không seed lại.
++
++[Run pull Portal](../evidence/runs/2026-12-12-portal-pull-001/result.json)
++ghi ảnh trước cập nhật và 15 bước Edge sau cập nhật. Hai khách đọc dashboard,
++yêu cầu, hợp đồng, thiết bị, hóa đơn và chi tiết; menu/bảng ở 390×844 và
++Home Desk quản lý đạt. 15 lượt API Portal trả 200, không có pageerror.
++17 kiểm native hẹp về landing, role, chat, fallback và syntax đạt. Fingerprint
++52 bảng/33.654 row nghiệp vụ trùng baseline trước các lượt chỉ đọc.
++Đây là kiểm cập nhật giao diện/đọc, chưa chạy lại giao dịch tạo yêu cầu,
++duyệt phí/nghiệm thu hoặc toàn bộ ma trận quyền của bộ CP trên site full.
++
++## Đồng bộ Home và module Desk — 12/12/2026
++
++**Implemented / Verified cho phạm vi đọc, điều hướng và trình bày đã kiểm.**
++Theo [OI-D08](../decisions/operations-input-assist.md), Home mới tại
++`/desk/shd-home`, M01 `/desk/shd-customers`, M10 `/desk/shd-administration`.
++M02–M09 dùng controller hiện có và CSS Desk chung theo `DESIGN.md`. Sidebar
++hiển thị đủ nhãn, mục đang chọn màu xanh và bỏ bốn mục trùng; Home legacy
++chuyển tới Home mới. Sau khi ghép PR #6, login nhân viên AIS gồm KTV vào
++Home, khách vào Portal theo CP-D04. Công thức count/permission contract ở
++[thiết kế UI/UX](../design/operations-ui-ux.md).
++
++[Run đồng bộ giao diện](../evidence/runs/2026-12-12-desk-consistency-001/result.json)
++ghi 31 kiểm native về count/scope/Page/tab/landing/pagination/sync đạt.
++Browser Edge thử riêng kiểm 25 ca Home/M01–M10 desktop 1440×1000 và viewport
++390×844, tabs và legacy route đạt; 8 kiểm tương tác/role đạt qua lượt đầu và
++probe caption sửa lại. Ba kiểm đường vào cuối gồm login, Home cũ và mở module
++từ card đều đạt; hai site xác nhận landing tương thích khi chưa sync Page.
++Hộp tạo hợp đồng đúng loại, probe đầu dùng sai tiêu đề
++mong đợi được giữ. Bộ kiểm design có 0 errors/0 warnings. Fingerprint 52 bảng,
++33.654 row SHD/native trùng trước/sau các lượt chỉ đọc. Ảnh và giải thích bước
++được lưu trong run. Chưa kiểm toàn bộ giao dịch ghi, native export/print,
++screen reader hoặc thiết bị cảm ứng thật trong đợt trình bày này.
++
++## Site mới với bộ dữ liệu toàn module — 12/12/2026
++
++**Dữ liệu đã nạp và đối chiếu native/HTTP.** Site
++`shd-test.full-dev.localhost` chạy tại `http://localhost:8002`, source từ
++`develop@35b9f74` lúc nạp dữ liệu, nay đã cập nhật `747a25a`, cùng các sửa
++local gồm truy vấn `demo.validate` và Home/module Desk trên nhánh
++`codex/develop-full-demo-2026-12-12`. Quyết định môi trường và phạm vi ở
++[OI-D07](../decisions/operations-input-assist.md), tài khoản, manifest, module
++và cách chạy lại ở [demo local](../implementation/demo_local.md).
++
++Hai công ty tổng hợp có 12 khách, 22 địa điểm, 62 máy, 17 KTV, 414 Request,
++629 WO, 522 Visit, 242 kỳ PM, 235 Sales Invoice, 168 Payment Entry, 70 Knowledge,
++63 generation/chunk và 44 tài khoản tương tác. Nền vận hành full giữ 400 Request,
++240 kỳ PM trong sáu tháng; ca học bổ sung gồm bàn giao/dùng/trả vật tư, hold hết
++hạn, PO nháp/đã duyệt, nhận lỗi/trả NCC/mua bù và kiểm kê chờ duyệt. M09 có
++62 generation Active và một Ready. AI có đủ dữ liệu lựa chọn cho US-41–48 và
++hai ca đề nghị để người dùng thực hiện tiếp.
++
++[Evidence chuẩn bị site](../evidence/runs/2026-12-12-full-dev-demo-001/result.json)
++ghi 28 kiểm nền full đạt, replay giữ nguyên 58 bảng và credential, 11 kiểm v1
++đạt sau sửa phạm vi phiếu giữ và các đối chiếu HTTP/native cuối. Lượt v1 đầu
++FAIL được giữ. Probe M05 đầu thiếu `needed_at`, lượt đúng contract đạt. Có ảnh
++màn đăng nhập và workspace; công cụ browser treo khi chụp ảnh bổ sung nên giới
++hạn browser được ghi trong run. Đây là bằng chứng chuẩn bị dữ liệu và smoke,
++chưa nghiệm thu toàn bộ giao dịch/UI/ma trận quyền. Realtime đã kết nối 9002,
++worker dùng queue 11002, scheduler chỉ chạy site mới. Job PM/KPI bật với cutover
++13/12/2026; chưa xác nhận lượt daily sau cutover.
++
++Người dùng báo `/desk` nhấp nháy liên tục sau đăng nhập. Lượt sửa
++[desk reload loop](../evidence/runs/2026-12-12-desk-reload-loop-001/result.json)
++xác nhận app/System Settings đã setup xong nhưng `desktop:home_page` còn
++`setup-wizard`. Đã chạy hàm kết thúc setup native, đổi mặc định thành `workspace`,
++commit/clear-cache và bổ sung bước còn thiếu vào script chuẩn bị site ngoài Git.
++Kiểm browser ở đường đăng nhập, `/desk` và workspace SHD được ghi riêng trong
++run này. Probe HTTP của lượt nạp trước chưa phát hiện được vòng chuyển trang
++JavaScript ở `/desk`. Kết nối Edge MCP không phản hồi nên dùng phiên Edge thử
++riêng qua Playwright; giới hạn điều khiển tab hiện có được giữ trong evidence.
++
+ ## Rà soát nhập liệu M02/M03/M04/M08 — 11/12/2026
+ 
+ Đã khảo sát chỉ đọc trên `shd.localhost:8000` và đối chiếu source/runtime trong
+diff --git a/docs/delivery/customer-portal/acceptance.md b/docs/delivery/customer-portal/acceptance.md
+index c6a015f..edd7817 100644
+--- a/docs/delivery/customer-portal/acceptance.md
++++ b/docs/delivery/customer-portal/acceptance.md
+@@ -1,6 +1,6 @@
+ # Nghiệm thu portal khách hàng ERP
+ 
+-Status: Active | Scope: Customer portal | Updated: 2026-12-11
++Status: Active | Scope: Customer portal | Updated: 2026-12-12
+ 
+ Theo [quyết định](../../decisions/customer-portal.md) và [plan/contract](plan.md).
+ Mọi kết quả cần run thật; một ca hẹp không thay toàn bộ nghiệm thu C01–C06.
+@@ -45,3 +45,15 @@ có trên develop; dữ liệu main giữ nguyên. Run thực và giới hạn t
+ Các kết quả browser CP01–CP11 ở trên không được gọi là lượt browser mới cho
+ bản merge này. Thiếu persona native cho Knowledge Reviewer được ghi NOT RUN;
+ không tạo user hoặc nới quyền chỉ để lấp độ phủ.
++
++## Pull PR #6 vào site full — 12/12/2026
++
++[Run pull Portal](../../evidence/runs/2026-12-12-portal-pull-001/result.json)
++kiểm bản `747a25a` cùng diff Home Desk local trên `8002`. Có ảnh trước pull
++và 15 bước browser mới cho trang vào, CP02, phần đọc CP06/07, bố cục/menu/bảng
++CP09/11 và Home quản lý. 17 kiểm native hẹp xác nhận landing CP12, role/user
++type CP10, helper lặp, chat và fallback khi chưa có Home Page. CP10 giữ auth
++trước/sau chuẩn hóa. Fingerprint nghiệp vụ 52 bảng giữ nguyên.
++Lượt này không chứng minh lại đầy đủ CP01–CP12; các giao dịch ghi, số dư
++đối chiếu native và ma trận phủ định vẫn dùng bằng chứng lịch sử có giới hạn
++phiên bản riêng, chưa được chạy lại trên site full trong lần pull này.
+diff --git a/docs/delivery/operations-input-assist/acceptance.md b/docs/delivery/operations-input-assist/acceptance.md
+index 14283dc..012f455 100644
+--- a/docs/delivery/operations-input-assist/acceptance.md
++++ b/docs/delivery/operations-input-assist/acceptance.md
+@@ -78,3 +78,18 @@ Không gọi HTTP-backed DOM là browser acceptance hoặc toàn bộ DT đã Do
+ | DT-06 | 8 ca DOM điều hướng/deep-link/draft/focus/làm mới số đếm đạt. Edge giữ trang2/dòng máy và PM/finding khi quay lại; phím thật1366×768 đạt, viewport390×844 không overflow ở các màn đã xem. Chưa thiết bị touch/screen reader. |
+ | Bảo toàn | Main 59 bảng/33.129 row nghiệp vụ/native/auth trùng trước/sau; chỉ ghi ca thử trên hai clone mới, giữ backup và các site lịch sử. |
+ | Edge | Đã kết nối Edge hiện có,50 ảnh thực và 4 command UI được đối chiếu native. Gate tổng vẫn BLOCKED vì thiếu 5 ảnh capture nền, chưa đầy đủ vai trò UI/touch/screen reader; giữ lỗi ban đầu, không replay giao dịch đã xong. |
++
++## Nghiệm thu Home và các module Desk — OI-D08
++
++| ID | Kết quả cần kiểm |
++|---|---|
++| DS-01 | Home có nguồn count theo actor/company, module chỉ hiện theo quyền Page; company khác scope bị chặn. |
++| DS-02 | Home/M01/M10 có Page nghiệp vụ, M02–M09 nhận cùng typography/màu/nút; menu không lặp bốn liên kết chuẩn và nhãn desktop đọc đủ. |
++| DS-03 | M01/M10 có tabs, search, company/status, phân trang, mở nguồn; create-dialog chỉ xuất hiện theo master catalog và đúng loại hồ sơ. |
++| DS-04 | M10/authority tab được chặn theo vai trò, Customer/Guest không đọc API, payload command/event không được trả qua projection. |
++| DS-05 | Home legacy route chuyển đúng một lần; sau PR #6, nhân viên AIS gồm KTV/mixed role vào Desk theo CP-D04, khách vào Portal; fallback workspace khi chưa có Home Page; lặp sync không đổi navigation thêm. |
++| DS-06 | Desktop/mobile không overflow ngoài table region, focus có chỉ báo; fingerprint dữ liệu SHD/native giữ nguyên qua các lượt chỉ đọc. |
++
++Kết quả và ảnh theo bước được dẫn từ tracker. Kiểm viewport không xác nhận
++thiết bị cảm ứng/screen reader hoặc mọi giao dịch cũ. Đánh giá thẩm mỹ/nghiệp
++vụ của người dùng tiếp nhận vẫn cần phản hồi thực tế.
+diff --git a/docs/delivery/operations-input-assist/plan.md b/docs/delivery/operations-input-assist/plan.md
+index 701771d..b15e9ef 100644
+--- a/docs/delivery/operations-input-assist/plan.md
++++ b/docs/delivery/operations-input-assist/plan.md
+@@ -67,3 +67,24 @@ Edge đã khôi phục bằng bản MCP riêng; các luồng chính đã thực
+ thực, lỗi ban đầu cùng giới hạn trong run. Đối chiếu fingerprint main, chạy
+ native trên các clone riêng và HTTP/DOM có phiên đăng nhập thật. Không gán
+ HTTP-backed DOM thành browser/ảnh/layout acceptance. Kết quả ở tracker.
++
++## Đồng bộ Home và module Desk — OI-D08
++
++Theo yêu cầu 12/12, dùng site tổng hợp `shd-test.full-dev.localhost:8002`
++đang có dữ liệu. Đọc controller và chụp baseline Home/M01/M02/M05/M10 bằng
++tài khoản quản lý. Triển khai Home, hai Page M01/M10, API đọc theo permission
++và CSS Desk chung, rồi cập nhật sidebar/Home legacy route bằng hook app.
++
++Kiểm source count, cross-company, Page/tab permission, phân trang, sync lặp
++và landing tương thích trước. Browser kiểm Home/M01–M10 ở desktop/mobile,
++search/tabs/pagination/source/create-dialog và vai trò khác. Đối chiếu
++fingerprint SHD/native trước/sau các lượt chỉ đọc; ghi kết quả thực theo
++DS-01–DS-06 trong acceptance. Các test nghiệp vụ ghi/concurrency cần lượt
++riêng khi thay đổi tương ứng tạo lý do kiểm lại. Design lint theo skill và
++docs checker chạy trước bàn giao.
++
++Khi pull PR #6 (`747a25a`), bảo toàn diff local và ghép `staff_home.py`
++theo CP-D04 với Home Page của OI-D08. Áp helper role khách native, sync
++navigation và restart riêng web `8002`. Kiểm Portal desktop/mobile chỉ đọc,
++Home quản lý, landing/chat và fingerprint dữ liệu; không seed/replay giao
++dịch. Kết quả thực được dẫn từ tracker và run riêng của lần pull.
+diff --git a/docs/design/operations-ui-ux.md b/docs/design/operations-ui-ux.md
+index 605b575..b4079d2 100644
+--- a/docs/design/operations-ui-ux.md
++++ b/docs/design/operations-ui-ux.md
+@@ -1,6 +1,6 @@
+ # Rà soát UI/UX M02, M03, M04 và M08
+ 
+-Status: Active | Scope: M02/M03/M04/M08 | Updated: 2026-12-12
++Status: Active | Scope: Desk Home và M01–M10 | Updated: 2026-12-12
+ 
+ Tài liệu duy trì phân tích màn hình, tab và form theo yêu cầu người dùng.
+ **Người dùng đã giao triển khai; bố cục tiếp tục được tinh gọn theo OI-D04.** Phần giảm
+@@ -515,3 +515,46 @@ Bảng này bổ sung tiêu chí UI, không thay acceptance nghiệp vụ module
+ [OI acceptance](../delivery/operations-input-assist/acceptance.md). Cần đánh giá
+ lại với người tiếp nhận/điều phối/KTV/quản lý khi có bản tương tác; không gán
+ tỷ lệ cải thiện thời gian hoặc sự hài lòng khi chưa đo.
++
++## Home và tính nhất quán của Desk — OI-D08
++
++Home `shd-home` trình bày bốn số lượng có nguồn theo scope và các module có
++quyền truy cập. Mỗi module có tên, mục đích và số hồ sơ đọc được. Bộ lọc company
++áp cho số liệu Home. M01 `shd-customers` có tab hợp đồng/địa điểm/thẩm quyền;
++M10 `shd-administration` có tab grant/thẩm quyền/biên nhận/nhật ký. Từng trang
++có company, tìm kiếm, trạng thái, phân trang 20 dòng và mở nguồn. Tạo hồ sơ
++dùng `openMaster` hiện có, xuất hiện theo master catalog của tài khoản.
++
++`public/css/desk.css` cung cấp lớp chung theo `DESIGN.md` cho Home, Page
++`shd-*`, List/Form của DocType `SHD *`. Sidebar 264px ở desktop, nhãn đầy đủ
++và trạng thái đang chọn màu xanh. Tiêu đề module 28px, mobile 24px, card 12px,
++border Slate 200 và nút chính Cobalt. Bảng dài cuộn trong vùng có nhãn/focus.
++Các màn M02–M09 tiếp tục dùng controller nghiệp vụ hiện có.
++
++### Contract đọc Desk v1
++
++`smart_helpdesk.desk_queries.overview(company?)` yêu cầu nhân viên, trả
++`modules`, `metrics`, `companies`, `company`. Module có id/title/route/
++description/count/count_label, chỉ có Page được phép. Count dùng `get_list`
++với aggregate dict của Frappe v16 và permission query hiện hành. Request mở
++loại Closed/Cancelled/Rejected/Duplicate; ba số WO theo Planned/In progress/
++Technically complete. Count không đổi công thức SLA/KPI.
++
++`smart_helpdesk.desk_queries.register(module, tab?, company?, query?, status?,
++offset?)` chỉ nhận `customers` hoặc `administration`, kiểm quyền Page và tab.
++Response có doctype, cột, items, tabs, offset/has_more và company. Giới hạn
++20 dòng, query tối đa 200 ký tự, offset không âm, sắp modified/name. Các cột
++được khai cố định phía server. Command/Event chỉ trả tên, loại, actor, thời
++điểm và trạng thái/nguồn; payload/result không thuộc response.
++
++Company phải thuộc grant đọc còn hiệu lực, Administrator dùng danh sách
++Company được đọc. Tất cả truy vấn hồ sơ và count dùng permission của actor.
++M10 có Page manager; authority tab M01 chỉ có manager. Customer/Guest không
++được gọi hai API. Không cấp thêm native role hoặc grant khi mở trang.
++
++Home/M01/M10 cập nhật navigation trong migration app. Bốn mục Page trùng chuẩn
++được bỏ khỏi sidebar; đường native form/list vẫn ở Mở hồ sơ/menu. Workspace
++cũ tiếp tục giữ layout/data của nó; route cũ chuyển một lần sang Home mới khi
++Page đã có trong boot permissions. Site chưa sync Page dùng landing cũ tới
++khi app được migrate; source dùng chung vẫn có nhánh tương thích này.
++Các tiêu chí DS trong acceptance giữ điều kiện kiểm và giới hạn thực tế.
+diff --git a/docs/implementation/demo_local.md b/docs/implementation/demo_local.md
+index f602326..9df17b1 100644
+--- a/docs/implementation/demo_local.md
++++ b/docs/implementation/demo_local.md
+@@ -1,4 +1,99 @@
+-# Bộ demo nghiệp vụ M02/M03/M04/M08 trên Bench local
++# Dữ liệu demo và site kiểm thử local
++
++## Site đầy đủ M01–M10, Portal và AI — 12/12/2026
++
++Site mới `shd-test.full-dev.localhost` phục vụ tại
++[Smart Helpdesk](http://localhost:8002/desk/shd-home). Source app dùng
++workspace đã cập nhật `develop@747a25a` (PR #6 Portal), cùng các chỉnh sửa
++Home/module Desk local trên nhánh `codex/develop-full-demo-2026-12-12`.
++Bench thực tế nằm ở
++`/home/frappe/frappe-bench` trong Ubuntu WSL. Quyết định phạm vi và quy mô ở
++[OI-D07](../decisions/operations-input-assist.md), kết quả nạp và kiểm ở
++[tracker](../delivery/README.md).
++
++Portal mới tại [cổng khách hàng](http://localhost:8002/shd_portal) có tổng
++quan, yêu cầu, hợp đồng, thiết bị và hóa đơn/công nợ. Đã chuẩn hóa role khách
++theo CP-D03, giữ nguyên mật khẩu. Khách vào Portal; mọi nhân viên AIS, gồm
++KTV hoặc người có cả role khách/nhân viên, vào `/desk/shd-home` theo CP-D04.
++KTV vẫn mở trực tiếp `/shd_work`. Kết quả cập nhật và ảnh desktop/mobile ở
++[run pull Portal](../evidence/runs/2026-12-12-portal-pull-001/result.json).
++
++Công ty `GlowUP (Demo)` có profile vận hành full trong sáu tháng, 10 khách,
++20 địa điểm, 60 máy, 16 KTV, 400 yêu cầu và 240 kỳ PM. Chọn công ty này để xem
++khối lượng lớn, lịch sử, KPI và tài chính. Công ty `SHD Demo` có các ca nhỏ để
++đi qua toàn trình cùng những ca kho/mua/kiểm kê độc lập. Tài khoản theo vai
++trò được đặt default company tương ứng.
++
++Tổng sau nạp gồm 12 khách, 22 địa điểm, 62 máy, 17 KTV, 414 yêu cầu,
++629 WO, 522 visit, 242 kỳ PM, 235 Sales Invoice, 168 Payment Entry và
++70 hồ sơ tri thức. Có 62 generation Active cho nguồn công bố, một generation
++Ready để thử công bố, sáu hồ sơ Draft và các nguồn hết hiệu lực/thu hồi.
++44 tài khoản dùng để đăng nhập, hai tài khoản job riêng được cấp scope.
++
++Tài khoản Administrator và các persona nằm trong tệp riêng của site. Mở
++bằng PowerShell trên máy local.
++
++```powershell
++notepad "\\wsl.localhost\Ubuntu\home\frappe\frappe-bench\sites\shd-test.full-dev.localhost\private\files\full_demo_logins.json"
++```
++
++Các manifest cùng thư mục ghi ID thực và điểm tiếp tục. Chọn
++`operations_demo_v2.json` cho ca vận hành, `shd_demo_v1.json` cho ca toàn trình,
++`agent_demo.json` cho hai ca đề nghị AI, `full_demo_c_cases.json` cho kho/mua/
++kiểm kê và `full_demo_knowledge.json` cho nguồn tri thức theo máy. File
++`full_demo_manifest.json` ghi tổng số bản ghi và kết quả đối chiếu cuối cùng.
++
++| Module hoặc màn hình | Dữ liệu và điểm bắt đầu |
++|---|---|
++| M01 — khách hàng/hợp đồng | Khách/site/máy, hợp đồng Active, quyền duyệt chi phí và nghiệm thu, ngày hiệu lực theo scope. Mở `/desk/shd-customers`. |
++| M02 — tiếp nhận/SLA | Request Received/Ready/Active/Restored/Accepted/Closed, ca chờ vật tư/khách và các mốc SLA. Mở `/desk/shd-intake`. |
++| M03 — điều phối/tác nghiệp | WO Planned/Assigned/In progress/Technically complete/Customer accepted, nhiều visit, callback và giờ công. Mở `/desk/shd-dispatch` hoặc `/shd_work` bằng KTV. |
++| M04 — thiết bị/PM | Lịch sử 62 máy trên hai công ty, kỳ PM đúng hạn/trễ/hoãn, checklist đang mở, finding Open/Monitoring/Repair pending. Mở `/desk/shd-maintenance`. |
++| M05 — kho | Tồn native, giữ hàng/tiêu hao, kho cách ly, ca bàn giao lên kho xe đã dùng một phần và trả thừa, phiếu giữ hết hạn, kiểm kê chênh lệch chờ quản lý duyệt. Mở `/desk/shd-materials`. |
++| M06 — mua hàng | Demand mới, PO nháp chờ duyệt, PO đã duyệt chờ nhận, nhận thiếu/hàng lỗi, trả NCC và PO mua bù đã duyệt. Mở `/desk/shd-purchasing`. |
++| M07 — chi phí/hóa đơn | Dự toán chờ/duyệt/từ chối, charge có nguồn công/vật tư, invoice nháp/ghi sổ/hủy, trả đủ/một phần/chưa trả, thiếu giá vốn. Mở `/desk/shd-finance`. |
++| M08 — KPI | Live vận hành và snapshot v1/v2 trong sáu tháng, nguồn SLA/FTFR/PM và tài chính. Mở `/desk/shd-kpi`. |
++| M09 — tri thức | Nguồn giả lập theo từng máy trong bộ full, bản nháp để công bố và lesson từ ca đã nghiệm thu. Mở `/desk/shd-knowledge-catalog` hoặc `/shd_knowledge`. |
++| M10 — quyền/audit | Nhân sự có vai trò và grant, khách giới hạn theo site, Contact Authority, SHD Command/Event từ các giao dịch thật. Mở `/desk/shd-administration`. |
++| Portal | Dùng user `demo.ops.customer.01@example.invalid` hoặc `demo.customer.a@example.invalid` tại `/shd_portal`. Chọn ca chờ duyệt/nghiệm thu từ manifest cùng công ty. |
++| AI US-41–48 | Các Request/WO/PM/KPI có nguồn, ca vật tư và demand chưa MR trong `agent_demo.json`, quản lý thứ hai để kiểm maker/checker. Mở `/shd_agent` bằng persona theo story. |
++
++[Hướng dẫn UI từng bước](demo_giao_dien_tung_buoc.md) và
++[hướng dẫn AI](huong_dan_chay_va_demo_ai_v3.md) giữ thao tác chi tiết. Thay host
++trong các ví dụ bằng `http://localhost:8002`, dùng ID từ manifest site mới.
++Dữ liệu này là đầu vào cho nghiệm thu. Mỗi lượt thao tác tiếp theo cần lưu
++kết quả theo nguồn thực tế và giữ lịch sử đã tạo.
++
++Web chạy trong tmux `shd-full-dev-web-8002`, worker ở `shd-full-dev-worker`
++và realtime ở `shd-full-dev-realtime-9002`. Queue riêng dùng Redis 11002,
++realtime dùng 9002, cache Bench dùng Redis 13000. Site tắt email gửi ra và
++scheduler `shd-full-dev-scheduler` chỉ enqueue cho site này. Job PM/KPI có
++tài khoản riêng và cutover 13/12/2026. Lượt daily sau cutover cần được kiểm
++khi thực sự chạy. Script chuẩn bị, log và thông tin vận hành riêng nằm ở
++`/home/frappe/.local/share/shd-full-demo-20261212` ngoài Git.
++
++Sau khi WSL dừng, chạy lại bằng PowerShell.
++
++```powershell
++wsl -d Ubuntu -u root -- service mariadb start
++wsl -d Ubuntu -- /home/frappe/frappe-bench/env/bin/python /home/frappe/.local/share/shd-full-demo-20261212/start.py
++```
++
++Helper `start.py` khởi động các process còn thiếu và dùng dữ liệu đã có.
++Sau khi nạp xong một site mới và xác nhận các app đã hoàn tất setup, script
++chuẩn bị gọi `frappe.desk.page.setup_wizard.setup_wizard.disable_future_access`,
++commit và clear-cache. Kiểm `desktop:home_page` đã thành `workspace`. Chỉ đặt
++`System Settings.setup_complete` và `Installed Application.is_setup_complete`
++sẽ còn để mặc định `setup-wizard`, gây vòng tải lại khi mở `/desk`.
++Lượt sửa và kiểm browser ở
++[desk reload loop](../evidence/runs/2026-12-12-desk-reload-loop-001/result.json).
++
++Source app dùng workspace chung nên khi đổi branch/code về sau cần đối
++chiếu lại SHA đang phục vụ. Lượt seed đã phát hiện bộ kiểm v1 cộng phiếu giữ
++của Demand vào `held_filter_quantity`. Bản sửa giới hạn truy vấn theo đúng
++item/kho; kết quả kiểm trước/sau được giữ trong evidence của lượt nạp này.
++
++## Bộ vận hành full trên site `shd.localhost`
+ 
+ Bộ `operations-demo-v2` là dữ liệu **giả lập** cho `shd.localhost`, công ty
+ `GlowUP (Demo)` hiện có. Giữ Company/accounts/cấu hình, tài khoản và mật khẩu
+diff --git a/docs/product/baseline.md b/docs/product/baseline.md
+index a68700d..5b1187c 100644
+--- a/docs/product/baseline.md
++++ b/docs/product/baseline.md
+@@ -18,6 +18,25 @@ giữ compatibility với [contract liên nhóm](../implementation/contract_tich
+ 
+ ## Phạm vi hoàn thiện
+ 
++Ngày 12/12/2026, người dùng yêu cầu pull commit mới để kiểm tra Portal trên
++site full `8002`. Đã cập nhật `develop@747a25a` (PR #6), ghép Home Desk local
++với điều hướng CP-D04 và kiểm UI thực tế. Phạm vi lần cập nhật là Portal
++đọc/điều hướng và hồi quy Home; kết quả và giới hạn ở tracker.
++
++Ngày 12/12/2026, người dùng yêu cầu đồng bộ Home và giao diện module còn mặc
++định. Phạm vi gồm Home Desk riêng, trang M01/M10, điều hướng M01–M10 và lớp
++trình bày chung theo `DESIGN.md`. Theo
++[OI-D08](../decisions/operations-input-assist.md) và
++[thiết kế Desk](../design/operations-ui-ux.md); trạng thái kiểm ở tracker.
++
++Ngày 12/12/2026, người dùng yêu cầu dựng site mới từ `develop` mới nhất và
++nạp bộ dữ liệu đầy đủ để tự kiểm M01–M10, Portal và tám workflow AI. Chọn
++profile vận hành `full`, bổ sung ca kho/mua/kiểm kê và nguồn tri thức tổng hợp
++trên site `shd-test.full-dev.localhost`. Hướng dẫn ở
++[demo local](../implementation/demo_local.md), quyết định môi trường ở
++[OI-D07](../decisions/operations-input-assist.md). Khả năng sẵn sàng của dữ liệu
++và các lượt kiểm thực tế được ghi trong tracker.
++
+ Ngày 12/12/2026, người dùng giao tiếp tục tinh gọn chi tiết M03/M04 theo
+ [OI-D06](../decisions/operations-input-assist.md): lịch sử máy/số đếm trước,
+ rồi chi tiết M03 và PM/bất thường. Giữ dữ liệu demo vừa nạp, đủ khả năng và
+diff --git a/apps/smart_helpdesk/smart_helpdesk/desk_queries.py b/apps/smart_helpdesk/smart_helpdesk/desk_queries.py
+new file mode 100644
+index 0000000..e61a9ae
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/desk_queries.py
+@@ -0,0 +1,130 @@
++"""Permission-filtered overview and registers for the Smart Helpdesk Desk pages."""
++import frappe
++from frappe.utils import cint
++
++from smart_helpdesk.schema import ROLES
++from smart_helpdesk.security import grants
++
++
++MODULES = (
++    ("M01", "Khách hàng & hợp đồng", "shd-customers", "SHD Agreement", "Hợp đồng", "Địa điểm, hợp đồng và thẩm quyền khách hàng."),
++    ("M02", "Tiếp nhận & SLA", "shd-intake", "SHD Request", "Yêu cầu", "Tiếp nhận, phân loại và theo dõi hạn xử lý."),
++    ("M03", "Điều phối & tác nghiệp", "shd-dispatch", "SHD Work Order", "Công việc", "Lịch kỹ thuật viên, các lượt làm việc và nghiệm thu."),
++    ("M04", "Thiết bị & bảo trì", "shd-maintenance", "SHD Equipment", "Thiết bị", "Lịch sử máy, bảo trì định kỳ và bất thường."),
++    ("M05", "Kho & vật tư", "shd-materials", "SHD Reservation", "Phiếu giữ", "Kế hoạch vật tư, bàn giao, xuất dùng và kiểm kê."),
++    ("M06", "Mua hàng", "shd-purchasing", "SHD Demand", "Nhu cầu", "Phần thiếu, đơn mua, nhận hàng và mua bù."),
++    ("M07", "Chi phí & hóa đơn", "shd-finance", "SHD Estimate", "Dự toán", "Duyệt chi phí, đối soát, hóa đơn và công nợ."),
++    ("M08", "Báo cáo & KPI", "shd-kpi", "SHD KPI Snapshot", "Bản báo cáo", "SLA, chất lượng dịch vụ, PM và tài chính."),
++    ("M09", "Tri thức kỹ thuật", "shd-knowledge-catalog", "SHD Knowledge", "Tài liệu", "Tra cứu nguồn, phiên bản và hiệu lực tài liệu."),
++    ("M10", "Quản trị & kiểm soát", "shd-administration", "SHD Access Grant", "Phân quyền", "Phạm vi truy cập, thẩm quyền và dấu vết nghiệp vụ."),
++)
++
++REGISTERS = {
++    "customers": {
++        "page": "shd-customers",
++        "tabs": (
++            ("agreements", "Hợp đồng", "SHD Agreement", [("title", "Hợp đồng"), ("customer", "Khách hàng"), ("service_type", "Dịch vụ"), ("valid_from", "Từ ngày"), ("valid_until", "Đến ngày"), ("status", "Trạng thái")]),
++            ("sites", "Địa điểm", "SHD Site", [("title", "Địa điểm"), ("customer", "Khách hàng"), ("address", "Địa chỉ"), ("status", "Trạng thái")]),
++            ("authorities", "Thẩm quyền khách hàng", "SHD Contact Authority", [("user", "Người đại diện"), ("customer", "Khách hàng"), ("authority", "Thẩm quyền"), ("valid_until", "Đến ngày"), ("status", "Trạng thái")]),
++        ),
++    },
++    "administration": {
++        "page": "shd-administration",
++        "tabs": (
++            ("grants", "Phân quyền truy cập", "SHD Access Grant", [("user", "Tài khoản"), ("company", "Công ty"), ("customer", "Khách hàng"), ("resource_type", "Phạm vi"), ("actions", "Quyền"), ("status", "Trạng thái")]),
++            ("authorities", "Thẩm quyền khách hàng", "SHD Contact Authority", [("user", "Người đại diện"), ("customer", "Khách hàng"), ("authority", "Thẩm quyền"), ("valid_until", "Đến ngày"), ("status", "Trạng thái")]),
++            ("commands", "Biên nhận thao tác", "SHD Command", [("command_type", "Thao tác"), ("actor", "Người thực hiện"), ("company", "Công ty"), ("creation", "Thời điểm"), ("status", "Kết quả")]),
++            ("events", "Nhật ký nghiệp vụ", "SHD Event", [("event_type", "Sự kiện"), ("actor", "Người thực hiện"), ("aggregate_type", "Loại hồ sơ"), ("aggregate_id", "Mã hồ sơ"), ("occurred_at", "Thời điểm")]),
++        ),
++    },
++}
++
++
++def _staff():
++    if frappe.session.user != "Administrator" and not (
++        set(frappe.get_roles()) & (set(ROLES) - {"AIS Customer Portal"})
++    ):
++        frappe.throw("Staff access required", frappe.PermissionError)
++
++
++def _page_allowed(name):
++    return bool(frappe.db.exists("Page", name) and frappe.get_cached_doc("Page", name).is_permitted())
++
++
++def _companies():
++    if frappe.session.user == "Administrator":
++        return frappe.get_list("Company", pluck="name", order_by="name", limit_page_length=0)
++    from frappe.utils import get_datetime, now_datetime
++    return sorted({row.company for row in grants() if row.company and "read" in row.actions.split(",")
++                   and (not row.valid_until or get_datetime(row.valid_until) > now_datetime())})
++
++
++def _filters(company):
++    if company and company not in _companies():
++        frappe.throw("Company outside your access scope", frappe.PermissionError)
++    return {"company": company} if company else {}
++
++
++def _count(doctype, filters):
++    if not frappe.has_permission(doctype, "read"):
++        return None
++    rows = frappe.get_list(doctype, filters=filters, fields=[{"COUNT": "name", "as": "total"}], limit_page_length=1)
++    return cint(rows[0].total) if rows else 0
++
++
++@frappe.whitelist()
++def overview(company=None):
++    _staff()
++    filters = _filters(company)
++    modules = [{"id": key, "title": title, "route": route, "description": description,
++                "count": _count(doctype, filters), "count_label": label}
++               for key, title, route, doctype, label, description in MODULES if _page_allowed(route)]
++    metrics = []
++    for label, doctype, status in (
++        ("Yêu cầu đang mở", "SHD Request", ["not in", ["Closed", "Cancelled", "Rejected", "Duplicate"]]),
++        ("Chờ phân công", "SHD Work Order", "Planned"),
++        ("Đang thực hiện", "SHD Work Order", "In progress"),
++        ("Chờ nghiệm thu", "SHD Work Order", "Technically complete"),
++    ):
++        count = _count(doctype, {**filters, "status": status})
++        if count is not None:
++            metrics.append({"label": label, "value": count})
++    return {"modules": modules, "metrics": metrics, "companies": _companies(), "company": company}
++
++
++def _tabs(module):
++    config = REGISTERS.get(module)
++    if not config or not _page_allowed(config["page"]):
++        frappe.throw("Module outside your access scope", frappe.PermissionError)
++    manager = frappe.session.user == "Administrator" or "AIS Service Manager" in frappe.get_roles()
++    return [tab for tab in config["tabs"] if frappe.has_permission(tab[2], "read")
++            and (tab[2] != "SHD Contact Authority" or manager)]
++
++
++@frappe.whitelist()
++def register(module, tab=None, company=None, query="", status=None, offset=0):
++    _staff()
++    tabs = _tabs(module)
++    if not tabs:
++        frappe.throw("No readable registers", frappe.PermissionError)
++    selected = next((row for row in tabs if row[0] == (tab or tabs[0][0])), None)
++    if not selected:
++        frappe.throw("Register outside your access scope", frappe.PermissionError)
++    key, label, doctype, columns = selected
++    query = str(query or "").strip()
++    if len(query) > 200:
++        frappe.throw("Search must be at most 200 characters")
++    filters = _filters(company)
++    if status:
++        filters["status"] = str(status)[:80]
++    offset = max(0, cint(offset))
++    fields = list(dict.fromkeys(["name"] + [field for field, _ in columns]))
++    searchable = [field for field, _ in columns if field not in ("valid_from", "valid_until", "creation", "occurred_at")]
++    matches = [[field, "like", "%" + query + "%"] for field in ["name"] + searchable] if query else None
++    rows = frappe.get_list(doctype, filters=filters, or_filters=matches, fields=fields,
++                           order_by="modified desc, name", limit_start=offset, limit_page_length=21)
++    return {"module": module, "tab": key, "label": label, "doctype": doctype,
++            "tabs": [{"key": row[0], "label": row[1]} for row in tabs],
++            "columns": [{"field": field, "label": title} for field, title in columns],
++            "items": rows[:20], "has_more": len(rows) > 20, "offset": offset,
++            "companies": _companies(), "company": company}
+diff --git a/apps/smart_helpdesk/smart_helpdesk/public/css/desk.css b/apps/smart_helpdesk/smart_helpdesk/public/css/desk.css
+new file mode 100644
+index 0000000..ca0a280
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/public/css/desk.css
+@@ -0,0 +1,163 @@
++@font-face {
++  font-family: "SHD Inter";
++  src: url("/assets/frappe/css/fonts/inter/InterVariable.woff2") format("woff2");
++  font-weight: 100 900;
++  font-display: swap;
++}
++
++body[data-shd-desk] {
++  --sidebar-width: 264px;
++  --shd-primary: #1d4ed8;
++  --shd-ink: #0f172a;
++  --shd-muted: #475569;
++  --shd-canvas: #f8fafc;
++  --shd-border: #e2e8f0;
++  --primary: var(--shd-primary);
++  --btn-primary: var(--shd-primary);
++  --bg-color: var(--shd-canvas);
++  color: var(--shd-ink);
++  font-family: "SHD Inter", Inter, system-ui, sans-serif;
++}
++
++body[data-shd-desk] .body-sidebar {
++  background: #fff;
++  border-right: 1px solid var(--shd-border);
++}
++body[data-shd-desk] .body-sidebar-container.expanded .standard-sidebar-item {
++  min-height: 42px;
++  margin: 2px 8px;
++  border-radius: 8px;
++}
++body[data-shd-desk] .body-sidebar-container.expanded .sidebar-item-label {
++  white-space: normal;
++  overflow: visible;
++  text-overflow: clip;
++  line-height: 1.4;
++  font-size: 14px;
++}
++body[data-shd-desk] .body-sidebar :is(.selected, .active, .active-sidebar) {
++  background: #eff6ff;
++  color: var(--shd-primary);
++  box-shadow: none;
++}
++body[data-shd-desk] .sidebar-header {
++  border-bottom: 1px solid var(--shd-border);
++  padding-bottom: 16px;
++  margin-bottom: 8px;
++}
++body[data-shd-desk] .sidebar-header .header-title { font-weight: 650; }
++body[data-shd-desk] .layout-main-section-wrapper { padding: 0 24px 24px; }
++body[data-shd-desk] .layout-main-section {
++  background: transparent;
++  border: 0;
++  border-radius: 0;
++  min-width: 0;
++}
++body[data-shd-desk] .page-head {
++  background: #fff;
++  border-bottom: 1px solid var(--shd-border);
++  margin-bottom: 24px;
++}
++body[data-shd-desk] .page-head .title-text { font-size: 18px; font-weight: 650; }
++body[data-shd-desk] .page-head .btn-primary {
++  background: var(--shd-primary);
++  border-color: var(--shd-primary);
++  color: #fff;
++}
++body[data-shd-desk] :is(.shd-module-page, .shd-m02, .shd-m03) {
++  padding: 0;
++  margin-bottom: 24px;
++  background: transparent;
++  color: var(--shd-ink);
++  font-family: inherit;
++}
++body[data-shd-desk] :is(.shd-module-heading, .m02-heading, .m03-heading, .shd-desk-heading) {
++  padding: 0 0 20px;
++  margin: 0 0 24px;
++  border-bottom: 1px solid var(--shd-border);
++}
++body[data-shd-desk] :is(.shd-module-heading, .m02-heading, .m03-heading, .shd-desk-heading) :is(h1, h2) {
++  margin: 0;
++  color: var(--shd-ink);
++  font-size: 28px !important;
++  font-weight: 700;
++  letter-spacing: -.025em;
++  line-height: 1.3;
++}
++body[data-shd-desk] :is(.shd-module-heading, .m02-heading, .m03-heading, .shd-desk-heading) p {
++  color: var(--shd-muted);
++  margin: 8px 0 0;
++  font-size: 14px;
++}
++body[data-shd-desk] :is(.btn, input, select, textarea) { border-radius: 8px; }
++body[data-shd-desk] :is(.btn:not(.btn-link), .form-control:not(textarea)) { min-height: 36px; }
++body[data-shd-desk] .btn-primary { background: var(--shd-primary); border-color: var(--shd-primary); color: #fff; }
++body[data-shd-desk] .btn-primary:hover { background: #1e40af; border-color: #1e40af; }
++body[data-shd-desk] :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
++  outline: 2px solid var(--shd-primary);
++  outline-offset: 3px;
++}
++body[data-shd-desk] .shd-delivery-eyebrow { display: none; }
++body[data-shd-desk] .shd-delivery-navigation { margin-bottom: 24px; }
++body[data-shd-desk] :is(.shd-tech-card, .m02-detail-card, .m03-review-panel, .shd-delivery-panel) {
++  border-color: var(--shd-border);
++  border-radius: 12px;
++  background: #fff;
++  box-shadow: none;
++}
++body[data-shd-desk] :is(.list-row-container, .form-section, .list-filters) { border-color: var(--shd-border); }
++body[data-shd-desk] .shd-record-page { background: #fff; border-radius: 12px; }
++
++.shd-desk-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
++.shd-desk-scope { width: 250px; flex-shrink: 0; }
++.shd-desk-filter .frappe-control { margin-bottom: 0; }
++.shd-desk-filter .control-label { color: #334155; font-size: 12px; font-weight: 600; }
++.shd-desk-notice { color: #475569; font-size: 13px; }
++.shd-desk-notice:empty { display: none; }
++.shd-desk-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
++.shd-desk-metric { padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
++.shd-desk-metric span { color: #475569; font-size: 13px; }
++.shd-desk-metric strong { display: block; margin-top: 10px; color: #0f172a; font-size: 30px; font-weight: 650; font-variant-numeric: tabular-nums; }
++.shd-desk-module-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
++.shd-desk-module { display: block; padding: 24px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; color: #0f172a; transition: border-color .15s, box-shadow .15s; }
++.shd-desk-module:hover { border-color: #1d4ed8; color: #0f172a; box-shadow: 0 2px 8px rgb(15 23 42 / 5%); text-decoration: none; }
++.shd-desk-module-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
++.shd-desk-module-code { padding: 5px 9px; border-radius: 6px; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 650; }
++.shd-desk-module-count { color: #64748b; font-size: 12px; text-align: right; }
++.shd-desk-module h2 { margin: 0 0 8px; font-size: 17px; font-weight: 650; line-height: 1.4; }
++.shd-desk-module p { margin: 0; color: #475569; font-size: 13px; line-height: 1.6; }
++.shd-desk-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
++.shd-desk-tabs [aria-current="page"] { color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; font-weight: 600; }
++.shd-desk-filters { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 16px; padding: 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 24px; }
++.shd-desk-table-region { width: 100%; overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
++.shd-desk-table { width: 100%; min-width: 740px; border-collapse: collapse; font-size: 13px; }
++.shd-desk-table :is(th, td) { text-align: left; padding: 16px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; overflow-wrap: anywhere; max-width: 300px; }
++.shd-desk-table th { background: #f1f5f9; color: #475569; font-weight: 600; white-space: nowrap; }
++.shd-desk-table td strong { font-weight: 550; }
++.shd-desk-table tbody tr:last-child td { border-bottom: 0; }
++.shd-desk-table tbody tr:hover { background: #f8fafc; }
++.shd-desk-table td:last-child { white-space: nowrap; }
++.shd-desk-record-id { display: block; margin-top: 4px; color: #64748b; font: 11px/1.5 "JetBrains Mono", ui-monospace, monospace; }
++.shd-desk-status { display: inline-block; padding: 4px 9px; background: #f1f5f9; color: #475569; border-radius: 6px; white-space: nowrap; }
++.shd-desk-status:is([data-status="Active"], [data-status="Applied"]) { background: #ecfdf5; color: #047857; }
++.shd-desk-status:is([data-status="Revoked"], [data-status="Failed"]) { background: #fef2f2; color: #dc2626; }
++.shd-desk-pagination { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 20px; }
++.shd-desk-pagination span { color: #475569; margin-right: 8px; font-size: 13px; }
++.shd-desk-empty { padding: 48px 24px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 12px; color: #475569; text-align: center; }
++
++@media (max-width: 1100px) {
++  .shd-desk-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  .shd-desk-heading { flex-wrap: wrap; }
++}
++@media (max-width: 767px) {
++  body[data-shd-desk] .layout-main-section-wrapper { padding: 0 12px 16px; }
++  body[data-shd-desk] .page-head { margin-bottom: 20px; }
++  body[data-shd-desk] :is(.shd-module-heading, .m02-heading, .m03-heading, .shd-desk-heading) :is(h1, h2) { font-size: 24px !important; }
++  .shd-desk-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
++  .shd-desk-metric { padding: 16px; }
++  .shd-desk-metric strong { font-size: 26px; }
++  .shd-desk-module-grid, .shd-desk-filters { grid-template-columns: 1fr; }
++  .shd-desk-module { padding: 20px; }
++  .shd-desk-scope { width: 100%; }
++  .shd-desk-filters { padding: 16px; }
++}
+diff --git a/apps/smart_helpdesk/smart_helpdesk/public/js/desk.js b/apps/smart_helpdesk/smart_helpdesk/public/js/desk.js
+new file mode 100644
+index 0000000..822cdb9
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/public/js/desk.js
+@@ -0,0 +1,13 @@
++$(() => {
++  function updateScope() {
++    const route = frappe.get_route() || [];
++    const workspace = route[0] === 'Workspaces' && route[1] === 'Smart Helpdesk';
++    const record = ['List', 'Form', 'Tree', 'Report'].includes(route[0]) && String(route[1] || '').startsWith('SHD ');
++    const module = String(route[0] || '').startsWith('shd-');
++    document.body.toggleAttribute('data-shd-desk', workspace || record || module);
++    if (workspace && frappe.boot?.page_info?.['shd-home']) frappe.set_route('shd-home');
++  }
++  frappe.router.on('change', updateScope);
++  $(document).on('page-change', updateScope);
++  updateScope();
++});
+diff --git a/apps/smart_helpdesk/smart_helpdesk/public/js/desk_pages.js b/apps/smart_helpdesk/smart_helpdesk/public/js/desk_pages.js
+new file mode 100644
+index 0000000..1c4ded3
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/public/js/desk_pages.js
+@@ -0,0 +1,219 @@
++(() => {
++  if (window.shd_desk_pages) return;
++
++  function element(tag, text, parent, className = '') {
++    const node = document.createElement(tag);
++    node.className = className;
++    if (text !== undefined) node.textContent = text;
++    if (parent) parent.appendChild(node);
++    return node;
++  }
++
++  function control(parent, definition, changed) {
++    const holder = element('div', undefined, parent, 'shd-desk-filter');
++    return frappe.ui.form.make_control({
++      parent: holder,
++      df: {...definition, change: changed},
++      render_input: true
++    });
++  }
++
++  function companyOptions(companies) {
++    return [{value: '', label: 'Toàn bộ phạm vi'}, ...companies.map(value => ({value, label: value}))];
++  }
++
++  function button(parent, label, action, className = 'btn-default') {
++    const node = element('button', label, parent, 'btn ' + className);
++    node.type = 'button';
++    node.addEventListener('click', action);
++    return node;
++  }
++
++  const statusLabels = {
++    Active: 'Đã kích hoạt', Draft: 'Bản nháp', Revoked: 'Đã thu hồi',
++    Applied: 'Đã ghi nhận', Failed: 'Thất bại', Pending: 'Chờ xử lý'
++  };
++  const valueLabels = {
++    service_type: {Repair: 'Sửa chữa', Consultation: 'Tư vấn', PM: 'Bảo trì định kỳ'},
++    authority: {Accept: 'Nghiệm thu', 'Approve Cost': 'Duyệt chi phí'},
++    resource_type: {All: 'Toàn bộ', Service: 'Dịch vụ', Inventory: 'Kho', Finance: 'Tài chính', Knowledge: 'Tri thức', Administration: 'Quản trị'},
++    actions: {'read,operate': 'Xem, thao tác', read: 'Xem'}
++  };
++
++  function mountHome(wrapper) {
++    const page = frappe.ui.make_app_page({parent: wrapper, title: 'Trang chủ', single_column: true});
++    const root = element('section', undefined, page.main[0], 'shd-module-page shd-desk-home');
++    const heading = element('header', undefined, root, 'shd-desk-heading');
++    const title = element('div', undefined, heading);
++    element('h1', 'Vận hành dịch vụ', title);
++    element('p', 'Công việc và hồ sơ trong phạm vi truy cập của bạn.', title);
++    const scope = element('div', undefined, heading, 'shd-desk-scope');
++    const notice = element('p', '', root, 'shd-desk-notice');
++    notice.setAttribute('role', 'status');
++    const metrics = element('div', undefined, root, 'shd-desk-metrics');
++    const grid = element('nav', undefined, root, 'shd-desk-module-grid');
++    grid.setAttribute('aria-label', 'Các module nghiệp vụ');
++    let company, version = 0;
++
++    async function refresh() {
++      const turn = ++version;
++      notice.textContent = 'Đang tải tổng quan…';
++      try {
++        const {message: data} = await frappe.call({
++          method: 'smart_helpdesk.desk_queries.overview',
++          args: {company: company?.get_value() || undefined}
++        });
++        if (turn !== version) return;
++        if (!company) {
++          company = control(scope, {
++            fieldname: 'company', label: 'Công ty', fieldtype: 'Select',
++            options: companyOptions(data.companies)
++          }, refresh);
++        }
++        metrics.replaceChildren();
++        for (const metric of data.metrics) {
++          const card = element('section', undefined, metrics, 'shd-desk-metric');
++          element('span', metric.label, card);
++          element('strong', Number(metric.value).toLocaleString('vi-VN'), card);
++        }
++        grid.replaceChildren();
++        for (const module of data.modules) {
++          const card = element('a', undefined, grid, 'shd-desk-module');
++          card.href = '/desk/' + module.route;
++          const line = element('div', undefined, card, 'shd-desk-module-top');
++          element('span', module.id, line, 'shd-desk-module-code');
++          if (module.count !== null) {
++            element('span', Number(module.count).toLocaleString('vi-VN') + ' ' + module.count_label.toLowerCase(), line, 'shd-desk-module-count');
++          }
++          element('h2', module.title, card);
++          element('p', module.description, card);
++          card.addEventListener('click', event => {
++            if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
++            event.preventDefault();
++            frappe.set_route(module.route);
++          });
++        }
++        notice.textContent = data.modules.length ? '' : 'Chưa có module được cấp quyền cho tài khoản này.';
++      } catch (_) {
++        if (turn === version) notice.textContent = 'Không tải được tổng quan. Kiểm tra kết nối rồi thử lại.';
++      }
++    }
++    page.set_primary_action('Làm mới', refresh, 'refresh-cw');
++    wrapper.shdDeskController = {refresh};
++    refresh();
++  }
++
++  function mountRegister(wrapper, module) {
++    const customers = module === 'customers';
++    const page = frappe.ui.make_app_page({
++      parent: wrapper, title: customers ? 'Khách hàng & hợp đồng' : 'Quản trị & kiểm soát', single_column: true
++    });
++    const root = element('section', undefined, page.main[0], 'shd-module-page shd-desk-register');
++    const heading = element('header', undefined, root, 'shd-desk-heading');
++    const title = element('div', undefined, heading);
++    element('h1', customers ? 'Khách hàng & hợp đồng' : 'Quản trị & kiểm soát', title);
++    element('p', customers ? 'Theo dõi địa điểm, hợp đồng và thẩm quyền khách hàng.' : 'Kiểm tra quyền truy cập và truy vết thao tác nghiệp vụ.', title);
++    const tabs = element('nav', undefined, root, 'shd-desk-tabs');
++    tabs.setAttribute('aria-label', 'Nhóm hồ sơ');
++    const filters = element('div', undefined, root, 'shd-desk-filters');
++    const notice = element('p', '', root, 'shd-desk-notice');
++    notice.setAttribute('role', 'status');
++    const content = element('div', undefined, root, 'shd-desk-register-content');
++    const paging = element('div', undefined, root, 'shd-desk-pagination');
++    let tab, offset = 0, version = 0, ready = false, metadata, masters = {};
++    const company = control(filters, {fieldname: 'company', label: 'Công ty', fieldtype: 'Select', options: companyOptions([])}, changed);
++    const search = control(filters, {fieldname: 'query', label: 'Tìm hồ sơ', fieldtype: 'Data'}, changed);
++    const status = control(filters, {
++      fieldname: 'status', label: 'Trạng thái', fieldtype: 'Select',
++      options: [{value: '', label: 'Tất cả trạng thái'}, ...Object.entries(statusLabels).map(([value, label]) => ({value, label}))]
++    }, changed);
++
++    function changed() {
++      if (!ready) return;
++      offset = 0;
++      refresh();
++    }
++
++    function renderTable(data) {
++      content.replaceChildren();
++      if (!data.items.length) {
++        element('div', 'Không có hồ sơ phù hợp.', content, 'shd-desk-empty');
++        return;
++      }
++      const region = element('div', undefined, content, 'shd-desk-table-region');
++      region.tabIndex = 0;
++      region.setAttribute('role', 'region');
++      region.setAttribute('aria-label', data.label + ', có thể cuộn ngang');
++      const table = element('table', undefined, region, 'shd-desk-table');
++      const header = element('tr', undefined, element('thead', undefined, table));
++      for (const column of data.columns) element('th', column.label, header).scope = 'col';
++      element('th', 'Hồ sơ', header).scope = 'col';
++      const body = element('tbody', undefined, table);
++      for (const row of data.items) {
++        const line = element('tr', undefined, body);
++        for (const [index, column] of data.columns.entries()) {
++          const cell = element('td', undefined, line);
++          let value = row[column.field];
++          if (column.field === 'status') {
++            const badge = element('span', statusLabels[value] || value || '—', cell, 'shd-desk-status');
++            badge.dataset.status = value || '';
++          } else {
++            if (['valid_from', 'valid_until', 'creation', 'occurred_at'].includes(column.field) && value) {
++              value = shd_operations.ui.time(value);
++            }
++            value = valueLabels[column.field]?.[value] || value;
++            element(index === 0 ? 'strong' : 'span', value || '—', cell);
++          }
++          if (index === 0) element('small', row.name, cell, 'shd-desk-record-id');
++        }
++        button(element('td', undefined, line), 'Mở hồ sơ', () => frappe.set_route('Form', data.doctype, row.name));
++      }
++    }
++
++    async function refresh() {
++      const turn = ++version;
++      notice.textContent = 'Đang tải hồ sơ…';
++      try {
++        const {message: data} = await frappe.call({
++          method: 'smart_helpdesk.desk_queries.register',
++          args: {module, tab, company: company.get_value() || undefined,
++            query: search.get_value() || '', status: status.get_value() || undefined, offset}
++        });
++        if (turn !== version) return;
++        tab = data.tab;
++        metadata = data;
++        if (!ready) {
++          company.df.options = companyOptions(data.companies);
++          company.refresh();
++          ready = true;
++        }
++        tabs.replaceChildren();
++        for (const item of data.tabs) {
++          const node = button(tabs, item.label, () => {tab = item.key; offset = 0; status.set_value(''); refresh();});
++          node.setAttribute('aria-current', item.key === tab ? 'page' : 'false');
++        }
++        renderTable(data);
++        paging.replaceChildren();
++        element('span', 'Trang ' + (Math.floor(offset / 20) + 1), paging);
++        button(paging, 'Trước', () => {offset = Math.max(0, offset - 20); refresh();}).disabled = offset === 0;
++        button(paging, 'Tiếp', () => {offset += 20; refresh();}).disabled = !data.has_more;
++        notice.textContent = '';
++        page.clear_primary_action();
++        if (masters[data.doctype]) {
++          const labels = {'SHD Agreement': 'Tạo hợp đồng', 'SHD Site': 'Tạo địa điểm', 'SHD Access Grant': 'Cấp quyền truy cập', 'SHD Contact Authority': 'Thêm thẩm quyền'};
++          page.set_primary_action(labels[data.doctype], () => shd_operations.openMaster(refresh, data.doctype), 'plus');
++        }
++      } catch (_) {
++        if (turn === version) notice.textContent = 'Không tải được hồ sơ. Kiểm tra quyền và kết nối rồi thử lại.';
++      }
++    }
++    page.add_inner_button('Làm mới', refresh);
++    page.add_menu_item('Mở danh sách nguồn', () => metadata && frappe.set_route('List', metadata.doctype));
++    wrapper.shdDeskController = {refresh};
++    frappe.call('smart_helpdesk.api.master_catalog')
++      .then(response => {masters = response.message || {}; refresh();})
++      .catch(() => refresh());
++  }
++
++  window.shd_desk_pages = {mountHome, mountRegister};
++})();
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/__init__.py b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/shd_administration.js b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/shd_administration.js
+new file mode 100644
+index 0000000..1db2a1c
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/shd_administration.js
+@@ -0,0 +1,5 @@
++frappe.pages['shd-administration'].on_page_load = wrapper => {
++  frappe.require(['/assets/smart_helpdesk/js/operations.js', '/assets/smart_helpdesk/js/desk_pages.js?v=desk-2.js'],
++    () => shd_desk_pages.mountRegister(wrapper, 'administration'));
++};
++frappe.pages['shd-administration'].on_page_show = wrapper => wrapper.shdDeskController?.refresh();
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/shd_administration.json b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/shd_administration.json
+new file mode 100644
+index 0000000..d88ec83
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/shd_administration.json
+@@ -0,0 +1,9 @@
++{
++ "doctype": "Page",
++ "name": "shd-administration",
++ "page_name": "shd-administration",
++ "module": "Smart Helpdesk",
++ "standard": "Yes",
++ "title": "Quản trị & kiểm soát",
++ "roles": [{"role": "AIS Service Manager"}]
++}
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/__init__.py b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/shd_customers.js b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/shd_customers.js
+new file mode 100644
+index 0000000..fb2b889
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/shd_customers.js
+@@ -0,0 +1,5 @@
++frappe.pages['shd-customers'].on_page_load = wrapper => {
++  frappe.require(['/assets/smart_helpdesk/js/operations.js', '/assets/smart_helpdesk/js/desk_pages.js?v=desk-2.js'],
++    () => shd_desk_pages.mountRegister(wrapper, 'customers'));
++};
++frappe.pages['shd-customers'].on_page_show = wrapper => wrapper.shdDeskController?.refresh();
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/shd_customers.json b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/shd_customers.json
+new file mode 100644
+index 0000000..4b307c2
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/shd_customers.json
+@@ -0,0 +1,9 @@
++{
++ "doctype": "Page",
++ "name": "shd-customers",
++ "page_name": "shd-customers",
++ "module": "Smart Helpdesk",
++ "standard": "Yes",
++ "title": "Khách hàng & hợp đồng",
++ "roles": [{"role": "AIS Service Manager"}, {"role": "AIS Dispatcher"}]
++}
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/__init__.py b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/shd_home.js b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/shd_home.js
+new file mode 100644
+index 0000000..59e0312
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/shd_home.js
+@@ -0,0 +1,4 @@
++frappe.pages['shd-home'].on_page_load = wrapper => {
++  frappe.require('/assets/smart_helpdesk/js/desk_pages.js?v=desk-2.js', () => shd_desk_pages.mountHome(wrapper));
++};
++frappe.pages['shd-home'].on_page_show = wrapper => wrapper.shdDeskController?.refresh();
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/shd_home.json b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/shd_home.json
+new file mode 100644
+index 0000000..a3a4dad
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/shd_home.json
+@@ -0,0 +1,17 @@
++{
++ "doctype": "Page",
++ "name": "shd-home",
++ "page_name": "shd-home",
++ "module": "Smart Helpdesk",
++ "standard": "Yes",
++ "title": "Trang chủ Smart Helpdesk",
++ "roles": [
++  {"role": "AIS Service Manager"},
++  {"role": "AIS Dispatcher"},
++  {"role": "AIS Field Technician"},
++  {"role": "AIS Warehouse Keeper"},
++  {"role": "AIS Purchasing"},
++  {"role": "AIS Billing Accountant"},
++  {"role": "AIS Knowledge Reviewer"}
++ ]
++}

@@ -1,0 +1,1762 @@
+--- before/apps/smart_helpdesk/smart_helpdesk/assigned_scope.py
++++ after/apps/smart_helpdesk/smart_helpdesk/assigned_scope.py
+@@ -0,0 +1,49 @@
++"""One assignment predicate for technician document reads and list queries."""
++import frappe
++
++from smart_helpdesk.schema import ROLES, SCHEMAS
++
++
++def assigned_technician(user_roles):
++    return set(user_roles).intersection(set(ROLES) - {"AIS Customer Portal"}) == {"AIS Field Technician"}
++
++
++def condition(doctype, user, field):
++    """field renders an outer field either as a SQL column or an escaped value."""
++    who = frappe.db.escape(user)
++    work = f"SELECT aw.name FROM `tabSHD Work Order` aw WHERE aw.technician={who}"
++    sources = f"SELECT aw.source FROM `tabSHD Work Order` aw WHERE aw.technician={who}"
++    incidents = f"SELECT axs.incident FROM `tabSHD Work Source` axs WHERE axs.name IN ({sources})"
++    periods = f"SELECT axs.pm_occurrence FROM `tabSHD Work Source` axs WHERE axs.name IN ({sources})"
++    requests = (f"SELECT ar.name FROM `tabSHD Request` ar WHERE ar.incident IN ({incidents}) "
++                f"OR ar.name IN (SELECT axs.request FROM `tabSHD Work Source` axs WHERE axs.name IN ({sources}))")
++    equipment = (f"SELECT ai.equipment FROM `tabSHD Incident` ai WHERE ai.name IN ({incidents}) UNION "
++                 f"SELECT ap.equipment FROM `tabSHD PM Occurrence` ap WHERE ap.name IN ({periods}) UNION "
++                 f"SELECT ar.equipment FROM `tabSHD Request` ar WHERE ar.name IN ({requests})")
++    if doctype == "SHD Work Order":
++        return field("technician") + "=" + who
++    if any(row["fieldname"] == "work_order" for row in SCHEMAS.get(doctype, [])):
++        return field("work_order") + f" IN ({work})"
++    relations = {
++        "SHD Work Source": ("name", sources), "SHD Request": ("name", requests),
++        "SHD Incident": ("name", incidents), "SHD Equipment": ("name", equipment),
++        "SHD Site": ("name", f"SELECT aw.site FROM `tabSHD Work Order` aw WHERE aw.technician={who}"),
++        "SHD PM Occurrence": ("name", periods),
++        "SHD PM Plan": ("name", f"SELECT ap.plan FROM `tabSHD PM Occurrence` ap WHERE ap.name IN ({periods})"),
++        "SHD Wait Interval": ("request", requests),
++        "SHD Entitlement": ("name", f"SELECT ar.entitlement FROM `tabSHD Request` ar WHERE ar.name IN ({requests})"),
++        "SHD Agreement": ("name", f"SELECT ae.agreement FROM `tabSHD Entitlement` ae WHERE ae.name IN "
++                          f"(SELECT ar.entitlement FROM `tabSHD Request` ar WHERE ar.name IN ({requests}))"),
++        "SHD Compatibility": ("model", f"SELECT aq.model FROM `tabSHD Equipment` aq WHERE aq.name IN ({equipment})"),
++    }
++    if doctype == "SHD Finding":
++        return f"({field('pm_occurrence')} IN ({periods}) OR {field('incident')} IN ({incidents}))"
++    if doctype in relations:
++        key, query = relations[doctype]
++        return field(key) + f" IN ({query})"
++    return ""
++
++
++def permits(doc, user):
++    clause = condition(doc.doctype, user, lambda key: frappe.db.escape(doc.get(key)))
++    return not clause or bool(frappe.db.sql("SELECT COALESCE((" + clause + "),0)")[0][0])
+--- before/apps/smart_helpdesk/smart_helpdesk/desk_queries.py
++++ after/apps/smart_helpdesk/smart_helpdesk/desk_queries.py
+@@ -41,10 +41,8 @@
+ 
+ 
+ def _staff():
+-    if frappe.session.user != "Administrator" and not (
+-        set(frappe.get_roles()) & (set(ROLES) - {"AIS Customer Portal"})
+-    ):
+-        frappe.throw("Staff access required", frappe.PermissionError)
++    from smart_helpdesk.workspaces import require
++    require("ops")
+ 
+ 
+ def _page_allowed(name):
+--- before/apps/smart_helpdesk/smart_helpdesk/install.py
++++ after/apps/smart_helpdesk/smart_helpdesk/install.py
+@@ -153,8 +153,45 @@
+         sidebar.save(ignore_permissions=True)
+ 
+ 
++def sync_application_page_roles():
++    """Standard Page JSON is the maintained module policy for install and upgrade."""
++    import json
++    from pathlib import Path
++    changed = []
++    importing = frappe.flags.in_import
++    frappe.flags.in_import = True
++    try:
++        for path in sorted((Path(__file__).parent / "smart_helpdesk" / "page").glob("*/*.json")):
++            spec = json.loads(path.read_text())
++            if spec.get("doctype") != "Page" or spec.get("module") != "Smart Helpdesk" or not frappe.db.exists("Page", spec["name"]):
++                continue
++            desired = [row["role"] for row in spec.get("roles", [])]
++            if not desired:
++                frappe.throw("Application Page must declare explicit roles")
++            page = frappe.get_doc("Page", spec["name"])
++            if [row.role for row in page.roles] != desired:
++                page.set("roles", [{"role": role} for role in desired])
++                # This pre-existing standard alias shares a slug with SHD
++                # Knowledge. Its route is unchanged; import-equivalent role
++                # synchronization must not revalidate that legacy collision.
++                if page.name == "shd-knowledge":
++                    page.flags.ignore_validate = True
++                page.save(ignore_permissions=True)
++                changed.append(page.name)
++            for name in frappe.get_all("Custom Role", filters={"page": spec["name"]}, pluck="name"):
++                custom = frappe.get_doc("Custom Role", name)
++                if any(row.role not in desired for row in custom.roles):
++                    custom.set("roles", [row for row in custom.roles if row.role in desired])
++                    custom.save(ignore_permissions=True)
++                    changed.append("Custom Role:" + name)
++        return changed
++    finally:
++        frappe.flags.in_import = importing
++
++
+ def sync_workspace():
+     import json
++    sync_application_page_roles()
+     shortcuts = [
+         ("M01 · Khách hàng & hợp đồng", "SHD Agreement"), ("M02 · Tiếp nhận & SLA", "SHD Request"),
+         ("M03 · Điều phối & tác nghiệp", "SHD Work Order"), ("M04 · Thiết bị & bảo trì", "SHD PM Occurrence"),
+--- before/apps/smart_helpdesk/smart_helpdesk/inventory.py
++++ after/apps/smart_helpdesk/smart_helpdesk/inventory.py
+@@ -17,7 +17,7 @@
+     scope,
+     work_order,
+ )
+-from smart_helpdesk.security import require
++from smart_helpdesk.security import require, roles
+ 
+ 
+ def bin_balance(item, warehouse, company):
+@@ -152,6 +152,9 @@
+     bin_balance(initial.item, initial.warehouse, initial.company)
+     doc = locked("SHD Reservation", reservation)
+     v = locked("SHD Visit", visit)
++    if frappe.session.user != "Administrator" and not roles().intersection({"AIS Service Manager", "AIS Warehouse Keeper"}):
++        from smart_helpdesk.operations import require_assigned_operator
++        require_assigned_operator(wo, v)
+     if v.work_order != doc.work_order or v.status != "Started":
+         frappe.throw("Material use must belong to an active visit for this work order")
+     if wo.estimate:
+--- before/apps/smart_helpdesk/smart_helpdesk/maintenance.py
++++ after/apps/smart_helpdesk/smart_helpdesk/maintenance.py
+@@ -5,6 +5,7 @@
+ from frappe.utils import getdate, now_datetime
+ 
+ from smart_helpdesk.api import command
++from smart_helpdesk.security import roles
+ from smart_helpdesk.core import (
+     change,
+     create,
+@@ -59,6 +60,9 @@
+     source = frappe.db.get_value("SHD Work Source", {"pm_occurrence": doc.name})
+     wo_name = frappe.db.get_value("SHD Work Order", {"source": source, "package_key": "PM_MAIN"})
+     wo = locked("SHD Work Order", wo_name)
++    if frappe.session.user != "Administrator" and not roles().intersection({"AIS Service Manager", "AIS Dispatcher"}):
++        from smart_helpdesk.operations import require_assigned_operator
++        require_assigned_operator(wo)
+     if wo.status not in ("In progress", "Technically complete", "Customer accepted"):
+         frappe.throw("PM work must be performed through the assigned work order")
+     observed = data(observations)
+--- before/apps/smart_helpdesk/smart_helpdesk/native_security.py
++++ after/apps/smart_helpdesk/smart_helpdesk/native_security.py
+@@ -3,6 +3,7 @@
+ 
+ from smart_helpdesk.core import scope
+ from smart_helpdesk.security import grants, permits, query_conditions, roles
++from smart_helpdesk.assigned_scope import assigned_technician
+ 
+ PURCHASE = {"Material Request": "Material Request Item", "Purchase Order": "Purchase Order Item",
+             "Purchase Receipt": "Purchase Receipt Item"}
+@@ -70,9 +71,7 @@
+         return False
+     if doc.doctype == "Sales Invoice":
+         return True if doc.customer == wo.customer and _finance(wo, action, user) else False
+-    if doc.doctype == "Stock Entry" and "AIS Field Technician" in roles(user) and not roles(user).intersection(
+-        {"AIS Service Manager", "AIS Billing Accountant", "AIS Warehouse Keeper"}
+-    ):
++    if doc.doctype == "Stock Entry" and assigned_technician(roles(user)):
+         # Native entry exposes valuation fields; technicians use Material Use
+         # and the narrow supply API instead of a native cost-bearing form.
+         return False
+@@ -142,7 +141,7 @@
+             WHERE w.name={table}.{column} AND w.company={table}.company AND w.customer={table}.customer
+             AND {_allowed_order(user, True)}))"""
+     if doctype == "Stock Entry":
+-        if "AIS Field Technician" in roles(user) and not roles(user).intersection({"AIS Service Manager", "AIS Billing Accountant", "AIS Warehouse Keeper"}):
++        if assigned_technician(roles(user)):
+             return f"COALESCE({table}.{column},'')=''"
+         child, warehouses = "Stock Entry Detail", ("s_warehouse", "t_warehouse")
+         source = f"w.name={table}.{column}"
+--- before/apps/smart_helpdesk/smart_helpdesk/operations.py
++++ after/apps/smart_helpdesk/smart_helpdesk/operations.py
+@@ -286,12 +286,19 @@
+     return result(visit)
+ 
+ 
++def require_assigned_operator(order, visit=None):
++    if frappe.session.user == "Administrator" or "AIS Service Manager" in roles():
++        return
++    if order.technician != frappe.session.user or (visit is not None and visit.technician != frappe.session.user):
++        frappe.throw("Chỉ kỹ thuật viên được giao mới được ghi nhận công việc/lượt này.", frappe.PermissionError)
++
++
+ @command("AIS Field Technician")
+ def finish_visit(visit, outcome, evidence, occurred_at, completed=True):
+     if not isinstance(completed, bool):
+         frappe.throw("Completion outcome must be a boolean")
+     doc = locked("SHD Visit", visit)
+-    work_order(doc.work_order)
++    require_assigned_operator(work_order(doc.work_order), doc)
+     at = timestamp(occurred_at)
+     if doc.status != "Started" or at < get_datetime(doc.started_at) or not outcome.strip() or not evidence:
+         frappe.throw("Started visit, outcome and evidence required")
+@@ -303,7 +310,7 @@
+ @command("AIS Field Technician")
+ def log_time(visit, hours, billable_hours, work_kind):
+     doc = locked("SHD Visit", visit)
+-    work_order(doc.work_order)
++    require_assigned_operator(work_order(doc.work_order), doc)
+     actual, billable = number(hours), number(billable_hours, False)
+     if doc.status not in ("Completed", "Incomplete") or billable > actual:
+         frappe.throw("Completed visit and billable hours no greater than actual required")
+@@ -319,6 +326,7 @@
+ @command("AIS Field Technician")
+ def restore(work_order_id, criteria, measurements, occurred_at):
+     wo = work_order(work_order_id)
++    require_assigned_operator(wo)
+     if wo.status != "In progress" or not criteria.strip() or not data(measurements):
+         frappe.throw("In-progress work, test criteria and measured evidence required")
+     if frappe.db.exists("SHD Visit", {"work_order": wo.name, "status": "Started"}) or not frappe.db.exists(
+--- before/apps/smart_helpdesk/smart_helpdesk/public/css/workspaces.css
++++ after/apps/smart_helpdesk/smart_helpdesk/public/css/workspaces.css
+@@ -9,6 +9,10 @@
+ .shd-web-app .shd-nav a[aria-current=page]{background:#eff6ff;color:#1d4ed8;box-shadow:inset 3px 0 #1d4ed8;font-weight:600}
+ .shd-module-code{font-size:11px;color:#475569;flex-shrink:0;font-variant-numeric:tabular-nums}
+ .shd-app-body{min-width:0}
++.shd-web-app .shd-work-layout{display:block}
++.shd-web-app #work-detail{margin-bottom:24px}
++.shd-web-app #work-detail h3{margin-top:24px}
++.shd-web-app #work-materials .shd-web-record-scroll{max-width:100%;overflow:auto;margin:16px 0}
+ .shd-web-app .shd-app{padding:32px;max-width:none;min-width:0}
+ .shd-app-topbar{display:flex;align-items:center;gap:16px;min-height:64px;padding:16px 32px;background:#fff;border-bottom:1px solid #e2e8f0;color:#475569}
+ .shd-app-topbar>a{margin-left:auto;font-size:13px;white-space:nowrap}
+--- before/apps/smart_helpdesk/smart_helpdesk/public/js/ops.js
++++ after/apps/smart_helpdesk/smart_helpdesk/public/js/ops.js
+@@ -207,11 +207,13 @@
+         button(el('td',null,row),'Chọn vai trò',()=>{
+           const key=intentKey();
+           const dialog=new frappe.ui.Dialog({title:'Vai trò của '+user.full_name,fields:[
+-            {fieldtype:'HTML',options:'<p>Chỉ thay vai trò Smart HelpDesk. Cấp phạm vi công ty, khách hàng, địa điểm và kho riêng sau bước này.</p>'},
+-            ...data.roles.map((role,index)=>({fieldname:'role_'+index,fieldtype:'Check',label:labels[role],default:user.workspace_roles.includes(role)?1:0}))
++            {fieldtype:'HTML',options:'<p>Cấp phạm vi công ty, khách hàng, địa điểm và kho riêng. Không tự cấp thêm quyền ERP.</p>'},
++            ...data.roles.map((role,index)=>({fieldname:'role_'+index,fieldtype:'Check',label:labels[role],default:user.workspace_roles.includes(role)?1:0})),
++            {fieldtype:'Small Text',fieldname:'native_roles',label:'Quyền kho, mua hàng, kế toán hiện có',read_only:1,default:(user.managed_native_roles||[]).join(', ')||'Không có'},
++            {fieldtype:'Check',fieldname:'remove_conflicting_native_roles',label:'Thu hồi quyền ERP không phù hợp với vai trò mới',default:0}
+           ],primary_action_label:'Lưu vai trò',async primary_action(values){
+             dialog.get_primary_btn().prop('disabled',true);
+-            const payload={user:user.name,roles:data.roles.filter((_,index)=>values['role_'+index])};
++            const payload={user:user.name,roles:data.roles.filter((_,index)=>values['role_'+index]),remove_conflicting_native_roles:!!values.remove_conflicting_native_roles};
+             try{await SHD.call('smart_helpdesk.api.execute',{command:'set_workspace_roles',payload,idempotency_key:key(payload)});dialog.hide();await roleUsers(offset,query);}
+             catch(error){formError(dialog,error);}
+             finally{dialog.get_primary_btn().prop('disabled',false);}
+@@ -236,6 +238,10 @@
+     if (!module) throw Error('Module ngoài quyền truy cập.');
+     activeRoute = module.route;
+     if (['M01','M10'].includes(moduleId)) {
++      if(moduleId==='M10'&&boot.can_manage_roles&&!boot.roles.includes('AIS Service Manager')) {
++        await roleUsers();
++        return;
++      }
+       shd_desk_pages.mountRegister(host, moduleId === 'M01' ? 'customers' : 'administration');
+       if(moduleId==='M10'&&boot.can_manage_roles)host.page.add_inner_button('Tài khoản & vai trò',()=>roleUsers());
+     } else if (['M05','M06','M07','M09'].includes(moduleId)) {
+--- before/apps/smart_helpdesk/smart_helpdesk/public/js/staff_common.js
++++ after/apps/smart_helpdesk/smart_helpdesk/public/js/staff_common.js
+@@ -1,6 +1,7 @@
+ window.SHD={
+   el(tag,text,className){const node=document.createElement(tag);if(text!=null)node.textContent=text;if(className)node.className=className;return node;},
+   async call(method,args={},type='POST'){const result=await frappe.call({method,args,type});return result.message;},
++  async read(method,args={}){const response=await fetch('/api/method/'+method,{method:'POST',headers:{'Content-Type':'application/json','X-Frappe-CSRF-Token':frappe.csrf_token},body:JSON.stringify(args)});if(!response.ok)throw new Error(response.status===403?'Không có quyền đọc hồ sơ này hoặc quyền đã thay đổi.':'Không đọc được dữ liệu. Vui lòng thử lại.');const result=await response.json();return result.message;},
+   error(error){try{const messages=JSON.parse(error?._server_messages||error?.responseJSON?._server_messages||'[]');if(messages.length){const parsed=JSON.parse(messages[0]);const div=document.createElement('div');div.innerHTML=parsed.message;return div.textContent;}}catch{}return error?.message||'Không thực hiện được. Kiểm tra quyền, dữ liệu và trạng thái hồ sơ.';},
+   link(text,href){const a=this.el('a',text);a.href=window.shd_workspace_url?.(href)||href;return a;},
+   button(text,callback,secondary=false){const b=this.el('button',text,secondary?'shd-secondary':'');b.type='button';b.addEventListener('click',callback);return b;},
+--- before/apps/smart_helpdesk/smart_helpdesk/public/js/tech_source.js
++++ after/apps/smart_helpdesk/smart_helpdesk/public/js/tech_source.js
+@@ -0,0 +1,19 @@
++frappe.ready(async () => {
++  const host=document.querySelector('#tech-source');
++  if(!host)return;
++  const ui=SHD;
++  try {
++    const result=await ui.read('smart_helpdesk.tech_api.source',{doctype:host.dataset.doctype,name:host.dataset.name});
++    host.replaceChildren(ui.link('← Công việc của tôi','/tech?view=work'),ui.el('h1',host.dataset.doctype));
++    host.append(ui.el('p',result.doc.name,'shd-code'));
++    const values=ui.el('dl',null,'shd-work-details');
++    for(const field of result.fields){
++      const value=result.doc[field.fieldname];
++      if(value==null||value==='')continue;
++      const item=ui.el('div');item.append(ui.el('dt',field.label));
++      const content=ui.el('dd',typeof value==='object'?JSON.stringify(value,null,2):String(value));
++      content.style.whiteSpace='pre-wrap';content.style.overflowWrap='anywhere';item.append(content);values.append(item);
++    }
++    host.append(values);
++  }catch(error){host.replaceChildren(ui.link('← Công việc của tôi','/tech?view=work'),ui.el('h1','Không đọc được hồ sơ'),ui.el('p',ui.error(error),'shd-error'));}
++});
+--- before/apps/smart_helpdesk/smart_helpdesk/public/js/work.js
++++ after/apps/smart_helpdesk/smart_helpdesk/public/js/work.js
+@@ -1,66 +1,141 @@
+-frappe.ready(async()=>{
++frappe.ready(async () => {
+   if(document.querySelector('[data-work-enabled]')?.dataset.workEnabled!=='1')return;
+-  const ui=SHD,list=document.querySelector('#work-list'),message=document.querySelector('#work-message'),form=document.querySelector('#work-form');let current,request,selectedAction;
+-  const fields={start_visit:['occurred_at'],finish_visit:['visit','occurred_at','outcome','evidence','completed'],log_time:['visit','hours','billable_hours'],consume:['visit','reservation','quantity'],restore:['occurred_at','outcome','metric','value']};
+-  function changed(){for(const label of form.querySelectorAll('[data-work-field]')){const show=fields[form.elements.command.value].includes(label.dataset.workField);label.hidden=!show;label.querySelector('input,select,textarea').required=show;}request=null;}
+-  function choose(row, trigger) {
+-    current = row;
+-    selectedAction = trigger;
+-    form.reset();
+-    document.querySelector('#work-action').hidden = false;
+-    form.elements.work_order_id.value = row.name;
+-    ui.select(form.elements.visit, row.visits, visit => visit.name + ' · ' + visit.status, visit => visit.name);
+-    ui.select(form.elements.reservation, row.reservations || [],
+-      reservation => reservation.item + ' · còn ' + reservation.remaining_qty + ' · ' + reservation.name,
+-      reservation => reservation.name);
+-    const active = row.visits.find(visit => visit.status === 'Started');
+-    if (active) form.elements.visit.value = active.name;
+-    form.elements.occurred_at.value = ui.localTime();
+-    form.elements.completed.value = 'true';
+-    form.elements.command.value = active ? 'finish_visit' : 'start_visit';
+-    changed();
+-    ui.focus(document.querySelector('#work-action h2'));
++  const ui=SHD, list=document.querySelector('#work-list'), message=document.querySelector('#work-message');
++  const form=document.querySelector('#work-form'), detail=document.querySelector('#work-detail');
++  const listSection=document.querySelector('#assigned-work-section'), actionSection=document.querySelector('#work-action');
++  const labels={start_visit:'Bắt đầu lượt tác nghiệp',finish_visit:'Kết thúc lượt tác nghiệp',log_time:'Ghi giờ công',consume:'Ghi tiêu hao vật tư',restore:'Xác nhận khôi phục',complete_pm:'Ghi nhận checklist bảo trì'};
++  const fields={start_visit:['occurred_at'],finish_visit:['visit','occurred_at','outcome','evidence','completed'],log_time:['visit','hours','billable_hours'],consume:['visit','reservation','quantity'],restore:['occurred_at','outcome','metric','value'],complete_pm:['occurred_at']};
++  let current, request, revision=0, selectedAction;
++  const states={Planned:'Đã lập kế hoạch',Assigned:'Đã phân công','In progress':'Đang thực hiện','Technically complete':'Hoàn tất kỹ thuật','Customer accepted':'Khách đã nghiệm thu',Closed:'Đã đóng',Cancelled:'Đã hủy',Held:'Đang giữ','Partially consumed':'Đã dùng một phần',Consumed:'Đã dùng hết',Transferred:'Đã bàn giao',Released:'Đã giải phóng'};
++  const time=value=>{const m=String(value||'').match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}:\d{2})/);return m?m[3]+'/'+m[2]+'/'+m[1]+' · '+m[4]:'Chưa có lịch';};
++  const nowInput=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,23);};
++  form.elements.occurred_at.step='0.001';
++
++  function changed() {
++    const command=form.elements.command.value;
++    for(const label of form.querySelectorAll('[data-work-field]')){
++      const show=(fields[command]||[]).includes(label.dataset.workField);
++      label.hidden=!show;label.querySelector('input,select,textarea').required=show;
++    }
++    const visits=(current?.visits||[]).filter(v=>v.technician===frappe.session.user&&(command==='log_time'?['Completed','Incomplete'].includes(v.status):v.status==='Started'));
++    ui.select(form.elements.visit,visits,v=>v.name+' · '+v.status,v=>v.name);
++    ui.select(form.elements.reservation,(current?.reservations||[]).filter(r=>r.can_consume),
++      r=>r.item_name+' · còn '+r.remaining_qty+' '+(r.uom||'')+' · '+r.warehouse,r=>r.name);
++    const pmPanel=document.querySelector('#work-pm-checklist');pmPanel.hidden=command!=='complete_pm';
++    pmPanel.querySelectorAll('input,select,textarea').forEach(input=>{input.disabled=pmPanel.hidden;});
++    if(command==='complete_pm')renderPM();
++    request=null;
+   }
+-  function formatSchedule(startsAt, endsAt){
+-    if(!startsAt)return 'Chưa có lịch';
+-    const start = new Date(startsAt.replace(' ','T'));
+-    const end = new Date(endsAt?.replace(' ','T'));
+-    if(Number.isNaN(start.getTime()))return startsAt;
+-    const day = value => value.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'});
+-    const time = value => value.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+-    const label = day(start)+' · '+time(start);
+-    if(Number.isNaN(end.getTime()))return label;
+-    return label+' đến '+(day(start)===day(end)?time(end):day(end)+' · '+time(end));
++  function renderPM() {
++    const host=document.querySelector('#work-pm-steps');host.replaceChildren();
++    for(const step of current.pm?.checklist||[]){
++      const block=ui.el('fieldset');block.dataset.key=step.key;block.append(ui.el('legend',step.label||step.title||step.key));
++      const label=ui.el('label','Kết quả'),select=ui.el('select');select.name='pm-result';select.required=true;
++      ui.select(select,[['','Chọn kết quả'],['Passed','Đạt'],['Abnormal','Bất thường'],['Not applicable','Không áp dụng'],['Not performed','Chưa thực hiện']],r=>r[1],r=>r[0]);label.append(select);block.append(label);
++      if(step.unit){const measured=ui.el('label','Giá trị đo ('+step.unit+')'),input=ui.el('input');input.type='number';input.step='any';input.name='pm-value';measured.append(input);block.append(measured);}
++      const reasonLabel=ui.el('label','Ghi chú / lý do'),reason=ui.el('textarea');reason.name='pm-reason';reasonLabel.append(reason);block.append(reasonLabel);
++      select.onchange=()=>{const value=block.querySelector('[name=pm-value]');if(value)value.required=['Passed','Abnormal'].includes(select.value);reason.required=['Not applicable','Not performed'].includes(select.value);updateFinding();};
++      host.append(block);
++    }
++    form.elements.finding_owner.value=current.pm?.service_owner||'';
++    form.elements.finding_due.value=ui.localTime(new Date(Date.now()+86400000));updateFinding();
+   }
+-  async function refresh(){
+-    const {work_orders: orders}=await ui.call('smart_helpdesk.agent_api.my_work',{},'GET');
+-    const labels={Planned:'Đã lập kế hoạch',Assigned:'Đã phân công','In progress':'Đang thực hiện',
+-      'Technically complete':'Hoàn tất kỹ thuật','Customer accepted':'Khách đã nghiệm thu',Closed:'Đã đóng',Cancelled:'Đã hủy'};
++  function updateFinding(){const abnormal=[...document.querySelectorAll('[name=pm-result]')].some(input=>input.value==='Abnormal');document.querySelector('#work-pm-finding').hidden=!abnormal;for(const key of ['finding_description','finding_owner','finding_due'])form.elements[key].required=abnormal;}
++  function table(host,title,rows,columns) {
++    host.append(ui.el('h4',title));
++    if(!rows.length){host.append(ui.el('p','Chưa có ghi nhận trong phạm vi được phép.','shd-empty'));return;}
++    const scroll=ui.el('div',null,'shd-web-record-scroll');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label',title);
++    const view=ui.el('table',null,'shd-web-table'), head=ui.el('tr');
++    for(const [label] of columns){const th=ui.el('th',label);th.scope='col';head.append(th);}
++    const thead=ui.el('thead');thead.append(head);view.append(thead);
++    const body=ui.el('tbody');
++    for(const row of rows){const line=ui.el('tr');for(const [,key] of columns)line.append(ui.el('td',row[key]??'—'));body.append(line);}
++    view.append(body);scroll.append(view);host.append(scroll);
++  }
++  function showForm() {
++    if(!current?.allowed_actions.length)return;
++    form.reset();request=null;
++    ui.select(form.elements.command,current.allowed_actions,name=>labels[name],name=>name);
++    const preferred=current.allowed_actions.includes('finish_visit')?'finish_visit':current.allowed_actions[0];
++    form.elements.command.value=preferred;form.elements.work_order_id.value=current.order.name;
++    form.elements.occurred_at.value=nowInput();form.elements.completed.value='true';
++    changed();actionSection.hidden=false;ui.focus(actionSection.querySelector('h2'));
++  }
++  async function openWork(name,trigger) {
++    const turn=++revision;message.textContent='Đang đọc công việc…';selectedAction=trigger;
++    try {
++      const data=await ui.read('smart_helpdesk.tech_api.work_detail',{work_order_id:name});
++      if(turn!==revision)return;
++      current=data;request=null;actionSection.hidden=true;listSection.hidden=true;detail.hidden=false;
++      document.querySelector('#work-detail-title').textContent=data.order.scope;
++      document.querySelector('#work-detail-context').textContent=data.order.customer+' · '+(states[data.order.status]||data.order.status);
++      document.querySelector('#work-detail-facts').replaceChildren(ui.payloadTable({
++        'Mã công việc':data.order.name,'Địa điểm':data.order.site,'Bắt đầu dự kiến':time(data.order.scheduled_start),'Kết thúc dự kiến':time(data.order.scheduled_end)
++      }));
++      const materials=document.querySelector('#work-materials');materials.replaceChildren();
++      table(materials,'Vật tư được cấp',data.reservations.map(r=>({...r,remaining:r.remaining_qty+' '+(r.uom||''),state:r.expired?'Đã quá hạn':states[r.status]||r.status})),
++        [['Vật tư','item_name'],['Kho cấp / vị trí','warehouse'],['Còn trên phiếu','remaining'],['Trạng thái','state']]);
++      table(materials,'Tiêu hao đã ghi nhận',data.uses.map(r=>({...r,used:r.quantity+' '+(r.uom||'')})),[['Vật tư','item_name'],['Đã dùng','used'],['Lượt làm việc','visit']]);
++      if(data.pm){
++        const results={Passed:'Đạt',Abnormal:'Bất thường','Not applicable':'Không áp dụng','Not performed':'Chưa thực hiện'};
++        const rows=data.pm.checklist.map(step=>{const observed=data.pm.observations.find(row=>row.key===step.key);return {label:step.label||step.title||step.key,result:observed?results[observed.result]||observed.result:'Chưa ghi nhận',value:observed?.value!=null?observed.value+' '+(observed.unit||''):'—',reason:observed?.reason||'—'};});
++        table(materials,'Checklist bảo trì',rows,[['Nội dung','label'],['Kết quả','result'],['Giá trị đo','value'],['Ghi chú','reason']]);
++      }
++      if(data.has_more)materials.append(ui.el('p','Hồ sơ dài đang hiển thị 100 dòng mỗi nhóm. Liên hệ điều phối để đối chiếu phần lịch sử còn lại.'));
++      document.querySelector('#work-record').hidden=!data.allowed_actions.length;
++      history.replaceState(null,'','/tech?'+new URLSearchParams({view:'work',work_order_id:name}));
++      message.textContent='';ui.focus(document.querySelector('#work-detail-title'));
++    } catch(error){message.textContent=ui.error(error);ui.focus(message);}
++  }
++  async function refresh() {
++    const {work_orders:orders}=await ui.call('smart_helpdesk.agent_api.my_work',{},'GET');
++    const stateLabels={Assigned:'Đã phân công','In progress':'Đang thực hiện','Technically complete':'Hoàn tất kỹ thuật','Customer accepted':'Khách đã nghiệm thu',Closed:'Đã đóng',Cancelled:'Đã hủy'};
+     const cards=orders.map(row=>{
+-      const article=ui.el('article',null,'shd-panel shd-work-card');
+-      const header=ui.el('div',null,'shd-panel-head');
+-      header.append(ui.el('h3',row.scope),ui.badge(row.status,labels[row.status]||row.status));
+-      const facts=ui.el('dl',null,'shd-work-details');
+-      const schedule=formatSchedule(row.scheduled_start,row.scheduled_end);
+-      for(const [title,value] of [['Khách hàng',row.customer],['Lịch hẹn',schedule]]){
+-        const fact=ui.el('div');
+-        fact.append(ui.el('dt',title),ui.el('dd',value));
+-        facts.append(fact);
+-      }
++      const article=ui.el('article',null,'shd-panel shd-work-card'),header=ui.el('div',null,'shd-panel-head');
++      header.append(ui.el('h3',row.scope),ui.badge(row.status,stateLabels[row.status]||row.status));
++      const facts=ui.el('p',row.customer+' · '+time(row.scheduled_start)+(row.scheduled_end?' đến '+time(row.scheduled_end):''));
+       const actions=ui.el('div',null,'shd-actions');
+-      if(['Assigned','In progress'].includes(row.status))actions.append(ui.button('Ghi nhận thực hiện',event=>choose(row,event.currentTarget)));
+-      actions.append(ui.link('Xem hồ sơ '+row.name,'/desk/shd-work-order/'+encodeURIComponent(row.name)));
+-      article.append(header,facts,actions);
+-      return article;
++      actions.append(ui.button('Chi tiết công việc',event=>openWork(row.name,event.currentTarget)));
++      article.append(header,facts,actions);return article;
+     });
+     list.replaceChildren(...(cards.length?cards:[ui.el('p','Chưa có công việc được phân công.','shd-empty')]));
+-    list.removeAttribute('aria-busy');
+-    document.querySelector('#work-count').textContent=cards.length+' công việc';
++    list.removeAttribute('aria-busy');document.querySelector('#work-count').textContent=cards.length+' công việc';
+   }
+-  document.querySelector('#work-cancel').addEventListener('click',()=>{
+-    document.querySelector('#work-action').hidden=true;
+-    if(selectedAction?.isConnected)ui.focus(selectedAction);
++  document.querySelector('#work-back').onclick=()=>{
++    ++revision;detail.hidden=true;actionSection.hidden=true;listSection.hidden=false;current=null;request=null;
++    history.replaceState(null,'','/tech?view=work');
++    if(selectedAction?.isConnected)ui.focus(selectedAction);else ui.focus(document.querySelector('.shd-page-head h1'));
++  };
++  document.querySelector('#work-record').onclick=showForm;
++  document.querySelector('#work-cancel').onclick=()=>{actionSection.hidden=true;ui.focus(document.querySelector('#work-detail-title'));};
++  form.elements.command.addEventListener('change',changed);
++  form.addEventListener('submit',async event=>{
++    event.preventDefault();if(!form.reportValidity()||!current)return;
++    const command=form.elements.command.value,payload={};
++    if(['start_visit','restore'].includes(command))payload.work_order_id=current.order.name;else payload.visit=form.elements.visit.value;
++    if(fields[command].includes('occurred_at'))payload.occurred_at=ui.iso(form.elements.occurred_at.value);
++    if(command==='finish_visit')Object.assign(payload,{outcome:form.elements.outcome.value,evidence:{note:form.elements.evidence.value},completed:form.elements.completed.value==='true'});
++    if(command==='log_time')Object.assign(payload,{hours:form.elements.hours.value,billable_hours:form.elements.billable_hours.value,work_kind:'Labor'});
++    if(command==='consume')Object.assign(payload,{reservation:form.elements.reservation.value,quantity:form.elements.quantity.value});
++    if(command==='restore')Object.assign(payload,{criteria:form.elements.outcome.value,measurements:{[form.elements.metric.value]:Number(form.elements.value.value)}});
++    if(command==='complete_pm'){
++      delete payload.visit;payload.occurrence=current.pm.name;
++      payload.observations=[...document.querySelectorAll('#work-pm-steps fieldset')].map((block,index)=>{const step=current.pm.checklist[index],result=block.querySelector('[name=pm-result]').value;return {key:step.key,result,reason:block.querySelector('[name=pm-reason]').value,...(step.unit&&['Passed','Abnormal'].includes(result)?{value:block.querySelector('[name=pm-value]').value,unit:step.unit}:{})};});
++      payload.findings=payload.observations.some(row=>row.result==='Abnormal')?[{description:form.elements.finding_description.value,severity:form.elements.finding_severity.value,service_owner:form.elements.finding_owner.value,due_at:ui.iso(form.elements.finding_due.value)}]:[];
++    }
++    const binding=JSON.stringify({command,payload});
++    if(!request||request.binding!==binding)request={binding,key:crypto.randomUUID()};
++    const button=form.querySelector('button[type=submit]');button.disabled=true;message.textContent='Đang ghi nhận…';
++    try {
++      const output=await ui.call('smart_helpdesk.api.execute',{command,payload:JSON.stringify(payload),idempotency_key:request.key});
++      request=null;const id=current.order.name;
++      await refresh();await openWork(id);message.textContent='Đã ghi nhận: '+(output.status||output.name);ui.focus(message);
++    } catch(error){message.textContent=ui.error(error);ui.focus(message);}
++    finally{button.disabled=false;}
+   });
+-  form.elements.command.addEventListener('change',changed);form.addEventListener('submit',async event=>{event.preventDefault();if(!form.reportValidity())return;const command=form.elements.command.value,payload={};if(['start_visit','restore'].includes(command))payload.work_order_id=current.name;else payload.visit=form.elements.visit.value;if(fields[command].includes('occurred_at'))payload.occurred_at=ui.iso(form.elements.occurred_at.value);if(command==='finish_visit')Object.assign(payload,{outcome:form.elements.outcome.value,evidence:{note:form.elements.evidence.value},completed:form.elements.completed.value==='true'});if(command==='log_time')Object.assign(payload,{hours:form.elements.hours.value,billable_hours:form.elements.billable_hours.value,work_kind:'Labor'});if(command==='consume')Object.assign(payload,{reservation:form.elements.reservation.value,quantity:form.elements.quantity.value});if(command==='restore')Object.assign(payload,{criteria:form.elements.outcome.value,measurements:{[form.elements.metric.value]:Number(form.elements.value.value)}});const binding=JSON.stringify({command,payload});if(!request||request.binding!==binding)request={binding,key:crypto.randomUUID()};const button=form.querySelector('button[type=submit]');button.disabled=true;message.textContent='Đang ghi nhận…';try{const output=await ui.call('smart_helpdesk.api.execute',{command,payload:JSON.stringify(payload),idempotency_key:request.key});request=null;message.textContent='Đã ghi nhận: '+(output.status||output.name);document.querySelector('#work-action').hidden=true;ui.focus(message);await refresh();}catch(error){message.textContent=ui.error(error);}finally{button.disabled=false;}});
+-  try{await refresh();}catch(error){list.removeAttribute('aria-busy');list.replaceChildren();message.textContent=ui.error(error);}
++  try {
++    await refresh();
++    const requested=new URLSearchParams(location.search).get('work_order_id');
++    if(requested)await openWork(requested);
++  } catch(error){list.removeAttribute('aria-busy');message.textContent=ui.error(error);}
+ });
+--- before/apps/smart_helpdesk/smart_helpdesk/public/js/workspace_shell.js
++++ after/apps/smart_helpdesk/smart_helpdesk/public/js/workspace_shell.js
+@@ -3,6 +3,7 @@
+   if (!path || !String(path).startsWith('/')) return path;
+   const url = new URL(path, location.origin);
+   const parts = url.pathname.split('/').filter(Boolean);
++  const techOnly = typeof document !== 'undefined' && document.querySelector('.shd-web-app')?.dataset.opsAccess === '0';
+   const moduleIds = {'shd-home':'','smart-helpdesk':'','shd-customers':'M01','shd-intake':'M02','shd-dispatch':'M03','shd-maintenance':'M04','shd-materials':'M05','shd-purchasing':'M06','shd-finance':'M07','shd-kpi':'M08','shd-knowledge-catalog':'M09','shd-administration':'M10'};
+   if (parts[0] === 'shd_portal') return '/customer' + url.search + url.hash;
+   if (['shd_agent','shd_work','shd_knowledge'].includes(parts[0])) {
+@@ -12,6 +13,11 @@
+   }
+   if (!['desk','app'].includes(parts[0])) return path;
+   if (parts[1] in moduleIds) {
++    if (techOnly) {
++      url.searchParams.delete('module');
++      url.searchParams.set('view',moduleIds[parts[1]]==='M09'?'knowledge':'work');
++      return '/tech?' + url.searchParams;
++    }
+     if (moduleIds[parts[1]]) url.searchParams.set('module', moduleIds[parts[1]]);
+     return '/ops' + (url.searchParams.size ? '?' + url.searchParams : '');
+   }
+@@ -20,6 +26,11 @@
+     const native = {'sales-invoice':'Sales Invoice','payment-entry':'Payment Entry','stock-entry':'Stock Entry','stock-reconciliation':'Stock Reconciliation','purchase-order':'Purchase Order','purchase-receipt':'Purchase Receipt','material-request':'Material Request'};
+     const doctype = native[name] || (name.startsWith('shd-') ? 'SHD ' + name.slice(4).split('-').map(word => ({pm:'PM',kpi:'KPI',ai:'AI'}[word] || word[0].toUpperCase()+word.slice(1))).join(' ') : null);
+     if (doctype) {
++      if (techOnly) {
++        if (doctype === 'SHD Work Order' && parts[2]) return '/tech?' + new URLSearchParams({view:'work',work_order_id:decodeURIComponent(parts[2])});
++        if (doctype === 'SHD Knowledge' && parts[2]) return '/tech?' + new URLSearchParams({view:'knowledge',knowledge:decodeURIComponent(parts[2])});
++        return '/tech?' + new URLSearchParams({view:'source',doctype,...(parts[2]?{name:decodeURIComponent(parts[2])}:{})});
++      }
+       url.searchParams.set('doctype', doctype);
+       if (parts[2]) url.searchParams.set('name', decodeURIComponent(parts[2]));
+       return '/ops?' + url.searchParams;
+--- before/apps/smart_helpdesk/smart_helpdesk/security.py
++++ after/apps/smart_helpdesk/smart_helpdesk/security.py
+@@ -5,6 +5,7 @@
+ from frappe.utils import get_datetime, now_datetime
+ 
+ from smart_helpdesk.schema import AGENT_RECORDS, INTERNAL, KNOWLEDGE_INDEX_RECORDS, SCHEMAS, SENSITIVE
++from smart_helpdesk.assigned_scope import assigned_technician
+ 
+ 
+ KNOWLEDGE_HISTORY_ROLES = {"AIS Knowledge Reviewer", "AIS Service Manager"}
+@@ -57,6 +58,14 @@
+     if not frappe.db.get_value("User", user, "enabled"):
+         return False
+     user_roles = roles(user)
++    if doc.doctype == "SHD Estimate" and not user_roles.intersection(
++        {"AIS Service Manager", "AIS Billing Accountant", "AIS Dispatcher", "AIS Customer Portal"}
++    ):
++        return False
++    if assigned_technician(user_roles):
++        from smart_helpdesk.assigned_scope import permits as assigned_permits
++        if not assigned_permits(doc, user):
++            return False
+     if doc.doctype == "SHD Knowledge" and action == "read" and not _knowledge_read_allowed(doc, user_roles):
+         return False
+     if doc.doctype == "SHD Knowledge" and action != "read" and doc.status == "Draft" and not user_roles & KNOWLEDGE_HISTORY_ROLES:
+@@ -102,10 +111,6 @@
+         if any(grant.get(key) and grant.get(key) != (doc.name if key == "site" and doc.doctype == "SHD Site" else doc.get(key))
+                for key in ("customer", "site", "warehouse")):
+             continue
+-        if "AIS Field Technician" in user_roles and not user_roles & {"AIS Service Manager", "AIS Dispatcher"}:
+-            wo = doc.name if doc.doctype == "SHD Work Order" else doc.get("work_order")
+-            if wo and frappe.db.get_value("SHD Work Order", wo, "technician") != user:
+-                continue
+         if doc.doctype == "SHD Knowledge" and doc.get("lesson_work_order"):
+             source = frappe.get_doc("SHD Work Order", doc.lesson_work_order)
+             if not permits(source, "read", user) or any(source.get(k) != doc.get(k) for k in ("company", "customer", "site")):
+@@ -213,6 +218,10 @@
+     if not frappe.db.get_value("User", user, "enabled"):
+         return "1=0"
+     user_roles = roles(user)
++    if doctype == "SHD Estimate" and not user_roles.intersection(
++        {"AIS Service Manager", "AIS Billing Accountant", "AIS Dispatcher", "AIS Customer Portal"}
++    ):
++        return "1=0"
+     actor_condition = ""
+     if doctype=="SHD Knowledge" and not user_roles & {"AIS Service Manager","AIS Knowledge Reviewer"}:
+         actor_condition=" AND (`tabSHD Knowledge`.status!='Draft' OR `tabSHD Knowledge`.owner="+frappe.db.escape(user)+")"
+@@ -256,11 +265,11 @@
+             conditions.append(table + ".`" + column + "`=" + frappe.db.escape(grant.get(key)) if column == "name" or meta.has_field(column) else "1=0")
+         alternatives.append("(" + " AND ".join(conditions) + ")")
+     condition = "(" + " OR ".join(alternatives) + ")" if alternatives else "1=0"
+-    if "AIS Field Technician" in user_roles and not user_roles & {"AIS Service Manager", "AIS Dispatcher"}:
+-        if doctype == "SHD Work Order":
+-            condition += " AND " + table + ".technician=" + frappe.db.escape(user)
+-        elif meta.has_field("work_order"):
+-            condition += " AND " + table + ".work_order IN (SELECT name FROM `tabSHD Work Order` WHERE technician=" + frappe.db.escape(user) + ")"
++    if assigned_technician(user_roles):
++        from smart_helpdesk.assigned_scope import condition as assigned_condition
++        clause = assigned_condition(doctype, user, lambda key: table + ".`" + key + "`")
++        if clause:
++            condition += " AND (" + clause + ")"
+     if doctype == "SHD Knowledge":
+         if not user_roles & KNOWLEDGE_HISTORY_ROLES:
+             at = frappe.db.escape(str(now_datetime()))
+--- before/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/shd_administration.json
++++ after/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/shd_administration.json
+@@ -5,5 +5,12 @@
+  "module": "Smart Helpdesk",
+  "standard": "Yes",
+  "title": "Quản trị & kiểm soát",
+- "roles": [{"role": "AIS Service Manager"}]
++ "roles": [
++  {
++   "role": "AIS Service Manager"
++  },
++  {
++   "role": "System Manager"
++  }
++ ]
+ }
+--- before/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_case/shd_case.json
++++ after/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_case/shd_case.json
+@@ -6,10 +6,17 @@
+  "standard": "Yes",
+  "title": "Tổng quan ca",
+  "roles": [
+-  {"role": "AIS Warehouse Keeper"},
+-  {"role": "AIS Purchasing"},
+-  {"role": "AIS Dispatcher"},
+-  {"role": "AIS Field Technician"},
+-  {"role": "AIS Service Manager"}
++  {
++   "role": "AIS Service Manager"
++  },
++  {
++   "role": "AIS Dispatcher"
++  },
++  {
++   "role": "AIS Warehouse Keeper"
++  },
++  {
++   "role": "AIS Purchasing"
++  }
+  ]
+ }
+--- before/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/shd_customers.json
++++ after/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/shd_customers.json
+@@ -5,5 +5,12 @@
+  "module": "Smart Helpdesk",
+  "standard": "Yes",
+  "title": "Khách hàng & hợp đồng",
+- "roles": [{"role": "AIS Service Manager"}, {"role": "AIS Dispatcher"}]
++ "roles": [
++  {
++   "role": "AIS Service Manager"
++  },
++  {
++   "role": "AIS Dispatcher"
++  }
++ ]
+ }
+--- before/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_dispatch/shd_dispatch.json
++++ after/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_dispatch/shd_dispatch.json
+@@ -1,13 +1,16 @@
+ {
+-  "doctype": "Page",
+-  "name": "shd-dispatch",
+-  "page_name": "shd-dispatch",
+-  "module": "Smart Helpdesk",
+-  "standard": "Yes",
+-  "title": "Điều phối & tác nghiệp",
+-  "roles": [
+-    {"role": "AIS Service Manager"},
+-    {"role": "AIS Dispatcher"},
+-    {"role": "AIS Field Technician"}
+-  ]
++ "doctype": "Page",
++ "name": "shd-dispatch",
++ "page_name": "shd-dispatch",
++ "module": "Smart Helpdesk",
++ "standard": "Yes",
++ "title": "Điều phối & tác nghiệp",
++ "roles": [
++  {
++   "role": "AIS Service Manager"
++  },
++  {
++   "role": "AIS Dispatcher"
++  }
++ ]
+ }
+--- before/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_finance/shd_finance.json
++++ after/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_finance/shd_finance.json
+@@ -7,10 +7,10 @@
+  "title": "Đối soát và công nợ",
+  "roles": [
+   {
+-   "role": "AIS Billing Accountant"
++   "role": "AIS Service Manager"
+   },
+   {
+-   "role": "AIS Service Manager"
++   "role": "AIS Billing Accountant"
+   }
+  ]
+ }
+--- before/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/shd_home.json
++++ after/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/shd_home.json
+@@ -6,12 +6,26 @@
+  "standard": "Yes",
+  "title": "Trang chủ Smart Helpdesk",
+  "roles": [
+-  {"role": "AIS Service Manager"},
+-  {"role": "AIS Dispatcher"},
+-  {"role": "AIS Field Technician"},
+-  {"role": "AIS Warehouse Keeper"},
+-  {"role": "AIS Purchasing"},
+-  {"role": "AIS Billing Accountant"},
+-  {"role": "AIS Knowledge Reviewer"}
++  {
++   "role": "AIS Service Manager"
++  },
++  {
++   "role": "AIS Dispatcher"
++  },
++  {
++   "role": "AIS Warehouse Keeper"
++  },
++  {
++   "role": "AIS Purchasing"
++  },
++  {
++   "role": "AIS Billing Accountant"
++  },
++  {
++   "role": "AIS Knowledge Reviewer"
++  },
++  {
++   "role": "System Manager"
++  }
+  ]
+ }
+--- before/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_intake/shd_intake.json
++++ after/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_intake/shd_intake.json
+@@ -1,17 +1,16 @@
+ {
+-  "doctype": "Page",
+-  "name": "shd-intake",
+-  "page_name": "shd-intake",
+-  "module": "Smart Helpdesk",
+-  "standard": "Yes",
+-  "title": "Tiếp nhận & SLA",
+-  "roles": [
+-    {"role": "AIS Service Manager"},
+-    {"role": "AIS Dispatcher"},
+-    {"role": "AIS Field Technician"},
+-    {"role": "AIS Warehouse Keeper"},
+-    {"role": "AIS Purchasing"},
+-    {"role": "AIS Billing Accountant"},
+-    {"role": "AIS Knowledge Reviewer"}
+-  ]
++ "doctype": "Page",
++ "name": "shd-intake",
++ "page_name": "shd-intake",
++ "module": "Smart Helpdesk",
++ "standard": "Yes",
++ "title": "Tiếp nhận & SLA",
++ "roles": [
++  {
++   "role": "AIS Service Manager"
++  },
++  {
++   "role": "AIS Dispatcher"
++  }
++ ]
+ }
+--- before/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_knowledge/shd_knowledge.json
++++ after/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_knowledge/shd_knowledge.json
+@@ -1,22 +1,19 @@
+ {
+-  "doctype": "Page",
+-  "name": "shd-knowledge",
+-  "page_name": "shd-knowledge",
+-  "module": "Smart Helpdesk",
+-  "standard": "Yes",
+-  "title": "Legacy knowledge page",
+-  "roles": [
+-    {
+-      "role": "AIS Knowledge Reviewer"
+-    },
+-    {
+-      "role": "AIS Field Technician"
+-    },
+-    {
+-      "role": "AIS Dispatcher"
+-    },
+-    {
+-      "role": "AIS Service Manager"
+-    }
+-  ]
+-}+ "doctype": "Page",
++ "name": "shd-knowledge",
++ "page_name": "shd-knowledge",
++ "module": "Smart Helpdesk",
++ "standard": "Yes",
++ "title": "Legacy knowledge page",
++ "roles": [
++  {
++   "role": "AIS Service Manager"
++  },
++  {
++   "role": "AIS Dispatcher"
++  },
++  {
++   "role": "AIS Knowledge Reviewer"
++  }
++ ]
++}
+--- before/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_knowledge_catalog/shd_knowledge_catalog.json
++++ after/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_knowledge_catalog/shd_knowledge_catalog.json
+@@ -1,22 +1,19 @@
+ {
+-  "doctype": "Page",
+-  "name": "shd-knowledge-catalog",
+-  "page_name": "shd-knowledge-catalog",
+-  "module": "Smart Helpdesk",
+-  "standard": "Yes",
+-  "title": "Catalog tri thức",
+-  "roles": [
+-    {
+-      "role": "AIS Knowledge Reviewer"
+-    },
+-    {
+-      "role": "AIS Field Technician"
+-    },
+-    {
+-      "role": "AIS Dispatcher"
+-    },
+-    {
+-      "role": "AIS Service Manager"
+-    }
+-  ]
+-}+ "doctype": "Page",
++ "name": "shd-knowledge-catalog",
++ "page_name": "shd-knowledge-catalog",
++ "module": "Smart Helpdesk",
++ "standard": "Yes",
++ "title": "Catalog tri thức",
++ "roles": [
++  {
++   "role": "AIS Service Manager"
++  },
++  {
++   "role": "AIS Dispatcher"
++  },
++  {
++   "role": "AIS Knowledge Reviewer"
++  }
++ ]
++}
+--- before/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_kpi/shd_kpi.json
++++ after/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_kpi/shd_kpi.json
+@@ -1,19 +1,19 @@
+ {
+-  "doctype": "Page",
+-  "name": "shd-kpi",
+-  "page_name": "shd-kpi",
+-  "module": "Smart Helpdesk",
+-  "standard": "Yes",
+-  "title": "Báo cáo & KPI",
+-  "roles": [
+-    {
+-      "role": "AIS Service Manager"
+-    },
+-    {
+-      "role": "AIS Billing Accountant"
+-    },
+-    {
+-      "role": "AIS Dispatcher"
+-    }
+-  ]
++ "doctype": "Page",
++ "name": "shd-kpi",
++ "page_name": "shd-kpi",
++ "module": "Smart Helpdesk",
++ "standard": "Yes",
++ "title": "Báo cáo & KPI",
++ "roles": [
++  {
++   "role": "AIS Service Manager"
++  },
++  {
++   "role": "AIS Dispatcher"
++  },
++  {
++   "role": "AIS Billing Accountant"
++  }
++ ]
+ }
+--- before/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_maintenance/shd_maintenance.json
++++ after/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_maintenance/shd_maintenance.json
+@@ -1,31 +1,16 @@
+ {
+-  "doctype": "Page",
+-  "name": "shd-maintenance",
+-  "page_name": "shd-maintenance",
+-  "module": "Smart Helpdesk",
+-  "standard": "Yes",
+-  "title": "Thiết bị & bảo trì",
+-  "roles": [
+-    {
+-      "role": "AIS Service Manager"
+-    },
+-    {
+-      "role": "AIS Dispatcher"
+-    },
+-    {
+-      "role": "AIS Field Technician"
+-    },
+-    {
+-      "role": "AIS Warehouse Keeper"
+-    },
+-    {
+-      "role": "AIS Purchasing"
+-    },
+-    {
+-      "role": "AIS Billing Accountant"
+-    },
+-    {
+-      "role": "AIS Knowledge Reviewer"
+-    }
+-  ]
++ "doctype": "Page",
++ "name": "shd-maintenance",
++ "page_name": "shd-maintenance",
++ "module": "Smart Helpdesk",
++ "standard": "Yes",
++ "title": "Thiết bị & bảo trì",
++ "roles": [
++  {
++   "role": "AIS Service Manager"
++  },
++  {
++   "role": "AIS Dispatcher"
++  }
++ ]
+ }
+--- before/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_materials/shd_materials.json
++++ after/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_materials/shd_materials.json
+@@ -7,16 +7,13 @@
+  "title": "Vật tư và giữ chỗ",
+  "roles": [
+   {
+-   "role": "AIS Warehouse Keeper"
++   "role": "AIS Service Manager"
+   },
+   {
+    "role": "AIS Dispatcher"
+   },
+   {
+-   "role": "AIS Field Technician"
+-  },
+-  {
+-   "role": "AIS Service Manager"
++   "role": "AIS Warehouse Keeper"
+   }
+  ]
+ }
+--- before/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_purchasing/shd_purchasing.json
++++ after/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_purchasing/shd_purchasing.json
+@@ -7,16 +7,16 @@
+  "title": "Nhu cầu và mua hàng",
+  "roles": [
+   {
+-   "role": "AIS Purchasing"
++   "role": "AIS Service Manager"
++  },
++  {
++   "role": "AIS Dispatcher"
+   },
+   {
+    "role": "AIS Warehouse Keeper"
+   },
+   {
+-   "role": "AIS Dispatcher"
+-  },
+-  {
+-   "role": "AIS Service Manager"
++   "role": "AIS Purchasing"
+   }
+  ]
+ }
+--- before/apps/smart_helpdesk/smart_helpdesk/tech_api.py
++++ after/apps/smart_helpdesk/smart_helpdesk/tech_api.py
+@@ -0,0 +1,98 @@
++"""Assigned work and field-safe source views for the technician workspace."""
++import frappe
++from frappe.utils import get_datetime, now_datetime
++
++from smart_helpdesk.security import permits
++from smart_helpdesk.workspaces import require
++
++SOURCES = {"SHD Work Order", "SHD Work Source", "SHD Request", "SHD Incident", "SHD Site", "SHD Equipment",
++           "SHD Agreement", "SHD Entitlement", "SHD Visit", "SHD Time Log", "SHD Acceptance", "SHD Wait Interval",
++           "SHD PM Plan", "SHD PM Occurrence", "SHD Finding", "SHD Material Plan Line", "SHD Reservation",
++           "SHD Material Use", "SHD Material Return", "SHD Knowledge"}
++
++
++@frappe.whitelist(methods=["POST"])
++def source(doctype: str, name: str):
++    require("tech")
++    if doctype not in SOURCES:
++        frappe.throw("Hồ sơ ngoài quyền kỹ thuật.", frappe.PermissionError)
++    from smart_helpdesk.workspace_api import source_record
++    try:
++        return source_record(doctype, name)
++    except frappe.DoesNotExistError:
++        frappe.clear_messages()
++        frappe.throw("Hồ sơ ngoài quyền kỹ thuật.", frappe.PermissionError)
++
++
++def actions(order, visits, reservations):
++    if not permits(order, "operate") or order.status not in {"Assigned", "In progress"}:
++        return []
++    from smart_helpdesk.api import handlers
++    available = {name for name, handler in handlers().items() if handler.allowed_roles.intersection(frappe.get_roles())}
++    started = [v for v in visits if v.status == "Started"]
++    own_started = [v for v in started if v.technician == frappe.session.user]
++    ended = [v for v in visits if v.status in {"Completed", "Incomplete"} and v.technician == frappe.session.user]
++    allowed = []
++    if not started:
++        allowed.append("start_visit")
++    if own_started:
++        allowed.append("finish_visit")
++    if ended:
++        allowed.append("log_time")
++    if own_started and any(r.remaining_qty > 0 and get_datetime(r.expires_at) > now_datetime() and permits(r, "operate") for r in reservations):
++        allowed.append("consume")
++    if order.status == "In progress" and not started and any(v.status == "Completed" for v in visits):
++        allowed.append("restore")
++    return [name for name in allowed if name in available]
++
++
++@frappe.whitelist(methods=["POST"])
++def work_detail(work_order_id: str):
++    require("tech")
++    if "AIS Field Technician" not in frappe.get_roles():
++        frappe.throw("Cần tài khoản kỹ thuật viên được giao việc.", frappe.PermissionError)
++    try:
++        order = frappe.get_doc("SHD Work Order", work_order_id)
++    except frappe.DoesNotExistError:
++        frappe.clear_messages()
++        frappe.throw("Công việc ngoài phạm vi được phân công.", frappe.PermissionError)
++    order.check_permission("read")
++    if order.technician != frappe.session.user:
++        frappe.throw("Công việc ngoài phạm vi được phân công.", frappe.PermissionError)
++    pm = None
++    source = frappe.get_doc("SHD Work Source", order.source)
++    if source.origin_kind == "PM_OCCURRENCE":
++        from smart_helpdesk.core import data
++        period = frappe.get_doc("SHD PM Occurrence", source.pm_occurrence)
++        period.check_permission("read")
++        pm = {"name": period.name, "status": period.status, "checklist": data(period.checklist),
++              "observations": data(period.observations) or [],
++              "service_owner": frappe.db.get_value("SHD PM Plan", period.plan, "service_owner")}
++    visits = frappe.get_list("SHD Visit", filters={"work_order": order.name},
++        fields=["name", "status", "technician", "started_at", "ended_at", "outcome"], order_by="started_at desc", limit_page_length=101)
++    holds = frappe.get_list("SHD Reservation", filters={"work_order": order.name},
++        fields=["name", "status", "item", "warehouse", "quantity", "remaining_qty", "expires_at"], order_by="creation desc", limit_page_length=101)
++    uses = frappe.get_list("SHD Material Use", filters={"work_order": order.name},
++        fields=["name", "item", "warehouse", "quantity", "visit", "creation"], order_by="creation desc", limit_page_length=101)
++    for hold in holds:
++        hold.expired = get_datetime(hold.expires_at) <= now_datetime()
++        proxy = frappe._dict(doctype="SHD Reservation", company=order.company, customer=order.customer,
++            site=order.site, work_order=order.name, warehouse=hold.warehouse)
++        hold.can_consume = hold.status in {"Held", "Partially consumed"} and not hold.expired and hold.remaining_qty > 0 and permits(proxy, "operate")
++    codes = sorted({r.item for r in holds[:100] + uses[:100]})
++    labels = {}
++    for code in codes:
++        labels[code] = frappe.db.get_value("Item", code, ["item_name", "stock_uom"], as_dict=True) or {}
++    for row in holds + uses:
++        row.item_name = labels.get(row.item, {}).get("item_name") or row.item
++        row.uom = labels.get(row.item, {}).get("stock_uom")
++    open_holds = [r for r in holds if r.can_consume]
++    action_holds = [frappe._dict(doctype="SHD Reservation", company=order.company, customer=order.customer,
++        site=order.site, work_order=order.name, **r) for r in open_holds]
++    allowed = actions(order, visits, action_holds)
++    if pm and pm["status"] == "Scheduled" and order.status in {"In progress", "Technically complete", "Customer accepted"} and permits(order, "operate"):
++        allowed.append("complete_pm")
++    return {"order": {key: order.get(key) for key in ("name", "scope", "status", "company", "customer", "site", "technician", "scheduled_start", "scheduled_end")},
++            "visits": visits[:100], "reservations": holds[:100], "uses": uses[:100],
++            "pm": pm, "allowed_actions": allowed,
++            "has_more": len(visits) > 100 or len(holds) > 100 or len(uses) > 100}
+--- before/apps/smart_helpdesk/smart_helpdesk/templates/includes/ops_assets.html
++++ after/apps/smart_helpdesk/smart_helpdesk/templates/includes/ops_assets.html
+@@ -4,4 +4,4 @@
+ <link rel="stylesheet" href="/assets/smart_helpdesk/css/desk.css">
+ <link rel="stylesheet" href="/assets/smart_helpdesk/css/workspaces.css?v=1">
+ {{ include_script('shd_workspace.bundle.js') }}
+-<script src="/assets/smart_helpdesk/js/ops.js?v=4"></script>
++<script src="/assets/smart_helpdesk/js/ops.js?v=6"></script>
+--- before/apps/smart_helpdesk/smart_helpdesk/templates/includes/work_content.html
++++ after/apps/smart_helpdesk/smart_helpdesk/templates/includes/work_content.html
+@@ -3,9 +3,17 @@
+   {% if not named_technician %}<section class="shd-panel"><h2>Cần tài khoản kỹ thuật viên</h2><p>Đăng nhập bằng tài khoản kỹ thuật viên để xem lịch được phân công.</p><button type="button" data-logout>Đổi tài khoản</button></section>{% else %}
+   <p id="work-message" role="status" tabindex="-1" aria-live="polite"></p>
+   <div class="shd-layout shd-work-layout">
+-  <section>
++  <section id="assigned-work-section">
+     <div class="shd-panel-head"><h2>Lịch được phân công</h2><p id="work-count" class="shd-list-status"></p></div>
+     <div id="work-list" class="shd-work-grid" aria-busy="true"><p class="shd-empty">Đang tải công việc…</p></div>
++  </section>
++  <section id="work-detail" class="shd-panel" hidden aria-label="Chi tiết công việc được giao">
++    <button type="button" id="work-back" class="shd-secondary">← Danh sách công việc</button>
++    <h2 id="work-detail-title" tabindex="-1"></h2><p id="work-detail-context"></p>
++    <div id="work-detail-facts"></div>
++    <h3>Vật tư của công việc</h3><p>Vật tư được cấp và lượng đã dùng trong ca này.</p>
++    <div id="work-materials"></div>
++    <button type="button" id="work-record">Ghi nhận thực hiện</button>
+   </section>
+   <section id="work-action" class="shd-panel" hidden><h2 tabindex="-1">Ghi nhận thực hiện</h2><form id="work-form">
+     <label>Công việc<input name="work_order_id" readonly></label>
+@@ -19,6 +27,14 @@
+     <label data-work-field="evidence">Bằng chứng / ghi nhận<textarea name="evidence"></textarea></label>
+     <div class="shd-fields"><label data-work-field="hours">Giờ thực tế<input name="hours" type="number" min="0.01" step="0.01"></label><label data-work-field="billable_hours">Giờ tính phí<input name="billable_hours" type="number" min="0" step="0.01"></label></div>
+     <div class="shd-fields"><label data-work-field="metric">Tên thông số đo<input name="metric" placeholder="Ví dụ: pressure_bar"></label><label data-work-field="value">Giá trị đo<input name="value" type="number" step="any"></label></div>
++    <section id="work-pm-checklist" hidden><h3>Checklist bảo trì</h3><div id="work-pm-steps"></div>
++      <fieldset id="work-pm-finding" hidden><legend>Bất thường cần theo dõi</legend>
++        <label>Mô tả bất thường<textarea name="finding_description"></textarea></label>
++        <label>Mức độ<select name="finding_severity"><option value="Medium">Trung bình</option><option value="High">Cao</option><option value="Critical">Khẩn cấp</option><option value="Low">Thấp</option></select></label>
++        <label>Người phụ trách<input name="finding_owner" readonly></label>
++        <label>Hạn xử lý<input name="finding_due" type="datetime-local"></label>
++      </fieldset>
++    </section>
+     <div class="shd-actions"><button type="submit">Ghi nhận</button><button type="button" id="work-cancel" class="shd-secondary">Hủy</button></div>
+   </form></section>
+   </div>{% endif %}
+--- before/apps/smart_helpdesk/smart_helpdesk/templates/includes/workspace_shell.html
++++ after/apps/smart_helpdesk/smart_helpdesk/templates/includes/workspace_shell.html
+@@ -4,11 +4,11 @@
+ {% block banner %}{% endblock %}
+ {% block style %}
+ <link rel="stylesheet" href="/assets/smart_helpdesk/css/staff_workspace.css?v=1.5">
+-<link rel="stylesheet" href="/assets/smart_helpdesk/css/workspaces.css?v=1">
++<link rel="stylesheet" href="/assets/smart_helpdesk/css/workspaces.css?v=2">
+ <link rel="stylesheet" href="/assets/smart_helpdesk/css/agent_chat.css?v=1">
+ {% endblock %}
+ {% block content %}
+-<div class="shd-workspace shd-web-app" lang="vi">
++<div class="shd-workspace shd-web-app" lang="vi" data-ops-access="{{ 1 if workspace_access.ops else 0 }}">
+ <a class="shd-skip" href="#shd-main">Đến nội dung chính</a>
+ <aside class="shd-sidebar" id="workspace-nav">
+   <a class="shd-brand" href="/app-entry"><span class="shd-brand-mark" aria-hidden="true">AIS</span><strong>Smart HelpDesk</strong></a>
+@@ -21,7 +21,7 @@
+ </div>
+ {% endblock %}
+ {% block script %}
+-<script src="/assets/smart_helpdesk/js/staff_common.js?v=4.1"></script>
+-<script src="/assets/smart_helpdesk/js/workspace_shell.js?v=1"></script>
++<script src="/assets/smart_helpdesk/js/staff_common.js?v=5"></script>
++<script src="/assets/smart_helpdesk/js/workspace_shell.js?v=2"></script>
+ {% if named_staff %}<script src="/assets/smart_helpdesk/js/agent_chat.js?v=1.2"></script>{% endif %}
+ {% endblock %}
+--- before/apps/smart_helpdesk/smart_helpdesk/tests/role_permissions.py
++++ after/apps/smart_helpdesk/smart_helpdesk/tests/role_permissions.py
+@@ -0,0 +1,153 @@
++"""Role, module and assigned-work regressions on the existing synthetic site."""
++import uuid
++import frappe
++
++from smart_helpdesk import workspace_api, workspaces, tech_api, security
++from smart_helpdesk.api import execute
++from smart_helpdesk.schema import ROLES
++
++MODULES = {
++    "AIS Service Manager": set("M%02d" % n for n in range(1, 11)),
++    "AIS Dispatcher": {"M01", "M02", "M03", "M04", "M05", "M06", "M08", "M09"},
++    "AIS Warehouse Keeper": {"M05", "M06"}, "AIS Purchasing": {"M06"},
++    "AIS Billing Accountant": {"M07", "M08"}, "AIS Knowledge Reviewer": {"M09"},
++    "AIS Field Technician": set(), "AIS Customer Portal": set(), "System Manager": {"M10"},
++}
++
++
++def run():
++    if frappe.local.site != "shd-test.full-dev.localhost":
++        raise RuntimeError("Use the existing synthetic full-demo site without recreating it")
++    previous = frappe.session.user
++    checks = {}
++    transient = []
++
++    def denied(fn):
++        try:
++            fn()
++        except frappe.PermissionError:
++            frappe.clear_messages()
++            return True
++        return False
++
++    def actor(label, roles):
++        frappe.set_user("Administrator")
++        name = "policy-" + label + "-" + uuid.uuid4().hex[:10] + "@example.invalid"
++        frappe.get_doc({"doctype":"User", "email":name, "first_name":"Policy "+label,
++            "send_welcome_email":0, "roles":[{"role":role} for role in roles]}).insert(ignore_permissions=True)
++        transient.append(name)
++        return name
++
++    try:
++        frappe.set_user("Administrator")
++        actors = [u for u in frappe.get_all("User", filters={"enabled":1}, pluck="name")
++                  if set(frappe.get_roles(u)).intersection(ROLES)] + ["Guest"]
++        for user in actors:
++            frappe.set_user(user)
++            roles = set(frappe.get_roles())
++            expected = set().union(*(MODULES.get(role,set()) for role in roles))
++            actual = {m["id"] for m in workspace_api.modules()}
++            checks[user+"-modules"] = actual == expected
++            for module_id, _, _, doctype, _, _ in workspace_api.MODULES:
++                if module_id not in expected:
++                    checks[user+"-deny-"+module_id] = denied(lambda:workspace_api.records(doctype))
++            if not expected:
++                checks[user+"-ops-bootstrap-denied"] = denied(workspace_api.bootstrap)
++
++        technician = "demo.tech@example.invalid"
++        frappe.set_user(technician)
++        checks["tech-area-only"] = workspaces.access()=={"customer":False,"tech":True,"ops":False}
++        mine = frappe.get_list("SHD Work Order", fields=["name"], limit_page_length=0)
++        checks["assigned-work-exists"] = bool(mine)
++        for row in mine:
++            detail = tech_api.work_detail(row.name)
++            checks["detail-"+row.name] = detail["order"]["technician"]==technician and all(
++                not ({"unit_cost","cost_rate","valuation_rate","rate"} & set(r)) for r in detail["reservations"]+detail["uses"])
++        for doctype in ["User","File","Sales Invoice","SHD Estimate","SHD Access Grant","Stock Entry"]:
++            checks["tech-source-denied-"+doctype] = denied(lambda:tech_api.source(doctype,"unavailable"))
++
++        frappe.set_user("Administrator")
++        company = frappe.db.get_value("SHD Work Order",mine[0].name,"company")
++        other = next(row for row in frappe.get_all("SHD Work Order",filters={"company":company},
++            fields=["name","technician"]) if row.technician!=technician)
++        equipment = frappe.get_all("SHD Equipment",filters={"company":company},pluck="name")
++        frappe.set_user(technician)
++        visible = set(frappe.get_list("SHD Equipment",pluck="name",limit_page_length=0))
++        for name in set(equipment)-visible:
++            checks["unassigned-equipment-"+name] = denied(lambda:tech_api.source("SHD Equipment",name))
++        checks["other-work-detail-denied"] = denied(lambda:tech_api.work_detail(other.name))
++
++        system = actor("system",["System Manager"])
++        frappe.set_user(system)
++        checks["system-role-modules"] = {m["id"] for m in workspace_api.modules()}=={"M10"}
++        checks["system-role-users"] = isinstance(workspace_api.users()["items"],list)
++        checks["system-no-business-grant"] = denied(lambda:frappe.get_list("SHD Work Order",fields=["name"],limit_page_length=1))
++        mixed = actor("mixed",["AIS Field Technician","AIS Warehouse Keeper"])
++        frappe.set_user(mixed)
++        checks["mixed-modules-union"] = {m["id"] for m in workspace_api.modules()}=={"M05","M06"}
++        checks["mixed-has-tech-and-ops"] = workspaces.access()["tech"] and workspaces.access()["ops"]
++
++        transitioning = actor("transition",["AIS Warehouse Keeper", "Stock User", "Purchase User"])
++        frappe.set_user("Administrator")
++        try:
++            execute("set_workspace_roles", {"user":transitioning,"roles":["AIS Field Technician"]},
++                    "policy-transition-deny-"+uuid.uuid4().hex)
++            checks["role-transition-conflict-blocked"] = False
++        except frappe.ValidationError:
++            frappe.clear_messages()
++            checks["role-transition-conflict-blocked"] = True
++        checks["blocked-transition-unchanged"] = "AIS Warehouse Keeper" in frappe.get_roles(transitioning)
++        payload = {"user":transitioning,"roles":["AIS Field Technician"],"remove_conflicting_native_roles":True}
++        key = "policy-transition-"+uuid.uuid4().hex
++        changed = execute("set_workspace_roles",payload,key)
++        checks["role-transition-revokes-incompatible-native"] = set(changed["removed_native_roles"])=={"Stock User","Purchase User"}
++        checks["role-transition-no-native-elevation"] = not set(frappe.get_roles(transitioning)) & {"Stock User","Purchase User","Accounts User"}
++        checks["role-transition-tech-only"] = workspaces.access(transitioning)=={"customer":False,"tech":True,"ops":False}
++        checks["role-transition-replay"] = execute("set_workspace_roles",payload,key)==changed
++
++        reviewer = actor("tech-reviewer",["AIS Field Technician","AIS Knowledge Reviewer"])
++        frappe.set_user("Administrator")
++        execute("register",{"record_type":"SHD Access Grant","values":{"company":company,"user":reviewer,
++            "resource_type":"All","actions":"read,operate"}},"policy-grant-"+uuid.uuid4().hex)
++        visit=frappe.db.get_value("SHD Visit",{"work_order":mine[0].name},"name")
++        frappe.set_user(reviewer)
++        if visit:
++            payloads={"finish_visit":{"visit":visit,"outcome":"Denied QA","evidence":{"note":"QA"},"occurred_at":"2026-12-12 00:00:00"},
++                      "log_time":{"visit":visit,"hours":1,"billable_hours":0,"work_kind":"Labor"}}
++            for command,payload in payloads.items():
++                checks["mixed-other-actor-denied-"+command]=denied(lambda:execute(command,payload,"policy-denial-"+uuid.uuid4().hex))
++        checks["mixed-other-restore-denied"] = denied(lambda:execute("restore",{"work_order_id":mine[0].name,
++            "criteria":"Denied QA","measurements":{"test":1},"occurred_at":"2026-12-12 00:00:00"},"policy-denial-"+uuid.uuid4().hex))
++        frappe.set_user("Administrator")
++        hold = frappe.db.get_value("SHD Reservation", {"company":company}, ["name","work_order"], as_dict=True)
++        if hold:
++            other_visit = frappe.db.get_value("SHD Visit", {"work_order":hold.work_order}, "name")
++            if other_visit:
++                frappe.set_user(reviewer)
++                checks["mixed-other-consume-denied"] = denied(lambda:execute("consume",{"reservation":hold.name,
++                    "visit":other_visit,"quantity":1},"policy-denial-"+uuid.uuid4().hex))
++        frappe.set_user("Administrator")
++        linked = frappe.db.sql("""SELECT s.pm_occurrence FROM `tabSHD Work Source` s
++            JOIN `tabSHD Work Order` w ON w.source=s.name AND w.package_key='PM_MAIN'
++            WHERE w.company=%s AND s.pm_occurrence IS NOT NULL LIMIT 1""", company)
++        period = linked[0][0] if linked else None
++        if period:
++            # Transaction-only fixture state: exercise assignment before checklist
++            # validation; the outer finally rolls back this and all test writes.
++            frappe.db.set_value("SHD PM Occurrence",period,"status","Scheduled")
++            frappe.set_user(reviewer)
++            checks["mixed-other-pm-denied"] = denied(lambda:execute("complete_pm",{"occurrence":period,
++                "observations":[],"findings":[],"occurred_at":"2026-12-12 00:00:00"},"policy-denial-"+uuid.uuid4().hex))
++        disabled = actor("disabled",["AIS Dispatcher"])
++        frappe.db.set_value("User",disabled,"enabled",0)
++        frappe.set_user(disabled)
++        checks["disabled-no-area"] = not any(workspaces.access().values())
++        checks["disabled-no-ops-api"] = denied(workspace_api.bootstrap)
++        report = {"count":len(checks),"success":all(checks.values()),"checks":checks,
++                  "failures":[name for name,ok in checks.items() if not ok]}
++        return report
++    finally:
++        frappe.db.rollback()
++        for name in transient:
++            frappe.clear_cache(user=name)
++        frappe.set_user(previous)
+--- before/apps/smart_helpdesk/smart_helpdesk/tests/workspaces.py
++++ after/apps/smart_helpdesk/smart_helpdesk/tests/workspaces.py
+@@ -67,10 +67,13 @@
+         frappe.set_user("demo.tech@example.invalid")
+         if not other_work:
+             raise RuntimeError("A work order assigned to another technician is required")
+-        checks["technician_other_source_denied"] = denied(lambda: workspace_api.record("SHD Work Order",other_work[0]))
++        from smart_helpdesk.tech_api import source as tech_source
++        checks["technician_other_source_denied"] = denied(lambda: tech_source("SHD Work Order",other_work[0]))
+         checks["technician_list_assignment_scope"] = all(
+             frappe.db.get_value("SHD Work Order",row.name,"technician") == frappe.session.user
+-            for row in workspace_api.records("SHD Work Order")["items"])
++            for row in frappe.get_list("SHD Work Order",fields=["name"],limit_page_length=0))
++        checks["technician_ops_denied"] = denied(lambda: require("ops"))
++        checks["technician_ops_source_denied"] = denied(lambda: workspace_api.records("SHD Work Order"))
+         frappe.set_user("Administrator")
+         # Pure role combinations use a transaction-local user and native Role
+         # calculation. No credentials or existing account settings are changed.
+--- before/apps/smart_helpdesk/smart_helpdesk/workspace_api.py
++++ after/apps/smart_helpdesk/smart_helpdesk/workspace_api.py
+@@ -7,6 +7,8 @@
+ 
+ 
+ def modules():
++    if not access()["ops"]:
++        return []
+     return [{"id": key, "title": title, "route": route, "doctype": doctype,
+              "description": description}
+             for key, title, route, doctype, _, description in MODULES if _page_allowed(route)]
+@@ -20,7 +22,8 @@
+     # Only the component runtime needed for controls/dialogs; no Desk boot or
+     # workspace startup. Native permission checks remain in each API.
+     return {"user": user, "roles": frappe.get_roles(), "access": access(), "modules": modules(),
+-            "can_manage_roles": frappe.session.user == "Administrator" or "System Manager" in frappe.get_roles(),
++            "can_manage_roles": bool((frappe.session.user == "Administrator" or "System Manager" in frappe.get_roles())
++                                     and frappe.has_permission("User", "read") and frappe.has_permission("User", "write")),
+             "sysdefaults": get_defaults(), "time_zone": {"system": get_system_timezone(),
+                 "user": frappe.db.get_value("User", frappe.session.user, "time_zone") or get_system_timezone()},
+             "lang": frappe.local.lang, "user_info": {}, "docs": [],
+@@ -42,6 +45,8 @@
+     from smart_helpdesk.workspaces import landing
+     for row in rows[:20]:
+         row["workspace_roles"] = [role for role in frappe.get_roles(row.name) if role in ROLES]
++        from smart_helpdesk.workspace_native import MANAGED_NATIVE_ROLES
++        row["managed_native_roles"] = sorted(set(frappe.get_roles(row.name)) & MANAGED_NATIVE_ROLES)
+         row["landing"] = landing(row.name)
+     return {"items":rows[:20],"has_more":len(rows)>20,"roles":ROLES}
+ 
+@@ -88,6 +93,11 @@
+     require("ops")
+     if not _module(doctype):
+         frappe.throw("Hồ sơ ngoài quyền truy cập.", frappe.PermissionError)
++    return source_record(doctype, name)
++
++
++def source_record(doctype, name):
++    """Shared field-safe projection; callers must authorize their source allowlist."""
+     # Apply native document and field-level permissions, including child/native
+     # stock/accounting scope. Never return get_doc as-is.
+     doc = frappe.get_doc(doctype, name)
+--- before/apps/smart_helpdesk/smart_helpdesk/workspace_native.py
++++ after/apps/smart_helpdesk/smart_helpdesk/workspace_native.py
+@@ -88,23 +88,40 @@
+         frappe.throw("Quản trị tài khoản cần quyền quản trị hệ thống native.", frappe.PermissionError)
+ 
+ 
++MANAGED_NATIVE_ROLES = {"Stock User", "Stock Manager", "Purchase User", "Purchase Manager", "Accounts User", "Accounts Manager"}
++NATIVE_ROLE_ALLOWANCE = {
++    "AIS Service Manager": MANAGED_NATIVE_ROLES,
++    "AIS Warehouse Keeper": {"Stock User"},
++    "AIS Purchasing": {"Purchase User"},
++    "AIS Billing Accountant": {"Accounts User"},
++}
++
++
+ @command("System Manager")
+-def set_workspace_roles(user, roles):
+-    """Assign app roles only; retain all unrelated native roles and auth settings."""
++def set_workspace_roles(user, roles, remove_conflicting_native_roles=False):
++    """Do not silently retain stock/finance powers after changing app duties."""
+     from smart_helpdesk.schema import ROLES
+     role_admin()
+     if user in {"Administrator", "Guest", frappe.session.user}:
+         frappe.throw("Không thay vai trò tài khoản hệ thống hoặc tài khoản đang sử dụng.")
+     if not isinstance(roles, list) or any(not isinstance(role,str) or role not in ROLES for role in roles):
+         frappe.throw("Chỉ được chọn vai trò Smart HelpDesk.")
++    if not isinstance(remove_conflicting_native_roles, bool):
++        frappe.throw("Lựa chọn thu hồi quyền native phải là boolean.")
+     doc = frappe.get_doc("User", user, for_update=True)
+     doc.check_permission("write")
+     selected = sorted(set(roles))
+     retained = [row.role for row in doc.roles if row.role not in ROLES]
++    allowed_native = set().union(*(NATIVE_ROLE_ALLOWANCE.get(role, set()) for role in selected))
++    conflicts = sorted(set(retained) & (MANAGED_NATIVE_ROLES - allowed_native)) if selected else []
++    if conflicts and not remove_conflicting_native_roles:
++        frappe.throw("Vai trò mới còn quyền ERP không phù hợp: " + ", ".join(conflicts)
++                     + ". Chọn thu hồi các quyền này trước khi lưu.")
++    retained = [role for role in retained if role not in conflicts]
+     doc.set("roles", [{"role":role} for role in retained + selected])
+     doc.save()
+     if frappe.flags.shd_access_checks is not None:
+         frappe.flags.shd_access_checks.append({"doctype":"User", "name":user, "native_permission":"write"})
+     frappe.clear_cache(user=user)
+     from smart_helpdesk.workspaces import landing
+-    return {"user":user,"roles":selected,"landing":landing(user)}
++    return {"user":user,"roles":selected,"landing":landing(user),"removed_native_roles":conflicts}
+--- before/apps/smart_helpdesk/smart_helpdesk/workspaces.py
++++ after/apps/smart_helpdesk/smart_helpdesk/workspaces.py
+@@ -7,16 +7,18 @@
+ 
+ STAFF_ROLES = set(ROLES) - {"AIS Customer Portal"}
+ TECH_ROLES = {"AIS Field Technician", "AIS Service Manager"}
++OPS_ROLES = (STAFF_ROLES - {"AIS Field Technician"}) | {"System Manager"}
+ 
+ 
+ def access(user=None):
+     user = user or frappe.session.user
+     roles = set(frappe.get_roles(user)) if user != "Guest" else set()
+-    staff = user == "Administrator" or bool(roles & STAFF_ROLES)
++    staff = user == "Administrator" or bool(roles & (STAFF_ROLES | {"System Manager"}))
++    enabled = user == "Guest" or bool(frappe.db.get_value("User", user, "enabled"))
+     return {
+-        "customer": "AIS Customer Portal" in roles and not staff,
+-        "tech": user == "Administrator" or bool(roles & TECH_ROLES),
+-        "ops": staff,
++        "customer": enabled and "AIS Customer Portal" in roles and not staff,
++        "tech": enabled and (user == "Administrator" or bool(roles & TECH_ROLES)),
++        "ops": enabled and (user == "Administrator" or bool(roles & OPS_ROLES)),
+     }
+ 
+ 
+@@ -63,7 +65,7 @@
+         return
+     path = request.path.rstrip("/")
+     if path == "/desk" or path.startswith("/desk/") or path == "/app" or path.startswith("/app/"):
+-        if access()["ops"] or access()["customer"]:
++        if any(access().values()):
+             # Frappe Redirect is handled by the website renderer, which has not
+             # started at before_request. Use the HTTPException response path.
+             from werkzeug.exceptions import HTTPException
+--- before/apps/smart_helpdesk/smart_helpdesk/www/tech.html
++++ after/apps/smart_helpdesk/smart_helpdesk/www/tech.html
+@@ -8,14 +8,16 @@
+ {% block workspace_switch %}{% if workspace_access.ops %}<a class="shd-area-switch" href="/ops">Chuyển sang vận hành</a>{% endif %}{% endblock %}
+ {% block shd_attributes %}data-agent-enabled="{{ 1 if named_staff else 0 }}" data-work-enabled="{{ 1 if named_technician and view == 'work' else 0 }}"{% endblock %}
+ {% block workspace_content %}
+-{% if view == 'assistant' %}{% include "templates/includes/agent_content.html" %}
++{% if view == 'source' %}<section id="tech-source" data-doctype="{{ source_doctype | e }}" data-name="{{ source_name | e }}"><h1>Hồ sơ công việc</h1><p role="status">Đang đọc hồ sơ theo quyền…</p></section>
++{% elif view == 'assistant' %}{% include "templates/includes/agent_content.html" %}
+ {% elif view == 'knowledge' %}{% include "templates/includes/knowledge_content.html" %}
+ {% elif manager_work %}<div id="ops-controller" data-module="M03"><p role="status">Đang tải công việc và lịch điều phối…</p></div>
+ {% else %}{% include "templates/includes/work_content.html" %}{% endif %}
+ {% endblock %}
+ {% block script %}{{ super() }}
+-{% if view == 'assistant' %}<script src="/assets/smart_helpdesk/js/agent.js?v=4.4"></script>
++{% if view == 'source' %}<script src="/assets/smart_helpdesk/js/tech_source.js?v=2"></script>
++{% elif view == 'assistant' %}<script src="/assets/smart_helpdesk/js/agent.js?v=4.4"></script>
+ {% elif view == 'knowledge' %}<script src="/assets/smart_helpdesk/js/knowledge.js?v=4.2"></script>
+ {% elif manager_work %}{% include "templates/includes/ops_assets.html" %}
+-{% else %}<script src="/assets/smart_helpdesk/js/work.js?v=4.1"></script>{% endif %}
++{% else %}<script src="/assets/smart_helpdesk/js/work.js?v=7"></script>{% endif %}
+ {% endblock %}
+--- before/apps/smart_helpdesk/smart_helpdesk/www/tech.py
++++ after/apps/smart_helpdesk/smart_helpdesk/www/tech.py
+@@ -6,13 +6,15 @@
+ def get_context(context):
+     workspace_context(context, "tech")
+     view = frappe.form_dict.get("view", "work")
+-    context.view = view if view in {"work", "assistant", "knowledge"} else "work"
++    context.view = view if view in {"work", "assistant", "knowledge", "source"} else "work"
+     roles = set(frappe.get_roles())
+     context.title = "Không gian kỹ thuật"
+     context.named_staff = bool(staff_intents_for(frappe.session.user, roles))
+     context.named_technician = "AIS Field Technician" in roles and "AIS Service Manager" not in roles
+     context.can_index = frappe.session.user == "Administrator" or "AIS Service Manager" in roles
+     context.manager_work = not context.named_technician
++    context.source_doctype = frappe.form_dict.get("doctype", "")
++    context.source_name = frappe.form_dict.get("name", "")
+     if context.manager_work and context.view == "work":
+         from smart_helpdesk.workspace_api import modules
+         context.workspace_modules = modules()
+--- before/docs/decisions/role-workspaces.md
++++ after/docs/decisions/role-workspaces.md
+@@ -17,9 +17,9 @@
+ role vẫn hợp nhất theo engine hiện có, không tạo một role mới mang mọi quyền.
+ 
+ Customer-only không vào Tech/Ops; Dispatcher/kho/mua/kế toán/reviewer không vào
+-Tech nếu chưa có role kỹ thuật/quản lý. Mọi AIS staff được mở Ops nhưng chỉ
+-thấy module có Page permission thực tế. Manager đổi Tech/Ops bằng liên kết;
+-KTV cũng chỉ thấy các module đã được cấp. Menu không cấp thêm data grants.
++Tech nếu chưa có role kỹ thuật/quản lý. Theo RW-D05, KTV thuần không vào Ops;
++các staff vận hành chỉ thấy module có Page permission thực tế. Manager đổi
++Tech/Ops bằng liên kết. Menu không cấp thêm data grants.
+ Module bị cấm trả 403 cả khi tự nhập URL; mỗi API tiếp tục kiểm native roles,
+ company/customer/site/warehouse, expiry, publication và assignment hiện hành.
+ 
+@@ -77,8 +77,9 @@
+ tương thích với receipt cũ chỉ có SHD scope checks.
+ 
+ M10 thêm UI tài khoản/vai trò chỉ cho Administrator hoặc System Manager có native
+-User permission. `set_workspace_roles` chỉ sửa tám AIS roles, giữ nguyên role
+-native và cấu hình xác thực; không tự cấp Accounts User/Stock User. Cấm sửa
++User permission. `set_workspace_roles` sửa tám AIS roles; RW-D05 bổ sung chặn
++role ERP còn sót và lựa chọn thu hồi rõ ràng, giữ cấu hình xác thực; không tự
++cấp Accounts User/Stock User. Cấm sửa
+ Administrator/Guest/tài khoản đang dùng. Service Manager chỉ có SHD role vẫn
+ cấp/thu hồi phạm vi theo command hiện hữu, không được tự nâng quyền native.
+ Sau đổi role, native User.save và clear-cache cập nhật phân giải điểm đến.
+@@ -128,3 +129,47 @@
+ Kiểm RW12/RW13, native permissions/commands/scope, reference API, giao dịch mới
+ rollback và browser desktop/mobile trước bàn giao. Xem lại khi bổ sung role,
+ quyền native hoặc loại tham chiếu vật tư mới.
++
++## RW-D05 — Đồng bộ quyền khu vực, module, nguồn và thao tác
++
++**Selected — 2026-12-12. Authority:** người dùng yêu cầu sửa toàn bộ phân quyền,
++đặc biệt KTV không được có module kho M05. RW-D04 chưa thu hẹp Page roles nên
++KTV vẫn vào Ops và các vai trò kho/mua/kế toán/reviewer vẫn thấy M02/M04.
++
++Chọn KTV thuần chỉ vào Tech, không Ops/M01–M10. Work có chi tiết ca, vật tư
++được cấp/đã dùng, form ghi nhận và checklist PM; source đọc ngay trong Tech.
++Không trả tồn toàn kho, giá vốn hoặc chứng từ kế toán qua Tech API. Server
++vẫn cho consume đúng phiếu, lượt đang mở, assignment, Inventory operate và
++plan/readiness; việc lập chứng từ kho native tiếp tục qua command hiện hữu.
++Không chuyển tác nghiệp kỹ thuật sang M05 để chữa thiếu màn hình.
++
++Page JSON là nguồn module chuẩn, sync role-only vào Page/Custom Role hiện có
++qua install/migrate; chạy lại không đổi. Một alias Page tri thức cũ trùng slug
++DocType được bỏ kiểm route khi sync vai trò bất biến, không sửa URL/schema.
++Manager M01–M10; Dispatcher M01–M06/M08/M09; Keeper M05/M06; Purchasing M06;
++Accounting M07/M08; Reviewer M09. System Manager không AIS chỉ M10 quản trị
++tài khoản, không tự có data grants. Admin giữ native superuser. Mixed AIS
++staff roles hợp nhất module; thêm Customer/System Manager không tự bỏ assignment
++của Tech thuần. Tài khoản disabled không vào khu vực nào.
++
++List và doc read dùng cùng predicate assignment: WO, lượt, vật tư và nguồn
++request/incident/equipment/site/PM/agreement chỉ theo ca của KTV. Scope grant,
++expiry và field permissions tiếp tục áp dụng. Mixed role có thể được đọc rộng
++hơn, nhưng finish/log/restore/consume/complete_pm vẫn kiểm người được giao;
++ngoại lệ giám sát của Manager, Keeper với consume, Dispatcher với PM giữ theo
++contract. Bỏ tài chính khỏi Tech source allowlist; grant All không tự cho Tech
++đọc Estimate.
++
++Khi đổi AIS role trong M10, sáu native roles kho/mua/kế toán được so với nhiệm
++vụ mới. Có xung đột thì chặn, quản trị phải chọn rõ thu hồi trong cùng command.
++Manager cho phép giữ sáu role này; Keeper Stock User; Purchasing Purchase User;
++Accounting Accounts User; các AIS role còn lại không giữ chúng. Không tự cấp
++role ERP còn thiếu. Role native khác/auth không đổi. Bỏ hết AIS roles giữ ERP
++độc lập như trước. Tham số mới mặc định false tương thích caller cũ nếu không
++có xung đột; receipt replay giữ nguyên kiểm native User write.
++
++Đánh đổi: không cài chính sách cách ly mọi ERP app bằng AIS grants; quyền ERP
++độc lập vẫn do native roles quản trị. Không chọn chỉ ẩn menu vì URL/API/doc
++read vẫn cần bị chặn. Không cấp lại Stock User cho Tech để dùng form vật tư.
++Kiểm RW14–RW17 trên site tổng hợp hiện có, native rollback và Chrome DevTools;
++ca UI ghi dùng ý định mới, lưu source/receipt/ledger, không replay ca cũ.
+--- before/docs/delivery/README.md
++++ after/docs/delivery/README.md
+@@ -8,7 +8,25 @@
+ 
+ ## Ứng dụng theo vai trò — Customer, Tech, Ops
+ 
+-**Kiểm quyền bổ sung theo RW-D04.** Người dùng báo M02 lỗi trình bày và yêu
++**Đồng bộ quyền theo RW-D05 — đã áp dụng trên site8002.** KTV thuần chỉ vào
++Tech, không Ops/M05; vật tư/tiêu hao/checklist PM nằm trong chi tiết ca được
++giao. Page JSON/runtime/Custom Role đã đồng bộ; kho M05/M06, mua M06, kế toán
++M07/M08, reviewer M09, điều phối M01–M06/M08/M09, Manager M01–M10. List/doc
++nguồn kỹ thuật theo cùng assignment predicate; mixed role không ghi kết quả,
++giờ công, tiêu hao/PM cho lượt của KTV khác. M10 chặn ERP role còn sót hoặc
++thu hồi rõ ràng khi đổi AIS duty, không tự nâng quyền native.
++
++[Run chính sách quyền](../evidence/runs/2026-12-12-permissions-policy-001/result.json)
++ghi498 kiểm policy/role/assignment/transition,53 workspace,14 finance,
++4.805 kiểm role/command/source/scope và13.846 native ACL đạt. Chrome DevTools
++đã kiểm tám AIS role, Admin/Guest, mười module, URL/API từ chối, source,
++checklist và mobile. Ca mới `44h8n6i83s` được Tech ghi dùng1 từ phiếu giữ2;
++`MAT-STE-2026-00305` submitted, một SLE giảm1, GL cân bằng, receipt đúng Tech.
++Ca cũ không đổi ngoài Bin của vật tư giảm1 đúng giao dịch; auth không đổi.
++Giới hạn: chưa full browser lifecycle mọi trạng thái M01–M10; PM mới chỉ kiểm
++UI đọc/checklist và native assignment, không gửi hoàn tất PM trên browser.
++
++**Lượt trước — kiểm quyền bổ sung theo RW-D04.** Người dùng báo M02 lỗi trình bày và yêu
+ cầu kiểm kỹ mọi vai trò. Đã dùng Chrome DevTools kết nối thật với site `8002`,
+ sửa CSS bị thiếu ở M02/M03, canvas M03 chia đôi và popup Item khi KTV xem vật tư.
+ Đã bỏ role ERP dư cho17KTV và4tài khoản kho/mua; thay17grant All bằng51grant
+--- before/docs/delivery/c01-c06/acceptance.md
++++ after/docs/delivery/c01-c06/acceptance.md
+@@ -8,7 +8,11 @@
+ 
+ ## Điều kiện chung
+ 
+-Điểm vào ứng dụng hiện theo [RW-D01–03](../../decisions/role-workspaces.md).
++Điểm vào ứng dụng hiện theo [RW-D01–05](../../decisions/role-workspaces.md).
++RW14–RW17 bổ sung KTV chỉ Tech, vật tư/checklist theo assignment, không Ops/M05,
++và chặn ERP role còn sót khi đổi nhiệm vụ. Kết quả/giới hạn ở
++[acceptance ứng dụng](../role-workspaces/acceptance.md); không thay scope/ledger
++hoặc chứng minh toàn bộ giao dịch C bằng kiểm menu.
+ T29–T35 giữ nguyên invariants; lớp web mới dùng command native có giới hạn theo
+ [contract](../role-workspaces/plan.md), kiểm giao dịch/replay/quyền ở RW09 và
+ điều hướng/form ở RW04/05/08. Evidence C cũ không tự trở thành browser evidence
+--- before/docs/delivery/c01-c06/plan.md
++++ after/docs/delivery/c01-c06/plan.md
+@@ -307,7 +307,12 @@
+ key/payload, không bấm lại tạo key mới. Render text có escape, không chèn nội dung
+ SOP/tên chứng từ vào HTML thô. Trình duyệt điện thoại cho thao tác cần phối hợp KTV.
+ 
+-### 8.2 Ma trận quyền mục tiêu, cần A02 xác nhận
++### 8.2 Ma trận quyền mục tiêu
++
++Chính sách khu vực/module và assignment hiện hành được chốt theo yêu cầu người
++dùng tại [RW-D05](../../decisions/role-workspaces.md). KTV thuần dùng vật tư trong
++Tech, không vào Ops/M05; không cần hỏi lại lựa chọn này. Bảng dưới giữ contract
++scope/native nghiệp vụ, không cấp module bằng grant.
+ 
+ | Vai trò | Quyền SHD cần | Native cần theo bước | Phải bị chặn |
+ |---|---|---|---|
+--- before/docs/delivery/role-workspaces/acceptance.md
++++ after/docs/delivery/role-workspaces/acceptance.md
+@@ -16,10 +16,14 @@
+ | RW07 | Desktop và390px: menu, list/detail/form, focus và không tràn toàn trang. | Browser ảnh từng bước. |
+ | RW08 | Thao tác ghi mới qua app, đúng actor/source/receipt; giữ revision/binding/idempotency/transaction. | Browser trước/sau ghi + native/audit. |
+ | RW09 | Submit invoice/partial payment thực sự có GL/outstanding đúng, không xuất kho lần hai, replay không lặp, trái quyền/stale/overpayment bị chặn. | Native MariaDB rollback + browser form; không suy full production accounting. |
+-| RW10 | M10 role admin chỉ native System Manager/Admin; giữ role native/auth, cấm tự nâng quyền/self/system; đổi AIS role cập nhật landing. | Native rollback + browser form. |
++| RW10 | M10 role admin chỉ native System Manager/Admin; giữ auth/native roles phù hợp, role xung đột chỉ thu hồi khi chọn rõ; cấm tự nâng quyền/self/system; đổi AIS role cập nhật landing. | Native rollback + browser form. |
+ | RW11 | Legacy URL chuyển đúng, giữ source parameters; GET Desk của SHD về app; logout về login. | HTTP/browser. |
+ | RW12 | Demo KTV không Stock User/Finance/All, vẫn đọc vật tư ca và consume đúng assignment; Keeper chỉ Stock User, Purchasing chỉ Purchase User ngoài AIS role; grant/role normalize lặp không đổi auth hoặc ledger. | Native real roles, scope/negative matrix, giao dịch mới rollback và browser. |
+ | RW13 | M02 có dòng trắng, M03 danh sách toàn chiều rộng; M05/M06 lấy nhãn/đơn vị theo ca, không popup Item denial hoặc trả cost/valuation; source không hiện field cấm bằng0. | Chrome DevTools CSS/network, API positive/negative và desktop/mobile. |
++| RW14 | KTV thuần chỉ Tech, Ops/M05 và API Ops bị chặn; mọi role/module khớp Page JSON/runtime, sync metadata lặp không đổi. | Native47 actors/Guest + Chrome từng role/URL. |
++| RW15 | Doc/list của KTV chỉ nguồn liên quan assignment; grant All không mở Estimate; mixed role đọc rộng vẫn không ghi lượt/PM của người khác. | Native source/scope và command phủ định. |
++| RW16 | KTV có chi tiết/vật tư/PM trong Tech, consume mới có receipt đúng actor, Stock Entry/SLE đúng một lần; không lộ cost hoặc mở kho. | Browser form trước/sau + native ledger. |
++| RW17 | Đổi Keeper→Tech chặn Stock/Purchase roles còn sót; thu hồi rõ ràng thành Tech-only, không tự cấp native roles; replay không lặp. | Native transaction rollback + browser form M10. |
+ 
+ Trạng thái thực và giới hạn duy trì ở [tracker](../README.md); evidence không
+ được sửa mất FAIL. Đây là nghiệm thu lớp điều hướng/app integration, không
+@@ -35,3 +39,7 @@
+ Phủ ma trận role/command/source và native CRUD/export/print cho tài khoản AIS
+ hiện có, cùng browser theo từng vai trò/module; không đồng nghĩa mọi trạng thái
+ ghi M01–M10, IdP/MFA hoặc dữ liệu ERP không gắn nguồn SHD đã nghiệm thu lại.
++
++RW-D05/RW14–RW17 được kiểm trong
++[permissions policy](../../evidence/runs/2026-12-12-permissions-policy-001/result.json).
++Các FAIL trước sửa được giữ trong steps; kết quả cuối và giới hạn ở result.
+--- before/docs/delivery/role-workspaces/plan.md
++++ after/docs/delivery/role-workspaces/plan.md
+@@ -24,7 +24,7 @@
+ | `/app-entry` | Mọi user | Resolver; unassigned có hướng dẫn liên hệ quản lý/đăng xuất. |
+ | `/customer` | AIS Customer Portal và không có AIS staff | Dashboard/yêu cầu/hợp đồng/thiết bị/hóa đơn hiện có. |
+ | `/tech?view=work\|assistant\|knowledge` | Field Technician, Service Manager, Administrator | Work theo assignment hoặc M03 cho quản lý; AI/tri thức theo quyền API hiện có. |
+-| `/ops` | AIS staff hoặc Administrator | Tổng quan và sidebar theo Page permissions. |
++| `/ops` | AIS vận hành, Manager, System Manager hoặc Administrator | KTV thuần không được vào; tổng quan và sidebar theo Page permissions. |
+ | `/ops?module=M01…M10` | Quyền Ops + module tương ứng | Controller nghiệp vụ dùng chung; sai module trả 403. |
+ | `/ops?doctype=…&name=…` | Quyền Ops + module ánh xạ + native doc read | List/detail nguồn; field-level permissions vẫn áp. |
+ 
+@@ -40,7 +40,7 @@
+ | `bootstrap()` | Minimal user/roles/access/modules/sysdefaults/time_zone cho controls; không Desk boot. |
+ | `records(doctype,offset=0,query='')` | Allowlist module + native read; 20 records, `has_more`, offset0…100000, query≤200. |
+ | `record(doctype,name)` | Native doc read/field-level, mô tả field/table và `can_submit`; không arbitrary User/File access. |
+-| `users(query='',offset=0)` | Native role admin + User list quyền thật; 20 records; name/full_name/enabled/user_type/AIS roles/landing; không secret. |
++| `users(query='',offset=0)` | Native role admin + User list quyền thật; 20 records; name/full_name/enabled/user_type/AIS roles/managed_native_roles/landing; không secret. |
+ 
+ ## Command mới trong `smart_helpdesk.api.execute`
+ 
+@@ -48,12 +48,12 @@
+ |---|---|---|
+ | `submit_service_invoice` | invoice, expected_modified | AIS Billing Accountant/Manager + native invoice submit + Service/Finance operate; source WO, native binding/state; SourceRef/docstatus. |
+ | `receive_service_payment` | invoice, expected_modified, amount, paid_to, reference_no, reference_date | Native Payment create/submit + invoice read + scope operate; một allocation, amount dương≤outstanding, same-currency Cash/Bank; Payment SourceRef/invoice/amount. |
+-| `set_workspace_roles` | user, roles:list | Native System Manager/Administrator + User write; tám AIS roles, giữ các role khác; cấm self/system; user/roles/landing. |
++| `set_workspace_roles` | user, roles:list, remove_conflicting_native_roles:bool=false | Native System Manager/Administrator + User write; tám AIS roles; chặn ERP role không phù hợp hoặc thu hồi rõ ràng theo RW-D05; cấm self/system; user/roles/landing/removed_native_roles. |
+ 
+ Execute vẫn POST, transaction và key8…160 ký tự. `access_checks` cho receipt mới
+ có thể thêm `native_permission` thay `action`; replay kiểm native doc permission.
+ Receipt cũ tiếp tục đường SHD `require`. Không migration dữ liệu/schema, không
+-đổi quyền native. Với site cài mới/cập nhật, chạy `bench build --app smart_helpdesk`
++đổi schema. Với site cài mới/cập nhật, chạy `bench build --app smart_helpdesk`
+ và clear-cache, restart web app theo runbook; không seed để có giao diện.
+ 
+ Compatibility: Page cũ nạp public controller chung, legacy URL chuyển hướng;
+@@ -87,3 +87,40 @@
+ legacy; bản source đọc bỏ field ngoài permlevel được phép. Ghi kết quả và giới
+ hạn trong tracker và run kiểm quyền, không gán kiểm role gate thành full UAT
+ mọi trạng thái giao dịch.
++
++## Đồng bộ chính sách — RW-D05
++
++Page JSON duy trì một ma trận module, sync vào Page roles và thu hẹp Custom
++Role qua `install.sync_application_page_roles()` (được gọi từ sync_workspace).
++Site hiện có chỉ sync metadata/cache, không reset hoặc nạp lại seed.
++
++| Vai trò thuần | Khu vực | Module Ops |
++|---|---|---|
++| Field Technician | Tech | Không có |
++| Service Manager | Tech/Ops | M01–M10 |
++| Dispatcher | Ops | M01–M06, M08, M09 |
++| Warehouse Keeper | Ops | M05, M06 |
++| Purchasing | Ops | M06 |
++| Billing Accountant | Ops | M07, M08 |
++| Knowledge Reviewer | Ops | M09 |
++| Customer Portal | Customer | Không có |
++| System Manager không AIS | Ops | M10 quản trị tài khoản |
++
++Admin là native superuser. Mixed staff roles hợp nhất capability, không thay
++grants. `assigned_scope` dùng chung cho doc/list của KTV thuần; command ghi
++kỹ thuật kiểm người được giao kể cả khi actor có thêm role đọc rộng.
++
++POST `tech_api.work_detail(work_order_id)` trả order/visits/reservations/uses/
++allowed_actions/pm/has_more, tối đa100 dòng mỗi nhóm. Cần Tech area + native
++read + đúng kỹ thuật viên; không cost/rate/valuation/tồn toàn kho. Các thao
++tác start/finish/log/consume/restore/complete_pm vẫn qua api.execute hiện hữu.
++Checklist bắt buộc kết quả chủ động; bất thường cần finding, không mặc định Đạt.
++POST `tech_api.source(doctype,name)` chỉ allowlist hồ sơ công việc/vật tư/PM/
++tri thức, native doc/field read; không User/File/native stock/Finance/Admin.
++Route `/tech?view=source&doctype=…&name=…` chỉ đọc. Nguồn không có/không quyền
++trả403 chung và thông báo inline, không popup lỗi nội bộ.
++
++Kiểm native trên site tổng hợp hiện có bằng `tests.role_permissions.run` và
++workspace/finance regressions, không runner tạo site. Browser ảnh từng role,
++URL từ chối, chi tiết/PM/mobile và ca consume mới; đối chiếu native Stock Entry,
++SLE/GL, receipt/actor và bảo toàn ca cũ. Không suy ra full lifecycle UAT.
+--- before/docs/implementation/demo_local.md
++++ after/docs/implementation/demo_local.md
+@@ -1,6 +1,13 @@
+ # Dữ liệu demo và site kiểm thử local
+ 
+ ## Site đầy đủ M01–M10, Portal và AI — 12/12/2026
++
++Chính sách hiện hành [RW-D05](../decisions/role-workspaces.md): KTV thuần chỉ
++vào `/tech`, không Ops/M05; xem vật tư/ghi tiêu hao/checklist ngay trong Công
++việc được giao. Mật khẩu giữ nguyên. Ca QA mới `44h8n6i83s` còn giữ1 và đã
++dùng1 bộ lọc; một chứng từ xuất kho hợp lệ, tồn vật tư giảm1. Không replay hoặc
++sửa ca cũ. Menu/nguồn/API và native permissions được kiểm lại trong
++[run chính sách](../evidence/runs/2026-12-12-permissions-policy-001/result.json).
+ 
+ Quyền demo đã được thu hẹp theo [RW-D04](../decisions/role-workspaces.md).
+ KTV chỉ có AIS Field Technician và Service/Inventory/Knowledge theo ca được
+--- before/docs/product/baseline.md
++++ after/docs/product/baseline.md
+@@ -21,7 +21,10 @@
+ Ngày12/12/2026, người dùng yêu cầu kiểm lại giao diện bằng Chrome DevTools và
+ toàn bộ quyền theo vai trò, đặc biệt kho của kỹ thuật viên. Phạm vi gồm quyền
+ module/source/command/native, scope/assignment, chuẩn hóa quyền demo tối thiểu
+-và sửa lỗi M02/M03/tham chiếu vật tư theo [RW-D04](../decisions/role-workspaces.md).
++và sửa lỗi M02/M03/tham chiếu vật tư theo [RW-D04–05](../decisions/role-workspaces.md).
++Yêu cầu sửa toàn bộ quyền tiếp đó chốt KTV thuần chỉ dùng Tech, không Ops/M05;
++vật tư/checklist nằm trong ca được giao. Đồng bộ Page/module, doc/list assignment,
++command ownership và ngăn role ERP còn sót khi đổi nhiệm vụ theo RW-D05.
+ Kết quả thực, delta cấu hình và giới hạn được ghi ở tracker/evidence; không
+ thay toàn bộ UAT vòng đời của mười module bằng một ma trận quyền.
+ 

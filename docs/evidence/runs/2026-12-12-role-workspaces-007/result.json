@@ -1,0 +1,136 @@
+{
+  "run_id": "2026-12-12-role-workspaces-007",
+  "started_at": "2026-12-12T07:32:14.194Z",
+  "finished_at": "2026-12-12T07:32:19.417Z",
+  "task_ids": [
+    "RW08",
+    "RW11"
+  ],
+  "code_ref": {
+    "base_sha": "747a25af190aeb31ae8e2d9bcb15c1930fb9c359",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "artifact": "harness/",
+    "limitation": "Intermediate dirty product patch was not captured at run start. Final product snapshot is in run009; do not equate it with every intermediate run."
+  },
+  "layer": [
+    "browser"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "browser": "Isolated Microsoft Edge via Playwright; existing Edge MCP connection timed out"
+  },
+  "commands": [
+    {
+      "command": "node harness/workspace-browser-write3.cjs",
+      "exit_code": 0,
+      "log_ref": "browser.json"
+    }
+  ],
+  "results": [
+    {
+      "id": "RW08-intake-form",
+      "status": "PASS",
+      "expected": "Form native mở được; địa điểm/thiết bị chọn theo quyền",
+      "actual": {
+        "headings": [
+          "Tiếp nhận & SLA",
+          "Yêu cầu dịch vụ"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [
+          "v5rju7mm7v",
+          "v5q7st6343",
+          "v5qm8t7gti",
+          "v5pd2244ut",
+          "v5os30n1rn",
+          "v61kn2kvsm",
+          "v5o3akslg4",
+          "v60jntdn50",
+          "v5nrujvc3b",
+          "v5vij1fujl",
+          "v5mbtfa0qv",
+          "v5vjj4gmm1"
+        ]
+      },
+      "artifact": "screenshots/RW08-intake-form.png"
+    },
+    {
+      "id": "RW08-intake-before-submit",
+      "status": "PASS",
+      "expected": "Nội dung và phạm vi đúng khách synthetic; giờ lấy theo site",
+      "actual": {
+        "headings": [
+          "Tiếp nhận & SLA",
+          "Yêu cầu dịch vụ"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [
+          "v5rju7mm7v",
+          "v5q7st6343",
+          "v5qm8t7gti",
+          "v5pd2244ut",
+          "v5os30n1rn",
+          "v61kn2kvsm",
+          "v5o3akslg4",
+          "v60jntdn50",
+          "v5nrujvc3b",
+          "v5vij1fujl",
+          "v5mbtfa0qv",
+          "v5vjj4gmm1",
+          "sue05q314s"
+        ],
+        "action": "Nhập nội dung QA mới, chọn địa điểm An Phúc"
+      },
+      "artifact": "screenshots/RW08-intake-before-submit.png"
+    },
+    {
+      "id": "RW08-intake-after-submit",
+      "status": "PASS",
+      "expected": "Yêu cầu mới hiển thị cùng mã hồ sơ, không mở Desk",
+      "actual": {
+        "headings": [
+          "Tiếp nhận & SLA",
+          "[QA WORKSPACE 1212] Kiểm tra đường tiếp nhận qua ứng dụng mới"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [
+          "d82h28b769",
+          "sue05q314s"
+        ],
+        "action": "Bấm Lưu yêu cầu và đọc hồ sơ vừa tạo",
+        "passed": true
+      },
+      "artifact": "screenshots/RW08-intake-after-submit.png"
+    },
+    {
+      "id": "RW11-staff-logout",
+      "status": "PASS",
+      "expected": "Trở lại login chung",
+      "actual": {
+        "headings": [
+          "Một tài khoản.Đúng không gian làm việc."
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW11-staff-logout.png"
+    }
+  ],
+  "steps_ref": "steps.json",
+  "limitations": [
+    "Intermediate harness failures may lack a screenshot at timeout; completed cases were not replayed to fill missing images.",
+    "Raw browser.json success covers captured layout checks only and is overridden by this run result when a subsequent tool/case failed."
+  ],
+  "overall_status": "PASS",
+  "rerun_of": "2026-12-12-role-workspaces-006"
+}

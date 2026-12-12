@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-12T06:53:49.564820+00:00",
+  "site": "shd-test.full-dev.localhost",
+  "checks": {
+    "home_Guest": true,
+    "home_demo.customer.a@example.invalid": true,
+    "home_demo.ops.customer.01@example.invalid": true,
+    "home_demo.manager@example.invalid": true,
+    "home_demo.tech@example.invalid": true,
+    "home_Administrator": true,
+    "customer_role_website_only": true,
+    "website_user_demo.customer.a@example.invalid": true,
+    "website_user_demo.ops.customer.01@example.invalid": true,
+    "staff_system_user_demo.manager@example.invalid": true,
+    "staff_system_user_demo.tech@example.invalid": true,
+    "customer_role_sync_idempotent": true,
+    "legacy_fallback": true,
+    "boot_chat_demo.customer.a@example.invalid": true,
+    "boot_chat_demo.manager@example.invalid": true,
+    "syntax_staff_home.py": true,
+    "syntax_tests/customer_portal.py": true
+  },
+  "success": true,
+  "limitation": "Read-only routing, role metadata, chat and syntax checks; dedicated transactional portal fixture suite not rerun."
+}

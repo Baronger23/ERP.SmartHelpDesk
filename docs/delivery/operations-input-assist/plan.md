@@ -67,3 +67,24 @@ Edge đã khôi phục bằng bản MCP riêng; các luồng chính đã thực 
 thực, lỗi ban đầu cùng giới hạn trong run. Đối chiếu fingerprint main, chạy
 native trên các clone riêng và HTTP/DOM có phiên đăng nhập thật. Không gán
 HTTP-backed DOM thành browser/ảnh/layout acceptance. Kết quả ở tracker.
+
+## Đồng bộ Home và module Desk — OI-D08
+
+Theo yêu cầu 12/12, dùng site tổng hợp `shd-test.full-dev.localhost:8002`
+đang có dữ liệu. Đọc controller và chụp baseline Home/M01/M02/M05/M10 bằng
+tài khoản quản lý. Triển khai Home, hai Page M01/M10, API đọc theo permission
+và CSS Desk chung, rồi cập nhật sidebar/Home legacy route bằng hook app.
+
+Kiểm source count, cross-company, Page/tab permission, phân trang, sync lặp
+và landing tương thích trước. Browser kiểm Home/M01–M10 ở desktop/mobile,
+search/tabs/pagination/source/create-dialog và vai trò khác. Đối chiếu
+fingerprint SHD/native trước/sau các lượt chỉ đọc; ghi kết quả thực theo
+DS-01–DS-06 trong acceptance. Các test nghiệp vụ ghi/concurrency cần lượt
+riêng khi thay đổi tương ứng tạo lý do kiểm lại. Design lint theo skill và
+docs checker chạy trước bàn giao.
+
+Khi pull PR #6 (`747a25a`), bảo toàn diff local và ghép `staff_home.py`
+theo CP-D04 với Home Page của OI-D08. Áp helper role khách native, sync
+navigation và restart riêng web `8002`. Kiểm Portal desktop/mobile chỉ đọc,
+Home quản lý, landing/chat và fingerprint dữ liệu; không seed/replay giao
+dịch. Kết quả thực được dẫn từ tracker và run riêng của lần pull.

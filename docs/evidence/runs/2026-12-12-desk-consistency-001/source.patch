@@ -1,0 +1,739 @@
+diff --git a/apps/smart_helpdesk/smart_helpdesk/demo.py b/apps/smart_helpdesk/smart_helpdesk/demo.py
+index 846cffa..75c970f 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/demo.py
++++ b/apps/smart_helpdesk/smart_helpdesk/demo.py
+@@ -369,7 +369,7 @@ def validate():
+     stock = {"filters": float(frappe.db.get_value("Bin", {"item_code": PART, "warehouse": STORE}, "actual_qty")),
+              "bearings": float(frappe.db.get_value("Bin", {"item_code": SPARE, "warehouse": STORE}, "actual_qty")),
+              "quarantined": float(frappe.db.get_value("Bin", {"item_code": SPARE, "warehouse": QUARANTINE}, "actual_qty"))}
+-    held = sum(frappe.get_all("SHD Reservation", filters={"company": COMPANY,
++    held = sum(frappe.get_all("SHD Reservation", filters={"company": COMPANY, "item": PART, "warehouse": STORE,
+         "status": ["in", ["Held", "Partially consumed"]]}, pluck="remaining_qty"))
+     checks = {
+         "two_active_agreements": frappe.db.count("SHD Agreement", {"company": COMPANY, "status": "Active"}) == 2,
+diff --git a/apps/smart_helpdesk/smart_helpdesk/hooks.py b/apps/smart_helpdesk/smart_helpdesk/hooks.py
+index b22f60b..6afa2a9 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/hooks.py
++++ b/apps/smart_helpdesk/smart_helpdesk/hooks.py
+@@ -8,10 +8,14 @@ required_apps = ["erpnext"]
+ role_home_page = {"AIS Customer Portal": "shd_portal", "AIS Field Technician": "shd_work"}
+ get_website_user_home_page = "smart_helpdesk.staff_home.home"
+ extend_bootinfo = "smart_helpdesk.staff_home.extend_bootinfo"
+-app_include_css = ["/assets/smart_helpdesk/css/agent_chat.css?v=1"]
++app_include_css = [
++    "/assets/smart_helpdesk/css/agent_chat.css?v=1",
++    "/assets/smart_helpdesk/css/desk.css?v=desk-2.css",
++]
+ app_include_js = [
+     "/assets/smart_helpdesk/js/staff_common.js?v=4.1",
+     "/assets/smart_helpdesk/js/agent_chat.js?v=1.2",
++    "/assets/smart_helpdesk/js/desk.js?v=desk-2.js",
+ ]
+ after_install = "smart_helpdesk.install.sync"
+ after_migrate = "smart_helpdesk.install.sync"
+diff --git a/apps/smart_helpdesk/smart_helpdesk/install.py b/apps/smart_helpdesk/smart_helpdesk/install.py
+index 1a923e4..7027158 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/install.py
++++ b/apps/smart_helpdesk/smart_helpdesk/install.py
+@@ -100,6 +100,7 @@ def _sync_module_links(label, previous_target, page):
+ 
+ 
+ def sync_module_navigation():
++    _sync_module_links("M01 · Khách hàng & hợp đồng", "SHD Agreement", "shd-customers")
+     _sync_module_links("M02 · Tiếp nhận & SLA", "SHD Request", "shd-intake")
+     _sync_module_links("M03 · Điều phối & tác nghiệp", "SHD Work Order", "shd-dispatch")
+     _sync_module_links("M04 · Thiết bị & bảo trì", "SHD PM Occurrence", "shd-maintenance")
+@@ -108,6 +109,31 @@ def sync_module_navigation():
+     _sync_module_links("M06 · Mua hàng", "SHD Demand", "shd-purchasing")
+     _sync_module_links("M07 · Chi phí & hóa đơn", "SHD Charge", "shd-finance")
+     _sync_module_links("M09 · Tri thức kỹ thuật", "SHD Knowledge", "shd-knowledge-catalog")
++    _sync_module_links("M10 · Quản trị & kiểm soát", "SHD Access Grant", "shd-administration")
++    sync_desk_sidebar()
++
++
++def sync_desk_sidebar():
++    if not frappe.db.exists("Page", "shd-home") or not frappe.db.exists("Workspace Sidebar", "Smart Helpdesk"):
++        return
++    sidebar = frappe.get_doc("Workspace Sidebar", "Smart Helpdesk")
++    legacy = {
++        ("Vật tư & giữ chỗ", "shd-materials"),
++        ("Nhu cầu & mua hàng", "shd-purchasing"),
++        ("Đối soát & công nợ", "shd-finance"),
++        ("Catalog tri thức", "shd-knowledge-catalog"),
++    }
++    changed = False
++    for row in list(sidebar.items):
++        if (row.label, row.link_to) in legacy and row.link_type == "Page":
++            sidebar.remove(row)
++            changed = True
++        elif row.label in ("Home", "Trang chủ") and row.link_to in ("Smart Helpdesk", "shd-home"):
++            if (row.label, row.link_type, row.link_to) != ("Trang chủ", "Page", "shd-home"):
++                row.update({"label": "Trang chủ", "link_type": "Page", "link_to": "shd-home"})
++                changed = True
++    if changed:
++        sidebar.save(ignore_permissions=True)
+ 
+ 
+ def sync_workspace():
+diff --git a/apps/smart_helpdesk/smart_helpdesk/staff_home.py b/apps/smart_helpdesk/smart_helpdesk/staff_home.py
+index 17dcbb0..601f8fb 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/staff_home.py
++++ b/apps/smart_helpdesk/smart_helpdesk/staff_home.py
+@@ -4,12 +4,12 @@ from smart_helpdesk.agent_policy import intents_for, staff_intents_for
+ 
+ def home(user):
+     if user=="Administrator":
+-        return "desk/smart-helpdesk"
++        return "desk/shd-home" if frappe.db.exists("Page", "shd-home") else "desk/smart-helpdesk"
+     roles=set(frappe.get_roles(user))
+     if "AIS Field Technician" in roles and "AIS Service Manager" not in roles:
+         return "shd_work"
+     if intents_for(roles):
+-        return "shd_agent"
++        return "desk/shd-home" if frappe.db.exists("Page", "shd-home") else "shd_agent"
+     if "AIS Customer Portal" in roles:
+         return "shd_portal"
+     if "AIS Knowledge Reviewer" in roles:
+diff --git a/apps/smart_helpdesk/smart_helpdesk/desk_queries.py b/apps/smart_helpdesk/smart_helpdesk/desk_queries.py
+new file mode 100644
+index 0000000..e61a9ae
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/desk_queries.py
+@@ -0,0 +1,130 @@
++"""Permission-filtered overview and registers for the Smart Helpdesk Desk pages."""
++import frappe
++from frappe.utils import cint
++
++from smart_helpdesk.schema import ROLES
++from smart_helpdesk.security import grants
++
++
++MODULES = (
++    ("M01", "Khách hàng & hợp đồng", "shd-customers", "SHD Agreement", "Hợp đồng", "Địa điểm, hợp đồng và thẩm quyền khách hàng."),
++    ("M02", "Tiếp nhận & SLA", "shd-intake", "SHD Request", "Yêu cầu", "Tiếp nhận, phân loại và theo dõi hạn xử lý."),
++    ("M03", "Điều phối & tác nghiệp", "shd-dispatch", "SHD Work Order", "Công việc", "Lịch kỹ thuật viên, các lượt làm việc và nghiệm thu."),
++    ("M04", "Thiết bị & bảo trì", "shd-maintenance", "SHD Equipment", "Thiết bị", "Lịch sử máy, bảo trì định kỳ và bất thường."),
++    ("M05", "Kho & vật tư", "shd-materials", "SHD Reservation", "Phiếu giữ", "Kế hoạch vật tư, bàn giao, xuất dùng và kiểm kê."),
++    ("M06", "Mua hàng", "shd-purchasing", "SHD Demand", "Nhu cầu", "Phần thiếu, đơn mua, nhận hàng và mua bù."),
++    ("M07", "Chi phí & hóa đơn", "shd-finance", "SHD Estimate", "Dự toán", "Duyệt chi phí, đối soát, hóa đơn và công nợ."),
++    ("M08", "Báo cáo & KPI", "shd-kpi", "SHD KPI Snapshot", "Bản báo cáo", "SLA, chất lượng dịch vụ, PM và tài chính."),
++    ("M09", "Tri thức kỹ thuật", "shd-knowledge-catalog", "SHD Knowledge", "Tài liệu", "Tra cứu nguồn, phiên bản và hiệu lực tài liệu."),
++    ("M10", "Quản trị & kiểm soát", "shd-administration", "SHD Access Grant", "Phân quyền", "Phạm vi truy cập, thẩm quyền và dấu vết nghiệp vụ."),
++)
++
++REGISTERS = {
++    "customers": {
++        "page": "shd-customers",
++        "tabs": (
++            ("agreements", "Hợp đồng", "SHD Agreement", [("title", "Hợp đồng"), ("customer", "Khách hàng"), ("service_type", "Dịch vụ"), ("valid_from", "Từ ngày"), ("valid_until", "Đến ngày"), ("status", "Trạng thái")]),
++            ("sites", "Địa điểm", "SHD Site", [("title", "Địa điểm"), ("customer", "Khách hàng"), ("address", "Địa chỉ"), ("status", "Trạng thái")]),
++            ("authorities", "Thẩm quyền khách hàng", "SHD Contact Authority", [("user", "Người đại diện"), ("customer", "Khách hàng"), ("authority", "Thẩm quyền"), ("valid_until", "Đến ngày"), ("status", "Trạng thái")]),
++        ),
++    },
++    "administration": {
++        "page": "shd-administration",
++        "tabs": (
++            ("grants", "Phân quyền truy cập", "SHD Access Grant", [("user", "Tài khoản"), ("company", "Công ty"), ("customer", "Khách hàng"), ("resource_type", "Phạm vi"), ("actions", "Quyền"), ("status", "Trạng thái")]),
++            ("authorities", "Thẩm quyền khách hàng", "SHD Contact Authority", [("user", "Người đại diện"), ("customer", "Khách hàng"), ("authority", "Thẩm quyền"), ("valid_until", "Đến ngày"), ("status", "Trạng thái")]),
++            ("commands", "Biên nhận thao tác", "SHD Command", [("command_type", "Thao tác"), ("actor", "Người thực hiện"), ("company", "Công ty"), ("creation", "Thời điểm"), ("status", "Kết quả")]),
++            ("events", "Nhật ký nghiệp vụ", "SHD Event", [("event_type", "Sự kiện"), ("actor", "Người thực hiện"), ("aggregate_type", "Loại hồ sơ"), ("aggregate_id", "Mã hồ sơ"), ("occurred_at", "Thời điểm")]),
++        ),
++    },
++}
++
++
++def _staff():
++    if frappe.session.user != "Administrator" and not (
++        set(frappe.get_roles()) & (set(ROLES) - {"AIS Customer Portal"})
++    ):
++        frappe.throw("Staff access required", frappe.PermissionError)
++
++
++def _page_allowed(name):
++    return bool(frappe.db.exists("Page", name) and frappe.get_cached_doc("Page", name).is_permitted())
++
++
++def _companies():
++    if frappe.session.user == "Administrator":
++        return frappe.get_list("Company", pluck="name", order_by="name", limit_page_length=0)
++    from frappe.utils import get_datetime, now_datetime
++    return sorted({row.company for row in grants() if row.company and "read" in row.actions.split(",")
++                   and (not row.valid_until or get_datetime(row.valid_until) > now_datetime())})
++
++
++def _filters(company):
++    if company and company not in _companies():
++        frappe.throw("Company outside your access scope", frappe.PermissionError)
++    return {"company": company} if company else {}
++
++
++def _count(doctype, filters):
++    if not frappe.has_permission(doctype, "read"):
++        return None
++    rows = frappe.get_list(doctype, filters=filters, fields=[{"COUNT": "name", "as": "total"}], limit_page_length=1)
++    return cint(rows[0].total) if rows else 0
++
++
++@frappe.whitelist()
++def overview(company=None):
++    _staff()
++    filters = _filters(company)
++    modules = [{"id": key, "title": title, "route": route, "description": description,
++                "count": _count(doctype, filters), "count_label": label}
++               for key, title, route, doctype, label, description in MODULES if _page_allowed(route)]
++    metrics = []
++    for label, doctype, status in (
++        ("Yêu cầu đang mở", "SHD Request", ["not in", ["Closed", "Cancelled", "Rejected", "Duplicate"]]),
++        ("Chờ phân công", "SHD Work Order", "Planned"),
++        ("Đang thực hiện", "SHD Work Order", "In progress"),
++        ("Chờ nghiệm thu", "SHD Work Order", "Technically complete"),
++    ):
++        count = _count(doctype, {**filters, "status": status})
++        if count is not None:
++            metrics.append({"label": label, "value": count})
++    return {"modules": modules, "metrics": metrics, "companies": _companies(), "company": company}
++
++
++def _tabs(module):
++    config = REGISTERS.get(module)
++    if not config or not _page_allowed(config["page"]):
++        frappe.throw("Module outside your access scope", frappe.PermissionError)
++    manager = frappe.session.user == "Administrator" or "AIS Service Manager" in frappe.get_roles()
++    return [tab for tab in config["tabs"] if frappe.has_permission(tab[2], "read")
++            and (tab[2] != "SHD Contact Authority" or manager)]
++
++
++@frappe.whitelist()
++def register(module, tab=None, company=None, query="", status=None, offset=0):
++    _staff()
++    tabs = _tabs(module)
++    if not tabs:
++        frappe.throw("No readable registers", frappe.PermissionError)
++    selected = next((row for row in tabs if row[0] == (tab or tabs[0][0])), None)
++    if not selected:
++        frappe.throw("Register outside your access scope", frappe.PermissionError)
++    key, label, doctype, columns = selected
++    query = str(query or "").strip()
++    if len(query) > 200:
++        frappe.throw("Search must be at most 200 characters")
++    filters = _filters(company)
++    if status:
++        filters["status"] = str(status)[:80]
++    offset = max(0, cint(offset))
++    fields = list(dict.fromkeys(["name"] + [field for field, _ in columns]))
++    searchable = [field for field, _ in columns if field not in ("valid_from", "valid_until", "creation", "occurred_at")]
++    matches = [[field, "like", "%" + query + "%"] for field in ["name"] + searchable] if query else None
++    rows = frappe.get_list(doctype, filters=filters, or_filters=matches, fields=fields,
++                           order_by="modified desc, name", limit_start=offset, limit_page_length=21)
++    return {"module": module, "tab": key, "label": label, "doctype": doctype,
++            "tabs": [{"key": row[0], "label": row[1]} for row in tabs],
++            "columns": [{"field": field, "label": title} for field, title in columns],
++            "items": rows[:20], "has_more": len(rows) > 20, "offset": offset,
++            "companies": _companies(), "company": company}
+diff --git a/apps/smart_helpdesk/smart_helpdesk/public/css/desk.css b/apps/smart_helpdesk/smart_helpdesk/public/css/desk.css
+new file mode 100644
+index 0000000..ca0a280
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/public/css/desk.css
+@@ -0,0 +1,163 @@
++@font-face {
++  font-family: "SHD Inter";
++  src: url("/assets/frappe/css/fonts/inter/InterVariable.woff2") format("woff2");
++  font-weight: 100 900;
++  font-display: swap;
++}
++
++body[data-shd-desk] {
++  --sidebar-width: 264px;
++  --shd-primary: #1d4ed8;
++  --shd-ink: #0f172a;
++  --shd-muted: #475569;
++  --shd-canvas: #f8fafc;
++  --shd-border: #e2e8f0;
++  --primary: var(--shd-primary);
++  --btn-primary: var(--shd-primary);
++  --bg-color: var(--shd-canvas);
++  color: var(--shd-ink);
++  font-family: "SHD Inter", Inter, system-ui, sans-serif;
++}
++
++body[data-shd-desk] .body-sidebar {
++  background: #fff;
++  border-right: 1px solid var(--shd-border);
++}
++body[data-shd-desk] .body-sidebar-container.expanded .standard-sidebar-item {
++  min-height: 42px;
++  margin: 2px 8px;
++  border-radius: 8px;
++}
++body[data-shd-desk] .body-sidebar-container.expanded .sidebar-item-label {
++  white-space: normal;
++  overflow: visible;
++  text-overflow: clip;
++  line-height: 1.4;
++  font-size: 14px;
++}
++body[data-shd-desk] .body-sidebar :is(.selected, .active, .active-sidebar) {
++  background: #eff6ff;
++  color: var(--shd-primary);
++  box-shadow: none;
++}
++body[data-shd-desk] .sidebar-header {
++  border-bottom: 1px solid var(--shd-border);
++  padding-bottom: 16px;
++  margin-bottom: 8px;
++}
++body[data-shd-desk] .sidebar-header .header-title { font-weight: 650; }
++body[data-shd-desk] .layout-main-section-wrapper { padding: 0 24px 24px; }
++body[data-shd-desk] .layout-main-section {
++  background: transparent;
++  border: 0;
++  border-radius: 0;
++  min-width: 0;
++}
++body[data-shd-desk] .page-head {
++  background: #fff;
++  border-bottom: 1px solid var(--shd-border);
++  margin-bottom: 24px;
++}
++body[data-shd-desk] .page-head .title-text { font-size: 18px; font-weight: 650; }
++body[data-shd-desk] .page-head .btn-primary {
++  background: var(--shd-primary);
++  border-color: var(--shd-primary);
++  color: #fff;
++}
++body[data-shd-desk] :is(.shd-module-page, .shd-m02, .shd-m03) {
++  padding: 0;
++  margin-bottom: 24px;
++  background: transparent;
++  color: var(--shd-ink);
++  font-family: inherit;
++}
++body[data-shd-desk] :is(.shd-module-heading, .m02-heading, .m03-heading, .shd-desk-heading) {
++  padding: 0 0 20px;
++  margin: 0 0 24px;
++  border-bottom: 1px solid var(--shd-border);
++}
++body[data-shd-desk] :is(.shd-module-heading, .m02-heading, .m03-heading, .shd-desk-heading) :is(h1, h2) {
++  margin: 0;
++  color: var(--shd-ink);
++  font-size: 28px !important;
++  font-weight: 700;
++  letter-spacing: -.025em;
++  line-height: 1.3;
++}
++body[data-shd-desk] :is(.shd-module-heading, .m02-heading, .m03-heading, .shd-desk-heading) p {
++  color: var(--shd-muted);
++  margin: 8px 0 0;
++  font-size: 14px;
++}
++body[data-shd-desk] :is(.btn, input, select, textarea) { border-radius: 8px; }
++body[data-shd-desk] :is(.btn:not(.btn-link), .form-control:not(textarea)) { min-height: 36px; }
++body[data-shd-desk] .btn-primary { background: var(--shd-primary); border-color: var(--shd-primary); color: #fff; }
++body[data-shd-desk] .btn-primary:hover { background: #1e40af; border-color: #1e40af; }
++body[data-shd-desk] :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
++  outline: 2px solid var(--shd-primary);
++  outline-offset: 3px;
++}
++body[data-shd-desk] .shd-delivery-eyebrow { display: none; }
++body[data-shd-desk] .shd-delivery-navigation { margin-bottom: 24px; }
++body[data-shd-desk] :is(.shd-tech-card, .m02-detail-card, .m03-review-panel, .shd-delivery-panel) {
++  border-color: var(--shd-border);
++  border-radius: 12px;
++  background: #fff;
++  box-shadow: none;
++}
++body[data-shd-desk] :is(.list-row-container, .form-section, .list-filters) { border-color: var(--shd-border); }
++body[data-shd-desk] .shd-record-page { background: #fff; border-radius: 12px; }
++
++.shd-desk-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
++.shd-desk-scope { width: 250px; flex-shrink: 0; }
++.shd-desk-filter .frappe-control { margin-bottom: 0; }
++.shd-desk-filter .control-label { color: #334155; font-size: 12px; font-weight: 600; }
++.shd-desk-notice { color: #475569; font-size: 13px; }
++.shd-desk-notice:empty { display: none; }
++.shd-desk-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
++.shd-desk-metric { padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
++.shd-desk-metric span { color: #475569; font-size: 13px; }
++.shd-desk-metric strong { display: block; margin-top: 10px; color: #0f172a; font-size: 30px; font-weight: 650; font-variant-numeric: tabular-nums; }
++.shd-desk-module-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
++.shd-desk-module { display: block; padding: 24px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; color: #0f172a; transition: border-color .15s, box-shadow .15s; }
++.shd-desk-module:hover { border-color: #1d4ed8; color: #0f172a; box-shadow: 0 2px 8px rgb(15 23 42 / 5%); text-decoration: none; }
++.shd-desk-module-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
++.shd-desk-module-code { padding: 5px 9px; border-radius: 6px; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 650; }
++.shd-desk-module-count { color: #64748b; font-size: 12px; text-align: right; }
++.shd-desk-module h2 { margin: 0 0 8px; font-size: 17px; font-weight: 650; line-height: 1.4; }
++.shd-desk-module p { margin: 0; color: #475569; font-size: 13px; line-height: 1.6; }
++.shd-desk-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
++.shd-desk-tabs [aria-current="page"] { color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; font-weight: 600; }
++.shd-desk-filters { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 16px; padding: 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 24px; }
++.shd-desk-table-region { width: 100%; overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
++.shd-desk-table { width: 100%; min-width: 740px; border-collapse: collapse; font-size: 13px; }
++.shd-desk-table :is(th, td) { text-align: left; padding: 16px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; overflow-wrap: anywhere; max-width: 300px; }
++.shd-desk-table th { background: #f1f5f9; color: #475569; font-weight: 600; white-space: nowrap; }
++.shd-desk-table td strong { font-weight: 550; }
++.shd-desk-table tbody tr:last-child td { border-bottom: 0; }
++.shd-desk-table tbody tr:hover { background: #f8fafc; }
++.shd-desk-table td:last-child { white-space: nowrap; }
++.shd-desk-record-id { display: block; margin-top: 4px; color: #64748b; font: 11px/1.5 "JetBrains Mono", ui-monospace, monospace; }
++.shd-desk-status { display: inline-block; padding: 4px 9px; background: #f1f5f9; color: #475569; border-radius: 6px; white-space: nowrap; }
++.shd-desk-status:is([data-status="Active"], [data-status="Applied"]) { background: #ecfdf5; color: #047857; }
++.shd-desk-status:is([data-status="Revoked"], [data-status="Failed"]) { background: #fef2f2; color: #dc2626; }
++.shd-desk-pagination { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 20px; }
++.shd-desk-pagination span { color: #475569; margin-right: 8px; font-size: 13px; }
++.shd-desk-empty { padding: 48px 24px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 12px; color: #475569; text-align: center; }
++
++@media (max-width: 1100px) {
++  .shd-desk-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  .shd-desk-heading { flex-wrap: wrap; }
++}
++@media (max-width: 767px) {
++  body[data-shd-desk] .layout-main-section-wrapper { padding: 0 12px 16px; }
++  body[data-shd-desk] .page-head { margin-bottom: 20px; }
++  body[data-shd-desk] :is(.shd-module-heading, .m02-heading, .m03-heading, .shd-desk-heading) :is(h1, h2) { font-size: 24px !important; }
++  .shd-desk-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
++  .shd-desk-metric { padding: 16px; }
++  .shd-desk-metric strong { font-size: 26px; }
++  .shd-desk-module-grid, .shd-desk-filters { grid-template-columns: 1fr; }
++  .shd-desk-module { padding: 20px; }
++  .shd-desk-scope { width: 100%; }
++  .shd-desk-filters { padding: 16px; }
++}
+diff --git a/apps/smart_helpdesk/smart_helpdesk/public/js/desk.js b/apps/smart_helpdesk/smart_helpdesk/public/js/desk.js
+new file mode 100644
+index 0000000..822cdb9
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/public/js/desk.js
+@@ -0,0 +1,13 @@
++$(() => {
++  function updateScope() {
++    const route = frappe.get_route() || [];
++    const workspace = route[0] === 'Workspaces' && route[1] === 'Smart Helpdesk';
++    const record = ['List', 'Form', 'Tree', 'Report'].includes(route[0]) && String(route[1] || '').startsWith('SHD ');
++    const module = String(route[0] || '').startsWith('shd-');
++    document.body.toggleAttribute('data-shd-desk', workspace || record || module);
++    if (workspace && frappe.boot?.page_info?.['shd-home']) frappe.set_route('shd-home');
++  }
++  frappe.router.on('change', updateScope);
++  $(document).on('page-change', updateScope);
++  updateScope();
++});
+diff --git a/apps/smart_helpdesk/smart_helpdesk/public/js/desk_pages.js b/apps/smart_helpdesk/smart_helpdesk/public/js/desk_pages.js
+new file mode 100644
+index 0000000..1c4ded3
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/public/js/desk_pages.js
+@@ -0,0 +1,219 @@
++(() => {
++  if (window.shd_desk_pages) return;
++
++  function element(tag, text, parent, className = '') {
++    const node = document.createElement(tag);
++    node.className = className;
++    if (text !== undefined) node.textContent = text;
++    if (parent) parent.appendChild(node);
++    return node;
++  }
++
++  function control(parent, definition, changed) {
++    const holder = element('div', undefined, parent, 'shd-desk-filter');
++    return frappe.ui.form.make_control({
++      parent: holder,
++      df: {...definition, change: changed},
++      render_input: true
++    });
++  }
++
++  function companyOptions(companies) {
++    return [{value: '', label: 'Toàn bộ phạm vi'}, ...companies.map(value => ({value, label: value}))];
++  }
++
++  function button(parent, label, action, className = 'btn-default') {
++    const node = element('button', label, parent, 'btn ' + className);
++    node.type = 'button';
++    node.addEventListener('click', action);
++    return node;
++  }
++
++  const statusLabels = {
++    Active: 'Đã kích hoạt', Draft: 'Bản nháp', Revoked: 'Đã thu hồi',
++    Applied: 'Đã ghi nhận', Failed: 'Thất bại', Pending: 'Chờ xử lý'
++  };
++  const valueLabels = {
++    service_type: {Repair: 'Sửa chữa', Consultation: 'Tư vấn', PM: 'Bảo trì định kỳ'},
++    authority: {Accept: 'Nghiệm thu', 'Approve Cost': 'Duyệt chi phí'},
++    resource_type: {All: 'Toàn bộ', Service: 'Dịch vụ', Inventory: 'Kho', Finance: 'Tài chính', Knowledge: 'Tri thức', Administration: 'Quản trị'},
++    actions: {'read,operate': 'Xem, thao tác', read: 'Xem'}
++  };
++
++  function mountHome(wrapper) {
++    const page = frappe.ui.make_app_page({parent: wrapper, title: 'Trang chủ', single_column: true});
++    const root = element('section', undefined, page.main[0], 'shd-module-page shd-desk-home');
++    const heading = element('header', undefined, root, 'shd-desk-heading');
++    const title = element('div', undefined, heading);
++    element('h1', 'Vận hành dịch vụ', title);
++    element('p', 'Công việc và hồ sơ trong phạm vi truy cập của bạn.', title);
++    const scope = element('div', undefined, heading, 'shd-desk-scope');
++    const notice = element('p', '', root, 'shd-desk-notice');
++    notice.setAttribute('role', 'status');
++    const metrics = element('div', undefined, root, 'shd-desk-metrics');
++    const grid = element('nav', undefined, root, 'shd-desk-module-grid');
++    grid.setAttribute('aria-label', 'Các module nghiệp vụ');
++    let company, version = 0;
++
++    async function refresh() {
++      const turn = ++version;
++      notice.textContent = 'Đang tải tổng quan…';
++      try {
++        const {message: data} = await frappe.call({
++          method: 'smart_helpdesk.desk_queries.overview',
++          args: {company: company?.get_value() || undefined}
++        });
++        if (turn !== version) return;
++        if (!company) {
++          company = control(scope, {
++            fieldname: 'company', label: 'Công ty', fieldtype: 'Select',
++            options: companyOptions(data.companies)
++          }, refresh);
++        }
++        metrics.replaceChildren();
++        for (const metric of data.metrics) {
++          const card = element('section', undefined, metrics, 'shd-desk-metric');
++          element('span', metric.label, card);
++          element('strong', Number(metric.value).toLocaleString('vi-VN'), card);
++        }
++        grid.replaceChildren();
++        for (const module of data.modules) {
++          const card = element('a', undefined, grid, 'shd-desk-module');
++          card.href = '/desk/' + module.route;
++          const line = element('div', undefined, card, 'shd-desk-module-top');
++          element('span', module.id, line, 'shd-desk-module-code');
++          if (module.count !== null) {
++            element('span', Number(module.count).toLocaleString('vi-VN') + ' ' + module.count_label.toLowerCase(), line, 'shd-desk-module-count');
++          }
++          element('h2', module.title, card);
++          element('p', module.description, card);
++          card.addEventListener('click', event => {
++            if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
++            event.preventDefault();
++            frappe.set_route(module.route);
++          });
++        }
++        notice.textContent = data.modules.length ? '' : 'Chưa có module được cấp quyền cho tài khoản này.';
++      } catch (_) {
++        if (turn === version) notice.textContent = 'Không tải được tổng quan. Kiểm tra kết nối rồi thử lại.';
++      }
++    }
++    page.set_primary_action('Làm mới', refresh, 'refresh-cw');
++    wrapper.shdDeskController = {refresh};
++    refresh();
++  }
++
++  function mountRegister(wrapper, module) {
++    const customers = module === 'customers';
++    const page = frappe.ui.make_app_page({
++      parent: wrapper, title: customers ? 'Khách hàng & hợp đồng' : 'Quản trị & kiểm soát', single_column: true
++    });
++    const root = element('section', undefined, page.main[0], 'shd-module-page shd-desk-register');
++    const heading = element('header', undefined, root, 'shd-desk-heading');
++    const title = element('div', undefined, heading);
++    element('h1', customers ? 'Khách hàng & hợp đồng' : 'Quản trị & kiểm soát', title);
++    element('p', customers ? 'Theo dõi địa điểm, hợp đồng và thẩm quyền khách hàng.' : 'Kiểm tra quyền truy cập và truy vết thao tác nghiệp vụ.', title);
++    const tabs = element('nav', undefined, root, 'shd-desk-tabs');
++    tabs.setAttribute('aria-label', 'Nhóm hồ sơ');
++    const filters = element('div', undefined, root, 'shd-desk-filters');
++    const notice = element('p', '', root, 'shd-desk-notice');
++    notice.setAttribute('role', 'status');
++    const content = element('div', undefined, root, 'shd-desk-register-content');
++    const paging = element('div', undefined, root, 'shd-desk-pagination');
++    let tab, offset = 0, version = 0, ready = false, metadata, masters = {};
++    const company = control(filters, {fieldname: 'company', label: 'Công ty', fieldtype: 'Select', options: companyOptions([])}, changed);
++    const search = control(filters, {fieldname: 'query', label: 'Tìm hồ sơ', fieldtype: 'Data'}, changed);
++    const status = control(filters, {
++      fieldname: 'status', label: 'Trạng thái', fieldtype: 'Select',
++      options: [{value: '', label: 'Tất cả trạng thái'}, ...Object.entries(statusLabels).map(([value, label]) => ({value, label}))]
++    }, changed);
++
++    function changed() {
++      if (!ready) return;
++      offset = 0;
++      refresh();
++    }
++
++    function renderTable(data) {
++      content.replaceChildren();
++      if (!data.items.length) {
++        element('div', 'Không có hồ sơ phù hợp.', content, 'shd-desk-empty');
++        return;
++      }
++      const region = element('div', undefined, content, 'shd-desk-table-region');
++      region.tabIndex = 0;
++      region.setAttribute('role', 'region');
++      region.setAttribute('aria-label', data.label + ', có thể cuộn ngang');
++      const table = element('table', undefined, region, 'shd-desk-table');
++      const header = element('tr', undefined, element('thead', undefined, table));
++      for (const column of data.columns) element('th', column.label, header).scope = 'col';
++      element('th', 'Hồ sơ', header).scope = 'col';
++      const body = element('tbody', undefined, table);
++      for (const row of data.items) {
++        const line = element('tr', undefined, body);
++        for (const [index, column] of data.columns.entries()) {
++          const cell = element('td', undefined, line);
++          let value = row[column.field];
++          if (column.field === 'status') {
++            const badge = element('span', statusLabels[value] || value || '—', cell, 'shd-desk-status');
++            badge.dataset.status = value || '';
++          } else {
++            if (['valid_from', 'valid_until', 'creation', 'occurred_at'].includes(column.field) && value) {
++              value = shd_operations.ui.time(value);
++            }
++            value = valueLabels[column.field]?.[value] || value;
++            element(index === 0 ? 'strong' : 'span', value || '—', cell);
++          }
++          if (index === 0) element('small', row.name, cell, 'shd-desk-record-id');
++        }
++        button(element('td', undefined, line), 'Mở hồ sơ', () => frappe.set_route('Form', data.doctype, row.name));
++      }
++    }
++
++    async function refresh() {
++      const turn = ++version;
++      notice.textContent = 'Đang tải hồ sơ…';
++      try {
++        const {message: data} = await frappe.call({
++          method: 'smart_helpdesk.desk_queries.register',
++          args: {module, tab, company: company.get_value() || undefined,
++            query: search.get_value() || '', status: status.get_value() || undefined, offset}
++        });
++        if (turn !== version) return;
++        tab = data.tab;
++        metadata = data;
++        if (!ready) {
++          company.df.options = companyOptions(data.companies);
++          company.refresh();
++          ready = true;
++        }
++        tabs.replaceChildren();
++        for (const item of data.tabs) {
++          const node = button(tabs, item.label, () => {tab = item.key; offset = 0; status.set_value(''); refresh();});
++          node.setAttribute('aria-current', item.key === tab ? 'page' : 'false');
++        }
++        renderTable(data);
++        paging.replaceChildren();
++        element('span', 'Trang ' + (Math.floor(offset / 20) + 1), paging);
++        button(paging, 'Trước', () => {offset = Math.max(0, offset - 20); refresh();}).disabled = offset === 0;
++        button(paging, 'Tiếp', () => {offset += 20; refresh();}).disabled = !data.has_more;
++        notice.textContent = '';
++        page.clear_primary_action();
++        if (masters[data.doctype]) {
++          const labels = {'SHD Agreement': 'Tạo hợp đồng', 'SHD Site': 'Tạo địa điểm', 'SHD Access Grant': 'Cấp quyền truy cập', 'SHD Contact Authority': 'Thêm thẩm quyền'};
++          page.set_primary_action(labels[data.doctype], () => shd_operations.openMaster(refresh, data.doctype), 'plus');
++        }
++      } catch (_) {
++        if (turn === version) notice.textContent = 'Không tải được hồ sơ. Kiểm tra quyền và kết nối rồi thử lại.';
++      }
++    }
++    page.add_inner_button('Làm mới', refresh);
++    page.add_menu_item('Mở danh sách nguồn', () => metadata && frappe.set_route('List', metadata.doctype));
++    wrapper.shdDeskController = {refresh};
++    frappe.call('smart_helpdesk.api.master_catalog')
++      .then(response => {masters = response.message || {}; refresh();})
++      .catch(() => refresh());
++  }
++
++  window.shd_desk_pages = {mountHome, mountRegister};
++})();
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/__init__.py b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/shd_administration.js b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/shd_administration.js
+new file mode 100644
+index 0000000..1db2a1c
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/shd_administration.js
+@@ -0,0 +1,5 @@
++frappe.pages['shd-administration'].on_page_load = wrapper => {
++  frappe.require(['/assets/smart_helpdesk/js/operations.js', '/assets/smart_helpdesk/js/desk_pages.js?v=desk-2.js'],
++    () => shd_desk_pages.mountRegister(wrapper, 'administration'));
++};
++frappe.pages['shd-administration'].on_page_show = wrapper => wrapper.shdDeskController?.refresh();
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/shd_administration.json b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/shd_administration.json
+new file mode 100644
+index 0000000..d88ec83
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_administration/shd_administration.json
+@@ -0,0 +1,9 @@
++{
++ "doctype": "Page",
++ "name": "shd-administration",
++ "page_name": "shd-administration",
++ "module": "Smart Helpdesk",
++ "standard": "Yes",
++ "title": "Quản trị & kiểm soát",
++ "roles": [{"role": "AIS Service Manager"}]
++}
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/__init__.py b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/shd_customers.js b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/shd_customers.js
+new file mode 100644
+index 0000000..fb2b889
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/shd_customers.js
+@@ -0,0 +1,5 @@
++frappe.pages['shd-customers'].on_page_load = wrapper => {
++  frappe.require(['/assets/smart_helpdesk/js/operations.js', '/assets/smart_helpdesk/js/desk_pages.js?v=desk-2.js'],
++    () => shd_desk_pages.mountRegister(wrapper, 'customers'));
++};
++frappe.pages['shd-customers'].on_page_show = wrapper => wrapper.shdDeskController?.refresh();
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/shd_customers.json b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/shd_customers.json
+new file mode 100644
+index 0000000..4b307c2
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_customers/shd_customers.json
+@@ -0,0 +1,9 @@
++{
++ "doctype": "Page",
++ "name": "shd-customers",
++ "page_name": "shd-customers",
++ "module": "Smart Helpdesk",
++ "standard": "Yes",
++ "title": "Khách hàng & hợp đồng",
++ "roles": [{"role": "AIS Service Manager"}, {"role": "AIS Dispatcher"}]
++}
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/__init__.py b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/shd_home.js b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/shd_home.js
+new file mode 100644
+index 0000000..59e0312
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/shd_home.js
+@@ -0,0 +1,4 @@
++frappe.pages['shd-home'].on_page_load = wrapper => {
++  frappe.require('/assets/smart_helpdesk/js/desk_pages.js?v=desk-2.js', () => shd_desk_pages.mountHome(wrapper));
++};
++frappe.pages['shd-home'].on_page_show = wrapper => wrapper.shdDeskController?.refresh();
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/shd_home.json b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/shd_home.json
+new file mode 100644
+index 0000000..a3a4dad
+--- /dev/null
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_home/shd_home.json
+@@ -0,0 +1,17 @@
++{
++ "doctype": "Page",
++ "name": "shd-home",
++ "page_name": "shd-home",
++ "module": "Smart Helpdesk",
++ "standard": "Yes",
++ "title": "Trang chủ Smart Helpdesk",
++ "roles": [
++  {"role": "AIS Service Manager"},
++  {"role": "AIS Dispatcher"},
++  {"role": "AIS Field Technician"},
++  {"role": "AIS Warehouse Keeper"},
++  {"role": "AIS Purchasing"},
++  {"role": "AIS Billing Accountant"},
++  {"role": "AIS Knowledge Reviewer"}
++ ]
++}

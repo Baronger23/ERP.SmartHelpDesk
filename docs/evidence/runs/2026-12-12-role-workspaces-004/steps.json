@@ -1,0 +1,133 @@
+[
+  {
+    "case_id": "RW11-desk-entry-fixed",
+    "step_id": 1,
+    "timestamp": "2026-12-12T07:28:33.086Z",
+    "actor": "demo.ops.manager@example.invalid",
+    "role": "demo.ops.manager@example.invalid",
+    "route": "http://localhost:8002/tech",
+    "purpose": "Quản lý mở đường Desk đã lưu",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "HTTP chuyển đến /tech, không trang lỗi",
+    "actual": {
+      "headings": [
+        "Điều phối & tác nghiệp",
+        "Lịch điều phối"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "passed": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW11-desk-entry-fixed.png"
+  },
+  {
+    "case_id": "RW10-role-list",
+    "step_id": 2,
+    "timestamp": "2026-12-12T07:28:37.701Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "http://localhost:8002/ops?module=M10",
+    "purpose": "Quản trị hệ thống xem các tài khoản và điểm đến",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Có danh sách và vai trò; không thông tin mật",
+    "actual": {
+      "headings": [
+        "Tài khoản & vai trò"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW10-role-list.png"
+  },
+  {
+    "case_id": "RW10-role-before-save",
+    "step_id": 3,
+    "timestamp": "2026-12-12T07:28:40.968Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "http://localhost:8002/ops?module=M10",
+    "purpose": "Cấp vai trò Điều phối cho tài khoản synthetic mới",
+    "action": "Mở tài khoản QA mới và chọn Điều phối",
+    "expected": "Form chọn Điều phối; chưa thay dữ liệu cho đến khi lưu",
+    "actual": {
+      "headings": [
+        "Tài khoản & vai trò"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "action": "Mở tài khoản QA mới và chọn Điều phối"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW10-role-before-save.png"
+  },
+  {
+    "case_id": "RW10-role-after-save",
+    "step_id": 4,
+    "timestamp": "2026-12-12T07:28:43.422Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "http://localhost:8002/ops?module=M10",
+    "purpose": "Đối chiếu vai trò và landing sau lưu",
+    "action": "Bấm Lưu vai trò; quan sát danh sách mới",
+    "expected": "QA có Điều phối và điểm đến /ops",
+    "actual": {
+      "headings": [
+        "Tài khoản & vai trò"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "passed": true,
+      "action": "Bấm Lưu vai trò; quan sát danh sách mới"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW10-role-after-save.png"
+  },
+  {
+    "case_id": "RW09-invoice-native-form",
+    "step_id": 5,
+    "timestamp": "2026-12-12T07:28:45.791Z",
+    "actor": "demo.accounting@example.invalid",
+    "role": "demo.accounting@example.invalid",
+    "route": "http://localhost:8002/ops?doctype=Sales+Invoice&name=ACC-SINV-2026-00235",
+    "purpose": "Kế toán xem nguồn và nút phát hành hóa đơn trong ứng dụng",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Có hóa đơn nháp và quyền phát hành native",
+    "actual": {
+      "headings": [
+        "ACC-SINV-2026-00235"
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": [],
+      "passed": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW09-invoice-native-form.png"
+  }
+]

@@ -177,8 +177,8 @@ class Demo:
             ("manager", "Nguyễn Minh Quân — Quản lý dịch vụ", ["AIS Service Manager", "Accounts User", "Stock User", "Purchase Manager"]),
             ("dispatch.1", "Trần Thu Hà — Điều phối miền Nam", ["AIS Dispatcher"]),
             ("dispatch.2", "Lê Thanh Hương — Điều phối nhà máy", ["AIS Dispatcher"]),
-            ("keeper", "Phạm Văn Sơn — Thủ kho dịch vụ", ["AIS Warehouse Keeper", "Stock User", "Purchase User", "Accounts User"]),
-            ("purchase", "Đặng Ngọc Mai — Mua hàng", ["AIS Purchasing", "Purchase User", "Stock User", "Accounts User"]),
+            ("keeper", "Phạm Văn Sơn — Thủ kho dịch vụ", ["AIS Warehouse Keeper", "Stock User"]),
+            ("purchase", "Đặng Ngọc Mai — Mua hàng", ["AIS Purchasing", "Purchase User"]),
             ("accounting", "Võ Thị Lan — Kế toán dịch vụ", ["AIS Billing Accountant", "Accounts User"]),
         ]
         for key, title, roles in people:
@@ -250,12 +250,13 @@ class Demo:
                     item=self.parts["BO-MACH"]["name"], evidence="Bo điều khiển đặt theo model, mã minh họa OPS v2")
                 compatibilities.add(compatibility_key)
         for i in range(self.profile["technicians"]):
-            email = self.person(f"tech.{i+1:02}", TECHNICIANS[i % len(TECHNICIANS)], ["AIS Field Technician", "Stock User"])
+            email = self.person(f"tech.{i+1:02}", TECHNICIANS[i % len(TECHNICIANS)], ["AIS Field Technician"])
             skills = [MODELS[i % 6]["skill"], MODELS[(i+1) % 6]["skill"]]
             self.master(f"tech-profile-{i}", "SHD Technician", company=self.company, user=email, skills=skills,
                 available_from=self.history_start-timedelta(days=10), available_until=self.now+timedelta(days=180))
-            self.master(f"tech-grant-{i}", "SHD Access Grant", company=self.company, user=email,
-                resource_type="All", actions="read,operate")
+            for resource in ("Service", "Inventory", "Knowledge"):
+                self.master(f"tech-grant-{i}-{resource}", "SHD Access Grant", company=self.company, user=email,
+                    resource_type=resource, actions="read,operate")
             self.techs.append({"user": email, "skills": skills})
         for row in frappe.get_all("SHD Work Order", filters={"company": self.company,
                 "status": ["not in", ["Closed", "Cancelled"]], "technician": ["is", "set"]},

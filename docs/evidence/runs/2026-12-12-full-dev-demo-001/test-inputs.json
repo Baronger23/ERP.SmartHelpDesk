@@ -1,0 +1,821 @@
+{
+  "operations_examples": {
+    "paid": {
+      "request": "t0042aee56",
+      "incident": "t0218bueo6",
+      "work_order": "t04q1qfa6n",
+      "estimate": "t05r6kpr8n",
+      "reservation": "t09b7mb7u4",
+      "visit": "t0bpkkqbqn",
+      "invoice": "ACC-SINV-2026-00001",
+      "payment": "ACC-PAY-2026-00001"
+    },
+    "partial": {
+      "request": "t0sh6p7boq",
+      "incident": "t0s2n82lbv",
+      "work_order": "t0tkk2np97",
+      "estimate": "t0tnc2sgnl",
+      "reservation": "t0usdo8j88",
+      "visit": "t0u7buu22a",
+      "invoice": "ACC-SINV-2026-00002",
+      "payment": "ACC-PAY-2026-00002"
+    },
+    "unpaid": {
+      "request": "t15o1h1dg9",
+      "incident": "t15k4hqkjl",
+      "work_order": "t16pd7f78k",
+      "estimate": "t17gq94fi1",
+      "reservation": "t17c2p3bmv",
+      "visit": "t18o097os8",
+      "invoice": "ACC-SINV-2026-00003"
+    },
+    "draft": {
+      "request": "t1dudhgnkn",
+      "incident": "t1d7as3nna",
+      "work_order": "t1enj5ml9m",
+      "estimate": "t1e3m2f3fd",
+      "reservation": "t1fkhi7u9u",
+      "visit": "t1f51u2m4o",
+      "invoice": "ACC-SINV-2026-00004"
+    },
+    "multi_visit": {
+      "request": "t1j3nm6i2j",
+      "incident": "t1jpsli45c",
+      "work_order": "t1jq7n1pg5",
+      "estimate": "t1j420h3n0",
+      "reservation": "t1k8hq59sf",
+      "visit": "t1lc4tehds",
+      "invoice": "ACC-SINV-2026-00005",
+      "payment": "ACC-PAY-2026-00003"
+    },
+    "late_restore": {
+      "request": "t1rqac9kn0",
+      "incident": "t1rmmppb5t",
+      "work_order": "t1rk2imjp4",
+      "estimate": "t1sd64iv8r",
+      "reservation": "t1sjdth0gi",
+      "visit": "t1t1ivlf1k",
+      "invoice": "ACC-SINV-2026-00006",
+      "payment": "ACC-PAY-2026-00004"
+    },
+    "cancelled": {
+      "request": "t2419ko95d",
+      "incident": "t2420mavab",
+      "work_order": "t25dnfj43n",
+      "estimate": "t251bmm8ls",
+      "reservation": "t2548klh26",
+      "visit": "t2684imum4",
+      "invoice": "ACC-SINV-2026-00007"
+    },
+    "unpriced": {
+      "request": "t2inj6sicp",
+      "incident": "t2idip9mau",
+      "work_order": "t2i8cjslt0",
+      "estimate": "t2i2so3mof",
+      "reservation": "t2jh7aj1nl",
+      "visit": "t2j4mm8aun",
+      "invoice": "ACC-SINV-2026-00008",
+      "payment": "ACC-PAY-2026-00005"
+    },
+    "unbilled": {
+      "request": "t2pscgbqvu",
+      "incident": "t2pk6ho2os",
+      "work_order": "t2p717klhc",
+      "estimate": "t2poov3678",
+      "reservation": "t2qr3ipkoa",
+      "visit": "t2qm2fbppb"
+    },
+    "goodwill": {
+      "request": "t2t56ocoh1",
+      "incident": "t2t7b80rpv",
+      "work_order": "t2t0srtf46",
+      "reservation": "t2u8bplhbt",
+      "visit": "t2u8rkt8pg"
+    },
+    "late_invoice": {
+      "request": "t31torhlgn",
+      "incident": "t31mohbc6k",
+      "work_order": "t31ckl85o6",
+      "estimate": "t32bic7e7v",
+      "reservation": "t32dj64r0m",
+      "visit": "t332mg4qah"
+    },
+    "callback": {
+      "request": "t53ha4j3vr",
+      "incident": "t533l33gba",
+      "work_order": "t534rur4m4",
+      "estimate": "t54013e454",
+      "reservation": "t54l10p64s",
+      "visit": "t55pg7umu5",
+      "invoice": "ACC-SINV-2026-00017",
+      "payment": "ACC-PAY-2026-00011"
+    },
+    "received": {
+      "request": "v5gv0mbhms"
+    },
+    "ready": {
+      "request": "v5knptk6p1",
+      "incident": "v5kg5cvmor"
+    },
+    "unacknowledged": {
+      "request": "v5sq8vkrr8",
+      "incident": "v5s4rhf26a"
+    },
+    "planned": {
+      "request": "v62u1eoa2i",
+      "incident": "v62jq2vhge",
+      "work_order": "v63l8lmduf"
+    },
+    "assigned": {
+      "request": "v6pan01tn0",
+      "incident": "v6psuvp7lq",
+      "work_order": "v6qk5dov8q"
+    },
+    "in_progress": {
+      "request": "v7gpm72o9d",
+      "incident": "v7hmfn6rjq",
+      "work_order": "v7h6c37shl",
+      "estimate": "v7hvpthda2",
+      "reservation": "v7i8s8oah9",
+      "visit": "v7j5tign1q"
+    },
+    "waiting_material": {
+      "request": "v8as3ggmkm",
+      "incident": "v8a2u1d8jm",
+      "work_order": "v8brj5jav9",
+      "estimate": "v8b34q0sa5"
+    },
+    "waiting_customer": {
+      "request": "v9nv48d0p8",
+      "incident": "v9nh5jprkg",
+      "work_order": "v9on878lc4",
+      "estimate": "v9p9b6m517"
+    },
+    "awaiting_approval": {
+      "request": "vahm7lu4ka",
+      "incident": "vakphsbr9i",
+      "work_order": "vamq5vrrgi",
+      "estimate": "vansjskenp"
+    },
+    "rejected_estimate": {
+      "request": "vbiofokilo",
+      "incident": "vbjpm1dkh4",
+      "work_order": "vbk289hspl",
+      "estimate": "vbmv2cb9rg"
+    },
+    "restored": {
+      "request": "vc11i43ih8",
+      "incident": "vc1lk51o06",
+      "work_order": "vc2k8jkuip",
+      "estimate": "vc2pm5kufo",
+      "reservation": "vc39ajmlhu",
+      "visit": "vc4t4t15od"
+    },
+    "accepted": {
+      "request": "vd3u1031ep",
+      "incident": "vd3knqclvi",
+      "work_order": "vd37nlv0jp",
+      "estimate": "vd4peu1d7t",
+      "reservation": "vd5cvpo4a0",
+      "visit": "vd5b5aiumb"
+    },
+    "pm_completed_late": {
+      "plan": "ve72p4q3rk",
+      "occurrence": "ve9rkjdrvd",
+      "work_order": "ve9vmtkker"
+    },
+    "finding_open": {
+      "plan": "ve72p4q3rk",
+      "occurrence": "ve9rkjdrvd",
+      "work_order": "ve9vmtkker",
+      "finding": "vebb3hrds4"
+    },
+    "pm_completed_on_time": {
+      "plan": "ve72p4q3rk",
+      "occurrence": "vedmlp7umj",
+      "work_order": "vedgaqp7kt"
+    },
+    "pm_postponed": {
+      "plan": "ve72p4q3rk",
+      "occurrence": "vems4hjtev",
+      "work_order": "venog775ob"
+    },
+    "pm_scheduled": {
+      "plan": "ve72p4q3rk",
+      "occurrence": "vems4hjtev",
+      "work_order": "venog775ob"
+    },
+    "finding_repair": {
+      "plan": "veokr7tvls",
+      "occurrence": "vf2jrfn3si",
+      "work_order": "vf2p2k6nfq",
+      "finding": "vf3rjtf1m3",
+      "repair_incident": "vf5lc4q6k0",
+      "repair_work_order": "vf5e1oeid6"
+    },
+    "finding_no_fault": {
+      "plan": "vf9ijgpd1b",
+      "occurrence": "vff9rg85le",
+      "work_order": "vffo8q2pdn",
+      "finding": "vfgkba7aai"
+    },
+    "pm_in_progress": {
+      "plan": "vf9ijgpd1b",
+      "occurrence": "vfne444lh9",
+      "work_order": "vfnc9ar4ec",
+      "visit": "vfnv3kei2f",
+      "technician": "demo.ops.tech.14@example.invalid"
+    },
+    "finding_monitor": {
+      "plan": "vfogqslc4l",
+      "occurrence": "vfqdm3rtme",
+      "work_order": "vfqsmrn4sr",
+      "finding": "vfrdhm77hr"
+    },
+    "pm_draft_plan": {
+      "plan": "vuvpr8a37d"
+    },
+    "late_finance": {
+      "request": "t31torhlgn",
+      "work_order": "t31ckl85o6",
+      "invoice": "ACC-SINV-2026-00212",
+      "payment": "ACC-PAY-2026-00146"
+    },
+    "customer_finance": {
+      "snapshot": "0ueepkunvs",
+      "customer": "Bao bì An Phúc (Demo)"
+    }
+  },
+  "c_baseline": {
+    "completed_to_draft_invoice": {
+      "request": "1d9b0211kf",
+      "incident": "1d90deppit",
+      "work_order": "1da4csml8i",
+      "estimate": "1db3dmlr0r",
+      "sales_invoice": "ACC-SINV-2026-00235"
+    },
+    "in_progress": {
+      "request": "1dkilguu52",
+      "incident": "1dko00hall",
+      "work_order": "1dlbq940um",
+      "visit": "1dm82ivu3m"
+    },
+    "shortage_and_quarantine": {
+      "request": "1dmc3nte59",
+      "incident": "1dmnrocafr",
+      "work_order": "1dnker7caf",
+      "demand": "1dntipt6aq",
+      "material_request": "MAT-MR-2026-00013",
+      "purchase_order": "PUR-ORD-2026-00001",
+      "purchase_receipt": "MAT-PRE-2026-00001",
+      "wait_interval": "1ecbg894t7"
+    },
+    "awaiting_cost_approval": {
+      "request": "1ec3sfio7d",
+      "incident": "1ecgk38l0c",
+      "work_order": "1eddslkane",
+      "estimate": "1edhgdi18f",
+      "reservation": "1eeli4n49g"
+    },
+    "new_customer_request": {
+      "request": "1eelpstli8"
+    },
+    "pm_finding_to_repair": {
+      "plan": "1efpbh3b6o",
+      "occurrence": "1ef0uv48jh",
+      "work_order": "1ef1fatcj5",
+      "finding": "1ehgj5spot",
+      "repair_incident": "1eif2pdt81",
+      "repair_work_order": "1eida8pdmi",
+      "next_occurrence": "1eiv0ju8g9"
+    },
+    "knowledge": [
+      "1ek2ltvob7",
+      "1ek2n4684p"
+    ],
+    "kpi_snapshot": "1emailml27"
+  },
+  "ai_examples": {
+    "material_case": {
+      "request": "1te7h3iubu",
+      "incident": "1tipkv5pv4",
+      "work_order": "1tkjk7ajtg"
+    },
+    "procurement_case": {
+      "request": "1tmceak3pe",
+      "incident": "1tme3m207l",
+      "work_order": "1tmilacpp0",
+      "demand": "1toj2b8bfi"
+    },
+    "equipment_code": "DEMO-AIR-001",
+    "item_for_allocation": "DEMO-FILTER-001",
+    "item_for_purchase": "DEMO-BEARING-001",
+    "warehouse": "DEMO Kho chính - SDM",
+    "login_file": "shd-test.full-dev.localhost/private/files/demo_logins.md"
+  },
+  "supplemental_c": {
+    "custody_return": {
+      "request": "1vjbo4i3tk",
+      "incident": "1vm5cq8f1i",
+      "work_order": "1voaenknjv",
+      "visit": "202bivcnbl",
+      "source_reservation": "1vrq236qq5",
+      "vehicle_reservation": "200e22jf99",
+      "material_use": "2035nhn494",
+      "material_return": "2053vsgta9",
+      "vehicle_warehouse": "DEMO Kho xe kỹ thuật - SDM"
+    },
+    "expired_hold": {
+      "request": "2059gc209r",
+      "incident": "205j6masgf",
+      "work_order": "205bsngu3b",
+      "reservation": "206501mi34",
+      "next_action": "Giải phóng phiếu giữ đã hết hạn, ghi lý do"
+    },
+    "demand": {
+      "request": "206683am6q",
+      "incident": "206nrka1v6",
+      "work_order": "207v6b5tjb",
+      "demand": "20anr8ebp3",
+      "item": "FULL-C-DEMAND"
+    },
+    "draft_po": {
+      "request": "20adnjjqqa",
+      "incident": "20ab62h598",
+      "work_order": "20ba9mte1r",
+      "demand": "20b8tit5gc",
+      "item": "FULL-C-DRAFT-PO",
+      "material_request": "MAT-MR-2026-00014",
+      "purchase_order": "PUR-ORD-2026-00002"
+    },
+    "approved_po": {
+      "request": "20hqd6fsa2",
+      "incident": "20hr7h76j0",
+      "work_order": "20hcd4qj6p",
+      "demand": "20iedd8flv",
+      "item": "FULL-C-APPROVED-PO",
+      "material_request": "MAT-MR-2026-00015",
+      "purchase_order": "PUR-ORD-2026-00003"
+    },
+    "replacement": {
+      "request": "27l4ajb4n2",
+      "incident": "27ofh1k3fc",
+      "work_order": "27qbt2mdvd",
+      "demand": "27s4f66il4",
+      "item": "FULL-C-REPLACEMENT",
+      "material_request": "MAT-MR-2026-00016",
+      "purchase_order": "PUR-ORD-2026-00004",
+      "purchase_receipt": "MAT-PRE-2026-00002",
+      "rejected_return": {
+        "doctype": "SHD Demand",
+        "name": "27s4f66il4",
+        "status": "Partially fulfilled",
+        "revision": 7,
+        "purchase_return": "MAT-PRE-2026-00003",
+        "returned_quantity": "1"
+      },
+      "supplementary_supply": "28abcr3934",
+      "supplementary_purchase_order": "PUR-ORD-2026-00005"
+    },
+    "stock_review_pending": {
+      "request": "28bc7r3369",
+      "incident": "28bfc36fus",
+      "work_order": "28b8qhk07p",
+      "reconciliation": "MAT-RECO-2026-00001",
+      "review": "28evm8gdhr",
+      "evidence_file": "c57b94db20",
+      "item": "FULL-C-COUNT"
+    }
+  },
+  "knowledge_sources": [
+    {
+      "equipment": "sv0gqgddjv",
+      "equipment_code": "BOM-02-01",
+      "knowledge": "28ifh81hmk",
+      "generation": "28jfb4c4q3",
+      "file": "fbafcaafb7",
+      "draft_knowledge": "2934qcm7at",
+      "ready_generation": "3b5nd68kbs",
+      "expired_knowledge": "3bv1njb9ku",
+      "revoked_knowledge": "3bv0047in3"
+    },
+    {
+      "equipment": "svcoch2tat",
+      "equipment_code": "BOM-02-03",
+      "knowledge": "294na43bmq",
+      "generation": "2944277k0i",
+      "file": "3112a03e75",
+      "draft_knowledge": "29jjrr2eku"
+    },
+    {
+      "equipment": "sv7s331tkp",
+      "equipment_code": "BOM-05-02",
+      "knowledge": "29jv2j46sh",
+      "generation": "29kkn3ag0c",
+      "file": "07c859f023",
+      "draft_knowledge": "2a20o53ejs"
+    },
+    {
+      "equipment": "sv2p6tdll2",
+      "equipment_code": "BOM-08-01",
+      "knowledge": "2a23vgjeqm",
+      "generation": "2a2b70fcea",
+      "file": "6965dff16c",
+      "draft_knowledge": "2afdpp35dd"
+    },
+    {
+      "equipment": "svcd7h1emd",
+      "equipment_code": "BOM-08-03",
+      "knowledge": "2affifrc0o",
+      "generation": "2afpr59ga1",
+      "file": "53a429d262",
+      "draft_knowledge": "2as3mt3lm9"
+    },
+    {
+      "equipment": "sv8i2rs61o",
+      "equipment_code": "BOM-11-02",
+      "knowledge": "2asa87q5nh",
+      "generation": "2at4aa013a",
+      "file": "faf03f180c",
+      "draft_knowledge": "2bi62mur8s"
+    },
+    {
+      "equipment": "sv4qelq90m",
+      "equipment_code": "BOM-14-01",
+      "knowledge": "2biqkkgqb9",
+      "generation": "2bj7qs5vpf",
+      "file": "72aa91a028"
+    },
+    {
+      "equipment": "svdergi6iv",
+      "equipment_code": "BOM-14-03",
+      "knowledge": "2c31o2134o",
+      "generation": "2c3ri1u8md",
+      "file": "cb922d1c11"
+    },
+    {
+      "equipment": "sva7a9bb8s",
+      "equipment_code": "BOM-17-02",
+      "knowledge": "2chfcoh6en",
+      "generation": "2ciq7dabo3",
+      "file": "d0fd8665d8"
+    },
+    {
+      "equipment": "sv59gvivkd",
+      "equipment_code": "BOM-20-01",
+      "knowledge": "2d1fri1mn0",
+      "generation": "2d1doa5i87",
+      "file": "0871399a84"
+    },
+    {
+      "equipment": "svd3gknvbe",
+      "equipment_code": "BOM-20-03",
+      "knowledge": "2dqpsr9umj",
+      "generation": "2drikvmf51",
+      "file": "b198f8e246"
+    },
+    {
+      "equipment": "sv6aebvqsn",
+      "equipment_code": "BT-02-02",
+      "knowledge": "2ek4v575rt",
+      "generation": "2ekldentoq",
+      "file": "f386363494"
+    },
+    {
+      "equipment": "sv1jg8atpr",
+      "equipment_code": "BT-05-01",
+      "knowledge": "2fh9hnam6g",
+      "generation": "2fha45bop3",
+      "file": "897bfd2b92"
+    },
+    {
+      "equipment": "svcvk2h8l8",
+      "equipment_code": "BT-05-03",
+      "knowledge": "2g66glu1c3",
+      "generation": "2g6jnj6qin",
+      "file": "93ab4753a2"
+    },
+    {
+      "equipment": "sv7pl892lh",
+      "equipment_code": "BT-08-02",
+      "knowledge": "2gljvuh6pu",
+      "generation": "2gmlb099hn",
+      "file": "31bbe271a2"
+    },
+    {
+      "equipment": "sv3dnivurg",
+      "equipment_code": "BT-11-01",
+      "knowledge": "2hc8dod2aj",
+      "generation": "2hctn6g1r2",
+      "file": "908b1ea44f"
+    },
+    {
+      "equipment": "svdtrqspo8",
+      "equipment_code": "BT-11-03",
+      "knowledge": "2i5o6hkh2v",
+      "generation": "2i5crinnrh",
+      "file": "7228495398"
+    },
+    {
+      "equipment": "sv9n8tkegj",
+      "equipment_code": "BT-14-02",
+      "knowledge": "2iuaddggri",
+      "generation": "2iu6nou6q3",
+      "file": "b27fb01e7c"
+    },
+    {
+      "equipment": "sv4rehaa99",
+      "equipment_code": "BT-17-01",
+      "knowledge": "2jnahl0rd6",
+      "generation": "2jnub4la1l",
+      "file": "b15f94b302"
+    },
+    {
+      "equipment": "svdkop1f5n",
+      "equipment_code": "BT-17-03",
+      "knowledge": "2kjqu6fl9s",
+      "generation": "2kkfs63f3m",
+      "file": "b4480727d4"
+    },
+    {
+      "equipment": "svbju945i8",
+      "equipment_code": "BT-20-02",
+      "knowledge": "2m02di35pn",
+      "generation": "2m1nv4g7ia",
+      "file": "c1594b0937"
+    },
+    {
+      "equipment": "sv0gqieu4k",
+      "equipment_code": "CHL-03-01",
+      "knowledge": "2mmu2ftqg2",
+      "generation": "2mm99pvgeq",
+      "file": "4d56c2ea68"
+    },
+    {
+      "equipment": "svcf3pfoq2",
+      "equipment_code": "CHL-03-03",
+      "knowledge": "2n6qh2kfoe",
+      "generation": "2n789vbt3l",
+      "file": "44585da62c"
+    },
+    {
+      "equipment": "sv792rkc3d",
+      "equipment_code": "CHL-06-02",
+      "knowledge": "2npqsccuts",
+      "generation": "2npt9u7nm0",
+      "file": "a074582d38"
+    },
+    {
+      "equipment": "sv21gg5am1",
+      "equipment_code": "CHL-09-01",
+      "knowledge": "2obo47716a",
+      "generation": "2obsaiduf3",
+      "file": "bd99d24d43"
+    },
+    {
+      "equipment": "svc8kq87uh",
+      "equipment_code": "CHL-09-03",
+      "knowledge": "2op5e3pomu",
+      "generation": "2opm2opjte",
+      "file": "2117957442"
+    },
+    {
+      "equipment": "sv9bbsn0gi",
+      "equipment_code": "CHL-12-02",
+      "knowledge": "2p7aeml7qj",
+      "generation": "2p7jk6sk2m",
+      "file": "681062d5e3"
+    },
+    {
+      "equipment": "sv467vpn5a",
+      "equipment_code": "CHL-15-01",
+      "knowledge": "2q1nkbmrao",
+      "generation": "2q1r3bk8e7",
+      "file": "83f3b17e40"
+    },
+    {
+      "equipment": "svd6l2n460",
+      "equipment_code": "CHL-15-03",
+      "knowledge": "2qk37qplao",
+      "generation": "2qkoen66go",
+      "file": "6b8cf0803d"
+    },
+    {
+      "equipment": "svbd0rlqvp",
+      "equipment_code": "CHL-18-02",
+      "knowledge": "2r68q7auv1",
+      "generation": "2r6qvrf52l",
+      "file": "8cb8aa3f54"
+    },
+    {
+      "equipment": "suvubl75fd",
+      "equipment_code": "MNK-01-01",
+      "knowledge": "2rj60i352d",
+      "generation": "2rjja768d6",
+      "file": "ae49bf436d"
+    },
+    {
+      "equipment": "svbmsodd95",
+      "equipment_code": "MNK-01-03",
+      "knowledge": "2s05hhfab3",
+      "generation": "2s0s05skl2",
+      "file": "dd69a3f2cf"
+    },
+    {
+      "equipment": "sv6laf64rr",
+      "equipment_code": "MNK-04-02",
+      "knowledge": "2seu6oh9mo",
+      "generation": "2sfektem25",
+      "file": "aa75cb7baa"
+    },
+    {
+      "equipment": "sv298vnps8",
+      "equipment_code": "MNK-07-01",
+      "knowledge": "2stj2ohp05",
+      "generation": "2st50ptelg",
+      "file": "b98eb507a0"
+    },
+    {
+      "equipment": "svca1v6igr",
+      "equipment_code": "MNK-07-03",
+      "knowledge": "2tcqqrilf8",
+      "generation": "2tcskjf9a4",
+      "file": "a77a0011cb"
+    },
+    {
+      "equipment": "sv86pbsj2d",
+      "equipment_code": "MNK-10-02",
+      "knowledge": "2tsttjaspr",
+      "generation": "2tsf3qr9sh",
+      "file": "115e61e663"
+    },
+    {
+      "equipment": "sv38tv6rfk",
+      "equipment_code": "MNK-13-01",
+      "knowledge": "2ud4gppior",
+      "generation": "2udgus3229",
+      "file": "2309730ad5"
+    },
+    {
+      "equipment": "svd8phrfk8",
+      "equipment_code": "MNK-13-03",
+      "knowledge": "2urr3ddgug",
+      "generation": "2urb17fau2",
+      "file": "67576bc2f4"
+    },
+    {
+      "equipment": "sva9pg31b7",
+      "equipment_code": "MNK-16-02",
+      "knowledge": "2vaepmi1jm",
+      "generation": "2vbo40i6mt",
+      "file": "8418186c64"
+    },
+    {
+      "equipment": "sv5h38ig02",
+      "equipment_code": "MNK-19-01",
+      "knowledge": "2vrtudefmb",
+      "generation": "2vs9e7krgg",
+      "file": "101aff4026"
+    },
+    {
+      "equipment": "svd11h4psl",
+      "equipment_code": "MNK-19-03",
+      "knowledge": "30gitcg4fq",
+      "generation": "30gcr6l918",
+      "file": "eaf92fdfd1"
+    },
+    {
+      "equipment": "sv68dlnnm8",
+      "equipment_code": "QHT-03-02",
+      "knowledge": "30v740jtj0",
+      "generation": "30vmo5ejuk",
+      "file": "f56d0b635c"
+    },
+    {
+      "equipment": "sv1d21iful",
+      "equipment_code": "QHT-06-01",
+      "knowledge": "31cd7v5d4u",
+      "generation": "31cs6j23pr",
+      "file": "7f37ac69e2"
+    },
+    {
+      "equipment": "svcjtjvp9u",
+      "equipment_code": "QHT-06-03",
+      "knowledge": "31v6o5eejf",
+      "generation": "31vg2l59e3",
+      "file": "07528b1293"
+    },
+    {
+      "equipment": "sv84bjlt4m",
+      "equipment_code": "QHT-09-02",
+      "knowledge": "32eqidut7c",
+      "generation": "32fpdp6p9m",
+      "file": "86780b4d6d"
+    },
+    {
+      "equipment": "sv37v5av24",
+      "equipment_code": "QHT-12-01",
+      "knowledge": "32sbsgdqhl",
+      "generation": "32sevlcm38",
+      "file": "b0bb5fdd95"
+    },
+    {
+      "equipment": "svdfhf25lt",
+      "equipment_code": "QHT-12-03",
+      "knowledge": "338i8855sa",
+      "generation": "339n8ncobv",
+      "file": "f73f33fc85"
+    },
+    {
+      "equipment": "sva5l480i5",
+      "equipment_code": "QHT-15-02",
+      "knowledge": "33na3e18vo",
+      "generation": "33ocnuk8ik",
+      "file": "7b2d513c7c"
+    },
+    {
+      "equipment": "sv5bg102ak",
+      "equipment_code": "QHT-18-01",
+      "knowledge": "3466tf2r21",
+      "generation": "34680vdtrr",
+      "file": "59a6ada9e9"
+    },
+    {
+      "equipment": "svdaq06f0g",
+      "equipment_code": "QHT-18-03",
+      "knowledge": "34mqd11dkp",
+      "generation": "34m665g9fu",
+      "file": "d7534ff826"
+    },
+    {
+      "equipment": "sv55p61upq",
+      "equipment_code": "TDC-01-02",
+      "knowledge": "359s8njnd7",
+      "generation": "359aneniv1",
+      "file": "b9cfa429bf"
+    },
+    {
+      "equipment": "sv16q2pqop",
+      "equipment_code": "TDC-04-01",
+      "knowledge": "35utf1dhqn",
+      "generation": "35u77f6cge",
+      "file": "6675aef84b"
+    },
+    {
+      "equipment": "svc28jlk9c",
+      "equipment_code": "TDC-04-03",
+      "knowledge": "36i0pdn1eo",
+      "generation": "36i2v8a6r3",
+      "file": "b68ca36952"
+    },
+    {
+      "equipment": "sv7qdj35ua",
+      "equipment_code": "TDC-07-02",
+      "knowledge": "374taajn7d",
+      "generation": "374fvimia8",
+      "file": "401df6af61"
+    },
+    {
+      "equipment": "sv3mcqhk4b",
+      "equipment_code": "TDC-10-01",
+      "knowledge": "37o5d9koun",
+      "generation": "37ojqpvele",
+      "file": "643904322a"
+    },
+    {
+      "equipment": "svceqm6s6p",
+      "equipment_code": "TDC-10-03",
+      "knowledge": "38665e19uh",
+      "generation": "386aqu8m16",
+      "file": "2d1bccedc4"
+    },
+    {
+      "equipment": "sv96didn35",
+      "equipment_code": "TDC-13-02",
+      "knowledge": "38kq40higc",
+      "generation": "38kkliggbi",
+      "file": "45f172c3ab"
+    },
+    {
+      "equipment": "sv4o1r18g4",
+      "equipment_code": "TDC-16-01",
+      "knowledge": "399848fp8l",
+      "generation": "3996fqoass",
+      "file": "69f5a26fc3"
+    },
+    {
+      "equipment": "svdmm96h3a",
+      "equipment_code": "TDC-16-03",
+      "knowledge": "39rak8p6fh",
+      "generation": "39rl9jield",
+      "file": "d6f09d7cb6"
+    },
+    {
+      "equipment": "svb44c4hvg",
+      "equipment_code": "TDC-19-02",
+      "knowledge": "3a91os2msq",
+      "generation": "3a96tqd4gp",
+      "file": "dfab9187ed"
+    }
+  ]
+}

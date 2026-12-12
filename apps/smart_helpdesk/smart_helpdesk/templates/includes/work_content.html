@@ -1,0 +1,40 @@
+
+  <header class="shd-page-head"><h1>Công việc của tôi</h1><p>Lịch thực hiện, vật tư và kết quả tại hiện trường.</p></header>
+  {% if not named_technician %}<section class="shd-panel"><h2>Cần tài khoản kỹ thuật viên</h2><p>Đăng nhập bằng tài khoản kỹ thuật viên để xem lịch được phân công.</p><button type="button" data-logout>Đổi tài khoản</button></section>{% else %}
+  <p id="work-message" role="status" tabindex="-1" aria-live="polite"></p>
+  <div class="shd-layout shd-work-layout">
+  <section id="assigned-work-section">
+    <div class="shd-panel-head"><h2>Lịch được phân công</h2><p id="work-count" class="shd-list-status"></p></div>
+    <div id="work-list" class="shd-work-grid" aria-busy="true"><p class="shd-empty">Đang tải công việc…</p></div>
+  </section>
+  <section id="work-detail" class="shd-panel" hidden aria-label="Chi tiết công việc được giao">
+    <button type="button" id="work-back" class="shd-secondary">← Danh sách công việc</button>
+    <h2 id="work-detail-title" tabindex="-1"></h2><p id="work-detail-context"></p>
+    <div id="work-detail-facts"></div>
+    <h3>Vật tư của công việc</h3><p>Vật tư được cấp và lượng đã dùng trong ca này.</p>
+    <div id="work-materials"></div>
+    <button type="button" id="work-record">Ghi nhận thực hiện</button>
+  </section>
+  <section id="work-action" class="shd-panel" hidden><h2 tabindex="-1">Ghi nhận thực hiện</h2><form id="work-form">
+    <label>Công việc<input name="work_order_id" readonly></label>
+    <label>Thao tác<select name="command"><option value="start_visit">Bắt đầu lượt tác nghiệp</option><option value="finish_visit">Kết thúc lượt tác nghiệp</option><option value="log_time">Ghi giờ công</option><option value="consume">Ghi tiêu hao vật tư</option><option value="restore">Xác nhận khôi phục</option></select></label>
+    <label data-work-field="visit">Lượt tác nghiệp<select name="visit"></select></label>
+    <label data-work-field="reservation">Phiếu giữ chỗ<select name="reservation"></select></label>
+    <label data-work-field="quantity">Số lượng tiêu hao<input name="quantity" type="number" min="0.001" step="any" value="1"></label>
+    <label data-work-field="occurred_at">Thời điểm thực tế<input name="occurred_at" type="datetime-local"></label>
+    <label data-work-field="outcome">Kết quả / tiêu chí thử máy<textarea name="outcome"></textarea></label>
+    <label data-work-field="completed">Kết quả lượt<select name="completed"><option value="true">Hoàn thành công việc</option><option value="false">Cần quay lại</option></select></label>
+    <label data-work-field="evidence">Bằng chứng / ghi nhận<textarea name="evidence"></textarea></label>
+    <div class="shd-fields"><label data-work-field="hours">Giờ thực tế<input name="hours" type="number" min="0.01" step="0.01"></label><label data-work-field="billable_hours">Giờ tính phí<input name="billable_hours" type="number" min="0" step="0.01"></label></div>
+    <div class="shd-fields"><label data-work-field="metric">Tên thông số đo<input name="metric" placeholder="Ví dụ: pressure_bar"></label><label data-work-field="value">Giá trị đo<input name="value" type="number" step="any"></label></div>
+    <section id="work-pm-checklist" hidden><h3>Checklist bảo trì</h3><div id="work-pm-steps"></div>
+      <fieldset id="work-pm-finding" hidden><legend>Bất thường cần theo dõi</legend>
+        <label>Mô tả bất thường<textarea name="finding_description"></textarea></label>
+        <label>Mức độ<select name="finding_severity"><option value="Medium">Trung bình</option><option value="High">Cao</option><option value="Critical">Khẩn cấp</option><option value="Low">Thấp</option></select></label>
+        <label>Người phụ trách<input name="finding_owner" readonly></label>
+        <label>Hạn xử lý<input name="finding_due" type="datetime-local"></label>
+      </fieldset>
+    </section>
+    <div class="shd-actions"><button type="submit">Ghi nhận</button><button type="button" id="work-cancel" class="shd-secondary">Hủy</button></div>
+  </form></section>
+  </div>{% endif %}

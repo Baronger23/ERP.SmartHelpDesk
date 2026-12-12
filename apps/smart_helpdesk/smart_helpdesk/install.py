@@ -117,6 +117,7 @@ def _sync_module_links(label, previous_target, page):
 
 
 def sync_module_navigation():
+    _sync_module_links("M01 · Khách hàng & hợp đồng", "SHD Agreement", "shd-customers")
     _sync_module_links("M02 · Tiếp nhận & SLA", "SHD Request", "shd-intake")
     _sync_module_links("M03 · Điều phối & tác nghiệp", "SHD Work Order", "shd-dispatch")
     _sync_module_links("M04 · Thiết bị & bảo trì", "SHD PM Occurrence", "shd-maintenance")
@@ -125,10 +126,72 @@ def sync_module_navigation():
     _sync_module_links("M06 · Mua hàng", "SHD Demand", "shd-purchasing")
     _sync_module_links("M07 · Chi phí & hóa đơn", "SHD Charge", "shd-finance")
     _sync_module_links("M09 · Tri thức kỹ thuật", "SHD Knowledge", "shd-knowledge-catalog")
+    _sync_module_links("M10 · Quản trị & kiểm soát", "SHD Access Grant", "shd-administration")
+    sync_desk_sidebar()
+
+
+def sync_desk_sidebar():
+    if not frappe.db.exists("Page", "shd-home") or not frappe.db.exists("Workspace Sidebar", "Smart Helpdesk"):
+        return
+    sidebar = frappe.get_doc("Workspace Sidebar", "Smart Helpdesk")
+    legacy = {
+        ("Vật tư & giữ chỗ", "shd-materials"),
+        ("Nhu cầu & mua hàng", "shd-purchasing"),
+        ("Đối soát & công nợ", "shd-finance"),
+        ("Catalog tri thức", "shd-knowledge-catalog"),
+    }
+    changed = False
+    for row in list(sidebar.items):
+        if (row.label, row.link_to) in legacy and row.link_type == "Page":
+            sidebar.remove(row)
+            changed = True
+        elif row.label in ("Home", "Trang chủ") and row.link_to in ("Smart Helpdesk", "shd-home"):
+            if (row.label, row.link_type, row.link_to) != ("Trang chủ", "Page", "shd-home"):
+                row.update({"label": "Trang chủ", "link_type": "Page", "link_to": "shd-home"})
+                changed = True
+    if changed:
+        sidebar.save(ignore_permissions=True)
+
+
+def sync_application_page_roles():
+    """Standard Page JSON is the maintained module policy for install and upgrade."""
+    import json
+    from pathlib import Path
+    changed = []
+    importing = frappe.flags.in_import
+    frappe.flags.in_import = True
+    try:
+        for path in sorted((Path(__file__).parent / "smart_helpdesk" / "page").glob("*/*.json")):
+            spec = json.loads(path.read_text())
+            if spec.get("doctype") != "Page" or spec.get("module") != "Smart Helpdesk" or not frappe.db.exists("Page", spec["name"]):
+                continue
+            desired = [row["role"] for row in spec.get("roles", [])]
+            if not desired:
+                frappe.throw("Application Page must declare explicit roles")
+            page = frappe.get_doc("Page", spec["name"])
+            if [row.role for row in page.roles] != desired:
+                page.set("roles", [{"role": role} for role in desired])
+                # This pre-existing standard alias shares a slug with SHD
+                # Knowledge. Its route is unchanged; import-equivalent role
+                # synchronization must not revalidate that legacy collision.
+                if page.name == "shd-knowledge":
+                    page.flags.ignore_validate = True
+                page.save(ignore_permissions=True)
+                changed.append(page.name)
+            for name in frappe.get_all("Custom Role", filters={"page": spec["name"]}, pluck="name"):
+                custom = frappe.get_doc("Custom Role", name)
+                if any(row.role not in desired for row in custom.roles):
+                    custom.set("roles", [row for row in custom.roles if row.role in desired])
+                    custom.save(ignore_permissions=True)
+                    changed.append("Custom Role:" + name)
+        return changed
+    finally:
+        frappe.flags.in_import = importing
 
 
 def sync_workspace():
     import json
+    sync_application_page_roles()
     shortcuts = [
         ("M01 · Khách hàng & hợp đồng", "SHD Agreement"), ("M02 · Tiếp nhận & SLA", "SHD Request"),
         ("M03 · Điều phối & tác nghiệp", "SHD Work Order"), ("M04 · Thiết bị & bảo trì", "SHD PM Occurrence"),

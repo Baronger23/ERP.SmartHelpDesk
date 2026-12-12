@@ -1,0 +1,82 @@
+{
+  "success": false,
+  "results": [
+    {
+      "case_id": "m01-search",
+      "actor": "demo.manager@example.invalid",
+      "at": "2026-12-12T06:14:41.437Z",
+      "route": "http://localhost:8002/desk/shd-customers",
+      "success": true,
+      "details": {},
+      "screenshot": "m01-search.png"
+    },
+    {
+      "case_id": "m01-source-form",
+      "actor": "demo.manager@example.invalid",
+      "at": "2026-12-12T06:14:42.136Z",
+      "route": "http://localhost:8002/desk/shd-agreement/1d356eh3hb",
+      "success": true,
+      "details": {},
+      "screenshot": "m01-source-form.png"
+    },
+    {
+      "case_id": "m01-create-dialog",
+      "actor": "demo.manager@example.invalid",
+      "at": "2026-12-12T06:14:43.380Z",
+      "route": "http://localhost:8002/desk/shd-customers",
+      "success": false,
+      "details": {},
+      "screenshot": "m01-create-dialog.png"
+    },
+    {
+      "case_id": "m10-pagination",
+      "actor": "demo.manager@example.invalid",
+      "at": "2026-12-12T06:14:44.471Z",
+      "route": "http://localhost:8002/desk/shd-administration",
+      "success": true,
+      "details": {
+        "first": 20,
+        "next": 3
+      },
+      "screenshot": "m10-pagination.png"
+    },
+    {
+      "case_id": "m10-events",
+      "actor": "demo.manager@example.invalid",
+      "at": "2026-12-12T06:14:45.051Z",
+      "route": "http://localhost:8002/desk/shd-administration",
+      "success": true,
+      "details": {},
+      "screenshot": "m10-events.png"
+    },
+    {
+      "case_id": "home-company-filter",
+      "actor": "Administrator",
+      "at": "2026-12-12T06:14:46.988Z",
+      "route": "http://localhost:8002/desk/shd-home",
+      "success": true,
+      "details": {
+        "requestCount": "400 yêu cầu"
+      },
+      "screenshot": "home-company-filter.png"
+    },
+    {
+      "case_id": "m01-dispatcher-scope",
+      "actor": "demo.dispatch@example.invalid",
+      "at": "2026-12-12T06:14:48.649Z",
+      "route": "http://localhost:8002/desk/shd-customers",
+      "success": true,
+      "details": {},
+      "screenshot": "m01-dispatcher-scope.png"
+    },
+    {
+      "case_id": "home-technician-scope",
+      "actor": "demo.tech@example.invalid",
+      "at": "2026-12-12T06:14:50.841Z",
+      "route": "http://localhost:8002/desk/shd-home",
+      "success": true,
+      "details": {},
+      "screenshot": "home-technician-scope.png"
+    }
+  ]
+}

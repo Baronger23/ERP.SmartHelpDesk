@@ -5,6 +5,7 @@ import frappe
 from frappe.utils import getdate, now_datetime
 
 from smart_helpdesk.api import command
+from smart_helpdesk.security import roles
 from smart_helpdesk.core import (
     change,
     create,
@@ -59,6 +60,9 @@ def complete_pm(occurrence, observations, findings, occurred_at):
     source = frappe.db.get_value("SHD Work Source", {"pm_occurrence": doc.name})
     wo_name = frappe.db.get_value("SHD Work Order", {"source": source, "package_key": "PM_MAIN"})
     wo = locked("SHD Work Order", wo_name)
+    if frappe.session.user != "Administrator" and not roles().intersection({"AIS Service Manager", "AIS Dispatcher"}):
+        from smart_helpdesk.operations import require_assigned_operator
+        require_assigned_operator(wo)
     if wo.status not in ("In progress", "Technically complete", "Customer accepted"):
         frappe.throw("PM work must be performed through the assigned work order")
     observed = data(observations)

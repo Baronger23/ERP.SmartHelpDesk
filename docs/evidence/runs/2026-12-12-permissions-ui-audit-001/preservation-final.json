@@ -1,0 +1,21 @@
+{
+  "changed_tables": [
+    "SHD Access Grant",
+    "SHD Event",
+    "SHD Command"
+  ],
+  "expected_configuration_and_audit": [
+    "SHD Access Grant",
+    "SHD Command",
+    "SHD Event"
+  ],
+  "business_tables_unchanged": true,
+  "auth_unchanged": true,
+  "row_deltas": {
+    "SHD Access Grant": 51,
+    "SHD Event": 68,
+    "SHD Command": 68
+  },
+  "tables": 52,
+  "rows": 33855
+}

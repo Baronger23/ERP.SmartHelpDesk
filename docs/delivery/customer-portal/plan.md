@@ -5,7 +5,8 @@ Status: Active | Scope: Customer portal | Updated: 2026-12-11
 Phạm vi theo [CP-D01/02](../../decisions/customer-portal.md). Trạng thái thực tế
 duy trì tại [delivery tracker](../README.md); kết quả thực trong evidence.
 
-1. Trang vào `/customer`, login Frappe, home theo vai trò; giữ Desk cho nhân viên.
+1. Portal canonical `/customer`, login Frappe; landing staff hiện theo
+   [ứng dụng ba khu vực](../role-workspaces/plan.md), thay chính sách Desk cũ.
 2. Sidebar và dashboard, yêu cầu/chi tiết/gửi mới, hợp đồng list/detail, thiết bị
    list/detail/lịch sử, hóa đơn/công nợ list/detail; responsive, loading/empty/error.
 3. API customer-only, trường dữ liệu allowlist và scope theo từng nguồn; Finance

@@ -1,0 +1,140 @@
+[
+  {
+    "actor": "demo.dispatch@example.invalid",
+    "role": "AIS Dispatcher",
+    "expected": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M08",
+      "M09"
+    ],
+    "actual": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M08",
+      "M09"
+    ],
+    "success": true
+  },
+  {
+    "actor": "demo.keeper@example.invalid",
+    "role": "AIS Warehouse Keeper",
+    "expected": [
+      "M05",
+      "M06"
+    ],
+    "actual": [
+      "M05",
+      "M06"
+    ],
+    "success": true
+  },
+  {
+    "actor": "demo.purchase@example.invalid",
+    "role": "AIS Purchasing",
+    "expected": [
+      "M06"
+    ],
+    "actual": [
+      "M06"
+    ],
+    "success": true
+  },
+  {
+    "actor": "demo.accounting@example.invalid",
+    "role": "AIS Billing Accountant",
+    "expected": [
+      "M07",
+      "M08"
+    ],
+    "actual": [
+      "M07",
+      "M08"
+    ],
+    "success": true
+  },
+  {
+    "actor": "demo.reviewer@example.invalid",
+    "role": "AIS Knowledge Reviewer",
+    "expected": [
+      "M09"
+    ],
+    "actual": [
+      "M09"
+    ],
+    "success": true
+  },
+  {
+    "actor": "demo.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "expected": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10"
+    ],
+    "actual": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10"
+    ],
+    "success": true
+  },
+  {
+    "actor": "demo.customer.a@example.invalid",
+    "role": "AIS Customer Portal",
+    "expected": [],
+    "actual": [],
+    "success": true
+  },
+  {
+    "actor": "Administrator",
+    "role": "Administrator",
+    "expected": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10"
+    ],
+    "actual": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10"
+    ],
+    "success": true
+  }
+]

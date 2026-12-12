@@ -1,0 +1,260 @@
+{
+  "run_id": "2026-12-12-permissions-policy-001",
+  "started_at": "2026-12-12T08:32:42.297468+00:00",
+  "finished_at": "2026-12-12T09:18:30.795673+00:00",
+  "task_ids": [
+    "RW03",
+    "RW04",
+    "RW05",
+    "RW06",
+    "RW07",
+    "RW08",
+    "RW10",
+    "RW12",
+    "RW14",
+    "RW15",
+    "RW16",
+    "RW17"
+  ],
+  "code_ref": {
+    "base": "747a25af190aeb31ae8e2d9bcb15c1930fb9c359",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "artifact": "task.patch",
+    "source_snapshot": "source-manifest.json"
+  },
+  "layer": [
+    "native",
+    "browser",
+    "http",
+    "migration",
+    "offline",
+    "documentation"
+  ],
+  "environment": {
+    "type": "existing synthetic full-demo local site, not recreated",
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "Frappe": "16.33.1",
+    "ERPNext": "16.34.2",
+    "Python": "3.14.10",
+    "MariaDB": "10.11.14",
+    "browser": "Chrome158 / Chrome DevTools MCP",
+    "platform": "Windows + Ubuntu WSL"
+  },
+  "commands": [
+    {
+      "command": "sync_application_page_roles twice; commit Page role metadata only",
+      "exit_code": 0,
+      "artifact": "page-sync.json"
+    },
+    {
+      "command": "existing-site tests.role_permissions.run / tests.workspaces.run / finance, MariaDB rollback",
+      "exit_code": 0,
+      "artifact": "native.json"
+    },
+    {
+      "command": "native role/command/source/scope audit",
+      "exit_code": 0,
+      "artifact": "native-final.json"
+    },
+    {
+      "command": "native SHD CRUD/export/print matrix",
+      "exit_code": 0,
+      "artifact": "native-write-guard-matrix.json"
+    },
+    {
+      "command": "fresh synthetic request → triage → WO → plan → reserve → assign → start → browser consume",
+      "exit_code": 0,
+      "artifacts": [
+        "fresh-case.json",
+        "ledger-preservation.json",
+        "steps.json"
+      ]
+    },
+    {
+      "command": "JS node --check / Python ast.parse for changed source",
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "artifact": "final-checks.json"
+    },
+    {
+      "command": "node scripts/tests/test_operations_ui.cjs",
+      "exit_code": 0,
+      "artifact": "offline-operations.json"
+    },
+    {
+      "command": "node scripts/tests/test_input_assist_ui.cjs",
+      "exit_code": 0,
+      "artifact": "offline-assist.json"
+    },
+    {
+      "command": "node scripts/tests/check_c_ui.cjs",
+      "exit_code": 0,
+      "artifact": "offline-c-ui.json"
+    },
+    {
+      "command": "node scripts/tests/check_c_navigation.cjs",
+      "exit_code": 0,
+      "artifact": "offline-navigation.json"
+    },
+    {
+      "command": "node node_modules/@google/design.md/dist/index.js lint DESIGN.md",
+      "exit_code": 0,
+      "artifact": "offline-design.json"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "artifact": "offline-diff.json"
+    }
+  ],
+  "results": [
+    {
+      "id": "RW14-RW15-RW17",
+      "status": "PASS",
+      "expected": "Role modules, assigned source reads, mixed-role write ownership and role-transition conflict control",
+      "actual": {
+        "policy": 498,
+        "workspace": 53,
+        "finance": 14,
+        "transactions_rolled_back": true
+      },
+      "artifacts": [
+        "native.json",
+        "page-sync.json"
+      ]
+    },
+    {
+      "id": "ROLE-SCOPE-NATIVE-ACL",
+      "status": "PASS",
+      "expected": "Unauthorized roles/commands/source/grants/native CRUD and exports denied",
+      "actual": {
+        "scope_checks": 4805,
+        "acl_checks": 13846,
+        "actors": 47,
+        "guest": true,
+        "commands": 57,
+        "shd_doctypes": 43
+      },
+      "artifacts": [
+        "native-final.json",
+        "native-write-guard-matrix.json"
+      ]
+    },
+    {
+      "id": "BROWSER-FINAL",
+      "status": "PASS",
+      "expected": "Eight AIS roles plus Admin/Guest, ten modules, Tech source/PM/materials/mobile and role form",
+      "actual": {
+        "screenshots": 55,
+        "retained_initial_failures": [
+          "POLICY-BEFORE",
+          "P05-unknown-source-before"
+        ],
+        "module_role_matrices_match": true
+      },
+      "artifacts": [
+        "steps.json",
+        "browser-role-matrix.json",
+        "http-tech.json"
+      ]
+    },
+    {
+      "id": "RW16-FRESH-CONSUME",
+      "status": "PASS",
+      "expected": "Assigned Tech consumes within Tech without Ops/M05 or broad native rights",
+      "actual": {
+        "work_order": "44h8n6i83s",
+        "use": "4d48r60sbe",
+        "stock_entry": "MAT-STE-2026-00305",
+        "receipt": [
+          "8d61455def42f608d291981b2dc8149e0f61c26ec44552577d30a78bdcc21932"
+        ],
+        "one_sle": true,
+        "gl_balanced": true,
+        "remaining": 1,
+        "used": 1
+      },
+      "artifacts": [
+        "ledger-preservation.json",
+        "steps.json"
+      ]
+    },
+    {
+      "id": "PRESERVATION",
+      "status": "PASS",
+      "expected": "Preserve previous user changes, existing business rows/auth; explicit new QA case and stock delta only",
+      "actual": {
+        "original_files": 494,
+        "unexpected_source_changes": 0,
+        "original_business_rows": 33855,
+        "changed_old_rows": {
+          "Bin": [
+            "1cvuhnhund"
+          ]
+        },
+        "auth_unchanged": true,
+        "no_old_rows_deleted": true
+      },
+      "artifacts": [
+        "workspace-preservation.json",
+        "ledger-preservation.json"
+      ]
+    }
+  ],
+  "historical_issues": [
+    {
+      "issue": "Legacy shd-knowledge Page route collision on initial role sync",
+      "status": "RESOLVED",
+      "actual": "Initial metadata transaction rolled back; immutable alias now uses import-equivalent role-only synchronization. Successful sync and idempotent repeat in page-sync.json."
+    },
+    {
+      "issue": "System-Manager-only test initially expected empty business list without a grant",
+      "layer": "test harness",
+      "status": "CORRECTED",
+      "actual": "Runtime correctly denied; assertion changed to expect PermissionError. Final system-no-business-grant passes."
+    },
+    {
+      "issue": "Tech retained M05 through legacy Page roles",
+      "status": "RESOLVED",
+      "evidence": "POLICY-BEFORE",
+      "verified_by": [
+        "P04-tech-m05-denied",
+        "P04-tech-ops-denied",
+        "P16-tech-http-permissions"
+      ]
+    },
+    {
+      "issue": "Unknown source produced internal not-found popup",
+      "status": "RESOLVED",
+      "evidence": "P05-unknown-source-before",
+      "verified_by": [
+        "P05-unknown-source-denied"
+      ]
+    },
+    {
+      "issue": "Additional PM guard test first queried nonexistent PM Occurrence.work_order",
+      "layer": "test harness",
+      "status": "CORRECTED",
+      "actual": "OperationalError1054; all transaction writes rolled back. Corrected to WorkSource→WorkOrder join; final mixed-other-pm-denied passes in native.json."
+    },
+    {
+      "issue": "Evidence collector first assumed all step actual values were objects, then docs checker found eight copied Markdown source snapshots",
+      "layer": "evidence tooling",
+      "status": "CORRECTED",
+      "actual": "Collector accepts the original plain-language step; documentation snapshots use .md.snapshot to avoid competing maintained documents. Final docs checker passed31 documents."
+    }
+  ],
+  "limitations": [
+    "Permission and UI regression does not prove full browser lifecycle UAT of every M01-M10 state.",
+    "PM completion form has read/checklist browser coverage and native assignment denial; no fresh PM completion was submitted in the browser.",
+    "Mixed-role/System-Manager-only transitions were exercised with transaction-local native users, not persistent demo accounts.",
+    "MFA/IdP, physical touch devices and ERP data unrelated to SHD are outside this run.",
+    "Independent ERP roles outside the six managed stock/purchase/accounting roles are retained; AIS grants do not isolate all ERP applications."
+  ],
+  "overall_status": "PASS"
+}

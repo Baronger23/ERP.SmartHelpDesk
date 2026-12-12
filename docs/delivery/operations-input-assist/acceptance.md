@@ -78,3 +78,18 @@ Không gọi HTTP-backed DOM là browser acceptance hoặc toàn bộ DT đã Do
 | DT-06 | 8 ca DOM điều hướng/deep-link/draft/focus/làm mới số đếm đạt. Edge giữ trang2/dòng máy và PM/finding khi quay lại; phím thật1366×768 đạt, viewport390×844 không overflow ở các màn đã xem. Chưa thiết bị touch/screen reader. |
 | Bảo toàn | Main 59 bảng/33.129 row nghiệp vụ/native/auth trùng trước/sau; chỉ ghi ca thử trên hai clone mới, giữ backup và các site lịch sử. |
 | Edge | Đã kết nối Edge hiện có,50 ảnh thực và 4 command UI được đối chiếu native. Gate tổng vẫn BLOCKED vì thiếu 5 ảnh capture nền, chưa đầy đủ vai trò UI/touch/screen reader; giữ lỗi ban đầu, không replay giao dịch đã xong. |
+
+## Nghiệm thu Home và các module Desk — OI-D08
+
+| ID | Kết quả cần kiểm |
+|---|---|
+| DS-01 | Home có nguồn count theo actor/company, module chỉ hiện theo quyền Page; company khác scope bị chặn. |
+| DS-02 | Home/M01/M10 có Page nghiệp vụ, M02–M09 nhận cùng typography/màu/nút; menu không lặp bốn liên kết chuẩn và nhãn desktop đọc đủ. |
+| DS-03 | M01/M10 có tabs, search, company/status, phân trang, mở nguồn; create-dialog chỉ xuất hiện theo master catalog và đúng loại hồ sơ. |
+| DS-04 | M10/authority tab được chặn theo vai trò, Customer/Guest không đọc API, payload command/event không được trả qua projection. |
+| DS-05 | Home legacy route chuyển đúng một lần; sau PR #6, nhân viên AIS gồm KTV/mixed role vào Desk theo CP-D04, khách vào Portal; fallback workspace khi chưa có Home Page; lặp sync không đổi navigation thêm. |
+| DS-06 | Desktop/mobile không overflow ngoài table region, focus có chỉ báo; fingerprint dữ liệu SHD/native giữ nguyên qua các lượt chỉ đọc. |
+
+Kết quả và ảnh theo bước được dẫn từ tracker. Kiểm viewport không xác nhận
+thiết bị cảm ứng/screen reader hoặc mọi giao dịch cũ. Đánh giá thẩm mỹ/nghiệp
+vụ của người dùng tiếp nhận vẫn cần phản hồi thực tế.

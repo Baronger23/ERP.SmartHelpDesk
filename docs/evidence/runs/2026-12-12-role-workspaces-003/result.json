@@ -1,0 +1,160 @@
+{
+  "run_id": "2026-12-12-role-workspaces-003",
+  "started_at": "2026-12-12T07:27:33.300Z",
+  "finished_at": "2026-12-12T07:27:46.754Z",
+  "task_ids": [
+    "RW04",
+    "RW07",
+    "RW10",
+    "RW11"
+  ],
+  "code_ref": {
+    "base_sha": "747a25af190aeb31ae8e2d9bcb15c1930fb9c359",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "artifact": "harness/",
+    "limitation": "Intermediate dirty product patch was not captured at run start. Final product snapshot is in run009; do not equate it with every intermediate run."
+  },
+  "layer": [
+    "browser"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "browser": "Isolated Microsoft Edge via Playwright; existing Edge MCP connection timed out"
+  },
+  "commands": [
+    {
+      "command": "node harness/workspace-browser-focus.cjs",
+      "exit_code": 1,
+      "log_ref": "browser.json"
+    }
+  ],
+  "results": [
+    {
+      "id": "RW07-mobile-tech-fixed",
+      "status": "PASS",
+      "expected": "Toàn trang không tràn ngang; bảng cuộn trong vùng riêng",
+      "actual": {
+        "headings": [
+          "Điều phối & tác nghiệp",
+          "Lịch điều phối"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW07-mobile-tech-fixed.png"
+    },
+    {
+      "id": "RW04-materials-timezone-fixed",
+      "status": "PASS",
+      "expected": "DateTime dựng được, không lỗi JavaScript",
+      "actual": {
+        "headings": [
+          "Kho và vật tư",
+          "Kho và vật tư"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW04-materials-timezone-fixed.png"
+    },
+    {
+      "id": "RW11-desk-entry",
+      "status": "FAIL",
+      "expected": "GET Desk chuyển về /tech",
+      "actual": {
+        "headings": [],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "passed": false
+      },
+      "artifact": "screenshots/RW11-desk-entry.png"
+    },
+    {
+      "id": "RW10-manager-permission",
+      "status": "PASS",
+      "expected": "Có quản trị phạm vi; không có nút chọn vai trò hệ thống",
+      "actual": {
+        "headings": [
+          "Quản trị & kiểm soát",
+          "Quản trị & kiểm soát"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "passed": true
+      },
+      "artifact": "screenshots/RW10-manager-permission.png"
+    },
+    {
+      "id": "RW11-portal-legacy-fixed",
+      "status": "PASS",
+      "expected": "Đến /customer với dashboard",
+      "actual": {
+        "headings": [
+          "Tổng quan dịch vụ",
+          "Công nợ dịch vụ",
+          "Yêu cầu gần đây"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "passed": true
+      },
+      "artifact": "screenshots/RW11-portal-legacy-fixed.png"
+    },
+    {
+      "id": "RW11-logout",
+      "status": "PASS",
+      "expected": "Trở về login chung, phiên khách đã kết thúc",
+      "actual": {
+        "headings": [
+          "Một tài khoản.Đúng không gian làm việc."
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "action": "Bấm Đăng xuất và quan sát kết quả"
+      },
+      "artifact": "screenshots/RW11-logout.png"
+    },
+    {
+      "id": "RW10-role-list",
+      "status": "PASS",
+      "expected": "Có danh sách và vai trò; không thông tin mật",
+      "actual": {
+        "headings": [
+          "Tài khoản & vai trò"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW10-role-list.png"
+    },
+    {
+      "id": "RW11/RW10",
+      "status": "FAIL",
+      "expected": "Complete the intended case without the failure described",
+      "actual": "Before-request Frappe Redirect rendered an error response; changed to Werkzeug HTTPException redirect. Role form harness checkbox locator matched an extra disabled input; no role write in this attempt. Initial preflight also briefly found port8002 not ready after restart."
+    }
+  ],
+  "steps_ref": "steps.json",
+  "limitations": [
+    "Intermediate harness failures may lack a screenshot at timeout; completed cases were not replayed to fill missing images.",
+    "Raw browser.json success covers captured layout checks only and is overridden by this run result when a subsequent tool/case failed."
+  ],
+  "overall_status": "FAIL",
+  "rerun_of": "2026-12-12-role-workspaces-002"
+}

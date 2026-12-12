@@ -1,0 +1,45 @@
+# Nghiệm thu đăng nhập và ứng dụng theo vai trò
+
+Status: Active | Scope: Login, Customer, Tech, Ops | Updated: 2026-12-12
+
+Theo [quyết định](../../decisions/role-workspaces.md) và [plan/contract](plan.md).
+Mỗi kết quả cần run thật; không coi menu hiển thị là bằng chứng quyền dữ liệu.
+
+| ID | Tiêu chí bắt buộc | Lớp kiểm |
+|---|---|---|
+| RW01 | `/login` chung, native password/MFA/recovery/provider không bị thay; không chọn role để tự cấp quyền. | Source/native + browser form. MFA/provider chỉ Verified khi có cấu hình và chạy thật. |
+| RW02 | Customer→Customer; Field Technician/Manager→Tech; vận hành/Admin→Ops; mixed deterministic; unassigned fail closed. | Native real roles + login browser. |
+| RW03 | Tech có Work/Assistant/Knowledge; KTV theo assignment, Manager có giám sát M03; nguồn mở trong ứng dụng. | Native + browser. |
+| RW04 | Ops có M01–M10; các module và thao tác chỉ hiện/cho phép theo quyền runtime; không Desk navigation. | Browser mười module + native Page/API. |
+| RW05 | List/detail nguồn, phân trang, native field-level permissions, không arbitrary DocType. | Native + HTTP/browser. |
+| RW06 | Khách không vào Tech/Ops; Dispatcher không vào finance/admin; cross-scope/revoked không lộ dữ liệu. | Native/HTTP + browser denial. |
+| RW07 | Desktop và390px: menu, list/detail/form, focus và không tràn toàn trang. | Browser ảnh từng bước. |
+| RW08 | Thao tác ghi mới qua app, đúng actor/source/receipt; giữ revision/binding/idempotency/transaction. | Browser trước/sau ghi + native/audit. |
+| RW09 | Submit invoice/partial payment thực sự có GL/outstanding đúng, không xuất kho lần hai, replay không lặp, trái quyền/stale/overpayment bị chặn. | Native MariaDB rollback + browser form; không suy full production accounting. |
+| RW10 | M10 role admin chỉ native System Manager/Admin; giữ auth/native roles phù hợp, role xung đột chỉ thu hồi khi chọn rõ; cấm tự nâng quyền/self/system; đổi AIS role cập nhật landing. | Native rollback + browser form. |
+| RW11 | Legacy URL chuyển đúng, giữ source parameters; GET Desk của SHD về app; logout về login. | HTTP/browser. |
+| RW12 | Demo KTV không Stock User/Finance/All, vẫn đọc vật tư ca và consume đúng assignment; Keeper chỉ Stock User, Purchasing chỉ Purchase User ngoài AIS role; grant/role normalize lặp không đổi auth hoặc ledger. | Native real roles, scope/negative matrix, giao dịch mới rollback và browser. |
+| RW13 | M02 có dòng trắng, M03 danh sách toàn chiều rộng; M05/M06 lấy nhãn/đơn vị theo ca, không popup Item denial hoặc trả cost/valuation; source không hiện field cấm bằng0. | Chrome DevTools CSS/network, API positive/negative và desktop/mobile. |
+| RW14 | KTV thuần chỉ Tech, Ops/M05 và API Ops bị chặn; mọi role/module khớp Page JSON/runtime, sync metadata lặp không đổi. | Native47 actors/Guest + Chrome từng role/URL. |
+| RW15 | Doc/list của KTV chỉ nguồn liên quan assignment; grant All không mở Estimate; mixed role đọc rộng vẫn không ghi lượt/PM của người khác. | Native source/scope và command phủ định. |
+| RW16 | KTV có chi tiết/vật tư/PM trong Tech, consume mới có receipt đúng actor, Stock Entry/SLE đúng một lần; không lộ cost hoặc mở kho. | Browser form trước/sau + native ledger. |
+| RW17 | Đổi Keeper→Tech chặn Stock/Purchase roles còn sót; thu hồi rõ ràng thành Tech-only, không tự cấp native roles; replay không lặp. | Native transaction rollback + browser form M10. |
+
+Trạng thái thực và giới hạn duy trì ở [tracker](../README.md); evidence không
+được sửa mất FAIL. Đây là nghiệm thu lớp điều hướng/app integration, không
+tự thay toàn bộ UAT giao dịch của mười module hoặc kiểm MFA/OAuth chưa cấu hình.
+
+Lượt tích hợp trước: [run009](../../evidence/runs/2026-12-12-role-workspaces-009/result.json)
+giữ source snapshot, native50+14 và hồi quy browser cuối; mapping tới các lượt
+ghi role/request, mobile, source/detail và form finance được giữ trong cùng
+result. Các lỗi và giới hạn ảnh của lượt trung gian không bị ghi đè.
+
+Lượt kiểm quyền hiện hành theo RW-D04 tại
+[permissions/UI audit](../../evidence/runs/2026-12-12-permissions-ui-audit-001/result.json).
+Phủ ma trận role/command/source và native CRUD/export/print cho tài khoản AIS
+hiện có, cùng browser theo từng vai trò/module; không đồng nghĩa mọi trạng thái
+ghi M01–M10, IdP/MFA hoặc dữ liệu ERP không gắn nguồn SHD đã nghiệm thu lại.
+
+RW-D05/RW14–RW17 được kiểm trong
+[permissions policy](../../evidence/runs/2026-12-12-permissions-policy-001/result.json).
+Các FAIL trước sửa được giữ trong steps; kết quả cuối và giới hạn ở result.

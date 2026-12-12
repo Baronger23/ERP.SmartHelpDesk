@@ -1,0 +1,28 @@
+
+  <header class="shd-page-head"><h1>Tri thức kỹ thuật</h1><p>Tra tài liệu theo phiên bản và kiểm tra trích dẫn theo số trang.</p></header>
+  <p id="knowledge-message" role="status" aria-live="polite"></p>
+  <div class="shd-layout shd-knowledge-layout">
+    <section class="shd-panel">
+      <div class="shd-panel-head"><h2>Danh mục tài liệu</h2><button id="knowledge-refresh" type="button" class="shd-secondary">Tải lại trạng thái</button></div>
+      <div id="knowledge-list" class="shd-list" aria-busy="true"><p class="shd-empty">Đang tải danh mục…</p></div>
+    </section>
+    <div class="shd-stack">
+      {% if can_index %}<details class="shd-knowledge-form">
+        <summary>Chuẩn bị tài liệu mới</summary>
+        <p>Tải nguồn, kiểm tra kết quả trích xuất rồi công bố phiên bản.</p>
+        <form id="knowledge-form">
+    <label>Địa điểm khách hàng<select name="site" required><option value="">Đang tải địa điểm…</option></select></label><div class="shd-fields">
+    <label>Tên tài liệu<input name="title" required maxlength="140"></label><label>Model thiết bị<input name="model" value="DEMO-AIR-15" required></label>
+    <label>Phiên bản<input name="document_version" value="v1" required></label><label>Tham chiếu nguồn<input name="source_reference" required placeholder="Tên manual, đơn vị phát hành"></label>
+    <label>Hiệu lực từ<input name="effective_from" type="datetime-local" required></label><label>Hiệu lực đến<input name="effective_until" type="datetime-local" required></label></div>
+    <label>Mô tả / nội dung<textarea name="content" required></textarea></label><label>Tệp nguồn PDF/TXT/MD (tùy chọn)<input name="source_file" type="file" accept=".pdf,.txt,.md"></label>
+    <button type="submit" disabled>Tạo bản nháp và xử lý nguồn</button>
+        </form>
+      </details>{% endif %}
+      <section id="knowledge-reader" class="shd-panel shd-reader" hidden></section>
+      <section class="shd-panel shd-reading-empty">
+        <h2>Nội dung tài liệu</h2>
+        <p>Chọn <strong>Đọc nguồn</strong> trong danh mục để mở tài liệu và kiểm tra phiên bản.</p>
+      </section>
+    </div>
+  </div>

@@ -1,0 +1,208 @@
+{
+  "run_id": "2026-12-12-full-dev-demo-001",
+  "started_at": "2026-12-12T12:13:16.670067+07:00",
+  "finished_at": "2026-12-12T12:34:20.043960+07:00",
+  "task_ids": [
+    "FULL-DEMO-SITE",
+    "M01-M10",
+    "PORTAL",
+    "AI-US41-US48",
+    "OI-D07"
+  ],
+  "scope": "Provision a new local site and prepare linked synthetic inputs for manual acceptance",
+  "code_ref": {
+    "base_sha": "35b9f7472a62340d7643820dd3a4b1ea380bc2aa",
+    "branch": "codex/develop-full-demo-2026-12-12",
+    "dirty": true,
+    "app_diff_artifact": "source.patch",
+    "app_diff_sha256": "eeadbe9940df9f523cf9a6cbd34baaa7b323b2df1411ebbc3c5ed84005fe06c5",
+    "note": "Application changes consist of narrowing the legacy demo validation query to its filter item and warehouse. Documentation and evidence are also uncommitted."
+  },
+  "layer": [
+    "native",
+    "http",
+    "browser"
+  ],
+  "environment": {
+    "type": "Ubuntu WSL2 / native Bench",
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "bench": "/home/frappe/frappe-bench",
+    "app_path": "/mnt/e/DUT.K1N4/HTTT/Project_SmartHelpDesk_Mainternance/apps/smart_helpdesk",
+    "frappe": "16.33.1 / 988e54f",
+    "erpnext": "16.34.2 / 4048fb7",
+    "python": "3.14.10",
+    "node": "24.22.2",
+    "mariadb": "10.11.14",
+    "redis": "7.0.15",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "web_port": 8002,
+    "realtime_port": 9002,
+    "redis_queue_port": 11002,
+    "cache_port": 13000,
+    "data_is_synthetic": true
+  },
+  "commands": [
+    {
+      "command": "git fetch origin develop; git merge --ff-only origin/develop",
+      "exit_code": 0,
+      "note": "Final remote comparison returned 0 ahead / 0 behind."
+    },
+    {
+      "command": "new-site, install ERPNext + smart_helpdesk, migrate and build via private provision.py",
+      "exit_code": 0,
+      "log_reference": "/home/frappe/.local/share/shd-full-demo-20261212/01-new-site.log through 04-build-assets.log"
+    },
+    {
+      "command": "smart_helpdesk.operations_demo.seed(profile=full), validate and verify_rerun",
+      "exit_code": 0,
+      "artifacts": [
+        "operations-validation.json",
+        "operations-replay.json"
+      ]
+    },
+    {
+      "command": "smart_helpdesk.demo.seed and initial validate",
+      "exit_code": 1,
+      "note": "Legacy validator included all held items in a value named held_filter_quantity. Actual filter holds were 2, total holds were 6."
+    },
+    {
+      "command": "Corrected demo.validate and prepare_agent_demo",
+      "exit_code": 0,
+      "artifact": "c-baseline-validation.json"
+    },
+    {
+      "command": "Private extend.py through real SHD commands, native controllers and RAG indexing",
+      "exit_code": 0,
+      "artifacts": [
+        "supplemental-c-cases.json",
+        "knowledge-corpus.json"
+      ]
+    },
+    {
+      "command": "HTTP/native smoke and focused M05 retry with required needed_at",
+      "exit_code": 0,
+      "artifacts": [
+        "http-native-smoke.json",
+        "m05-readiness-retry.json"
+      ]
+    },
+    {
+      "command": "Scoped automation configuration, scheduler enable and service health",
+      "exit_code": 0,
+      "artifacts": [
+        "scheduler.json",
+        "services.json"
+      ]
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "actual": "25 managed documents passed manifest, path, authority and redirect checks"
+    }
+  ],
+  "results": [
+    {
+      "id": "FULL-OPERATIONS-BASELINE",
+      "status": "PASS",
+      "expected": "400 requests / 240 PM with source, permission, stock and accounting checks",
+      "actual": "28 checks passed",
+      "artifact": "operations-validation.json"
+    },
+    {
+      "id": "SEED-REPLAY",
+      "status": "PASS",
+      "expected": "Replaying full seed preserves business/native rows and credentials",
+      "actual": "58 tables unchanged; credentials unchanged",
+      "artifact": "operations-replay.json"
+    },
+    {
+      "id": "C-BASELINE",
+      "status": "PASS",
+      "expected": "Small linked workflow matches real filter reservation, stock, PO, PM, knowledge and customer sources",
+      "actual": "11 checks passed after validator scope correction",
+      "artifact": "c-baseline-validation.json"
+    },
+    {
+      "id": "FULL-DATASET",
+      "status": "PASS",
+      "expected": "Linked full operation and supplemental module inputs remain available",
+      "actual": "414 requests, 629 WO, 242 PM, 235 invoices, 168 payments, 70 knowledge records, 44 interactive accounts",
+      "artifact": "dataset.json"
+    },
+    {
+      "id": "READ-ENTRY-POINTS",
+      "status": "PASS",
+      "expected": "Module entry points, named persona login, role read APIs, scope, retrieval and ledger are usable",
+      "actual": "38 effective HTTP/native checks passed; initial 37/38 and focused retry retained",
+      "artifacts": [
+        "http-native-smoke.json",
+        "m05-readiness-retry.json"
+      ]
+    },
+    {
+      "id": "SERVICES",
+      "status": "PASS",
+      "expected": "Web/realtime/cache/queue and one worker active; no failed queued jobs; scheduler active only for this site",
+      "actual": "All checked ports open, one worker, zero pending/failed jobs, scheduler enabled",
+      "artifact": "services.json"
+    },
+    {
+      "id": "BROWSER-ENTRY",
+      "status": "PASS",
+      "expected": "New login page and authenticated M01-M10 workspace render",
+      "actual": "Two screenshots captured",
+      "artifact": "steps.json"
+    },
+    {
+      "id": "BROWSER-SUPPLEMENTAL-SCREENSHOTS",
+      "status": "BLOCKED",
+      "required_for_dataset_readiness": false,
+      "expected": "Save supplemental realtime/module browser screenshots",
+      "actual": "Chrome screenshot call stalled and later snapshot call also stalled. Both orchestration cells were terminated. Realtime connected=true was observed before the stall. Additional module entry verification used HTTP."
+    },
+    {
+      "id": "FUTURE-PM-KPI-DAILY",
+      "status": "NOT RUN",
+      "required_for_dataset_readiness": false,
+      "expected": "Verify the actual daily job after its 2026-12-13 cutover",
+      "actual": "Configuration and active scheduler verified. Future daily execution has not been observed."
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "PROCUREMENT-SEED-ATTEMPT-1",
+      "status": "RECOVERED",
+      "actual": "Supplementary purchase was correctly blocked while original PO remained open after rejected return. Fixture resumed through close_purchase_supply with a manager reason, then prepared and approved the replacement order. No business guard was changed."
+    },
+    {
+      "id": "M05-HTTP-PROBE-1",
+      "status": "RECOVERED",
+      "actual": "Initial probe omitted needed_at and received ValidationError / 417. Correct contract input returned 200."
+    }
+  ],
+  "helpers": {
+    "scheduler.py": "d6d176c55422f98026172c805481c81b4d91521b0e111ad02caa7b0b526eb22d",
+    "services.py": "578d57a11ce7afc98d1d768969a27944aa0a557a04ce661fa60e60228ebdef81",
+    "readiness.py": "07f151d27ded2588adc4c8f159514d78bc4c1b906d3f335815b429bd09564555",
+    "scheduler_enable.py": "9decc75d1c4af203e1ca637f93736b25508e36239347c891582f33b4e59693cd",
+    "audit.py": "16c2e076b5539ceb3b2a6e45387f8169c3a0df94634f2c13a659df41216255a3",
+    "provision.py": "73a6f4080db228b22d9a83829a3d21e7ccaeaeef31b6a0ff7c0110e39c45bfb2",
+    "resume.py": "b7d479fcc8ef2f63e51ff6274a852f1a44a65ec28ed197a4b49775a43471e9e7",
+    "start.py": "b7e157275042f31da105af6c2f141f5ed569229fc2b766c917897f12ce3bb9e0",
+    "automation.py": "e45b7ad9f69a13f8eb2b117fc999a610c9a8154fa2bd802ed9d1df7d1f008408",
+    "serve.py": "285901cf6ef8a9902899c90ef85b88914565af026cd418fe23f4d292e76b390d",
+    "extend.py": "b0ef6e2cb9e2fec647f2b565900a72ee0a81f0534ca4eb5081b05875ccdbf58b",
+    "seed.py": "04d80926f27a9235e97eb7b08ffcac833cda801815d408a266d8e3f37c7f82e5"
+  },
+  "limitations": [
+    "Dataset readiness and smoke checks cover the recorded scope. Exhaustive UI, every permission combination, concurrency and every feature acceptance have not run.",
+    "AI sources were embedded and retrieved through real Bedrock/Titan. Eight AI intents were visible to the manager; every Converse workflow and proposal approval cycle has not run.",
+    "Supplemental browser screenshots were blocked by the browser tool stall. Captured login/workspace images are retained.",
+    "PM/KPI automation cutover is 2026-12-13. Verification of that future daily execution remains pending.",
+    "App source is shared with this workspace, so subsequent branch/code changes affect what the site serves."
+  ],
+  "overall_status": "PASS",
+  "overall_status_scope": "Required site and synthetic dataset readiness checks. Optional browser and future execution limits are listed separately."
+}

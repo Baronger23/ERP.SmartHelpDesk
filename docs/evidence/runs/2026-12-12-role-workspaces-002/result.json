@@ -1,0 +1,621 @@
+{
+  "run_id": "2026-12-12-role-workspaces-002",
+  "started_at": "2026-12-12T07:10:28.780Z",
+  "finished_at": "2026-12-12T07:11:24.140Z",
+  "task_ids": [
+    "RW01",
+    "RW02",
+    "RW03",
+    "RW04",
+    "RW05",
+    "RW06",
+    "RW07",
+    "RW08",
+    "RW09",
+    "RW10",
+    "RW11",
+    "RW12"
+  ],
+  "code_ref": {
+    "base_sha": "747a25af190aeb31ae8e2d9bcb15c1930fb9c359",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "artifact": "harness/",
+    "limitation": "Intermediate dirty product patch was not captured at run start. Final product snapshot is in run009; do not equate it with every intermediate run."
+  },
+  "layer": [
+    "browser"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "browser": "Isolated Microsoft Edge via Playwright; existing Edge MCP connection timed out"
+  },
+  "commands": [
+    {
+      "command": "node harness/workspace-browser.cjs",
+      "exit_code": 1,
+      "log_ref": "browser.json"
+    }
+  ],
+  "results": [
+    {
+      "id": "RW01-login",
+      "status": "PASS",
+      "expected": "Hiển thị form đăng nhập native và mô tả ba khu vực",
+      "actual": {
+        "headings": [
+          "Một tài khoản.Đúng không gian làm việc."
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW01-login.png"
+    },
+    {
+      "id": "RW02-manager-login",
+      "status": "PASS",
+      "expected": "Đến /tech với màn công việc, không ghé Desk",
+      "actual": {
+        "headings": [
+          "Điều phối & tác nghiệp",
+          "Lịch điều phối"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "passed": true,
+        "action": "Nhập tài khoản demo quản lý và đăng nhập; không chụp ô mật khẩu"
+      },
+      "artifact": "screenshots/RW02-manager-login.png"
+    },
+    {
+      "id": "RW03-tech-assistant",
+      "status": "PASS",
+      "expected": "Màn hình tải được và giữ điều hướng /tech",
+      "actual": {
+        "headings": [
+          "Trợ lý nghiệp vụ",
+          "Yêu cầu hỗ trợ",
+          "Các lượt xử lý"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW03-tech-assistant.png"
+    },
+    {
+      "id": "RW03-tech-knowledge",
+      "status": "PASS",
+      "expected": "Màn hình tải được và giữ điều hướng /tech",
+      "actual": {
+        "headings": [
+          "Tri thức kỹ thuật",
+          "Danh mục tài liệu",
+          "Nguồn revoked để kiểm ranh giới hiệu lực",
+          "Nguồn expired để kiểm ranh giới hiệu lực",
+          "Hồ sơ tham khảo giả lập — TDC-19-02",
+          "Hồ sơ tham khảo giả lập — TDC-16-03",
+          "Hồ sơ tham khảo giả lập — TDC-16-01",
+          "Hồ sơ tham khảo giả lập — TDC-13-02",
+          "Hồ sơ tham khảo giả lập — TDC-10-03",
+          "Hồ sơ tham khảo giả lập — TDC-10-01",
+          "Hồ sơ tham khảo giả lập — TDC-07-02",
+          "Hồ sơ tham khảo giả lập — TDC-04-03",
+          "Hồ sơ tham khảo giả lập — TDC-04-01",
+          "Hồ sơ tham khảo giả lập — TDC-01-02",
+          "Hồ sơ tham khảo giả lập — QHT-18-03",
+          "Hồ sơ tham khảo giả lập — QHT-18-01",
+          "Hồ sơ tham khảo giả lập — QHT-15-02",
+          "Hồ sơ tham khảo giả lập — QHT-12-03",
+          "Hồ sơ tham khảo giả lập — QHT-12-01",
+          "Hồ sơ tham khảo giả lập — QHT-09-02"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW03-tech-knowledge.png"
+    },
+    {
+      "id": "RW04-M01",
+      "status": "PASS",
+      "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+      "actual": {
+        "headings": [
+          "Khách hàng & hợp đồng",
+          "Khách hàng & hợp đồng"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW04-M01.png"
+    },
+    {
+      "id": "RW04-M02",
+      "status": "PASS",
+      "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+      "actual": {
+        "headings": [
+          "Tiếp nhận & SLA",
+          "Yêu cầu dịch vụ"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [
+          "v5rju7mm7v",
+          "v5q7st6343",
+          "v5qm8t7gti",
+          "v5pd2244ut",
+          "v5os30n1rn",
+          "v61kn2kvsm",
+          "v5o3akslg4",
+          "v60jntdn50",
+          "v5nrujvc3b",
+          "v5vij1fujl",
+          "v5mbtfa0qv",
+          "v5vjj4gmm1"
+        ]
+      },
+      "artifact": "screenshots/RW04-M02.png"
+    },
+    {
+      "id": "RW04-M03",
+      "status": "PASS",
+      "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+      "actual": {
+        "headings": [
+          "Điều phối & tác nghiệp",
+          "Lịch điều phối"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW04-M03.png"
+    },
+    {
+      "id": "RW04-M04",
+      "status": "PASS",
+      "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+      "actual": {
+        "headings": [
+          "Thiết bị & bảo trì",
+          "Thiết bị & bảo trì"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW04-M04.png"
+    },
+    {
+      "id": "RW04-M05",
+      "status": "PASS",
+      "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+      "actual": {
+        "headings": [
+          "Kho và vật tư",
+          "Kho và vật tư"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW04-M05.png"
+    },
+    {
+      "id": "RW04-M06",
+      "status": "PASS",
+      "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+      "actual": {
+        "headings": [
+          "Nhu cầu và mua hàng",
+          "Nhu cầu và mua hàng"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW04-M06.png"
+    },
+    {
+      "id": "RW04-M07",
+      "status": "PASS",
+      "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+      "actual": {
+        "headings": [
+          "Chi phí và công nợ",
+          "Chi phí và công nợ"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW04-M07.png"
+    },
+    {
+      "id": "RW04-M08",
+      "status": "PASS",
+      "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+      "actual": {
+        "headings": [
+          "Báo cáo & KPI",
+          "Báo cáo dịch vụ"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW04-M08.png"
+    },
+    {
+      "id": "RW04-M09",
+      "status": "PASS",
+      "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+      "actual": {
+        "headings": [
+          "Tri thức kỹ thuật",
+          "Tri thức kỹ thuật",
+          "Tài liệu"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW04-M09.png"
+    },
+    {
+      "id": "RW04-M10",
+      "status": "PASS",
+      "expected": "Module hiển thị trong ứng dụng, không có liên kết Desk",
+      "actual": {
+        "headings": [
+          "Quản trị & kiểm soát",
+          "Quản trị & kiểm soát"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW04-M10.png"
+    },
+    {
+      "id": "RW05-source-list",
+      "status": "PASS",
+      "expected": "Có danh sách có phân trang và liên kết nội bộ",
+      "actual": {
+        "headings": [
+          "Request"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW05-source-list.png"
+    },
+    {
+      "id": "RW06-source-detail",
+      "status": "PASS",
+      "expected": "Hiển thị chi tiết nguồn cùng thao tác nghiệp vụ",
+      "actual": {
+        "headings": [
+          "Cảm biến đếm sản phẩm bỏ nhịp — BT-20-02"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "source_href": "/ops?doctype=SHD+Request&name=vdmvlrq1st"
+      },
+      "artifact": "screenshots/RW06-source-detail.png"
+    },
+    {
+      "id": "RW07-mobile-16",
+      "status": "FAIL",
+      "expected": "Không tràn ngang, có nút Menu",
+      "actual": {
+        "headings": [
+          "Điều phối & tác nghiệp",
+          "Lịch điều phối"
+        ],
+        "overflow": true,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW07-mobile-16.png"
+    },
+    {
+      "id": "RW07-mobile-17",
+      "status": "PASS",
+      "expected": "Không tràn ngang, có nút Menu",
+      "actual": {
+        "headings": [
+          "Trang chủ",
+          "Vận hành dịch vụ",
+          "Khách hàng & hợp đồng",
+          "Tiếp nhận & SLA",
+          "Điều phối & tác nghiệp",
+          "Thiết bị & bảo trì",
+          "Kho & vật tư",
+          "Mua hàng",
+          "Chi phí & hóa đơn",
+          "Báo cáo & KPI",
+          "Tri thức kỹ thuật",
+          "Quản trị & kiểm soát"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW07-mobile-17.png"
+    },
+    {
+      "id": "RW07-mobile-18",
+      "status": "PASS",
+      "expected": "Không tràn ngang, có nút Menu",
+      "actual": {
+        "headings": [
+          "Tiếp nhận & SLA",
+          "Yêu cầu dịch vụ"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [
+          "v5rju7mm7v",
+          "v5q7st6343",
+          "v5qm8t7gti",
+          "v5pd2244ut",
+          "v5os30n1rn",
+          "v61kn2kvsm",
+          "v5o3akslg4",
+          "v60jntdn50",
+          "v5nrujvc3b",
+          "v5vij1fujl",
+          "v5mbtfa0qv",
+          "v5vjj4gmm1"
+        ]
+      },
+      "artifact": "screenshots/RW07-mobile-18.png"
+    },
+    {
+      "id": "RW07-mobile-19",
+      "status": "PASS",
+      "expected": "Không tràn ngang, có nút Menu",
+      "actual": {
+        "headings": [
+          "Kho và vật tư",
+          "Kho và vật tư"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW07-mobile-19.png"
+    },
+    {
+      "id": "RW08-mobile-menu",
+      "status": "PASS",
+      "expected": "Menu hiển thị các module theo quyền",
+      "actual": {
+        "headings": [
+          "Kho và vật tư",
+          "Kho và vật tư"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW08-mobile-menu.png"
+    },
+    {
+      "id": "RW09-demo.tech",
+      "status": "PASS",
+      "expected": "Đến /tech với menu theo quyền",
+      "actual": {
+        "headings": [
+          "Công việc của tôi",
+          "Lịch được phân công",
+          "DEMO - AI - Kiểm tra và chuẩn bị vật tư",
+          "DEMO - Kiểm tra nhiệt độ đầu nén — đang thực hiện",
+          "PM checklist 1efpbh3b6o",
+          "DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu",
+          "DEMO - Bộ đầy đủ — ban-giao-va-tra-vat-tu"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "passed": true
+      },
+      "artifact": "screenshots/RW09-demo.tech.png"
+    },
+    {
+      "id": "RW09-demo.ops.dispatch.1",
+      "status": "PASS",
+      "expected": "Đến /ops với menu theo quyền",
+      "actual": {
+        "headings": [
+          "Trang chủ",
+          "Vận hành dịch vụ",
+          "Khách hàng & hợp đồng",
+          "Tiếp nhận & SLA",
+          "Điều phối & tác nghiệp",
+          "Thiết bị & bảo trì",
+          "Kho & vật tư",
+          "Mua hàng",
+          "Báo cáo & KPI",
+          "Tri thức kỹ thuật"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "passed": true
+      },
+      "artifact": "screenshots/RW09-demo.ops.dispatch.1.png"
+    },
+    {
+      "id": "RW12-dispatch-denied-finance",
+      "status": "PASS",
+      "expected": "Server từ chối 403",
+      "actual": {
+        "headings": [],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "passed": true,
+        "http_status": 403
+      },
+      "artifact": "screenshots/RW12-dispatch-denied-finance.png"
+    },
+    {
+      "id": "RW09-demo.ops.keeper",
+      "status": "PASS",
+      "expected": "Đến /ops với menu theo quyền",
+      "actual": {
+        "headings": [
+          "Trang chủ",
+          "Vận hành dịch vụ",
+          "Tiếp nhận & SLA",
+          "Thiết bị & bảo trì",
+          "Kho & vật tư",
+          "Mua hàng"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "passed": true
+      },
+      "artifact": "screenshots/RW09-demo.ops.keeper.png"
+    },
+    {
+      "id": "RW09-demo.ops.purchase",
+      "status": "PASS",
+      "expected": "Đến /ops với menu theo quyền",
+      "actual": {
+        "headings": [
+          "Trang chủ",
+          "Vận hành dịch vụ",
+          "Tiếp nhận & SLA",
+          "Thiết bị & bảo trì",
+          "Mua hàng"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "passed": true
+      },
+      "artifact": "screenshots/RW09-demo.ops.purchase.png"
+    },
+    {
+      "id": "RW09-demo.ops.accounting",
+      "status": "PASS",
+      "expected": "Đến /ops với menu theo quyền",
+      "actual": {
+        "headings": [
+          "Trang chủ",
+          "Vận hành dịch vụ",
+          "Tiếp nhận & SLA",
+          "Thiết bị & bảo trì",
+          "Chi phí & hóa đơn",
+          "Báo cáo & KPI"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "passed": true
+      },
+      "artifact": "screenshots/RW09-demo.ops.accounting.png"
+    },
+    {
+      "id": "RW09-demo.ops.customer.01",
+      "status": "PASS",
+      "expected": "Đến /customer với menu theo quyền",
+      "actual": {
+        "headings": [
+          "Tổng quan dịch vụ",
+          "Công nợ dịch vụ",
+          "Yêu cầu gần đây"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "passed": true
+      },
+      "artifact": "screenshots/RW09-demo.ops.customer.01.png"
+    },
+    {
+      "id": "RW10-customer-denied-ops",
+      "status": "PASS",
+      "expected": "Server từ chối 403",
+      "actual": {
+        "headings": [],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "passed": true,
+        "http_status": 403
+      },
+      "artifact": "screenshots/RW10-customer-denied-ops.png"
+    },
+    {
+      "id": "RW11-legacy-customer",
+      "status": "FAIL",
+      "expected": "Chuyển sang /customer",
+      "actual": {
+        "headings": [],
+        "overflow": false,
+        "desk_links": [
+          "http://localhost:8002/desk"
+        ],
+        "error": "",
+        "ids": [],
+        "passed": false
+      },
+      "artifact": "screenshots/RW11-legacy-customer.png"
+    },
+    {
+      "id": "RW07/RW11",
+      "status": "FAIL",
+      "expected": "Complete the intended case without the failure described",
+      "actual": "Mobile Tech overflow and stale legacy Python controller; also DateTime errors due missing user timezone. Fixed overflow, bootstrap timezone and restarted the dedicated no-reload web process."
+    }
+  ],
+  "steps_ref": "steps.json",
+  "limitations": [
+    "Intermediate harness failures may lack a screenshot at timeout; completed cases were not replayed to fill missing images.",
+    "Raw browser.json success covers captured layout checks only and is overridden by this run result when a subsequent tool/case failed."
+  ],
+  "overall_status": "FAIL",
+  "rerun_of": "2026-12-12-role-workspaces-001"
+}

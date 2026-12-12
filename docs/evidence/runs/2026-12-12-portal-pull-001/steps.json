@@ -1,0 +1,628 @@
+[
+  {
+    "case_id": "01-before-pull",
+    "step_id": 1,
+    "timestamp": "2026-12-12T06:48:38.853Z",
+    "actor": "demo.customer.a@example.invalid",
+    "role": "AIS Customer Portal",
+    "route": "http://localhost:8002/shd_portal",
+    "purpose": "Ghi hiện trạng Portal trước khi cập nhật develop bằng cùng khách A",
+    "action": "Mở Portal chỉ đọc trước khi áp dụng PR #6",
+    "expected": "Xác định bố cục cũ để so sánh với phiên bản sau pull",
+    "actual": {
+      "actor": "demo.customer.a@example.invalid",
+      "url": "http://localhost:8002/shd_portal",
+      "at": "2026-12-12T06:48:38.853Z",
+      "oldLayout": true,
+      "newShell": false,
+      "title": "Dịch vụ bảo trì"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/01-portal-before.png"
+  },
+  {
+    "case_id": "02-customer-entry",
+    "step_id": 2,
+    "timestamp": "2026-12-12T06:52:34.740Z",
+    "actor": "Guest",
+    "role": "Guest",
+    "route": "http://localhost:8002/customer",
+    "purpose": "Kiểm tra lối vào mới cho khách hàng",
+    "action": "Mở và đọc dữ liệu tổng hợp trên site hiện hành",
+    "expected": "Trang giới thiệu và đăng nhập khách hàng tải được",
+    "actual": {
+      "title": "Cổng khách hàng · Smart HelpDesk",
+      "headings": [
+        "Thiết bị luôn sẵn sàng.Thông tin luôn rõ ràng.",
+        "Chào mừng trở lại"
+      ],
+      "shell": false,
+      "rows": 0,
+      "overflow": false,
+      "document_ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/02-customer-entry.png"
+  },
+  {
+    "case_id": "03-customer-a-dashboard",
+    "step_id": 3,
+    "timestamp": "2026-12-12T06:52:35.382Z",
+    "actor": "demo.customer.a@example.invalid",
+    "role": "AIS Customer Portal",
+    "route": "http://localhost:8002/shd_portal",
+    "purpose": "Đối chiếu Portal mới với ảnh trước pull của cùng khách hàng",
+    "action": "Mở và đọc dữ liệu tổng hợp trên site hiện hành",
+    "expected": "Hiển thị sidebar, tổng quan và dữ liệu khách A bằng bố cục mới",
+    "actual": {
+      "title": "Dịch vụ bảo trì",
+      "headings": [
+        "Tổng quan dịch vụ",
+        "Công nợ dịch vụ",
+        "Yêu cầu gần đây"
+      ],
+      "shell": true,
+      "rows": 5,
+      "overflow": false,
+      "document_ids": [
+        "#request/1tmceak3pe",
+        "#request/1te7h3iubu",
+        "#request/1ec3sfio7d",
+        "#request/1dmc3nte59",
+        "#request/1dkilguu52"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "#request/1tmceak3pe",
+      "#request/1te7h3iubu",
+      "#request/1ec3sfio7d",
+      "#request/1dmc3nte59",
+      "#request/1dkilguu52"
+    ],
+    "screenshot": "screenshots/03-customer-a-dashboard.png"
+  },
+  {
+    "case_id": "04-customer-a-requests",
+    "step_id": 4,
+    "timestamp": "2026-12-12T06:52:35.865Z",
+    "actor": "demo.customer.a@example.invalid",
+    "role": "AIS Customer Portal",
+    "route": "http://localhost:8002/shd_portal#requests",
+    "purpose": "Khách theo dõi danh sách yêu cầu của mình",
+    "action": "Mở và đọc dữ liệu tổng hợp trên site hiện hành",
+    "expected": "Danh sách yêu cầu tải được và chỉ có hồ sơ theo quyền",
+    "actual": {
+      "title": "Dịch vụ bảo trì",
+      "headings": [
+        "Yêu cầu dịch vụ"
+      ],
+      "shell": true,
+      "rows": 13,
+      "overflow": false,
+      "document_ids": [
+        "#request/1tmceak3pe",
+        "#request/1te7h3iubu",
+        "#request/1ec3sfio7d",
+        "#request/1dmc3nte59",
+        "#request/1dkilguu52",
+        "#request/1d9b0211kf",
+        "#request/28bc7r3369",
+        "#request/27l4ajb4n2",
+        "#request/20hqd6fsa2",
+        "#request/20adnjjqqa",
+        "#request/206683am6q",
+        "#request/2059gc209r",
+        "#request/1vjbo4i3tk"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "#request/1tmceak3pe",
+      "#request/1te7h3iubu",
+      "#request/1ec3sfio7d",
+      "#request/1dmc3nte59",
+      "#request/1dkilguu52",
+      "#request/1d9b0211kf",
+      "#request/28bc7r3369",
+      "#request/27l4ajb4n2",
+      "#request/20hqd6fsa2",
+      "#request/20adnjjqqa",
+      "#request/206683am6q",
+      "#request/2059gc209r",
+      "#request/1vjbo4i3tk"
+    ],
+    "screenshot": "screenshots/04-customer-a-requests.png"
+  },
+  {
+    "case_id": "05-customer-a-request-detail",
+    "step_id": 5,
+    "timestamp": "2026-12-12T06:52:36.448Z",
+    "actor": "demo.customer.a@example.invalid",
+    "role": "AIS Customer Portal",
+    "route": "http://localhost:8002/shd_portal#request/1tmceak3pe",
+    "purpose": "Khách xem tiến độ chi tiết yêu cầu có sẵn",
+    "action": "Mở và đọc dữ liệu tổng hợp trên site hiện hành",
+    "expected": "Hiển thị chi tiết hồ sơ được cấp quyền, không có thông báo lỗi",
+    "actual": {
+      "title": "Dịch vụ bảo trì",
+      "headings": [
+        "DEMO - AI - Mua phần thiếu theo demand",
+        "Tiến độ yêu cầu",
+        "Công việc bảo trì"
+      ],
+      "shell": true,
+      "rows": 0,
+      "overflow": false,
+      "document_ids": [],
+      "selected_id": "#request/1tmceak3pe"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/05-customer-a-request-detail.png"
+  },
+  {
+    "case_id": "06-ops-dashboard",
+    "step_id": 6,
+    "timestamp": "2026-12-12T06:52:37.288Z",
+    "actor": "demo.ops.customer.01@example.invalid",
+    "role": "AIS Customer Portal",
+    "route": "http://localhost:8002/shd_portal",
+    "purpose": "Xem tổng quan với bộ dữ liệu lớn GlowUP",
+    "action": "Mở và đọc dữ liệu tổng hợp trên site hiện hành",
+    "expected": "Số liệu tổng hợp hiển thị trên dashboard mới",
+    "actual": {
+      "title": "Dịch vụ bảo trì",
+      "headings": [
+        "Tổng quan dịch vụ",
+        "Công nợ dịch vụ",
+        "Yêu cầu gần đây"
+      ],
+      "shell": true,
+      "rows": 5,
+      "overflow": false,
+      "document_ids": [
+        "#request/v5gv0mbhms",
+        "#request/v5sq8vkrr8",
+        "#request/v5lni8sv4r",
+        "#request/vc11i43ih8",
+        "#request/v7gpm72o9d"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "#request/v5gv0mbhms",
+      "#request/v5sq8vkrr8",
+      "#request/v5lni8sv4r",
+      "#request/vc11i43ih8",
+      "#request/v7gpm72o9d"
+    ],
+    "screenshot": "screenshots/06-ops-dashboard.png"
+  },
+  {
+    "case_id": "07-agreements-list",
+    "step_id": 7,
+    "timestamp": "2026-12-12T06:52:37.651Z",
+    "actor": "demo.ops.customer.01@example.invalid",
+    "role": "AIS Customer Portal",
+    "route": "http://localhost:8002/shd_portal#agreements",
+    "purpose": "Khách xem danh sách hợp đồng",
+    "action": "Mở và đọc dữ liệu tổng hợp trên site hiện hành",
+    "expected": "Có dữ liệu tổng hợp và bảng không vỡ bố cục",
+    "actual": {
+      "title": "Dịch vụ bảo trì",
+      "headings": [
+        "Hợp đồng dịch vụ"
+      ],
+      "shell": true,
+      "rows": 2,
+      "overflow": false,
+      "document_ids": [
+        "#agreement/sun0lkhiq1",
+        "#agreement/sugdvkasjc"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "#agreement/sun0lkhiq1",
+      "#agreement/sugdvkasjc"
+    ],
+    "screenshot": "screenshots/07-agreements-list.png"
+  },
+  {
+    "case_id": "08-agreement-detail",
+    "step_id": 8,
+    "timestamp": "2026-12-12T06:52:37.985Z",
+    "actor": "demo.ops.customer.01@example.invalid",
+    "role": "AIS Customer Portal",
+    "route": "http://localhost:8002/shd_portal#agreement/sun0lkhiq1",
+    "purpose": "Khách đọc chi tiết hợp đồng đã có",
+    "action": "Mở và đọc dữ liệu tổng hợp trên site hiện hành",
+    "expected": "Hiển thị chi tiết hồ sơ được cấp quyền, không có thông báo lỗi",
+    "actual": {
+      "title": "Dịch vụ bảo trì",
+      "headings": [
+        "Dịch vụ Tiêu chuẩn — Xưởng phụ trợ An Phúc",
+        "Phạm vi & thời hạn",
+        "Cam kết xử lý"
+      ],
+      "shell": true,
+      "rows": 0,
+      "overflow": false,
+      "document_ids": [],
+      "selected_id": "#agreement/sun0lkhiq1"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/08-agreement-detail.png"
+  },
+  {
+    "case_id": "07-equipment-list",
+    "step_id": 9,
+    "timestamp": "2026-12-12T06:52:38.330Z",
+    "actor": "demo.ops.customer.01@example.invalid",
+    "role": "AIS Customer Portal",
+    "route": "http://localhost:8002/shd_portal#equipment",
+    "purpose": "Khách xem danh sách thiết bị",
+    "action": "Mở và đọc dữ liệu tổng hợp trên site hiện hành",
+    "expected": "Có dữ liệu tổng hợp và bảng không vỡ bố cục",
+    "actual": {
+      "title": "Dịch vụ bảo trì",
+      "headings": [
+        "Thiết bị của bạn"
+      ],
+      "shell": true,
+      "rows": 6,
+      "overflow": false,
+      "document_ids": [
+        "#equipment/sv8i2rs61o",
+        "#equipment/sv3dnivurg",
+        "#equipment/svdtrqspo8",
+        "#equipment/suvubl75fd",
+        "#equipment/svbmsodd95",
+        "#equipment/sv55p61upq"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "#equipment/sv8i2rs61o",
+      "#equipment/sv3dnivurg",
+      "#equipment/svdtrqspo8",
+      "#equipment/suvubl75fd",
+      "#equipment/svbmsodd95",
+      "#equipment/sv55p61upq"
+    ],
+    "screenshot": "screenshots/07-equipment-list.png"
+  },
+  {
+    "case_id": "08-equipment-detail",
+    "step_id": 10,
+    "timestamp": "2026-12-12T06:52:38.633Z",
+    "actor": "demo.ops.customer.01@example.invalid",
+    "role": "AIS Customer Portal",
+    "route": "http://localhost:8002/shd_portal#equipment/sv8i2rs61o",
+    "purpose": "Khách đọc chi tiết thiết bị đã có",
+    "action": "Mở và đọc dữ liệu tổng hợp trên site hiện hành",
+    "expected": "Hiển thị chi tiết hồ sơ được cấp quyền, không có thông báo lỗi",
+    "actual": {
+      "title": "Dịch vụ bảo trì",
+      "headings": [
+        "BOM-11-02",
+        "Thông tin thiết bị",
+        "Yêu cầu gần đây"
+      ],
+      "shell": true,
+      "rows": 5,
+      "overflow": false,
+      "document_ids": [
+        "#request/vc11i43ih8",
+        "#request/v6je9fjt70",
+        "#request/v2gh03a8eh",
+        "#request/uhp775h1v7",
+        "#request/u2v7ivnp77"
+      ],
+      "selected_id": "#equipment/sv8i2rs61o"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "#request/vc11i43ih8",
+      "#request/v6je9fjt70",
+      "#request/v2gh03a8eh",
+      "#request/uhp775h1v7",
+      "#request/u2v7ivnp77"
+    ],
+    "screenshot": "screenshots/08-equipment-detail.png"
+  },
+  {
+    "case_id": "07-invoices-list",
+    "step_id": 11,
+    "timestamp": "2026-12-12T06:52:38.988Z",
+    "actor": "demo.ops.customer.01@example.invalid",
+    "role": "AIS Customer Portal",
+    "route": "http://localhost:8002/shd_portal#invoices",
+    "purpose": "Khách xem danh sách hóa đơn",
+    "action": "Mở và đọc dữ liệu tổng hợp trên site hiện hành",
+    "expected": "Có dữ liệu tổng hợp và bảng không vỡ bố cục",
+    "actual": {
+      "title": "Dịch vụ bảo trì",
+      "headings": [
+        "Hóa đơn & công nợ",
+        "Công nợ dịch vụ",
+        "Hóa đơn dịch vụ"
+      ],
+      "shell": true,
+      "rows": 18,
+      "overflow": false,
+      "document_ids": [
+        "#invoice/ACC-SINV-2026-00232",
+        "#invoice/ACC-SINV-2026-00181",
+        "#invoice/ACC-SINV-2026-00174",
+        "#invoice/ACC-SINV-2026-00167",
+        "#invoice/ACC-SINV-2026-00227",
+        "#invoice/ACC-SINV-2026-00136",
+        "#invoice/ACC-SINV-2026-00129",
+        "#invoice/ACC-SINV-2026-00122",
+        "#invoice/ACC-SINV-2026-00222",
+        "#invoice/ACC-SINV-2026-00091",
+        "#invoice/ACC-SINV-2026-00084",
+        "#invoice/ACC-SINV-2026-00077",
+        "#invoice/ACC-SINV-2026-00217",
+        "#invoice/ACC-SINV-2026-00046",
+        "#invoice/ACC-SINV-2026-00039",
+        "#invoice/ACC-SINV-2026-00032",
+        "#invoice/ACC-SINV-2026-00212",
+        "#invoice/ACC-SINV-2026-00001"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "#invoice/ACC-SINV-2026-00232",
+      "#invoice/ACC-SINV-2026-00181",
+      "#invoice/ACC-SINV-2026-00174",
+      "#invoice/ACC-SINV-2026-00167",
+      "#invoice/ACC-SINV-2026-00227",
+      "#invoice/ACC-SINV-2026-00136",
+      "#invoice/ACC-SINV-2026-00129",
+      "#invoice/ACC-SINV-2026-00122",
+      "#invoice/ACC-SINV-2026-00222",
+      "#invoice/ACC-SINV-2026-00091",
+      "#invoice/ACC-SINV-2026-00084",
+      "#invoice/ACC-SINV-2026-00077",
+      "#invoice/ACC-SINV-2026-00217",
+      "#invoice/ACC-SINV-2026-00046",
+      "#invoice/ACC-SINV-2026-00039",
+      "#invoice/ACC-SINV-2026-00032",
+      "#invoice/ACC-SINV-2026-00212",
+      "#invoice/ACC-SINV-2026-00001"
+    ],
+    "screenshot": "screenshots/07-invoices-list.png"
+  },
+  {
+    "case_id": "08-invoice-detail",
+    "step_id": 12,
+    "timestamp": "2026-12-12T06:52:39.290Z",
+    "actor": "demo.ops.customer.01@example.invalid",
+    "role": "AIS Customer Portal",
+    "route": "http://localhost:8002/shd_portal#invoice/ACC-SINV-2026-00232",
+    "purpose": "Khách đọc chi tiết hóa đơn đã có",
+    "action": "Mở và đọc dữ liệu tổng hợp trên site hiện hành",
+    "expected": "Hiển thị chi tiết hồ sơ được cấp quyền, không có thông báo lỗi",
+    "actual": {
+      "title": "Dịch vụ bảo trì",
+      "headings": [
+        "ACC-SINV-2026-00232",
+        "Thông tin thanh toán",
+        "Nội dung hóa đơn"
+      ],
+      "shell": true,
+      "rows": 2,
+      "overflow": false,
+      "document_ids": [],
+      "selected_id": "#invoice/ACC-SINV-2026-00232"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/08-invoice-detail.png"
+  },
+  {
+    "case_id": "09-mobile-dashboard",
+    "step_id": 13,
+    "timestamp": "2026-12-12T06:52:39.383Z",
+    "actor": "demo.ops.customer.01@example.invalid",
+    "role": "AIS Customer Portal",
+    "route": "http://localhost:8002/shd_portal#dashboard",
+    "purpose": "Kiểm tra khách xem tổng quan trên điện thoại",
+    "action": "Mở và đọc dữ liệu tổng hợp trên site hiện hành",
+    "expected": "Bố cục vừa màn hình 390 px, menu có thể mở",
+    "actual": {
+      "title": "Dịch vụ bảo trì",
+      "headings": [
+        "Tổng quan dịch vụ",
+        "Công nợ dịch vụ",
+        "Yêu cầu gần đây"
+      ],
+      "shell": true,
+      "rows": 5,
+      "overflow": false,
+      "document_ids": [
+        "#request/v5gv0mbhms",
+        "#request/v5sq8vkrr8",
+        "#request/v5lni8sv4r",
+        "#request/vc11i43ih8",
+        "#request/v7gpm72o9d"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "#request/v5gv0mbhms",
+      "#request/v5sq8vkrr8",
+      "#request/v5lni8sv4r",
+      "#request/vc11i43ih8",
+      "#request/v7gpm72o9d"
+    ],
+    "screenshot": "screenshots/09-mobile-dashboard.png"
+  },
+  {
+    "case_id": "10-mobile-menu",
+    "step_id": 14,
+    "timestamp": "2026-12-12T06:52:39.440Z",
+    "actor": "demo.ops.customer.01@example.invalid",
+    "role": "AIS Customer Portal",
+    "route": "http://localhost:8002/shd_portal#dashboard",
+    "purpose": "Khách mở điều hướng trên điện thoại",
+    "action": "Mở và đọc dữ liệu tổng hợp trên site hiện hành",
+    "expected": "Các mục Portal hiển thị và menu mở",
+    "actual": {
+      "title": "Dịch vụ bảo trì",
+      "headings": [
+        "Tổng quan dịch vụ",
+        "Công nợ dịch vụ",
+        "Yêu cầu gần đây"
+      ],
+      "shell": true,
+      "rows": 5,
+      "overflow": false,
+      "document_ids": [
+        "#request/v5gv0mbhms",
+        "#request/v5sq8vkrr8",
+        "#request/v5lni8sv4r",
+        "#request/vc11i43ih8",
+        "#request/v7gpm72o9d"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "#request/v5gv0mbhms",
+      "#request/v5sq8vkrr8",
+      "#request/v5lni8sv4r",
+      "#request/vc11i43ih8",
+      "#request/v7gpm72o9d"
+    ],
+    "screenshot": "screenshots/10-mobile-menu.png"
+  },
+  {
+    "case_id": "11-mobile-invoices",
+    "step_id": 15,
+    "timestamp": "2026-12-12T06:52:39.766Z",
+    "actor": "demo.ops.customer.01@example.invalid",
+    "role": "AIS Customer Portal",
+    "route": "http://localhost:8002/shd_portal#invoices",
+    "purpose": "Khách đọc hóa đơn trên điện thoại",
+    "action": "Mở và đọc dữ liệu tổng hợp trên site hiện hành",
+    "expected": "Bảng nằm trong vùng cuộn và trang không tràn ngang",
+    "actual": {
+      "title": "Dịch vụ bảo trì",
+      "headings": [
+        "Hóa đơn & công nợ",
+        "Công nợ dịch vụ",
+        "Hóa đơn dịch vụ"
+      ],
+      "shell": true,
+      "rows": 18,
+      "overflow": false,
+      "document_ids": [
+        "#invoice/ACC-SINV-2026-00232",
+        "#invoice/ACC-SINV-2026-00181",
+        "#invoice/ACC-SINV-2026-00174",
+        "#invoice/ACC-SINV-2026-00167",
+        "#invoice/ACC-SINV-2026-00227",
+        "#invoice/ACC-SINV-2026-00136",
+        "#invoice/ACC-SINV-2026-00129",
+        "#invoice/ACC-SINV-2026-00122",
+        "#invoice/ACC-SINV-2026-00222",
+        "#invoice/ACC-SINV-2026-00091",
+        "#invoice/ACC-SINV-2026-00084",
+        "#invoice/ACC-SINV-2026-00077",
+        "#invoice/ACC-SINV-2026-00217",
+        "#invoice/ACC-SINV-2026-00046",
+        "#invoice/ACC-SINV-2026-00039",
+        "#invoice/ACC-SINV-2026-00032",
+        "#invoice/ACC-SINV-2026-00212",
+        "#invoice/ACC-SINV-2026-00001"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "#invoice/ACC-SINV-2026-00232",
+      "#invoice/ACC-SINV-2026-00181",
+      "#invoice/ACC-SINV-2026-00174",
+      "#invoice/ACC-SINV-2026-00167",
+      "#invoice/ACC-SINV-2026-00227",
+      "#invoice/ACC-SINV-2026-00136",
+      "#invoice/ACC-SINV-2026-00129",
+      "#invoice/ACC-SINV-2026-00122",
+      "#invoice/ACC-SINV-2026-00222",
+      "#invoice/ACC-SINV-2026-00091",
+      "#invoice/ACC-SINV-2026-00084",
+      "#invoice/ACC-SINV-2026-00077",
+      "#invoice/ACC-SINV-2026-00217",
+      "#invoice/ACC-SINV-2026-00046",
+      "#invoice/ACC-SINV-2026-00039",
+      "#invoice/ACC-SINV-2026-00032",
+      "#invoice/ACC-SINV-2026-00212",
+      "#invoice/ACC-SINV-2026-00001"
+    ],
+    "screenshot": "screenshots/11-mobile-invoices.png"
+  },
+  {
+    "case_id": "12-manager-home",
+    "step_id": 16,
+    "timestamp": "2026-12-12T06:52:42.772Z",
+    "actor": "demo.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/desk/shd-home",
+    "purpose": "Kiểm tra Home Desk local sau khi ghép Portal",
+    "action": "Mở và đọc dữ liệu tổng hợp trên site hiện hành",
+    "expected": "Home tùy chỉnh vẫn tải được cho quản lý",
+    "actual": {
+      "title": "Trang chủ",
+      "headings": [
+        "Vận hành dịch vụ",
+        "Khách hàng & hợp đồng",
+        "Tiếp nhận & SLA",
+        "Điều phối & tác nghiệp",
+        "Thiết bị & bảo trì",
+        "Kho & vật tư",
+        "Mua hàng",
+        "Chi phí & hóa đơn",
+        "Báo cáo & KPI",
+        "Tri thức kỹ thuật",
+        "Quản trị & kiểm soát"
+      ],
+      "shell": false,
+      "rows": 0,
+      "overflow": false,
+      "document_ids": [],
+      "desk_route": [
+        "shd-home"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/12-manager-home.png"
+  }
+]

@@ -15,5 +15,13 @@ eq(ui.facts({note:'<img src=x onerror=alert(1)>'}).includes('<img'),false);eq(ui
 (async()=>{
   eq(await ui.getDoc('User','another-user'),null);
   eq(await ui.label('User','another-user'),'another-user');
+  let itemRequests=0;
+  context.frappe.call=()=>{itemRequests++;throw Error('A material label must not load the native Item form');};
+  ui.primeItemReferences(['PART-1','UNKNOWN'],[{name:'PART-1',item_name:'Lọc khí',stock_uom:'Nos',valuation_rate:123}]);
+  eq(await ui.label('Item','PART-1'),'Lọc khí');
+  eq((await ui.getDoc('Item','PART-1')).stock_uom,'Nos');
+  eq('valuation_rate' in await ui.getDoc('Item','PART-1'),false);
+  eq(await ui.getDoc('Item','UNKNOWN'),null);
+  eq(itemRequests,0);
   console.log(JSON.stringify({status:'PASS',checks,layer:'offline C display',limitations:'No DOM sanitizer, native permissions, browser or WCAG certification.'}));
 })().catch(error=>{console.error(error);process.exitCode=1;});

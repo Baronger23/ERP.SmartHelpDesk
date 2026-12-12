@@ -1,0 +1,169 @@
+{
+  "run_id": "2026-12-12-portal-pull-001",
+  "started_at": "2026-12-12T06:48:38.853Z",
+  "finished_at": "2026-12-12T06:55:40.869645+00:00",
+  "task_ids": [
+    "CP02",
+    "CP06-read",
+    "CP07-read",
+    "CP09-layout",
+    "CP10-role",
+    "CP11-layout",
+    "CP12-routing",
+    "DS-05-integration"
+  ],
+  "code_ref": {
+    "base_sha": "747a25af190aeb31ae8e2d9bcb15c1930fb9c359",
+    "branch": "codex/develop-full-demo-2026-12-12",
+    "dirty": true,
+    "patch": "source.patch",
+    "patch_sha256": "92c811ae7638503d39607b0687342928256e0dc9ddb88df1db477ff1e34b213c",
+    "manifest": "source-manifest.json",
+    "before_base_sha": "35b9f7472a62340d7643820dd3a4b1ea380bc2aa"
+  },
+  "layer": [
+    "native",
+    "http",
+    "browser",
+    "documentation"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "os": "Windows / Ubuntu WSL",
+    "runtime": {
+      "browser": "Microsoft Edge 158.0.4370.61",
+      "python": "3.14.10",
+      "frappe": "16.33.1",
+      "erpnext": "16.34.2",
+      "mariadb": "10.11.14"
+    },
+    "viewports": [
+      "1440x1000",
+      "390x844"
+    ],
+    "browser_connection": "Isolated local real Edge through Playwright; existing personal tabs were not controlled"
+  },
+  "commands": [
+    {
+      "command": "git fetch origin; stash local tracked/untracked changes; git merge --ff-only origin/develop; apply saved stash; resolve staff_home.py; git fetch origin develop:develop",
+      "exit_code": 0,
+      "log_ref": "git-sync.json"
+    },
+    {
+      "command": "native helper sync_customer_portal_role(); sync_workspace(); commit; clear-cache; restart own web 8002",
+      "exit_code": 0,
+      "log_ref": "role-and-routing.json"
+    },
+    {
+      "command": "node harness/shd_portal_before_pull.cjs",
+      "exit_code": 0,
+      "log_ref": "before.json"
+    },
+    {
+      "command": "node harness/shd_portal_after_pull.cjs",
+      "exit_code": 0,
+      "log_ref": "browser.json"
+    },
+    {
+      "command": "WSL bench Python harness/shd_portal_native_verify.py",
+      "exit_code": 0,
+      "log_ref": "native-verification.json"
+    },
+    {
+      "command": "WSL read-only SHD/native fingerprint comparison",
+      "exit_code": 0,
+      "log_ref": "preservation.json"
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "output": "Documentation checks passed: 28 managed documents; manifest, local paths, authorities and redirects valid."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output": "No whitespace errors"
+    }
+  ],
+  "results": [
+    {
+      "id": "PORTAL-UI-UPDATE",
+      "status": "PASS",
+      "expected": "New Portal UI served on site 8002 after pull",
+      "actual": "Old main.shd-app changed to .portal-shell with sidebar, dashboard and five sections. 15 after-pull browser steps recorded.",
+      "artifacts": [
+        "steps.json",
+        "screenshots/01-portal-before.png",
+        "screenshots/03-customer-a-dashboard.png"
+      ]
+    },
+    {
+      "id": "PORTAL-READ-LAYOUT",
+      "status": "PASS",
+      "expected": "Customer pages and detail views load with no runtime errors at desktop/mobile widths",
+      "actual": {
+        "after_steps": 15,
+        "api_200": 15,
+        "page_errors": []
+      },
+      "artifacts": [
+        "browser.json",
+        "steps.json"
+      ]
+    },
+    {
+      "id": "DS-05-CP12-INTEGRATION",
+      "status": "PASS",
+      "expected": "Guest/customer/staff routes retain new Portal policy plus local Desk Home and chat",
+      "actual": {
+        "native_checks": 17,
+        "home": {
+          "Guest": "customer",
+          "demo.customer.a@example.invalid": "shd_portal",
+          "demo.ops.customer.01@example.invalid": "shd_portal",
+          "demo.manager@example.invalid": "desk/shd-home",
+          "demo.tech@example.invalid": "desk/shd-home",
+          "Administrator": "desk/shd-home"
+        },
+        "auth_unchanged": true
+      },
+      "artifacts": [
+        "native-verification.json",
+        "role-and-routing.json",
+        "screenshots/12-manager-home.png"
+      ]
+    },
+    {
+      "id": "DATA-PRESERVATION",
+      "status": "PASS",
+      "expected": "Existing business data and credentials retained",
+      "actual": {
+        "success": true,
+        "tables": 52,
+        "rows": 33654,
+        "changed_tables": [],
+        "note": "Baseline starts after Page/navigation synchronization, before browser interactions. Read-only SHD/native record fingerprints exclude UI metadata and user session activity."
+      },
+      "artifacts": [
+        "preservation.json",
+        "role-and-routing.json"
+      ]
+    },
+    {
+      "id": "DOCS-AND-DIFF",
+      "status": "PASS",
+      "expected": "Documentation links and working diff valid",
+      "actual": "28 managed documents passed checker; git diff --check passed"
+    }
+  ],
+  "limitations": [
+    "Read-only UI and routing smoke verification; full CP transactional fixture suite not rerun on the full demo site.",
+    "Creation, cost approval, customer acceptance, cross-customer negative matrix and native invoice balance reconciliation were not replayed.",
+    "Mobile is viewport emulation, not physical touch-device or screen-reader acceptance.",
+    "Before screenshot uses same actor as after dashboard; prior evidence and data snapshots are preserved unchanged.",
+    "Role/User and navigation metadata intentionally updated using native helpers; business fingerprint excludes metadata/session activity.",
+    "One existing native fixture landing expectation was adapted to support Home Page/fallback; only direct routing checks, not that entire dedicated fixture suite, were run."
+  ],
+  "overall_status": "PASS"
+}

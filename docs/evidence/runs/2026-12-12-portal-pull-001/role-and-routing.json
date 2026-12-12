@@ -1,0 +1,59 @@
+{
+  "site": "shd-test.full-dev.localhost",
+  "before": {
+    "desk_access": 1,
+    "customer_types": [
+      {
+        "name": "demo.customer.a@example.invalid",
+        "user_type": "System User"
+      },
+      {
+        "name": "demo.manager@example.invalid",
+        "user_type": "System User"
+      },
+      {
+        "name": "demo.ops.customer.01@example.invalid",
+        "user_type": "System User"
+      }
+    ]
+  },
+  "role_changed": true,
+  "after": {
+    "desk_access": 0,
+    "customer_types": [
+      {
+        "name": "demo.customer.a@example.invalid",
+        "user_type": "Website User"
+      },
+      {
+        "name": "demo.tech@example.invalid",
+        "user_type": "System User"
+      },
+      {
+        "name": "demo.manager@example.invalid",
+        "user_type": "System User"
+      },
+      {
+        "name": "demo.ops.customer.01@example.invalid",
+        "user_type": "Website User"
+      },
+      {
+        "name": "Guest",
+        "user_type": "Website User"
+      },
+      {
+        "name": "Administrator",
+        "user_type": "System User"
+      }
+    ]
+  },
+  "home": {
+    "Guest": "customer",
+    "demo.customer.a@example.invalid": "shd_portal",
+    "demo.ops.customer.01@example.invalid": "shd_portal",
+    "demo.manager@example.invalid": "desk/shd-home",
+    "demo.tech@example.invalid": "desk/shd-home",
+    "Administrator": "desk/shd-home"
+  },
+  "auth_unchanged": true
+}

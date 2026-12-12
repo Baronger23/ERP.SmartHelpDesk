@@ -15,6 +15,10 @@
     return raw;
   }
   const cache=new Map();
+  function primeItemReferences(codes, rows) {
+    const items=new Map(rows.map(row=>[row.name,{name:row.name,item_name:row.item_name,stock_uom:row.stock_uom}]));
+    for(const code of codes)cache.set('Item\n'+code,Promise.resolve(items.get(code)||null));
+  }
   async function getDoc(doctype,name) {
     if(!name||doctype==='User')return null;
     const key=doctype+'\n'+name;
@@ -143,5 +147,5 @@
     }
     load();return {refresh:load};
   }
-  window.shd_c_ui={escape,number,quantity,money,date,getDoc,label,enhance,safeContent,facts,pickWorkOrder,mountWorklist};
+  window.shd_c_ui={escape,number,quantity,money,date,getDoc,label,enhance,safeContent,facts,pickWorkOrder,mountWorklist,primeItemReferences};
 })();

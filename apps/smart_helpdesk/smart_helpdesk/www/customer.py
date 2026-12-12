@@ -1,7 +1,7 @@
 import frappe
+from smart_helpdesk.workspaces import context as workspace_context
 
 
 def get_context(context):
-    context.no_cache = 1
-    context.title = "Cổng khách hàng · Smart HelpDesk"
-    context.has_portal = frappe.session.user != "Guest" and "AIS Customer Portal" in frappe.get_roles()
+    workspace_context(context, "customer")
+    context.title = "Dịch vụ bảo trì"

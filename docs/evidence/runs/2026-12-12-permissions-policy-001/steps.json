@@ -1,0 +1,3225 @@
+[
+  {
+    "case_id": "POLICY-BEFORE",
+    "step_id": 1,
+    "timestamp": "2026-12-12T08:33:46.510650+00:00",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/ops?module=M05",
+    "purpose": "Ghi lại Tech vào được M05 trước khi sửa chính sách module",
+    "action": "Mở M05 bằng tài khoản kỹ thuật viên qua Chrome DevTools",
+    "expected": "Tech làm việc trong Tech, không có khu quản lý kho riêng",
+    "actual": "Tech mở được module M05 trên Ops",
+    "status": "FAIL",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/01-tech-m05-before.png",
+    "limitation": "Timestamp from original screenshot file save time; index created later."
+  },
+  {
+    "case_id": "P02-tech-home",
+    "step_id": 2,
+    "timestamp": "2026-12-12T08:51:13.445Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=work",
+    "purpose": "Kỹ thuật viên mở không gian làm việc sau sửa",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Chỉ có Công việc, Trợ lý, Tri thức và không có liên kết sang Ops",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=work",
+      "actor": "demo.tech@example.invalid",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "Công việc của tôi",
+        "Lịch được phân công",
+        "DEMO - AI - Kiểm tra và chuẩn bị vật tư",
+        "DEMO - Kiểm tra nhiệt độ đầu nén — đang thực hiện",
+        "PM checklist 1efpbh3b6o",
+        "DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu",
+        "DEMO - Bộ đầy đủ — ban-giao-va-tra-vat-tu"
+      ],
+      "nav": [
+        {
+          "text": "Công việc",
+          "href": "/tech?view=work"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/tech?view=assistant"
+        },
+        {
+          "text": "Tri thức kỹ thuật",
+          "href": "/tech?view=knowledge"
+        }
+      ],
+      "alerts": [],
+      "width": 1048,
+      "scrollWidth": 1033,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [
+        "start_visit",
+        "finish_visit",
+        "log_time",
+        "consume",
+        "restore"
+      ],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P02-tech-home.png"
+  },
+  {
+    "case_id": "P03-tech-own-detail",
+    "step_id": 3,
+    "timestamp": "2026-12-12T08:52:14.286Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=work&work_order_id=1voaenknjv",
+    "purpose": "Tech mở chi tiết và vật tư của công việc được giao",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Đọc được vật tư theo ca ngay trong Tech",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=work&work_order_id=1voaenknjv",
+      "actor": "demo.tech@example.invalid",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "Công việc của tôi",
+        "DEMO - Bộ đầy đủ — ban-giao-va-tra-vat-tu",
+        "Vật tư của công việc"
+      ],
+      "nav": [
+        {
+          "text": "Công việc",
+          "href": "/tech?view=work"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/tech?view=assistant"
+        },
+        {
+          "text": "Tri thức kỹ thuật",
+          "href": "/tech?view=knowledge"
+        }
+      ],
+      "alerts": [],
+      "width": 1048,
+      "scrollWidth": 1033,
+      "denied": false,
+      "workDetailVisible": true,
+      "actions": [
+        "start_visit",
+        "finish_visit",
+        "log_time",
+        "consume",
+        "restore"
+      ],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "1voaenknjv"
+    ],
+    "screenshot": "screenshots/P03-tech-own-detail.png"
+  },
+  {
+    "case_id": "P04-tech-m05-denied",
+    "step_id": 4,
+    "timestamp": "2026-12-12T08:52:16.534Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/ops?module=M05",
+    "purpose": "Tech tự nhập URL module kho",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Server từ chối truy cập M05",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M05",
+      "actor": "demo.tech@example.invalid",
+      "title": "Not Permitted",
+      "headings": [],
+      "nav": [],
+      "alerts": [],
+      "width": 1048,
+      "scrollWidth": 1048,
+      "denied": true,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P04-tech-m05-denied.png"
+  },
+  {
+    "case_id": "P04-tech-ops-denied",
+    "step_id": 5,
+    "timestamp": "2026-12-12T08:52:18.493Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/ops",
+    "purpose": "Tech tự nhập URL Ops",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Server từ chối cả khu vực Ops",
+    "actual": {
+      "url": "http://localhost:8002/ops",
+      "actor": "demo.tech@example.invalid",
+      "title": "Not Permitted",
+      "headings": [],
+      "nav": [],
+      "alerts": [],
+      "width": 1048,
+      "scrollWidth": 1048,
+      "denied": true,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P04-tech-ops-denied.png"
+  },
+  {
+    "case_id": "P05-unknown-source-before",
+    "step_id": 6,
+    "timestamp": "2026-12-12T08:54:11.859Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=source&doctype=SHD%20Equipment&name=1d6...",
+    "purpose": "Kiểm tra thông báo khi mã hồ sơ không tồn tại",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Chỉ hiện thông báo không có quyền/không có hồ sơ, không hiện lỗi native",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=source&doctype=SHD%20Equipment&name=1d6...",
+      "actor": "demo.tech@example.invalid",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "Không đọc được hồ sơ"
+      ],
+      "nav": [
+        {
+          "text": "Công việc",
+          "href": "/tech?view=work"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/tech?view=assistant"
+        },
+        {
+          "text": "Tri thức kỹ thuật",
+          "href": "/tech?view=knowledge"
+        }
+      ],
+      "alerts": [
+        "SHD Equipment 1d6... not found",
+        "SHD Equipment 1d6... not found\nHồ sơ ngoài quyền kỹ thuật.\nNot permitted"
+      ],
+      "width": 1048,
+      "scrollWidth": 1048,
+      "denied": true,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": [
+        {
+          "url": "http://localhost:8002/",
+          "status": 403
+        }
+      ]
+    },
+    "status": "FAIL",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "1d6..."
+    ],
+    "screenshot": "screenshots/P05-unknown-source-before.png"
+  },
+  {
+    "case_id": "P05-unknown-source-denied",
+    "step_id": 7,
+    "timestamp": "2026-12-12T09:04:59.995Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=source&doctype=SHD%20Equipment&name=1d6...",
+    "purpose": "Chặn nguồn không tồn tại mà không lộ lỗi nội bộ hoặc bật popup",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Thông báo từ chối chung, không popup và không nội dung nguồn",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=source&doctype=SHD%20Equipment&name=1d6...",
+      "actor": "demo.tech@example.invalid",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "Không đọc được hồ sơ"
+      ],
+      "nav": [
+        {
+          "text": "Công việc",
+          "href": "/tech?view=work"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/tech?view=assistant"
+        },
+        {
+          "text": "Tri thức kỹ thuật",
+          "href": "/tech?view=knowledge"
+        }
+      ],
+      "alerts": [
+        "Không có quyền đọc hồ sơ này hoặc quyền đã thay đổi."
+      ],
+      "width": 1048,
+      "scrollWidth": 1048,
+      "denied": true,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "1d6..."
+    ],
+    "screenshot": "screenshots/P05-unknown-source-denied.png"
+  },
+  {
+    "case_id": "P06-tech-new-work-detail",
+    "step_id": 8,
+    "timestamp": "2026-12-12T09:06:07.114Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=work&work_order_id=44h8n6i83s",
+    "purpose": "KTV xem ca mới và vật tư đã được thủ kho giữ cho ca",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Có 2 bộ lọc, chỉ thao tác công việc được giao, không menu Kho",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=work&work_order_id=44h8n6i83s",
+      "actor": "demo.tech@example.invalid",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "Công việc của tôi",
+        "QA phân quyền — tiêu hao vật tư ngay trong Công việc kỹ thuật",
+        "Vật tư của công việc"
+      ],
+      "nav": [
+        {
+          "text": "Công việc",
+          "href": "/tech?view=work"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/tech?view=assistant"
+        },
+        {
+          "text": "Tri thức kỹ thuật",
+          "href": "/tech?view=knowledge"
+        }
+      ],
+      "alerts": [],
+      "width": 1048,
+      "scrollWidth": 1033,
+      "denied": false,
+      "workDetailVisible": true,
+      "actions": [
+        "start_visit",
+        "finish_visit",
+        "log_time",
+        "consume",
+        "restore"
+      ],
+      "failedRequests": [],
+      "document_ids": [
+        "SHD Work Order:44h8n6i83s",
+        "SHD Reservation:44kibthusl"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "44h8n6i83s",
+      "SHD Work Order:44h8n6i83s",
+      "SHD Reservation:44kibthusl"
+    ],
+    "screenshot": "screenshots/P06-tech-new-work-detail.png"
+  },
+  {
+    "case_id": "P06-tech-consume-before",
+    "step_id": 9,
+    "timestamp": "2026-12-12T09:06:22.621Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=work&work_order_id=44h8n6i83s",
+    "purpose": "KTV chuẩn bị ghi dùng 1 bộ lọc trên lượt đang mở",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Chỉ chọn phiếu giữ chỗ của ca, số lượng 1; không nhập giá hoặc chỉnh tồn kho",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=work&work_order_id=44h8n6i83s",
+      "actor": "demo.tech@example.invalid",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "Công việc của tôi",
+        "QA phân quyền — tiêu hao vật tư ngay trong Công việc kỹ thuật",
+        "Vật tư của công việc",
+        "Ghi nhận thực hiện"
+      ],
+      "nav": [
+        {
+          "text": "Công việc",
+          "href": "/tech?view=work"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/tech?view=assistant"
+        },
+        {
+          "text": "Tri thức kỹ thuật",
+          "href": "/tech?view=knowledge"
+        }
+      ],
+      "alerts": [],
+      "width": 1048,
+      "scrollWidth": 1033,
+      "denied": false,
+      "workDetailVisible": true,
+      "actions": [
+        "finish_visit",
+        "consume"
+      ],
+      "failedRequests": [],
+      "work_order": "44h8n6i83s",
+      "reservation": "44kibthusl",
+      "visit": "44l8u5c1j5",
+      "quantity": 1
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "44h8n6i83s",
+      "work_order:44h8n6i83s",
+      "reservation:44kibthusl",
+      "visit:44l8u5c1j5"
+    ],
+    "screenshot": "screenshots/P06-tech-consume-before.png"
+  },
+  {
+    "case_id": "P06-tech-consume-after",
+    "step_id": 10,
+    "timestamp": "2026-12-12T09:06:24.457Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=work&work_order_id=44h8n6i83s",
+    "purpose": "Theo dõi trạng thái đang gửi tiêu hao sau khi bấm Ghi nhận",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Nút gửi bị khóa trong lúc xử lý; kết quả cuối được kiểm ở P06-tech-consume-confirmed",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=work&work_order_id=44h8n6i83s",
+      "actor": "demo.tech@example.invalid",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "Công việc của tôi",
+        "QA phân quyền — tiêu hao vật tư ngay trong Công việc kỹ thuật",
+        "Vật tư của công việc",
+        "Ghi nhận thực hiện"
+      ],
+      "nav": [
+        {
+          "text": "Công việc",
+          "href": "/tech?view=work"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/tech?view=assistant"
+        },
+        {
+          "text": "Tri thức kỹ thuật",
+          "href": "/tech?view=knowledge"
+        }
+      ],
+      "alerts": [],
+      "width": 1048,
+      "scrollWidth": 1033,
+      "denied": false,
+      "workDetailVisible": true,
+      "actions": [
+        "finish_visit",
+        "consume"
+      ],
+      "failedRequests": [],
+      "work_order": "44h8n6i83s",
+      "observation": "Ảnh được chụp khi request còn chạy: nút Ghi nhận disabled, form còn lượng giữ2. Không dùng bước này làm bằng chứng tồn đã cập nhật.",
+      "result_confirmed_by": "P06-tech-consume-confirmed"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "44h8n6i83s",
+      "work_order:44h8n6i83s"
+    ],
+    "screenshot": "screenshots/P06-tech-consume-after.png"
+  },
+  {
+    "case_id": "P06-tech-consume-confirmed",
+    "step_id": 11,
+    "timestamp": "2026-12-12T09:06:35.464Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=work&work_order_id=44h8n6i83s",
+    "purpose": "Đối chiếu kết quả tiêu hao đã tải xong",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Phiếu còn 1 Nos; đã dùng 1 Nos trên lượt 44l8u5c1j5",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=work&work_order_id=44h8n6i83s",
+      "actor": "demo.tech@example.invalid",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "Công việc của tôi",
+        "QA phân quyền — tiêu hao vật tư ngay trong Công việc kỹ thuật",
+        "Vật tư của công việc"
+      ],
+      "nav": [
+        {
+          "text": "Công việc",
+          "href": "/tech?view=work"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/tech?view=assistant"
+        },
+        {
+          "text": "Tri thức kỹ thuật",
+          "href": "/tech?view=knowledge"
+        }
+      ],
+      "alerts": [],
+      "width": 1048,
+      "scrollWidth": 1033,
+      "denied": false,
+      "workDetailVisible": true,
+      "actions": [
+        "finish_visit",
+        "consume"
+      ],
+      "failedRequests": [],
+      "work_order": "44h8n6i83s",
+      "remaining": "1 Nos",
+      "used": "1 Nos",
+      "message": "Đã ghi nhận: Consumed"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "44h8n6i83s",
+      "work_order:44h8n6i83s"
+    ],
+    "screenshot": "screenshots/P06-tech-consume-confirmed.png"
+  },
+  {
+    "case_id": "P07-tech-assigned-equipment",
+    "step_id": 12,
+    "timestamp": "2026-12-12T09:06:37.374Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=source&doctype=SHD%20Equipment&name=1d1rr2gaag",
+    "purpose": "KTV đọc thiết bị liên quan đến ca được giao trong Tech",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Hồ sơ thiết bị đọc được, không giá/định giá và không chuyển Ops",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=source&doctype=SHD%20Equipment&name=1d1rr2gaag",
+      "actor": "demo.tech@example.invalid",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "SHD Equipment"
+      ],
+      "nav": [
+        {
+          "text": "Công việc",
+          "href": "/tech?view=work"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/tech?view=assistant"
+        },
+        {
+          "text": "Tri thức kỹ thuật",
+          "href": "/tech?view=knowledge"
+        }
+      ],
+      "alerts": [],
+      "width": 1048,
+      "scrollWidth": 1048,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "1d1rr2gaag"
+    ],
+    "screenshot": "screenshots/P07-tech-assigned-equipment.png"
+  },
+  {
+    "case_id": "P08-tech-pm-checklist",
+    "step_id": 13,
+    "timestamp": "2026-12-12T09:06:50.599Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=work&work_order_id=1ef1fatcj5",
+    "purpose": "KTV xem lịch sử checklist bảo trì của ca mình",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Kết quả checklist và số đo hiện trong Tech, không nút ghi lại PM đã hoàn thành",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=work&work_order_id=1ef1fatcj5",
+      "actor": "demo.tech@example.invalid",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "Công việc của tôi",
+        "PM checklist 1efpbh3b6o",
+        "Vật tư của công việc"
+      ],
+      "nav": [
+        {
+          "text": "Công việc",
+          "href": "/tech?view=work"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/tech?view=assistant"
+        },
+        {
+          "text": "Tri thức kỹ thuật",
+          "href": "/tech?view=knowledge"
+        }
+      ],
+      "alerts": [],
+      "width": 1048,
+      "scrollWidth": 1033,
+      "denied": false,
+      "workDetailVisible": true,
+      "actions": [
+        "start_visit",
+        "finish_visit",
+        "log_time",
+        "consume",
+        "restore"
+      ],
+      "failedRequests": [],
+      "work_order": "1ef1fatcj5",
+      "occurrence": "1efpbh3b6o",
+      "write": "Không gửi command; ca lịch sử chỉ đọc"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "1ef1fatcj5",
+      "work_order:1ef1fatcj5",
+      "occurrence:1efpbh3b6o"
+    ],
+    "screenshot": "screenshots/P08-tech-pm-checklist.png"
+  },
+  {
+    "case_id": "P08-tech-pm-mobile",
+    "step_id": 14,
+    "timestamp": "2026-12-12T09:06:52.549Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=work&work_order_id=1ef1fatcj5",
+    "purpose": "KTV đọc checklist trên điện thoại",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Không tràn toàn trang, đọc được nội dung trong khung",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=work&work_order_id=1ef1fatcj5",
+      "actor": "demo.tech@example.invalid",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "Công việc của tôi",
+        "PM checklist 1efpbh3b6o",
+        "Vật tư của công việc"
+      ],
+      "nav": [
+        {
+          "text": "Công việc",
+          "href": "/tech?view=work"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/tech?view=assistant"
+        },
+        {
+          "text": "Tri thức kỹ thuật",
+          "href": "/tech?view=knowledge"
+        }
+      ],
+      "alerts": [],
+      "width": 390,
+      "scrollWidth": 390,
+      "denied": false,
+      "workDetailVisible": true,
+      "actions": [
+        "start_visit",
+        "finish_visit",
+        "log_time",
+        "consume",
+        "restore"
+      ],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "1ef1fatcj5"
+    ],
+    "screenshot": "screenshots/P08-tech-pm-mobile.png"
+  },
+  {
+    "case_id": "P09-dispatch-home",
+    "step_id": 15,
+    "timestamp": "2026-12-12T09:07:18.577Z",
+    "actor": "demo.dispatch@example.invalid",
+    "role": "AIS Dispatcher",
+    "route": "http://localhost:8002/ops",
+    "purpose": "Đối chiếu khu vực và danh sách module của AIS Dispatcher",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Chỉ hiện các module: M01, M02, M03, M04, M05, M06, M08, M09",
+    "actual": {
+      "url": "http://localhost:8002/ops",
+      "actor": "demo.dispatch@example.invalid",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Trang chủ",
+        "Vận hành dịch vụ",
+        "Khách hàng & hợp đồng",
+        "Tiếp nhận & SLA",
+        "Điều phối & tác nghiệp",
+        "Thiết bị & bảo trì",
+        "Kho & vật tư",
+        "Mua hàng",
+        "Báo cáo & KPI",
+        "Tri thức kỹ thuật"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/ops?view=assistant"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P09-dispatch-home.png"
+  },
+  {
+    "case_id": "P09-dispatch-denied",
+    "step_id": 16,
+    "timestamp": "2026-12-12T09:07:20.459Z",
+    "actor": "demo.dispatch@example.invalid",
+    "role": "AIS Dispatcher",
+    "route": "http://localhost:8002/ops?module=M07",
+    "purpose": "Thử nhập URL M07 bằng AIS Dispatcher",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Server từ chối module ngoài nhiệm vụ",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M07",
+      "actor": "demo.dispatch@example.invalid",
+      "title": "Not Permitted",
+      "headings": [],
+      "nav": [],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "denied": true,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P09-dispatch-denied.png"
+  },
+  {
+    "case_id": "P09-keeper-home",
+    "step_id": 17,
+    "timestamp": "2026-12-12T09:07:23.543Z",
+    "actor": "demo.keeper@example.invalid",
+    "role": "AIS Warehouse Keeper",
+    "route": "http://localhost:8002/ops",
+    "purpose": "Đối chiếu khu vực và danh sách module của AIS Warehouse Keeper",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Chỉ hiện các module: M05, M06",
+    "actual": {
+      "url": "http://localhost:8002/ops",
+      "actor": "demo.keeper@example.invalid",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Trang chủ",
+        "Vận hành dịch vụ",
+        "Kho & vật tư",
+        "Mua hàng"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/ops?view=assistant"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P09-keeper-home.png"
+  },
+  {
+    "case_id": "P09-keeper-denied",
+    "step_id": 18,
+    "timestamp": "2026-12-12T09:07:25.454Z",
+    "actor": "demo.keeper@example.invalid",
+    "role": "AIS Warehouse Keeper",
+    "route": "http://localhost:8002/ops?module=M02",
+    "purpose": "Thử nhập URL M02 bằng AIS Warehouse Keeper",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Server từ chối module ngoài nhiệm vụ",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M02",
+      "actor": "demo.keeper@example.invalid",
+      "title": "Not Permitted",
+      "headings": [],
+      "nav": [],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "denied": true,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P09-keeper-denied.png"
+  },
+  {
+    "case_id": "P09-purchase-home",
+    "step_id": 19,
+    "timestamp": "2026-12-12T09:07:28.489Z",
+    "actor": "demo.purchase@example.invalid",
+    "role": "AIS Purchasing",
+    "route": "http://localhost:8002/ops",
+    "purpose": "Đối chiếu khu vực và danh sách module của AIS Purchasing",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Chỉ hiện các module: M06",
+    "actual": {
+      "url": "http://localhost:8002/ops",
+      "actor": "demo.purchase@example.invalid",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Trang chủ",
+        "Vận hành dịch vụ",
+        "Mua hàng"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/ops?view=assistant"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P09-purchase-home.png"
+  },
+  {
+    "case_id": "P09-purchase-denied",
+    "step_id": 20,
+    "timestamp": "2026-12-12T09:07:30.358Z",
+    "actor": "demo.purchase@example.invalid",
+    "role": "AIS Purchasing",
+    "route": "http://localhost:8002/ops?module=M05",
+    "purpose": "Thử nhập URL M05 bằng AIS Purchasing",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Server từ chối module ngoài nhiệm vụ",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M05",
+      "actor": "demo.purchase@example.invalid",
+      "title": "Not Permitted",
+      "headings": [],
+      "nav": [],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "denied": true,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P09-purchase-denied.png"
+  },
+  {
+    "case_id": "P09-accounting-home",
+    "step_id": 21,
+    "timestamp": "2026-12-12T09:07:35.451Z",
+    "actor": "demo.accounting@example.invalid",
+    "role": "AIS Billing Accountant",
+    "route": "http://localhost:8002/ops",
+    "purpose": "Đối chiếu khu vực và danh sách module của AIS Billing Accountant",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Chỉ hiện các module: M07, M08",
+    "actual": {
+      "url": "http://localhost:8002/ops",
+      "actor": "demo.accounting@example.invalid",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Trang chủ",
+        "Vận hành dịch vụ",
+        "Chi phí & hóa đơn",
+        "Báo cáo & KPI"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/ops?view=assistant"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P09-accounting-home.png"
+  },
+  {
+    "case_id": "P09-accounting-denied",
+    "step_id": 22,
+    "timestamp": "2026-12-12T09:07:37.353Z",
+    "actor": "demo.accounting@example.invalid",
+    "role": "AIS Billing Accountant",
+    "route": "http://localhost:8002/ops?module=M05",
+    "purpose": "Thử nhập URL M05 bằng AIS Billing Accountant",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Server từ chối module ngoài nhiệm vụ",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M05",
+      "actor": "demo.accounting@example.invalid",
+      "title": "Not Permitted",
+      "headings": [],
+      "nav": [],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "denied": true,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P09-accounting-denied.png"
+  },
+  {
+    "case_id": "P09-reviewer-home",
+    "step_id": 23,
+    "timestamp": "2026-12-12T09:07:40.331Z",
+    "actor": "demo.reviewer@example.invalid",
+    "role": "AIS Knowledge Reviewer",
+    "route": "http://localhost:8002/ops",
+    "purpose": "Đối chiếu khu vực và danh sách module của AIS Knowledge Reviewer",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Chỉ hiện các module: M09",
+    "actual": {
+      "url": "http://localhost:8002/ops",
+      "actor": "demo.reviewer@example.invalid",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Trang chủ",
+        "Vận hành dịch vụ",
+        "Tri thức kỹ thuật"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P09-reviewer-home.png"
+  },
+  {
+    "case_id": "P09-reviewer-denied",
+    "step_id": 24,
+    "timestamp": "2026-12-12T09:07:42.257Z",
+    "actor": "demo.reviewer@example.invalid",
+    "role": "AIS Knowledge Reviewer",
+    "route": "http://localhost:8002/ops?module=M04",
+    "purpose": "Thử nhập URL M04 bằng AIS Knowledge Reviewer",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Server từ chối module ngoài nhiệm vụ",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M04",
+      "actor": "demo.reviewer@example.invalid",
+      "title": "Not Permitted",
+      "headings": [],
+      "nav": [],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "denied": true,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P09-reviewer-denied.png"
+  },
+  {
+    "case_id": "P09-manager-home",
+    "step_id": 25,
+    "timestamp": "2026-12-12T09:07:45.961Z",
+    "actor": "demo.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops",
+    "purpose": "Đối chiếu khu vực và danh sách module của AIS Service Manager",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Chỉ hiện các module: M01, M02, M03, M04, M05, M06, M07, M08, M09, M10",
+    "actual": {
+      "url": "http://localhost:8002/ops",
+      "actor": "demo.manager@example.invalid",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Trang chủ",
+        "Vận hành dịch vụ",
+        "Khách hàng & hợp đồng",
+        "Tiếp nhận & SLA",
+        "Điều phối & tác nghiệp",
+        "Thiết bị & bảo trì",
+        "Kho & vật tư",
+        "Mua hàng",
+        "Chi phí & hóa đơn",
+        "Báo cáo & KPI",
+        "Tri thức kỹ thuật",
+        "Quản trị & kiểm soát"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "M10\nQuản trị & kiểm soát",
+          "href": "/ops?module=M10"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/ops?view=assistant"
+        },
+        {
+          "text": "Chuyển sang kỹ thuật",
+          "href": "/tech"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P09-manager-home.png"
+  },
+  {
+    "case_id": "P09-customer-home",
+    "step_id": 26,
+    "timestamp": "2026-12-12T09:07:58.439Z",
+    "actor": "demo.customer.a@example.invalid",
+    "role": "AIS Customer Portal",
+    "route": "http://localhost:8002/customer",
+    "purpose": "Đối chiếu khu vực và danh sách module của AIS Customer Portal",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Chỉ hiện các module: ",
+    "actual": {
+      "url": "http://localhost:8002/customer",
+      "actor": "demo.customer.a@example.invalid",
+      "title": "Dịch vụ bảo trì",
+      "headings": [
+        "Tổng quan dịch vụ",
+        "Công nợ dịch vụ",
+        "Yêu cầu gần đây"
+      ],
+      "nav": [],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P09-customer-home.png"
+  },
+  {
+    "case_id": "P09-customer-denied",
+    "step_id": 27,
+    "timestamp": "2026-12-12T09:08:00.315Z",
+    "actor": "demo.customer.a@example.invalid",
+    "role": "AIS Customer Portal",
+    "route": "http://localhost:8002/ops?module=M05",
+    "purpose": "Thử nhập URL M05 bằng AIS Customer Portal",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Server từ chối module ngoài nhiệm vụ",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M05",
+      "actor": "demo.customer.a@example.invalid",
+      "title": "Not Permitted",
+      "headings": [],
+      "nav": [],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "denied": true,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P09-customer-denied.png"
+  },
+  {
+    "case_id": "P09-admin-home",
+    "step_id": 28,
+    "timestamp": "2026-12-12T09:08:03.435Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "http://localhost:8002/ops",
+    "purpose": "Đối chiếu khu vực và danh sách module của Administrator",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Chỉ hiện các module: M01, M02, M03, M04, M05, M06, M07, M08, M09, M10",
+    "actual": {
+      "url": "http://localhost:8002/ops",
+      "actor": "Administrator",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Trang chủ",
+        "Vận hành dịch vụ",
+        "Khách hàng & hợp đồng",
+        "Tiếp nhận & SLA",
+        "Điều phối & tác nghiệp",
+        "Thiết bị & bảo trì",
+        "Kho & vật tư",
+        "Mua hàng",
+        "Chi phí & hóa đơn",
+        "Báo cáo & KPI",
+        "Tri thức kỹ thuật",
+        "Quản trị & kiểm soát"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "M10\nQuản trị & kiểm soát",
+          "href": "/ops?module=M10"
+        },
+        {
+          "text": "Chuyển sang kỹ thuật",
+          "href": "/tech"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P09-admin-home.png"
+  },
+  {
+    "case_id": "P10-admin-permissions",
+    "step_id": 29,
+    "timestamp": "2026-12-12T09:08:05.705Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "http://localhost:8002/ops?module=M10",
+    "purpose": "Administrator mở quản trị và phạm vi trong ứng dụng",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Quản trị hiện trong ứng dụng, có nút tài khoản và vai trò",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M10",
+      "actor": "Administrator",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Quản trị & kiểm soát",
+        "Quản trị & kiểm soát"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "M10\nQuản trị & kiểm soát",
+          "href": "/ops?module=M10"
+        },
+        {
+          "text": "Chuyển sang kỹ thuật",
+          "href": "/tech"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P10-admin-permissions.png"
+  },
+  {
+    "case_id": "P10-admin-users",
+    "step_id": 30,
+    "timestamp": "2026-12-12T09:08:15.495Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "http://localhost:8002/ops?module=M10",
+    "purpose": "Quản trị danh sách tài khoản theo quyền native User",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Danh sách không mật khẩu/token; có nút chọn vai trò",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M10",
+      "actor": "Administrator",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Tài khoản & vai trò"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "M10\nQuản trị & kiểm soát",
+          "href": "/ops?module=M10"
+        },
+        {
+          "text": "Chuyển sang kỹ thuật",
+          "href": "/tech"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P10-admin-users.png"
+  },
+  {
+    "case_id": "P10-admin-role-form",
+    "step_id": 31,
+    "timestamp": "2026-12-12T09:08:17.352Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "http://localhost:8002/ops?module=M10",
+    "purpose": "Xem form vai trò và lựa chọn thu hồi quyền ERP còn sót",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Tám vai trò AIS, quyền ERP hiện có chỉ đọc, checkbox thu hồi; chưa gửi thay đổi",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M10",
+      "actor": "Administrator",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Tài khoản & vai trò"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "M10\nQuản trị & kiểm soát",
+          "href": "/ops?module=M10"
+        },
+        {
+          "text": "Chuyển sang kỹ thuật",
+          "href": "/tech"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": [],
+      "write": "Không lưu trên tài khoản thật; transition/replay kiểm bằng native transaction rollback"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P10-admin-role-form.png"
+  },
+  {
+    "case_id": "P11-admin-M01",
+    "step_id": 32,
+    "timestamp": "2026-12-12T09:08:25.441Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "http://localhost:8002/ops?module=M01",
+    "purpose": "Kiểm module M01 sau đồng bộ Page permissions",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Module tải dữ liệu và controller theo quyền Administrator, không lỗi quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M01",
+      "actor": "Administrator",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Khách hàng & hợp đồng",
+        "Khách hàng & hợp đồng"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "M10\nQuản trị & kiểm soát",
+          "href": "/ops?module=M10"
+        },
+        {
+          "text": "Chuyển sang kỹ thuật",
+          "href": "/tech"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P11-admin-M01.png"
+  },
+  {
+    "case_id": "P11-admin-M02",
+    "step_id": 33,
+    "timestamp": "2026-12-12T09:08:27.782Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "http://localhost:8002/ops?module=M02",
+    "purpose": "Kiểm module M02 sau đồng bộ Page permissions",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Module tải dữ liệu và controller theo quyền Administrator, không lỗi quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M02",
+      "actor": "Administrator",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Tiếp nhận & SLA",
+        "Yêu cầu dịch vụ"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "M10\nQuản trị & kiểm soát",
+          "href": "/ops?module=M10"
+        },
+        {
+          "text": "Chuyển sang kỹ thuật",
+          "href": "/tech"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P11-admin-M02.png"
+  },
+  {
+    "case_id": "P11-admin-M03",
+    "step_id": 34,
+    "timestamp": "2026-12-12T09:08:30.042Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "http://localhost:8002/ops?module=M03",
+    "purpose": "Kiểm module M03 sau đồng bộ Page permissions",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Module tải dữ liệu và controller theo quyền Administrator, không lỗi quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M03",
+      "actor": "Administrator",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Điều phối & tác nghiệp",
+        "Lịch điều phối"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "M10\nQuản trị & kiểm soát",
+          "href": "/ops?module=M10"
+        },
+        {
+          "text": "Chuyển sang kỹ thuật",
+          "href": "/tech"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P11-admin-M03.png"
+  },
+  {
+    "case_id": "P11-admin-M04",
+    "step_id": 35,
+    "timestamp": "2026-12-12T09:08:32.243Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "http://localhost:8002/ops?module=M04",
+    "purpose": "Kiểm module M04 sau đồng bộ Page permissions",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Module tải dữ liệu và controller theo quyền Administrator, không lỗi quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M04",
+      "actor": "Administrator",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Thiết bị & bảo trì",
+        "Thiết bị & bảo trì"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "M10\nQuản trị & kiểm soát",
+          "href": "/ops?module=M10"
+        },
+        {
+          "text": "Chuyển sang kỹ thuật",
+          "href": "/tech"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P11-admin-M04.png"
+  },
+  {
+    "case_id": "P11-admin-M05",
+    "step_id": 36,
+    "timestamp": "2026-12-12T09:08:34.465Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "http://localhost:8002/ops?module=M05",
+    "purpose": "Kiểm module M05 sau đồng bộ Page permissions",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Module tải dữ liệu và controller theo quyền Administrator, không lỗi quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M05",
+      "actor": "Administrator",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Kho và vật tư",
+        "Kho và vật tư"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "M10\nQuản trị & kiểm soát",
+          "href": "/ops?module=M10"
+        },
+        {
+          "text": "Chuyển sang kỹ thuật",
+          "href": "/tech"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P11-admin-M05.png"
+  },
+  {
+    "case_id": "P11-admin-M06",
+    "step_id": 37,
+    "timestamp": "2026-12-12T09:08:36.927Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "http://localhost:8002/ops?module=M06",
+    "purpose": "Kiểm module M06 sau đồng bộ Page permissions",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Module tải dữ liệu và controller theo quyền Administrator, không lỗi quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M06",
+      "actor": "Administrator",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Nhu cầu và mua hàng",
+        "Nhu cầu và mua hàng"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "M10\nQuản trị & kiểm soát",
+          "href": "/ops?module=M10"
+        },
+        {
+          "text": "Chuyển sang kỹ thuật",
+          "href": "/tech"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P11-admin-M06.png"
+  },
+  {
+    "case_id": "P11-admin-M07",
+    "step_id": 38,
+    "timestamp": "2026-12-12T09:08:39.213Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "http://localhost:8002/ops?module=M07",
+    "purpose": "Kiểm module M07 sau đồng bộ Page permissions",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Module tải dữ liệu và controller theo quyền Administrator, không lỗi quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M07",
+      "actor": "Administrator",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Chi phí và công nợ",
+        "Chi phí và công nợ"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "M10\nQuản trị & kiểm soát",
+          "href": "/ops?module=M10"
+        },
+        {
+          "text": "Chuyển sang kỹ thuật",
+          "href": "/tech"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P11-admin-M07.png"
+  },
+  {
+    "case_id": "P11-admin-M08",
+    "step_id": 39,
+    "timestamp": "2026-12-12T09:08:41.462Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "http://localhost:8002/ops?module=M08",
+    "purpose": "Kiểm module M08 sau đồng bộ Page permissions",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Module tải dữ liệu và controller theo quyền Administrator, không lỗi quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M08",
+      "actor": "Administrator",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Báo cáo & KPI",
+        "Báo cáo dịch vụ"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "M10\nQuản trị & kiểm soát",
+          "href": "/ops?module=M10"
+        },
+        {
+          "text": "Chuyển sang kỹ thuật",
+          "href": "/tech"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P11-admin-M08.png"
+  },
+  {
+    "case_id": "P11-admin-M09",
+    "step_id": 40,
+    "timestamp": "2026-12-12T09:08:43.871Z",
+    "actor": "Administrator",
+    "role": "Administrator",
+    "route": "http://localhost:8002/ops?module=M09",
+    "purpose": "Kiểm module M09 sau đồng bộ Page permissions",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Module tải dữ liệu và controller theo quyền Administrator, không lỗi quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M09",
+      "actor": "Administrator",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Tri thức kỹ thuật",
+        "Tri thức kỹ thuật",
+        "Tài liệu"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "M10\nQuản trị & kiểm soát",
+          "href": "/ops?module=M10"
+        },
+        {
+          "text": "Chuyển sang kỹ thuật",
+          "href": "/tech"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P11-admin-M09.png"
+  },
+  {
+    "case_id": "P12-dispatch-M02",
+    "step_id": 41,
+    "timestamp": "2026-12-12T09:11:13.121Z",
+    "actor": "demo.dispatch@example.invalid",
+    "role": "AIS Dispatcher",
+    "route": "http://localhost:8002/ops?module=M02",
+    "purpose": "Đọc module M02 theo nghiệp vụ AIS Dispatcher",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Tải được dữ liệu theo quyền; không popup thiếu quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M02",
+      "actor": "demo.dispatch@example.invalid",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Tiếp nhận & SLA",
+        "Yêu cầu dịch vụ"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/ops?view=assistant"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P12-dispatch-M02.png"
+  },
+  {
+    "case_id": "P12-dispatch-M03",
+    "step_id": 42,
+    "timestamp": "2026-12-12T09:11:15.258Z",
+    "actor": "demo.dispatch@example.invalid",
+    "role": "AIS Dispatcher",
+    "route": "http://localhost:8002/ops?module=M03",
+    "purpose": "Đọc module M03 theo nghiệp vụ AIS Dispatcher",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Tải được dữ liệu theo quyền; không popup thiếu quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M03",
+      "actor": "demo.dispatch@example.invalid",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Điều phối & tác nghiệp",
+        "Lịch điều phối"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/ops?view=assistant"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P12-dispatch-M03.png"
+  },
+  {
+    "case_id": "P12-dispatch-M04",
+    "step_id": 43,
+    "timestamp": "2026-12-12T09:11:17.598Z",
+    "actor": "demo.dispatch@example.invalid",
+    "role": "AIS Dispatcher",
+    "route": "http://localhost:8002/ops?module=M04",
+    "purpose": "Đọc module M04 theo nghiệp vụ AIS Dispatcher",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Tải được dữ liệu theo quyền; không popup thiếu quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M04",
+      "actor": "demo.dispatch@example.invalid",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Thiết bị & bảo trì",
+        "Thiết bị & bảo trì"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/ops?view=assistant"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P12-dispatch-M04.png"
+  },
+  {
+    "case_id": "P12-keeper-M05",
+    "step_id": 44,
+    "timestamp": "2026-12-12T09:11:21.132Z",
+    "actor": "demo.keeper@example.invalid",
+    "role": "AIS Warehouse Keeper",
+    "route": "http://localhost:8002/ops?module=M05",
+    "purpose": "Đọc module M05 theo nghiệp vụ AIS Warehouse Keeper",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Tải được dữ liệu theo quyền; không popup thiếu quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M05",
+      "actor": "demo.keeper@example.invalid",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Kho và vật tư",
+        "Kho và vật tư"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/ops?view=assistant"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P12-keeper-M05.png"
+  },
+  {
+    "case_id": "P12-keeper-M06",
+    "step_id": 45,
+    "timestamp": "2026-12-12T09:11:23.630Z",
+    "actor": "demo.keeper@example.invalid",
+    "role": "AIS Warehouse Keeper",
+    "route": "http://localhost:8002/ops?module=M06",
+    "purpose": "Đọc module M06 theo nghiệp vụ AIS Warehouse Keeper",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Tải được dữ liệu theo quyền; không popup thiếu quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M06",
+      "actor": "demo.keeper@example.invalid",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Nhu cầu và mua hàng",
+        "Nhu cầu và mua hàng"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/ops?view=assistant"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P12-keeper-M06.png"
+  },
+  {
+    "case_id": "P12-purchase-M06",
+    "step_id": 46,
+    "timestamp": "2026-12-12T09:11:26.851Z",
+    "actor": "demo.purchase@example.invalid",
+    "role": "AIS Purchasing",
+    "route": "http://localhost:8002/ops?module=M06",
+    "purpose": "Đọc module M06 theo nghiệp vụ AIS Purchasing",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Tải được dữ liệu theo quyền; không popup thiếu quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M06",
+      "actor": "demo.purchase@example.invalid",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Nhu cầu và mua hàng",
+        "Nhu cầu và mua hàng"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/ops?view=assistant"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P12-purchase-M06.png"
+  },
+  {
+    "case_id": "P12-accounting-M07",
+    "step_id": 47,
+    "timestamp": "2026-12-12T09:11:41.226Z",
+    "actor": "demo.accounting@example.invalid",
+    "role": "AIS Billing Accountant",
+    "route": "http://localhost:8002/ops?module=M07",
+    "purpose": "Đọc module M07 theo nghiệp vụ AIS Billing Accountant",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Tải được dữ liệu theo quyền; không popup thiếu quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M07",
+      "actor": "demo.accounting@example.invalid",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Chi phí và công nợ",
+        "Chi phí và công nợ"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/ops?view=assistant"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P12-accounting-M07.png"
+  },
+  {
+    "case_id": "P12-accounting-M08",
+    "step_id": 48,
+    "timestamp": "2026-12-12T09:11:43.611Z",
+    "actor": "demo.accounting@example.invalid",
+    "role": "AIS Billing Accountant",
+    "route": "http://localhost:8002/ops?module=M08",
+    "purpose": "Đọc module M08 theo nghiệp vụ AIS Billing Accountant",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Tải được dữ liệu theo quyền; không popup thiếu quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M08",
+      "actor": "demo.accounting@example.invalid",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Báo cáo & KPI",
+        "Báo cáo dịch vụ"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/ops?view=assistant"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P12-accounting-M08.png"
+  },
+  {
+    "case_id": "P12-reviewer-M09",
+    "step_id": 49,
+    "timestamp": "2026-12-12T09:11:46.742Z",
+    "actor": "demo.reviewer@example.invalid",
+    "role": "AIS Knowledge Reviewer",
+    "route": "http://localhost:8002/ops?module=M09",
+    "purpose": "Đọc module M09 theo nghiệp vụ AIS Knowledge Reviewer",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Tải được dữ liệu theo quyền; không popup thiếu quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M09",
+      "actor": "demo.reviewer@example.invalid",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Tri thức kỹ thuật",
+        "Tri thức kỹ thuật",
+        "Tài liệu"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P12-reviewer-M09.png"
+  },
+  {
+    "case_id": "P12-manager-M10",
+    "step_id": 50,
+    "timestamp": "2026-12-12T09:11:49.994Z",
+    "actor": "demo.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops?module=M10",
+    "purpose": "Đọc module M10 theo nghiệp vụ AIS Service Manager",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Tải được dữ liệu theo quyền; không popup thiếu quyền hoặc tràn trang",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M10",
+      "actor": "demo.manager@example.invalid",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Quản trị & kiểm soát",
+        "Quản trị & kiểm soát"
+      ],
+      "nav": [
+        {
+          "text": "Tổng quan",
+          "href": "/ops"
+        },
+        {
+          "text": "M01\nKhách hàng & hợp đồng",
+          "href": "/ops?module=M01"
+        },
+        {
+          "text": "M02\nTiếp nhận & SLA",
+          "href": "/ops?module=M02"
+        },
+        {
+          "text": "M03\nĐiều phối & tác nghiệp",
+          "href": "/ops?module=M03"
+        },
+        {
+          "text": "M04\nThiết bị & bảo trì",
+          "href": "/ops?module=M04"
+        },
+        {
+          "text": "M05\nKho & vật tư",
+          "href": "/ops?module=M05"
+        },
+        {
+          "text": "M06\nMua hàng",
+          "href": "/ops?module=M06"
+        },
+        {
+          "text": "M07\nChi phí & hóa đơn",
+          "href": "/ops?module=M07"
+        },
+        {
+          "text": "M08\nBáo cáo & KPI",
+          "href": "/ops?module=M08"
+        },
+        {
+          "text": "M09\nTri thức kỹ thuật",
+          "href": "/ops?module=M09"
+        },
+        {
+          "text": "M10\nQuản trị & kiểm soát",
+          "href": "/ops?module=M10"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/ops?view=assistant"
+        },
+        {
+          "text": "Chuyển sang kỹ thuật",
+          "href": "/tech"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P12-manager-M10.png"
+  },
+  {
+    "case_id": "P13-guest-login",
+    "step_id": 51,
+    "timestamp": "2026-12-12T09:11:52.542Z",
+    "actor": "Guest",
+    "role": "Guest",
+    "route": "http://localhost:8002/login?redirect-to=%2Fapp-entry",
+    "purpose": "Khách chưa đăng nhập thử vào Tech",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Chuyển đến đăng nhập, không lộ ca hoặc menu module",
+    "actual": {
+      "url": "http://localhost:8002/login?redirect-to=%2Fapp-entry",
+      "actor": "Guest",
+      "title": "Đăng nhập · Smart HelpDesk",
+      "headings": [
+        "Một tài khoản.\nĐúng không gian làm việc."
+      ],
+      "nav": [],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": [],
+      "expected_route": "/login"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P13-guest-login.png"
+  },
+  {
+    "case_id": "P14-tech-assistant",
+    "step_id": 52,
+    "timestamp": "2026-12-12T09:11:55.450Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=assistant",
+    "purpose": "KTV mở trợ lý theo ca và quyền của mình",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Trợ lý tải trong Tech, không sinh quyền Ops/M05",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=assistant",
+      "actor": "demo.tech@example.invalid",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "Trợ lý nghiệp vụ",
+        "Yêu cầu hỗ trợ",
+        "Các lượt xử lý"
+      ],
+      "nav": [
+        {
+          "text": "Công việc",
+          "href": "/tech?view=work"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/tech?view=assistant"
+        },
+        {
+          "text": "Tri thức kỹ thuật",
+          "href": "/tech?view=knowledge"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P14-tech-assistant.png"
+  },
+  {
+    "case_id": "P14-tech-knowledge",
+    "step_id": 53,
+    "timestamp": "2026-12-12T09:11:57.510Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=knowledge",
+    "purpose": "KTV tra tri thức theo phạm vi/publication hiện hành",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Tri thức tải trong Tech, không module M09 quản trị catalog",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=knowledge",
+      "actor": "demo.tech@example.invalid",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "Tri thức kỹ thuật",
+        "Danh mục tài liệu",
+        "DEMO - Theo dõi rung và finding sau PM",
+        "DEMO - Quy trình kiểm tra áp suất máy nén",
+        "Nội dung tài liệu"
+      ],
+      "nav": [
+        {
+          "text": "Công việc",
+          "href": "/tech?view=work"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/tech?view=assistant"
+        },
+        {
+          "text": "Tri thức kỹ thuật",
+          "href": "/tech?view=knowledge"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1440,
+      "denied": false,
+      "workDetailVisible": false,
+      "actions": [],
+      "failedRequests": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/P14-tech-knowledge.png"
+  },
+  {
+    "case_id": "P15-tech-materials-mobile",
+    "step_id": 54,
+    "timestamp": "2026-12-12T09:12:16.640Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=work&work_order_id=44h8n6i83s",
+    "purpose": "KTV đọc vật tư và tiêu hao ca mới trên màn hình 390px",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Không tràn toàn trang, xem được lượng còn1 và đã dùng1",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=work&work_order_id=44h8n6i83s",
+      "actor": "demo.tech@example.invalid",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "Công việc của tôi",
+        "QA phân quyền — tiêu hao vật tư ngay trong Công việc kỹ thuật",
+        "Vật tư của công việc"
+      ],
+      "nav": [
+        {
+          "text": "Công việc",
+          "href": "/tech?view=work"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/tech?view=assistant"
+        },
+        {
+          "text": "Tri thức kỹ thuật",
+          "href": "/tech?view=knowledge"
+        }
+      ],
+      "alerts": [],
+      "width": 390,
+      "scrollWidth": 390,
+      "denied": false,
+      "workDetailVisible": true,
+      "actions": [
+        "start_visit",
+        "finish_visit",
+        "log_time",
+        "consume",
+        "restore"
+      ],
+      "failedRequests": [],
+      "work_order": "44h8n6i83s",
+      "remaining": 1,
+      "used": 1
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "44h8n6i83s",
+      "work_order:44h8n6i83s"
+    ],
+    "screenshot": "screenshots/P15-tech-materials-mobile.png"
+  },
+  {
+    "case_id": "P16-tech-http-permissions",
+    "step_id": 55,
+    "timestamp": "2026-12-12T09:14:53.630Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=work&work_order_id=44h8n6i83s",
+    "purpose": "Đối chiếu API bằng phiên đăng nhập KTV thực trên Chrome",
+    "action": "Thực hiện và đối chiếu bằng Chrome DevTools",
+    "expected": "Ops/M05, ca khác, tài chính, User trả403; ca được giao trả200, không cost",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=work&work_order_id=44h8n6i83s",
+      "actor": "demo.tech@example.invalid",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "Công việc của tôi",
+        "QA phân quyền — tiêu hao vật tư ngay trong Công việc kỹ thuật",
+        "Vật tư của công việc"
+      ],
+      "nav": [
+        {
+          "text": "Công việc",
+          "href": "/tech?view=work"
+        },
+        {
+          "text": "Trợ lý nghiệp vụ",
+          "href": "/tech?view=assistant"
+        },
+        {
+          "text": "Tri thức kỹ thuật",
+          "href": "/tech?view=knowledge"
+        }
+      ],
+      "alerts": [],
+      "width": 1440,
+      "scrollWidth": 1425,
+      "denied": false,
+      "workDetailVisible": true,
+      "actions": [
+        "start_visit",
+        "finish_visit",
+        "log_time",
+        "consume",
+        "restore"
+      ],
+      "failedRequests": [],
+      "http": [
+        {
+          "id": "ops-bootstrap",
+          "status": 403,
+          "leaksCost": false
+        },
+        {
+          "id": "ops-M05",
+          "status": 403,
+          "leaksCost": false
+        },
+        {
+          "id": "other-work",
+          "status": 403,
+          "leaksCost": false
+        },
+        {
+          "id": "finance-source",
+          "status": 403,
+          "leaksCost": false
+        },
+        {
+          "id": "user-source",
+          "status": 403,
+          "leaksCost": false
+        },
+        {
+          "id": "own-work",
+          "status": 200,
+          "leaksCost": false,
+          "fields": [
+            "order",
+            "visits",
+            "reservations",
+            "uses",
+            "pm",
+            "allowed_actions",
+            "has_more"
+          ]
+        }
+      ],
+      "note": "Chỉ gọi API đọc; lỗi403 là kết quả phủ định chủ đích."
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "44h8n6i83s"
+    ],
+    "screenshot": "screenshots/P16-tech-http-permissions.png"
+  }
+]

@@ -6,6 +6,167 @@ Status: Active | Scope: whole product | Updated: 2026-12-12
 kế/thứ tự, decision giữ lý do, evidence giữ kết quả từng lần chạy. Cập nhật bảng
 này khi code/check/bằng chứng thay đổi; không tạo status report theo ngày cạnh tranh.
 
+## Ứng dụng theo vai trò — Customer, Tech, Ops
+
+**Đồng bộ quyền theo RW-D05 — đã áp dụng trên site8002.** KTV thuần chỉ vào
+Tech, không Ops/M05; vật tư/tiêu hao/checklist PM nằm trong chi tiết ca được
+giao. Page JSON/runtime/Custom Role đã đồng bộ; kho M05/M06, mua M06, kế toán
+M07/M08, reviewer M09, điều phối M01–M06/M08/M09, Manager M01–M10. List/doc
+nguồn kỹ thuật theo cùng assignment predicate; mixed role không ghi kết quả,
+giờ công, tiêu hao/PM cho lượt của KTV khác. M10 chặn ERP role còn sót hoặc
+thu hồi rõ ràng khi đổi AIS duty, không tự nâng quyền native.
+
+[Run chính sách quyền](../evidence/runs/2026-12-12-permissions-policy-001/result.json)
+ghi498 kiểm policy/role/assignment/transition,53 workspace,14 finance,
+4.805 kiểm role/command/source/scope và13.846 native ACL đạt. Chrome DevTools
+đã kiểm tám AIS role, Admin/Guest, mười module, URL/API từ chối, source,
+checklist và mobile. Ca mới `44h8n6i83s` được Tech ghi dùng1 từ phiếu giữ2;
+`MAT-STE-2026-00305` submitted, một SLE giảm1, GL cân bằng, receipt đúng Tech.
+Ca cũ không đổi ngoài Bin của vật tư giảm1 đúng giao dịch; auth không đổi.
+Giới hạn: chưa full browser lifecycle mọi trạng thái M01–M10; PM mới chỉ kiểm
+UI đọc/checklist và native assignment, không gửi hoàn tất PM trên browser.
+
+**Lượt trước — kiểm quyền bổ sung theo RW-D04.** Người dùng báo M02 lỗi trình bày và yêu
+cầu kiểm kỹ mọi vai trò. Đã dùng Chrome DevTools kết nối thật với site `8002`,
+sửa CSS bị thiếu ở M02/M03, canvas M03 chia đôi và popup Item khi KTV xem vật tư.
+Đã bỏ role ERP dư cho17KTV và4tài khoản kho/mua; thay17grant All bằng51grant
+Service/Inventory/Knowledge có giữ scope và audit. Seed mới dùng quyền hẹp.
+KTV còn xem vật tư/tồn theo ca, consume đúng assignment/lượt đang mở; không
+reserve/release/transfer/return/count/purchase/finance/admin. Source đọc bỏ field
+ngoài permlevel, API nhãn/đơn vị chỉ trả tham chiếu thuộc ca được phép.
+
+[Run permissions/UI](../evidence/runs/2026-12-12-permissions-ui-audit-001/result.json)
+ghi4.719 kiểm role/command/list/source/scope,13.846 kiểm native ACL
+create/write/delete/submit/cancel/export/print trên43DocType SHD và46user
+không phải Administrator,93kiểm tham chiếu/field/repeat/preservation đạt.
+Hồi quy routing/source50 và finance14 đạt. Tiêu hao, mua/duyệt/nhận hàng mới
+chạy bằng role hẹp trong transaction rollback; submit/payment có GL và chống
+replay vẫn đạt. Browser có ảnh từng bước cho8AISrole, Admin/Guest,10module
+desktop/mobile và các URL bị cấm. Các lỗi trung gian được giữ trong run.
+Auth không đổi; fingerprint chỉ khác SHD Access Grant/Command/Event do chuẩn
+hóa quyền, tất cả bảng nghiệp vụ và stock/accounting còn lại giữ nguyên.
+Giới hạn: kiểm quyền và UI đã nêu; chưa chạy mọi giao dịch/trạng thái M01–M10
+trên browser, IdP/MFA, touch thật, hoặc ERP ngoài nguồn SHD.
+
+**Implemented / Verified cho phạm vi tích hợp ứng dụng local**, trên nhánh
+`codex/role-workspaces`, site `shd-test.full-dev.localhost:8002`. Điểm vào
+`/login` dùng auth native; customer-only về `/customer`, KTV/Service Manager
+về `/tech`, AIS vận hành và Administrator về `/ops`. Manager đổi Tech/Ops;
+sidebar/module, nguồn hồ sơ và API kiểm quyền server. Không cần mở Desk để
+dùng các màn M01–M10, workflow dialogs, chứng từ nguồn, phát hành/thu tiền và
+quản trị AIS role đã triển khai. Theo [RW-D01–03](../decisions/role-workspaces.md),
+[plan/contract](role-workspaces/plan.md) và [acceptance](role-workspaces/acceptance.md).
+
+Tech hợp nhất Work/Assistant/Knowledge; Manager dùng M03 giám sát. Ops dùng
+controller nghiệp vụ chung và native controls, không nạp Desk startup/router.
+M10 chọn AIS roles yêu cầu native System Manager/Administrator và User write;
+Service Manager SHD không tự có quyền này. Native kế toán/kho, scope, approval,
+ledger, audit và transaction giữ nguyên; cấp AIS role không tự cấp Accounts User.
+
+[Run cuối](../evidence/runs/2026-12-12-role-workspaces-009/result.json) dẫn 50
+kiểm native role/source/assignment và14 kiểm native finance đạt, cùng hồi quy
+browser cuối trên đúng source snapshot. Các lượt trước giữ lỗi login resolver,
+redirect hook, múi giờ, mobile và thiếu dependency `frappe.db`; đã sửa, kiểm lại
+đúng nhánh. 68 kiểm pure navigation,7 kiểm operations và10 kiểm retry/time đạt;
+docs/design/syntax/diff checks đạt. Native finance phát hành/thu một phần có GL,
+outstanding và chống replay; toàn bộ giao dịch kiểm finance rollback.
+Wheel đã build bằng môi trường build cách ly, kiểm có đủ template shell/Tech/
+Ops/login; bổ sung package-data `templates/**/*`. Lượt build không cách ly đầu
+thiếu setuptools được giữ là lỗi môi trường, không sửa dependency của Bench.
+
+Browser đã kiểm mười module, login, Tech tabs, nguồn list/detail, phủ định,
+mobile/menu, legacy và logout. [Lượt ghi mới](../evidence/runs/2026-12-12-role-workspaces-007/result.json)
+tạo đúng một Request `d82h28b769` bằng Dispatcher; một receipt Applied đúng actor.
+[Lượt role](../evidence/runs/2026-12-12-role-workspaces-004/result.json) cấp
+Điều phối cho tài khoản QA mới không có mật khẩu/grant. Không seed/reset site,
+không thay account/mật khẩu hiện hữu, không submit lại ca học cũ để bổ sung ảnh.
+
+Giới hạn: chưa nghiệm thu lại mọi giao dịch M01–M10, MFA/SSO/recovery có cấu hình
+thật, screen reader hoặc production; browser finance kiểm nguồn/form, giao dịch
+ghi sổ chứng minh ở lớp native rollback. Một số lỗi harness trung gian không
+có ảnh lúc timeout, được giữ rõ trong run; không tính là bằng chứng hoàn chỉnh.
+Chưa commit/push/merge. Bước tiếp nếu mở rộng UAT: chọn các giao dịch mới trên
+site synthetic và tiếp tục mapping RW/C/CP, không replay giao dịch đã hoàn tất.
+
+## Pull Portal mới trên site full — 12/12/2026
+
+Đã fast-forward nhánh task và local `develop` tới `747a25a`, PR #6, giữ các
+chỉnh sửa Home/module Desk local. Site `8002` đang phục vụ Portal mới của PR,
+có sidebar, dashboard, yêu cầu, hợp đồng, thiết bị và hóa đơn/công nợ.
+Xung đột `staff_home.py` giữ CP-D04 và dùng Home Desk local khi Page đã có;
+nhân viên AIS gồm KTV vào Desk, khách vào Portal. Đã chạy helper native
+chuẩn hóa role khách và sync navigation, giữ nguyên auth; không seed lại.
+
+[Run pull Portal](../evidence/runs/2026-12-12-portal-pull-001/result.json)
+ghi ảnh trước cập nhật và 15 bước Edge sau cập nhật. Hai khách đọc dashboard,
+yêu cầu, hợp đồng, thiết bị, hóa đơn và chi tiết; menu/bảng ở 390×844 và
+Home Desk quản lý đạt. 15 lượt API Portal trả 200, không có pageerror.
+17 kiểm native hẹp về landing, role, chat, fallback và syntax đạt. Fingerprint
+52 bảng/33.654 row nghiệp vụ trùng baseline trước các lượt chỉ đọc.
+Đây là kiểm cập nhật giao diện/đọc, chưa chạy lại giao dịch tạo yêu cầu,
+duyệt phí/nghiệm thu hoặc toàn bộ ma trận quyền của bộ CP trên site full.
+
+## Đồng bộ Home và module Desk — 12/12/2026
+
+**Implemented / Verified cho phạm vi đọc, điều hướng và trình bày đã kiểm.**
+Theo [OI-D08](../decisions/operations-input-assist.md), Home mới tại
+`/desk/shd-home`, M01 `/desk/shd-customers`, M10 `/desk/shd-administration`.
+M02–M09 dùng controller hiện có và CSS Desk chung theo `DESIGN.md`. Sidebar
+hiển thị đủ nhãn, mục đang chọn màu xanh và bỏ bốn mục trùng; Home legacy
+chuyển tới Home mới. Sau khi ghép PR #6, login nhân viên AIS gồm KTV vào
+Home, khách vào Portal theo CP-D04. Công thức count/permission contract ở
+[thiết kế UI/UX](../design/operations-ui-ux.md).
+
+[Run đồng bộ giao diện](../evidence/runs/2026-12-12-desk-consistency-001/result.json)
+ghi 31 kiểm native về count/scope/Page/tab/landing/pagination/sync đạt.
+Browser Edge thử riêng kiểm 25 ca Home/M01–M10 desktop 1440×1000 và viewport
+390×844, tabs và legacy route đạt; 8 kiểm tương tác/role đạt qua lượt đầu và
+probe caption sửa lại. Ba kiểm đường vào cuối gồm login, Home cũ và mở module
+từ card đều đạt; hai site xác nhận landing tương thích khi chưa sync Page.
+Hộp tạo hợp đồng đúng loại, probe đầu dùng sai tiêu đề
+mong đợi được giữ. Bộ kiểm design có 0 errors/0 warnings. Fingerprint 52 bảng,
+33.654 row SHD/native trùng trước/sau các lượt chỉ đọc. Ảnh và giải thích bước
+được lưu trong run. Chưa kiểm toàn bộ giao dịch ghi, native export/print,
+screen reader hoặc thiết bị cảm ứng thật trong đợt trình bày này.
+
+## Site mới với bộ dữ liệu toàn module — 12/12/2026
+
+**Dữ liệu đã nạp và đối chiếu native/HTTP.** Site
+`shd-test.full-dev.localhost` chạy tại `http://localhost:8002`, source từ
+`develop@35b9f74` lúc nạp dữ liệu, nay đã cập nhật `747a25a`, cùng các sửa
+local gồm truy vấn `demo.validate` và Home/module Desk trên nhánh
+`codex/develop-full-demo-2026-12-12`. Quyết định môi trường và phạm vi ở
+[OI-D07](../decisions/operations-input-assist.md), tài khoản, manifest, module
+và cách chạy lại ở [demo local](../implementation/demo_local.md).
+
+Hai công ty tổng hợp có 12 khách, 22 địa điểm, 62 máy, 17 KTV, 414 Request,
+629 WO, 522 Visit, 242 kỳ PM, 235 Sales Invoice, 168 Payment Entry, 70 Knowledge,
+63 generation/chunk và 44 tài khoản tương tác. Nền vận hành full giữ 400 Request,
+240 kỳ PM trong sáu tháng; ca học bổ sung gồm bàn giao/dùng/trả vật tư, hold hết
+hạn, PO nháp/đã duyệt, nhận lỗi/trả NCC/mua bù và kiểm kê chờ duyệt. M09 có
+62 generation Active và một Ready. AI có đủ dữ liệu lựa chọn cho US-41–48 và
+hai ca đề nghị để người dùng thực hiện tiếp.
+
+[Evidence chuẩn bị site](../evidence/runs/2026-12-12-full-dev-demo-001/result.json)
+ghi 28 kiểm nền full đạt, replay giữ nguyên 58 bảng và credential, 11 kiểm v1
+đạt sau sửa phạm vi phiếu giữ và các đối chiếu HTTP/native cuối. Lượt v1 đầu
+FAIL được giữ. Probe M05 đầu thiếu `needed_at`, lượt đúng contract đạt. Có ảnh
+màn đăng nhập và workspace; công cụ browser treo khi chụp ảnh bổ sung nên giới
+hạn browser được ghi trong run. Đây là bằng chứng chuẩn bị dữ liệu và smoke,
+chưa nghiệm thu toàn bộ giao dịch/UI/ma trận quyền. Realtime đã kết nối 9002,
+worker dùng queue 11002, scheduler chỉ chạy site mới. Job PM/KPI bật với cutover
+13/12/2026; chưa xác nhận lượt daily sau cutover.
+
+Người dùng báo `/desk` nhấp nháy liên tục sau đăng nhập. Lượt sửa
+[desk reload loop](../evidence/runs/2026-12-12-desk-reload-loop-001/result.json)
+xác nhận app/System Settings đã setup xong nhưng `desktop:home_page` còn
+`setup-wizard`. Đã chạy hàm kết thúc setup native, đổi mặc định thành `workspace`,
+commit/clear-cache và bổ sung bước còn thiếu vào script chuẩn bị site ngoài Git.
+Kiểm browser ở đường đăng nhập, `/desk` và workspace SHD được ghi riêng trong
+run này. Probe HTTP của lượt nạp trước chưa phát hiện được vòng chuyển trang
+JavaScript ở `/desk`. Kết nối Edge MCP không phản hồi nên dùng phiên Edge thử
+riêng qua Playwright; giới hạn điều khiển tab hiện có được giữ trong evidence.
+
 ## Rà soát nhập liệu M02/M03/M04/M08 — 11/12/2026
 
 Đã khảo sát chỉ đọc trên `shd.localhost:8000` và đối chiếu source/runtime trong

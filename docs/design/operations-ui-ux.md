@@ -1,12 +1,19 @@
 # Rà soát UI/UX M02, M03, M04 và M08
 
-Status: Active | Scope: M02/M03/M04/M08 | Updated: 2026-12-12
+Status: Active | Scope: Desk Home và M01–M10 | Updated: 2026-12-12
 
 Tài liệu duy trì phân tích màn hình, tab và form theo yêu cầu người dùng.
 **Người dùng đã giao triển khai; bố cục tiếp tục được tinh gọn theo OI-D04.** Phần giảm
 nhập liệu đã làm theo OI-D01/02 là phạm vi riêng, không chứng minh UI đã gọn.
 Trạng thái thực hiện ở [tracker](../delivery/README.md), lý do ở
 [OI-D03](../decisions/operations-input-assist.md).
+
+Yêu cầu ứng dụng ngày12/12 được thực hiện theo
+[RW-D01–03](../decisions/role-workspaces.md): bố cục/controller nghiệp vụ bên
+dưới dùng chung trong khung `/ops` và phần quản lý `/tech`. Điểm vào chính là
+`/login`; chính sách đưa mọi nhân viên vào Desk của OI-D08 đã được thay.
+Token/bố cục danh sách→chi tiết và command guards giữ nguyên; contract route,
+source navigation, native finance và role admin ở [plan](../delivery/role-workspaces/plan.md).
 
 ## Bố cục được chọn sau phản hồi giao diện còn nhiều cụm
 
@@ -515,3 +522,46 @@ Bảng này bổ sung tiêu chí UI, không thay acceptance nghiệp vụ module
 [OI acceptance](../delivery/operations-input-assist/acceptance.md). Cần đánh giá
 lại với người tiếp nhận/điều phối/KTV/quản lý khi có bản tương tác; không gán
 tỷ lệ cải thiện thời gian hoặc sự hài lòng khi chưa đo.
+
+## Home và tính nhất quán của Desk — OI-D08
+
+Home `shd-home` trình bày bốn số lượng có nguồn theo scope và các module có
+quyền truy cập. Mỗi module có tên, mục đích và số hồ sơ đọc được. Bộ lọc company
+áp cho số liệu Home. M01 `shd-customers` có tab hợp đồng/địa điểm/thẩm quyền;
+M10 `shd-administration` có tab grant/thẩm quyền/biên nhận/nhật ký. Từng trang
+có company, tìm kiếm, trạng thái, phân trang 20 dòng và mở nguồn. Tạo hồ sơ
+dùng `openMaster` hiện có, xuất hiện theo master catalog của tài khoản.
+
+`public/css/desk.css` cung cấp lớp chung theo `DESIGN.md` cho Home, Page
+`shd-*`, List/Form của DocType `SHD *`. Sidebar 264px ở desktop, nhãn đầy đủ
+và trạng thái đang chọn màu xanh. Tiêu đề module 28px, mobile 24px, card 12px,
+border Slate 200 và nút chính Cobalt. Bảng dài cuộn trong vùng có nhãn/focus.
+Các màn M02–M09 tiếp tục dùng controller nghiệp vụ hiện có.
+
+### Contract đọc Desk v1
+
+`smart_helpdesk.desk_queries.overview(company?)` yêu cầu nhân viên, trả
+`modules`, `metrics`, `companies`, `company`. Module có id/title/route/
+description/count/count_label, chỉ có Page được phép. Count dùng `get_list`
+với aggregate dict của Frappe v16 và permission query hiện hành. Request mở
+loại Closed/Cancelled/Rejected/Duplicate; ba số WO theo Planned/In progress/
+Technically complete. Count không đổi công thức SLA/KPI.
+
+`smart_helpdesk.desk_queries.register(module, tab?, company?, query?, status?,
+offset?)` chỉ nhận `customers` hoặc `administration`, kiểm quyền Page và tab.
+Response có doctype, cột, items, tabs, offset/has_more và company. Giới hạn
+20 dòng, query tối đa 200 ký tự, offset không âm, sắp modified/name. Các cột
+được khai cố định phía server. Command/Event chỉ trả tên, loại, actor, thời
+điểm và trạng thái/nguồn; payload/result không thuộc response.
+
+Company phải thuộc grant đọc còn hiệu lực, Administrator dùng danh sách
+Company được đọc. Tất cả truy vấn hồ sơ và count dùng permission của actor.
+M10 có Page manager; authority tab M01 chỉ có manager. Customer/Guest không
+được gọi hai API. Không cấp thêm native role hoặc grant khi mở trang.
+
+Home/M01/M10 cập nhật navigation trong migration app. Bốn mục Page trùng chuẩn
+được bỏ khỏi sidebar; đường native form/list vẫn ở Mở hồ sơ/menu. Workspace
+cũ tiếp tục giữ layout/data của nó; route cũ chuyển một lần sang Home mới khi
+Page đã có trong boot permissions. Site chưa sync Page dùng landing cũ tới
+khi app được migrate; source dùng chung vẫn có nhánh tương thích này.
+Các tiêu chí DS trong acceptance giữ điều kiện kiểm và giới hạn thực tế.

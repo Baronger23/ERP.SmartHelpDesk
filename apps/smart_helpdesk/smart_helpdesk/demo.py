@@ -28,9 +28,9 @@ SUPPLIER = "DEMO - Phụ tùng Việt"
 USERS = {
     "manager": ("Quản lý dịch vụ", ["AIS Service Manager", "Purchase Manager", "Stock Manager", "Accounts User"]),
     "dispatch": ("Điều phối viên", ["AIS Dispatcher"]),
-    "tech": ("Kỹ thuật viên", ["AIS Field Technician", "Stock User"]),
-    "keeper": ("Thủ kho", ["AIS Warehouse Keeper", "Stock User", "Purchase User", "Accounts User"]),
-    "purchase": ("Nhân viên mua hàng", ["AIS Purchasing", "Purchase User", "Stock User", "Accounts User"]),
+    "tech": ("Kỹ thuật viên", ["AIS Field Technician"]),
+    "keeper": ("Thủ kho", ["AIS Warehouse Keeper", "Stock User"]),
+    "purchase": ("Nhân viên mua hàng", ["AIS Purchasing", "Purchase User"]),
     "accounting": ("Kế toán dịch vụ", ["AIS Billing Accountant", "Accounts User"]),
     "reviewer": ("Duyệt tri thức", ["AIS Knowledge Reviewer"]),
     "customer.a": ("Đại diện An Phú", ["AIS Customer Portal"]),
@@ -154,7 +154,7 @@ def _provision(now):
             scope = {"company": COMPANY, "customer": CUSTOMERS[i], "site": sites[i]}
         else:
             scope = {"company": COMPANY}
-            resources = {"manager": ["All"], "dispatch": ["All"], "tech": ["All"],
+            resources = {"manager": ["All"], "dispatch": ["All"], "tech": ["Service", "Inventory", "Knowledge"],
                 "keeper": ["Service", "Inventory"], "purchase": ["Service", "Inventory"],
                 "accounting": ["Service", "Finance", "Inventory"],
                 "reviewer": ["Service", "Knowledge", "Inventory"]}[key]
@@ -369,7 +369,7 @@ def validate():
     stock = {"filters": float(frappe.db.get_value("Bin", {"item_code": PART, "warehouse": STORE}, "actual_qty")),
              "bearings": float(frappe.db.get_value("Bin", {"item_code": SPARE, "warehouse": STORE}, "actual_qty")),
              "quarantined": float(frappe.db.get_value("Bin", {"item_code": SPARE, "warehouse": QUARANTINE}, "actual_qty"))}
-    held = sum(frappe.get_all("SHD Reservation", filters={"company": COMPANY,
+    held = sum(frappe.get_all("SHD Reservation", filters={"company": COMPANY, "item": PART, "warehouse": STORE,
         "status": ["in", ["Held", "Partially consumed"]]}, pluck="remaining_qty"))
     checks = {
         "two_active_agreements": frappe.db.count("SHD Agreement", {"company": COMPANY, "status": "Active"}) == 2,

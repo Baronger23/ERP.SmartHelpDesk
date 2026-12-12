@@ -4,6 +4,9 @@ Status: Active | Scope: Customer portal | Updated: 2026-12-11
 
 ## CP-D01 — Portal trong custom app, Desk cho nhân viên
 
+Phần route/landing đã **Superseded** bởi [RW-D01](role-workspaces.md) theo yêu
+cầu ứng dụng ba khu vực ngày12/12. Các quyết định scope/quyền dữ liệu giữ nguyên.
+
 **Selected — 2026-12-11. Authority:** người dùng yêu cầu hoàn thiện portal ERP,
 tham khảo nhánh `saas`, giữ Desk và kiểm thử khách thực tế.
 
@@ -71,6 +74,9 @@ và vùng hành động; giữ payload, command và idempotency. Tiêu chí mớ
 không được gán ngược vào kết quả CP01–CP09 cũ.
 
 ## CP-D04 — Tích hợp portal với develop và chatbot nhân viên
+
+Phần landing đã **Superseded** bởi [RW-D01](role-workspaces.md). Nội dung dưới
+ghi quyết định tích hợp thời điểm PR #6; boot chat và compatibility vẫn áp dụng.
 
 **Selected — 2026-12-12. Authority:** người dùng yêu cầu đưa các thay đổi còn
 lại vào PR tới develop và tự giải quyết xung đột. PR operations #4 đã merge;

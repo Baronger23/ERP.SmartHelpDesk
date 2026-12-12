@@ -1,0 +1,128 @@
+{
+  "run_id": "2026-12-12-role-workspaces-004",
+  "started_at": "2026-12-12T07:28:33.086Z",
+  "finished_at": "2026-12-12T07:28:45.791Z",
+  "task_ids": [
+    "RW09",
+    "RW10",
+    "RW11"
+  ],
+  "code_ref": {
+    "base_sha": "747a25af190aeb31ae8e2d9bcb15c1930fb9c359",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "artifact": "harness/",
+    "limitation": "Intermediate dirty product patch was not captured at run start. Final product snapshot is in run009; do not equate it with every intermediate run."
+  },
+  "layer": [
+    "browser"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "browser": "Isolated Microsoft Edge via Playwright; existing Edge MCP connection timed out"
+  },
+  "commands": [
+    {
+      "command": "node harness/workspace-browser-final.cjs",
+      "exit_code": 1,
+      "log_ref": "browser.json"
+    }
+  ],
+  "results": [
+    {
+      "id": "RW11-desk-entry-fixed",
+      "status": "PASS",
+      "expected": "HTTP chuyển đến /tech, không trang lỗi",
+      "actual": {
+        "headings": [
+          "Điều phối & tác nghiệp",
+          "Lịch điều phối"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "passed": true
+      },
+      "artifact": "screenshots/RW11-desk-entry-fixed.png"
+    },
+    {
+      "id": "RW10-role-list",
+      "status": "PASS",
+      "expected": "Có danh sách và vai trò; không thông tin mật",
+      "actual": {
+        "headings": [
+          "Tài khoản & vai trò"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW10-role-list.png"
+    },
+    {
+      "id": "RW10-role-before-save",
+      "status": "PASS",
+      "expected": "Form chọn Điều phối; chưa thay dữ liệu cho đến khi lưu",
+      "actual": {
+        "headings": [
+          "Tài khoản & vai trò"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "action": "Mở tài khoản QA mới và chọn Điều phối"
+      },
+      "artifact": "screenshots/RW10-role-before-save.png"
+    },
+    {
+      "id": "RW10-role-after-save",
+      "status": "PASS",
+      "expected": "QA có Điều phối và điểm đến /ops",
+      "actual": {
+        "headings": [
+          "Tài khoản & vai trò"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "passed": true,
+        "action": "Bấm Lưu vai trò; quan sát danh sách mới"
+      },
+      "artifact": "screenshots/RW10-role-after-save.png"
+    },
+    {
+      "id": "RW09-invoice-native-form",
+      "status": "PASS",
+      "expected": "Có hóa đơn nháp và quyền phát hành native",
+      "actual": {
+        "headings": [
+          "ACC-SINV-2026-00235"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "passed": true
+      },
+      "artifact": "screenshots/RW09-invoice-native-form.png"
+    },
+    {
+      "id": "RW08-harness",
+      "status": "FAIL",
+      "expected": "Complete the intended case without the failure described",
+      "actual": "Role save and invoice form passed; later intake button locator omitted fullwidth plus character and timed out before opening form. No intake submission."
+    }
+  ],
+  "steps_ref": "steps.json",
+  "limitations": [
+    "Intermediate harness failures may lack a screenshot at timeout; completed cases were not replayed to fill missing images.",
+    "Raw browser.json success covers captured layout checks only and is overridden by this run result when a subsequent tool/case failed."
+  ],
+  "overall_status": "FAIL",
+  "rerun_of": "2026-12-12-role-workspaces-003"
+}

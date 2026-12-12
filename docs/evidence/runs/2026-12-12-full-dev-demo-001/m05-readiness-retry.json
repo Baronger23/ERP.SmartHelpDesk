@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "id": "M05 custody/readiness",
+  "status": "PASS",
+  "http_status": 200,
+  "error_type": null,
+  "args": {
+    "work_order_id": "1voaenknjv",
+    "needed_at": "2026-12-12T12:30:08.263342+07:00"
+  },
+  "rerun_of": "16-http-native-smoke.json",
+  "correction": "Initial probe omitted the required needed_at value. This retry supplies an offset-aware timestamp, matching the normal UI caller."
+}

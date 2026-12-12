@@ -3,6 +3,7 @@ import frappe
 
 from smart_helpdesk.core import scope
 from smart_helpdesk.security import grants, permits, query_conditions, roles
+from smart_helpdesk.assigned_scope import assigned_technician
 
 PURCHASE = {"Material Request": "Material Request Item", "Purchase Order": "Purchase Order Item",
             "Purchase Receipt": "Purchase Receipt Item"}
@@ -70,9 +71,7 @@ def has_permission(doc, user=None, permission_type=None, ptype=None, **kwargs):
         return False
     if doc.doctype == "Sales Invoice":
         return True if doc.customer == wo.customer and _finance(wo, action, user) else False
-    if doc.doctype == "Stock Entry" and "AIS Field Technician" in roles(user) and not roles(user).intersection(
-        {"AIS Service Manager", "AIS Billing Accountant", "AIS Warehouse Keeper"}
-    ):
+    if doc.doctype == "Stock Entry" and assigned_technician(roles(user)):
         # Native entry exposes valuation fields; technicians use Material Use
         # and the narrow supply API instead of a native cost-bearing form.
         return False
@@ -142,7 +141,7 @@ def query(doctype, user=None):
             WHERE w.name={table}.{column} AND w.company={table}.company AND w.customer={table}.customer
             AND {_allowed_order(user, True)}))"""
     if doctype == "Stock Entry":
-        if "AIS Field Technician" in roles(user) and not roles(user).intersection({"AIS Service Manager", "AIS Billing Accountant", "AIS Warehouse Keeper"}):
+        if assigned_technician(roles(user)):
             return f"COALESCE({table}.{column},'')=''"
         child, warehouses = "Stock Entry Detail", ("s_warehouse", "t_warehouse")
         source = f"w.name={table}.{column}"

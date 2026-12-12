@@ -97,7 +97,7 @@ def run():
     frappe.set_user(acc.DISPATCH)
     checks['staff_cannot_use_customer_boundary'] = expect_denial(portal.dashboard)
     from smart_helpdesk.staff_home import home
-    checks['home_destinations'] = home('Guest') == 'customer' and home(acc.CUST_A) == 'shd_portal' and home(acc.DISPATCH) == 'desk/smart-helpdesk'
+    checks['home_destinations'] = home('Guest') == 'login' and home(acc.CUST_A) == 'customer' and home(acc.DISPATCH) == 'ops'
     frappe.set_user('Administrator')
     grants = frappe.get_all('SHD Access Grant', filters={'user': acc.CUST_A, 'resource_type': 'Finance', 'status': 'Active'}, pluck='name')
     frappe.db.savepoint('portal_revoke')
@@ -215,7 +215,7 @@ def http_run(port=8006):
     checks['staff_customer_api_403'] = code == 403
     guest=requests.Session();guest.headers['Host']=frappe.local.site
     response=guest.get(base+'/',timeout=15)
-    checks['guest_home_customer_entry'] = response.status_code == 200 and 'Đăng nhập khách hàng' in response.text and 'Đăng nhập Desk' in response.text
+    checks['guest_home_login'] = response.status_code == 200 and 'shd-login-layout' in response.text
     code,_=call(guest,'portal_workspace.dashboard')
     checks['guest_customer_api_403'] = code == 403
     for session in (a,b,staff):

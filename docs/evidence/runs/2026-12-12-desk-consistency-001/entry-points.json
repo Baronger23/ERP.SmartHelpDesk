@@ -1,0 +1,29 @@
+{
+  "success": true,
+  "results": [
+    {
+      "case_id": "LOGIN-HOME",
+      "actor": "demo.manager@example.invalid",
+      "at": "2026-12-12T06:20:58.079Z",
+      "route": "http://localhost:8002/desk/shd-home",
+      "success": true,
+      "screenshot": "login-home.png"
+    },
+    {
+      "case_id": "HOME-LEGACY-CONFIRMED",
+      "actor": "demo.manager@example.invalid",
+      "at": "2026-12-12T06:20:59.424Z",
+      "route": "http://localhost:8002/desk/shd-home",
+      "success": true,
+      "screenshot": "legacy-home-confirmed.png"
+    },
+    {
+      "case_id": "HOME-CARD-NAVIGATION",
+      "actor": "demo.manager@example.invalid",
+      "at": "2026-12-12T06:20:59.813Z",
+      "route": "http://localhost:8002/desk/shd-customers",
+      "success": true,
+      "screenshot": "home-card-navigation.png"
+    }
+  ]
+}

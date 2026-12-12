@@ -1,0 +1,13 @@
+diff --git a/apps/smart_helpdesk/smart_helpdesk/demo.py b/apps/smart_helpdesk/smart_helpdesk/demo.py
+index 846cffa..75c970f 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/demo.py
++++ b/apps/smart_helpdesk/smart_helpdesk/demo.py
+@@ -369,7 +369,7 @@ def validate():
+     stock = {"filters": float(frappe.db.get_value("Bin", {"item_code": PART, "warehouse": STORE}, "actual_qty")),
+              "bearings": float(frappe.db.get_value("Bin", {"item_code": SPARE, "warehouse": STORE}, "actual_qty")),
+              "quarantined": float(frappe.db.get_value("Bin", {"item_code": SPARE, "warehouse": QUARANTINE}, "actual_qty"))}
+-    held = sum(frappe.get_all("SHD Reservation", filters={"company": COMPANY,
++    held = sum(frappe.get_all("SHD Reservation", filters={"company": COMPANY, "item": PART, "warehouse": STORE,
+         "status": ["in", ["Held", "Partially consumed"]]}, pluck="remaining_qty"))
+     checks = {
+         "two_active_agreements": frappe.db.count("SHD Agreement", {"company": COMPANY, "status": "Active"}) == 2,

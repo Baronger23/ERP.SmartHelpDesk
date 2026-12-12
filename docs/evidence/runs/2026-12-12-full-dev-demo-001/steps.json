@@ -1,0 +1,28 @@
+[
+  {
+    "case_id": "SITE-SMOKE",
+    "step_id": "01",
+    "timestamp": "2026-12-12T05:19:00.201Z",
+    "actor": "Guest",
+    "route": "/login",
+    "purpose": "Xác nhận site mới mở được màn hình đăng nhập",
+    "expected": "Trang đăng nhập trả 200 và có form",
+    "actual": "Form đăng nhập hiển thị",
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/01-new-site-login.png"
+  },
+  {
+    "case_id": "SITE-SMOKE",
+    "step_id": "02",
+    "timestamp": "2026-12-12T05:19:27.930Z",
+    "actor": "Administrator",
+    "route": "/desk/smart-helpdesk",
+    "purpose": "Xác nhận tài khoản mới mở được workspace với đủ M01–M10",
+    "expected": "Workspace hiển thị các module",
+    "actual": "Đã đăng nhập và hiển thị liên kết M01–M10",
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/02-workspace.png"
+  }
+]

@@ -1,0 +1,269 @@
+{
+  "site": "shd-test.full-dev.localhost",
+  "success": false,
+  "checks": [
+    {
+      "id": "login Administrator",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "route /desk/smart-helpdesk",
+      "status": "PASS",
+      "http_status": 200,
+      "bytes": 476051
+    },
+    {
+      "id": "route /desk/shd-agreement",
+      "status": "PASS",
+      "http_status": 200,
+      "bytes": 476051
+    },
+    {
+      "id": "route /desk/shd-intake",
+      "status": "PASS",
+      "http_status": 200,
+      "bytes": 476051
+    },
+    {
+      "id": "route /desk/shd-dispatch",
+      "status": "PASS",
+      "http_status": 200,
+      "bytes": 476051
+    },
+    {
+      "id": "route /desk/shd-maintenance",
+      "status": "PASS",
+      "http_status": 200,
+      "bytes": 476051
+    },
+    {
+      "id": "route /desk/shd-materials",
+      "status": "PASS",
+      "http_status": 200,
+      "bytes": 476051
+    },
+    {
+      "id": "route /desk/shd-purchasing",
+      "status": "PASS",
+      "http_status": 200,
+      "bytes": 476051
+    },
+    {
+      "id": "route /desk/shd-finance",
+      "status": "PASS",
+      "http_status": 200,
+      "bytes": 476051
+    },
+    {
+      "id": "route /desk/shd-kpi",
+      "status": "PASS",
+      "http_status": 200,
+      "bytes": 476051
+    },
+    {
+      "id": "route /desk/shd-knowledge-catalog",
+      "status": "PASS",
+      "http_status": 200,
+      "bytes": 476051
+    },
+    {
+      "id": "route /desk/shd-access-grant",
+      "status": "PASS",
+      "http_status": 200,
+      "bytes": 476051
+    },
+    {
+      "id": "asset /assets/smart_helpdesk/js/operations.js",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "asset /assets/smart_helpdesk/js/agent_chat.js",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "asset /assets/smart_helpdesk/js/c_ui.js",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "asset /assets/smart_helpdesk/css/staff_workspace.css",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "login demo.ops.tech.01@example.invalid",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "persona route /shd_work",
+      "status": "PASS",
+      "http_status": 200,
+      "user": "demo.ops.tech.01@example.invalid"
+    },
+    {
+      "id": "login demo.ops.manager@example.invalid",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "persona route /shd_agent",
+      "status": "PASS",
+      "http_status": 200,
+      "user": "demo.ops.manager@example.invalid"
+    },
+    {
+      "id": "eight AI intents available",
+      "status": "PASS",
+      "http_status": 200,
+      "intents": [
+        "US-41",
+        "US-42",
+        "US-43",
+        "US-44",
+        "US-45",
+        "US-46",
+        "US-47",
+        "US-48"
+      ],
+      "error_type": null
+    },
+    {
+      "id": "login demo.ops.reviewer@example.invalid",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "persona route /shd_knowledge",
+      "status": "PASS",
+      "http_status": 200,
+      "user": "demo.ops.reviewer@example.invalid"
+    },
+    {
+      "id": "login demo.ops.customer.01@example.invalid",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "persona route /shd_portal",
+      "status": "PASS",
+      "http_status": 200,
+      "user": "demo.ops.customer.01@example.invalid"
+    },
+    {
+      "id": "customer sees own request cohort",
+      "status": "PASS",
+      "http_status": 200,
+      "visible": 40,
+      "error_type": null
+    },
+    {
+      "id": "login demo.keeper@example.invalid",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "M05 custody/readiness",
+      "status": "FAIL",
+      "http_status": 417,
+      "error_type": "ValidationError"
+    },
+    {
+      "id": "login demo.purchase@example.invalid",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "M06 replacement supply",
+      "status": "PASS",
+      "http_status": 200,
+      "error_type": null
+    },
+    {
+      "id": "login demo.ops.accounting@example.invalid",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "M07 finance read model",
+      "status": "PASS",
+      "http_status": 200,
+      "error_type": null
+    },
+    {
+      "id": "login demo.ops.reviewer@example.invalid",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "id": "M09 published catalog",
+      "status": "PASS",
+      "http_status": 200,
+      "error_type": null
+    },
+    {
+      "id": "full operational validation after supplements",
+      "status": "PASS",
+      "checks": {
+        "count_sites": true,
+        "count_equipment": true,
+        "count_technicians": true,
+        "count_requests": true,
+        "count_pm_occurrences": true,
+        "ten_linked_customers_or_test_profile": true,
+        "all_five_request_workflow_stages_present": true,
+        "assigned_and_in_progress_jobs_present": true,
+        "waiting_material_and_customer": true,
+        "varied_labor_travel_waiting_hours": true,
+        "open_queue_spans_realistic_multiple_days": true,
+        "draft_plan_and_live_pm_present": true,
+        "findings_open_monitoring_and_repair": true,
+        "postponed_pm_keeps_original_due": true,
+        "no_technician_double_booking": true,
+        "native_draft_submitted_and_cancelled_invoices": true,
+        "invoices_never_issue_stock_twice": true,
+        "native_paid_partial_unpaid": true,
+        "payment_refs_reconcile_to_outstanding": true,
+        "native_gl_balanced": true,
+        "native_stock_ledgers_match_bins": true,
+        "v1_snapshots_unchanged_after_v2": true,
+        "response_sla_independent_sources": true,
+        "restoration_sla_independent_sources": true,
+        "pm_kpi_uses_original_due": true,
+        "cohort_revenue_equals_submitted_native_invoices": true,
+        "cohort_labor_cost_equals_confirmed_time_sources": true,
+        "cohort_contains_revenue_and_quality_exceptions": true,
+        "customer_read_scope_isolated": true
+      }
+    },
+    {
+      "id": "all companies stock ledger equals Bin",
+      "status": "PASS",
+      "bins": 21
+    },
+    {
+      "id": "real hybrid retrieval has scoped active sources",
+      "status": "PASS",
+      "source_ids": [
+        "29jjk5o4dv",
+        "293o50pb51"
+      ],
+      "mode": "hybrid-bm25-titan-rrf-v1"
+    },
+    {
+      "id": "separate scoped automation identities",
+      "status": "PASS",
+      "identities": [
+        "shd.kpi.automation@example.invalid",
+        "shd.pm.automation@example.invalid"
+      ]
+    }
+  ],
+  "checked_at": 1797053375.713154,
+  "limitations": [
+    "HTTP smoke checks entry points and read APIs. It does not execute every UI transaction or certify all permission combinations."
+  ]
+}

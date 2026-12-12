@@ -1,0 +1,77 @@
+{
+  "success": true,
+  "cases": {
+    "custody_return": {
+      "request": "1vjbo4i3tk",
+      "incident": "1vm5cq8f1i",
+      "work_order": "1voaenknjv",
+      "visit": "202bivcnbl",
+      "source_reservation": "1vrq236qq5",
+      "vehicle_reservation": "200e22jf99",
+      "material_use": "2035nhn494",
+      "material_return": "2053vsgta9",
+      "vehicle_warehouse": "DEMO Kho xe kỹ thuật - SDM"
+    },
+    "expired_hold": {
+      "request": "2059gc209r",
+      "incident": "205j6masgf",
+      "work_order": "205bsngu3b",
+      "reservation": "206501mi34",
+      "next_action": "Giải phóng phiếu giữ đã hết hạn, ghi lý do"
+    },
+    "demand": {
+      "request": "206683am6q",
+      "incident": "206nrka1v6",
+      "work_order": "207v6b5tjb",
+      "demand": "20anr8ebp3",
+      "item": "FULL-C-DEMAND"
+    },
+    "draft_po": {
+      "request": "20adnjjqqa",
+      "incident": "20ab62h598",
+      "work_order": "20ba9mte1r",
+      "demand": "20b8tit5gc",
+      "item": "FULL-C-DRAFT-PO",
+      "material_request": "MAT-MR-2026-00014",
+      "purchase_order": "PUR-ORD-2026-00002"
+    },
+    "approved_po": {
+      "request": "20hqd6fsa2",
+      "incident": "20hr7h76j0",
+      "work_order": "20hcd4qj6p",
+      "demand": "20iedd8flv",
+      "item": "FULL-C-APPROVED-PO",
+      "material_request": "MAT-MR-2026-00015",
+      "purchase_order": "PUR-ORD-2026-00003"
+    },
+    "replacement": {
+      "request": "27l4ajb4n2",
+      "incident": "27ofh1k3fc",
+      "work_order": "27qbt2mdvd",
+      "demand": "27s4f66il4",
+      "item": "FULL-C-REPLACEMENT",
+      "material_request": "MAT-MR-2026-00016",
+      "purchase_order": "PUR-ORD-2026-00004",
+      "purchase_receipt": "MAT-PRE-2026-00002",
+      "rejected_return": {
+        "doctype": "SHD Demand",
+        "name": "27s4f66il4",
+        "status": "Partially fulfilled",
+        "revision": 7,
+        "purchase_return": "MAT-PRE-2026-00003",
+        "returned_quantity": "1"
+      },
+      "supplementary_supply": "28abcr3934",
+      "supplementary_purchase_order": "PUR-ORD-2026-00005"
+    },
+    "stock_review_pending": {
+      "request": "28bc7r3369",
+      "incident": "28bfc36fus",
+      "work_order": "28b8qhk07p",
+      "reconciliation": "MAT-RECO-2026-00001",
+      "review": "28evm8gdhr",
+      "evidence_file": "c57b94db20",
+      "item": "FULL-C-COUNT"
+    }
+  }
+}

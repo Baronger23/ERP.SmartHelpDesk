@@ -1,4 +1,121 @@
-# Bộ demo nghiệp vụ M02/M03/M04/M08 trên Bench local
+# Dữ liệu demo và site kiểm thử local
+
+## Site đầy đủ M01–M10, Portal và AI — 12/12/2026
+
+Chính sách hiện hành [RW-D05](../decisions/role-workspaces.md): KTV thuần chỉ
+vào `/tech`, không Ops/M05; xem vật tư/ghi tiêu hao/checklist ngay trong Công
+việc được giao. Mật khẩu giữ nguyên. Ca QA mới `44h8n6i83s` còn giữ1 và đã
+dùng1 bộ lọc; một chứng từ xuất kho hợp lệ, tồn vật tư giảm1. Không replay hoặc
+sửa ca cũ. Menu/nguồn/API và native permissions được kiểm lại trong
+[run chính sách](../evidence/runs/2026-12-12-permissions-policy-001/result.json).
+
+Quyền demo đã được thu hẹp theo [RW-D04](../decisions/role-workspaces.md).
+KTV chỉ có AIS Field Technician và Service/Inventory/Knowledge theo ca được
+giao, xem vật tư và ghi tiêu hao; không giữ/chuyển/trả/kiểm kê kho hoặc xem giá
+vốn. Thủ kho giữ Stock User, mua hàng giữ Purchase User; hai nhóm này không
+có Accounts User. Mật khẩu cũ vẫn dùng được. Dữ liệu nghiệp vụ giữ nguyên;
+grant và audit có thay đổi hợp lệ của đợt chuẩn hóa. Xem
+[run kiểm quyền](../evidence/runs/2026-12-12-permissions-ui-audit-001/result.json).
+
+Site mới `shd-test.full-dev.localhost` phục vụ tại
+[Smart Helpdesk](http://localhost:8002/login). Source app dùng
+workspace đã cập nhật `develop@747a25a` (PR #6 Portal), cùng các chỉnh sửa
+Home/module local và ứng dụng ba khu vực trên nhánh `codex/role-workspaces`.
+Bench thực tế nằm ở
+`/home/frappe/frappe-bench` trong Ubuntu WSL. Quyết định phạm vi và quy mô ở
+[OI-D07](../decisions/operations-input-assist.md), kết quả nạp và kiểm ở
+[tracker](../delivery/README.md).
+
+Portal tại [cổng khách hàng](http://localhost:8002/customer) có tổng
+quan, yêu cầu, hợp đồng, thiết bị và hóa đơn/công nợ. Đã chuẩn hóa role khách
+theo CP-D03, giữ nguyên mật khẩu. Theo [RW-D01–03](../decisions/role-workspaces.md),
+khách vào `/customer`, KTV/Service Manager vào `/tech`, các AIS role vận hành
+khác và Administrator vào `/ops`. Manager có liên kết đổi sang Ops; sidebar
+chỉ hiện module được cấp quyền. Trang legacy chuyển đến route mới. Quyền
+dữ liệu và native kế toán/kho vẫn bắt buộc; không seed lại để có giao diện.
+Kết quả các lượt kiểm và giới hạn hiện hành ở [tracker](../delivery/README.md).
+
+Asset mới cần `bench build --app smart_helpdesk`, clear-cache và restart riêng
+web site8002 theo runbook. Đây là bước cập nhật code/assets, không migrate
+schema hoặc reset dữ liệu. M10 có màn chọn AIS roles cho Administrator/native
+System Manager; SHD Service Manager chỉ có quyền SHD không tự có User write.
+
+Công ty `GlowUP (Demo)` có profile vận hành full trong sáu tháng, 10 khách,
+20 địa điểm, 60 máy, 16 KTV, 400 yêu cầu và 240 kỳ PM. Chọn công ty này để xem
+khối lượng lớn, lịch sử, KPI và tài chính. Công ty `SHD Demo` có các ca nhỏ để
+đi qua toàn trình cùng những ca kho/mua/kiểm kê độc lập. Tài khoản theo vai
+trò được đặt default company tương ứng.
+
+Tổng sau nạp gồm 12 khách, 22 địa điểm, 62 máy, 17 KTV, 414 yêu cầu,
+629 WO, 522 visit, 242 kỳ PM, 235 Sales Invoice, 168 Payment Entry và
+70 hồ sơ tri thức. Có 62 generation Active cho nguồn công bố, một generation
+Ready để thử công bố, sáu hồ sơ Draft và các nguồn hết hiệu lực/thu hồi.
+44 tài khoản dùng để đăng nhập, hai tài khoản job riêng được cấp scope.
+
+Tài khoản Administrator và các persona nằm trong tệp riêng của site. Mở
+bằng PowerShell trên máy local.
+
+```powershell
+notepad "\\wsl.localhost\Ubuntu\home\frappe\frappe-bench\sites\shd-test.full-dev.localhost\private\files\full_demo_logins.json"
+```
+
+Các manifest cùng thư mục ghi ID thực và điểm tiếp tục. Chọn
+`operations_demo_v2.json` cho ca vận hành, `shd_demo_v1.json` cho ca toàn trình,
+`agent_demo.json` cho hai ca đề nghị AI, `full_demo_c_cases.json` cho kho/mua/
+kiểm kê và `full_demo_knowledge.json` cho nguồn tri thức theo máy. File
+`full_demo_manifest.json` ghi tổng số bản ghi và kết quả đối chiếu cuối cùng.
+
+| Module hoặc màn hình | Dữ liệu và điểm bắt đầu |
+|---|---|
+| M01 — khách hàng/hợp đồng | Khách/site/máy, hợp đồng Active, quyền duyệt chi phí và nghiệm thu, ngày hiệu lực theo scope. Mở `/desk/shd-customers`. |
+| M02 — tiếp nhận/SLA | Request Received/Ready/Active/Restored/Accepted/Closed, ca chờ vật tư/khách và các mốc SLA. Mở `/desk/shd-intake`. |
+| M03 — điều phối/tác nghiệp | WO Planned/Assigned/In progress/Technically complete/Customer accepted, nhiều visit, callback và giờ công. Mở `/desk/shd-dispatch` hoặc `/shd_work` bằng KTV. |
+| M04 — thiết bị/PM | Lịch sử 62 máy trên hai công ty, kỳ PM đúng hạn/trễ/hoãn, checklist đang mở, finding Open/Monitoring/Repair pending. Mở `/desk/shd-maintenance`. |
+| M05 — kho | Tồn native, giữ hàng/tiêu hao, kho cách ly, ca bàn giao lên kho xe đã dùng một phần và trả thừa, phiếu giữ hết hạn, kiểm kê chênh lệch chờ quản lý duyệt. Mở `/desk/shd-materials`. |
+| M06 — mua hàng | Demand mới, PO nháp chờ duyệt, PO đã duyệt chờ nhận, nhận thiếu/hàng lỗi, trả NCC và PO mua bù đã duyệt. Mở `/desk/shd-purchasing`. |
+| M07 — chi phí/hóa đơn | Dự toán chờ/duyệt/từ chối, charge có nguồn công/vật tư, invoice nháp/ghi sổ/hủy, trả đủ/một phần/chưa trả, thiếu giá vốn. Mở `/desk/shd-finance`. |
+| M08 — KPI | Live vận hành và snapshot v1/v2 trong sáu tháng, nguồn SLA/FTFR/PM và tài chính. Mở `/desk/shd-kpi`. |
+| M09 — tri thức | Nguồn giả lập theo từng máy trong bộ full, bản nháp để công bố và lesson từ ca đã nghiệm thu. Mở `/desk/shd-knowledge-catalog` hoặc `/shd_knowledge`. |
+| M10 — quyền/audit | Nhân sự có vai trò và grant, khách giới hạn theo site, Contact Authority, SHD Command/Event từ các giao dịch thật. Mở `/desk/shd-administration`. |
+| Portal | Dùng user `demo.ops.customer.01@example.invalid` hoặc `demo.customer.a@example.invalid` tại `/shd_portal`. Chọn ca chờ duyệt/nghiệm thu từ manifest cùng công ty. |
+| AI US-41–48 | Các Request/WO/PM/KPI có nguồn, ca vật tư và demand chưa MR trong `agent_demo.json`, quản lý thứ hai để kiểm maker/checker. Mở `/shd_agent` bằng persona theo story. |
+
+[Hướng dẫn UI từng bước](demo_giao_dien_tung_buoc.md) và
+[hướng dẫn AI](huong_dan_chay_va_demo_ai_v3.md) giữ thao tác chi tiết. Thay host
+trong các ví dụ bằng `http://localhost:8002`, dùng ID từ manifest site mới.
+Dữ liệu này là đầu vào cho nghiệm thu. Mỗi lượt thao tác tiếp theo cần lưu
+kết quả theo nguồn thực tế và giữ lịch sử đã tạo.
+
+Web chạy trong tmux `shd-full-dev-web-8002`, worker ở `shd-full-dev-worker`
+và realtime ở `shd-full-dev-realtime-9002`. Queue riêng dùng Redis 11002,
+realtime dùng 9002, cache Bench dùng Redis 13000. Site tắt email gửi ra và
+scheduler `shd-full-dev-scheduler` chỉ enqueue cho site này. Job PM/KPI có
+tài khoản riêng và cutover 13/12/2026. Lượt daily sau cutover cần được kiểm
+khi thực sự chạy. Script chuẩn bị, log và thông tin vận hành riêng nằm ở
+`/home/frappe/.local/share/shd-full-demo-20261212` ngoài Git.
+
+Sau khi WSL dừng, chạy lại bằng PowerShell.
+
+```powershell
+wsl -d Ubuntu -u root -- service mariadb start
+wsl -d Ubuntu -- /home/frappe/frappe-bench/env/bin/python /home/frappe/.local/share/shd-full-demo-20261212/start.py
+```
+
+Helper `start.py` khởi động các process còn thiếu và dùng dữ liệu đã có.
+Sau khi nạp xong một site mới và xác nhận các app đã hoàn tất setup, script
+chuẩn bị gọi `frappe.desk.page.setup_wizard.setup_wizard.disable_future_access`,
+commit và clear-cache. Kiểm `desktop:home_page` đã thành `workspace`. Chỉ đặt
+`System Settings.setup_complete` và `Installed Application.is_setup_complete`
+sẽ còn để mặc định `setup-wizard`, gây vòng tải lại khi mở `/desk`.
+Lượt sửa và kiểm browser ở
+[desk reload loop](../evidence/runs/2026-12-12-desk-reload-loop-001/result.json).
+
+Source app dùng workspace chung nên khi đổi branch/code về sau cần đối
+chiếu lại SHA đang phục vụ. Lượt seed đã phát hiện bộ kiểm v1 cộng phiếu giữ
+của Demand vào `held_filter_quantity`. Bản sửa giới hạn truy vấn theo đúng
+item/kho; kết quả kiểm trước/sau được giữ trong evidence của lượt nạp này.
+
+## Bộ vận hành full trên site `shd.localhost`
 
 Bộ `operations-demo-v2` là dữ liệu **giả lập** cho `shd.localhost`, công ty
 `GlowUP (Demo)` hiện có. Giữ Company/accounts/cấu hình, tài khoản và mật khẩu

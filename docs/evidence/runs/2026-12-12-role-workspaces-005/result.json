@@ -1,0 +1,74 @@
+{
+  "run_id": "2026-12-12-role-workspaces-005",
+  "started_at": "2026-12-12T07:29:53.292Z",
+  "finished_at": "2026-12-12T07:29:53.292Z",
+  "task_ids": [
+    "RW08"
+  ],
+  "code_ref": {
+    "base_sha": "747a25af190aeb31ae8e2d9bcb15c1930fb9c359",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "artifact": "harness/",
+    "limitation": "Intermediate dirty product patch was not captured at run start. Final product snapshot is in run009; do not equate it with every intermediate run."
+  },
+  "layer": [
+    "browser"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "browser": "Isolated Microsoft Edge via Playwright; existing Edge MCP connection timed out"
+  },
+  "commands": [
+    {
+      "command": "node harness/workspace-browser-write.cjs",
+      "exit_code": 1,
+      "log_ref": "browser.json"
+    }
+  ],
+  "results": [
+    {
+      "id": "RW08-intake-form",
+      "status": "PASS",
+      "expected": "Form native mở được; địa điểm/thiết bị chọn theo quyền",
+      "actual": {
+        "headings": [
+          "Tiếp nhận & SLA",
+          "Yêu cầu dịch vụ"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [
+          "v5rju7mm7v",
+          "v5q7st6343",
+          "v5qm8t7gti",
+          "v5pd2244ut",
+          "v5os30n1rn",
+          "v61kn2kvsm",
+          "v5o3akslg4",
+          "v60jntdn50",
+          "v5nrujvc3b",
+          "v5vij1fujl",
+          "v5mbtfa0qv",
+          "v5vjj4gmm1"
+        ]
+      },
+      "artifact": "screenshots/RW08-intake-form.png"
+    },
+    {
+      "id": "RW08-harness",
+      "status": "FAIL",
+      "expected": "Complete the intended case without the failure described",
+      "actual": "Awesomplete markup did not have li elements expected by harness. No submission; resumed using keyboard selection."
+    }
+  ],
+  "steps_ref": "steps.json",
+  "limitations": [
+    "Intermediate harness failures may lack a screenshot at timeout; completed cases were not replayed to fill missing images.",
+    "Raw browser.json success covers captured layout checks only and is overridden by this run result when a subsequent tool/case failed."
+  ],
+  "overall_status": "FAIL",
+  "rerun_of": "2026-12-12-role-workspaces-004"
+}

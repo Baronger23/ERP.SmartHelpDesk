@@ -1,0 +1,105 @@
+{
+  "run_id": "2026-12-12-role-workspaces-006",
+  "started_at": "2026-12-12T07:30:44.138Z",
+  "finished_at": "2026-12-12T07:30:45.883Z",
+  "task_ids": [
+    "RW08"
+  ],
+  "code_ref": {
+    "base_sha": "747a25af190aeb31ae8e2d9bcb15c1930fb9c359",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "artifact": "harness/",
+    "limitation": "Intermediate dirty product patch was not captured at run start. Final product snapshot is in run009; do not equate it with every intermediate run."
+  },
+  "layer": [
+    "browser"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "browser": "Isolated Microsoft Edge via Playwright; existing Edge MCP connection timed out"
+  },
+  "commands": [
+    {
+      "command": "node harness/workspace-browser-write2.cjs",
+      "exit_code": 1,
+      "log_ref": "browser.json"
+    }
+  ],
+  "results": [
+    {
+      "id": "RW08-intake-form",
+      "status": "PASS",
+      "expected": "Form native mở được; địa điểm/thiết bị chọn theo quyền",
+      "actual": {
+        "headings": [
+          "Tiếp nhận & SLA",
+          "Yêu cầu dịch vụ"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [
+          "v5rju7mm7v",
+          "v5q7st6343",
+          "v5qm8t7gti",
+          "v5pd2244ut",
+          "v5os30n1rn",
+          "v61kn2kvsm",
+          "v5o3akslg4",
+          "v60jntdn50",
+          "v5nrujvc3b",
+          "v5vij1fujl",
+          "v5mbtfa0qv",
+          "v5vjj4gmm1"
+        ]
+      },
+      "artifact": "screenshots/RW08-intake-form.png"
+    },
+    {
+      "id": "RW08-intake-before-submit",
+      "status": "PASS",
+      "expected": "Nội dung và phạm vi đúng khách synthetic; giờ lấy theo site",
+      "actual": {
+        "headings": [
+          "Tiếp nhận & SLA",
+          "Yêu cầu dịch vụ"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [
+          "v5rju7mm7v",
+          "v5q7st6343",
+          "v5qm8t7gti",
+          "v5pd2244ut",
+          "v5os30n1rn",
+          "v61kn2kvsm",
+          "v5o3akslg4",
+          "v60jntdn50",
+          "v5nrujvc3b",
+          "v5vij1fujl",
+          "v5mbtfa0qv",
+          "v5vjj4gmm1",
+          "sue05q314s"
+        ],
+        "action": "Nhập nội dung QA mới, chọn địa điểm An Phúc"
+      },
+      "artifact": "screenshots/RW08-intake-before-submit.png"
+    },
+    {
+      "id": "RW08",
+      "status": "FAIL",
+      "expected": "Complete the intended case without the failure described",
+      "actual": "Site lookup failed because the web controls bundle omitted frappe/db.js. The form guard prevented submission. Raw capture checks marked layout PASS but business source resolution failed; treated as FAIL. Native audit found no request/receipt before retry."
+    }
+  ],
+  "steps_ref": "steps.json",
+  "limitations": [
+    "Intermediate harness failures may lack a screenshot at timeout; completed cases were not replayed to fill missing images.",
+    "Raw browser.json success covers captured layout checks only and is overridden by this run result when a subsequent tool/case failed."
+  ],
+  "overall_status": "FAIL",
+  "rerun_of": "2026-12-12-role-workspaces-005"
+}

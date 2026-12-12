@@ -5,6 +5,7 @@ import frappe
 from frappe.utils import get_datetime, now_datetime
 
 from smart_helpdesk.schema import AGENT_RECORDS, INTERNAL, KNOWLEDGE_INDEX_RECORDS, SCHEMAS, SENSITIVE
+from smart_helpdesk.assigned_scope import assigned_technician
 
 
 KNOWLEDGE_HISTORY_ROLES = {"AIS Knowledge Reviewer", "AIS Service Manager"}
@@ -57,6 +58,14 @@ def permits(doc, action="read", user=None):
     if not frappe.db.get_value("User", user, "enabled"):
         return False
     user_roles = roles(user)
+    if doc.doctype == "SHD Estimate" and not user_roles.intersection(
+        {"AIS Service Manager", "AIS Billing Accountant", "AIS Dispatcher", "AIS Customer Portal"}
+    ):
+        return False
+    if assigned_technician(user_roles):
+        from smart_helpdesk.assigned_scope import permits as assigned_permits
+        if not assigned_permits(doc, user):
+            return False
     if doc.doctype == "SHD Knowledge" and action == "read" and not _knowledge_read_allowed(doc, user_roles):
         return False
     if doc.doctype == "SHD Knowledge" and action != "read" and doc.status == "Draft" and not user_roles & KNOWLEDGE_HISTORY_ROLES:
@@ -102,10 +111,6 @@ def permits(doc, action="read", user=None):
         if any(grant.get(key) and grant.get(key) != (doc.name if key == "site" and doc.doctype == "SHD Site" else doc.get(key))
                for key in ("customer", "site", "warehouse")):
             continue
-        if "AIS Field Technician" in user_roles and not user_roles & {"AIS Service Manager", "AIS Dispatcher"}:
-            wo = doc.name if doc.doctype == "SHD Work Order" else doc.get("work_order")
-            if wo and frappe.db.get_value("SHD Work Order", wo, "technician") != user:
-                continue
         if doc.doctype == "SHD Knowledge" and doc.get("lesson_work_order"):
             source = frappe.get_doc("SHD Work Order", doc.lesson_work_order)
             if not permits(source, "read", user) or any(source.get(k) != doc.get(k) for k in ("company", "customer", "site")):
@@ -213,6 +218,10 @@ def query_conditions(doctype, user=None):
     if not frappe.db.get_value("User", user, "enabled"):
         return "1=0"
     user_roles = roles(user)
+    if doctype == "SHD Estimate" and not user_roles.intersection(
+        {"AIS Service Manager", "AIS Billing Accountant", "AIS Dispatcher", "AIS Customer Portal"}
+    ):
+        return "1=0"
     actor_condition = ""
     if doctype=="SHD Knowledge" and not user_roles & {"AIS Service Manager","AIS Knowledge Reviewer"}:
         actor_condition=" AND (`tabSHD Knowledge`.status!='Draft' OR `tabSHD Knowledge`.owner="+frappe.db.escape(user)+")"
@@ -256,11 +265,11 @@ def query_conditions(doctype, user=None):
             conditions.append(table + ".`" + column + "`=" + frappe.db.escape(grant.get(key)) if column == "name" or meta.has_field(column) else "1=0")
         alternatives.append("(" + " AND ".join(conditions) + ")")
     condition = "(" + " OR ".join(alternatives) + ")" if alternatives else "1=0"
-    if "AIS Field Technician" in user_roles and not user_roles & {"AIS Service Manager", "AIS Dispatcher"}:
-        if doctype == "SHD Work Order":
-            condition += " AND " + table + ".technician=" + frappe.db.escape(user)
-        elif meta.has_field("work_order"):
-            condition += " AND " + table + ".work_order IN (SELECT name FROM `tabSHD Work Order` WHERE technician=" + frappe.db.escape(user) + ")"
+    if assigned_technician(user_roles):
+        from smart_helpdesk.assigned_scope import condition as assigned_condition
+        clause = assigned_condition(doctype, user, lambda key: table + ".`" + key + "`")
+        if clause:
+            condition += " AND (" + clause + ")"
     if doctype == "SHD Knowledge":
         if not user_roles & KNOWLEDGE_HISTORY_ROLES:
             at = frappe.db.escape(str(now_datetime()))

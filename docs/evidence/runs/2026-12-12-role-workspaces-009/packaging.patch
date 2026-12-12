@@ -1,0 +1,10 @@
+diff --git a/apps/smart_helpdesk/pyproject.toml b/apps/smart_helpdesk/pyproject.toml
+index cdbcfa5..550a265 100644
+--- a/apps/smart_helpdesk/pyproject.toml
++++ b/apps/smart_helpdesk/pyproject.toml
+@@ -13,4 +13,4 @@ dependencies = ["boto3>=1.44.15,<2", "jsonschema>=4.23,<5", "pypdf>=5,<7"]
+ where = ["."]
+ 
+ [tool.setuptools.package-data]
+-smart_helpdesk = ["modules.txt", "patches.txt", "public/**/*", "www/**/*", "agent_contracts/**/*", "smart_helpdesk/doctype/**/*", "smart_helpdesk/workspace/**/*", "smart_helpdesk/page/**/*", "tests/*.json"]
++smart_helpdesk = ["modules.txt", "patches.txt", "public/**/*", "www/**/*", "templates/**/*", "agent_contracts/**/*", "smart_helpdesk/doctype/**/*", "smart_helpdesk/workspace/**/*", "smart_helpdesk/page/**/*", "tests/*.json"]

@@ -1,0 +1,12 @@
+--- private-seed-before.py
++++ private-seed-after.py
+@@ -68,6 +68,9 @@
+     frappe.defaults.set_global_default('company',operations_demo.COMPANY)
+     frappe.defaults.set_user_default('company',operations_demo.COMPANY,'Administrator')
+     frappe.db.commit();frappe.clear_cache()
++    from frappe.desk.page.setup_wizard.setup_wizard import disable_future_access
++    disable_future_access()
++    frappe.db.commit();frappe.clear_cache()
+     print('FULL BASE DATA READY',flush=True)
+ finally:
+     frappe.destroy()

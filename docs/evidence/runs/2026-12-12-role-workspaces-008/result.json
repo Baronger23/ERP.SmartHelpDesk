@@ -1,0 +1,70 @@
+{
+  "run_id": "2026-12-12-role-workspaces-008",
+  "started_at": "2026-12-12T07:33:23.517Z",
+  "finished_at": "2026-12-12T07:33:25.339Z",
+  "task_ids": [
+    "RW09"
+  ],
+  "code_ref": {
+    "base_sha": "747a25af190aeb31ae8e2d9bcb15c1930fb9c359",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "artifact": "harness/",
+    "limitation": "Intermediate dirty product patch was not captured at run start. Final product snapshot is in run009; do not equate it with every intermediate run."
+  },
+  "layer": [
+    "browser"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "browser": "Isolated Microsoft Edge via Playwright; existing Edge MCP connection timed out"
+  },
+  "commands": [
+    {
+      "command": "node harness/workspace-browser-payment.cjs",
+      "exit_code": 0,
+      "log_ref": "browser.json"
+    }
+  ],
+  "results": [
+    {
+      "id": "RW09-submitted-invoice",
+      "status": "PASS",
+      "expected": "Hóa đơn đã phát hành, có outstanding và nút thu tiền",
+      "actual": {
+        "headings": [
+          "ACC-SINV-2026-00210"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW09-submitted-invoice.png"
+    },
+    {
+      "id": "RW09-payment-form",
+      "status": "PASS",
+      "expected": "Có số tiền, Cash/Bank theo công ty, ngày/tham chiếu giao dịch; chưa ghi sổ",
+      "actual": {
+        "headings": [
+          "ACC-SINV-2026-00210"
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": [],
+        "action": "Bấm Ghi nhận thu tiền; chỉ kiểm form, không submit ca lịch sử"
+      },
+      "artifact": "screenshots/RW09-payment-form.png"
+    }
+  ],
+  "steps_ref": "steps.json",
+  "limitations": [
+    "Intermediate harness failures may lack a screenshot at timeout; completed cases were not replayed to fill missing images.",
+    "Raw browser.json success covers captured layout checks only and is overridden by this run result when a subsequent tool/case failed."
+  ],
+  "overall_status": "PASS",
+  "rerun_of": "2026-12-12-role-workspaces-007"
+}

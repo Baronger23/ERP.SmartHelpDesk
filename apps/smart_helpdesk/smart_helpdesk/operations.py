@@ -286,12 +286,19 @@ def start_visit(work_order_id, occurred_at):
     return result(visit)
 
 
+def require_assigned_operator(order, visit=None):
+    if frappe.session.user == "Administrator" or "AIS Service Manager" in roles():
+        return
+    if order.technician != frappe.session.user or (visit is not None and visit.technician != frappe.session.user):
+        frappe.throw("Chỉ kỹ thuật viên được giao mới được ghi nhận công việc/lượt này.", frappe.PermissionError)
+
+
 @command("AIS Field Technician")
 def finish_visit(visit, outcome, evidence, occurred_at, completed=True):
     if not isinstance(completed, bool):
         frappe.throw("Completion outcome must be a boolean")
     doc = locked("SHD Visit", visit)
-    work_order(doc.work_order)
+    require_assigned_operator(work_order(doc.work_order), doc)
     at = timestamp(occurred_at)
     if doc.status != "Started" or at < get_datetime(doc.started_at) or not outcome.strip() or not evidence:
         frappe.throw("Started visit, outcome and evidence required")
@@ -303,7 +310,7 @@ def finish_visit(visit, outcome, evidence, occurred_at, completed=True):
 @command("AIS Field Technician")
 def log_time(visit, hours, billable_hours, work_kind):
     doc = locked("SHD Visit", visit)
-    work_order(doc.work_order)
+    require_assigned_operator(work_order(doc.work_order), doc)
     actual, billable = number(hours), number(billable_hours, False)
     if doc.status not in ("Completed", "Incomplete") or billable > actual:
         frappe.throw("Completed visit and billable hours no greater than actual required")
@@ -319,6 +326,7 @@ def log_time(visit, hours, billable_hours, work_kind):
 @command("AIS Field Technician")
 def restore(work_order_id, criteria, measurements, occurred_at):
     wo = work_order(work_order_id)
+    require_assigned_operator(wo)
     if wo.status != "In progress" or not criteria.strip() or not data(measurements):
         frappe.throw("In-progress work, test criteria and measured evidence required")
     if frappe.db.exists("SHD Visit", {"work_order": wo.name, "status": "Started"}) or not frappe.db.exists(

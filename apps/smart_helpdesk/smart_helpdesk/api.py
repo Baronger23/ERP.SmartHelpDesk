@@ -7,8 +7,8 @@ from smart_helpdesk.core import command_context, data, digest
 
 
 def handlers():
-    from smart_helpdesk import commercial, inventory, maintenance, operations, procurement, reporting, stock_review
-    return {name: value for module in (operations, maintenance, inventory, commercial, reporting, stock_review, procurement)
+    from smart_helpdesk import commercial, inventory, maintenance, operations, procurement, reporting, stock_review, workspace_native
+    return {name: value for module in (operations, maintenance, inventory, commercial, reporting, stock_review, procurement, workspace_native)
             for name, value in vars(module).items() if callable(value) and getattr(value, "business_command", False)}
 
 
@@ -94,7 +94,11 @@ def execute(command: str, payload: dict | str, idempotency_key: str):
                     frappe.throw("IDEMPOTENCY_CONFLICT: key was used for different content")
                 from smart_helpdesk.security import require
                 for check in (data(record.details) or {}).get("access_checks", []):
-                    require(frappe.get_doc(check["doctype"], check["name"]), check["action"])
+                    source = frappe.get_doc(check["doctype"], check["name"])
+                    if check.get("native_permission"):
+                        source.check_permission(check["native_permission"])
+                    else:
+                        require(source, check["action"])
                 return data(record.result)
             frappe.flags.shd_access_checks = []
             value = handler(**normalize_dates(payload))

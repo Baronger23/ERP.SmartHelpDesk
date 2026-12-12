@@ -1,0 +1,200 @@
+{
+  "run_id": "2026-12-12-role-workspaces-009",
+  "started_at": "2026-12-12T07:34:19.092Z",
+  "finished_at": "2026-12-12T07:38:55.960413+00:00",
+  "task_ids": [
+    "RW01",
+    "RW02",
+    "RW03",
+    "RW04",
+    "RW05",
+    "RW06",
+    "RW07",
+    "RW08",
+    "RW09",
+    "RW10",
+    "RW11"
+  ],
+  "code_ref": {
+    "base_sha": "747a25af190aeb31ae8e2d9bcb15c1930fb9c359",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "patch": "tested-source.patch",
+    "patch_sha256": "d39683b0fcb979d3f863208d328543aa08e35a70ed78334e8250d0a5a56f4753",
+    "manifest": "tested-source-manifest.json",
+    "note": "Snapshot captured before final browser regression. Later tracker/evidence and package-data templates/**/* were finalized separately; runtime source SHA match recorded.",
+    "post_test_packaging_patch": "packaging.patch",
+    "runtime_source_match": "runtime-source-match.json"
+  },
+  "layer": [
+    "native",
+    "browser",
+    "offline",
+    "documentation"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "os": "Windows + Ubuntu WSL",
+    "browser": "Microsoft Edge 158.0.4370.61",
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "mariadb": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+    "python": "3.14.10",
+    "browser_connection": "Isolated real local Edge through Playwright; Edge MCP list_pages timed out; no existing personal browser state exported"
+  },
+  "commands": [
+    {
+      "command": "bench build --app smart_helpdesk",
+      "exit_code": 0,
+      "log_ref": "build.json"
+    },
+    {
+      "command": "bench --site shd-test.full-dev.localhost execute smart_helpdesk.tests.workspaces.run",
+      "exit_code": 0,
+      "log_ref": "workspace-native-final.log"
+    },
+    {
+      "command": "bench --site shd-test.full-dev.localhost execute smart_helpdesk.tests.workspaces.finance",
+      "exit_code": 0,
+      "log_ref": "workspace-finance-final.log"
+    },
+    {
+      "command": "node harness/workspace-browser-regression.cjs",
+      "exit_code": 0,
+      "log_ref": "browser.json"
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "log_ref": "docs-check.log"
+    },
+    {
+      "command": "node ./node_modules/@google/design.md/dist/index.js lint DESIGN.md",
+      "exit_code": 0,
+      "log_ref": "design-check.log"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "log_ref": "diff-check.log"
+    },
+    {
+      "command": "pip wheel --no-index --no-deps --no-build-isolation apps/smart_helpdesk",
+      "exit_code": 1,
+      "log_ref": "workspace-wheel.log",
+      "note": "Initial packaging attempt lacked setuptools in runtime venv; build isolation resolved it without changing Bench dependencies."
+    },
+    {
+      "command": "pip wheel --no-deps apps/smart_helpdesk --wheel-dir /tmp/shd-role-workspace-wheel (isolated build)",
+      "exit_code": 0,
+      "log_ref": "workspace-wheel-isolated.log"
+    }
+  ],
+  "results": [
+    {
+      "id": "native_roles_sources",
+      "status": "PASS",
+      "actual": "50 checks: real roles, mixed/unassigned, module/source denial, native field-level source read, assignment, role admin and replay",
+      "artifact": "workspace-native-final.log"
+    },
+    {
+      "id": "native_finance",
+      "status": "PASS",
+      "actual": "14 checks: native submit, partial payment, GL, outstanding, idempotency, stale/overpayment/revoked Finance denial; rollback",
+      "artifact": "workspace-finance-final.log"
+    },
+    {
+      "id": "browser_final",
+      "status": "PASS",
+      "actual": {
+        "steps": 24,
+        "page_errors": []
+      },
+      "artifact": "steps.json"
+    },
+    {
+      "id": "offline",
+      "status": "PASS",
+      "actual": "68 C navigation +7 operations +10 input/retry checks; syntax/diff/design checks",
+      "artifact": "offline-checks.json"
+    },
+    {
+      "id": "RW07-mobile",
+      "status": "PASS",
+      "actual": "390px Ops/M02/M05/menu in run002; corrected Tech table in run003",
+      "artifacts": [
+        "../2026-12-12-role-workspaces-002/steps.json",
+        "../2026-12-12-role-workspaces-003/steps.json"
+      ]
+    },
+    {
+      "id": "RW08-fresh-request",
+      "status": "PASS",
+      "actual": "Exactly one Request d82h28b769, Dispatcher owner, one Applied receipt; before/after screenshots in run007",
+      "artifacts": [
+        "../2026-12-12-role-workspaces-007/steps.json",
+        "workspace-audit.json"
+      ]
+    },
+    {
+      "id": "RW10-fresh-role",
+      "status": "PASS",
+      "actual": "Admin assigned Dispatcher to fresh synthetic user shd.workspace.qa.1212@example.invalid; no password/grants; one Applied receipt",
+      "artifacts": [
+        "../2026-12-12-role-workspaces-004/steps.json",
+        "workspace-audit.json"
+      ]
+    },
+    {
+      "id": "RW09-browser-forms",
+      "status": "PASS",
+      "actual": "Invoice source/submit button and payment fields render within app. Existing invoices were not submitted/paid in browser. Accounting transaction validated in native rollback suite.",
+      "artifacts": [
+        "../2026-12-12-role-workspaces-004/steps.json",
+        "../2026-12-12-role-workspaces-008/steps.json"
+      ]
+    },
+    {
+      "id": "RW11-redirect-logout",
+      "status": "PASS",
+      "actual": "Corrected Desk HTTP redirect (run004), legacy portal (final), customer logout(run003) and staff logout(run007)",
+      "artifact": "steps.json"
+    },
+    {
+      "id": "documentation_design_diff",
+      "status": "PASS",
+      "actual": "Documentation checker, design lint and git diff --check passed after canonical docs/evidence updates",
+      "artifacts": [
+        "docs-check.log",
+        "design-check.log",
+        "diff-check.log"
+      ]
+    },
+    {
+      "id": "package_templates",
+      "status": "PASS",
+      "actual": "Wheel built; six required app/shell templates present; no nested build package entries",
+      "artifact": "workspace-wheel.json"
+    }
+  ],
+  "steps_ref": "steps.json",
+  "supersedes": [
+    "2026-12-12-role-workspaces-001",
+    "2026-12-12-role-workspaces-002",
+    "2026-12-12-role-workspaces-003",
+    "2026-12-12-role-workspaces-004",
+    "2026-12-12-role-workspaces-005",
+    "2026-12-12-role-workspaces-006"
+  ],
+  "limitations": [
+    "PASS is limited to the app routing/module/control integration tested here, not all transactional UAT across ten modules.",
+    "MFA, OAuth/provider login, real recovery email, screen reader and production were not executed; native implementations were retained.",
+    "Earlier runs preserve product/harness failures and missing timeout screenshots; their intermediate exact dirty patches were not captured.",
+    "Legacy check_agent_ui harness attempted unavailable port8000 and was stopped; not counted as acceptance. No write occurred there.",
+    "No baseline full-site fingerprint was captured for this task. Two deliberate synthetic write cases are documented; do not claim the whole site was immutable.",
+    "Native financial tests rolled back; audit confirms invoice235 remains draft and synthetic payment references are absent.",
+    "Wheel contents were inspected; installation on a separate fresh Bench was not run. Setuptools emitted package-data discovery warnings during the successful isolated build."
+  ],
+  "overall_status": "PASS"
+}

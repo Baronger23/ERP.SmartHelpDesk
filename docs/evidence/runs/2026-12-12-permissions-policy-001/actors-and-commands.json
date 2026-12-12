@@ -1,0 +1,3099 @@
+{
+  "roles": [
+    "AIS Service Manager",
+    "AIS Dispatcher",
+    "AIS Field Technician",
+    "AIS Warehouse Keeper",
+    "AIS Purchasing",
+    "AIS Billing Accountant",
+    "AIS Customer Portal",
+    "AIS Knowledge Reviewer"
+  ],
+  "actors": [
+    {
+      "user": "shd.workspace.qa.1212@example.invalid",
+      "roles": [
+        "AIS Dispatcher"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": []
+    },
+    {
+      "user": "shd.kpi.automation@example.invalid",
+      "roles": [
+        "AIS Billing Accountant"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "4jqihppb31",
+          "company": "GlowUP (Demo)",
+          "customer": "Bao bì An Phúc (Demo)",
+          "site": "sue05q314s",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jqesadre1",
+          "company": "GlowUP (Demo)",
+          "customer": "Bao bì An Phúc (Demo)",
+          "site": "sue05q314s",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jpelmilpg",
+          "company": "GlowUP (Demo)",
+          "customer": "Thực phẩm Bình An (Demo)",
+          "site": "sugb3jlmbu",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jp89hm5a5",
+          "company": "GlowUP (Demo)",
+          "customer": "Thực phẩm Bình An (Demo)",
+          "site": "sugb3jlmbu",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jpf6lkpcb",
+          "company": "GlowUP (Demo)",
+          "customer": "Cơ khí Hải Sơn (Demo)",
+          "site": "suhmjh14i3",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jp0ga5uo3",
+          "company": "GlowUP (Demo)",
+          "customer": "Cơ khí Hải Sơn (Demo)",
+          "site": "suhmjh14i3",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jp2qf2gat",
+          "company": "GlowUP (Demo)",
+          "customer": "Dệt may Nam Việt (Demo)",
+          "site": "suim6t1ff9",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jpavecseb",
+          "company": "GlowUP (Demo)",
+          "customer": "Dệt may Nam Việt (Demo)",
+          "site": "suim6t1ff9",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jp49kcuto",
+          "company": "GlowUP (Demo)",
+          "customer": "Nhựa kỹ thuật Phú Hòa (Demo)",
+          "site": "sui4f482qi",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jpo6f8je4",
+          "company": "GlowUP (Demo)",
+          "customer": "Nhựa kỹ thuật Phú Hòa (Demo)",
+          "site": "sui4f482qi",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jp8h5spui",
+          "company": "GlowUP (Demo)",
+          "customer": "Điện tử Tân Thành (Demo)",
+          "site": "suj10cg88c",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jp43g7qr9",
+          "company": "GlowUP (Demo)",
+          "customer": "Điện tử Tân Thành (Demo)",
+          "site": "suj10cg88c",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jprh465ep",
+          "company": "GlowUP (Demo)",
+          "customer": "Kho lạnh Minh Châu (Demo)",
+          "site": "suk5c5r2ms",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jp28ofc0v",
+          "company": "GlowUP (Demo)",
+          "customer": "Kho lạnh Minh Châu (Demo)",
+          "site": "suk5c5r2ms",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jp1hc0tdk",
+          "company": "GlowUP (Demo)",
+          "customer": "Gỗ nội thất Đông Phát (Demo)",
+          "site": "sukpf12pjg",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jotupgi8t",
+          "company": "GlowUP (Demo)",
+          "customer": "Gỗ nội thất Đông Phát (Demo)",
+          "site": "sukpf12pjg",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jo6bogbv9",
+          "company": "GlowUP (Demo)",
+          "customer": "Nước và môi trường Hưng Thịnh (Demo)",
+          "site": "sulq1mv5eu",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jo4imnfeh",
+          "company": "GlowUP (Demo)",
+          "customer": "Nước và môi trường Hưng Thịnh (Demo)",
+          "site": "sulq1mv5eu",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jo1pqt801",
+          "company": "GlowUP (Demo)",
+          "customer": "Chế biến nông sản Việt Hưng (Demo)",
+          "site": "sumtmg1gdr",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jolouppjj",
+          "company": "GlowUP (Demo)",
+          "customer": "Chế biến nông sản Việt Hưng (Demo)",
+          "site": "sumtmg1gdr",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jo4mrp5c0",
+          "company": "GlowUP (Demo)",
+          "customer": "Bao bì An Phúc (Demo)",
+          "site": "sundou64v3",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jof6m2kar",
+          "company": "GlowUP (Demo)",
+          "customer": "Bao bì An Phúc (Demo)",
+          "site": "sundou64v3",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jo1r3iglc",
+          "company": "GlowUP (Demo)",
+          "customer": "Thực phẩm Bình An (Demo)",
+          "site": "sunec2976n",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jod306bis",
+          "company": "GlowUP (Demo)",
+          "customer": "Thực phẩm Bình An (Demo)",
+          "site": "sunec2976n",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4joq7k10st",
+          "company": "GlowUP (Demo)",
+          "customer": "Cơ khí Hải Sơn (Demo)",
+          "site": "suoikq652k",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4johe17ern",
+          "company": "GlowUP (Demo)",
+          "customer": "Cơ khí Hải Sơn (Demo)",
+          "site": "suoikq652k",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4joum6lv8u",
+          "company": "GlowUP (Demo)",
+          "customer": "Dệt may Nam Việt (Demo)",
+          "site": "supq2e8n86",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jots6rlcp",
+          "company": "GlowUP (Demo)",
+          "customer": "Dệt may Nam Việt (Demo)",
+          "site": "supq2e8n86",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jogtupt0b",
+          "company": "GlowUP (Demo)",
+          "customer": "Nhựa kỹ thuật Phú Hòa (Demo)",
+          "site": "suqf96t25s",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jovaecuou",
+          "company": "GlowUP (Demo)",
+          "customer": "Nhựa kỹ thuật Phú Hòa (Demo)",
+          "site": "suqf96t25s",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jokf48tjd",
+          "company": "GlowUP (Demo)",
+          "customer": "Điện tử Tân Thành (Demo)",
+          "site": "sur7c37o0u",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jnb3ilf1v",
+          "company": "GlowUP (Demo)",
+          "customer": "Điện tử Tân Thành (Demo)",
+          "site": "sur7c37o0u",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jnrvoveo9",
+          "company": "GlowUP (Demo)",
+          "customer": "Kho lạnh Minh Châu (Demo)",
+          "site": "sura36r4nh",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jne9t5m5e",
+          "company": "GlowUP (Demo)",
+          "customer": "Kho lạnh Minh Châu (Demo)",
+          "site": "sura36r4nh",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jnl296os8",
+          "company": "GlowUP (Demo)",
+          "customer": "Gỗ nội thất Đông Phát (Demo)",
+          "site": "susbatr9ov",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jn96n2qlp",
+          "company": "GlowUP (Demo)",
+          "customer": "Gỗ nội thất Đông Phát (Demo)",
+          "site": "susbatr9ov",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jn6ejg4kf",
+          "company": "GlowUP (Demo)",
+          "customer": "Nước và môi trường Hưng Thịnh (Demo)",
+          "site": "sut5vppfge",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jndq8j295",
+          "company": "GlowUP (Demo)",
+          "customer": "Nước và môi trường Hưng Thịnh (Demo)",
+          "site": "sut5vppfge",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jng0jdsj9",
+          "company": "GlowUP (Demo)",
+          "customer": "Chế biến nông sản Việt Hưng (Demo)",
+          "site": "sut6lpio9q",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jn50b2tqg",
+          "company": "GlowUP (Demo)",
+          "customer": "Chế biến nông sản Việt Hưng (Demo)",
+          "site": "sut6lpio9q",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jnk6lq40h",
+          "company": "SHD Demo",
+          "customer": "DEMO - Nhà máy An Phú",
+          "site": "1d1i4srevk",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jnfbl5gr0",
+          "company": "SHD Demo",
+          "customer": "DEMO - Nhà máy An Phú",
+          "site": "1d1i4srevk",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jn8sc4ia2",
+          "company": "SHD Demo",
+          "customer": "DEMO - Nhà máy Bình Minh",
+          "site": "1d29316duu",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jnjnuf5nq",
+          "company": "SHD Demo",
+          "customer": "DEMO - Nhà máy Bình Minh",
+          "site": "1d29316duu",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "shd.pm.automation@example.invalid",
+      "roles": [
+        "AIS Dispatcher"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "4jmnm0vo45",
+          "company": "GlowUP (Demo)",
+          "customer": "Bao bì An Phúc (Demo)",
+          "site": "sue05q314s",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jm0ptjlu3",
+          "company": "GlowUP (Demo)",
+          "customer": "Thực phẩm Bình An (Demo)",
+          "site": "sugb3jlmbu",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jmj407l9u",
+          "company": "GlowUP (Demo)",
+          "customer": "Cơ khí Hải Sơn (Demo)",
+          "site": "suhmjh14i3",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jmta9clgj",
+          "company": "GlowUP (Demo)",
+          "customer": "Dệt may Nam Việt (Demo)",
+          "site": "suim6t1ff9",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jmu1o8kga",
+          "company": "GlowUP (Demo)",
+          "customer": "Nhựa kỹ thuật Phú Hòa (Demo)",
+          "site": "sui4f482qi",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jm46ecti1",
+          "company": "GlowUP (Demo)",
+          "customer": "Điện tử Tân Thành (Demo)",
+          "site": "suj10cg88c",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jmicktibi",
+          "company": "GlowUP (Demo)",
+          "customer": "Kho lạnh Minh Châu (Demo)",
+          "site": "suk5c5r2ms",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jm3sh61gl",
+          "company": "GlowUP (Demo)",
+          "customer": "Gỗ nội thất Đông Phát (Demo)",
+          "site": "sukpf12pjg",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jmd5n9k2p",
+          "company": "GlowUP (Demo)",
+          "customer": "Nước và môi trường Hưng Thịnh (Demo)",
+          "site": "sulq1mv5eu",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jl567doof",
+          "company": "GlowUP (Demo)",
+          "customer": "Chế biến nông sản Việt Hưng (Demo)",
+          "site": "sumtmg1gdr",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jlijiehmk",
+          "company": "GlowUP (Demo)",
+          "customer": "Bao bì An Phúc (Demo)",
+          "site": "sundou64v3",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jl3o1pahv",
+          "company": "GlowUP (Demo)",
+          "customer": "Thực phẩm Bình An (Demo)",
+          "site": "sunec2976n",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jl0j80rlo",
+          "company": "GlowUP (Demo)",
+          "customer": "Cơ khí Hải Sơn (Demo)",
+          "site": "suoikq652k",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jlf2t5u8f",
+          "company": "GlowUP (Demo)",
+          "customer": "Dệt may Nam Việt (Demo)",
+          "site": "supq2e8n86",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jlm71jka8",
+          "company": "GlowUP (Demo)",
+          "customer": "Nhựa kỹ thuật Phú Hòa (Demo)",
+          "site": "suqf96t25s",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jl2sc2715",
+          "company": "GlowUP (Demo)",
+          "customer": "Điện tử Tân Thành (Demo)",
+          "site": "sur7c37o0u",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jldk71s0j",
+          "company": "GlowUP (Demo)",
+          "customer": "Kho lạnh Minh Châu (Demo)",
+          "site": "sura36r4nh",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jlc1medcl",
+          "company": "GlowUP (Demo)",
+          "customer": "Gỗ nội thất Đông Phát (Demo)",
+          "site": "susbatr9ov",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jl1eon9co",
+          "company": "GlowUP (Demo)",
+          "customer": "Nước và môi trường Hưng Thịnh (Demo)",
+          "site": "sut5vppfge",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jltmirun0",
+          "company": "GlowUP (Demo)",
+          "customer": "Chế biến nông sản Việt Hưng (Demo)",
+          "site": "sut6lpio9q",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jl3b4hceg",
+          "company": "SHD Demo",
+          "customer": "DEMO - Nhà máy An Phú",
+          "site": "1d1i4srevk",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "4jk95926n6",
+          "company": "SHD Demo",
+          "customer": "DEMO - Nhà máy Bình Minh",
+          "site": "1d29316duu",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.manager.2@example.invalid",
+      "roles": [
+        "AIS Service Manager"
+      ],
+      "native_roles": [
+        "Stock User",
+        "Accounts User"
+      ],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "28hfl9o7i5",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.reviewer@example.invalid",
+      "roles": [
+        "AIS Knowledge Reviewer"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "28geg1u48a",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "28gte7mis6",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.customer.b@example.invalid",
+      "roles": [
+        "AIS Customer Portal"
+      ],
+      "native_roles": [],
+      "type": "Website User",
+      "grants": [
+        {
+          "name": "1d7f2eh5rl",
+          "company": "SHD Demo",
+          "customer": "DEMO - Nhà máy Bình Minh",
+          "site": "1d29316duu",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "1d7q1ds180",
+          "company": "SHD Demo",
+          "customer": "DEMO - Nhà máy Bình Minh",
+          "site": "1d29316duu",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.customer.a@example.invalid",
+      "roles": [
+        "AIS Customer Portal"
+      ],
+      "native_roles": [],
+      "type": "Website User",
+      "grants": [
+        {
+          "name": "1d69k8brat",
+          "company": "SHD Demo",
+          "customer": "DEMO - Nhà máy An Phú",
+          "site": "1d1i4srevk",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "1d6cc1s3nh",
+          "company": "SHD Demo",
+          "customer": "DEMO - Nhà máy An Phú",
+          "site": "1d1i4srevk",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.reviewer@example.invalid",
+      "roles": [
+        "AIS Knowledge Reviewer"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "1d6h5a4hck",
+          "company": "SHD Demo",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "1d66c1p0pn",
+          "company": "SHD Demo",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "1d5bhgbu6r",
+          "company": "SHD Demo",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.accounting@example.invalid",
+      "roles": [
+        "AIS Billing Accountant"
+      ],
+      "native_roles": [
+        "Accounts User"
+      ],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "1d559d9nbp",
+          "company": "SHD Demo",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "1d5df9nj53",
+          "company": "SHD Demo",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "1d5kc5a5b8",
+          "company": "SHD Demo",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.purchase@example.invalid",
+      "roles": [
+        "AIS Purchasing"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "1d59p2qrtn",
+          "company": "SHD Demo",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "1d45oi5ujp",
+          "company": "SHD Demo",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.keeper@example.invalid",
+      "roles": [
+        "AIS Warehouse Keeper"
+      ],
+      "native_roles": [
+        "Stock User"
+      ],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "1d4d1j4f0v",
+          "company": "SHD Demo",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "1d4f827n1o",
+          "company": "SHD Demo",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.tech@example.invalid",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "1d4951umfu",
+          "company": "SHD Demo",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Revoked",
+          "valid_until": null
+        },
+        {
+          "name": "qr81figska",
+          "company": "SHD Demo",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qr8b0v2meg",
+          "company": "SHD Demo",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qr7ra6s23t",
+          "company": "SHD Demo",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.dispatch@example.invalid",
+      "roles": [
+        "AIS Dispatcher"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "1d4d4fss44",
+          "company": "SHD Demo",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.manager@example.invalid",
+      "roles": [
+        "AIS Service Manager"
+      ],
+      "native_roles": [
+        "Stock Manager",
+        "Accounts User"
+      ],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "1d3tq65sad",
+          "company": "SHD Demo",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.tech.16@example.invalid",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "svqaul10hv",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Revoked",
+          "valid_until": null
+        },
+        {
+          "name": "qr85h0fa68",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qr8imqneb1",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qr8vlg3ucc",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.tech.15@example.invalid",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "svpv6s8l5m",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Revoked",
+          "valid_until": null
+        },
+        {
+          "name": "qr9otil44u",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qr9rjp85vh",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qr9jqhtohj",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.tech.14@example.invalid",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "svo5kn7o9k",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Revoked",
+          "valid_until": null
+        },
+        {
+          "name": "qr9fegbj50",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qr9c8gji5c",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qr9nc05c16",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.tech.13@example.invalid",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "svn80e39nh",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Revoked",
+          "valid_until": null
+        },
+        {
+          "name": "qrah78kbth",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qra4afr3mj",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qraqgajmkr",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.tech.12@example.invalid",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "svnok9k9v6",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Revoked",
+          "valid_until": null
+        },
+        {
+          "name": "qrbeccsft8",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrbqbsuucm",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrbr9q6sj6",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.tech.11@example.invalid",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "svmlv64qbj",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Revoked",
+          "valid_until": null
+        },
+        {
+          "name": "qrbbrmm8fp",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrb07bnm1f",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrbbmjnnne",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.tech.10@example.invalid",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "svleilc0cm",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Revoked",
+          "valid_until": null
+        },
+        {
+          "name": "qrc9af7me6",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrcj9hm6d9",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrcsp3c0cr",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.tech.09@example.invalid",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "svlk4qhlo1",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Revoked",
+          "valid_until": null
+        },
+        {
+          "name": "qrcb4jedfh",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrcgalt9rs",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrc1dagfri",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.tech.08@example.invalid",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "svkvbobquo",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Revoked",
+          "valid_until": null
+        },
+        {
+          "name": "qrdhk29hf9",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrd3r4rvgb",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrd2893juv",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.tech.07@example.invalid",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "svjl098o7l",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Revoked",
+          "valid_until": null
+        },
+        {
+          "name": "qreuhna02d",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrecvtmg93",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrd8acgju5",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.tech.06@example.invalid",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "svjjenuauo",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Revoked",
+          "valid_until": null
+        },
+        {
+          "name": "qreppili8j",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrehf2vn2t",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qreius9jlg",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.tech.05@example.invalid",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "sviiug2m56",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Revoked",
+          "valid_until": null
+        },
+        {
+          "name": "qrftslabcm",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrfqd5hd4i",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qre878tr0e",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.tech.04@example.invalid",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "svh6ddrnk0",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Revoked",
+          "valid_until": null
+        },
+        {
+          "name": "qrf04mooua",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrf1neo2dg",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrf8nr676l",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.tech.03@example.invalid",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "svgqgj8af8",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Revoked",
+          "valid_until": null
+        },
+        {
+          "name": "qrgbgsbth5",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrge0qpo6k",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrfstj9qp8",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.tech.02@example.invalid",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "svgtrnh8pq",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Revoked",
+          "valid_until": null
+        },
+        {
+          "name": "qrgbsgc2vd",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrgicf4hn1",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrgt6p981j",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.tech.01@example.invalid",
+      "roles": [
+        "AIS Field Technician"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "svfu7nvuqh",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Revoked",
+          "valid_until": null
+        },
+        {
+          "name": "qrhsu7corb",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Knowledge",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrhrcnel9j",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "qrhcj2c1em",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.customer.10@example.invalid",
+      "roles": [
+        "AIS Customer Portal"
+      ],
+      "native_roles": [],
+      "type": "Website User",
+      "grants": [
+        {
+          "name": "suulbfac2j",
+          "company": "GlowUP (Demo)",
+          "customer": "Chế biến nông sản Việt Hưng (Demo)",
+          "site": "sut6lpio9q",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "sutqvmt16c",
+          "company": "GlowUP (Demo)",
+          "customer": "Chế biến nông sản Việt Hưng (Demo)",
+          "site": "sut6lpio9q",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "sumam6ovb5",
+          "company": "GlowUP (Demo)",
+          "customer": "Chế biến nông sản Việt Hưng (Demo)",
+          "site": "sumtmg1gdr",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "sum4ftovc8",
+          "company": "GlowUP (Demo)",
+          "customer": "Chế biến nông sản Việt Hưng (Demo)",
+          "site": "sumtmg1gdr",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.customer.09@example.invalid",
+      "roles": [
+        "AIS Customer Portal"
+      ],
+      "native_roles": [],
+      "type": "Website User",
+      "grants": [
+        {
+          "name": "sut0ldf00s",
+          "company": "GlowUP (Demo)",
+          "customer": "Nước và môi trường Hưng Thịnh (Demo)",
+          "site": "sut5vppfge",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "sut59am9n0",
+          "company": "GlowUP (Demo)",
+          "customer": "Nước và môi trường Hưng Thịnh (Demo)",
+          "site": "sut5vppfge",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "sulp1s6f47",
+          "company": "GlowUP (Demo)",
+          "customer": "Nước và môi trường Hưng Thịnh (Demo)",
+          "site": "sulq1mv5eu",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "sulf0mo3vu",
+          "company": "GlowUP (Demo)",
+          "customer": "Nước và môi trường Hưng Thịnh (Demo)",
+          "site": "sulq1mv5eu",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.customer.08@example.invalid",
+      "roles": [
+        "AIS Customer Portal"
+      ],
+      "native_roles": [],
+      "type": "Website User",
+      "grants": [
+        {
+          "name": "sus4bde6ap",
+          "company": "GlowUP (Demo)",
+          "customer": "Gỗ nội thất Đông Phát (Demo)",
+          "site": "susbatr9ov",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "susifl10se",
+          "company": "GlowUP (Demo)",
+          "customer": "Gỗ nội thất Đông Phát (Demo)",
+          "site": "susbatr9ov",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "sulfrp3iu5",
+          "company": "GlowUP (Demo)",
+          "customer": "Gỗ nội thất Đông Phát (Demo)",
+          "site": "sukpf12pjg",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "sul24r6i5q",
+          "company": "GlowUP (Demo)",
+          "customer": "Gỗ nội thất Đông Phát (Demo)",
+          "site": "sukpf12pjg",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.customer.07@example.invalid",
+      "roles": [
+        "AIS Customer Portal"
+      ],
+      "native_roles": [],
+      "type": "Website User",
+      "grants": [
+        {
+          "name": "sus7hk0obb",
+          "company": "GlowUP (Demo)",
+          "customer": "Kho lạnh Minh Châu (Demo)",
+          "site": "sura36r4nh",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "surn1rge60",
+          "company": "GlowUP (Demo)",
+          "customer": "Kho lạnh Minh Châu (Demo)",
+          "site": "sura36r4nh",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "sukagmrlmd",
+          "company": "GlowUP (Demo)",
+          "customer": "Kho lạnh Minh Châu (Demo)",
+          "site": "suk5c5r2ms",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "sukegiqqnh",
+          "company": "GlowUP (Demo)",
+          "customer": "Kho lạnh Minh Châu (Demo)",
+          "site": "suk5c5r2ms",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.customer.06@example.invalid",
+      "roles": [
+        "AIS Customer Portal"
+      ],
+      "native_roles": [],
+      "type": "Website User",
+      "grants": [
+        {
+          "name": "surdu83852",
+          "company": "GlowUP (Demo)",
+          "customer": "Điện tử Tân Thành (Demo)",
+          "site": "sur7c37o0u",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "surappmnfi",
+          "company": "GlowUP (Demo)",
+          "customer": "Điện tử Tân Thành (Demo)",
+          "site": "sur7c37o0u",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "suj9v1orfm",
+          "company": "GlowUP (Demo)",
+          "customer": "Điện tử Tân Thành (Demo)",
+          "site": "suj10cg88c",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "suj7mk6ifh",
+          "company": "GlowUP (Demo)",
+          "customer": "Điện tử Tân Thành (Demo)",
+          "site": "suj10cg88c",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.customer.05@example.invalid",
+      "roles": [
+        "AIS Customer Portal"
+      ],
+      "native_roles": [],
+      "type": "Website User",
+      "grants": [
+        {
+          "name": "suqr4p45ah",
+          "company": "GlowUP (Demo)",
+          "customer": "Nhựa kỹ thuật Phú Hòa (Demo)",
+          "site": "suqf96t25s",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "suqftgiull",
+          "company": "GlowUP (Demo)",
+          "customer": "Nhựa kỹ thuật Phú Hòa (Demo)",
+          "site": "suqf96t25s",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "suj3rj9n12",
+          "company": "GlowUP (Demo)",
+          "customer": "Nhựa kỹ thuật Phú Hòa (Demo)",
+          "site": "sui4f482qi",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "suj9nrmrsf",
+          "company": "GlowUP (Demo)",
+          "customer": "Nhựa kỹ thuật Phú Hòa (Demo)",
+          "site": "sui4f482qi",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.customer.04@example.invalid",
+      "roles": [
+        "AIS Customer Portal"
+      ],
+      "native_roles": [],
+      "type": "Website User",
+      "grants": [
+        {
+          "name": "supukbmnrv",
+          "company": "GlowUP (Demo)",
+          "customer": "Dệt may Nam Việt (Demo)",
+          "site": "supq2e8n86",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "supuvb6kr4",
+          "company": "GlowUP (Demo)",
+          "customer": "Dệt may Nam Việt (Demo)",
+          "site": "supq2e8n86",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "sui8ive77o",
+          "company": "GlowUP (Demo)",
+          "customer": "Dệt may Nam Việt (Demo)",
+          "site": "suim6t1ff9",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "suiapdd6g8",
+          "company": "GlowUP (Demo)",
+          "customer": "Dệt may Nam Việt (Demo)",
+          "site": "suim6t1ff9",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.customer.03@example.invalid",
+      "roles": [
+        "AIS Customer Portal"
+      ],
+      "native_roles": [],
+      "type": "Website User",
+      "grants": [
+        {
+          "name": "suoibi9uft",
+          "company": "GlowUP (Demo)",
+          "customer": "Cơ khí Hải Sơn (Demo)",
+          "site": "suoikq652k",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "suovs0vn8m",
+          "company": "GlowUP (Demo)",
+          "customer": "Cơ khí Hải Sơn (Demo)",
+          "site": "suoikq652k",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "suh53lemfl",
+          "company": "GlowUP (Demo)",
+          "customer": "Cơ khí Hải Sơn (Demo)",
+          "site": "suhmjh14i3",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "suhjif5tvh",
+          "company": "GlowUP (Demo)",
+          "customer": "Cơ khí Hải Sơn (Demo)",
+          "site": "suhmjh14i3",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.customer.02@example.invalid",
+      "roles": [
+        "AIS Customer Portal"
+      ],
+      "native_roles": [],
+      "type": "Website User",
+      "grants": [
+        {
+          "name": "suofd9rev4",
+          "company": "GlowUP (Demo)",
+          "customer": "Thực phẩm Bình An (Demo)",
+          "site": "sunec2976n",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "suoqgo8m1k",
+          "company": "GlowUP (Demo)",
+          "customer": "Thực phẩm Bình An (Demo)",
+          "site": "sunec2976n",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "suhkf55ihu",
+          "company": "GlowUP (Demo)",
+          "customer": "Thực phẩm Bình An (Demo)",
+          "site": "sugb3jlmbu",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "suh23efc95",
+          "company": "GlowUP (Demo)",
+          "customer": "Thực phẩm Bình An (Demo)",
+          "site": "sugb3jlmbu",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.customer.01@example.invalid",
+      "roles": [
+        "AIS Customer Portal"
+      ],
+      "native_roles": [],
+      "type": "Website User",
+      "grants": [
+        {
+          "name": "sunk5ar0nj",
+          "company": "GlowUP (Demo)",
+          "customer": "Bao bì An Phúc (Demo)",
+          "site": "sundou64v3",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "sunf7n6al3",
+          "company": "GlowUP (Demo)",
+          "customer": "Bao bì An Phúc (Demo)",
+          "site": "sundou64v3",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "suftt8lj53",
+          "company": "GlowUP (Demo)",
+          "customer": "Bao bì An Phúc (Demo)",
+          "site": "sue05q314s",
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "suegj9rhec",
+          "company": "GlowUP (Demo)",
+          "customer": "Bao bì An Phúc (Demo)",
+          "site": "sue05q314s",
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.accounting@example.invalid",
+      "roles": [
+        "AIS Billing Accountant"
+      ],
+      "native_roles": [
+        "Accounts User"
+      ],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "su6oiti0b5",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "su6i30r4i3",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "su6vm30bpk",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Finance",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.purchase@example.invalid",
+      "roles": [
+        "AIS Purchasing"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "su6q6ch6ep",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "su5kah6u7l",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.keeper@example.invalid",
+      "roles": [
+        "AIS Warehouse Keeper"
+      ],
+      "native_roles": [
+        "Stock User"
+      ],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "su5ablfc5e",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Service",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        },
+        {
+          "name": "su5atnc81o",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "Inventory",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.dispatch.2@example.invalid",
+      "roles": [
+        "AIS Dispatcher"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "su4dnf8o0c",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.dispatch.1@example.invalid",
+      "roles": [
+        "AIS Dispatcher"
+      ],
+      "native_roles": [],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "su3ircg2pf",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "demo.ops.manager@example.invalid",
+      "roles": [
+        "AIS Service Manager"
+      ],
+      "native_roles": [
+        "Stock User",
+        "Accounts User"
+      ],
+      "type": "System User",
+      "grants": [
+        {
+          "name": "su13d35cjf",
+          "company": "GlowUP (Demo)",
+          "customer": null,
+          "site": null,
+          "warehouse": null,
+          "resource_type": "All",
+          "actions": "read,operate",
+          "status": "Active",
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "user": "Administrator",
+      "roles": [
+        "AIS Field Technician",
+        "AIS Customer Portal",
+        "AIS Purchasing",
+        "AIS Dispatcher",
+        "AIS Billing Accountant",
+        "AIS Knowledge Reviewer",
+        "AIS Service Manager",
+        "AIS Warehouse Keeper"
+      ],
+      "native_roles": [
+        "Stock Manager",
+        "Stock User",
+        "Accounts User",
+        "Accounts Manager",
+        "System Manager"
+      ],
+      "type": "System User",
+      "grants": []
+    }
+  ],
+  "commands": {
+    "register": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Field Technician",
+        "AIS Knowledge Reviewer",
+        "AIS Service Manager"
+      ]
+    },
+    "activate": {
+      "roles": [
+        "AIS Knowledge Reviewer",
+        "AIS Service Manager"
+      ]
+    },
+    "revoke": {
+      "roles": [
+        "AIS Knowledge Reviewer",
+        "AIS Service Manager"
+      ]
+    },
+    "receive_request": {
+      "roles": [
+        "AIS Customer Portal",
+        "AIS Dispatcher",
+        "AIS Service Manager"
+      ]
+    },
+    "triage": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Service Manager"
+      ]
+    },
+    "acknowledge": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Service Manager"
+      ]
+    },
+    "create_work_order": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Service Manager"
+      ]
+    },
+    "assign": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Service Manager"
+      ]
+    },
+    "start_visit": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Field Technician",
+        "AIS Service Manager"
+      ]
+    },
+    "finish_visit": {
+      "roles": [
+        "AIS Field Technician",
+        "AIS Service Manager"
+      ]
+    },
+    "log_time": {
+      "roles": [
+        "AIS Field Technician",
+        "AIS Service Manager"
+      ]
+    },
+    "restore": {
+      "roles": [
+        "AIS Field Technician",
+        "AIS Service Manager"
+      ]
+    },
+    "accept_work": {
+      "roles": [
+        "AIS Customer Portal",
+        "AIS Dispatcher",
+        "AIS Service Manager"
+      ]
+    },
+    "close_request": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Service Manager"
+      ]
+    },
+    "wait": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Service Manager"
+      ]
+    },
+    "end_wait": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Service Manager"
+      ]
+    },
+    "classify_callback": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Service Manager"
+      ]
+    },
+    "correct_restoration": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Service Manager"
+      ]
+    },
+    "generate_pm": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Service Manager"
+      ]
+    },
+    "postpone_pm": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Service Manager"
+      ]
+    },
+    "complete_pm": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Field Technician",
+        "AIS Service Manager"
+      ]
+    },
+    "classify_finding": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Service Manager"
+      ]
+    },
+    "search_knowledge": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Field Technician",
+        "AIS Knowledge Reviewer",
+        "AIS Service Manager"
+      ]
+    },
+    "declare_materials": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Service Manager"
+      ]
+    },
+    "available_stock": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Field Technician",
+        "AIS Service Manager",
+        "AIS Warehouse Keeper"
+      ]
+    },
+    "reserve": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Service Manager",
+        "AIS Warehouse Keeper"
+      ]
+    },
+    "release_reservation": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Service Manager",
+        "AIS Warehouse Keeper"
+      ]
+    },
+    "consume": {
+      "roles": [
+        "AIS Field Technician",
+        "AIS Service Manager",
+        "AIS Warehouse Keeper"
+      ]
+    },
+    "transfer_reserved": {
+      "roles": [
+        "AIS Service Manager",
+        "AIS Warehouse Keeper"
+      ]
+    },
+    "return_unused_material": {
+      "roles": [
+        "AIS Service Manager",
+        "AIS Warehouse Keeper"
+      ]
+    },
+    "create_demand": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Purchasing",
+        "AIS Service Manager"
+      ]
+    },
+    "requisition": {
+      "roles": [
+        "AIS Purchasing",
+        "AIS Service Manager"
+      ]
+    },
+    "prepare_purchase_order": {
+      "roles": [
+        "AIS Purchasing",
+        "AIS Service Manager"
+      ]
+    },
+    "approve_purchase_order": {
+      "roles": [
+        "AIS Service Manager"
+      ]
+    },
+    "receive_purchase": {
+      "roles": [
+        "AIS Service Manager",
+        "AIS Warehouse Keeper"
+      ]
+    },
+    "propose_estimate": {
+      "roles": [
+        "AIS Billing Accountant",
+        "AIS Dispatcher",
+        "AIS Service Manager"
+      ]
+    },
+    "decide_estimate": {
+      "roles": [
+        "AIS Customer Portal",
+        "AIS Service Manager"
+      ]
+    },
+    "reconcile_charge": {
+      "roles": [
+        "AIS Billing Accountant",
+        "AIS Service Manager"
+      ]
+    },
+    "prepare_invoice": {
+      "roles": [
+        "AIS Billing Accountant",
+        "AIS Service Manager"
+      ]
+    },
+    "abandon_draft_invoice": {
+      "roles": [
+        "AIS Billing Accountant",
+        "AIS Service Manager"
+      ]
+    },
+    "cancel_service_invoice": {
+      "roles": [
+        "AIS Service Manager"
+      ]
+    },
+    "snapshot_kpis": {
+      "roles": [
+        "AIS Billing Accountant",
+        "AIS Service Manager"
+      ]
+    },
+    "create_stock_count": {
+      "roles": [
+        "AIS Service Manager",
+        "AIS Warehouse Keeper"
+      ]
+    },
+    "prepare_stock_review": {
+      "roles": [
+        "AIS Service Manager",
+        "AIS Warehouse Keeper"
+      ]
+    },
+    "review_stock_reconciliation": {
+      "roles": [
+        "AIS Service Manager"
+      ]
+    },
+    "revise_stock_review": {
+      "roles": [
+        "AIS Service Manager"
+      ]
+    },
+    "allocate_demand_supply": {
+      "roles": [
+        "AIS Dispatcher",
+        "AIS Purchasing",
+        "AIS Service Manager",
+        "AIS Warehouse Keeper"
+      ]
+    },
+    "update_demand_eta": {
+      "roles": [
+        "AIS Purchasing",
+        "AIS Service Manager"
+      ]
+    },
+    "close_remaining_demand": {
+      "roles": [
+        "AIS Service Manager"
+      ]
+    },
+    "prepare_supplementary_purchase": {
+      "roles": [
+        "AIS Purchasing",
+        "AIS Service Manager"
+      ]
+    },
+    "approve_supplementary_purchase": {
+      "roles": [
+        "AIS Service Manager"
+      ]
+    },
+    "return_rejected_purchase": {
+      "roles": [
+        "AIS Service Manager",
+        "AIS Warehouse Keeper"
+      ]
+    },
+    "refresh_purchase_decision": {
+      "roles": [
+        "AIS Purchasing",
+        "AIS Service Manager"
+      ]
+    },
+    "close_purchase_supply": {
+      "roles": [
+        "AIS Service Manager"
+      ]
+    },
+    "submit_service_invoice": {
+      "roles": [
+        "AIS Billing Accountant",
+        "AIS Service Manager"
+      ]
+    },
+    "receive_service_payment": {
+      "roles": [
+        "AIS Billing Accountant",
+        "AIS Service Manager"
+      ]
+    },
+    "set_workspace_roles": {
+      "roles": [
+        "AIS Service Manager",
+        "System Manager"
+      ]
+    }
+  }
+}

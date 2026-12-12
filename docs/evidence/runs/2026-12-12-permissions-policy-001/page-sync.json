@@ -1,0 +1,149 @@
+{
+  "at": "2026-12-12T08:44:18.635076+00:00",
+  "page_changes": [
+    "shd-administration",
+    "shd-case",
+    "shd-dispatch",
+    "shd-finance",
+    "shd-home",
+    "shd-intake",
+    "shd-knowledge",
+    "shd-knowledge-catalog",
+    "shd-kpi",
+    "shd-maintenance",
+    "shd-materials",
+    "shd-purchasing"
+  ],
+  "second_run_changes": [],
+  "matrix": {
+    "Administrator": {
+      "access": {
+        "customer": false,
+        "tech": true,
+        "ops": true
+      },
+      "modules": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ]
+    },
+    "demo.manager@example.invalid": {
+      "access": {
+        "customer": false,
+        "tech": true,
+        "ops": true
+      },
+      "modules": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ]
+    },
+    "demo.tech@example.invalid": {
+      "access": {
+        "customer": false,
+        "tech": true,
+        "ops": false
+      },
+      "modules": [],
+      "counts": {
+        "SHD Work Order": 5,
+        "SHD Equipment": 1,
+        "SHD Request": 4,
+        "SHD Site": 1,
+        "SHD PM Occurrence": 1,
+        "SHD Reservation": 3
+      },
+      "detail": {
+        "id": "1voaenknjv",
+        "actions": [
+          "finish_visit"
+        ],
+        "holds": 2,
+        "uses": 2
+      }
+    },
+    "demo.dispatch@example.invalid": {
+      "access": {
+        "customer": false,
+        "tech": false,
+        "ops": true
+      },
+      "modules": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M08",
+        "M09"
+      ]
+    },
+    "demo.keeper@example.invalid": {
+      "access": {
+        "customer": false,
+        "tech": false,
+        "ops": true
+      },
+      "modules": [
+        "M05",
+        "M06"
+      ]
+    },
+    "demo.purchase@example.invalid": {
+      "access": {
+        "customer": false,
+        "tech": false,
+        "ops": true
+      },
+      "modules": [
+        "M06"
+      ]
+    },
+    "demo.accounting@example.invalid": {
+      "access": {
+        "customer": false,
+        "tech": false,
+        "ops": true
+      },
+      "modules": [
+        "M07",
+        "M08"
+      ]
+    },
+    "demo.reviewer@example.invalid": {
+      "access": {
+        "customer": false,
+        "tech": false,
+        "ops": true
+      },
+      "modules": [
+        "M09"
+      ]
+    },
+    "demo.customer.a@example.invalid": {
+      "access": {
+        "customer": true,
+        "tech": false,
+        "ops": false
+      },
+      "modules": []
+    }
+  }
+}

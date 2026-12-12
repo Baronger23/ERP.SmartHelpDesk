@@ -1,0 +1,286 @@
+{
+  "run_id": "2026-12-12-permissions-ui-audit-001",
+  "started_at": "2026-12-12T07:49:24.045318+00:00",
+  "finished_at": "2026-12-12T08:17:48.367921+00:00",
+  "task_ids": [
+    "RW04",
+    "RW05",
+    "RW06",
+    "RW07",
+    "RW09",
+    "RW10",
+    "RW12",
+    "RW13",
+    "C01-permissions",
+    "C03-permissions"
+  ],
+  "code_ref": {
+    "base_sha": "747a25af190aeb31ae8e2d9bcb15c1930fb9c359",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "patch": "tested-source.patch",
+    "patch_sha256": "e67422219a5eb8020699a7e52ad99405515ffa63958e36d5fa0c538d6d3e6300",
+    "manifest": "tested-source-manifest.json",
+    "before_manifest": "source-before.json"
+  },
+  "layer": [
+    "native",
+    "http",
+    "browser",
+    "offline",
+    "documentation"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "os": "Windows + Ubuntu WSL",
+    "python": "3.14.10",
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "browser": "Chrome 158.0.0.0",
+    "browser_connection": "Chrome DevTools MCP, isolated contexts shd-permissions-audit and shd-audit-guest, verified actual site and actor",
+    "viewports": [
+      "1440x1000",
+      "390x844 mobile/touch emulation"
+    ]
+  },
+  "commands": [
+    {
+      "command": "WSL bench Python shd_permissions_native_audit.py before/after/final",
+      "exit_code": 0,
+      "logs": [
+        "native-before.json",
+        "native-after.json",
+        "native-final.json"
+      ]
+    },
+    {
+      "command": "WSL bench Python shd_native_write_guard_matrix.py",
+      "exit_code": 0,
+      "log_ref": "native-write-guard-matrix.json"
+    },
+    {
+      "command": "WSL bench Python shd_material_reference_regression.py",
+      "exit_code": 0,
+      "log_ref": "material-reference-regression.json"
+    },
+    {
+      "command": "WSL bench Python shd_permission_regression.py",
+      "exit_code": 0,
+      "log_ref": "native-regression.json"
+    },
+    {
+      "command": "WSL fresh consume without native Stock User, transaction rollback",
+      "exit_code": 0,
+      "log_ref": "tech-no-stock-role-probe.json"
+    },
+    {
+      "command": "WSL fresh purchase/approval/receipt with minimal native roles, transaction rollback",
+      "exit_code": 0,
+      "log_ref": "purchase-no-accounts-probe.json"
+    },
+    {
+      "command": "demo_permissions.restrict_technicians and restrict_finance_roles, repeat check, commit only intended configuration",
+      "exit_code": 0,
+      "logs": [
+        "technician-role-fix.json",
+        "finance-role-fix-initial.json",
+        "finance-role-fix.json"
+      ]
+    },
+    {
+      "command": "Chrome DevTools navigate/snapshot/computed CSS/network/evaluate/screenshot",
+      "exit_code": 0,
+      "log_ref": "steps.json"
+    },
+    {
+      "command": "node scripts/tests/test_operations_ui.cjs",
+      "exit_code": 0,
+      "log_ref": "check-0.json"
+    },
+    {
+      "command": "node scripts/tests/test_input_assist_ui.cjs",
+      "exit_code": 0,
+      "log_ref": "check-1.json"
+    },
+    {
+      "command": "node scripts/tests/check_c_ui.cjs",
+      "exit_code": 0,
+      "actual": "23 checks, including five material-reference cache regressions"
+    },
+    {
+      "command": "node design.md lint DESIGN.md",
+      "exit_code": 0,
+      "log_ref": "check-3.json"
+    },
+    {
+      "command": "node --check ops.js/delivery.js/c_ui.js; Python AST for five changed modules",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "log_ref": "docs-check.json"
+    },
+    {
+      "command": "node scripts/tests/check_c_ui.cjs (final)",
+      "exit_code": 0,
+      "log_ref": "check-c-ui-final.json"
+    }
+  ],
+  "results": [
+    {
+      "id": "ROLE-COMMAND-SOURCE-SCOPE",
+      "status": "PASS",
+      "expected": "Unauthorized commands, sources, scopes and revoked/expired/read-only grants rejected",
+      "actual": {
+        "checks": 4719,
+        "passed": 4719,
+        "enabled_ais_users_including_admin": 47,
+        "guest_also_tested": true,
+        "business_commands": 57
+      },
+      "artifacts": [
+        "native-final.json"
+      ]
+    },
+    {
+      "id": "NATIVE-SHD-ACL",
+      "status": "PASS",
+      "expected": "SHD writes and exports use authorized workflows",
+      "actual": {
+        "checks": 13846,
+        "actors": 46,
+        "doctypes": 43,
+        "operations": [
+          "create",
+          "write",
+          "delete",
+          "submit",
+          "cancel",
+          "export",
+          "print"
+        ]
+      },
+      "artifacts": [
+        "native-write-guard-matrix.json"
+      ]
+    },
+    {
+      "id": "MATERIAL-REFERENCE",
+      "status": "PASS",
+      "expected": "Material labels use one authorized WO and expose no prices; native select projects permitted fields only",
+      "actual": {
+        "checks": 93,
+        "success": true
+      },
+      "artifacts": [
+        "material-reference-regression.json"
+      ]
+    },
+    {
+      "id": "ROUTING-FINANCE-REGRESSION",
+      "status": "PASS",
+      "expected": "Role/source/routing and finance GL, replay and payment guards retained",
+      "actual": {
+        "routing_checks": 50,
+        "finance_checks": 14,
+        "transactions_rolled_back": true
+      },
+      "artifacts": [
+        "native-regression.json"
+      ]
+    },
+    {
+      "id": "MINIMAL-NATIVE-ROLE-FLOWS",
+      "status": "PASS",
+      "expected": "Technician consumes assigned material, purchaser prepares PO and keeper receives without broad native roles",
+      "actual": "Fresh intent/records in MariaDB rollback, native stock and purchasing documents created then rolled back",
+      "artifacts": [
+        "tech-no-stock-role-probe.json",
+        "purchase-no-accounts-probe.json"
+      ]
+    },
+    {
+      "id": "BROWSER-FINAL",
+      "status": "PASS",
+      "expected": "Eight AIS roles plus Admin/Guest, ten modules, mobile and denial routes verified through Chrome DevTools",
+      "actual": {
+        "screenshots": 68,
+        "initial_failures_retained": [
+          "UI-M02-BEFORE",
+          "06-manager-M03",
+          "15-manager-M03-final",
+          "18-tech-stock-assigned-case"
+        ],
+        "fixed_by": [
+          "02-tech-M02-after",
+          "16-manager-M03-final",
+          "19-tech-stock-assigned-fixed",
+          "24-mobile-M03-final"
+        ]
+      },
+      "artifacts": [
+        "steps.json"
+      ]
+    },
+    {
+      "id": "DATA-PRESERVATION",
+      "status": "PASS",
+      "expected": "Business stock/accounting and auth unchanged except explicitly audited grant normalization",
+      "actual": {
+        "changed_tables": [
+          "SHD Access Grant",
+          "SHD Event",
+          "SHD Command"
+        ],
+        "expected_configuration_and_audit": [
+          "SHD Access Grant",
+          "SHD Command",
+          "SHD Event"
+        ],
+        "business_tables_unchanged": true,
+        "auth_unchanged": true,
+        "row_deltas": {
+          "SHD Access Grant": 51,
+          "SHD Event": 68,
+          "SHD Command": 68
+        },
+        "tables": 52,
+        "rows": 33855
+      },
+      "artifacts": [
+        "preservation-final.json",
+        "workspace-preservation.json"
+      ]
+    },
+    {
+      "id": "DOCUMENTATION-AND-DESIGN",
+      "status": "PASS",
+      "actual": "31 managed documents passed docs checker; design lint 0 errors/0 warnings; JS/Python syntax and diff checks passed",
+      "artifacts": [
+        "docs-check.json",
+        "check-c-ui-final.json",
+        "check-3.json"
+      ]
+    }
+  ],
+  "limitations": [
+    "Permission matrix and UI regression are not full browser UAT of every lifecycle/state combination of M01-M10.",
+    "Native ACL matrix calls real Frappe/MariaDB permission evaluation; it does not submit 13,846 separate HTTP writes.",
+    "Native list scope sample is bounded to 100 rows per doctype/actor; specific negative and transactional cases cover additional boundaries.",
+    "Initial native-before contains failures, including an incorrect Administrator expectation and a zero-masked cost field presence check; details retained without claiming all were independent vulnerabilities.",
+    "Native Item select can return HTTP200 with price fields omitted. A missing Item read role is not by itself an HTTP403 expectation for a select-only list.",
+    "Two initial purchasing fixture attempts omitted entitlement/used old arguments and are preserved as harness errors; successful fresh rollback follows.",
+    "The first direct screenshot file write was denied by MCP workspace roots. Unmodified MCP image blocks were saved using workspace filesystem tools; screenshots are actual browser captures.",
+    "Source snapshots for earlier runs remain unchanged. All pre-existing workspace files outside the explicit changed set matched the saved manifest.",
+    "Mobile is browser emulation, not physical touch or screen-reader certification. MFA/SSO and ERP documents outside SHD origins were not newly certified.",
+    "No business workflow sample writes were committed; persistent changes are only intended native user roles and 17 broad grants replaced through 51 new grants, 68 receipts and 68 events."
+  ],
+  "overall_status": "PASS",
+  "diagnostics": "harness-diagnostics.json"
+}

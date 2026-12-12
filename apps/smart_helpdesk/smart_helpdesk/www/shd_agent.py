@@ -1,11 +1,12 @@
+from urllib.parse import urlencode
 import frappe
-from smart_helpdesk.agent_policy import staff_intents_for
+from smart_helpdesk.workspaces import access, redirect, require
 
 
 def get_context(context):
-    context.no_cache=1
-    if frappe.session.user=="Guest":
-        frappe.local.flags.redirect_location="/login?redirect-to=/shd_agent"
-        raise frappe.Redirect
-    context.title="Trợ lý nghiệp vụ"
-    context.named_staff=bool(staff_intents_for(frappe.session.user, set(frappe.get_roles())))
+    context.no_cache = 1
+    require("ops")
+    area = "tech" if access()["tech"] else "ops"
+    query = {key: value for key, value in frappe.form_dict.items() if key in {"knowledge", "page", "generation", "run"}}
+    query["view"] = "assistant"
+    redirect("/" + area + "?" + urlencode(query))

@@ -1,0 +1,27 @@
+{% extends "templates/web.html" %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block banner %}{% endblock %}
+{% block style %}
+<link rel="stylesheet" href="/assets/smart_helpdesk/css/staff_workspace.css?v=1.5">
+<link rel="stylesheet" href="/assets/smart_helpdesk/css/workspaces.css?v=2">
+<link rel="stylesheet" href="/assets/smart_helpdesk/css/agent_chat.css?v=1">
+{% endblock %}
+{% block content %}
+<div class="shd-workspace shd-web-app" lang="vi" data-ops-access="{{ 1 if workspace_access.ops else 0 }}">
+<a class="shd-skip" href="#shd-main">Đến nội dung chính</a>
+<aside class="shd-sidebar" id="workspace-nav">
+  <a class="shd-brand" href="/app-entry"><span class="shd-brand-mark" aria-hidden="true">AIS</span><strong>Smart HelpDesk</strong></a>
+  <p class="shd-area-label">{% block area_label %}{% endblock %}</p>
+  <nav class="shd-nav" aria-label="Điều hướng nghiệp vụ">{% block workspace_nav %}{% endblock %}</nav>
+  <div class="shd-session">{% block workspace_switch %}{% endblock %}<div class="shd-account"><span class="shd-account-name">{{ full_name | e }}</span><button class="shd-signout" type="button" data-logout>Đăng xuất</button></div></div>
+</aside>
+<div class="shd-app-body"><header class="shd-app-topbar"><button type="button" id="workspace-toggle" aria-controls="workspace-nav" aria-expanded="false">Menu</button><span>Dịch vụ bảo trì công nghiệp</span><a href="/app-entry">Không gian của tôi</a></header><main class="shd-app" id="shd-main" tabindex="-1" {% block shd_attributes %}{% endblock %}>{% block workspace_content %}{% endblock %}</main></div>
+{% if named_staff %}{% include "templates/includes/shd_chat.html" %}{% endif %}
+</div>
+{% endblock %}
+{% block script %}
+<script src="/assets/smart_helpdesk/js/staff_common.js?v=5"></script>
+<script src="/assets/smart_helpdesk/js/workspace_shell.js?v=2"></script>
+{% if named_staff %}<script src="/assets/smart_helpdesk/js/agent_chat.js?v=1.2"></script>{% endif %}
+{% endblock %}

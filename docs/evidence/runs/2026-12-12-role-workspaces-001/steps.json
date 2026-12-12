@@ -1,0 +1,27 @@
+[
+  {
+    "case_id": "RW01-login",
+    "step_id": 1,
+    "timestamp": "2026-12-12T07:09:34.145Z",
+    "actor": "Guest",
+    "role": "Guest",
+    "route": "http://localhost:8002/login?redirect-to=%2Fapp-entry",
+    "purpose": "Kiểm tra một điểm đăng nhập chung cho ba nhóm người dùng",
+    "action": "Mở và đọc giao diện với dữ liệu tổng hợp",
+    "expected": "Hiển thị form đăng nhập native và mô tả ba khu vực",
+    "actual": {
+      "headings": [
+        "Một tài khoản.Đúng không gian làm việc."
+      ],
+      "overflow": false,
+      "desk_links": [],
+      "error": "",
+      "ids": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/RW01-login.png"
+  }
+]

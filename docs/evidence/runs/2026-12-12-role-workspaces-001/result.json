@@ -1,0 +1,59 @@
+{
+  "run_id": "2026-12-12-role-workspaces-001",
+  "started_at": "2026-12-12T07:09:34.145Z",
+  "finished_at": "2026-12-12T07:09:34.145Z",
+  "task_ids": [
+    "RW01"
+  ],
+  "code_ref": {
+    "base_sha": "747a25af190aeb31ae8e2d9bcb15c1930fb9c359",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "artifact": "harness/",
+    "limitation": "Intermediate dirty product patch was not captured at run start. Final product snapshot is in run009; do not equate it with every intermediate run."
+  },
+  "layer": [
+    "browser"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "browser": "Isolated Microsoft Edge via Playwright; existing Edge MCP connection timed out"
+  },
+  "commands": [
+    {
+      "command": "node harness/workspace-browser.cjs",
+      "exit_code": 1,
+      "log_ref": "browser.json"
+    }
+  ],
+  "results": [
+    {
+      "id": "RW01-login",
+      "status": "PASS",
+      "expected": "Hiển thị form đăng nhập native và mô tả ba khu vực",
+      "actual": {
+        "headings": [
+          "Một tài khoản.Đúng không gian làm việc."
+        ],
+        "overflow": false,
+        "desk_links": [],
+        "error": "",
+        "ids": []
+      },
+      "artifact": "screenshots/RW01-login.png"
+    },
+    {
+      "id": "RW02",
+      "status": "FAIL",
+      "expected": "Complete the intended case without the failure described",
+      "actual": "Login navigated to /app-entry without controller: Frappe converts hyphens to underscores for Python modules. Renamed app-entry.py to app_entry.py. Failed navigation screenshot was not captured."
+    }
+  ],
+  "steps_ref": "steps.json",
+  "limitations": [
+    "Intermediate harness failures may lack a screenshot at timeout; completed cases were not replayed to fill missing images.",
+    "Raw browser.json success covers captured layout checks only and is overridden by this run result when a subsequent tool/case failed."
+  ],
+  "overall_status": "FAIL"
+}

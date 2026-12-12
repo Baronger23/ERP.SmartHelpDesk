@@ -1,0 +1,104 @@
+[
+  {
+    "case_id": "LOGIN-ROOT",
+    "step_id": 1,
+    "timestamp": "2026-12-12T12:54:30.476154+07:00",
+    "actor": "Guest",
+    "route": "/login?redirect-to=/desk",
+    "purpose": "Mở form đăng nhập để xác nhận đường vào tự nhiên của người dùng",
+    "action": "Mở trang đăng nhập",
+    "expected": "Form Email/Password hiển thị",
+    "actual": "Form hiển thị; phần điền mật khẩu được lược khỏi ảnh",
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "default:desktop:home_page"
+    ],
+    "screenshot": "screenshots/06-login-before-retry.png"
+  },
+  {
+    "case_id": "LOGIN-ROOT",
+    "step_id": 2,
+    "timestamp": "2026-12-12T12:54:30.476154+07:00",
+    "actor": "Administrator",
+    "route": "/desk",
+    "purpose": "Xác nhận đăng nhập đưa tới Desk có nội dung",
+    "action": "Điền credential riêng qua form và bấm Continue, quan sát 15 giây",
+    "expected": "Launcher hiển thị và trang giữ ổn định",
+    "actual": "Launcher có Smart Helpdesk; không có điều hướng tự động trong 15 giây",
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "default:desktop:home_page"
+    ],
+    "screenshot": "screenshots/03-after-login.png"
+  },
+  {
+    "case_id": "DIRECT-ROOT",
+    "step_id": 3,
+    "timestamp": "2026-12-12T12:54:30.477159+07:00",
+    "actor": "Administrator",
+    "route": "/desk",
+    "purpose": "Xác nhận mở trực tiếp địa chỉ người dùng báo lỗi",
+    "action": "Điều hướng /desk và quan sát 15 giây",
+    "expected": "Desk có nội dung và giữ ổn định",
+    "actual": "Launcher hiển thị, không điều hướng tự động trong 15 giây",
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "default:desktop:home_page"
+    ],
+    "screenshot": "screenshots/04-direct-desk.png"
+  },
+  {
+    "case_id": "SHD-REGRESSION",
+    "step_id": 4,
+    "timestamp": "2026-12-12T12:54:30.477159+07:00",
+    "actor": "Administrator",
+    "route": "/desk/smart-helpdesk",
+    "purpose": "Kiểm màn chính nghiệp vụ sau sửa cấu hình khởi tạo",
+    "action": "Mở workspace Smart Helpdesk",
+    "expected": "Workspace hiển thị M01–M10",
+    "actual": "Header và các liên kết nghiệp vụ hiển thị, không có pageerror",
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "default:desktop:home_page"
+    ],
+    "screenshot": "screenshots/05-smart-helpdesk.png"
+  },
+  {
+    "case_id": "ROOT-CONFIRMED",
+    "step_id": 5,
+    "timestamp": "2026-12-12T12:54:30.478159+07:00",
+    "actor": "Administrator",
+    "route": "/desk",
+    "purpose": "Kiểm router với vai trò quản trị và quản lý",
+    "action": "Phiên test riêng được xác thực, mở /desk và quan sát",
+    "expected": "Launcher hiển thị, không tải wizard hay tự điều hướng",
+    "actual": "Launcher visible; 15 giây, 0 automatic navigation, 0 setup wizard request, 0 pageerror",
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "default:desktop:home_page"
+    ],
+    "screenshot": "screenshots/09-admin-root-confirmed.png"
+  },
+  {
+    "case_id": "ROOT-CONFIRMED",
+    "step_id": 6,
+    "timestamp": "2026-12-12T12:54:30.478159+07:00",
+    "actor": "demo.ops.manager@example.invalid",
+    "route": "/desk",
+    "purpose": "Kiểm router với vai trò quản trị và quản lý",
+    "action": "Phiên test riêng được xác thực, mở /desk và quan sát",
+    "expected": "Launcher hiển thị, không tải wizard hay tự điều hướng",
+    "actual": "Launcher visible; 5 giây, 0 automatic navigation, 0 setup wizard request, 0 pageerror",
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost",
+      "default:desktop:home_page"
+    ],
+    "screenshot": "screenshots/10-manager-root-confirmed.png"
+  }
+]

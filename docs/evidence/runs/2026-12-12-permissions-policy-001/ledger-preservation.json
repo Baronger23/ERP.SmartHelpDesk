@@ -1,0 +1,141 @@
+{
+  "timestamp": "2026-12-12T09:17:30.210325+00:00",
+  "checks": {
+    "one_use": true,
+    "assigned_visit_reservation": true,
+    "tech_actor": true,
+    "submitted_stock_issue": true,
+    "single_stock_movement": true,
+    "stock_balance": true,
+    "reservation_balance": true,
+    "gl_balanced": true,
+    "no_old_rows_deleted": true,
+    "old_rows_unchanged_except_selected_bin": true,
+    "auth_unchanged": true,
+    "no_new_grants_or_roles": true,
+    "no_new_finance_documents": true
+  },
+  "success": true,
+  "fixture": {
+    "request": "44cfatq21q",
+    "work_order": "44h8n6i83s",
+    "reservation": "44kibthusl",
+    "visit": "44l8u5c1j5",
+    "equipment": "1d1rr2gaag",
+    "item": "DEMO-FILTER-001",
+    "warehouse": "DEMO Kho chính - SDM",
+    "quantity": 2,
+    "actual_before": 16.0,
+    "original_tables_unchanged_before_fixture": true,
+    "auth_unchanged": true,
+    "actors": [
+      "demo.dispatch@example.invalid",
+      "demo.keeper@example.invalid",
+      "demo.tech@example.invalid"
+    ]
+  },
+  "use": {
+    "name": "4d48r60sbe",
+    "owner": "demo.tech@example.invalid",
+    "visit": "44l8u5c1j5",
+    "reservation": "44kibthusl",
+    "item": "DEMO-FILTER-001",
+    "warehouse": "DEMO Kho chính - SDM",
+    "quantity": 1.0,
+    "stock_entry": "MAT-STE-2026-00305"
+  },
+  "stock_entry": "MAT-STE-2026-00305",
+  "stock_docstatus": 1,
+  "stock_ledger": [
+    {
+      "name": "407a447d55",
+      "actual_qty": -1.0,
+      "warehouse": "DEMO Kho chính - SDM",
+      "item_code": "DEMO-FILTER-001",
+      "is_cancelled": 0
+    }
+  ],
+  "gl_entries": 2,
+  "receipt": [
+    "8d61455def42f608d291981b2dc8149e0f61c26ec44552577d30a78bdcc21932"
+  ],
+  "preservation": {
+    "original_rows": 33855,
+    "added": {
+      "SHD Entitlement": [
+        "44e3rj7uk5"
+      ],
+      "SHD Request": [
+        "44cfatq21q"
+      ],
+      "SHD Incident": [
+        "44fgecm43l"
+      ],
+      "SHD Work Source": [
+        "44gre2gmfm"
+      ],
+      "SHD Work Order": [
+        "44h8n6i83s"
+      ],
+      "SHD Visit": [
+        "44l8u5c1j5"
+      ],
+      "SHD Reservation": [
+        "44kibthusl"
+      ],
+      "SHD Material Use": [
+        "4d48r60sbe"
+      ],
+      "SHD Material Plan Line": [
+        "44i1tdfh06"
+      ],
+      "SHD Event": [
+        "44cpeibvgl",
+        "44e4l909rj",
+        "44f6htht0h",
+        "44f9gm8bje",
+        "44g9eg7fl5",
+        "44h5639ft8",
+        "44h58uakq4",
+        "44hq2n29d2",
+        "44i6jg9plf",
+        "44i7opkk1i",
+        "44k77bajmv",
+        "44kksqcao5",
+        "44lh0gjp08",
+        "44ljk3le97",
+        "4d0c5v3a3p",
+        "4d4f2kfean"
+      ],
+      "SHD Command": [
+        "3296ea4f268bda9e94652bbe6d6dd7ef50ae4e10341d24e1fd1de272ddbb4c30",
+        "38735ea21344dee1476e229789f25b29b167ca2fd4590bf3b5b677bfd2ac9ab2",
+        "655a33fc9cb6d42ca5f59d3b86621745e1c46a912b7253183692d0119b4a1341",
+        "828238acad84d16025e9af57806ed1b38bfe174b8d21d1240b63b14efa6dc6da",
+        "8d61455def42f608d291981b2dc8149e0f61c26ec44552577d30a78bdcc21932",
+        "a47e700c21fe68b2bd8845d314a9d6528007510fa07f05049e43c6e95cb6371d",
+        "c2709d7413ac8474090941f88acfe36b7b315104de6cd4218ce3e4314bbae76a",
+        "db9cd24f3f1f75506ed07a1b57fdd2f37f4db10c8529d4467c96c878e0989617"
+      ],
+      "Stock Entry": [
+        "MAT-STE-2026-00305"
+      ],
+      "Stock Entry Detail": [
+        "4d0ig5aqdd"
+      ],
+      "Stock Ledger Entry": [
+        "407a447d55"
+      ],
+      "GL Entry": [
+        "2045362fa1",
+        "a8feb50a83"
+      ]
+    },
+    "changed": {
+      "Bin": [
+        "1cvuhnhund"
+      ]
+    },
+    "deleted": {}
+  }
+}

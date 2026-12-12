@@ -195,6 +195,30 @@ def get_material_readiness_v2(work_order_id=None, needed_at=None, **unexpected):
     return material_readiness_v2(work_order_id, needed_at)
 
 
+@frappe.whitelist(methods=["POST"])
+def get_material_item_info(work_order_id=None, items=None, **unexpected):
+    """Labels/units for material references visible on one authorized work order."""
+    from smart_helpdesk.core import data
+
+    read_arguments("smart_helpdesk.supply_queries.get_material_item_info", unexpected, {"work_order_id", "items"})
+    wo = scoped_order(work_order_id, READ_ROLES | {"AIS Purchasing"})
+    codes = data(items)
+    if not isinstance(codes, list) or not 1 <= len(codes) <= 100 or any(
+        not isinstance(code, str) or not 1 <= len(code) <= 140 for code in codes
+    ):
+        frappe.throw("One to 100 material references required")
+    wanted = set(codes)
+    visible = set()
+    for doctype in ("SHD Material Plan Line", "SHD Reservation", "SHD Material Use", "SHD Material Return", "SHD Demand"):
+        if frappe.has_permission(doctype, "read"):
+            visible.update(frappe.get_list(doctype, filters={"work_order": wo.name, "item": ["in", sorted(wanted)]},
+                                           pluck="item", distinct=True, limit_page_length=100))
+    if wanted - visible:
+        _unavailable()
+    return {"items": [{"name": code, "item_name": frappe.db.get_value("Item", code, "item_name"),
+                       "stock_uom": frappe.db.get_value("Item", code, "stock_uom")} for code in sorted(wanted)]}
+
+
 def material_readiness_v2(work_order_id, needed_at):
     """Custody-aware remaining requirements for HTTP and server callers."""
     legacy = _material_readiness(work_order_id, needed_at)

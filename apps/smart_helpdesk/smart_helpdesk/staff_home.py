@@ -1,18 +1,10 @@
 import frappe
-from smart_helpdesk.schema import ROLES
 from smart_helpdesk.agent_policy import staff_intents_for
+from smart_helpdesk.workspaces import landing
 
 
 def home(user):
-    if user == "Guest":
-        return "customer"
-    if user == "Administrator":
-        return "desk/smart-helpdesk"
-    roles = set(frappe.get_roles(user))
-    if roles.intersection(set(ROLES) - {"AIS Customer Portal"}):
-        return "desk/smart-helpdesk"
-    if "AIS Customer Portal" in roles:
-        return "shd_portal"
+    return landing(user)
 
 
 def extend_bootinfo(bootinfo):

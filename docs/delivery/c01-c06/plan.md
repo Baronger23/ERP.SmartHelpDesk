@@ -17,6 +17,12 @@ plan này giữ phạm vi/thứ tự/cách làm. [Acceptance](acceptance.md) gi�
 
 ## 1. Mục tiêu và phạm vi
 
+Điểm vào UI hiện theo [RW-D01–03](../../decisions/role-workspaces.md) và
+[contract web app](../role-workspaces/plan.md): M05/M06/M07/M09 dùng controller
+chung trong `/ops`, nguồn chứng từ đọc ngay trong ứng dụng. Hai command native
+phát hành/thu tiền giữ quyền/transaction/binding của phần C04. Các tham chiếu
+Desk bên dưới mô tả nền/bằng chứng cũ, không phải chính sách landing hiện hành.
+
 Hoàn thành luồng kho/mua/tài chính/tri thức bằng custom app cài/migrate được,
 thao tác bằng tài khoản đúng vai trò trên Desk; có chứng từ native và bằng chứng
 nghiệm thu. Không đánh dấu hoàn tất chỉ vì helper Python hoặc API giả lập chạy.
@@ -301,7 +307,12 @@ biến thành “không có dữ liệu”. Sau write refresh nguồn; timeout w
 key/payload, không bấm lại tạo key mới. Render text có escape, không chèn nội dung
 SOP/tên chứng từ vào HTML thô. Trình duyệt điện thoại cho thao tác cần phối hợp KTV.
 
-### 8.2 Ma trận quyền mục tiêu, cần A02 xác nhận
+### 8.2 Ma trận quyền mục tiêu
+
+Chính sách khu vực/module và assignment hiện hành được chốt theo yêu cầu người
+dùng tại [RW-D05](../../decisions/role-workspaces.md). KTV thuần dùng vật tư trong
+Tech, không vào Ops/M05; không cần hỏi lại lựa chọn này. Bảng dưới giữ contract
+scope/native nghiệp vụ, không cấp module bằng grant.
 
 | Vai trò | Quyền SHD cần | Native cần theo bước | Phải bị chặn |
 |---|---|---|---|

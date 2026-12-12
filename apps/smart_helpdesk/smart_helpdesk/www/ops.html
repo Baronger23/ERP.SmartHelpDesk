@@ -1,0 +1,19 @@
+{% extends "templates/includes/workspace_shell.html" %}
+{% block area_label %}Vận hành{% endblock %}
+{% block workspace_nav %}
+<a href="/ops"{% if not module_id and view == 'modules' %} aria-current="page"{% endif %}>Tổng quan</a>
+{% for module in workspace_modules %}<a href="/ops?module={{ module.id }}"{% if module_id == module.id %} aria-current="page"{% endif %}><span class="shd-module-code">{{ module.id }}</span>{{ module.title | e }}</a>{% endfor %}
+{% if named_staff %}<a href="/ops?view=assistant"{% if view == 'assistant' %} aria-current="page"{% endif %}>Trợ lý nghiệp vụ</a>{% endif %}
+{% endblock %}
+{% block workspace_switch %}{% if workspace_access.tech %}<a class="shd-area-switch" href="/tech">Chuyển sang kỹ thuật</a>{% endif %}{% endblock %}
+{% block shd_attributes %}data-agent-enabled="{{ 1 if named_staff else 0 }}"{% endblock %}
+{% block workspace_content %}
+{% if view == 'assistant' %}{% include "templates/includes/agent_content.html" %}
+{% elif view == 'knowledge' %}{% include "templates/includes/knowledge_content.html" %}
+{% else %}<div id="ops-controller" data-module="{{ module_id | e }}"><p role="status">Đang tải không gian vận hành…</p></div>{% endif %}
+{% endblock %}
+{% block script %}{{ super() }}
+{% if view == 'assistant' %}<script src="/assets/smart_helpdesk/js/agent.js?v=4.4"></script>
+{% elif view == 'knowledge' %}<script src="/assets/smart_helpdesk/js/knowledge.js?v=4.2"></script>
+{% else %}{% include "templates/includes/ops_assets.html" %}{% endif %}
+{% endblock %}

@@ -1,0 +1,149 @@
+{
+  "run_id": "2026-12-12-desk-reload-loop-001",
+  "started_at": "2026-12-12T12:47:53.823964+07:00",
+  "finished_at": "2026-12-12T12:54:30.585499+07:00",
+  "task_ids": [
+    "FULL-DEMO-SITE",
+    "OI-D07",
+    "DESK-RELOAD-LOOP"
+  ],
+  "code_ref": {
+    "base_sha": "35b9f7472a62340d7643820dd3a4b1ea380bc2aa",
+    "branch": "codex/develop-full-demo-2026-12-12",
+    "dirty": true,
+    "app_diff_artifact": "../2026-12-12-full-dev-demo-001/source.patch",
+    "runtime_setup_diff": "setup-helper.patch",
+    "runtime_setup_sha256": "ac9bb0169940049c55fe4bda22bbe740d083f14bcc2b76b5d65784297421e735",
+    "note": "This fix changes dedicated-site setup state and its private provisioning helper. Prior local app validation correction remains present."
+  },
+  "layer": [
+    "native",
+    "browser"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "runtime": "WSL Bench",
+    "browser": "Microsoft Edge, isolated Playwright test contexts",
+    "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "commands": [
+    {
+      "command": "Read site setup flags and desktop:home_page through Frappe",
+      "exit_code": 0,
+      "artifact": "before.json"
+    },
+    {
+      "command": "frappe.desk.page.setup_wizard.setup_wizard.disable_future_access; commit; clear_cache",
+      "exit_code": 0,
+      "artifact": "after.json"
+    },
+    {
+      "command": "Patch the private seed completion phase with the native finalization call",
+      "exit_code": 0,
+      "artifact": "setup-helper.patch"
+    },
+    {
+      "command": "Real browser login, direct /desk observation and SHD workspace regression",
+      "exit_code": 0,
+      "artifact": "admin-browser.json",
+      "note": "Recorded success=false used an arbitrary minimum body-text length. The launcher was rendered and both observation windows recorded zero automatic navigation. This diagnostic is preserved."
+    },
+    {
+      "command": "Focused Admin and Manager launcher / router browser assertions",
+      "exit_code": 0,
+      "artifact": "confirmed-browser.json"
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "actual": "25 managed documents passed"
+    }
+  ],
+  "results": [
+    {
+      "id": "ROOT-CAUSE",
+      "status": "PASS",
+      "expected": "Find why a completed site re-enters the setup route",
+      "actual": "App/System Settings flags were complete while desktop:home_page was setup-wizard",
+      "artifact": "before.json"
+    },
+    {
+      "id": "NATIVE-FINALIZATION",
+      "status": "PASS",
+      "expected": "Use native completion to persist a normal Desk home page",
+      "actual": "desktop:home_page=workspace after commit/cache clear",
+      "artifact": "after.json"
+    },
+    {
+      "id": "NORMAL-LOGIN",
+      "status": "PASS",
+      "expected": "Normal form login reaches Desk and remains stable",
+      "actual": "Launcher rendered and zero automatic navigation across 15 seconds",
+      "artifacts": [
+        "admin-browser.json",
+        "steps.json"
+      ]
+    },
+    {
+      "id": "ADMIN-AND-MANAGER",
+      "status": "PASS",
+      "expected": "Direct /desk has a visible launcher and no wizard loop",
+      "actual": "Admin 15 seconds and Manager 5 seconds, zero automatic navigation, zero setup wizard request, zero pageerror",
+      "artifact": "confirmed-browser.json"
+    },
+    {
+      "id": "SHD-WORKSPACE",
+      "status": "PASS",
+      "expected": "Main SHD module workspace remains accessible",
+      "actual": "Smart Helpdesk header and module links rendered",
+      "artifact": "screenshots/05-smart-helpdesk.png"
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "EXISTING-EDGE-CONNECTION",
+      "status": "BLOCKED",
+      "actual": "edge-devtools list_pages did not respond and its orchestration cell was terminated. Verification used isolated local Edge contexts."
+    },
+    {
+      "id": "CLI-IMPORT",
+      "status": "RECOVERED",
+      "actual": "CLI run-code VM rejected dynamic import. The cached Playwright library ran in a local Node harness and loaded credentials directly from private storage."
+    },
+    {
+      "id": "HOME-LOCATOR",
+      "status": "RECOVERED",
+      "actual": "First test expected a Home link on the native app launcher. That selector timed out. Its post-login screenshot was not captured. Subsequent diagnostics confirmed the launcher and used its Smart Helpdesk entry as the visible assertion."
+    },
+    {
+      "id": "MINIMUM-BODY-LENGTH",
+      "status": "RECOVERED",
+      "actual": "The native launcher contains fewer than 200 body-text characters. Focused assertions check the observed launcher entry and actual navigation/wizard activity."
+    },
+    {
+      "id": "UNDEFINED-RESOURCE",
+      "status": "OBSERVED",
+      "actual": "One /undefined image request occurs per initial load. It is an image request with navigation=false. Current observations contain no repeated navigation or setup wizard call. Initial probe grouped that asset with wizard requests; its raw report is preserved."
+    }
+  ],
+  "limitations": [
+    "The user existing Edge tab could not be controlled because the MCP connection did not return. The verified browser sessions were isolated Edge contexts.",
+    "First failed Home-link probe lacks a post-login image. Subsequent verification has the listed real screenshots.",
+    "One image request to /undefined still returns 404 during launcher load. The recorded router observations remain stable.",
+    "Site dataset is pre-existing synthetic data. This run verifies startup routing and one workspace regression, not all product feature acceptance."
+  ],
+  "overall_status": "PASS",
+  "artifacts": [
+    "before.json",
+    "after.json",
+    "setup-helper.patch",
+    "admin-browser.json",
+    "focused-browser-initial-probe.json",
+    "confirmed-browser.json",
+    "steps.json"
+  ]
+}

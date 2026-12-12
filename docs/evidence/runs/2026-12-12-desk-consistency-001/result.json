@@ -1,0 +1,209 @@
+{
+  "run_id": "2026-12-12-desk-consistency-001",
+  "started_at": "2026-12-12T13:04:02.459475+07:00",
+  "finished_at": "2026-12-12T13:24:28.828126+07:00",
+  "task_ids": [
+    "OI-D08",
+    "DS-01",
+    "DS-02",
+    "DS-03",
+    "DS-04",
+    "DS-05",
+    "DS-06"
+  ],
+  "code_ref": {
+    "base_sha": "35b9f7472a62340d7643820dd3a4b1ea380bc2aa",
+    "branch": "codex/develop-full-demo-2026-12-12",
+    "dirty": true,
+    "artifact": "source.patch",
+    "source_manifest": "source-files.json",
+    "patch_sha256": "4eaa2e3c89671385175aa86a8709bf0fb71e41eb21be8315567919c09814e0a3",
+    "preexisting_app_change": "demo.py held-filter validation correction from site preparation is retained in the patch"
+  },
+  "layer": [
+    "native",
+    "browser",
+    "documentation"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "bench": "/home/frappe/frappe-bench",
+    "app": "/mnt/e/DUT.K1N4/HTTT/Project_SmartHelpDesk_Mainternance/apps/smart_helpdesk",
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "node": "24.22.2",
+    "browser": "Microsoft Edge via cached Playwright library in isolated test contexts",
+    "viewports": [
+      "1440x1000",
+      "390x844"
+    ],
+    "actors": [
+      "demo.manager@example.invalid",
+      "demo.ops.manager@example.invalid",
+      "demo.dispatch@example.invalid",
+      "demo.tech@example.invalid",
+      "demo.customer.a@example.invalid",
+      "Administrator",
+      "Guest"
+    ],
+    "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "commands": [
+    {
+      "command": "Read existing Git diff, controllers, docs and browser baseline",
+      "exit_code": 0,
+      "artifact": "before.json"
+    },
+    {
+      "command": "Reload three app Page metadata documents; sync workspace/sidebar; clear site cache",
+      "exit_code": 0,
+      "note": "Applied to full-dev site. No site recreation or broad Bench runner used."
+    },
+    {
+      "command": "Native source count, scope, Page/tab, pagination, landing and repeat-sync checks",
+      "exit_code": 0,
+      "artifact": "native.json"
+    },
+    {
+      "command": "Headless Edge layout and role interactions against real site",
+      "exit_code": 0,
+      "artifacts": [
+        "browser.json",
+        "interactions.json",
+        "dialog-confirmed.json",
+        "entry-points.json"
+      ]
+    },
+    {
+      "command": "Read-only compatibility probe on full-dev and pre-Page fresh site",
+      "exit_code": 0,
+      "artifact": "compatibility.json"
+    },
+    {
+      "command": "Fingerprint SHD/native business tables before/after browser reads",
+      "exit_code": 0,
+      "artifact": "preservation.json"
+    },
+    {
+      "command": "node --check desk.js and desk_pages.js; python compile new/changed Python; git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "node node_modules/@google/design.md/dist/index.js lint DESIGN.md",
+      "exit_code": 0,
+      "artifact": "design-lint.json"
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "actual": "25 managed documents passed"
+    }
+  ],
+  "results": [
+    {
+      "id": "DS-01",
+      "status": "PASS",
+      "expected": "Permission-filtered overview counts and companies",
+      "actual": "Native source counts match both companies; foreign-company reads denied; browser selects GlowUP and sees 400 requests",
+      "artifacts": [
+        "native.json",
+        "interactions.json"
+      ]
+    },
+    {
+      "id": "DS-02",
+      "status": "PASS",
+      "expected": "Home/M01–M10 consistent theme and readable navigation",
+      "actual": "11 pages at desktop and mobile pass layout checks, desktop module headings 28px, no truncated sidebar labels",
+      "artifact": "browser.json"
+    },
+    {
+      "id": "DS-03",
+      "status": "PASS",
+      "expected": "M01/M10 tabs, search, pagination, source forms and intended create dialog usable",
+      "actual": "8 effective interaction checks passed. Initial 7/8 and focused correct-caption check are retained",
+      "artifacts": [
+        "interactions.json",
+        "dialog-confirmed.json"
+      ]
+    },
+    {
+      "id": "DS-04",
+      "status": "PASS",
+      "expected": "Page/tab/API scope respected, no command/event payload in projection",
+      "actual": "31 native checks include denial for dispatcher/technician/customer/Guest and company boundaries; browser verifies Dispatcher and KTV visibility",
+      "artifacts": [
+        "native.json",
+        "interactions.json"
+      ],
+      "projection_note": "Returned field sets are fixed by register configuration."
+    },
+    {
+      "id": "DS-05",
+      "status": "PASS",
+      "expected": "Legacy Home, normal login and module-card route work; un-migrated site can use old landing",
+      "actual": "3 final entry-point checks and 2-site compatibility check passed; repeat sidebar synchronization stable",
+      "artifacts": [
+        "entry-points.json",
+        "compatibility.json",
+        "native.json"
+      ]
+    },
+    {
+      "id": "DS-06",
+      "status": "PASS",
+      "expected": "Desktop/mobile layouts usable and read-only runs preserve business data",
+      "actual": "52 tables, 33654 rows unchanged; viewport overflow checks passed",
+      "artifacts": [
+        "preservation.json",
+        "browser.json"
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "AGGREGATE-DICT",
+      "status": "RECOVERED",
+      "actual": "First development probe used string COUNT syntax rejected by pinned Frappe v16. Switched to its documented dict field expression before the native checks."
+    },
+    {
+      "id": "DIALOG-CAPTION",
+      "status": "RECOVERED",
+      "actual": "Initial probe expected the generic create-record caption. The reused dialog correctly showed Tạo Hợp đồng. A focused probe checks that observed intended title and the policy field, and passes."
+    },
+    {
+      "id": "WEB-STARTUP",
+      "status": "RECOVERED",
+      "actual": "One read probe raced the restarted development web process and received connection refused. Subsequent probes wait for HTTP readiness."
+    }
+  ],
+  "verification_stages": [
+    "Before screenshots are the original native/unstyled views. Initial after screenshots capture the first presentation pass. Final layout and interaction screenshots include the shared heading/status/localization refinements.",
+    "Compatibility guards for un-migrated sites and the final asset cache versions were added after the broad layout capture. Final login, legacy Home and module-card checks were executed again after those changes.",
+    "Final record-page captures use Active = Đã kích hoạt, which describes the persisted activation state; effective date fields remain visible in the register."
+  ],
+  "limitations": [
+    "Browser contexts are isolated local Edge sessions, not the user existing browser tab.",
+    "Viewport checks do not certify touch hardware, screen reader behavior or every form/action/state.",
+    "The create dialog was opened and closed; no new agreement/grant or other business transaction was submitted. Full write-flow/concurrency/export/print acceptance is outside this presentation run.",
+    "Business preservation baseline starts after Page/navigation synchronization and covers the subsequent read-only checks. User/session activity and UI metadata are outside that fingerprint.",
+    "Design lint checks DESIGN.md tokens; it does not certify every rendered WCAG criterion."
+  ],
+  "overall_status": "PASS",
+  "artifacts": [
+    "steps.json",
+    "source.patch",
+    "source-files.json",
+    "native.json",
+    "browser.json",
+    "interactions.json",
+    "dialog-confirmed.json",
+    "entry-points.json",
+    "compatibility.json",
+    "preservation.json",
+    "design-lint.json",
+    "final-record-pages.json"
+  ]
+}
