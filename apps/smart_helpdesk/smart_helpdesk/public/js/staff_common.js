@@ -7,7 +7,27 @@ window.SHD={
   select(select,rows,label,value){select.replaceChildren();for(const row of rows){const option=document.createElement('option');option.value=value(row);option.textContent=label(row);select.append(option);}},
   localTime(value=new Date()){const date=new Date(value);return new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16);},
   iso(value){return value?new Date(value).toISOString():'';},
-  badge(status){return this.el('span',status,'shd-badge '+(['Completed','COMPLETED','Active','Approved','Applied'].includes(status)?'ok':['Failed','FAILED','BLOCKED','Quarantined'].includes(status)?'error':'wait'));},
-  payloadTable(values){const table=this.el('table');for(const [key,value] of Object.entries(values||{})){const tr=this.el('tr');tr.append(this.el('th',key),this.el('td',typeof value==='object'?JSON.stringify(value):String(value)));table.append(tr);}return table;}
+  badge(status,label=status){
+    const tones = {
+      ok: ['COMPLETED','ACTIVE','APPROVED','APPLIED','ACCEPTED','CUSTOMER ACCEPTED','TECHNICALLY COMPLETE','PUBLISHED','RESTORED','READY','CLOSED'],
+      error: ['FAILED','BLOCKED','QUARANTINED','REJECTED','REVOKED','CANCELLED','EXPIRED'],
+      wait: ['PARTIAL','WAITING_APPROVAL','AWAITING APPROVAL','PENDING','STAGING','WAITING','IN PROGRESS','RUNNING']
+    };
+    const tone = Object.keys(tones).find(key=>tones[key].includes(String(status).toUpperCase())) || '';
+    return this.el('span',label,'shd-badge '+tone);
+  },
+  focus(target){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});},
+  payloadTable(values){const table=this.el('table');for(const [key,value] of Object.entries(values||{})){const tr=this.el('tr'),heading=this.el('th',key);heading.scope='row';tr.append(heading,this.el('td',typeof value==='object'?JSON.stringify(value):String(value)));table.append(tr);}return table;}
 };
-frappe.ready(()=>{document.querySelectorAll('[data-logout]').forEach(button=>button.addEventListener('click',async()=>{await SHD.call('logout');location.href='/login?redirect-to='+encodeURIComponent(location.pathname);}));});
+frappe.ready(()=>{
+  document.querySelectorAll('[data-logout]').forEach(button=>button.addEventListener('click',async()=>{
+    button.disabled=true;
+    try {
+      await SHD.call('logout');
+      location.href='/login?redirect-to='+encodeURIComponent(location.pathname);
+    } catch {
+      button.textContent='Thử đăng xuất lại';
+      button.disabled=false;
+    }
+  }));
+});

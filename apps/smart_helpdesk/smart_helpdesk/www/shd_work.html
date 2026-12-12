@@ -1,11 +1,16 @@
-{% extends "templates/web.html" %}
-{% block page_content %}
-<main class="shd-app shd-wide" data-work-enabled="{{ 1 if named_technician else 0 }}">
-  <nav class="shd-nav" aria-label="Điều hướng nghiệp vụ"><a href="/shd_work" aria-current="page">Công việc của tôi</a><a href="/shd_agent">Trợ lý nghiệp vụ</a><a href="/shd_knowledge">Tri thức</a><a href="/desk/smart-helpdesk">Desk</a><button type="button" data-logout>Đăng xuất</button></nav>
-  <header><p class="shd-eyebrow">SMART HELPDESK · KỸ THUẬT VIÊN</p><h1>Công việc của tôi</h1><p>Xem lịch được phân công, ghi nhận lượt thực hiện và kết quả tại hiện trường.</p></header>
-  {% if not named_technician %}<section class="shd-panel"><p>Trang này dành cho tài khoản kỹ thuật viên. Dùng tài khoản demo.tech@example.invalid trong hướng dẫn bàn giao.</p><button type="button" data-logout>Đổi tài khoản</button></section>{% else %}
-  <p id="work-message" role="status" aria-live="polite"></p><div id="work-list" class="shd-work-grid"></div>
-  <section id="work-action" class="shd-panel" hidden><h2>Ghi nhận thực hiện</h2><form id="work-form">
+{% extends "templates/includes/shd_shell.html" %}
+{% set shd_page = "shd_work" %}
+{% block shd_attributes %}data-work-enabled="{{ 1 if named_technician else 0 }}"{% endblock %}
+{% block shd_content %}
+  <header class="shd-page-head"><h1>Công việc của tôi</h1><p>Lịch thực hiện, vật tư và kết quả tại hiện trường.</p></header>
+  {% if not named_technician %}<section class="shd-panel"><h2>Cần tài khoản kỹ thuật viên</h2><p>Đăng nhập bằng tài khoản kỹ thuật viên để xem lịch được phân công.</p><button type="button" data-logout>Đổi tài khoản</button></section>{% else %}
+  <p id="work-message" role="status" tabindex="-1" aria-live="polite"></p>
+  <div class="shd-layout shd-work-layout">
+  <section>
+    <div class="shd-panel-head"><h2>Lịch được phân công</h2><p id="work-count" class="shd-list-status"></p></div>
+    <div id="work-list" class="shd-work-grid" aria-busy="true"><p class="shd-empty">Đang tải công việc…</p></div>
+  </section>
+  <section id="work-action" class="shd-panel" hidden><h2 tabindex="-1">Ghi nhận thực hiện</h2><form id="work-form">
     <label>Công việc<input name="work_order_id" readonly></label>
     <label>Thao tác<select name="command"><option value="start_visit">Bắt đầu lượt tác nghiệp</option><option value="finish_visit">Kết thúc lượt tác nghiệp</option><option value="log_time">Ghi giờ công</option><option value="consume">Ghi tiêu hao vật tư</option><option value="restore">Xác nhận khôi phục</option></select></label>
     <label data-work-field="visit">Lượt tác nghiệp<select name="visit"></select></label>
@@ -17,9 +22,8 @@
     <label data-work-field="evidence">Bằng chứng / ghi nhận<textarea name="evidence"></textarea></label>
     <div class="shd-fields"><label data-work-field="hours">Giờ thực tế<input name="hours" type="number" min="0.01" step="0.01"></label><label data-work-field="billable_hours">Giờ tính phí<input name="billable_hours" type="number" min="0" step="0.01"></label></div>
     <div class="shd-fields"><label data-work-field="metric">Tên thông số đo<input name="metric" placeholder="Ví dụ: pressure_bar"></label><label data-work-field="value">Giá trị đo<input name="value" type="number" step="any"></label></div>
-    <button type="submit">Ghi nhận</button>
-  </form></section>{% endif %}
-</main>
+    <div class="shd-actions"><button type="submit">Ghi nhận</button><button type="button" id="work-cancel" class="shd-secondary">Hủy</button></div>
+  </form></section>
+  </div>{% endif %}
 {% endblock %}
-{% block style %}<link rel="stylesheet" href="/assets/smart_helpdesk/css/customer.css?v=3.1"><link rel="stylesheet" href="/assets/smart_helpdesk/css/staff.css?v=3.1">{% endblock %}
-{% block script %}<script src="/assets/smart_helpdesk/js/staff_common.js?v=3.1"></script><script src="/assets/smart_helpdesk/js/work.js?v=3.2"></script>{% endblock %}
+{% block script %}{{ super() }}<script src="/assets/smart_helpdesk/js/work.js?v=4.1"></script>{% endblock %}

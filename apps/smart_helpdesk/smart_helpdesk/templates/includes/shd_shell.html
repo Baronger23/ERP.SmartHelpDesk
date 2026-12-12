@@ -1,0 +1,44 @@
+{% extends "templates/web.html" %}
+{% set staff_links = [
+  ('shd_work', 'Công việc của tôi'),
+  ('shd_agent', 'Trợ lý nghiệp vụ'),
+  ('shd_knowledge', 'Tri thức kỹ thuật')
+] %}
+{% block title %}{{ title | striptags }} | Smart Helpdesk{% endblock %}
+{% block banner %}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block style %}
+<link rel="stylesheet" href="/assets/smart_helpdesk/css/staff_workspace.css?v=1.2">
+{% endblock %}
+
+{% block content %}
+<div class="shd-workspace" lang="vi">
+  <a class="shd-skip" href="#shd-main">Đến nội dung chính</a>
+  <aside class="shd-sidebar">
+    <div class="shd-brand">
+      <span class="shd-brand-mark" aria-hidden="true">AIS</span>
+      <strong>Smart Helpdesk</strong>
+    </div>
+    <nav class="shd-nav" aria-label="Điều hướng nghiệp vụ">
+      {% for route, label in staff_links %}
+      <a href="/{{ route }}"{% if shd_page == route %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="shd-session">
+      <a href="/desk/smart-helpdesk">Mở Desk <span aria-hidden="true">↗</span></a>
+      <div class="shd-account">
+        <span class="shd-account-name" title="{{ frappe.session.user | e }}">{{ frappe.session.user | e }}</span>
+        <button class="shd-signout" type="button" data-logout>Đăng xuất</button>
+      </div>
+    </div>
+  </aside>
+  <main class="shd-app" id="shd-main" tabindex="-1" {% block shd_attributes %}{% endblock %}>
+    {% block shd_content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="/assets/smart_helpdesk/js/staff_common.js?v=4.0"></script>
+{% endblock %}

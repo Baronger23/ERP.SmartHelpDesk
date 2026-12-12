@@ -15,6 +15,14 @@ Chưa ghi nhận merge hoặc triển khai live. Agent phải kiểm Git/runtime
 lại trước thao tác tiếp theo. Code nằm ở `D:\PROJECT\ERP.SmartHelpDesk`; workspace
 ERPNext upstream trước đó là repo khác, không dùng để viết custom app này.
 
+## Nghiệm thu Trợ lý và Tri thức trên site demo — 11/12/2026
+
+Trên `shd-test.fresh.localhost:8001`, Chrome kiểm đủ US-41–48, năm luồng duyệt
+và lưu nháp, các ca chặn truy cập và vòng đời nguồn PDF chữ, PDF scan, Markdown.
+Hai lượt đối chiếu hoàn tất 24 ca theo phạm vi demo. Quy tắc tách tác giả khỏi
+người công bố đã được xác nhận. Nguồn QA đã thu hồi sau khi kiểm trích dẫn và
+quyền đọc lại. [Kết quả và giới hạn](../evidence/runs/2026-12-11-shd-ai-full-001/result.json).
+
 ## Nhánh tích hợp nhóm — 08/12/2026
 
 `codex/team-integration` chứa Portal và AI tại `4b9135b`, nhánh B tại
