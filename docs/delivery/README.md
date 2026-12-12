@@ -838,3 +838,507 @@ display names site/KTV hoặc next-action theo trạng thái. C-BR-002/003 chưa
 các negative security/fixture còn thiếu vẫn giữ cổng nghiệm thu, không bỏ là
 "không quan trọng". Bước UI tiếp: tên dễ đọc, hành động đúng trạng thái/vai trò
 và form vật tư trong ngữ cảnh, rồi finance theo đúng quyền. Không chạy lại ca cũ.
+
+
+## UI phần C — 11/12/2026
+
+Nhánh local `codex/c-ui-workspaces`, base develop@2bbbc4a, có diff chưa commit:
+M05/M06/M07/M09 dùng màn làm việc riêng theo khung module đã có, với bộ lọc,
+thẻ tổng quan, tab và nguồn; sidebar C nối đúng Page. Không đổi command/API
+hoặc cấp thêm quyền. [Evidence UI](../evidence/runs/2026-12-11-c-ui-workspaces-001/result.json)
+lưu18 bước ảnh; đọc MC06, ca học, tab kho/finance và catalog. Giữ lỗi method
+ban đầu/đổi phiên và retest manager; tổng nghiệm thu vẫn PARTIAL. Hash ca cũ,
+stock/chứng từ và số command/event không đổi. Không ghi thêm giao dịch, không
+kiểm mạng; mobile và persona matrix chưa kiểm. Chưa commit/push.
+
+Lỗi chặn trước đó do site thiếu10 DocType,4 Page và2 Custom Field đã được đồng
+bộ chọn lọc từ develop; API catalog/knowledge_catalog manager/KTV đọc được.
+Đây là sửa cấu trúc môi trường, không phải cấp DocType/Accounts User cho persona.
+Fixture khách hàng đã hết hạn07/12 giữ nguyên, không gia hạn để chốt PASS.
+
+
+Tiếp UI form C11/12: menu thao tác kho/mua/kế toán lọc theo domain và catalog,
+form nhóm thông tin, lời giải thích/ngữ cảnh, tự điền WO và mốc đối chiếu, bảng
+File thay JSON bằng chứng, xác nhận bỏ nội dung chưa gửi. [Run form](../evidence/runs/2026-12-11-c-command-forms-001/result.json)
+lưu22 bước ảnh và32 check offline PASS. Lỗi mandatory section thu gọn được ghi
+FAIL rồi sửa/retest PASS. Chỉ kiểm mở/nhập/bỏ form bằng manager, không gửi nghiệp
+vụ; hash các ca snapshot và số chứng từ giữ nguyên. Mobile/persona/live submit
+còn NOT RUN. Giữ toàn bộ diff local trước đó, chưa commit/push.
+
+
+Ưu tiên dữ liệu học tiếp: dùng tên khách/máy/kho/người dễ hiểu theo
+[định nghĩa mẫu](../../scripts/tests/fixtures/c-friendly-demo.json),
+Định nghĩa fixture không tự ghi. Theo yêu cầu tiếp theo, master và điều kiện Minh An C01 đã nạp ở run bên dưới; ca cũ giữ nguyên.
+Giải thích C01–C06 bằng câu chuyện vật tư → mua bù → phí/công nợ → tri thức trước
+khi hướng dẫn thao tác. Không dùng alias để khiến người học tưởng ca cũ đã đổi tên.
+
+
+## Thực hành Minh An C01 — điểm tiếp tục
+
+[Chuẩn bị](../evidence/runs/2026-12-11-minh-an-c01-teaching-001/result.json) và
+[luồng custody đã thực hiện](../evidence/runs/2026-12-11-minh-an-c01-custody-001/result.json)
+ở site final, WO `1qdtb5mval`. Người dùng đã reserve2 bằng Lan; sau đó yêu cầu
+Codex tự làm tiếp: Mai assign Nam, Lan transfer2, Nam start/consume1, Lan return1.
+Luồng minh hoạ này PASS trên browser,38 ảnh và20 đối chiếu native; không suy toàn
+C01–C06 Done. Kho trung tâm1/xe0/cách ly0, mọi hold còn0, plan dùng1/đã dùng1.
+
+Nguồn: root hold7blpl5hhht; xefhoq9r0ip8; visitgp8r9k3k5o; useh3r16ns3jj;
+returnjqr6pblj7u; Stock Entry00049 opening,00050 transfer2,00051 issue1,00052 return1.
+WO In progress/visit Started, chưa finish/restore/accept/invoice/payment. Không chạy
+lại loader hoặc ca custody đã xong để bổ sung ảnh. Ca cũ/roles/grants/stock snapshot
+không đổi. Global counters tăng đúng6 command,3 Stock Entry trong phần custody.
+
+Giữ các lần quan sát tạm BLOCKED; đã đối chiếu nguồn trước gửi lại bàn giao và
+chỉ1 transfer Applied. Ghi nhận UX chưa sửa: form trả default2 thay vì remaining1,
+form assign end bằng start; đã nhập đúng trước gửi. Credential ngoài Git; không
+mạng chập chờn, reset hay commit/push. Chờ yêu cầu mới, không tự mở finance/đóng ca.
+
+
+### UI chi tiết custody — 11/12/2026
+
+Theo yêu cầu mới, Reservation/Material Use/Material Return có trang chi tiết
+đồng bộ: lượng ban đầu/còn giữ, đã dùng/trả, kho nguồn/đích, tên WO/site/item,
+liên kết phiếu cùng ca/vật tư và mở trường gốc. Không thêm endpoint hoặc grant.
+[Run chi tiết](../evidence/runs/2026-12-11-c-custody-detail-ui-001/result.json)
+lưu20 ảnh,32 check form offline và đối chiếu chỉ đọc. Ba trang đạt bằng Lan;
+run PARTIAL vì native Stock Entry báo thiếu quyền Stock Settings. Lookup User
+thừa và đường quay về thiếu WO đã sửa/retest; giữ ảnh FAIL. Hash ca cũ/counts
+không đổi, Minh An vẫn1/0/0, dùng1/trả1/hold0. Mobile/persona matrix chưa kiểm.
+Không giao dịch mới, replay, kiểm mạng, sửa quyền hay commit/push.
+
+
+### Stock Settings cho thủ kho — 11/12/2026
+
+Đã bổ sung migration chọn lọc Read duy nhất cho AIS Warehouse Keeper trên
+Stock Settings: native Stock Entry cần get_value/sample_retention_warehouse và
+get_single_value/disable_serial_no_and_batch_selector. Không cấp Stock Manager,
+Accounts User hoặc quyền ghi/xuất; native rules hiện có giữ nguyên. Chỉ gọi
+sync_keeper_stock_settings_read trên site final, không sync/migrate toàn site.
+[Run quyền](../evidence/runs/2026-12-11-stock-settings-keeper-read-001/result.json)
+đạt22 kiểm native bằng Lan, gồm idempotency, hai source00051/52 và outside-scope
+deny. Export mặc định của Custom DocPerm đã bị phát hiện/tắt và retest. Hash
+ca cũ/counts/Minh An không đổi. Browser/ảnh mới BLOCKED: local browser access
+unavailable trong chat (trước đó auto-review lỗi credit). Không chốt browser
+PASS; run PARTIAL. Giữ báo cáo/ảnh cũ; chưa commit/push hay tạo giao dịch.
+
+
+### Stock Settings — browser retest đạt, 11/12/2026
+
+[Run mới](../evidence/runs/2026-12-11-stock-settings-browser-retest-001/result.json)
+kiểm trực tiếp Chrome bằng Lan: Stock Entry00051 Material Issue1 từ xe và00052
+Material Transfer1 xe→trung tâm đều Submitted, không lỗi Stock Settings.10 ảnh
+nghiệp vụ/source/dòng hàng, giữ2 quan sát BLOCKED vì web dừng rồi bật lại. Không
+worker/scheduler/migrate/reset. Hash ca cũ/counts/Minh An không đổi, không giao
+dịch hoặc quyền mới. C-D21 browser nguồn kho verified trong phạm vi hai phiếu;
+không suy toàn C01–C06 Done. Run BLOCKED cũ giữ nguyên. Chưa commit/push.
+
+
+### UI chi tiết nhu cầu mua hàng — 11/12/2026
+
+SHD Demand có trang riêng đồng bộ custody: tổng nhu cầu/đáp ứng/chưa đáp ứng,
+đã đặt/nhận tốt ròng/lỗi ròng từ get_supply_status hiện có, tên WO/site/item,
+ETA và nguồn chính/toàn nguồn. Giữ trường gốc/timeline, command server không đổi.
+[Run](../evidence/runs/2026-12-11-demand-detail-ui-001/result.json) có17 ảnh Chrome
+bằng acc.manager hiện có; ba ca đủ5, đóng thiếu1 và Ordered chưa nhận đạt. Mở
+PO00008, toggle và M06 cùng WO đạt;32 offlinechecks, hash/counts/Minh An không
+đổi. Không fixture/giao dịch/quyền mới, reset/migrate/kiểm mạng/commit/push.
+Mobile/persona matrix và missing projection/null fallback chưa có browser proof.
+Không suy toàn C03/C05 Done. Tên ca lịch sử giữ nguyên, không gán nhãn Minh An.
+
+
+### UI dự toán và khoản phí — 11/12/2026
+
+Estimate/Charge có trang chi tiết đồng bộ: ngữ cảnh WO/site, quyết định/hạn và
+bảng dòng dự toán; nguồn/chính sách/giá vốn/đơn giá khoản phí; IC04 invoice và
+phiếu thanh toán theo quyền hiện có. Không suy thu tiền từ charge Allocated,
+không chia tổng invoice thành tiền thu riêng từng charge. Formatter local sửa
+INR mặc định của trường gốc về currency hồ sơ, không sửa dữ liệu/cấu hình.
+[Run](../evidence/runs/2026-12-11-finance-detail-ui-001/result.json) lưu20ảnh
+manager, Approved/Awaiting và Allocated/Reconciled; giữ cacheBLOCKED/formatter
+FAIL rồi retest. Invoice00005/PE00004 chỉ đọc.32 offlinechecks, toàn estimate/
+charge/grants/roles/cases/counts/Minh An giữ nguyên. Không giao dịch, quyền mới,
+network/reset/migrate/commit/push. Mobile/persona và các nhánh policy/Time/
+Rejected/Superseded/fallback chưa kiểm; không suy C04/C05 Done.
+
+
+### Giới hạn UI theo yêu cầu người dùng — 11/12/2026
+
+Chỉ tiếp tục UI thuộc C01–C06/M05/M06/M07/M09. Không chỉnh giao diện A/B
+(portal, tiếp nhận/SLA, điều phối/lịch, tác nghiệp/lượt/giờ công, thiết bị/PM,
+KPI hoặc quản trị/AI). Các hồ sơ đó chỉ mở nguồn theo quyền khi cần đối chiếu.
+Không xem việc nằm trong luồng C là ủy quyền thiết kế lại màn của A/B. Nếu phát
+hiện UI A/B do Codex thêm trong đợt này thì chỉ gỡ đúng hunk của mình, giữ code
+người khác, dữ liệu và diff local; không checkout/reset toàn file hoặc site.
+
+Đối chiếu hiện tại: Page diff chỉ shd_materials/purchasing/finance/knowledge_catalog;
+shared operations.js tổ chức C command profiles và6 detail C, không thay layout
+Page A/B. Native navigation M02/M03/M04/M08 vẫn DocType baseline. Không có Page
+A/B local được sửa cần rollback trong đợt UI này. Tổng quan ca là giao điểm đọc
+C đã có từ trước, không mở rộng sang sửa workflow/giao diện B. Các giao dịch assign/
+start từ buổi thực hành là dữ liệu lịch sử, không rollback dữ liệu để giới hạn UI.
+
+UI C còn ưu tiên: chi tiết Stock Review/kiểm kê (C02), Demand Supply/nguồn mua
+chính-bù (C03), Knowledge/nội dung-phiên bản-hiệu lực-reviewer/nguồn (C06); kế
+hoạch vật tư/phân bổ nguồn có thể làm sau theo nhu cầu. C04 còn so sánh phiên
+bản dự toán và nối nguồn phí công/bảo hành/goodwill theo bằng chứng/fixture.
+PO/PR/Stock Reconciliation/Sales Invoice/Payment Entry là nguồn native thuộc
+luồng C, giữ UI ERPNext, chỉ tối ưu điểm nối cần thiết. Không tự làm lại toàn bộ
+ERPNext. Mobile/persona matrix là khoảng trống kiểm UI, không tính thành màn
+chưa triển khai. Không bắt đầu các lát còn lại chỉ vì danh sách này.
+
+
+### Hoàn thiện trang chi tiết C còn lại — 11/12/2026
+
+Theo yêu cầu tiếp tục, đã thêm Stock Review, Demand Supply, Knowledge, Material
+Plan Line, Supply Allocation; lịch sử nội dung các hồ sơ Estimate cùngWO; tab
+kiểm kê/nguồn mua/phân bổ/dự toán và mở plan-line từM05. Catalog status/effective
+đã Việt hóa nhãn, mãAPI giữ nguyên. [Run](../evidence/runs/2026-12-11-remaining-c-detail-ui-001/result.json)
+36ảnh managerdesktop,5detail/nguồn/version1record/tabnavigation đạt;32offline
+formchecks và JSsyntax đạt. Toàn Cdocs/StockReconciliation/Estimates/Charges/
+roles/grants/cases/counts vàMinhAn unchanged. Không sửa UIA/B; không transaction
+hoặc permission mới cần thiết, không reset/fullmigrate/network/commit/push.
+
+Người dùng đã mở quyền tạo giao dịch/fixture và bổ sung quyền phục vụ công việc
+khi cần; vẫn giữ ca cũ và giới hạn chỉ UI phầnC. Không coi là lý do cấp role
+rộng vô điều kiện. Đợt này dữ liệu hiện có đủ, chưa dùng quyền mới đó. UI đọc
+đã có4workspace+11detailC; không đồng nghĩa mọi nhánh nghiệp vụ/mobile/persona
+Done. Pending kiểm kê/Replacement supply, nhiều bản cùngchuỗi, fallback/limit50
+và các writes còn thiếu bằng chứng browser. Nội dung Knowledge hiển thịtext,
+version family exacttitle/model/scope có giới hạn vàkhông suy toàn lineage.
+
+
+### Rà UI và khả năng sử dụng C — 11/12/2026
+
+[Run audit](../evidence/runs/2026-12-11-c-ui-ux-audit-001/result.json)
+đọc 4 workspace và 11 detail C, 24 ảnh (4 ảnh tải/chuyển bố cục giữ riêng),
+đối chiếu phân công C01–C06 và nghiên cứu NN/g/W3C. Đây là heuristic review
+manager desktop với mẫu Knowledge 390px, không phải user study hoặc chứng nhận
+WCAG. Có UI không đồng nghĩa đã dễ dùng hoặc toàn nghiệp vụ Done.
+
+Kết luận UX PARTIAL: 15 finding, trong đó 2 P1: phiếu Released còn 0 vẫn cho
+chọn dùng/trả/chuyển; form trả mặc định 2 theo lượng gốc dù còn 0. Chỉ mở form,
+không gửi; không kết luận vượt kiểm server. Còn thiếu điểm vào dùng/trả theo ca,
+lọc item/kho, tóm tắt cam kết/nhận theo nguồn mua và lịch sử ETA/đóng thiếu,
+đối chiếu dự toán–phí–hóa đơn, so sánh bản dự toán và lọc phiên bản Knowledge.
+Editor rich text/lesson field đã có nhưng đường Tạo bản nháp mở picker chung
+mặc định SHD Site; cần cải thiện riêng điểm vào C, không sửa form A/B.
+
+Thứ tự tiếp: action theo trạng thái và lượng còn → tên/ngữ cảnh/đơn vị/thông báo
+→ các điểm nối/so sánh/lọc → persona, mobile và accessibility. Chưa sửa product
+code trong audit. Hash state C/roles/grants và hash ca cũ/native counts trước–sau
+trùng; Minh An cũng unchanged. Không giao dịch/quyền mới, không replay, không
+test mạng, không commit/push. Mọi diff trước được giữ nguyên. Báo cáo ảnh và
+đánh giá từng UI nằm ở artifact report của run; giới hạn chưa kiểm ghi rõ trong
+result, không gán PASS từ ảnh hoặc từ nguồn mã.
+
+
+### Mục tiêu UI theo nghiên cứu đang active
+
+Người dùng giao hoàn thiện UI theo nghiên cứu UX01–UX15. [Mục tiêu/tiêu chí](c01-c06/plan.md#21-mục-tiêu-hoàn-thiện-ui-theo-nghiên-cứu)
+gồm G1–G7; bắt đầu G1 phòng sai thao tác, không thu hẹp thành chỉ sửa2P1.
+Chưa đạt mục tiêu toàn bộ. Điểm làm rõ từ handler: Released/Expired không đồng
+nghĩa hết vật tư có thể trả; phải truy vết phần chưa dùng. Audit ghi đúng ca
+Minh An đã dùng1/trả1 nên không còn trả, nhưng không dùng ca này để cấm trả
+mọi phiếu Released. Giữ audit cũ làm lịch sử, không tự gán bug server.
+
+### G1 custody — đã triển khai lát đầu
+
+[Run](../evidence/runs/2026-12-12-c-ui-g1-state-guards-001/result.json) xác nhận
+UI phân biệt còn giữ/còn vật lý chưa dùng; Released hết hàng không có lệnh ghi,
+Released còn1 vẫn cho mở trả1, form source/quantity/revision có hướng dẫn và
+khóa lượng sai.60offline/9native và ảnh manager đạt cho lát đã kiểm; toànrun
+PARTIAL vì chưa toànG1/persona. Native Lan scope checks đạt, chưa Lan browser.
+Query C-D22 chỉ đọc dùng chung phép truy vết với handler return, không đổi gate
+ghi/grant/ledger. JS/Page cache và Python process cũ từng chặn retest; đã đổi
+assetversion, clear-cache/FrappeCtrlShiftR và restart đúng web process; giữ ảnh
+lỗi cũ. Web hiện session62379 cổng8000, socketio session51340.
+
+Các hash ca cũ/native count/roles/grants và MinhAn vẫn trùng audit trước; không
+giao dịch/quyền mới, không reset/migrate/network/commit/push. Giữ mọi diff cũ.
+Mục tiêu UI đang active: tiếp G1 state actions ở C khác và G2 tên/đơn vị/ngày/
+thông báo; sau đó G3–G7 theo plan21. Không thu hẹp mục tiêu thành lát custody.
+
+### UI đọc và nối luồng C — 12/12/2026
+
+[Run](../evidence/runs/2026-12-12-c-ui-readability-001/result.json) thêm namedWO
+picker, item/kho filter trongWO, dùng/trả tabs/source links, creationtimeline,
+ngày/UOM/currency/unknown rõ, M06 disclosure và quyết định đóngthiếu/ETA gần
+nhất, M09 versionfilter trướcpaging/directdraft tiếngViệt/facts table/safe
+structuredSOP. Menu C giao catalog và state; primary readonly vềworkspace,
+terminal không mời ghi lại. Không thay layout A/B; genericmaster vẫn hànhvi cũ.
+
+83form/18display/10native/11DOM/schema đạt cho lát đã kiểm; browsermanager và
+M05 320px mẫu. Đã sửa lỗi renderhistory trướcinit, HTTPcache và Userlookup gây
+PermissionError/chuyển trang; giữ ảnhFAIL/retest. Không tự đọcUser để lấy tên,
+không cấp thêm quyền. TênFile/nhãnprivate chỉ khi nativechođọc. Hash state C/
+roles/grants/nativecasecounts và MinhAn trùng mốc G1, không giao dịch mới.
+Bench thiếu jsonschema được xử lý bằng validator host sẵn có, không cài gói.
+
+Mục tiêu vẫn ACTIVE/PARTIAL: G1 mọi form module tự mang nguồn/binding và guards;
+G4 openSupply/nhận từngPO vàETAhistory; G5 approved–charge–invoice/estimate diff;
+G6 lineage và author/reviewer UI; G7 toànpersona/keyboard/mobile/assistive còn
+tiếp. Chưa commit/push/reset/migrate hoặc networktest. Web session44097:8000,
+socketio51340, sourceversionhash bằng scripts/refresh_c_ui_assets.py.
+
+
+## UI theo nghiên cứu — G4/G5 12/12/2026
+
+[Run](../evidence/runs/2026-12-12-c-ui-reconciliation-001/result.json) triển khai
+per-PO open/net good/net bad, lịch sử nguồn mua/ETA/đóng thiếu và comparison
+quote–fee–invoice/version. Manager22ảnh; lỗi lịch sử sai nguồn đã sửa/retest,
+M07 Enter và320px mẫu đạt. 23native/6quote-permission/7unit/83form/18display/
+5schema payload; ca cũ, native stock/accounting và role/grant giữ nguyên.
+Fixture G5 độc lập thêm2dự toán qua6commands/14events, chưa thi công/invoice.
+Mục tiêu G1–G7 vẫn In progress: form context ngoài custody, G6lineage,
+G7persona/mobile/accessibility còn tiếp; không suy toàn C hoặc mục tiêu Done.
+Không commit/push/reset/mạng chập chờn.
+
+
+## UI theo nghiên cứu — form source 12/12/2026
+
+[Run](../evidence/runs/2026-12-12-c-ui-form-context-001/result.json) bổ sung tự
+đọc source/revision/hash/timestamp form C, khóa gửi khi chưa đọc đúng nguồn;
+10ảnh manager,99offlinechecks và preservation unchanged. Lỗi clear source
+đã sửa/retest; bảng nội dung quote đã thêm, nhãn/UOM còn follow-up. Không
+transaction/grant mới. G1quantity/source đầy đủ, G6lineage và G7persona vẫn
+In progress; giữ mục tiêu active, không suy toànUI/C01–C06 Done.
+
+
+## UI theo nghiên cứu — tri thức cùng nguồn 12/12/2026
+
+[Run](../evidence/runs/2026-12-12-c-ui-knowledge-family-001/result.json) nối
+Knowledge theo nguồn/model/scope thay title, có owner/reviewer/hướng dẫn duyệt
+chéo. Manager/Mai10ảnh;14pure/99form/18display/5native; mẫu320pxfocus đãsửa/
+retest. Hai bản Knowledge fixture mới thêm3commands/3events, ca cũ/quyền không
+đổi. G1/G2/G7 còn việc; không suy toàn mục tiêu UI hoàn tất hoặc quan hệ thay
+thế khi schema chưa lưu nó. Không commit/push/reset/mạng chập chờn.
+
+
+## UI theo nghiên cứu — dự toán cho khách 12/12/2026
+
+[Run](../evidence/runs/2026-12-12-c-ui-quote-customer-001/result.json) Linh10ảnh:
+name/UOM/diff và form quyết định, quay đúngcổngkhách; optionalItempopup và
+Selectdefault đã sửa/retest, quyền giữ nguyên. 112form/18display/14family/
+7unit/8native, hashes/nativecounts không đổi. Không fixture/transaction/grantmới
+hoặc A/B UI. G1 form lượng/context còn lại, G7 allpersona/fullresponsive còn
+In progress; không đóng toàn mục tiêu chỉ từ một customer sample.
+
+
+## UI theo nghiên cứu — nhận mua G30 12/12/2026
+
+[Run](../evidence/runs/2026-12-12-c-ui-receive-guards-001/result.json):15ảnh Lan,
+form chọn nguồn còn nhận, số đếm/sum/kho có quyền; PR00009 mới nhận1tốt1lỗi,
+đáp ứng1/2 và chặn nhận tiếp nguồn0. Sửa blocker native PO Account bằng bounded
+posting sau approval gates; Mai/Lan không thêmAccountsUser. 130form/26native/
+2schema/preservation đạt; một kho + grant Inventory UI có hạn, oldrows/grants/
+roles/G25 giữ nguyên. Chưa profile muaVND vì nguồn nativeINR, không sửa receipt
+đã xong. G1 form khác/approval money context, role nav và G7 persona còn tiếp;
+mục tiêu active, không commit/push/reset hoặc test mạng chập chờn.
+
+
+## UI theo nghiên cứu — điều hướng theo vai trò 12/12/2026
+
+[Run](../evidence/runs/2026-12-12-c-ui-role-navigation-001/result.json): C-D30,
+Lan/Thảo sáu ảnh, chỉ chào workspace theo Page roles; đọc phiếu dùng bằng kế
+toán quay về tài chính, Demand bằng thủ kho về mua hàng, giữ đúng công việc.
+68navigation/130form/18display/14family offline và native preservation đạt;
+không transaction/grant hoặc sửa A/B mới. Mục tiêu UI vẫn ACTIVE/PARTIAL;
+tiếp form lượng/approval money context và G7 Hùng/Nam/keyboard/responsive.
+
+
+## UI theo nghiên cứu — duyệt mua đủ nội dung 12/12/2026
+
+[Run](../evidence/runs/2026-12-12-c-ui-purchase-review-001/result.json): C-D31,
+12ảnh Mai đọc/duyệt primary800INR và supplement900INR mới; bảng đủ UOM/giá/
+currency/thuế/tổng/kho/ngày, không cần mở quyền PO/Account. Nhãn DemandOpen
+sửa Chưa mua, giữ FAIL/retest; mẫu320px/keyboard/requiredreason đã kiểm.
+151form/38native/4schema/13preservation đạt,18newcommands37events gồmsetup và
+2browserapprovals; không receipt/SLE/payment/grant. Ca cũ/G25 giữ nguyên.
+Mục tiêu vẫn ACTIVE/PARTIAL: form lượng còn lại, G7 từngpersona/nhiệm vụ và
+link native theo quyền tiếp tục; chưa VND/thuế/concurrency acceptance.
+
+
+## UI theo nghiên cứu — phân bổ và trả hàng lỗi 12/12/2026
+
+[Run](../evidence/runs/2026-12-12-c-ui-quantity-sources-001/result.json): C-D32,
+18ảnh Lan,186form/31native/4schema/13preservation. Phân bổ1 giữchỗ chưagán,
+chặn vượt/khác đơn vị nguyên; trả1 lỗi đúngreceipt, max3→2, good2/allocated3
+không bị trừ lần nữa. Source/fullwidth/formatViệt và320px đã đọc lại, giữ ảnh
+thao tác mởform FAIL. G32 độc lập,12newcommands23events gồmsetup, không grant/
+role mới, ca cũ/G25 giữ. Mục tiêu ACTIVE/PARTIAL: kiểm kê/formlượng còn lại,
+G7 các persona/nhiệm vụ, link nguồn native theo quyền và completion audit.
+
+
+## UI theo nghiên cứu — kiểm kê và duyệt chéo 12/12/2026
+
+[Run](../evidence/runs/2026-12-12-c-ui-stock-count-001/result.json): C-D33,
+23ảnh, gửi4→Mai đếm lại3→managerkhácduyệt; stock5→3/held2, nativeSubmitted.
+Sửa nối sai argument duyệt, readonlyaudit, nhãn/UOM và mất actor đếmlại sau
+duyệt bằng nhật ký gốc có scope. 222offline/21native/3schema/13preservation;
+9newcommands13events gồmsetup, không grant/role mới, ca cũ/G25 giữ. Giữ3FAIL/
+retest, không suy fullUI. ACTIVE/PARTIAL: createcountUI và Pending retest final
+Filechildreadonly, các formlượng còn lại/G7 persona. Web38947/socket31286 đang
+chạy; không reset/migrate/scheduler/commit/push/mạng chập chờn.
+
+
+## UI theo nghiên cứu — tạo phiếu kiểm kê 12/12/2026
+
+[Run](../evidence/runs/2026-12-12-c-ui-count-create-001/result.json):C-D34,
+17ảnh, Lan tạo4→gửi→managerkhácduyệt; nativeSubmitted/ReviewResolved,
+stock5→4/held2. Trống≠0/âm/lẻ/đổisố khóa đã browserkiểm. ChildFile bảncuối
+C-D33 disabled sau bấm ôtrênPending, khôngAdd/Delete. Hai gapcủarunG33 đã đóng
+bằngca mới, giữ oldevidence/ca cũ. 237offline/17before+22after native/8schema/
+13preservation; tổng8commands12events gồmsetup, khôngrole/grantmới. ACTIVE:
+form lượng còn lại/G7persona/task/responsive; chưa toànUI Done. Web83295 và
+socket31286đang chạy; khôngreset/migrate/scheduler/commit/push/mạngchậpchờn.
+
+
+## UI theo nghiên cứu — giữ chỗ và nhu cầu 12/12/2026
+
+[Run](../evidence/runs/2026-12-12-c-ui-material-input-001/result.json):C-D35,
+18ảnh Lan/Hùng, source/UOM/lượng đọc trước gửi; reserve1trênkhảdụng3,
+Demand5Open khôngMR/PO/PR, duplicateblocked. Hạndefaultnow và feedback thiếu
+đã sửa/retest, giữ2FAIL. 277offline/12before+10after native/4schema/13preservation;
+tổng7commands12events gồmsetup, khôngrole/grantmới. Ca cũ/G33/G34giữ nguyên.
+ACTIVE: nhiệm vụNam/Thảo và các form C chưa đủ browser, G7 rộnghơn. Web79113/
+socket31286đang chạy; khôngmigrate/reset/commit/push/mạngchậpchờn.
+
+
+## UI theo nghiên cứu — hành trình Nam/Lan 12/12/2026
+
+[Run](../evidence/runs/2026-12-12-c-ui-technician-custody-001/result.json):C-D36/37,
+28ảnh, Namdùng1→Lantrả1, tồntrungtâm1/xe0/held0. Lượngtrống, scopedvisit,
+UOM/limits, native-linkNamdeny/Lanallow cảdetail+bảng; khôngAccountgrant.
+Menuconsume sauplanđủsửa/retest; finalpositive consumableplan còn NOTRUN cần
+fixturemới, giữG36. 4FAILgiữ,298offline/68nav/9before+7interim+22after native/
+8schema/13preservation; tổng13commands24events gồmsetup11/20, khôngrole/grant.
+ACTIVE: finalpositiveplanlimit+Thảodựtoán/đốisoát vàauditG1–G7. UseG36sẵnsàng
+đốisoát1giá150000VND/cost100000, chưaCharge/invoice. Web76003/socket31286đang
+chạy; khôngreset/migrate/scheduler/commit/push/mạngchậpchờn.
+
+
+## UI theo nghiên cứu — Thảo lập dự toán và final plan limit 12/12/2026
+
+[Run](../evidence/runs/2026-12-12-c-ui-estimate-compose-001/result.json):C-D38,
+18ảnh Thảo lập150000VND→Linh duyệt→Nam dùng1theo plan1 dù giữ2. Gap final
+positive củaG36 đã PASS bằng G37; không replay. Form có preview/UOM/tổng/hạn,
+trống khác0/sửa giá khóa, revision tự mang và optional nativeguard. Native
+binding/stale/customer-no-cost kiểm thật. 322offline/23before+19after native/
+14schema/13preservation; tổng12commands22events gồm setup, khôngrole/grant mới.
+G37 còn1dự phòng ở kho xe, Use pcoo6b2iug chưa đối soát (giá bán150000VND,
+cost100000), chưaCharge/invoice. ACTIVE: form đối soát/chuẩn bị mua và audit
+G1–G7. Web3131/socket31286 đang chạy; khôngreset/migrate/commit/push/mạng.
+
+
+## UI theo nghiên cứu — Thảo đối soát vật tư và công 12/12/2026
+
+[Run](../evidence/runs/2026-12-12-c-ui-charge-reconcile-001/result.json): C-D39,
+19 ảnh từng màn, hai lỗi UI đã sửa/retest và giữ ảnh FAIL. Thảo ghi đúng phí
+vật tư G37 (cost100000/fee150000 VND) và công G38 (0,1 giờ thực tế, 0,05 giờ
+tính khách; cost10000/fee15000 VND). Nguồn cùng WO, giá bán chỉ đọc, thiếu
+căn cứ/bảo hành sai bị khóa, không chào nguồn đã ghi để tính lần hai.
+362 offline/25 trước+20 sau native/14 schema/13 bảo toàn đạt. Tổng ca gồm setup
+11 commands/19 events, không thêm phiếu kho/SLE/GL/invoice/payment/role/grant;
+G37 dự phòng và toàn ca cũ giữ nguyên. Web24346 đang chạy. Mục tiêu ACTIVE:
+chuẩn bị mua và audit từng G1–G7; không suy toàn UI Done từ hai luồng phí.
+
+
+## UI theo nghiên cứu — Hùng chuẩn bị mua 12/12/2026
+
+[Run](../evidence/runs/2026-12-12-c-ui-purchase-prepare-001/result.json): C-D40,
+17 ảnh mua mới/mua bù, PO00016 draft2×400=800INR và PO00017 draft4×450=1800INR.
+Đúng phần thiếu và native default currency (companyVND khác PO-INR), giá/ngày
+chọn chủ động, sửa giá buộc xem lại, thiếu lý do/draft trùng khóa. Hai payload
+và revision chứng bằng binding; không duyệt/nhận. 389 offline/34 trước+25 sau
+native/21 schema/13 bảo toàn. Tổng ca gồm setup17 commands35 events, không
+receipt/invoice/payment/role/grant mới; ca cũ và G37/G38 giữ. Goal ACTIVE:
+rà coverage từng G1–G7, role/keyboard/error; web66818/socket31286 đang chạy.
+
+
+## Chuẩn bị chốt mục tiêu UI — 12/12/2026
+
+Người dùng yêu cầu chuẩn bị kết thúc; không mở luồng mới. Ba run cuối:
+[đối soát19ảnh](../evidence/runs/2026-12-12-c-ui-charge-reconcile-001/result.json),
+[chuẩn bị mua17ảnh](../evidence/runs/2026-12-12-c-ui-purchase-prepare-001/result.json),
+[tri thức19ảnh](../evidence/runs/2026-12-12-c-ui-knowledge-personas-001/result.json).
+Thảo ghi hai phí đúng nguồn/giá vốn/giá bán; Hùng tạo hai PO nháp đúng phần
+thiếu/INR; Mai→reviewer→Nam hoàn tất SOP độc lập. Ca cũ/quyền giữ nguyên.
+C-D41 sửa phạm vi Knowledge, editor/chooser/paste/dirty; không cấp Company read.
+Lượt cuối PARTIAL: facts trước vá bị mất vì thiếu metadata/cột; đã vá hẹp đúng
+field theo source, native roundtrip rollback đạt, không sửa Published G41.1.
+Còn kiểm lưu facts browser sau vá. 400form/68nav/18display/14family offline,
+29before+20after native/7schema/13preservation đạt cho lát tri thức. G7 chưa
+full keyboard/screen reader/contrast/zoom hoặc mọi trạng thái. Không đánh dấu
+mục tiêu/C01–C06 Done; đang chuẩn bị chốt có giới hạn, không tự pause/commit/push.
+Web8177/socket31286 chạy; không full migrate/reset hoặc mạng chập chờn.
+
+
+## Bàn giao nhánh UI riêng theo yêu cầu — 12/12/2026
+
+Người dùng đã yêu cầu commit/push lên nhánh mới
+`codex/c-ui-research-closeout-2026-12-12`; đây là ủy quyền mới thay yêu cầu chưa
+push trước đó. Nhánh giữ diff UI C hiện có, không merge vào develop hoặc triển
+khai production. Các báo cáo/ảnh sau đã được đưa vào repo để clone vẫn xem được:
+
+- [Thảo đối soát — 19 màn](../evidence/runs/2026-12-12-c-ui-charge-reconcile-001/screens.html).
+- [Hùng chuẩn bị mua — 17 màn](../evidence/runs/2026-12-12-c-ui-purchase-prepare-001/screens.html).
+- [Mai/reviewer/Nam — 19 màn](../evidence/runs/2026-12-12-c-ui-knowledge-personas-001/screens.html).
+
+Giữ trạng thái PARTIAL của lượt tri thức và các FAIL/retest gốc. Schema facts
+đã vá hẹp và native roundtrip đạt; lượt lưu facts browser sau vá vẫn chưa chạy:
+Chrome đang chờ đăng nhập Mai, đường sao chép credential bị auto-review từ chối
+và runtime không cho đọc trực tiếp/kênh bộ nhớ. Không lưu credential vào repo,
+không tạo giao dịch mới hoặc thêm quyền để vượt chặn này. Goal chưa Done.
+Bản sao portable giữ nội dung evidence, không đổi code_ref/metadata lịch sử.
+
+Kiểm trước commit: 400 form, 68 điều hướng, 18 trình bày, 14 family offline và
+checker21tài liệu đạt. Patch đã loại whitespace ở CSS/stock_queries và refresh
+hash asset; thay đổi này không đổi nghiệp vụ, không thay evidence browser cũ
+thành bằng chứng của một lượt chạy mới. Không chạy lại các ca đã hoàn tất.
+
+## Bổ sung UI từ thực hành TH02 — 12/12/2026
+
+Người dùng yêu cầu rà và sửa cùng kiểu bất tiện trên toàn phần C. C-D42 thêm
+danh sách việc/tra cứu M05/M06/M07/M09, giữ ca giữa workspace, gợi ý giá bán có
+nguồn trong form dự toán. Không làm UI A/B. Rà các form còn lại cho thấy source,
+revision, lượng thiếu/giới hạn, chính sách phí đã có context; giữ các quyết định
+thực tế phải do người thao tác xác nhận, không tự chọn số đếm/ETA/giá mua.
+[Báo cáo nghiên cứu và ảnh](../evidence/runs/2026-12-12-c-ui-worklists-pricing-001/screens.html)
+ghi rõ từng nhóm UI, hiện trạng, xử lý và phạm vi đã kiểm. Browser Mai/Thảo,
+native Lan/Hùng/Nam;400form/10asyncpricecases/18native kiểm đạt. Giữ FAIL và ảnh
+sai capture target9–19 ngoài acceptance; các bước20 trở đi chụp đúng tab Thảo.
+Thảo chưa có quyền đọc native Price List: không bypass/cấp thêm; nguồn thay thế
+là dự toán đã duyệt mà Thảo được đọc, cùng scope/item/quantity, hiện nguồn/hạn
+và cần khách duyệt lại ca mới. Không tuyên bố mọi đường native pricing đã kiểm.
+TH02 Request`6fcofhp7fr`, Incident`b0a17ks794`, WO`dfbc289l4d` vẫn Planned rev1,
+chưa dự toán/phân công/kế hoạch vật tư. Không command mới kể từ11:06:40 giờ site;
+ca cũ và quyền/chứng từ giữ nguyên. Hướng dẫn thực hành tiếp vẫn chờ người học,
+không tự gửi thay hoặc mở lại mục tiêu rộng đã tạm dừng. Người dùng sau đó yêu
+cầu đẩy C-D42 lên chính nhánh bàn giao rồi tiếp tục hướng dẫn TH02 từng bước;
+commit/push được phép cho lát này, không phải quyền tự chạy ca thay người học.
+
+## PR #5 — tích hợp develop và giữ UI C — 12/12/2026
+
+Người dùng yêu cầu giải quyết xung đột rồi cập nhật PR, chưa merge vào develop.
+Tích hợp `origin/develop` tại `a1df998` vào nhánh C; bốn block xung đột của
+operations.js được ghép theo chức năng, không chọn nguyên một phía. Giữ nhãn/
+readableLink, triage/dispatch suggestions, timestamp retry, checklist PM, tab/
+chi tiết M02/M03/M04/M08 và các export develop; đồng thời giữ profile/dirty guard,
+source/quantity/price preview, Knowledge scope/editor/facts và export C.
+Form PM dùng bảng checklist/ngưỡng như develop; Knowledge đi thẳng vào form riêng.
+Callback mở form trả promise để kiểm và caller chờ nhãn nguồn tải xong.
+
+[Bằng chứng tích hợp](../evidence/runs/2026-12-12-c-ui-merge-develop-001/result.json)
+ghi414form,68nav,18display,14family,10asyncprice,10inputassist và7operations UI
+offline; checker25tài liệu. Browser Thảo kiểm danh sách/giá C, Mai mở form tri thức
+và bảng checklist PM, không gửi form. Nhập/lưu PM bằng Mai BLOCKED vì thiếu native
+Company read trên site Minh An; không cấp quyền hay sửa scope để che lỗi.
+Hai script agent UI không chạy được vì thiếu module Playwright; không suy đạt.
+
+Trong khoảng kiểm, audit ghi một propose_estimate Applied từ tài khoản Thảo lúc
+11:56:33: Estimate`i0a6evhn1h`,150000VND,Awaiting approval,hạn13/12 18:00;
+TH02 WO`dfbc289l4d` Planned rev2. Người dùng đã xác nhận chính họ tạo dự toán;
+các bước CUA kiểm thử không bấm submit. Giữ phát sinh đồng thời này,
+không rollback hoặc tạo lại dự toán. Snapshot54bảng có50bảng bất biến,4bảng C đổi
+phù hợp checkpoint mới; báo cáo không chốt toàn snapshot unchanged.
+PR được cập nhật trên nhánh C, không merge/đẩy vào develop hoặc chạy seed/migrate.

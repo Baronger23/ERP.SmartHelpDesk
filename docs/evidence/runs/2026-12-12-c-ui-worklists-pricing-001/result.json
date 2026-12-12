@@ -1,0 +1,55 @@
+{
+  "run_id": "2026-12-12-c-ui-worklists-pricing-001",
+  "overall_status": "PASS_FOR_READ_ONLY_SLICE",
+  "scope": "C M05/M06/M07/M09 task discovery, context navigation and advisory estimate price; not full-system acceptance",
+  "branch": "codex/c-ui-research-closeout-2026-12-12",
+  "base_sha": "5861fc5d757d5e4f79ad00529b67549486bb1926",
+  "dirty": true,
+  "site": "shd-test.final.localhost",
+  "business_commands_executed": 0,
+  "new_grants": 0,
+  "network_instability_excluded": true,
+  "browser_steps_recorded": 29,
+  "accepted_pass_screens": 16,
+  "historical_fail_steps": [
+    3,
+    10,
+    12,
+    25
+  ],
+  "invalid_capture_steps": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "checks": {
+    "offline_forms": 400,
+    "offline_async_price_cases": 10,
+    "native_read_checks": 18,
+    "navigation": 68,
+    "display": 18,
+    "knowledge_family": 14,
+    "managed_docs": 21
+  },
+  "preservation": "preservation.json",
+  "audit": "audit.json",
+  "steps": "steps.json",
+  "report": "screens.html",
+  "limitations": [
+    "Không gửi giao dịch hoặc chạy lại ca cũ. TH02 vẫn chờ phân công, phiên bản1, chưa có dự toán.",
+    "Thảo chưa có quyền đọc bảng giá native. Giá từ dự toán đã duyệt trước đây chỉ là tham khảo; khách phải duyệt riêng ca mới. Không cấp thêm quyền.",
+    "Chưa kiểm browser nhánh lấy giá trực tiếp từ Price List/Item Price bằng Thảo vì tài khoản không được đọc các danh mục đó.",
+    "Danh sách theo vai trò Lan/Hùng/Nam được kiểm native; browser lấy mẫu Mai/Thảo. Chưa phải toàn bộ vai trò, trạng thái hoặc chứng nhận WCAG.",
+    "Ảnh bước9–19 bị chụp nhầm tab do hàm chụp giữ tab cũ. Đã loại các ảnh này khỏi bằng chứng đạt; chụp lại đúng tab từ bước20 bằng thao tác chỉ đọc.",
+    "Tệp hash trước kiểm bị ghi lại khi chạy lại script đọc. Kiểm độc lập thời điểm sửa native đã chứng minh không có thay đổi nghiệp vụ trong toàn khoảng kiểm browser."
+  ],
+  "auto_review": "Rejected unrestricted native price access; retained native permissions and used already-authorized estimate history instead."
+}

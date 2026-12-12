@@ -1,0 +1,114 @@
+{
+  "run_id": "2026-12-12-c-ui-quantity-sources-001",
+  "task_ids": [
+    "T42",
+    "UI-G1",
+    "UI-G2",
+    "UI-G7"
+  ],
+  "started_at": "2026-12-11T20:12:43.116Z",
+  "finished_at": "2026-12-11T20:19:42.144022+00:00",
+  "overall_status": "PARTIAL",
+  "layer": [
+    "offline",
+    "native",
+    "browser"
+  ],
+  "code_ref": {
+    "head": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/c-ui-workspaces",
+    "dirty": true,
+    "source_manifest": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-quantity-sources\\source-manifest.json"
+  },
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "web_port": 8000,
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "browser": "Chrome extension3"
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_purchase_supply_dialog.cjs",
+      "checks": 186,
+      "exit_code": 0
+    },
+    {
+      "command": "native_before.py",
+      "checks": 16,
+      "exit_code": 0
+    },
+    {
+      "command": "native_after.py",
+      "checks": 15,
+      "exit_code": 0
+    },
+    {
+      "command": "schema_checks.py",
+      "schema_payloads": 4,
+      "preservation_checks": 13,
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/tests/check_c_navigation.cjs",
+      "checks": 68,
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/tests/check_c_ui.cjs",
+      "checks": 18,
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/tests/check_knowledge_family.cjs",
+      "checks": 14,
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "ALLOCATION-LIMIT",
+      "status": "PASS",
+      "actual": "max1 despite demand need3; overlimit/fraction disabled; allocate1 once; source not offered again"
+    },
+    {
+      "id": "REJECTED-RETURN-LIMIT",
+      "status": "PASS",
+      "actual": "max3; overlimit4 disabled; return1 once; remaining2; good2/allocated3 unchanged"
+    },
+    {
+      "id": "SOURCE-READABILITY",
+      "status": "PASS",
+      "actual": "Read-only retest after layout/number formatting; 320px sample",
+      "retained_failed_step": 15,
+      "retest": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "PRESERVATION",
+      "status": "PASS",
+      "artifact": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-quantity-sources\\preservation.json"
+    }
+  ],
+  "browser": {
+    "screens": 18,
+    "passed_steps": 17,
+    "retained_failed_steps": 1,
+    "actor": "minhan.lan.kho@example.invalid",
+    "successful_execute_count": 2,
+    "steps": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-quantity-sources\\steps.json",
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-quantity-sources\\screens.html"
+  },
+  "fixture": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-quantity-sources\\fixture.json",
+  "native_after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-quantity-sources\\native-after-browser.json",
+  "preservation": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-quantity-sources\\preservation.json",
+  "limitations": [
+    "Two flows tested with synthetic G32; not all G1 forms or G7 tasks",
+    "Source quantity UI is advisory, commands retain locks/scope/revalidation",
+    "Cai and conversion factor1 tested natively; no all-UOM proof",
+    "All old cases retained; no roles/grants added; network instability excluded"
+  ]
+}

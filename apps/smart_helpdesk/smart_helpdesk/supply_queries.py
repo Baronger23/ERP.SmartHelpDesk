@@ -258,6 +258,7 @@ def get_supply_status(work_order_id=None, **unexpected):
 
 
 def supply_status(work_order_id):
+    from smart_helpdesk.ui_readmodels import supply_breakdown, demand_history
     wo = scoped_order(work_order_id, READ_ROLES | {"AIS Purchasing"})
     from smart_helpdesk.procurement import allocated_quantity
     timezone = get_system_timezone()
@@ -286,8 +287,16 @@ def supply_status(work_order_id):
                                ("Material Request", frappe.get_all("Material Request", filters={"custom_shd_demand": doc.name}, pluck="name"))):
             for name in names:
                 native = frappe.get_doc(doctype, name)
-                if native.has_permission("read"):
+                from frappe.permissions import has_permission
+                if has_permission(native.doctype, "read", doc=native, print_logs=False):
                     documents.append(native_source(native, zone))
+        # Only offer quarantine locations the current actor may operate for this
+        # authorized demand. Native Warehouse read alone can be broader than SHD scope.
+        rejected_warehouses = []
+        for warehouse in frappe.get_all("Warehouse", filters={"company": doc.company, "is_group": 0, "disabled": 0, "is_rejected_warehouse": 1}, pluck="name"):
+            candidate = frappe._dict(doctype="SHD Reservation", **scope(doc), work_order=doc.work_order, warehouse=warehouse)
+            if warehouse != doc.warehouse and permits(candidate, "operate"):
+                rejected_warehouses.append(warehouse)
         demands.append({"source": _source(doc, zone), "status": doc.status, "item": doc.item,
             "warehouse": doc.warehouse, "uom": frappe.db.get_value("Item", doc.item, "stock_uom"),
             "requested_qty": _decimal(doc.quantity), "ordered_qty": _decimal(ordered),
@@ -295,6 +304,94 @@ def supply_status(work_order_id):
             "rejected_qty": _decimal(rejected),
             "usable_allocated_qty": _decimal(allocated) if allocated is not None else None,
             "remaining_to_fulfil_qty": _decimal(max(Decimal(0), Decimal(str(doc.quantity)) - allocated)) if allocated is not None else None,
-            "eta": str(doc.eta) if doc.eta else None, "documents": documents})
+            "eta": str(doc.eta) if doc.eta else None, "documents": documents,
+            "supply_breakdown": supply_breakdown(doc, zone), "history": demand_history(doc, zone),
+            "receiving_warehouses": sorted(rejected_warehouses)})
     return {"contract_version": "1.0", "observed_at": datetime.now(UTC).isoformat(), "timezone": timezone,
             "data": {"work_order": _source(wo, zone), "demands": demands}}
+
+
+@frappe.whitelist(methods=["POST"])
+def get_reservation_actions(reservation=None, **unexpected):
+    """Advisory action context; commands retain locks, authorization and validation."""
+    from frappe.utils import get_datetime, now_datetime
+    from smart_helpdesk.inventory import traced_unused_quantity
+
+    method = "smart_helpdesk.supply_queries.get_reservation_actions"
+    read_arguments(method, unexpected, {"reservation"})
+    if frappe.session.user == "Guest" or (
+        frappe.session.user != "Administrator" and not roles().intersection(READ_ROLES)
+    ):
+        _unavailable()
+    if not isinstance(reservation, str) or not 1 <= len(reservation.strip()) <= 140:
+        frappe.throw("Valid reservation required")
+    try:
+        doc = frappe.get_doc("SHD Reservation", reservation.strip())
+    except frappe.DoesNotExistError:
+        _unavailable()
+    if not permits(doc, "read"):
+        _unavailable()
+    remaining = Decimal(str(doc.remaining_qty))
+    physical = max(Decimal(0), traced_unused_quantity(doc))
+    held = doc.status in OPEN_HOLDS and remaining > 0
+    expired = get_datetime(doc.expires_at) <= now_datetime()
+    consumable=max(Decimal(0),remaining)
+    if doc.get('plan_line'):
+        plan=frappe.get_doc('SHD Material Plan Line',doc.plan_line)
+        if plan.work_order!=doc.work_order or plan.item!=doc.item or plan.status!='Active':
+            consumable=Decimal(0)
+        else:
+            used=Decimal(str(frappe.db.sql("SELECT COALESCE(SUM(quantity),0) FROM `tabSHD Material Use` WHERE plan_line=%s",plan.name)[0][0]))
+            consumable=min(consumable,max(Decimal(0),Decimal(str(plan.planned_qty))-used))
+    visits=[]
+    for row in frappe.get_all('SHD Visit',filters={'work_order':doc.work_order,'status':'Started'},fields=['name'],order_by='started_at desc,name',limit_page_length=201):
+        visit=frappe.get_doc('SHD Visit',row.name)
+        if permits(visit,'read') and permits(visit,'operate'):
+            visits.append({'name':visit.name,'technician':visit.technician,'started_at':str(visit.started_at)})
+    visits_complete=len(visits)<=200
+    visits=visits[:200]
+    uom=frappe.db.get_value('Item',doc.item,'stock_uom')
+    return {"reservation": doc.name, "revision": int(doc.revision), "status": doc.status,
+            "work_order_id": doc.work_order, "item": doc.item, "warehouse": doc.warehouse,
+            "uom": uom, "item_name":frappe.db.get_value("Item",doc.item,"item_name"),
+            "whole_number":bool(frappe.db.get_value("UOM",uom,"must_be_whole_number")),
+            "active_visits":visits,"visits_complete":visits_complete,
+            "remaining_qty": _decimal(remaining), "returnable_qty": _decimal(physical), "consumable_qty": _decimal(consumable),
+            "expired": expired,
+            "allowed": {"consume": held and not expired and consumable>0 and bool(visits) and visits_complete, "transfer_reserved": held,
+                        "release_reservation": held, "return_unused_material": physical > 0}}
+
+def _custody_link_access_data(doctype,name):
+    from frappe.permissions import has_permission
+    if doctype not in ('SHD Reservation','SHD Material Use','SHD Material Return') or not isinstance(name,str) or not 1<=len(name.strip())<=140:
+        _unavailable()
+    if frappe.session.user=='Guest':_unavailable()
+    try:doc=frappe.get_doc(doctype,name.strip())
+    except frappe.DoesNotExistError:_unavailable()
+    if not permits(doc,'read'):_unavailable()
+    stock_entry=doc.get('stock_entry');can_read=False
+    if stock_entry:
+        try:native=frappe.get_doc('Stock Entry',stock_entry)
+        except frappe.DoesNotExistError:native=None
+        can_read=bool(native and has_permission('Stock Entry','read',doc=native,print_logs=False))
+    return {'source':_source(doc,ZoneInfo(get_system_timezone())),'stock_entry':stock_entry,'can_read_stock_entry':can_read}
+
+
+def _custody_link_envelope(value):
+    return {'contract_version':'1.0','observed_at':datetime.now(UTC).isoformat(),'timezone':get_system_timezone(),'data':value}
+
+
+@frappe.whitelist(methods=["POST"])
+def get_custody_link_access(doctype=None, name=None, **unexpected):
+    """Native link metadata of an already-readable C custody record."""
+    read_arguments('smart_helpdesk.supply_queries.get_custody_link_access',unexpected,{'doctype','name'})
+    return _custody_link_envelope(_custody_link_access_data(doctype,name))
+
+
+@frappe.whitelist(methods=["POST"])
+def get_custody_link_access_batch(links=None, **unexpected):
+    read_arguments('smart_helpdesk.supply_queries.get_custody_link_access_batch',unexpected,{'links'})
+    rows=data(links)
+    if not isinstance(rows,list) or not 1<=len(rows)<=100 or any(not isinstance(row,dict) or set(row)!={'doctype','name'} for row in rows):
+        frappe.throw('Expected1to100 C custody sources')
+    return _custody_link_envelope({'links':[_custody_link_access_data(row['doctype'],row['name']) for row in rows]})

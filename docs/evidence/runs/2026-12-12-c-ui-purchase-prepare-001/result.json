@@ -1,0 +1,104 @@
+{
+  "run_id": "2026-12-12-c-ui-purchase-prepare-001",
+  "task_ids": [
+    "T42",
+    "UI-G1",
+    "UI-G2",
+    "UI-G4",
+    "UI-G7"
+  ],
+  "started_at": "2026-12-12T02:09:02.796828+00:00",
+  "finished_at": "2026-12-12T02:20:03.624989+00:00",
+  "overall_status": "PASS",
+  "layer": [
+    "offline",
+    "native",
+    "browser"
+  ],
+  "code_ref": {
+    "head": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/c-ui-workspaces",
+    "dirty": true,
+    "source_manifest": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-purchase-prepare\\source-manifest.json"
+  },
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "web_port": 8000,
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "browser": "Chrome extension, browser3",
+    "personas": [
+      "Hùng Mua hàng Minh An"
+    ]
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_purchase_supply_dialog.cjs",
+      "exit_code": 0,
+      "checks": 389
+    },
+    {
+      "command": "native_before.py",
+      "exit_code": 0,
+      "checks": 34
+    },
+    {
+      "command": "native_after.py → native-after-browser-v2.json",
+      "exit_code": 0,
+      "checks": 25
+    },
+    {
+      "command": "schema_preservation.py",
+      "exit_code": 0,
+      "schema_payloads": 21,
+      "preservation_checks": 13
+    }
+  ],
+  "results": [
+    {
+      "id": "G40A-PRIMARY-PREPARE",
+      "status": "PASS",
+      "expected": "Draft2×400INR",
+      "actual": "PO00016 draft exact native values; payload revision3 binding matched",
+      "documents": [
+        "h712lah3ka",
+        "h72t7ng6i7",
+        "PUR-ORD-2026-00016"
+      ]
+    },
+    {
+      "id": "G40B-SUPPLEMENT-PREPARE",
+      "status": "PASS",
+      "expected": "Need5-allocated1-open0=buy4,450INR each",
+      "actual": "PO00017 draft4,total1800INR; reason stored; repeat preview locked",
+      "documents": [
+        "h74gqs2vmf",
+        "h77r71q22d",
+        "jntpm0mip8",
+        "PUR-ORD-2026-00017"
+      ]
+    },
+    {
+      "id": "INPUT-PREVIEW-KEYBOARD",
+      "status": "PASS",
+      "expected": "Blank not0; input edits invalidate, estimate currency explicit; table keyboard scroll",
+      "actual": "Browser guards +320px focus/40px scroll, stale native rejects before MR submit"
+    }
+  ],
+  "browser": {
+    "steps": 17,
+    "observed_pass": 16,
+    "observed_fail_retested": 1,
+    "steps_ref": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-purchase-prepare\\steps.json",
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-purchase-prepare\\screens.html"
+  },
+  "fixture": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-purchase-prepare\\fixture.json",
+  "native_after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-purchase-prepare\\native-after-browser-v2.json",
+  "preservation": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-purchase-prepare\\preservation.json",
+  "limitations": [
+    "Slice only; goalG1-G7active",
+    "Currency is native default estimate, not exact tax/FX simulation",
+    "No new approval/receive/invoice/payment UI claimed",
+    "No grant/role/reset/migrate/commit/push/network instability"
+  ]
+}

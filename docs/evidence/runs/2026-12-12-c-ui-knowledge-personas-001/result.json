@@ -1,0 +1,125 @@
+{
+  "run_id": "2026-12-12-c-ui-knowledge-personas-001",
+  "task_ids": [
+    "T42",
+    "UI-G1",
+    "UI-G2",
+    "UI-G6",
+    "UI-G7"
+  ],
+  "started_at": "2026-12-12T02:21:44.856Z",
+  "finished_at": "2026-12-12T02:39:43.915825+00:00",
+  "overall_status": "PARTIAL",
+  "layer": [
+    "offline",
+    "native",
+    "browser",
+    "migration"
+  ],
+  "code_ref": {
+    "head": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/c-ui-workspaces",
+    "dirty": true,
+    "source_manifest": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-knowledge-personas\\source-manifest.json",
+    "phases": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-knowledge-personas\\verification-notes.json"
+  },
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "web_port": 8000,
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "browser": "Chrome extension3",
+    "actors": [
+      "minhan.mai.quanly@example.invalid",
+      "acc.manager@example.invalid",
+      "minhan.nam.ktv@example.invalid"
+    ]
+  },
+  "commands": [
+    {
+      "command": "check_purchase_supply_dialog.cjs",
+      "exit_code": 0,
+      "checks": 400
+    },
+    {
+      "command": "check_c_navigation.cjs",
+      "exit_code": 0,
+      "checks": 68
+    },
+    {
+      "command": "check_c_ui.cjs",
+      "exit_code": 0,
+      "checks": 18
+    },
+    {
+      "command": "check_knowledge_family.cjs",
+      "exit_code": 0,
+      "checks": 14
+    },
+    {
+      "command": "native_before.py",
+      "exit_code": 0,
+      "checks": 29
+    },
+    {
+      "command": "native_after.py",
+      "exit_code": 0,
+      "checks": 20
+    },
+    {
+      "command": "patch_facts_schema.py",
+      "exit_code": 0,
+      "rows_preserved": 18,
+      "full_migrate": false
+    },
+    {
+      "command": "schema_preservation.py",
+      "exit_code": 0,
+      "schema_payloads": 7,
+      "preservation_checks": 13
+    }
+  ],
+  "results": [
+    {
+      "id": "G41-AUTHOR-REVIEWER-READER",
+      "status": "PASS",
+      "expected": "Mai draft, different reviewer publishes, Nam reads published",
+      "actual": "qk7cb2j6it Published rev2, correct model/scope/source/window; Nam filters and reads, Draft URL denied"
+    },
+    {
+      "id": "G41-EDITOR-SCOPE-CHOOSER",
+      "status": "PASS",
+      "expected": "No Company grant, named editor/chooser, retain TH table cells, warn unsaved content",
+      "actual": "Scoped selection and final unsaved browser retests pass; initial FAILs retained"
+    },
+    {
+      "id": "G41-FACTS-NATIVE",
+      "status": "PASS",
+      "expected": "Schema drift repaired; facts cannot silently disappear; roundtrip under current schema",
+      "actual": "Targeted optional facts field only; guard explicit; native register/read facts exact then rollback"
+    },
+    {
+      "id": "G41-FACTS-UI-AFTER-SCHEMA",
+      "status": "NOT RUN",
+      "expected": "New independent draft saved from browser and facts reloaded after schema repair",
+      "actual": "Closing preparation requested; did not create extra draft or rewrite Published G41.1. Pre-repair facts loss retained as finding."
+    }
+  ],
+  "browser": {
+    "steps": 19,
+    "observed_pass": 15,
+    "observed_fail_retested": 4,
+    "steps_ref": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-knowledge-personas\\steps.json",
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-knowledge-personas\\screens.html"
+  },
+  "native_after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-knowledge-personas\\native-after-browser.json",
+  "preservation": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-knowledge-personas\\preservation.json",
+  "schema_patch": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-knowledge-personas\\knowledge-facts-schema-patch.json",
+  "limitations": [
+    "PARTIAL: facts after targeted schema repair verified natively, final browser write not run",
+    "SOP independent, no new accepted-work-order lesson source UI claim",
+    "No full WCAG/screen reader/user study or production domain approval",
+    "No old case replay/role/grant/commit/push; network excluded",
+    "Targeted Knowledge reload only, no full migrate or backfill"
+  ]
+}

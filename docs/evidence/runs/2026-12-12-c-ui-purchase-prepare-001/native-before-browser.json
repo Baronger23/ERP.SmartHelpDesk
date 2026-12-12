@@ -1,0 +1,797 @@
+{
+  "checks": [
+    {
+      "check": "Primary eligible exact quantity",
+      "status": "PASS"
+    },
+    {
+      "check": "Primary native default INR explicit estimate",
+      "status": "PASS"
+    },
+    {
+      "check": "Primary source revision exact",
+      "status": "PASS"
+    },
+    {
+      "check": "Primary supplier and named item",
+      "status": "PASS"
+    },
+    {
+      "check": "Primary supplier= blocked",
+      "status": "PASS"
+    },
+    {
+      "check": "Primary rate= blocked",
+      "status": "PASS"
+    },
+    {
+      "check": "Primary rate=-1 blocked",
+      "status": "PASS"
+    },
+    {
+      "check": "Primary rate=NaN blocked",
+      "status": "PASS"
+    },
+    {
+      "check": "Primary delivery_date= blocked",
+      "status": "PASS"
+    },
+    {
+      "check": "Primary delivery_date=2026-12-01 blocked",
+      "status": "PASS"
+    },
+    {
+      "check": "Primary explicit zero retained as zero",
+      "status": "PASS"
+    },
+    {
+      "check": "Supplement eligible exact quantity",
+      "status": "PASS"
+    },
+    {
+      "check": "Supplement native default INR explicit estimate",
+      "status": "PASS"
+    },
+    {
+      "check": "Supplement source revision exact",
+      "status": "PASS"
+    },
+    {
+      "check": "Supplement supplier and named item",
+      "status": "PASS"
+    },
+    {
+      "check": "Supplement supplier= blocked",
+      "status": "PASS"
+    },
+    {
+      "check": "Supplement rate= blocked",
+      "status": "PASS"
+    },
+    {
+      "check": "Supplement rate=-1 blocked",
+      "status": "PASS"
+    },
+    {
+      "check": "Supplement rate=NaN blocked",
+      "status": "PASS"
+    },
+    {
+      "check": "Supplement delivery_date= blocked",
+      "status": "PASS"
+    },
+    {
+      "check": "Supplement delivery_date=2026-12-01 blocked",
+      "status": "PASS"
+    },
+    {
+      "check": "Supplement reason= blocked",
+      "status": "PASS"
+    },
+    {
+      "check": "Supplement explicit zero retained as zero",
+      "status": "PASS"
+    },
+    {
+      "check": "Supplement subtracts allocation1 and closed source open0",
+      "status": "PASS"
+    },
+    {
+      "check": "minhan.lan.kho@example.invalid preview denied",
+      "status": "PASS"
+    },
+    {
+      "check": "minhan.thao.ketoan@example.invalid preview denied",
+      "status": "PASS"
+    },
+    {
+      "check": "minhan.nam.ktv@example.invalid preview denied",
+      "status": "PASS"
+    },
+    {
+      "check": "minhan.linh.khach@example.invalid preview denied",
+      "status": "PASS"
+    },
+    {
+      "check": "Guest preview denied",
+      "status": "PASS"
+    },
+    {
+      "check": "inv-purchaser-51faa76d@example.invalid preview denied",
+      "status": "PASS"
+    },
+    {
+      "check": "Primary stale rejected before native MR submit",
+      "status": "PASS"
+    },
+    {
+      "check": "Legacy 4 positional arguments still bind",
+      "status": "PASS"
+    },
+    {
+      "check": "Queries and rejected stale attempt persist no records",
+      "status": "PASS"
+    },
+    {
+      "check": "Primary MR remains draft",
+      "status": "PASS"
+    }
+  ],
+  "responses": [
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:12:30.097991+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "h72t7ng6i7",
+          "revision": 3,
+          "modified": "2026-12-12T09:11:21.966119+07:00"
+        },
+        "work_order_id": "h712lah3ka",
+        "work_order_title": "Minh An G40A — Mua mới 2 gioăng G-40",
+        "mode": "Primary",
+        "item": "GIOANG-G40-UI-001",
+        "item_name": "Gioăng G-40 — Chuẩn bị mua theo phần thiếu",
+        "uom": "Cái",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "demand_quantity": "2.0",
+        "allocated_quantity": "0",
+        "open_supply": "0.0",
+        "remaining_purchase_qty": "2.0",
+        "order_quantity": "2.0",
+        "material_request": "MAT-MR-2026-00016",
+        "supplier": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "supplier_name": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "rate": "400",
+        "delivery_date": "2026-12-14",
+        "currency": "INR",
+        "currency_basis": "native-draft-default-estimate",
+        "goods_value_unrounded": "800.0",
+        "tax_policy": "not-included-preview",
+        "can_prepare": true,
+        "problems": []
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:12:30.105487+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "h72t7ng6i7",
+          "revision": 3,
+          "modified": "2026-12-12T09:11:21.966119+07:00"
+        },
+        "work_order_id": "h712lah3ka",
+        "work_order_title": "Minh An G40A — Mua mới 2 gioăng G-40",
+        "mode": "Primary",
+        "item": "GIOANG-G40-UI-001",
+        "item_name": "Gioăng G-40 — Chuẩn bị mua theo phần thiếu",
+        "uom": "Cái",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "demand_quantity": "2.0",
+        "allocated_quantity": "0",
+        "open_supply": "0.0",
+        "remaining_purchase_qty": "2.0",
+        "order_quantity": "2.0",
+        "material_request": "MAT-MR-2026-00016",
+        "supplier": null,
+        "supplier_name": null,
+        "rate": "400",
+        "delivery_date": "2026-12-14",
+        "currency": "INR",
+        "currency_basis": "native-draft-default-estimate",
+        "goods_value_unrounded": "800.0",
+        "tax_policy": "not-included-preview",
+        "can_prepare": false,
+        "problems": [
+          "SUPPLIER_REQUIRED"
+        ]
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:12:30.112183+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "h72t7ng6i7",
+          "revision": 3,
+          "modified": "2026-12-12T09:11:21.966119+07:00"
+        },
+        "work_order_id": "h712lah3ka",
+        "work_order_title": "Minh An G40A — Mua mới 2 gioăng G-40",
+        "mode": "Primary",
+        "item": "GIOANG-G40-UI-001",
+        "item_name": "Gioăng G-40 — Chuẩn bị mua theo phần thiếu",
+        "uom": "Cái",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "demand_quantity": "2.0",
+        "allocated_quantity": "0",
+        "open_supply": "0.0",
+        "remaining_purchase_qty": "2.0",
+        "order_quantity": "2.0",
+        "material_request": "MAT-MR-2026-00016",
+        "supplier": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "supplier_name": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "rate": null,
+        "delivery_date": "2026-12-14",
+        "currency": "INR",
+        "currency_basis": "native-draft-default-estimate",
+        "goods_value_unrounded": null,
+        "tax_policy": "not-included-preview",
+        "can_prepare": false,
+        "problems": [
+          "RATE_REQUIRED"
+        ]
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:12:30.119295+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "h72t7ng6i7",
+          "revision": 3,
+          "modified": "2026-12-12T09:11:21.966119+07:00"
+        },
+        "work_order_id": "h712lah3ka",
+        "work_order_title": "Minh An G40A — Mua mới 2 gioăng G-40",
+        "mode": "Primary",
+        "item": "GIOANG-G40-UI-001",
+        "item_name": "Gioăng G-40 — Chuẩn bị mua theo phần thiếu",
+        "uom": "Cái",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "demand_quantity": "2.0",
+        "allocated_quantity": "0",
+        "open_supply": "0.0",
+        "remaining_purchase_qty": "2.0",
+        "order_quantity": "2.0",
+        "material_request": "MAT-MR-2026-00016",
+        "supplier": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "supplier_name": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "rate": "-1",
+        "delivery_date": "2026-12-14",
+        "currency": "INR",
+        "currency_basis": "native-draft-default-estimate",
+        "goods_value_unrounded": null,
+        "tax_policy": "not-included-preview",
+        "can_prepare": false,
+        "problems": [
+          "RATE_REQUIRED"
+        ]
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:12:30.124674+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "h72t7ng6i7",
+          "revision": 3,
+          "modified": "2026-12-12T09:11:21.966119+07:00"
+        },
+        "work_order_id": "h712lah3ka",
+        "work_order_title": "Minh An G40A — Mua mới 2 gioăng G-40",
+        "mode": "Primary",
+        "item": "GIOANG-G40-UI-001",
+        "item_name": "Gioăng G-40 — Chuẩn bị mua theo phần thiếu",
+        "uom": "Cái",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "demand_quantity": "2.0",
+        "allocated_quantity": "0",
+        "open_supply": "0.0",
+        "remaining_purchase_qty": "2.0",
+        "order_quantity": "2.0",
+        "material_request": "MAT-MR-2026-00016",
+        "supplier": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "supplier_name": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "rate": null,
+        "delivery_date": "2026-12-14",
+        "currency": "INR",
+        "currency_basis": "native-draft-default-estimate",
+        "goods_value_unrounded": null,
+        "tax_policy": "not-included-preview",
+        "can_prepare": false,
+        "problems": [
+          "RATE_REQUIRED"
+        ]
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:12:30.129835+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "h72t7ng6i7",
+          "revision": 3,
+          "modified": "2026-12-12T09:11:21.966119+07:00"
+        },
+        "work_order_id": "h712lah3ka",
+        "work_order_title": "Minh An G40A — Mua mới 2 gioăng G-40",
+        "mode": "Primary",
+        "item": "GIOANG-G40-UI-001",
+        "item_name": "Gioăng G-40 — Chuẩn bị mua theo phần thiếu",
+        "uom": "Cái",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "demand_quantity": "2.0",
+        "allocated_quantity": "0",
+        "open_supply": "0.0",
+        "remaining_purchase_qty": "2.0",
+        "order_quantity": "2.0",
+        "material_request": "MAT-MR-2026-00016",
+        "supplier": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "supplier_name": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "rate": "400",
+        "delivery_date": null,
+        "currency": "INR",
+        "currency_basis": "native-draft-default-estimate",
+        "goods_value_unrounded": "800.0",
+        "tax_policy": "not-included-preview",
+        "can_prepare": false,
+        "problems": [
+          "DELIVERY_DATE_REQUIRED"
+        ]
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:12:30.134981+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "h72t7ng6i7",
+          "revision": 3,
+          "modified": "2026-12-12T09:11:21.966119+07:00"
+        },
+        "work_order_id": "h712lah3ka",
+        "work_order_title": "Minh An G40A — Mua mới 2 gioăng G-40",
+        "mode": "Primary",
+        "item": "GIOANG-G40-UI-001",
+        "item_name": "Gioăng G-40 — Chuẩn bị mua theo phần thiếu",
+        "uom": "Cái",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "demand_quantity": "2.0",
+        "allocated_quantity": "0",
+        "open_supply": "0.0",
+        "remaining_purchase_qty": "2.0",
+        "order_quantity": "2.0",
+        "material_request": "MAT-MR-2026-00016",
+        "supplier": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "supplier_name": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "rate": "400",
+        "delivery_date": "2026-12-01",
+        "currency": "INR",
+        "currency_basis": "native-draft-default-estimate",
+        "goods_value_unrounded": "800.0",
+        "tax_policy": "not-included-preview",
+        "can_prepare": false,
+        "problems": [
+          "DELIVERY_DATE_REQUIRED"
+        ]
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:12:30.139948+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "h72t7ng6i7",
+          "revision": 3,
+          "modified": "2026-12-12T09:11:21.966119+07:00"
+        },
+        "work_order_id": "h712lah3ka",
+        "work_order_title": "Minh An G40A — Mua mới 2 gioăng G-40",
+        "mode": "Primary",
+        "item": "GIOANG-G40-UI-001",
+        "item_name": "Gioăng G-40 — Chuẩn bị mua theo phần thiếu",
+        "uom": "Cái",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "demand_quantity": "2.0",
+        "allocated_quantity": "0",
+        "open_supply": "0.0",
+        "remaining_purchase_qty": "2.0",
+        "order_quantity": "2.0",
+        "material_request": "MAT-MR-2026-00016",
+        "supplier": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "supplier_name": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "rate": "0",
+        "delivery_date": "2026-12-14",
+        "currency": "INR",
+        "currency_basis": "native-draft-default-estimate",
+        "goods_value_unrounded": "0.0",
+        "tax_policy": "not-included-preview",
+        "can_prepare": true,
+        "problems": []
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:12:30.145711+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "h77r71q22d",
+          "revision": 6,
+          "modified": "2026-12-12T09:11:23.322568+07:00"
+        },
+        "work_order_id": "h74gqs2vmf",
+        "work_order_title": "Minh An G40B — Cần 5, giữ 1, mua bù 4 gioăng G-40",
+        "mode": "Supplement",
+        "item": "GIOANG-G40-UI-001",
+        "item_name": "Gioăng G-40 — Chuẩn bị mua theo phần thiếu",
+        "uom": "Cái",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "demand_quantity": "5.0",
+        "allocated_quantity": "1.0",
+        "open_supply": "0.0",
+        "remaining_purchase_qty": "4.0",
+        "order_quantity": "4.0",
+        "material_request": "MAT-MR-2026-00017",
+        "supplier": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "supplier_name": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "rate": "450",
+        "delivery_date": "2026-12-14",
+        "currency": "INR",
+        "currency_basis": "native-draft-default-estimate",
+        "goods_value_unrounded": "1800.0",
+        "tax_policy": "not-included-preview",
+        "can_prepare": true,
+        "problems": []
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:12:30.150063+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "h77r71q22d",
+          "revision": 6,
+          "modified": "2026-12-12T09:11:23.322568+07:00"
+        },
+        "work_order_id": "h74gqs2vmf",
+        "work_order_title": "Minh An G40B — Cần 5, giữ 1, mua bù 4 gioăng G-40",
+        "mode": "Supplement",
+        "item": "GIOANG-G40-UI-001",
+        "item_name": "Gioăng G-40 — Chuẩn bị mua theo phần thiếu",
+        "uom": "Cái",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "demand_quantity": "5.0",
+        "allocated_quantity": "1.0",
+        "open_supply": "0.0",
+        "remaining_purchase_qty": "4.0",
+        "order_quantity": "4.0",
+        "material_request": "MAT-MR-2026-00017",
+        "supplier": null,
+        "supplier_name": null,
+        "rate": "450",
+        "delivery_date": "2026-12-14",
+        "currency": "INR",
+        "currency_basis": "native-draft-default-estimate",
+        "goods_value_unrounded": "1800.0",
+        "tax_policy": "not-included-preview",
+        "can_prepare": false,
+        "problems": [
+          "SUPPLIER_REQUIRED"
+        ]
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:12:30.155335+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "h77r71q22d",
+          "revision": 6,
+          "modified": "2026-12-12T09:11:23.322568+07:00"
+        },
+        "work_order_id": "h74gqs2vmf",
+        "work_order_title": "Minh An G40B — Cần 5, giữ 1, mua bù 4 gioăng G-40",
+        "mode": "Supplement",
+        "item": "GIOANG-G40-UI-001",
+        "item_name": "Gioăng G-40 — Chuẩn bị mua theo phần thiếu",
+        "uom": "Cái",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "demand_quantity": "5.0",
+        "allocated_quantity": "1.0",
+        "open_supply": "0.0",
+        "remaining_purchase_qty": "4.0",
+        "order_quantity": "4.0",
+        "material_request": "MAT-MR-2026-00017",
+        "supplier": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "supplier_name": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "rate": null,
+        "delivery_date": "2026-12-14",
+        "currency": "INR",
+        "currency_basis": "native-draft-default-estimate",
+        "goods_value_unrounded": null,
+        "tax_policy": "not-included-preview",
+        "can_prepare": false,
+        "problems": [
+          "RATE_REQUIRED"
+        ]
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:12:30.160310+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "h77r71q22d",
+          "revision": 6,
+          "modified": "2026-12-12T09:11:23.322568+07:00"
+        },
+        "work_order_id": "h74gqs2vmf",
+        "work_order_title": "Minh An G40B — Cần 5, giữ 1, mua bù 4 gioăng G-40",
+        "mode": "Supplement",
+        "item": "GIOANG-G40-UI-001",
+        "item_name": "Gioăng G-40 — Chuẩn bị mua theo phần thiếu",
+        "uom": "Cái",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "demand_quantity": "5.0",
+        "allocated_quantity": "1.0",
+        "open_supply": "0.0",
+        "remaining_purchase_qty": "4.0",
+        "order_quantity": "4.0",
+        "material_request": "MAT-MR-2026-00017",
+        "supplier": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "supplier_name": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "rate": "-1",
+        "delivery_date": "2026-12-14",
+        "currency": "INR",
+        "currency_basis": "native-draft-default-estimate",
+        "goods_value_unrounded": null,
+        "tax_policy": "not-included-preview",
+        "can_prepare": false,
+        "problems": [
+          "RATE_REQUIRED"
+        ]
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:12:30.165048+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "h77r71q22d",
+          "revision": 6,
+          "modified": "2026-12-12T09:11:23.322568+07:00"
+        },
+        "work_order_id": "h74gqs2vmf",
+        "work_order_title": "Minh An G40B — Cần 5, giữ 1, mua bù 4 gioăng G-40",
+        "mode": "Supplement",
+        "item": "GIOANG-G40-UI-001",
+        "item_name": "Gioăng G-40 — Chuẩn bị mua theo phần thiếu",
+        "uom": "Cái",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "demand_quantity": "5.0",
+        "allocated_quantity": "1.0",
+        "open_supply": "0.0",
+        "remaining_purchase_qty": "4.0",
+        "order_quantity": "4.0",
+        "material_request": "MAT-MR-2026-00017",
+        "supplier": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "supplier_name": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "rate": null,
+        "delivery_date": "2026-12-14",
+        "currency": "INR",
+        "currency_basis": "native-draft-default-estimate",
+        "goods_value_unrounded": null,
+        "tax_policy": "not-included-preview",
+        "can_prepare": false,
+        "problems": [
+          "RATE_REQUIRED"
+        ]
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:12:30.170102+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "h77r71q22d",
+          "revision": 6,
+          "modified": "2026-12-12T09:11:23.322568+07:00"
+        },
+        "work_order_id": "h74gqs2vmf",
+        "work_order_title": "Minh An G40B — Cần 5, giữ 1, mua bù 4 gioăng G-40",
+        "mode": "Supplement",
+        "item": "GIOANG-G40-UI-001",
+        "item_name": "Gioăng G-40 — Chuẩn bị mua theo phần thiếu",
+        "uom": "Cái",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "demand_quantity": "5.0",
+        "allocated_quantity": "1.0",
+        "open_supply": "0.0",
+        "remaining_purchase_qty": "4.0",
+        "order_quantity": "4.0",
+        "material_request": "MAT-MR-2026-00017",
+        "supplier": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "supplier_name": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "rate": "450",
+        "delivery_date": null,
+        "currency": "INR",
+        "currency_basis": "native-draft-default-estimate",
+        "goods_value_unrounded": "1800.0",
+        "tax_policy": "not-included-preview",
+        "can_prepare": false,
+        "problems": [
+          "DELIVERY_DATE_REQUIRED"
+        ]
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:12:30.175576+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "h77r71q22d",
+          "revision": 6,
+          "modified": "2026-12-12T09:11:23.322568+07:00"
+        },
+        "work_order_id": "h74gqs2vmf",
+        "work_order_title": "Minh An G40B — Cần 5, giữ 1, mua bù 4 gioăng G-40",
+        "mode": "Supplement",
+        "item": "GIOANG-G40-UI-001",
+        "item_name": "Gioăng G-40 — Chuẩn bị mua theo phần thiếu",
+        "uom": "Cái",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "demand_quantity": "5.0",
+        "allocated_quantity": "1.0",
+        "open_supply": "0.0",
+        "remaining_purchase_qty": "4.0",
+        "order_quantity": "4.0",
+        "material_request": "MAT-MR-2026-00017",
+        "supplier": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "supplier_name": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "rate": "450",
+        "delivery_date": "2026-12-01",
+        "currency": "INR",
+        "currency_basis": "native-draft-default-estimate",
+        "goods_value_unrounded": "1800.0",
+        "tax_policy": "not-included-preview",
+        "can_prepare": false,
+        "problems": [
+          "DELIVERY_DATE_REQUIRED"
+        ]
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:12:30.180372+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "h77r71q22d",
+          "revision": 6,
+          "modified": "2026-12-12T09:11:23.322568+07:00"
+        },
+        "work_order_id": "h74gqs2vmf",
+        "work_order_title": "Minh An G40B — Cần 5, giữ 1, mua bù 4 gioăng G-40",
+        "mode": "Supplement",
+        "item": "GIOANG-G40-UI-001",
+        "item_name": "Gioăng G-40 — Chuẩn bị mua theo phần thiếu",
+        "uom": "Cái",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "demand_quantity": "5.0",
+        "allocated_quantity": "1.0",
+        "open_supply": "0.0",
+        "remaining_purchase_qty": "4.0",
+        "order_quantity": "4.0",
+        "material_request": "MAT-MR-2026-00017",
+        "supplier": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "supplier_name": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "rate": "450",
+        "delivery_date": "2026-12-14",
+        "currency": "INR",
+        "currency_basis": "native-draft-default-estimate",
+        "goods_value_unrounded": "1800.0",
+        "tax_policy": "not-included-preview",
+        "can_prepare": false,
+        "problems": [
+          "REASON_REQUIRED"
+        ]
+      }
+    },
+    {
+      "contract_version": "1.0",
+      "observed_at": "2026-12-12T02:12:30.185345+00:00",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "data": {
+        "source": {
+          "doctype": "SHD Demand",
+          "name": "h77r71q22d",
+          "revision": 6,
+          "modified": "2026-12-12T09:11:23.322568+07:00"
+        },
+        "work_order_id": "h74gqs2vmf",
+        "work_order_title": "Minh An G40B — Cần 5, giữ 1, mua bù 4 gioăng G-40",
+        "mode": "Supplement",
+        "item": "GIOANG-G40-UI-001",
+        "item_name": "Gioăng G-40 — Chuẩn bị mua theo phần thiếu",
+        "uom": "Cái",
+        "warehouse": "Minh An C01 - Kho vật tư trung tâm - SAC",
+        "demand_quantity": "5.0",
+        "allocated_quantity": "1.0",
+        "open_supply": "0.0",
+        "remaining_purchase_qty": "4.0",
+        "order_quantity": "4.0",
+        "material_request": "MAT-MR-2026-00017",
+        "supplier": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "supplier_name": "Nhà cung cấp Vật tư An Phát — Minh hoạ",
+        "rate": "0",
+        "delivery_date": "2026-12-14",
+        "currency": "INR",
+        "currency_basis": "native-draft-default-estimate",
+        "goods_value_unrounded": "0.0",
+        "tax_policy": "not-included-preview",
+        "can_prepare": true,
+        "problems": []
+      }
+    }
+  ],
+  "counts": {
+    "SHD Command": 847,
+    "SHD Event": 1254,
+    "Purchase Order": 15,
+    "Material Request": 17,
+    "SHD Demand Supply": 15,
+    "Stock Entry": 64,
+    "Stock Ledger Entry": 106,
+    "GL Entry": 148,
+    "Sales Invoice": 7,
+    "Payment Entry": 7
+  },
+  "query_only": true,
+  "stale_attempt_rolled_back": true,
+  "limitations": [
+    "Native default currency estimate is not final tax/FX or exact PO amount; read actual draft after creation"
+  ]
+}

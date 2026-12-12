@@ -1,0 +1,61 @@
+{
+  "run_id": "2026-12-12-c-ui-reconciliation-001",
+  "overall_status": "PARTIAL",
+  "scope": "C01-C06 UX G4/G5; no A/B UI redesign",
+  "site": "shd-test.final.localhost",
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "head": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "tracked_patch_sha256": "4ce6b0a0d0ffa75ada9dd631f07b76189baa90a57f332050efeab790eb36c031",
+    "app_manifest": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g4-g5\\app-source-manifest.json"
+  },
+  "browser": {
+    "actor": "acc.manager@example.invalid",
+    "screens": 22,
+    "step_status_counts": {
+      "PASS": 20,
+      "FAIL": 2
+    },
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g4-g5\\screens.html",
+    "steps": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g4-g5\\steps.json",
+    "failures_retained": [
+      "01 wrong route, recovered using M06 link",
+      "06 receipt history incorrectly inherited primary PO; fixed, retest13"
+    ]
+  },
+  "checks": {
+    "offline_forms": 83,
+    "offline_display": 18,
+    "pure_unittest": 7,
+    "native_read_and_diff": 23,
+    "quote_permissions": 6,
+    "schema_payloads": 5,
+    "preservation": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g4-g5\\preservation.json"
+  },
+  "fixture": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g4-g5\\fixture-versions.json",
+  "new_business_counts": {
+    "SHD Command": 6,
+    "SHD Event": 14,
+    "SHD Estimate": 2
+  },
+  "unchanged": [
+    "all old saved C rows",
+    "old native purchase/stock/learner invoice/payments",
+    "Minh An C01",
+    "roles and access grants"
+  ],
+  "limitations": [
+    "Manager browser only in this run; customer permission verified natively, not browser",
+    "320px is one sample, not complete responsive/accessibility acceptance",
+    "No browser write/reapproval on completed cases",
+    "Cross-currency diff only pure test, not browser fixture",
+    "New independent quote fixture prepared through API, not A/B acceptance",
+    "G1 broader form context, G6 supported lineage, G7 persona/accessibility remain active"
+  ],
+  "network_instability": "NOT RUN by user request",
+  "harness_failures": [
+    "Initial Decimal string representation assertion corrected",
+    "unittest mock of Frappe db proxy unbound; mock framework fixed,7PASS"
+  ]
+}

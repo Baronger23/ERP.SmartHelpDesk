@@ -1,0 +1,270 @@
+{
+  "run_id": "2026-12-11-stock-settings-browser-retest-001",
+  "rerun_of": "2026-12-11-stock-settings-keeper-read-001",
+  "started_at": "2026-12-11T23:17:17.356000+07:00",
+  "finished_at": "2026-12-11T23:20:15.658995+07:00",
+  "task_ids": [
+    "C01",
+    "C05",
+    "T42-native-source"
+  ],
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "install_sha256": "c734d7d203dd832ee5233b32aac293337e67e56d68493e98a850c4bb47391f41",
+    "source_changed_during_test": false
+  },
+  "layer": [
+    "browser",
+    "native read-only preservation"
+  ],
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "browser": "Chrome",
+    "actor": "minhan.lan.kho@example.invalid"
+  },
+  "overall_status": "PASS",
+  "scope": "Only reading Stock Entry00051/00052 as keeper after Stock Settings Read fix; not full C01-C06 acceptance.",
+  "results": [
+    {
+      "id": "00051-read",
+      "status": "PASS",
+      "actual": "Material Issue Submitted, GIOANG-G25-DEMO qty1 from vehicle warehouse; no Stock Settings dialog."
+    },
+    {
+      "id": "00052-read",
+      "status": "PASS",
+      "actual": "Material Transfer Submitted, qty1 vehicle→central; reason/source correct; no Stock Settings dialog."
+    },
+    {
+      "id": "preservation",
+      "status": "PASS",
+      "actual": "Tracked business fingerprint/counts and Minh An reader state unchanged; no role/grant changes during retest."
+    }
+  ],
+  "steps": [
+    {
+      "case_id": "C05-STOCK-SETTINGS-RETEST",
+      "step_id": 1,
+      "id": "lan-return",
+      "actor": "minhan.lan.kho@example.invalid",
+      "role": "Lan — Thủ kho Minh An",
+      "time": "2026-12-11T23:17:17.356000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-material-return/jqr6pblj7u",
+      "purpose": "Xác nhận thủ kho xem phiếu trả đã hoàn tất",
+      "expected": "Lan, phiếu jqr6pblj7u trả1, nguồn00052",
+      "actual": "Phiếu trả1 Cái, tài khoản Lan Thủ kho Minh An",
+      "status": "PASS",
+      "screenshot": "01-lan-return.jpg",
+      "document_ids": [
+        "MAT-STE-2026-00051",
+        "MAT-STE-2026-00052",
+        "1qdtb5mval"
+      ]
+    },
+    {
+      "case_id": "C05-STOCK-SETTINGS-RETEST",
+      "step_id": 2,
+      "id": "source-link-awaiting",
+      "actor": "minhan.lan.kho@example.invalid",
+      "role": "Lan — Thủ kho Minh An",
+      "time": "2026-12-11T23:17:27.923000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/stock-entry/MAT-STE-2026-00052",
+      "purpose": "Mở liên kết nguồn kho từ phiếu trả",
+      "expected": "Trang Stock Entry00052 được dựng",
+      "actual": "URL đã là00052 nhưng DOM còn phiếu trả; kiểm bằng tải lại, chưa kết luận quyền",
+      "status": "BLOCKED",
+      "screenshot": "02-source-link-awaiting.jpg",
+      "document_ids": [
+        "MAT-STE-2026-00051",
+        "MAT-STE-2026-00052",
+        "1qdtb5mval"
+      ]
+    },
+    {
+      "case_id": "C05-STOCK-SETTINGS-RETEST",
+      "step_id": 3,
+      "id": "server-down",
+      "actor": "minhan.lan.kho@example.invalid",
+      "role": "Lan — Thủ kho Minh An",
+      "time": "2026-12-11T23:17:34.450000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/stock-entry/MAT-STE-2026-00052",
+      "purpose": "Kiểm khả năng tải chứng từ nguồn",
+      "expected": "Server trả trang Stock Entry",
+      "actual": "Chrome báo ERR_CONNECTION_REFUSED; server hiện không trả kết nối",
+      "status": "BLOCKED",
+      "screenshot": "03-server-down.jpg",
+      "document_ids": [
+        "MAT-STE-2026-00051",
+        "MAT-STE-2026-00052",
+        "1qdtb5mval"
+      ]
+    },
+    {
+      "case_id": "C05-STOCK-SETTINGS-RETEST",
+      "step_id": 4,
+      "id": "return-native-open",
+      "actor": "minhan.lan.kho@example.invalid",
+      "role": "Lan — Thủ kho Minh An",
+      "time": "2026-12-11T23:18:31.729000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/stock-entry/MAT-STE-2026-00052",
+      "purpose": "Đọc nguồn trả chưa dùng bằng Lan",
+      "expected": "Stock Entry00052 Submitted, không lỗi Stock Settings",
+      "actual": "Mở Material Transfer00052 Submitted; không dialog lỗi; đúng hold và lý do",
+      "status": "PASS",
+      "screenshot": "04-return-native-open.jpg",
+      "document_ids": [
+        "MAT-STE-2026-00051",
+        "MAT-STE-2026-00052",
+        "1qdtb5mval"
+      ]
+    },
+    {
+      "case_id": "C05-STOCK-SETTINGS-RETEST",
+      "step_id": 5,
+      "id": "return-native-items",
+      "actor": "minhan.lan.kho@example.invalid",
+      "role": "Lan — Thủ kho Minh An",
+      "time": "2026-12-11T23:18:38.740000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/stock-entry/MAT-STE-2026-00052#stock_entry_details_tab",
+      "purpose": "Đối chiếu vật tư chưa dùng chuyển về trung tâm",
+      "expected": "1 gioăng từ kho xe01 về kho trung tâm; Submitted",
+      "actual": "Dòng GIOANG-G25-DEMO qty1 đúng hai kho; không lỗi Stock Settings",
+      "status": "PASS",
+      "screenshot": "05-return-native-items.jpg",
+      "document_ids": [
+        "MAT-STE-2026-00051",
+        "MAT-STE-2026-00052",
+        "1qdtb5mval"
+      ]
+    },
+    {
+      "case_id": "C05-STOCK-SETTINGS-RETEST",
+      "step_id": 6,
+      "id": "issue-native-open",
+      "actor": "minhan.lan.kho@example.invalid",
+      "role": "Lan — Thủ kho Minh An",
+      "time": "2026-12-11T23:18:43.626000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/stock-entry/MAT-STE-2026-00051",
+      "purpose": "Xem nguồn ghi tiêu hao thực tế",
+      "expected": "00051 Material Issue Submitted; không lỗi quyền cấu hình",
+      "actual": "Mở thành công bằng Lan, Submitted, nguồn Nam đã ghi trước đó",
+      "status": "PASS",
+      "screenshot": "06-issue-native-open.jpg",
+      "document_ids": [
+        "MAT-STE-2026-00051",
+        "MAT-STE-2026-00052",
+        "1qdtb5mval"
+      ]
+    },
+    {
+      "case_id": "C05-STOCK-SETTINGS-RETEST",
+      "step_id": 7,
+      "id": "issue-native-items",
+      "actor": "minhan.lan.kho@example.invalid",
+      "role": "Lan — Thủ kho Minh An",
+      "time": "2026-12-11T23:18:48.723000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/stock-entry/MAT-STE-2026-00051#stock_entry_details_tab",
+      "purpose": "Đối chiếu tiêu hao đúng1 gioăng từ xe",
+      "expected": "Dòng qty1 tại kho xe, không phát sinh phiếu khác",
+      "actual": "Material Issue00051 có GIOANG-G25-DEMO qty1, kho xe01; không dialog lỗi",
+      "status": "PASS",
+      "screenshot": "07-issue-native-items.jpg",
+      "document_ids": [
+        "MAT-STE-2026-00051",
+        "MAT-STE-2026-00052",
+        "1qdtb5mval"
+      ]
+    },
+    {
+      "case_id": "C05-STOCK-SETTINGS-RETEST",
+      "step_id": 8,
+      "id": "issue-native-row",
+      "actor": "minhan.lan.kho@example.invalid",
+      "role": "Lan — Thủ kho Minh An",
+      "time": "2026-12-11T23:18:49.155000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/stock-entry/MAT-STE-2026-00051#stock_entry_details_tab",
+      "purpose": "Đọc lịch sử người đã ghi phiếu xuất dùng",
+      "expected": "Người tạo Nam, trạng thái Submitted",
+      "actual": "Ảnh phần lịch sử hiển thị Nam, phiếu00051 vẫn Submitted; dòng hàng xem ở màn kế tiếp",
+      "status": "PASS",
+      "screenshot": "08-issue-native-row.jpg",
+      "document_ids": [
+        "MAT-STE-2026-00051",
+        "MAT-STE-2026-00052",
+        "1qdtb5mval"
+      ]
+    },
+    {
+      "case_id": "C05-STOCK-SETTINGS-RETEST",
+      "step_id": 9,
+      "id": "issue-row-visible",
+      "actor": "minhan.lan.kho@example.invalid",
+      "role": "Lan — Thủ kho Minh An",
+      "time": "2026-12-11T23:19:00.815000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/stock-entry/MAT-STE-2026-00051#stock_entry_details_tab",
+      "purpose": "Xem rõ dòng xuất dùng trên màn hình",
+      "expected": "Qty1, kho xe01, mã GIOANG-G25-DEMO",
+      "actual": "Ảnh dòng hàng qty1 và kho xe; tên kho đầy đủ đã đối chiếu DOM",
+      "status": "PASS",
+      "screenshot": "09-issue-row-visible.jpg",
+      "document_ids": [
+        "MAT-STE-2026-00051",
+        "MAT-STE-2026-00052",
+        "1qdtb5mval"
+      ]
+    },
+    {
+      "case_id": "C05-STOCK-SETTINGS-RETEST",
+      "step_id": 10,
+      "id": "return-row-visible",
+      "actor": "minhan.lan.kho@example.invalid",
+      "role": "Lan — Thủ kho Minh An",
+      "time": "2026-12-11T23:19:07.446000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/stock-entry/MAT-STE-2026-00052#stock_entry_details_tab",
+      "purpose": "Xem rõ dòng chuyển trả về kho",
+      "expected": "Qty1, source xe01, target trung tâm",
+      "actual": "Phiếu00052 Submitted, đúng dòng G25 qty1; không dialog lỗi cấu hình",
+      "status": "PASS",
+      "screenshot": "10-return-row-visible.jpg",
+      "document_ids": [
+        "MAT-STE-2026-00051",
+        "MAT-STE-2026-00052",
+        "1qdtb5mval"
+      ]
+    }
+  ],
+  "historical_step_counts": {
+    "PASS": 8,
+    "BLOCKED": 2,
+    "FAIL": 0
+  },
+  "business_sha256": "438e7a17c5887a91c805d3243c6ba99dee7f097b0ebd8d3d2e30128e2cf6a955",
+  "business_counts": {
+    "SHD Command": 719,
+    "SHD Event": 1016,
+    "SHD Material Use": 15,
+    "SHD Material Return": 5,
+    "SHD Visit": 16,
+    "Material Request": 9,
+    "Purchase Order": 8,
+    "Purchase Receipt": 8,
+    "Stock Entry": 52,
+    "Stock Ledger Entry": 84,
+    "Sales Invoice": 7,
+    "Payment Entry": 7
+  },
+  "artifacts": {
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-stock-settings-browser-retest\\screens.html",
+    "steps": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-stock-settings-browser-retest\\steps.json",
+    "before": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-stock-settings-browser-retest\\native-before.json",
+    "after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-stock-settings-browser-retest\\native-after.json",
+    "minh_an": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-stock-settings-browser-retest\\minh-an-after.json"
+  },
+  "limitations": [
+    "Server initially stopped; cache/queue Redis, web8000 and realtime9000 restarted. No workers/scheduler or migration. Initial two BLOCKED observations retained.",
+    "No transaction submission/cancel/update, role/grant edits, commit/push or network-instability testing.",
+    "Native22permission checks remain in previous run; UI write-denial not tested by attempted writes."
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "run_id": "2026-12-12-c-ui-stock-count-001",
+  "task_ids": [
+    "T42",
+    "UI-G1",
+    "UI-G2",
+    "UI-G3",
+    "UI-G7"
+  ],
+  "started_at": "2026-12-11T20:36:08.646Z",
+  "finished_at": "2026-12-11T20:53:59.800891+00:00",
+  "overall_status": "PARTIAL",
+  "layer": [
+    "offline",
+    "native",
+    "browser"
+  ],
+  "code_ref": {
+    "head": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "branch": "codex/c-ui-workspaces",
+    "dirty": true,
+    "source_manifest": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-stock-count\\source-manifest.json"
+  },
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "web_port": 8000,
+    "socket_port": 9000,
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "browser": "Chrome extension3"
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_purchase_supply_dialog.cjs",
+      "checks": 222,
+      "exit_code": 0
+    },
+    {
+      "command": "preflight.py",
+      "actual": "3 existing personas and native command signatures captured",
+      "exit_code": 0
+    },
+    {
+      "command": "native_after.py",
+      "checks": 21,
+      "exit_code": 0,
+      "initial_check_correction": "Decimal string quantity_difference comparison; see verification-notes"
+    },
+    {
+      "command": "schema_checks.py",
+      "schema_payloads": 3,
+      "preservation_checks": 13,
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/tests/check_c_navigation.cjs",
+      "checks": 68,
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/tests/check_c_ui.cjs",
+      "checks": 18,
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/tests/check_knowledge_family.cjs",
+      "checks": 14,
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "PREPARE-STOCK-REVIEW",
+      "status": "PASS",
+      "actual": "Lan sends count4 with private file1; Pending"
+    },
+    {
+      "id": "RECOUNT",
+      "status": "PASS",
+      "actual": "Mai recount3 and file2; Pending; negative/fraction locked"
+    },
+    {
+      "id": "MAKER-CHECKER",
+      "status": "PASS",
+      "actual": "Mai selfapproval disabled; second manager approves"
+    },
+    {
+      "id": "STOCK-POSTING",
+      "status": "PASS",
+      "actual": "Submitted/Resolved, physical3 and held2, no repeat action"
+    },
+    {
+      "id": "AUDIT-DISPLAY",
+      "status": "PASS",
+      "retained_failed_step": 20,
+      "retest": [
+        21,
+        22
+      ]
+    },
+    {
+      "id": "AUDIT-FIELD-READONLY",
+      "status": "PASS",
+      "retained_failed_step": 7,
+      "retest": 8
+    },
+    {
+      "id": "FINAL-CHILD-FILE-READONLY",
+      "status": "NOT RUN",
+      "actual": "Final child readonly offline; Pending browser retest still needed"
+    },
+    {
+      "id": "CREATE-STOCK-COUNT-UI",
+      "status": "NOT RUN",
+      "actual": "API setup only; no browser claim"
+    },
+    {
+      "id": "PRESERVATION",
+      "status": "PASS",
+      "artifact": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-stock-count\\preservation.json"
+    }
+  ],
+  "browser": {
+    "screens": 23,
+    "passed_steps": 20,
+    "retained_failed_steps": 3,
+    "successful_execute_count": 3,
+    "steps": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-stock-count\\steps.json",
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-stock-count\\screens.html"
+  },
+  "fixture": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-stock-count\\fixture.json",
+  "native_after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-stock-count\\native-after-browser.json",
+  "preservation": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-stock-count\\preservation.json",
+  "limitations": [
+    "Final evidence child readonly Pending browser retest and create_count UI remain",
+    "Full G1/G7/all manager permission profiles not yet proved",
+    "Only synthetic stock/physical count data; not actual business stocktake",
+    "Network instability excluded; all old cases/roles/grants retained"
+  ]
+}

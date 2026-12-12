@@ -1,0 +1,358 @@
+{
+  "run_id": "2026-12-11-c-ui-workspaces-001",
+  "started_at": "2026-12-11T21:14:25.470000+07:00",
+  "finished_at": "2026-12-11T21:22:08.817284+07:00",
+  "task_ids": [
+    "C05",
+    "UX01",
+    "C01-C06-workspace-presentation"
+  ],
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "changed_app_files_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/install.py": "e32b5fb97e5a2ec897f865483e41e272d56fec43053fd461f9c644367f08338f",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/delivery.js": "84ec8ca2e22e7130b832230f3fe69c30e945252f48fd1ad655ac4874bb48804e",
+      "apps/smart_helpdesk/smart_helpdesk/public/css/delivery.css": "268cec934fb21e39f7c6982b4cd3dda150fe150c59a8b80efe8d60ff2dbe6b07",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_materials/shd_materials.js": "2cd57b5a23863bf8478748cb7085b82f272fb1cb991505f2f861e7395162b940",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_purchasing/shd_purchasing.js": "4ede4151cfbbb96fa21516c05b19a707963d1892b767b10dd1a207a63dd14d72",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_finance/shd_finance.js": "2dd582e006bdf6cf8a5245be45f5eac6d2d47e48cd5c5b5c6ff81585de453300",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_knowledge_catalog/shd_knowledge_catalog.js": "1b6f08fe8b252fcb3b089b496d7788589a25526d7aef6f2b5cc1c25eaa8db46f"
+    }
+  },
+  "layer": "browser",
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "port": 8000,
+    "browser": "Chrome",
+    "personas": [
+      "acc.manager@example.invalid",
+      "learn-dispatcher-c9dc1b@example.invalid (observed session change)"
+    ]
+  },
+  "overall_status": "PARTIAL",
+  "scope_result": "Implemented four custom module workspaces; desktop read/navigation/filter smoke verified. Not full C01-C06 acceptance.",
+  "step_counts": {
+    "PASS": 16,
+    "FAIL": 1,
+    "BLOCKED": 1
+  },
+  "results": [
+    {
+      "step_id": 1,
+      "id": "purchase-empty",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:14:25.470000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+      "purpose": "Chọn công việc trước khi đọc nhu cầu mua",
+      "expected": "Hiển thị màn riêng với hướng dẫn và bộ lọc trong trang",
+      "actual": "Bố cục mới tải được, chưa chọn WO nên không hiển thị số liệu cũ.",
+      "status": "PASS",
+      "screenshot": "01-purchase-empty.jpg",
+      "case_id": "C-UI-purchase-empty",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": [
+        "grpigjgt1f"
+      ]
+    },
+    {
+      "step_id": 2,
+      "id": "purchase-completed-read",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:14:36.372000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+      "purpose": "Đọc ca MC06 đã đủ vật tư, không mua lại",
+      "expected": "Thẻ tổng quan và bảng giữ đúng 4 tốt, 0 lỗi ròng, đáp ứng5, thiếu0",
+      "actual": "UI mới hiển thị 1 nhu cầu đã đáp ứng; bảng và các nguồn PO/PR giữ nguyên.",
+      "status": "PASS",
+      "screenshot": "02-purchase-completed-read.jpg",
+      "case_id": "C-UI-purchase-completed-read",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": [
+        "grpigjgt1f"
+      ]
+    },
+    {
+      "step_id": 3,
+      "id": "purchase-source-table",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:14:50.642000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+      "purpose": "Đọc từng số và chứng từ nguồn của ca đã hoàn tất",
+      "expected": "Bảng hiển thị lượng hàng và các PO/PR liên quan",
+      "actual": "Đã cuộn tới bảng nguồn để có ảnh đọc được dữ liệu, không bấm thao tác ghi.",
+      "status": "PASS",
+      "screenshot": "03-purchase-source-table.jpg",
+      "case_id": "C-UI-purchase-source-table",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": [
+        "grpigjgt1f"
+      ]
+    },
+    {
+      "step_id": 4,
+      "id": "finance-charges",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:15:03.128000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+      "purpose": "Phân biệt giá bán120 và giá vốn100 của khoản phí cũ",
+      "expected": "Một khoản phí, một hóa đơn đã ghi sổ",
+      "actual": "Tab khoản phí hiển thị đúng nguồn invoice00005, giá bán và giá vốn riêng.",
+      "status": "PASS",
+      "screenshot": "04-finance-charges.jpg",
+      "case_id": "C-UI-finance-charges",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": [
+        "q5segem5qj"
+      ]
+    },
+    {
+      "step_id": 5,
+      "id": "finance-invoices",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:15:08.666000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-finance",
+      "purpose": "Kiểm số còn phải thu sau thanh toán",
+      "expected": "Invoice120 VND còn phải thu0, hai nguồn phiếu thu",
+      "actual": "Tab hóa đơn hiển thị đúng120VND/0, liên kết PE00004 và PE00005; không tạo thu tiền mới.",
+      "status": "PASS",
+      "screenshot": "05-finance-invoices.jpg",
+      "case_id": "C-UI-finance-invoices",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": [
+        "q5segem5qj"
+      ]
+    },
+    {
+      "step_id": 6,
+      "id": "materials-no-plan",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:15:25.102000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Sẵn sàng chỉ phản ánh kế hoạch vật tư đang có",
+      "expected": "Không bịa số tồn khi WO không có dòng kế hoạch",
+      "actual": "WO mua bù không có dòng kế hoạch: UI hiển thị0 loại và bảng rỗng; không suy đây là tồn kho0.",
+      "status": "PASS",
+      "screenshot": "06-materials-no-plan.jpg",
+      "case_id": "C-UI-materials-no-plan",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": []
+    },
+    {
+      "step_id": 7,
+      "id": "materials-stock",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:15:30.014000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Xem tồn thực, giữ chỗ và khả dụng theo kho của ca",
+      "expected": "Tồn và giữ chỗ thể hiện riêng, không chạy reserve",
+      "actual": "Kho ca học hiện0/0/0; mức sẵn sàng theo kế hoạch còn lại.",
+      "status": "PASS",
+      "screenshot": "07-materials-stock.jpg",
+      "case_id": "C-UI-materials-stock",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": [
+        "q5segem5qj"
+      ]
+    },
+    {
+      "step_id": 8,
+      "id": "materials-plan",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:15:35.710000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Đã dùng đủ kế hoạch nên không đòi giữ thêm vật tư",
+      "expected": "Kế hoạch1, đã dùng1, còn cần0",
+      "actual": "Chuyển tab hiển thị đúng1/1/0; dữ liệu tồn ở tab khác được ẩn.",
+      "status": "PASS",
+      "screenshot": "08-materials-plan.jpg",
+      "case_id": "C-UI-materials-plan",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": [
+        "q5segem5qj"
+      ]
+    },
+    {
+      "step_id": 9,
+      "id": "materials-custody",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:15:40.600000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Xem lượng còn giữ và chứng từ gốc của reservation",
+      "expected": "Reservation cũ đã dùng hết, còn giữ0",
+      "actual": "Tab giữ chỗ hiển thị trạng thái Đã dùng hết và nút mở nguồn; không ghi thêm tiêu hao.",
+      "status": "PASS",
+      "screenshot": "09-materials-custody.jpg",
+      "case_id": "C-UI-materials-custody",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": [
+        "q5segem5qj"
+      ]
+    },
+    {
+      "step_id": 10,
+      "id": "materials-expired",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:15:51.156000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "Quá hạn vẫn giữ hàng cho tới quyết định giải phóng",
+      "expected": "Danh sách có nguồn WO và lượng còn giữ, không tự release",
+      "actual": "Danh sách quá hạn tải được và có phân trang; không bấm giải phóng.",
+      "status": "PASS",
+      "screenshot": "10-materials-expired.jpg",
+      "case_id": "C-UI-materials-expired",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": []
+    },
+    {
+      "step_id": 11,
+      "id": "knowledge-model",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:16:13.469000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-knowledge-catalog",
+      "purpose": "Lọc SOP theo đúng model trước khi dùng",
+      "expected": "ACC-R1 trả hai SOP được quản lý phép đọc, không trả model khác",
+      "actual": "Catalog mới có2 kết quả, phiên bản, reviewer và nguồn.",
+      "status": "PASS",
+      "screenshot": "11-knowledge-model.jpg",
+      "case_id": "C-UI-knowledge-model",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": []
+    },
+    {
+      "step_id": 12,
+      "id": "knowledge-filter-method-denied",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:16:24.160000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-knowledge-catalog",
+      "purpose": "Không được giữ số liệu cũ nếu tải bộ lọc lỗi",
+      "expected": "Kết quả rỗng hoặc kết quả mới hợp lệ",
+      "actual": "Server từ chối method get_catalog khi lọc tiêu đề; UI đã bỏ kết quả cũ. Ghi nhận lỗi để kiểm nguyên nhân, chưa tính ca lọc rỗng PASS.",
+      "status": "FAIL",
+      "screenshot": "12-knowledge-filter-method-denied.jpg",
+      "case_id": "C-UI-knowledge-filter-method-denied",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": [],
+      "follow_up": "After reload the session was dispatcher. Manager retest knowledge-empty-retest passed; the initial failing observation is retained, cause not conclusively proved."
+    },
+    {
+      "step_id": 13,
+      "id": "session-changed",
+      "actor": "learn-dispatcher-c9dc1b@example.invalid",
+      "time": "2026-12-11T21:18:11.775000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-knowledge-catalog",
+      "purpose": "Bằng chứng kiểm quyền phải gắn đúng danh tính",
+      "expected": "Giữ nguyên phiên manager trong khi kiểm",
+      "actual": "Sau reload, menu hiện Học test dispatcher. Lỗi method trước đó có thể xảy ra lúc phiên đổi; chưa xác nhận bug sản phẩm.",
+      "status": "BLOCKED",
+      "screenshot": "13-session-changed.jpg",
+      "case_id": "C-UI-session-changed",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": []
+    },
+    {
+      "step_id": 14,
+      "id": "knowledge-empty-retest",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:18:47.874000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-knowledge-catalog",
+      "purpose": "Tìm không ra tài liệu phải xóa kết quả cũ",
+      "expected": "0 tài liệu và thông báo rỗng, không lỗi method",
+      "actual": "Kiểm lại bằng manager ổn định: bộ lọc tiêu đề trả0 đúng, không còn lỗi; không công bố hay thu hồi nguồn.",
+      "status": "PASS",
+      "screenshot": "14-knowledge-empty-retest.jpg",
+      "case_id": "C-UI-knowledge-empty-retest",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": []
+    },
+    {
+      "step_id": 15,
+      "id": "knowledge-final",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:18:49.080000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-knowledge-catalog",
+      "purpose": "Xem SOP đúng model trên giao diện cuối",
+      "expected": "2 SOP ACC-R1 cùng phiên bản, reviewer và nguồn",
+      "actual": "Bản cuối tải được 2 SOP và các bộ lọc có nhãn truy cập đầy đủ.",
+      "status": "PASS",
+      "screenshot": "15-knowledge-final.jpg",
+      "case_id": "C-UI-knowledge-final",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": []
+    },
+    {
+      "step_id": 16,
+      "id": "materials-sidebar",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:19:18.148000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials",
+      "purpose": "M05 phải mở trực tiếp màn kho riêng",
+      "expected": "Đi từ thanh bên tới Kho và vật tư",
+      "actual": "M05 mở đúng màn mới, bộ lọc có nhãn và trạng thái chưa chọn WO.",
+      "status": "PASS",
+      "screenshot": "16-materials-sidebar.jpg",
+      "case_id": "C-UI-materials-sidebar",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": []
+    },
+    {
+      "step_id": 17,
+      "id": "purchasing-final",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:19:24.422000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+      "purpose": "M06 mở màn riêng và giữ dữ liệu MC06",
+      "expected": "Tổng quan cuối đúng1 nhu cầu đã đáp ứng, thiếu0",
+      "actual": "Bản cuối có nút xanh, nhãn trường và bảng nguồn đúng; không tạo đơn mua mới.",
+      "status": "PASS",
+      "screenshot": "17-purchasing-final.jpg",
+      "case_id": "C-UI-purchasing-final",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": [
+        "grpigjgt1f"
+      ]
+    },
+    {
+      "step_id": 18,
+      "id": "clear-selection",
+      "actor": "acc.manager@example.invalid",
+      "time": "2026-12-11T21:19:37.072000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing",
+      "purpose": "Bỏ chọn công việc phải bỏ cả bảng và thẻ tổng quan cũ",
+      "expected": "Không còn số1 nhu cầu hay bảng MC06",
+      "actual": "Sau xóa WO chỉ còn hướng dẫn chọn công việc.",
+      "status": "PASS",
+      "screenshot": "18-clear-selection.jpg",
+      "case_id": "C-UI-clear-selection",
+      "coverage": "Read-only desktop UI; no business submit",
+      "document_ids": []
+    }
+  ],
+  "business_unchanged": true,
+  "business_sha256": "63fd0e1abd46adf4935a7c20ef09b7b16769974c0c5a6e242ad478a3e57e9678",
+  "commands": [
+    {
+      "command": "node --check delivery.js and four Page loaders",
+      "status": "PASS"
+    },
+    {
+      "command": "read_preserved_cases.py --compare native-before.json",
+      "status": "PASS"
+    }
+  ],
+  "limitations": [
+    "No submit/create/receive/payment/publish/revoke performed.",
+    "One initial catalog method-denied FAIL and a session-change BLOCKED retained; stable manager filter retest PASS.",
+    "Mobile viewport and other role matrix not tested.",
+    "No network instability tests.",
+    "Existing operation dialogs and source documents remain the current business command/native UI; this change redesigns module workspaces.",
+    "No commit/push."
+  ],
+  "artifacts": {
+    "external_artifact_root": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-refresh",
+    "screens": "screens.html",
+    "steps": "steps.json",
+    "native_after": "native-after.json"
+  }
+}

@@ -79,8 +79,11 @@ def valid_approval(wo, *, operational=False):
 
 
 @command("AIS Billing Accountant", "AIS Dispatcher")
-def propose_estimate(work_order_id, lines, currency, expires_at):
+def propose_estimate(work_order_id, lines, currency, expires_at, expected_revision=None):
     wo = work_order(work_order_id)
+    if expected_revision is not None:
+        from smart_helpdesk.procurement import check_revision
+        check_revision(wo, expected_revision)
     if wo.status in ("Technically complete", "Customer accepted") or get_datetime(expires_at) <= now_datetime():
         frappe.throw("Open scope and future approval expiry required")
     entries = data(lines)

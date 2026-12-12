@@ -1,0 +1,58 @@
+{
+  "run_id": "2026-12-12-c-ui-quote-customer-001",
+  "overall_status": "PARTIAL",
+  "scope": "C UI quote decision name/UOM and customer navigation, G7 Linh sample",
+  "site": "shd-test.final.localhost",
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "head": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "app_manifest": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-quote-personas\\app-source-manifest.json"
+  },
+  "browser": {
+    "actor": "minhan.linh.khach@example.invalid",
+    "screens": 10,
+    "passed_steps": 8,
+    "retained_failed_steps": 2,
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-quote-personas\\screens.html",
+    "steps": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-quote-personas\\steps.json",
+    "writes": 0
+  },
+  "checks": {
+    "offline_forms": 112,
+    "offline_display": 18,
+    "offline_family": 14,
+    "pure_python": 7,
+    "native_read_only_permissions": 8,
+    "state_unchanged": true,
+    "native_business_unchanged": true
+  },
+  "preservation": {
+    "state_sha256": "fdb7b4f21175c0f1f4dbedceb8f8ebcd875ee00db60ca81155f4132c430e70a2",
+    "native_sha256": "486a6ee7c982f1bcbd8d0a47d4ebf27cb78e7dcf5535064f4709fd0f310adbb4",
+    "business_counts": {
+      "SHD Command": 728,
+      "SHD Event": 1033,
+      "SHD Material Use": 15,
+      "SHD Material Return": 5,
+      "SHD Visit": 16,
+      "Material Request": 9,
+      "Purchase Order": 8,
+      "Purchase Receipt": 8,
+      "Stock Entry": 52,
+      "Stock Ledger Entry": 84,
+      "Sales Invoice": 7,
+      "Payment Entry": 7
+    }
+  },
+  "new_transactions": 0,
+  "new_grants": 0,
+  "limitations": [
+    "No customer decision submitted; original command guards remain authoritative",
+    "Manager/accountant/dispatcher new navigation checked offline, not browser this run",
+    "320px is one form sample; horizontal scrollLeft not measured after ArrowRight",
+    "Other personas and remaining G1 quantity/forms still active",
+    "Portal visited read-only solely as C back-link destination; no A/B UI changed or full portal acceptance claimed"
+  ],
+  "network_instability": "NOT RUN by user request"
+}

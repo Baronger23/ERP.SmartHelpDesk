@@ -1,0 +1,150 @@
+{
+  "run_id": "2026-12-12-c-ui-g1-state-guards-001",
+  "started_at": "2026-12-12T00:09:50.346000+07:00",
+  "finished_at": "2026-12-12T00:20:48.719377+07:00",
+  "task_ids": [
+    "C01",
+    "C05",
+    "T42",
+    "UI-G1",
+    "UX05",
+    "UX06"
+  ],
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "diff_sha256": "f806c02944eefaeea3b051608a5c5268b5fa2593234317e9f1617c20b19631b3",
+    "diff_artifact": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g1-state-guards\\tracked-diff.patch",
+    "app_manifest": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g1-state-guards\\app-source-manifest.json"
+  },
+  "layer": [
+    "browser",
+    "native",
+    "offline",
+    "documentation"
+  ],
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "web_port": 8000,
+    "Frappe": "16.33.1",
+    "ERPNext": "16.34.2",
+    "browser": "Chrome extension",
+    "browser_actor": "acc.manager@example.invalid",
+    "native_actors": [
+      "minhan.lan.kho@example.invalid",
+      "Guest",
+      "Administrator"
+    ],
+    "web_process_session": 62379
+  },
+  "commands": [
+    {
+      "command": "node scripts/tests/check_purchase_supply_dialog.cjs",
+      "exit_code": 0,
+      "checks": 60
+    },
+    {
+      "command": "node --check operations.js",
+      "exit_code": 0
+    },
+    {
+      "command": "native_read_checks.py",
+      "exit_code": 0,
+      "checks": 9
+    },
+    {
+      "command": "read_state.py --compare audit/state-after.json",
+      "exit_code": 0
+    },
+    {
+      "command": "read_preserved_cases.py --compare audit/native-after.json",
+      "exit_code": 0
+    },
+    {
+      "command": "read_minh_an_c01.py",
+      "exit_code": 0
+    },
+    {
+      "command": "bench clear-cache; restart only existing web process with --noreload",
+      "exit_code": 0,
+      "note": "Cache/process did not initially load new JS/Python; browser failures retained, then resolved using Frappe Ctrl+Shift+R and web restart."
+    }
+  ],
+  "results": [
+    {
+      "id": "G1-CUSTODY-EMPTY",
+      "status": "PASS",
+      "expected": "No mutation actions for fully used/returned custody",
+      "actual": "Minh An Released0 menu only available_stock; module form returnable0 disabled",
+      "artifacts": [
+        "04-empty-hold-no-write.jpg"
+      ]
+    },
+    {
+      "id": "G1-CUSTODY-PHYSICAL",
+      "status": "PASS",
+      "expected": "Released unused stock remains returnable",
+      "actual": "Existing la0vbmv878 Released held0/physical1; return form default1 revision2, consume/transfer absent"
+    },
+    {
+      "id": "G1-QUANTITY",
+      "status": "PASS",
+      "expected": "Oversize disables submit; fixing quantity restores it",
+      "actual": "Browser entering2 with max1 disables, entering1 restores; no submit clicked"
+    },
+    {
+      "id": "G1-SOURCE-FAIL-CLOSED",
+      "status": "PASS",
+      "expected": "Unknown/denied/foreign-WO source never falls back to original quantity",
+      "actual": "Offline53/60 cover foreignWO and denial, native Lan scope deny, browser no source disables"
+    },
+    {
+      "id": "PRESERVATION",
+      "status": "PASS",
+      "expected": "No old case transactions or permissions changed",
+      "actual": {
+        "state_sha256": "30e6bb803023975e6c0e1ca7d77073e67c1bc9ed08d39dae25ea5b7b2542b41c",
+        "native_sha256": "438e7a17c5887a91c805d3243c6ba99dee7f097b0ebd8d3d2e30128e2cf6a955",
+        "MinhAn_unchanged": true
+      }
+    },
+    {
+      "id": "G1-ALL-C-STATES",
+      "status": "NOT RUN",
+      "expected": "Action state guidance for all C UI workflows",
+      "actual": "This slice covers custody only; demand/supply/finance/knowledge states and full persona/browser matrix remain"
+    }
+  ],
+  "overall_status": "PARTIAL",
+  "business_counts": {
+    "SHD Command": 719,
+    "SHD Event": 1016,
+    "SHD Material Use": 15,
+    "SHD Material Return": 5,
+    "SHD Visit": 16,
+    "Material Request": 9,
+    "Purchase Order": 8,
+    "Purchase Receipt": 8,
+    "Stock Entry": 52,
+    "Stock Ledger Entry": 84,
+    "Sales Invoice": 7,
+    "Payment Entry": 7
+  },
+  "artifacts": {
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g1-state-guards\\screens.html",
+    "steps": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g1-state-guards\\steps.json",
+    "native_checks": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g1-state-guards\\native-checks.json",
+    "native_after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g1-state-guards\\native-after.json",
+    "state_after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g1-state-guards\\state-after.json",
+    "read_contexts": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g1-state-guards\\read-contexts.json"
+  },
+  "limitations": [
+    "No command execution/new transactions, roles or grants. Existing cases were read only.",
+    "Browser is manager; Lan native context/denial proven but Lan browser retest remains for persona phase.",
+    "Projection is advisory, not a guarantee of visit/plan/compatibility/warehouse freeze/approval or current native balance; command remains authoritative under locks.",
+    "UI-G1 broader actions and G2–G7 remain active, no whole-goal completion claim.",
+    "No network-instability test, full migrate, reset, commit or push.",
+    "First cached JS/Python attempts and a transition observation retained in steps; actual settled retests distinguish current behavior."
+  ]
+}

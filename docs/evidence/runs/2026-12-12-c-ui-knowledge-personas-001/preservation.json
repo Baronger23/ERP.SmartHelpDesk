@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "checks": [
+    "SHD Stock Review: all old rows unchanged; exact new IDs",
+    "Stock Reconciliation: all old rows unchanged; exact new IDs",
+    "SHD Demand Supply: all old rows unchanged; exact new IDs",
+    "SHD Knowledge: all old values unchanged; optional facts NULL addition only; exact new IDs",
+    "SHD Material Plan Line: all old rows unchanged; exact new IDs",
+    "SHD Supply Allocation: all old rows unchanged; exact new IDs",
+    "SHD Estimate: all old rows unchanged; exact new IDs",
+    "SHD Charge: all old rows unchanged; exact new IDs",
+    "SHD Access Grant: all old rows unchanged; exact new IDs",
+    "Roles unchanged",
+    "Old native cases unchanged; count deltas exact manifest",
+    "Old G25 unchanged",
+    "Login files removed"
+  ],
+  "created_counts": {
+    "SHD Knowledge": 1,
+    "SHD Command": 2,
+    "SHD Event": 2
+  },
+  "old_roles_grants_unchanged": true,
+  "new_grants": 0,
+  "native_counts": {
+    "SHD Command": 851,
+    "SHD Event": 1260,
+    "SHD Material Use": 17,
+    "SHD Material Return": 6,
+    "SHD Visit": 19,
+    "Material Request": 18,
+    "Purchase Order": 17,
+    "Purchase Receipt": 11,
+    "Stock Entry": 64,
+    "Stock Ledger Entry": 106,
+    "Sales Invoice": 7,
+    "Payment Entry": 7
+  },
+  "schema_change": "Optional facts JSON NULL on old rows only, all pre-existing values preserved"
+}

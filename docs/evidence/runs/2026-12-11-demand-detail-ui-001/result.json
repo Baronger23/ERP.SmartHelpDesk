@@ -1,0 +1,408 @@
+{
+  "run_id": "2026-12-11-demand-detail-ui-001",
+  "started_at": "2026-12-11T23:23:13.764000+07:00",
+  "finished_at": "2026-12-11T23:25:49.002902+07:00",
+  "task_ids": [
+    "C03",
+    "C05",
+    "T42-read-only-demand-detail"
+  ],
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "final_app_sha256": {
+      "public/js/demand_detail.js": "dd1c7f3e4da2014f2f7d9669e8e7b13ed5f26b72fd40f69064ff80d1751bb78b",
+      "public/js/operations.js": "4dbc7eba0c77390b6f75fbf877645f05789a1c31bc66be95896aff1deeab5fcd",
+      "smart_helpdesk/page/shd_purchasing/shd_purchasing.js": "44a20a7a7dcb7ec56caaf4d18a72e2fdf0d493d9d70392efc63b7a46347921a9"
+    },
+    "note": "Final copy label clarified Demand Supply as Quyết định nguồn mua; final screens15-17 from that build."
+  },
+  "layer": [
+    "browser",
+    "read-only native preservation",
+    "offline JS form regression"
+  ],
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "browser": "Chrome",
+    "actor": "acc.manager@example.invalid"
+  },
+  "overall_status": "PASS",
+  "scope": "Desktop read-only demand detail for three existing states with manager; not full C03/C05 acceptance.",
+  "results": [
+    {
+      "id": "fulfilled",
+      "status": "PASS",
+      "actual": "MC06 requested5/allocated5/remaining0; ordered5, accepted4, rejected net0; full sources remain accessible."
+    },
+    {
+      "id": "closed-short",
+      "status": "PASS",
+      "actual": "requested5/allocated4/remaining1; ordered4/accepted3/rejected1, explicit closed-short explanation."
+    },
+    {
+      "id": "ordered",
+      "status": "PASS",
+      "actual": "requested5/allocated1/remaining4; ordered4/accepted0/rejected0, ETA2026-12-08."
+    },
+    {
+      "id": "sources-and-navigation",
+      "status": "PASS",
+      "actual": "Open existing supplementary PO00008 qty1; original fields toggle; back to M06 retains WO; row opens correct detail."
+    },
+    {
+      "id": "preservation",
+      "status": "PASS",
+      "business_sha256": "438e7a17c5887a91c805d3243c6ba99dee7f097b0ebd8d3d2e30128e2cf6a955",
+      "counts_unchanged": true,
+      "minh_an_unchanged": true
+    },
+    {
+      "id": "offline-forms",
+      "status": "PASS",
+      "checks": 32,
+      "limitation": "Mocked form/menu/default/payload checks; not permission or ledger evidence."
+    }
+  ],
+  "steps": [
+    {
+      "step_id": 1,
+      "id": "native-before",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo hiện có",
+      "time": "2026-12-11T23:23:13.764000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-demand/grqlamov4k",
+      "purpose": "Đối chiếu trang nhu cầu trước tải UI mới",
+      "expected": "Ca MC06 Fulfilled5, chỉ đọc",
+      "actual": "Trang còn form dọc từ cache; không gửi nghiệp vụ",
+      "status": "PASS",
+      "screenshot": "01-native-before.jpg",
+      "case_id": "C03-C05-DEMAND-DETAIL",
+      "document_ids": [
+        "grqlamov4k",
+        "gmq1o300od",
+        "jk1u0g9u5k"
+      ]
+    },
+    {
+      "step_id": 2,
+      "id": "fulfilled-overview",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo hiện có",
+      "time": "2026-12-11T23:23:19.138000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-demand/grqlamov4k",
+      "purpose": "Kiểm nhu cầu MC06 đã hoàn tất",
+      "expected": "Cần5, đáp ứng5, chưa đáp ứng0",
+      "actual": "Đọc tổng hợp thực tế trên trang",
+      "status": "PASS",
+      "screenshot": "02-fulfilled-overview.jpg",
+      "case_id": "C03-C05-DEMAND-DETAIL",
+      "document_ids": [
+        "grqlamov4k",
+        "gmq1o300od",
+        "jk1u0g9u5k"
+      ]
+    },
+    {
+      "step_id": 3,
+      "id": "fulfilled-context",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo hiện có",
+      "time": "2026-12-11T23:23:26.828000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-demand/grqlamov4k",
+      "purpose": "Đọc công việc, ngày cần và nguồn mua chính",
+      "expected": "Tên công việc, ngày cần/ETA, MR00008/PO00007",
+      "actual": "Đúng ngữ cảnh MC06 và hai nguồn chính; giữ tên thật của ca cũ",
+      "status": "PASS",
+      "screenshot": "03-fulfilled-context.jpg",
+      "case_id": "C03-C05-DEMAND-DETAIL",
+      "document_ids": [
+        "grqlamov4k",
+        "gmq1o300od",
+        "jk1u0g9u5k"
+      ]
+    },
+    {
+      "step_id": 4,
+      "id": "fulfilled-receipts",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo hiện có",
+      "time": "2026-12-11T23:23:26.914000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-demand/grqlamov4k",
+      "purpose": "Phân biệt lượng nhận và lượng đáp ứng",
+      "expected": "Đã đặt5, nhận tốt4, lỗi ròng0; đáp ứng5 do tồn sẵn",
+      "actual": "Ba thẻ nhận hiển thị5/4/0; lời giải thích không cộng hàng lỗi vào đáp ứng",
+      "status": "PASS",
+      "screenshot": "04-fulfilled-receipts.jpg",
+      "case_id": "C03-C05-DEMAND-DETAIL",
+      "document_ids": [
+        "grqlamov4k",
+        "gmq1o300od",
+        "jk1u0g9u5k"
+      ]
+    },
+    {
+      "step_id": 5,
+      "id": "fulfilled-sources",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo hiện có",
+      "time": "2026-12-11T23:23:26.983000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-demand/grqlamov4k",
+      "purpose": "Theo dõi chuỗi mua bù và trả lỗi đã xong",
+      "expected": "Có PO00007/8, PR00006/7/8 và MR00008/9",
+      "actual": "9 liên kết nguồn gồm2 SHD Demand Supply,2PO,3PR,2MR",
+      "status": "PASS",
+      "screenshot": "05-fulfilled-sources.jpg",
+      "case_id": "C03-C05-DEMAND-DETAIL",
+      "document_ids": [
+        "grqlamov4k",
+        "gmq1o300od",
+        "jk1u0g9u5k"
+      ]
+    },
+    {
+      "step_id": 6,
+      "id": "original-fields",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo hiện có",
+      "time": "2026-12-11T23:23:34.324000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-demand/grqlamov4k",
+      "purpose": "Mở trường gốc để đối chiếu",
+      "expected": "Fields readonly và lịch sử giữ nguyên, không nút Lưu",
+      "actual": "Mở được trường gốc và ID nguồn, không thay dữ liệu",
+      "status": "PASS",
+      "screenshot": "06-original-fields.jpg",
+      "case_id": "C03-C05-DEMAND-DETAIL",
+      "document_ids": [
+        "grqlamov4k",
+        "gmq1o300od",
+        "jk1u0g9u5k"
+      ]
+    },
+    {
+      "step_id": 7,
+      "id": "po-source",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo hiện có",
+      "time": "2026-12-11T23:23:39.615000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/purchase-order/PUR-ORD-2026-00008",
+      "purpose": "Đối chiếu đơn mua bù qua liên kết nguồn",
+      "expected": "Mở PO00008 đã có, qty1 thuộc nhu cầu MC06",
+      "actual": "PO00008 To Bill, qty1, liên kết grqlamov4k; không sửa trường",
+      "status": "PASS",
+      "screenshot": "07-po-source.jpg",
+      "case_id": "C03-C05-DEMAND-DETAIL",
+      "document_ids": [
+        "grqlamov4k",
+        "gmq1o300od",
+        "jk1u0g9u5k"
+      ]
+    },
+    {
+      "step_id": 8,
+      "id": "closed-short",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo hiện có",
+      "time": "2026-12-11T23:23:45.468000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-demand/gmq1o300od",
+      "purpose": "Kiểm ca đã đóng thiếu không gợi ý mua tiếp",
+      "expected": "Closed short, cần5 đáp ứng4 chưa đáp ứng1, có giải thích đóng thiếu",
+      "actual": "Quan sát dữ liệu thực tế ca đã đóng thiếu",
+      "status": "PASS",
+      "screenshot": "08-closed-short.jpg",
+      "case_id": "C03-C05-DEMAND-DETAIL",
+      "document_ids": [
+        "grqlamov4k",
+        "gmq1o300od",
+        "jk1u0g9u5k"
+      ]
+    },
+    {
+      "step_id": 9,
+      "id": "closed-short-explanation",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo hiện có",
+      "time": "2026-12-11T23:23:45.783000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-demand/gmq1o300od",
+      "purpose": "Giải thích phần thiếu đã được quản lý đóng",
+      "expected": "Nhận tốt3/lỗi1; phần thiếu1 vẫn hiển thị nhưng không yêu cầu mua tiếp",
+      "actual": "Màn nhận/giải thích giữ ý nghĩa đóng thiếu, không biến thiếu thành0",
+      "status": "PASS",
+      "screenshot": "09-closed-short-explanation.jpg",
+      "case_id": "C03-C05-DEMAND-DETAIL",
+      "document_ids": [
+        "grqlamov4k",
+        "gmq1o300od",
+        "jk1u0g9u5k"
+      ]
+    },
+    {
+      "step_id": 10,
+      "id": "ordered-overview",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo hiện có",
+      "time": "2026-12-11T23:23:54.551000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-demand/jk1u0g9u5k",
+      "purpose": "Đọc ca đã đặt nhưng chưa nhận",
+      "expected": "Cần5, đáp ứng1, chưa đáp ứng4; không coi đặt mua là nhận hàng",
+      "actual": "Đã đặt mua, 5/1/4, dữ liệu ca cũ giữ nguyên",
+      "status": "PASS",
+      "screenshot": "10-ordered-overview.jpg",
+      "case_id": "C03-C05-DEMAND-DETAIL",
+      "document_ids": [
+        "grqlamov4k",
+        "gmq1o300od",
+        "jk1u0g9u5k"
+      ]
+    },
+    {
+      "step_id": 11,
+      "id": "ordered-receipts",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo hiện có",
+      "time": "2026-12-11T23:23:54.670000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-demand/jk1u0g9u5k",
+      "purpose": "Đối chiếu lượng nhận khi PO đang mở",
+      "expected": "Đặt4, nhận tốt0, lỗi0",
+      "actual": "Ba thẻ 4/0/0; không suy đã nhận đủ từ số đặt mua",
+      "status": "PASS",
+      "screenshot": "11-ordered-receipts.jpg",
+      "case_id": "C03-C05-DEMAND-DETAIL",
+      "document_ids": [
+        "grqlamov4k",
+        "gmq1o300od",
+        "jk1u0g9u5k"
+      ]
+    },
+    {
+      "step_id": 12,
+      "id": "back-same-case",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo hiện có",
+      "time": "2026-12-11T23:24:01.653000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing?work_order_id=h772ad5fk7",
+      "purpose": "Quay về màn mua hàng cùng ca",
+      "expected": "Tự chọn WO h772ad5fk7 và dòng demand cũ",
+      "actual": "Đúng công việc, số liệu5/4/0/0/1/4 giữ nguyên",
+      "status": "PASS",
+      "screenshot": "12-back-same-case.jpg",
+      "case_id": "C03-C05-DEMAND-DETAIL",
+      "document_ids": [
+        "grqlamov4k",
+        "gmq1o300od",
+        "jk1u0g9u5k"
+      ]
+    },
+    {
+      "step_id": 13,
+      "id": "list-to-detail",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo hiện có",
+      "time": "2026-12-11T23:24:02.273000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-demand/jk1u0g9u5k",
+      "purpose": "Mở lại chi tiết từ dòng danh sách",
+      "expected": "Trạng thái đang tải không giữ số liệu của phiếu trước",
+      "actual": "Điều hướng đã mở đúng phiếu nhưng ảnh chụp còn trạng thái Đang đọc; bước kế tiếp xác nhận số liệu sau tải.",
+      "status": "PASS",
+      "screenshot": "13-list-to-detail.jpg",
+      "case_id": "C03-C05-DEMAND-DETAIL",
+      "document_ids": [
+        "grqlamov4k",
+        "gmq1o300od",
+        "jk1u0g9u5k"
+      ]
+    },
+    {
+      "step_id": 14,
+      "id": "list-to-detail-loaded",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo hiện có",
+      "time": "2026-12-11T23:24:10.360000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-demand/jk1u0g9u5k",
+      "purpose": "Đợi dữ liệu sau mở từ danh sách",
+      "expected": "jk1u0g9u5k đã đặt mua,5/1/4",
+      "actual": "Màn đã tải đủ đúng5/1/4; không lẫn số của MC06",
+      "status": "PASS",
+      "screenshot": "14-list-to-detail-loaded.jpg",
+      "case_id": "C03-C05-DEMAND-DETAIL",
+      "document_ids": [
+        "grqlamov4k",
+        "gmq1o300od",
+        "jk1u0g9u5k"
+      ]
+    },
+    {
+      "step_id": 15,
+      "id": "final-overview",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo hiện có",
+      "time": "2026-12-11T23:24:35.799000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-demand/grqlamov4k",
+      "purpose": "Chốt trang chi tiết nhu cầu bản cuối",
+      "expected": "MC06 đủ5/5, chưa đáp ứng0, tiêu đề/trạng thái rõ",
+      "actual": "Hiện đúng5/5/0 và tên nguồn thật, không lỗi",
+      "status": "PASS",
+      "screenshot": "15-final-overview.jpg",
+      "case_id": "C03-C05-DEMAND-DETAIL",
+      "document_ids": [
+        "grqlamov4k",
+        "gmq1o300od",
+        "jk1u0g9u5k"
+      ]
+    },
+    {
+      "step_id": 16,
+      "id": "final-received",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo hiện có",
+      "time": "2026-12-11T23:24:36.046000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-demand/grqlamov4k",
+      "purpose": "Chốt số nhận tốt và lỗi ròng",
+      "expected": "Đặt5, tốt4, lỗi0, không ghi đè đáp ứng5",
+      "actual": "Ba thẻ kiểm nhận đúng5/4/0",
+      "status": "PASS",
+      "screenshot": "16-final-received.jpg",
+      "case_id": "C03-C05-DEMAND-DETAIL",
+      "document_ids": [
+        "grqlamov4k",
+        "gmq1o300od",
+        "jk1u0g9u5k"
+      ]
+    },
+    {
+      "step_id": 17,
+      "id": "final-source-label",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo hiện có",
+      "time": "2026-12-11T23:24:36.110000+07:00",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-demand/grqlamov4k",
+      "purpose": "Kiểm nhãn nguồn chính và nguồn bổ sung",
+      "expected": "SHD Demand Supply gọi chung Quyết định nguồn mua",
+      "actual": "Hiện đúng2 quyết định và9 nguồn có liên kết",
+      "status": "PASS",
+      "screenshot": "17-final-source-label.jpg",
+      "case_id": "C03-C05-DEMAND-DETAIL",
+      "document_ids": [
+        "grqlamov4k",
+        "gmq1o300od",
+        "jk1u0g9u5k"
+      ]
+    }
+  ],
+  "artifacts": {
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-demand-detail\\screens.html",
+    "steps": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-demand-detail\\steps.json",
+    "before": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-demand-detail\\native-before.json",
+    "after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-demand-detail\\native-after.json",
+    "minh_an": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-demand-detail\\minh-an-after.json"
+  },
+  "limitations": [
+    "No write command, new fixtures, transaction, grant/role edits, core changes, network testing, commit/push.",
+    "Only manager desktop; mobile and purchasing/keeper matrix NOT RUN.",
+    "Unavailable projection and null-allocation fallback implemented but not induced on browser.",
+    "Native source PO currency INR is existing source data, not changed or accepted as production pricing.",
+    "Existing historical fixture names/IDs preserved; no renaming to Minh An.",
+    "Only SHD Demand metadata cache refreshed; not whole site migration/reset."
+  ]
+}

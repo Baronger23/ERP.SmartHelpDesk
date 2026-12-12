@@ -1,0 +1,358 @@
+{
+  "run_id": "2026-12-11-c-ui-ux-audit-001",
+  "started_at": "2026-12-11T23:48:00+07:00",
+  "finished_at": "2026-12-12T00:03:52.630190+07:00",
+  "task_ids": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "UX01"
+  ],
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "tracked_diff_sha256": "86d3c1e6c18d875c7e50ba979aa478f5c83d42909939b2ba99528f919e45653b",
+    "diff_artifact": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-ux-audit\\tracked-diff.patch",
+    "app_source_manifest": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-ux-audit\\app-source-manifest.json"
+  },
+  "layer": [
+    "browser",
+    "native",
+    "documentation"
+  ],
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "web_port": 8000,
+    "browser": "Chrome extension",
+    "actor": "acc.manager@example.invalid",
+    "Frappe": "16.33.1",
+    "ERPNext": "16.34.2",
+    "WSL": "Ubuntu-24.04 / shd"
+  },
+  "commands": [
+    {
+      "command": "read_state.py --output state-after.json --compare state-before.json",
+      "exit_code": 0
+    },
+    {
+      "command": "read_preserved_cases.py --output native-after.json --compare native-before.json",
+      "exit_code": 0
+    },
+    {
+      "command": "read_minh_an_c01.py --manifest scenario-inputs.json --output minh-an-after.json",
+      "exit_code": 0
+    }
+  ],
+  "overall_status": "PARTIAL",
+  "results": [
+    {
+      "id": "UI-EXISTENCE",
+      "status": "PASS",
+      "expected": "4 workspaces + 11 C detail layouts",
+      "actual": "Read in browser; not proof all business states/writes passed"
+    },
+    {
+      "id": "UI-NOVICE-ERROR-PREVENTION",
+      "status": "FAIL",
+      "expected": "Only valid actions/default quantities",
+      "actual": "Released 0 offers return; default quantity 2; form not submitted",
+      "artifacts": [
+        "03-released-actions.jpg",
+        "04-return-default.jpg"
+      ]
+    },
+    {
+      "id": "PRESERVE",
+      "status": "PASS",
+      "expected": "Existing cases/doc counts/roles/grants unchanged",
+      "actual": {
+        "state_sha256": "30e6bb803023975e6c0e1ca7d77073e67c1bc9ed08d39dae25ea5b7b2542b41c",
+        "native_sha256": "438e7a17c5887a91c805d3243c6ba99dee7f097b0ebd8d3d2e30128e2cf6a955",
+        "minh_an_unchanged": true
+      }
+    },
+    {
+      "id": "ALL-PERSONA-ACCESSIBILITY",
+      "status": "NOT RUN",
+      "expected": "Complete role/keyboard/screen-reader/mobile matrix",
+      "actual": "Only manager desktop and Knowledge 390px sample in this run"
+    }
+  ],
+  "screens": [
+    [
+      "M05 · Kho và vật tư",
+      "Thủ kho / KTV",
+      "Có tồn–giữ–khả dụng, tab kế hoạch/giữ chỗ/kiểm kê theo ca.",
+      "Chọn ca còn dựa mã; thiếu lọc vật tư/kho và danh sách dùng/trả riêng theo ca.",
+      "Cần hoàn thiện",
+      "01-materials.jpg",
+      "UX01,02,07"
+    ],
+    [
+      "Phiếu giữ chỗ",
+      "Thủ kho / KTV",
+      "Tên vật tư/kho, lượng gốc/còn lại, nguồn và hồ sơ liên quan rõ hơn form gốc.",
+      "Phiếu Released còn 0 vẫn mở được lệnh trả/dùng/chuyển; thiếu dòng thời gian liên tục.",
+      "Ưu tiên sửa",
+      "02-reservation.jpg",
+      "UX04,05,06"
+    ],
+    [
+      "Phiếu dùng vật tư",
+      "KTV / kế toán đối chiếu",
+      "Lượng thực dùng và phiếu kho native có liên kết.",
+      "KTV/thời điểm chưa nổi bật ở lớp đọc; visit và giữ chỗ vẫn phải nhận diện qua mã.",
+      "Đọc được, cần tinh chỉnh",
+      "05-material-use.jpg",
+      "UX03,04"
+    ],
+    [
+      "Phiếu trả vật tư",
+      "Thủ kho / KTV",
+      "Có kho đi–đến, số trả, lý do và nguồn kho.",
+      "Người nhận là email; cần tóm tắt nhận 2 → dùng 1 → trả 1 để dễ hiểu trọn luồng.",
+      "Đọc được, cần tinh chỉnh",
+      "06-material-return.jpg",
+      "UX03,04"
+    ],
+    [
+      "Dòng kế hoạch vật tư",
+      "Thủ kho / người lập kế hoạch",
+      "Phân biệt dự kiến, dùng và còn cần theo IC-02 v2; liên kết giữ chỗ.",
+      "Thẻ lượng cần đơn vị ngay cạnh số; thiếu kết nối trực tiếp danh sách dùng/trả. Menu thao tác dùng chung chưa phù hợp loại hồ sơ.",
+      "Cần hoàn thiện",
+      "15-plan-loaded.jpg",
+      "UX02,05,09"
+    ],
+    [
+      "Kiểm kê / Stock Review",
+      "Thủ kho / quản lý kho",
+      "Tách số trên phiếu, số đếm, chênh lệch, quyết định và phiếu ERPNext.",
+      "Tên tệp bằng chứng còn mã, email/thời gian khó đọc; nên chỉ rõ tác động tới lượng giữ và bước tiếp.",
+      "Đọc được, cần tinh chỉnh",
+      "16-stock-review-loaded.jpg",
+      "UX03,10"
+    ],
+    [
+      "M06 · Mua hàng",
+      "Mua hàng / quản lý",
+      "Tách nhu cầu, nguồn chính–bù và phân bổ; số tốt/lỗi ròng đã có.",
+      "Bảng 13 cột dày, mã hồ sơ, thiếu số cam kết còn mở trực quan và bộ lọc theo vật tư/trạng thái.",
+      "Cần hoàn thiện",
+      "07-purchasing.jpg",
+      "UX01,07,08"
+    ],
+    [
+      "Chi tiết nhu cầu mua",
+      "Mua hàng / quản lý",
+      "Đọc được cần–đã mua–nhận tốt/lỗi ròng–phân bổ–còn thiếu; giải thích đóng thiếu.",
+      "Nên nêu rõ lượng miễn/đóng thiếu, ai/lý do đóng và lịch sử ETA, thay vì suy từ trạng thái.",
+      "Cần hoàn thiện",
+      "08-demand.jpg",
+      "UX04,08"
+    ],
+    [
+      "Nguồn mua chính / mua bù",
+      "Mua hàng / người duyệt",
+      "Có người chuẩn bị/duyệt, lý do, PO/MR và đóng nguồn.",
+      "Thiếu tóm tắt từng nguồn: đã nhận tốt, lỗi ròng, còn chờ; cần action theo trạng thái thay menu chung.",
+      "Cần hoàn thiện",
+      "09-supply.jpg",
+      "UX05,08"
+    ],
+    [
+      "Phân bổ nguồn cung",
+      "Thủ kho / mua hàng",
+      "Phân biệt từ tồn sẵn hoặc phiếu nhận; có nguồn và giữ chỗ.",
+      "Số phân bổ lịch sử cần đơn vị và nhãn rõ, không bị hiểu là lượng còn dùng; nút thao tác chung không có lệnh riêng.",
+      "Đọc được, cần tinh chỉnh",
+      "14-allocation-loaded.jpg",
+      "UX03,05,09"
+    ],
+    [
+      "M07 · Chi phí và công nợ",
+      "Kế toán / quản lý",
+      "Có phí, hóa đơn, dự toán theo ca; nguồn tài chính đọc được.",
+      "Giá/chi phí ở bảng thiếu đơn vị tiền rõ; chưa có so sánh hạn mức duyệt–phí–xuất hóa đơn; chưa gắn hóa đơn lại ghi Chưa xác định.",
+      "Cần hoàn thiện",
+      "13-finance.jpg",
+      "UX09,11"
+    ],
+    [
+      "Chi tiết dự toán",
+      "Kế toán / khách duyệt / quản lý",
+      "Có tổng VND, từng dòng, quyết định và danh sách dự toán cùng ca.",
+      "Danh sách phiên bản chưa phải so sánh chênh lệch; Approved lịch sử và còn hiệu lực nên là hai nhãn riêng.",
+      "Cần hoàn thiện",
+      "17-estimate.jpg",
+      "UX10,12"
+    ],
+    [
+      "Chi tiết khoản phí",
+      "Kế toán",
+      "Tách giá, chi phí, hóa đơn, thu và còn nợ; phân biệt tiền cả hóa đơn.",
+      "Thiếu đối chiếu dòng dự toán/nguồn định mức, lượng thiếu UOM; nút chính Báo cáo KPI chưa sát tác vụ đối soát.",
+      "Cần hoàn thiện",
+      "18-charge.jpg",
+      "UX09,11"
+    ],
+    [
+      "M09 · Catalog tri thức",
+      "KTV / biên soạn / reviewer",
+      "Có lọc model, tiêu đề, trạng thái, hiệu lực; nhãn trạng thái tiếng Việt.",
+      "Thiếu lọc phiên bản; bảng ngày giờ dày; Tạo bản nháp mở picker chung mặc định SHD Site, gây lạc việc.",
+      "Cần hoàn thiện",
+      "19-catalog.jpg",
+      "UX07,10,13,14"
+    ],
+    [
+      "Chi tiết tri thức",
+      "KTV / reviewer",
+      "Có model, phạm vi, nguồn, reviewer, phiên bản và cảnh báo bản nháp/thu hồi.",
+      "Lớp đọc bỏ định dạng rich text; danh sách cùng tiêu đề không đủ lineage khi đổi tên; cần nhãn hiệu lực dễ đọc.",
+      "Cần hoàn thiện",
+      "22-knowledge-detail.jpg",
+      "UX10,13"
+    ]
+  ],
+  "findings": [
+    {
+      "id": "UX01",
+      "priority": "P2",
+      "title": "Chọn công việc bằng mã khó nhớ",
+      "evidence_type": "Browser + mã nguồn",
+      "detail": "M05/M06/M07: picker nên tìm theo tiêu đề ca, khách hàng, máy; giữ ID ở phần đối chiếu. Lọc ca theo nhiệm vụ hiện hành và quyền. Không thay giao diện B."
+    },
+    {
+      "id": "UX02",
+      "priority": "P2",
+      "title": "Thiếu điểm vào và lọc theo công việc kho",
+      "evidence_type": "Browser + phân công C",
+      "detail": "Chưa có danh sách dùng/trả riêng trong M05 theo ca; chi tiết hiện mở qua giữ chỗ/nguồn. Cần bộ lọc vật tư/kho cho tồn–giữ–khả dụng; đây là phần bổ sung vào workspace, không bắt buộc tạo nhiều trang mới."
+    },
+    {
+      "id": "UX03",
+      "priority": "P2",
+      "title": "Mã/email còn thay cho ngữ cảnh nghiệp vụ",
+      "evidence_type": "Browser",
+      "detail": "Ưu tiên tên vật tư, kho, ca và người thực hiện kèm mã nhỏ; không tự suy tên hoặc cho xem nguồn vượt quyền."
+    },
+    {
+      "id": "UX04",
+      "priority": "P2",
+      "title": "Lịch sử là các nhóm hồ sơ, chưa kể trọn hành trình",
+      "evidence_type": "Browser + mã nguồn",
+      "detail": "Bổ sung dòng thời gian actor–thời điểm–thao tác–số lượng–nguồn, ví dụ giữ 2 → chuyển 2 → dùng 1 → trả 1. Không cộng các lượng lịch sử thành tồn hiện tại."
+    },
+    {
+      "id": "UX05",
+      "priority": "P1",
+      "title": "Thao tác chưa lọc theo trạng thái hồ sơ",
+      "evidence_type": "Browser xác nhận ở Released 0 + mã nguồn",
+      "detail": "Ảnh 03: phiếu Released còn 0 vẫn cho chọn dùng/trả/chuyển. Lọc hoặc vô hiệu hóa theo trạng thái kèm lý do; server vẫn phải kiểm lại. PlanLine/Allocation không có action map riêng nhưng vẫn được thêm nút chung theo mã. Đây là lỗi định hướng UI, chưa chứng minh vượt kiểm server."
+    },
+    {
+      "id": "UX06",
+      "priority": "P1",
+      "title": "Mặc định số lượng có thể trái lượng còn",
+      "evidence_type": "Browser xác nhận form, chưa gửi",
+      "detail": "Ảnh 04: trả vật tư mặc định 2 theo quantity gốc của phiếu Released còn 0. Cần dùng lượng còn hợp lệ, hiển thị giới hạn/UOM/kho nguồn, khóa gửi khi không còn; tự mang revision kỹ thuật, xử lý stale bằng hướng dẫn tải lại. Không gửi thử để tạo thêm giao dịch."
+    },
+    {
+      "id": "UX07",
+      "priority": "P2",
+      "title": "Bảng dày và nút lặp khó quét",
+      "evidence_type": "Browser + mã nguồn",
+      "detail": "Ưu tiên cột chính và mở chi tiết cho phần phụ; tên nút Mở cần ngữ cảnh cho công nghệ hỗ trợ. Bảng có cuộn ngang không tự động là vi phạm WCAG; vẫn là gánh nặng đọc ở nghiệp vụ mua hàng."
+    },
+    {
+      "id": "UX08",
+      "priority": "P2",
+      "title": "Mua hàng thiếu phần tóm tắt cam kết và quyết định",
+      "evidence_type": "Browser",
+      "detail": "Hiển thị nguồn nào còn chờ, bao nhiêu tốt/lỗi ròng theo từng PO, ETA ai đổi/lý do và lượng đóng thiếu. Tính theo nguồn dữ liệu server có thẩm quyền, tránh lặp lỗi tính net nguồn chính so với tổng."
+    },
+    {
+      "id": "UX09",
+      "priority": "P2",
+      "title": "Đơn vị và trạng thái chưa nhất quán",
+      "evidence_type": "Browser",
+      "detail": "Kèm Cái/VND tại nơi đọc số; phân biệt chưa gắn hóa đơn, không có dữ liệu và không có quyền đọc. Không dùng Chưa xác định thay mọi trường hợp rỗng."
+    },
+    {
+      "id": "UX10",
+      "priority": "P3",
+      "title": "Ngày giờ và bằng chứng còn dạng kỹ thuật",
+      "evidence_type": "Browser",
+      "detail": "Dùng dd/mm/yyyy HH:mm giờ site cho lớp đọc; giữ độ chính xác gốc ở đối chiếu. Tệp cần tên/loại/quyền riêng tư rõ thay hash; tên người thay email khi có quyền."
+    },
+    {
+      "id": "UX11",
+      "priority": "P2",
+      "title": "Thiếu đối chiếu tài chính phục vụ quyết định",
+      "evidence_type": "Browser + mã nguồn",
+      "detail": "Cần đặt cạnh nhau hạn mức đã duyệt, phí hợp lệ, đã xuất hóa đơn và còn cho phép; phân biệt cấp dòng phí và toàn hóa đơn. Nút chính khoản phí nên dẫn về đối soát đúng ca; không cần sửa dashboard KPI của B."
+    },
+    {
+      "id": "UX12",
+      "priority": "P2",
+      "title": "Dự toán có lịch sử nhưng chưa có so sánh",
+      "evidence_type": "Browser + mã nguồn",
+      "detail": "Hiển thị bản hiện hành, bản cũ, thay đổi lượng/đơn giá/tổng/hạn và ai duyệt. Approved lịch sử không có nghĩa đang còn hiệu lực. Nhiều phiên bản thật chưa được kiểm browser lượt này."
+    },
+    {
+      "id": "UX13",
+      "priority": "P2",
+      "title": "Catalog và đọc SOP chưa tối ưu đúng tài liệu",
+      "evidence_type": "Browser + mã nguồn",
+      "detail": "Thêm lọc phiên bản, nhận diện lineage nguồn nếu có căn cứ, giữ định dạng SOP an toàn để không mất bảng/đánh số. Chức năng lesson và rich-text editor đã tồn tại: không kết luận thiếu toàn bộ biên soạn; thiếu điểm vào gắn ca và hướng dẫn tốt."
+    },
+    {
+      "id": "UX14",
+      "priority": "P2",
+      "title": "Form biên soạn còn là form kỹ thuật chung",
+      "evidence_type": "Browser xác nhận",
+      "detail": "Tạo bản nháp từ M09 nên mở đúng Knowledge, nhãn tiếng Việt, hướng dẫn nguồn/reviewer/thời hạn; Facts JSON và Version Key nên tự quản hoặc thu gọn. Không sửa form A/B trong picker chung."
+    },
+    {
+      "id": "UX15",
+      "priority": "CẦN KIỂM TIẾP",
+      "title": "Chưa đủ bằng chứng accessibility và mobile toàn bộ",
+      "evidence_type": "Mẫu browser + mã nguồn",
+      "detail": "Đã mở tri thức ở 390px, menu trái đóng được và nội dung một cột. Chưa kiểm đủ 320px/zoom400%, focus/keyboard, screen reader, contrast và persona. Workspace đã có role=status/aria-live; chi tiết loading cần kiểm công nghệ hỗ trợ. Không chốt PASS WCAG từ ảnh hay kích thước document đo tức thời."
+    }
+  ],
+  "business_counts": {
+    "SHD Command": 719,
+    "SHD Event": 1016,
+    "SHD Material Use": 15,
+    "SHD Material Return": 5,
+    "SHD Visit": 16,
+    "Material Request": 9,
+    "Purchase Order": 8,
+    "Purchase Receipt": 8,
+    "Stock Entry": 52,
+    "Stock Ledger Entry": 84,
+    "Sales Invoice": 7,
+    "Payment Entry": 7
+  },
+  "artifacts": {
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-ux-audit\\screens.html",
+    "steps": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-ux-audit\\steps.json",
+    "state_after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-ux-audit\\state-after.json",
+    "native_after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-ux-audit\\native-after.json",
+    "minh_an_after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-ux-audit\\minh-an-after.json",
+    "external_result": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-ux-audit\\result.json"
+  },
+  "limitations": [
+    "Read-only heuristic review, not user study or full acceptance. No satisfaction scores or WCAG conformance claim.",
+    "No new transactions/grants, no old-case replay, no network-instability tests, no product-code changes in audit.",
+    "A/B layouts and native ERPNext documents not redesigned; C context and links assessed only.",
+    "Pending stock review, Replacement supply, multi-version compare, empty/denied/limit states and writes require separate proof.",
+    "24 screenshots include 4 loading/transition observations; current-state conclusions use the subsequent settled screenshots."
+  ]
+}

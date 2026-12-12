@@ -70,6 +70,8 @@ def register(record_type, values):
     if record_type == "SHD Knowledge" and get_datetime(values["effective_until"]) <= get_datetime(values["effective_from"]):
         frappe.throw("Invalid knowledge effective dates")
     if record_type == "SHD Knowledge":
+        if values.get("facts") and (not frappe.get_meta("SHD Knowledge").has_field("facts") or not frappe.db.has_column("SHD Knowledge", "facts")):
+            frappe.throw("Structured knowledge facts cannot be saved on this site yet; update its Knowledge schema before saving")
         for key in ("model", "document_version", "source_reference"):
             if not isinstance(values.get(key), str) or not values[key].strip():
                 frappe.throw("Knowledge model, document version and source reference required")

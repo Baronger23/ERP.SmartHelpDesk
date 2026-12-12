@@ -1,0 +1,837 @@
+{
+  "run_id": "2026-12-12-c-ui-readability-001",
+  "started_at": "2026-12-12T00:31:13.385000+07:00",
+  "finished_at": "2026-12-12T00:57:02.962328+07:00",
+  "task_ids": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "UI-G1",
+    "UI-G2",
+    "UI-G3",
+    "UI-G6",
+    "UI-G7-sample"
+  ],
+  "layer": [
+    "browser",
+    "native",
+    "offline",
+    "documentation"
+  ],
+  "code_ref": {
+    "branch": "codex/c-ui-workspaces",
+    "base_sha": "2bbbc4add8deafebc63fed6a97c3a553b5b404b5",
+    "dirty": true,
+    "diff_sha256": "70b032e29fe96bdcfeac457bfcbc6842962ae4446ca50bff5b565e3a4134e64c",
+    "tracked_diff": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g2-g3-g6\\tracked-diff.patch",
+    "app_source_manifest": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g2-g3-g6\\app-source-manifest.json"
+  },
+  "environment": {
+    "site": "shd-test.final.localhost",
+    "web_port": 8000,
+    "Frappe": "16.33.1",
+    "ERPNext": "16.34.2",
+    "browser": "Chrome extension",
+    "browser_actor": "acc.manager@example.invalid",
+    "web_session": 44097,
+    "realtime_session": 51340
+  },
+  "overall_status": "PARTIAL",
+  "commands": [
+    {
+      "command": "node scripts/tests/check_purchase_supply_dialog.cjs",
+      "exit_code": 0,
+      "checks": 83
+    },
+    {
+      "command": "node scripts/tests/check_c_ui.cjs",
+      "exit_code": 0,
+      "checks": 18
+    },
+    {
+      "command": "native_read_checks.py",
+      "exit_code": 0,
+      "checks": 10
+    },
+    {
+      "command": "schema_read_check.py initial import jsonschema in Bench",
+      "exit_code": 1,
+      "note": "Bench lacked jsonschema; no dependency installed; exported native response and validated using existing host package."
+    },
+    {
+      "command": "schema_read_check.py export + validate_schema_host.py",
+      "exit_code": 0
+    },
+    {
+      "command": "C browser DOM fixture c_ui_presentation.html",
+      "checks": 11,
+      "status": "PASS"
+    },
+    {
+      "command": "python scripts/refresh_c_ui_assets.py",
+      "exit_code": 0
+    },
+    {
+      "command": "read_state.py/read_preserved_cases.py/read_minh_an_c01.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "G2-READ-PRESENTATION",
+      "status": "PASS",
+      "expected": "Friendly dates, units, names without wider rights",
+      "actual": "Native source labels/date formatting and unit/currency checked; User lookup bug fixed by retaining actor account without User API"
+    },
+    {
+      "id": "G3-MATERIAL-NAVIGATION",
+      "status": "PASS",
+      "expected": "Find/use/return by current WO, keep source IDs",
+      "actual": "Named WO picker + filtered item/warehouse, use1/return1 and00051/52; chronological creation journey2/2/1/1"
+    },
+    {
+      "id": "G6-VERSION",
+      "status": "PASS",
+      "expected": "Exact version filtered before pagination under same rights",
+      "actual": "Browser0 for nonmatch/3 for1.0, native paging and Draft/Guest deny tested"
+    },
+    {
+      "id": "G6-DRAFT-FORM",
+      "status": "PASS",
+      "expected": "Direct localized Knowledge draft, no internal identity input",
+      "actual": "Direct form, facts table, accepted-WO source selector; no live register/publish executed"
+    },
+    {
+      "id": "G6-DOM-SOP",
+      "status": "PASS",
+      "expected": "Safe structural reading with no executable/embedded content",
+      "actual": "11 browser DOM cases PASS; this is not a complete security audit or corpus domain review"
+    },
+    {
+      "id": "G7-SAMPLE-320",
+      "status": "PASS",
+      "expected": "M05 normal content fits320px, table scroll stays inside table region",
+      "actual": "Viewport320/document320, table region259/scroll640; full mobile/persona/assistive matrix NOT RUN"
+    },
+    {
+      "id": "PRESERVATION",
+      "status": "PASS",
+      "expected": "Existing business cases/roles/grants/doc counts unchanged",
+      "actual": {
+        "state_sha256": "30e6bb803023975e6c0e1ca7d77073e67c1bc9ed08d39dae25ea5b7b2542b41c",
+        "native_sha256": "438e7a17c5887a91c805d3243c6ba99dee7f097b0ebd8d3d2e30128e2cf6a955",
+        "minh_an_unchanged": true
+      }
+    },
+    {
+      "id": "GOAL-ALL-G1-G7",
+      "status": "NOT RUN",
+      "expected": "All completion gates in plan21 proved",
+      "actual": "Remaining G1 module contexts/role matrix, G4 per-source supply, G5 comparisons, G6 lineage/UAT and G7 full coverage remain active"
+    }
+  ],
+  "steps": [
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 1,
+      "id": "materials-names",
+      "time": "2026-12-12T00:31:13.385000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials?work_order_id=1qdtb5mval",
+      "purpose": "Đọc tồn của ca Minh An bằng tên vật tư và đơn vị rõ",
+      "expected": "Trung tâm1 Cái, xe0, giữ0; các tab dùng/trả có đường vào",
+      "actual": "Tên Gioăng làm kín G-25 hiện cùng mã nhỏ, số1/0/0 có Cái; dữ liệu nghiệp vụ giữ nguyên.",
+      "status": "PASS",
+      "screenshot": "01-materials-names.jpg",
+      "document_ids": [
+        "1qdtb5mval",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 2,
+      "id": "picker-label-missing",
+      "time": "2026-12-12T00:31:39.490000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials?work_order_id=1qdtb5mval",
+      "purpose": "Kiểm ô tìm ca bằng bàn phím/công nghệ hỗ trợ",
+      "expected": "Ô tìm có tên truy cập giống nhãn nhìn thấy",
+      "actual": "Nhãn nhìn thấy có nhưng textbox chưa có accessible name; ghi lỗi để sửa.",
+      "status": "FAIL",
+      "screenshot": "02-picker-label-missing.jpg",
+      "document_ids": [
+        "1qdtb5mval",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 3,
+      "id": "picker-name-result",
+      "time": "2026-12-12T00:31:48.071000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials?work_order_id=1qdtb5mval",
+      "purpose": "Tìm Minh An thay vì nhớ mã WO",
+      "expected": "Chỉ hiện ca khớp trong phạm vi được đọc",
+      "actual": "Tìm được tên ca Minh An, khách hàng và trạng thái; chưa tạo công việc.",
+      "status": "PASS",
+      "screenshot": "03-picker-name-result.jpg",
+      "document_ids": [
+        "1qdtb5mval",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 4,
+      "id": "material-use-tab",
+      "time": "2026-12-12T00:32:12.549000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials?work_order_id=1qdtb5mval",
+      "purpose": "Thủ kho tìm phiếu dùng ngay trong ca đã chọn",
+      "expected": "Tab xuất dùng có1 Cái và liên kết00051",
+      "actual": "Có phiếu dùng1 Cái, thời gian dd/mm/yyyy và nguồn MAT-STE-2026-00051. Không tạo phiếu.",
+      "status": "PASS",
+      "screenshot": "04-material-use-tab.jpg",
+      "document_ids": [
+        "1qdtb5mval",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 5,
+      "id": "material-return-tab",
+      "time": "2026-12-12T00:32:12.936000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials?work_order_id=1qdtb5mval",
+      "purpose": "Thủ kho xem hàng dự phòng đã trả về trung tâm",
+      "expected": "Tab trả có1 Cái, kho đi/đến và00052",
+      "actual": "Có trả1 Cái từ xe về trung tâm; nguồn MAT-STE-2026-00052, không replay.",
+      "status": "PASS",
+      "screenshot": "05-material-return-tab.jpg",
+      "document_ids": [
+        "1qdtb5mval",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 6,
+      "id": "filter-empty-honest",
+      "time": "2026-12-12T00:32:47.126000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials?work_order_id=1qdtb5mval",
+      "purpose": "Lọc tên không tồn tại chỉ đổi bảng, không đổi tổng nghiệp vụ",
+      "expected": "Bảng rỗng có lời giải thích; tổng1 loại/đủ vật tư toàn ca giữ nguyên",
+      "actual": "Có thông báo không khớp bộ lọc và chú thích thẻ tổng quan vẫn toàn công việc.",
+      "status": "PASS",
+      "screenshot": "06-filter-empty-honest.jpg",
+      "document_ids": [
+        "1qdtb5mval",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 7,
+      "id": "filter-friendly-item-warehouse",
+      "time": "2026-12-12T00:32:54.516000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials?work_order_id=1qdtb5mval",
+      "purpose": "Gõ gioăng và trung tâm thay vì mã dài",
+      "expected": "Chỉ bảng kho trung tâm, tồn1/giữ0/khả dụng1 Cái",
+      "actual": "Lọc đúng bằng tên tiếng Việt, không tạo/chỉnh phiếu.",
+      "status": "PASS",
+      "screenshot": "07-filter-friendly-item-warehouse.jpg",
+      "document_ids": [
+        "1qdtb5mval",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 8,
+      "id": "custody-render-failure",
+      "time": "2026-12-12T00:33:23.113000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-reservation/fhoq9r0ip8",
+      "purpose": "Kiểm hành trình mới của phiếu Minh An",
+      "expected": "Trang chi tiết dựng hành trình, giữ trường gốc đối chiếu",
+      "actual": "Render mới lỗi, UI có fallback trường gốc; chưa có giao dịch. Sẽ sửa thứ tự dựng dữ liệu.",
+      "status": "FAIL",
+      "screenshot": "08-custody-render-failure.jpg",
+      "document_ids": [
+        "1qdtb5mval",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 9,
+      "id": "custody-fallback-recheck",
+      "time": "2026-12-12T00:35:00.116000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-reservation/fhoq9r0ip8",
+      "purpose": "Kiểm lại hành trình sau sửa lần đầu",
+      "expected": "Hiện timeline mới",
+      "actual": "Vẫn về fallback, cần lấy thông báo lỗi JS cụ thể trước sửa tiếp. Không ghi dữ liệu.",
+      "status": "FAIL",
+      "screenshot": "09-custody-fallback-recheck.jpg",
+      "document_ids": [
+        "1qdtb5mval",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 10,
+      "id": "custody-render-fixed",
+      "time": "2026-12-12T00:36:23.504000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-reservation/fhoq9r0ip8",
+      "purpose": "Đọc lại phiếu Minh An sau sửa và nạp asset mới",
+      "expected": "Hiện2 Cái ban đầu,0 Cái còn giữ, ngày giờ gọn, có hành trình",
+      "actual": "Trang dựng đúng; nguồn mã vẫn giữ để đối chiếu, không giao dịch mới.",
+      "status": "PASS",
+      "screenshot": "10-custody-render-fixed.jpg",
+      "document_ids": [
+        "1qdtb5mval",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 11,
+      "id": "custody-chronology",
+      "time": "2026-12-12T00:36:24.055000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk",
+      "purpose": "Giải thích luồng theo thứ tự lập phiếu",
+      "expected": "Giữ2 → nhận bàn giao2 → dùng1 → trả1; có thời gian và người lập",
+      "actual": "Timeline hiện đủ4 bước với ngày11/12 và actor từng phiếu. Có chú thích không cộng giữ chỗ thành tồn.",
+      "status": "PASS",
+      "screenshot": "11-custody-chronology.jpg",
+      "document_ids": [
+        "desk"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 12,
+      "id": "purchasing-compact",
+      "time": "2026-12-12T00:36:35.761000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing?work_order_id=grpigjgt1f",
+      "purpose": "Đọc nhu cầu MC06 đã xong, không đặt mua lại",
+      "expected": "Cần5, tốt ròng4, lỗi ròng0, đáp ứng5, thiếu0, đơn vịNos; bảng gọn",
+      "actual": "Các số5/4/0/5/0 giữ đúng nguồn; bảng ít cột, tài liệu/ETA nằm trong phần mở rộng.",
+      "status": "PASS",
+      "screenshot": "12-purchasing-compact.jpg",
+      "document_ids": [
+        "shd-purchasing?work_order_id=grpigjgt1f"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 13,
+      "id": "purchasing-source-disclosure",
+      "time": "2026-12-12T00:37:04.516000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing?work_order_id=grpigjgt1f",
+      "purpose": "Mở nguồn theo nhu cầu khi cần đối chiếu",
+      "expected": "Có lượng đặt5 Nos, ETA ngày gọn và nguồn MR/PO/PR",
+      "actual": "Phần mở rộng chứa nguồn và mốc, tổng hàng tốt/lỗi không đổi.",
+      "status": "PASS",
+      "screenshot": "13-purchasing-source-disclosure.jpg",
+      "document_ids": [
+        "shd-purchasing?work_order_id=grpigjgt1f"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 14,
+      "id": "demand-closure-decision",
+      "time": "2026-12-12T00:37:23.468000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk",
+      "purpose": "Giải thích đóng thiếu không phải nhận đủ hàng",
+      "expected": "Còn thiếu1 Nos và được duyệt đóng1, có actor/lý do",
+      "actual": "Hiện lượng duyệt đóng1 Nos, manager và lý do gốc. Không đổi trạng thái nhu cầu.",
+      "status": "PASS",
+      "screenshot": "14-demand-closure-decision.jpg",
+      "document_ids": [
+        "desk"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 15,
+      "id": "catalog-version-empty",
+      "time": "2026-12-12T00:37:49.855000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-knowledge-catalog",
+      "purpose": "Tìm đúng phiên bản, không suy rỗng là toàn bộ kho không có tài liệu",
+      "expected": "Phiên bản không tồn tại trả0 trong bộ lọc, có lời giải thích",
+      "actual": "Có0 tài liệu trên trang và nhắc trong bộ lọc/quyền; không đổi nguồn SOP.",
+      "status": "PASS",
+      "screenshot": "15-catalog-version-empty.jpg",
+      "document_ids": [
+        "shd-knowledge-catalog"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 16,
+      "id": "catalog-version-one",
+      "time": "2026-12-12T00:37:50.101000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-knowledge-catalog",
+      "purpose": "Lọc phiên bản1.0 trước phân trang, xem ngày/reviewer dễ đọc",
+      "expected": "Các tài liệu hiện hành version1.0 trong quyền manager",
+      "actual": "Có3 dòngversion1.0, ngàydd/mm/yyyy HH:mm, tên reviewer theo nguồn đọc được.",
+      "status": "PASS",
+      "screenshot": "16-catalog-version-one.jpg",
+      "document_ids": [
+        "shd-knowledge-catalog"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 17,
+      "id": "knowledge-draft-direct",
+      "time": "2026-12-12T00:38:04.751000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-knowledge-catalog",
+      "purpose": "Tác giả vào form soạn tài liệu ngay từcatalog",
+      "expected": "Form tiếng Việt, không chọn lại SHD Site, không nhập Version Key/Reviewed By, facts dạng bảng",
+      "actual": "Mở đúng Soạn bản nháp tri thức; có nguồn bài học, nội dung richtext và facts dạng bảng. Chưa nhập/lưu.",
+      "status": "PASS",
+      "screenshot": "17-knowledge-draft-direct.jpg",
+      "document_ids": [
+        "shd-knowledge-catalog"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 18,
+      "id": "knowledge-reading",
+      "time": "2026-12-12T00:38:13.669000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-knowledge/1q8b72729b",
+      "purpose": "Đọc SOP theo model, nguồn và trạng thái",
+      "expected": "Bản nháp có cảnh báo, ngày gọn và nội dung đọc được; không tự công bố",
+      "actual": "Trang giữ nguồn/model/reviewer/phạm vi, nội dung có cấu trúc an toàn. Fixture này là đoạn văn, chưa chứng minh bảng/markup đối kháng. Nội dung đoạn văn của fixture cũ được kiểm ở bước này; 11 ca cấu trúc/markup được chứng minh riêng bởi fixture DOM phía sau.",
+      "status": "PASS",
+      "screenshot": "18-knowledge-reading.jpg",
+      "document_ids": [
+        "1q8b72729b"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 19,
+      "id": "finance-unit-invoice",
+      "time": "2026-12-12T00:38:20.300000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-finance?work_order_id=ha78fe3gme",
+      "purpose": "Đọc phí chưa gắn hóa đơn, tránh hiểu là đã thu",
+      "expected": "Lượng cóUOM, đơn giá120VND/giá vốn100VND; trạng thái chưa gắn hóa đơn rõ",
+      "actual": "Bảng hiện1 Nos,120 VND,100 VND và Chưa gắn hóa đơn. Không tạo hóa đơn.",
+      "status": "PASS",
+      "screenshot": "19-finance-unit-invoice.jpg",
+      "document_ids": [
+        "shd-finance?work_order_id=ha78fe3gme"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 20,
+      "id": "charge-primary-context",
+      "time": "2026-12-12T00:38:26.352000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-charge/siuj3vaq8r",
+      "purpose": "Kế toán từ khoản phí quay về đối soát đúng ca",
+      "expected": "Nút chính về màn làm việc tài chính thay KPI; nguồn invoice00005 vẫnPaid",
+      "actual": "Nút chính Về màn làm việc hiện; khoản phí và nguồn hóa đơn/thu cũ giữ nguyên.",
+      "status": "PASS",
+      "screenshot": "20-charge-primary-context.jpg",
+      "document_ids": [
+        "siuj3vaq8r"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 21,
+      "id": "picker-accessible-label-fixed",
+      "time": "2026-12-12T00:44:13.854000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk",
+      "purpose": "Kiểm lại nhãn ô tìm theo tên sau sửa",
+      "expected": "Textbox có tên truy cập đúng nhãn nhìn thấy",
+      "actual": "Click khi workspace đang dựng lại chưa mở dialog; chưa dùng ảnh này kết luận nhãn đã đạt. Kiểm lại bằng trạng thái ổn định ở bước sau.",
+      "status": "TRANSITION",
+      "screenshot": "21-picker-accessible-label-fixed.jpg",
+      "document_ids": [
+        "desk"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 22,
+      "id": "picker-accessible-label-retest",
+      "time": "2026-12-12T00:44:54.954000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk",
+      "purpose": "Kiểm lại khi workspace đã tải ổn định",
+      "expected": "Ô tìm có accessible name đúng nhãn nhìn thấy",
+      "actual": "Dialog chưa mở, isVisible=false; chưa xác nhận nhãn. Cần đọc lỗi JS hiện tại.",
+      "status": "FAIL",
+      "screenshot": "22-picker-accessible-label-retest.jpg",
+      "document_ids": [
+        "desk"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 23,
+      "id": "optional-user-permission",
+      "time": "2026-12-12T00:46:39.836000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials?work_order_id=1qdtb5mval",
+      "purpose": "Kiểm màn khi tự trang trí tên người thực hiện",
+      "expected": "Đọc kho không được phụ thuộc quyền mở hồ sơUser",
+      "actual": "Có modal Not permitted for User do lookup tên tùy chọn; gây chuyển trang chính sau đó. Sẽ bỏ auto lookup User, giữ định danh đã có, không cấp thêm quyền.",
+      "status": "FAIL",
+      "screenshot": "23-optional-user-permission.jpg",
+      "document_ids": [
+        "1qdtb5mval",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 24,
+      "id": "picker-final-pass",
+      "time": "2026-12-12T00:47:43.549000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials?work_order_id=1qdtb5mval",
+      "purpose": "Kiểm lại nhãn tìm ca trên bản đã bỏ User lookup",
+      "expected": "Textbox có tên truy cập; mở dialog không chuyển về trang chính",
+      "actual": "Textbox isVisible=true theo tên đầy đủ; dialog mở ổn định, không có modal quyền User.",
+      "status": "PASS",
+      "screenshot": "24-picker-final-pass.jpg",
+      "document_ids": [
+        "1qdtb5mval",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 25,
+      "id": "use-native-link-final",
+      "time": "2026-12-12T00:48:10.068000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials?work_order_id=1qdtb5mval",
+      "purpose": "Đi từ phiếu dùng tới nguồn kho gốc",
+      "expected": "1 Cái, actor không đọcUser, link trực tiếp00051",
+      "actual": "Có link /desk/stock-entry/MAT-STE-2026-00051,1 Cái, actor là định danh nguồn. Chuyển tab bằng Enter hoạt động.",
+      "status": "PASS",
+      "screenshot": "25-use-native-link-final.jpg",
+      "document_ids": [
+        "1qdtb5mval",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 26,
+      "id": "fulfilled-no-write-menu",
+      "time": "2026-12-12T00:48:15.451000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-purchasing?work_order_id=grpigjgt1f",
+      "purpose": "Nhu cầu MC06 Fulfilled chỉ cần đối chiếu, không gợi ý mua/nhận lại",
+      "expected": "Dòng đã đáp ứng không có nút Thao tác, vẫn mở được nguồn",
+      "actual": "Bảng5/4/0/5/0 giữ nguyên; count nút thao tác của demand=0, link Xem và nguồn vẫn có.",
+      "status": "PASS",
+      "screenshot": "26-fulfilled-no-write-menu.jpg",
+      "document_ids": [
+        "shd-purchasing?work_order_id=grpigjgt1f"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 27,
+      "id": "knowledge-menu-scoped",
+      "time": "2026-12-12T00:48:27.621000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-knowledge-catalog",
+      "purpose": "Reviewer mở lệnh trong catalog",
+      "expected": "Chỉ công bố/tìm/thu hồi tri thức; không lệnh A/B/kho/kế toán",
+      "actual": "Menu Tri thức kỹ thuật chỉ có3 lệnh tương ứng, có giải thích vai trò; không execute.",
+      "status": "PASS",
+      "screenshot": "27-knowledge-menu-scoped.jpg",
+      "document_ids": [
+        "shd-knowledge-catalog"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 28,
+      "id": "knowledge-draft-final",
+      "time": "2026-12-12T00:48:37.255000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-knowledge-catalog",
+      "purpose": "Vào soạn SOP đúng nghiệp vụ từcatalog",
+      "expected": "Mở thẳng bản nháp, có nguồn và bảngfacts; khôngReviewer/VersionKey",
+      "actual": "Form nháp tiếng Việt mở bằng Enter, header Tri thức kỹ thuật đúng; không lưu hay công bố.",
+      "status": "PASS",
+      "screenshot": "28-knowledge-draft-final.jpg",
+      "document_ids": [
+        "shd-knowledge-catalog"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 29,
+      "id": "materials-320",
+      "time": "2026-12-12T00:48:57.950000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-materials?work_order_id=1qdtb5mval",
+      "purpose": "Thủ kho dùng màn hình hẹp, đọc bộ lọc và điều hướng",
+      "expected": "Nội dung một cột, trang không tràn ngang; bảng có vùng cuộn riêng",
+      "actual": "Đo viewport320/document320; vùng bảng259 có scrollWidth640. Ảnh cho thấy filter/nút xuống dòng, chỉ là mẫuM05, không chứng nhận toàn bộWCAG.",
+      "status": "PASS",
+      "screenshot": "29-materials-320.jpg",
+      "document_ids": [
+        "1qdtb5mval",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 30,
+      "id": "custody-journey-final",
+      "time": "2026-12-12T00:49:13.635000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-reservation/fhoq9r0ip8",
+      "purpose": "Xem trọn trình tự2 giữ →2 bàn giao →1 dùng →1 trả",
+      "expected": "Actor giữ dưới dạng định danh, không mở User; không có modal quyền",
+      "actual": "Timeline hiện đúng4 bước, ngàygiờ gọn,0 dialog. Không cộng giữ chỗ thành tiêu hao và không ghi giao dịch.",
+      "status": "PASS",
+      "screenshot": "30-custody-journey-final.jpg",
+      "document_ids": [
+        "1qdtb5mval",
+        "fhoq9r0ip8",
+        "h3r16ns3jj",
+        "jqr6pblj7u"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 31,
+      "id": "sop-dom-fixture",
+      "time": "2026-12-12T00:51:02.572000+07:00",
+      "actor": "Không áp dụng (fixture DOM cô lập)",
+      "role": "Kiểm renderer browser",
+      "url": "http://shd-test.final.localhost:8000/assets/smart_helpdesk/tests/c_ui_presentation.html",
+      "purpose": "Kiểm renderer bằng fixture cô lập, không ghi SOP vào ca cũ",
+      "expected": "Giữ heading/list/table; bỏ script/event/tài nguyên nhúng và URL không an toàn",
+      "actual": "PASS11/11 kiểm DOM: giữ cấu trúc; loại script/event/tài nguyên nhúng/URL nguy hiểm; không gọi API. Không thay nghiệm thu toàn bộ bảo mật/WCAG.",
+      "status": "PASS",
+      "screenshot": "31-sop-dom-fixture.jpg",
+      "document_ids": [
+        "c_ui_presentation.html"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 32,
+      "id": "sop-structured-preview",
+      "time": "2026-12-12T00:51:24.644000+07:00",
+      "actor": "Không áp dụng (fixture DOM cô lập)",
+      "role": "Kiểm renderer browser",
+      "url": "http://shd-test.final.localhost:8000/assets/smart_helpdesk/tests/c_ui_presentation.html",
+      "purpose": "Xem cấu trúc SOP sau làm sạch trong fixture tổng hợp",
+      "expected": "Giữ2 bước và bảng vật tư1 Cái, không cần tạo tài liệu mới",
+      "actual": "Preview giữ heading, danh sách và bảng; đây là fixture DOM, không phải ca nghiệp vụ đã ghi.",
+      "status": "PASS",
+      "screenshot": "32-sop-structured-preview.jpg",
+      "document_ids": [
+        "c_ui_presentation.html"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 33,
+      "id": "stock-review-file-name",
+      "time": "2026-12-12T00:52:58.776000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-stock-review/cm92ch5o61",
+      "purpose": "Quản lý tìm đúng tệp căn cứ, không phải nhớ hash",
+      "expected": "Tên file rõ, nhãn riêng tư, nguồn vẫn theo quyền; không modal lỗi",
+      "actual": "Có count-evidencea3ebde.txt và Tệp riêng tư,0dialog. Không tải/công khai file hoặc duyệt lại kiểm kê.",
+      "status": "PASS",
+      "screenshot": "33-stock-review-file-name.jpg",
+      "document_ids": [
+        "cm92ch5o61"
+      ]
+    },
+    {
+      "case_id": "C-UI-G2-G3-G6",
+      "step_id": 34,
+      "id": "sop-final-app",
+      "time": "2026-12-12T00:53:05.585000+07:00",
+      "actor": "acc.manager@example.invalid",
+      "role": "Quản lý demo",
+      "url": "http://shd-test.final.localhost:8000/desk/shd-knowledge/1q8b72729b",
+      "purpose": "Kiểm trang tri thức dùng renderer hiện hành trên dữ liệu cũ",
+      "expected": "Bản nháp đọc được, nguồn/version/ngày rõ, không có lỗi quyền",
+      "actual": "Trang tri thức dựng bình thường trên dữ liệu cũ;11ca DOM ởfixture riêng không thay chứng minh mọi nội dung SOP.",
+      "status": "PASS",
+      "screenshot": "34-sop-final-app.jpg",
+      "document_ids": [
+        "1q8b72729b"
+      ]
+    }
+  ],
+  "business_counts": {
+    "SHD Command": 719,
+    "SHD Event": 1016,
+    "SHD Material Use": 15,
+    "SHD Material Return": 5,
+    "SHD Visit": 16,
+    "Material Request": 9,
+    "Purchase Order": 8,
+    "Purchase Receipt": 8,
+    "Stock Entry": 52,
+    "Stock Ledger Entry": 84,
+    "Sales Invoice": 7,
+    "Payment Entry": 7
+  },
+  "goal_coverage": [
+    [
+      "G1",
+      "Có thêm state guidance, chưa đóng",
+      "Terminal Demand/Resolved StockReview/Ordered Supply/approved Estimate không mời ghi lại; row actions giao với catalog quyền; Knowledge maker không tự công bố. Form module ngoài custody và toàn bộ state/role matrix còn tiếp."
+    ],
+    [
+      "G2",
+      "Implemented, kiểm browser đại diện",
+      "Ngày giờ site dd/mm/yyyy HH:mm, số có đơn vị/tiền tệ, tên Item/Site/WO/File theo quyền; actor giữ tài khoản, không lookup User để trang trí. Picker theo tên có aria-label. Chưa suy toàn bộ15UI/persona đạt."
+    ],
+    [
+      "G3",
+      "Implemented, manager read-only verified",
+      "Tab dùng/trả theo WO, link00051/52, lọc tên vật tư/kho trong ca, chronology lập phiếu có actor/time/source. Danh sách tối đa50, không coi là full event audit; kế hoạch/tổng quan giữ toàn ca."
+    ],
+    [
+      "G4",
+      "Mới bổ sung quyết định gần nhất",
+      "Đóng thiếu1/actor/reason đã kiểm; ETA gần nhất có chỗ đọc. Cam kết đang mở và tốt/lỗi ròng theo từng PO, lịch sử ETA đầy đủ vẫn còn."
+    ],
+    [
+      "G5",
+      "Mới chuẩn hóa đọc và nút chính",
+      "M07 giá/chi phí/UOM và chưa gắn invoice rõ, Charge quay đúng WO; chưa đối chiếu hạn mức–phí–invoice hoặc diff phiên bản dự toán."
+    ],
+    [
+      "G6",
+      "Implemented phần lọc/soạn/đọc; còn lineage/UAT",
+      "Lọc version trước paging, trực tiếp form nháp tiếng Việt, facts bảng, bỏ version_key/reviewed_by input, nguồn WO Accepted. SOP allowlist giữ cấu trúc có11DOM checks. Version family vẫn exact title/model/scope, chưa full lineage qua đổi tên; create/publish persona chưa chạy mới."
+    ],
+    [
+      "G7",
+      "Mẫu đã kiểm, chưa toàn bộ",
+      "M05 tại320px documentWidth320, cuộn ngang nằm trong bảng; picker/tab dùng Enter hoạt động. Chưa đủ full persona, screenreader/contrast/keyboard/mobile cho15UI; không chứng nhận WCAG."
+    ]
+  ],
+  "baseline_refs": {
+    "state": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g1-state-guards\\state-after.json",
+    "native": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g1-state-guards\\native-after.json",
+    "note": "Reuses last verified pre-run business post-state, not a newly invented before snapshot."
+  },
+  "artifacts": {
+    "report": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g2-g3-g6\\screens.html",
+    "steps": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g2-g3-g6\\steps.json",
+    "native_checks": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g2-g3-g6\\native-checks.json",
+    "schema_check": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g2-g3-g6\\schema-check.json",
+    "state_after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g2-g3-g6\\state-after.json",
+    "native_after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g2-g3-g6\\native-after.json",
+    "minh_an_after": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g2-g3-g6\\minh-an-after.json",
+    "browser_assets": "C:\\Users\\Administrator\\.codex\\visualizations\\2026\\12\\01\\01a23298-08d8-7120-b7bc-8448bae863ec\\c-ui-g2-g3-g6\\browser-assets.json"
+  },
+  "limitations": [
+    "No transaction, fixture business record or permission created; static browser DOM fixture contains only synthetic markup and no API calls.",
+    "Only manager browser, native query checks include Field Technician/Guest deny; no whole-persona acceptance claim.",
+    "Initial timeline render order/cached asset and optional User lookup bugs are retained as FAIL then fixed/retested. Some click/route transitions not used as final proof.",
+    "Actor names are not fetched from User. Original account IDs remain; File metadata is shown only if native read succeeds.",
+    "Lists capped50 show limitation, filters are within selected WO and capped related datasets; summary/plan remain whole WO.",
+    "Chronology reflects creation times, latest ETA/short-close details are not full event history.",
+    "SOP render excludes images/resources/executable attributes; family remains exact title/model/scope, renamed lineage not solved.",
+    "No network-instability test, reset/full migrate, commit/push or A/B page redesign."
+  ]
+}

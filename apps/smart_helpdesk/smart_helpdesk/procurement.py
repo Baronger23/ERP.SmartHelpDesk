@@ -226,7 +226,7 @@ def approve_supplementary_purchase(supply, expected_revision, binding_hash, reas
     record = locked("SHD Demand Supply", supply)
     check_revision(record, expected_revision)
     po = frappe.get_doc("Purchase Order", record.purchase_order, for_update=True)
-    from smart_helpdesk.inventory import purchase_binding
+    from smart_helpdesk.inventory import purchase_binding, _native_purchase_posting
     if frappe.session.user != "Administrator" and record.prepared_by == frappe.session.user:
         frappe.throw("Purchase maker cannot approve their own purchase", frappe.PermissionError)
     if po.docstatus != 0 or record.status != "Draft" or record.binding_hash != binding_hash or digest(purchase_binding(po)) != binding_hash:
@@ -237,7 +237,8 @@ def approve_supplementary_purchase(supply, expected_revision, binding_hash, reas
     if covered is None or Decimal(str(record.ordered_qty)) > max(Decimal(0), Decimal(str(doc.quantity)) - covered - open_supply(doc)):
         frappe.throw("Demand supply changed; prepare a new purchase decision")
     po.flags.ignore_permissions = True
-    po.submit()
+    with _native_purchase_posting():
+        po.submit()
     change(record, "SupplementaryPurchaseApproved", {"status": "Ordered", "approved_by": frappe.session.user,
         "details": {**(data(record.details) or {}), "approval_reason": reason}})
     change(doc, "DemandSupplementarySupplyOrdered", {"eta": getdate(po.schedule_date)})

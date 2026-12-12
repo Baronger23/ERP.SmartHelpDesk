@@ -185,3 +185,355 @@ kiểm quản lý đọc MC06 và ca học, nút WO→tổng quan đúng ca, m�
 clear không giữ nội dung cũ. Ảnh/mô tả từng bước, giữ cả2 FAIL trung gian rồi retest.
 Business SHA/counts không đổi. Chưa chứng minh T42 đầy đủ: writes/mobile/mọi persona,
 cache sau revoke và phân trang >20 chưa chạy; không suy thành C01–C06 Done.
+
+
+## Bổ sung bằng chứng UX01 — 11/12/2026
+
+[Run màn C](../../evidence/runs/2026-12-11-c-ui-workspaces-001/result.json) kiểm
+nhánh đọc/điều hướng/bộ lọc của C05: M05 tồn/plan/custody/quá hạn, M06 số nhận
+tốt/lỗi ròng/nguồn mua, M07 phí và công nợ, M09 model/query. Có18 bước chụp ảnh;
+giữ lần lỗi method và thay đổi phiên, retest manager đạt cho tìm kiếm rỗng.
+Hash ca cũ và số chứng từ giữ nguyên. Không đánh dấu toàn T42/T43 hoặc C01–C06
+PASS: mobile, persona matrix và các thao tác ghi không chạy trong lượt này.
+
+
+## Bổ sung UX01 form thao tác — 11/12/2026
+
+[Run form C](../../evidence/runs/2026-12-11-c-command-forms-001/result.json) bổ sung
+bằng chứng C05/T42 nhánh form: menu domain, WO/nguồn tự điền, form giữ chỗ/kiểm kê/
+nhận hàng/nguồn mua/dự toán/đối soát/hóa đơn, nhập thử nhận hàng và đóng bỏ có xác
+nhận. Giữ FAIL render ban đầu; form nguồn mua retest PASS sau sửa section.32 check
+offline kiểm giữ schema/default, B02 Data PO, không lẫn layout vào payload, File
+filter và list ID adapter. Hash snapshot trước/sau không đổi. Các ca ghi nghiệp vụ,
+đủ vai trò và mobile không chạy; không đánh dấu toàn bộ C05 hay T42 PASS.
+
+
+## Minh An C01 — minh hoạ custody trên browser
+
+[Run11/12](../../evidence/runs/2026-12-11-minh-an-c01-custody-001/result.json):
+reserve2 do người học/Lan, assign Mai, transfer2 Lan, start/consume1 Nam, return1
+Lan. Bằng chứng38 ảnh,20 native assertions, đúng ledger/actors/source và bảo toàn
+ca cũ. PASS cho positive flow này; không đánh dấu toàn C01/T42 hoặc expiry/race/
+quarantine/kiểm kê/mobile/finance đã nghiệm thu. WO In progress, chưa nghiệm thu.
+Giữ2 ghi nhận BLOCKED tạm đã giải quyết và3 quan sát UX trong run; không biến
+click bàn giao chưa ghi thành một ca fault/retry đã PASS.
+
+
+### T42 — chi tiết custody chỉ đọc, 11/12/2026
+
+[Run](../../evidence/runs/2026-12-11-c-custody-detail-ui-001/result.json) kiểm
+Reservation2/remaining0, Use1 và Return1, kho nguồn/đích, tên WO/site/item, liên
+kết phiếu, toggle trường gốc và về M05 đúng WO bằng Lan.20 ảnh có lỗi/retest;
+32 check form offline đạt, fingerprint/counts và Minh An giữ nguyên. Ba detail
+PASS; toàn run PARTIAL do mở nguồn Stock Entry native vướng Stock Settings.
+Mobile/persona matrix/nhánh đọc lỗi hoặc >50 chưa có browser evidence. Không
+suy toàn T42 hoặc C01–C06 Done; không gửi command hay kiểm mạng.
+
+
+### T42 — quyền nguồn kho, 11/12/2026
+
+[Run](../../evidence/runs/2026-12-11-stock-settings-keeper-read-001/result.json)
+đạt22 kiểm native: keeper đọc Stock Settings, nguồn00051/52; không ghi/xuất,
+ngoài scope bị chặn, roles/settings values/cases/counts không đổi. Chỉ thêm
+Read cho dedicated role theo C-D21. Browser retest và ảnh mới BLOCKED do công
+cụ không có local browser access, không suy PASS từ native hoặc ảnh lỗi cũ.
+
+
+T42 nguồn kho sau C-D21: [browser retest](../../evidence/runs/2026-12-11-stock-settings-browser-retest-001/result.json)
+đạt nhánh đọc00051/52 bằng Lan,10 ảnh, không Stock Settings dialog; quantities
+và kho đúng, business fingerprint/counts và Minh An giữ nguyên. Lỗi web dừng
+ban đầu được giữ trong2 bước BLOCKED và đã khôi phục. Không thử ghi/hủy/đổi
+quyền; bằng chứng deny còn ở native22checks trước. Không thay kết quả lịch sử.
+
+
+### T42 — Demand detail, 11/12/2026
+
+[Run](../../evidence/runs/2026-12-11-demand-detail-ui-001/result.json) kiểm UI
+manager read-only: Fulfilled5/5/0, Closed short5/4/1, Ordered5/1/4; nhận tốt/lỗi
+ròng tương ứng4/0,3/1,0/0.17 ảnh, mở PO00008/toggle/back đúng WO/row detail đạt.
+32 offlinechecks không thay bằng chứng quyền; hash/counts/Minh An giữ nguyên.
+Không writes/giao dịch/grants mới. Persona matrix/mobile/missing projection và
+null fallback chưa kiểm; không suy toàn T42/C03/C05 Done.
+
+
+### T42 — Estimate/Charge detail, 11/12/2026
+
+[Run](../../evidence/runs/2026-12-11-finance-detail-ui-001/result.json) kiểm
+manager desktop read-only20ảnh: Minh An Approved150000VND, Awaiting120VND hạn
+lịch sử; Charge1 rate120/cost100, invoice00005 tổng120/outstanding0/paid120 và
+haiPE; Reconciled chưa invoice không suy đã thu. Native invoice/PE mở đúng;
+back M07 đúngWO. Lỗi formatter trường gốc đã giữFAIL/sửa/retestVND.32offline
+checks; toàn finance/grants/roles/cases/counts/Minh An hash không đổi. Không
+writes/quyền mới. Mobile/khách/kế toán/Time/Warranty/Goodwill và fallback chưa
+có browser evidence; không suy toàn T42 hoặc C04/C05 Done.
+
+
+### T42/C02/C03/C06 — detail đọc còn lại, 11/12/2026
+
+[Run](../../evidence/runs/2026-12-11-remaining-c-detail-ui-001/result.json) đạt
+36ảnh managerdesktop: Resolved stockcount2/1/-1/nativeSubmitted; Primary4Closed/
+Supplement1Ordered; Draft/Published hiện hành-lịch sử/RevokedKnowledge vàlesson
+source; Plan1/used1/remain0; Allocation tồn1/PRbù1; historyEstimate1record.
+Module tabs vàcataloglabel/filter/detail hoạt động.32offlinechecks không thay
+native/securityUAT; toàn Cdocs/nativecount/roles/grants/cases/counts/MinhAn hash
+không đổi. Không write/permissionmới hoặcUIA/B. Pending/Replacement/multiversion/
+fallback/>50/mobile/persona/writes NOT RUN trongrun; không đóng toàn T42/C01–C06.
+
+
+### UI-G1–G7 — mục tiêu theo nghiên cứu
+
+G1–G7 trong plan mục21 là cổng hoàn thiện UI trong phạm vi T42/C01–C06.
+Hiện In progress, chưa có run sửa mới nên chưa PASS. G1 cần riêng: phiếu đã
+trả hết không mở lệnh trả; phiếu còn hàng vật lý nhưng Released vẫn cho trả
+đúng lượng; consume/transfer không dựa quantity gốc; form module chọn nguồn
+phải đọc lại ngữ cảnh, số vượt mức bị chặn trước gửi; stale/deny không ghi.
+Các giai đoạn khác cần evidence đúng phạm vi, không lấy một managerdesktop
+thay toàn persona/mobile hoặc lấy offline thay native/browser.
+
+### T42/UI-G1 — custody 12/12/2026
+
+[Run](../../evidence/runs/2026-12-12-c-ui-g1-state-guards-001/result.json)
+60offline/9native đạt: Released còn physical1 vẫn mở trả1; Minh An physical0
+không có lệnh trả/dùng/chuyển; form module chưa nguồn/nguồn0 khóa; nhập2 vượt1
+khóa và sửa1 bật lại trên browser. Lan native đọc đúng scope/deny ngoài scope.
+Không submit trên ca cũ; hashes/roles/grants/counts/MinhAn unchanged. Cache fail
+và retest giữ trong report. Persona Lan browser, demand/supply/finance/knowledge
+state guidance và các giai đoạn khác NOT RUN trong run, không suy toànG1/T42 Done.
+
+### T42/UI-G2/G3/G6 — đọc và nối luồng 12/12/2026
+
+[Run](../../evidence/runs/2026-12-12-c-ui-readability-001/result.json) chứng
+minh manager tìm WO bằng tên, lọc item/kho trong ca, dùng/trả1 và source00051/52,
+chronology2/2/1/1, muaFulfilled không nútghi, đóngthiếu1 có actor/reason, tài
+chính120/100VND/UOM/chưainvoice, catalogexactversion và directdraft không trường
+hệ thống. 11DOM giữ cấu trúc/loại executable; không thay domain/securityreview.
+83offline forms/18display/10native và responseIC04schema đạt. Lỗi render/cache/
+Userlookup/label giữFAIL rồi sửa; viewport320sample không toànWCAG. Hash ca cũ,
+role/grant/nativecounts/MinhAn unchanged. Không transaction/quyềnmới hoặc A/B UI.
+G1 context mọi form, G4 perPO/history, G5 compare, G6 lineage/authorreviewer,
+G7 persona/mobile/assistive NOT RUN trongrun; không đóng toànT42/G1–G7.
+
+
+### T42/UI-G4/G5 — per-source và đối chiếu 12/12/2026
+
+[Run](../../evidence/runs/2026-12-12-c-ui-reconciliation-001/result.json): manager
+đọc nguồn MC06 cũ4/3/0/0 và bù1/1/0/0, tổng nhận tốt4/allocated5, ETA07→08,
+short-close1 có actor/reason. Lịch sử sai PO được ghiFAIL, sửa truy nguồn phiếu
+rồi retest; có bước trả lỗi/duyệt mua bù. Hai dự toán fixture độc lập100k→120k,
+qty1→2/rate100k→60k/hạn đổi và reverse−20k; bản duyệt lịch sử giữ Linh.
+M07 đối chiếu phí1/HĐ1/còn0, invoice120/thu120/OS0, cancelled1 không cộng doanh
+thu. 22ảnh;7unit/23native/6permission/83form/18display/5schema payload đạt.
+Ca cũ/role/grant giữ nguyên; fixture API thêm2estimates/6commands/14events.
+320px/Enter là mẫu kiểm, không toànWCAG. Customer browser, mọi persona/form,
+crosscurrency browser, lớn50/200/error và toànG1–G7 chưa nghiệm thu.
+
+
+### T42/UI-G1 — form source 12/12/2026
+
+[Run](../../evidence/runs/2026-12-12-c-ui-form-context-001/result.json): manager
+mở ETA từ module chưa nguồn bị khóa, chọn đúng demand tựrevision6; mở từ dòng
+tự đọc nguồn; xóa nguồn khóa ngay và xóa revision. FAIL Link clear không gọi
+onchange được giữ rồi sửa input handler/retest, formatterrevision0 sửa thành
+trống. Bỏ nháp chặn invoice00005 đãghi sổ; decideEstimate tựbinding và bảng
+2×60k/tổng120k/hạn. Không submit;99offline checks và hashesC/native không đổi.
+10ảnh; persona/source còn lại/quantity/error browser/nhãn-UOM quote còn tiếp,
+không đóng toànG1/T42/G7.
+
+
+### T42/UI-G6/G7 mẫu — Knowledge family 12/12/2026
+
+[Run](../../evidence/runs/2026-12-12-c-ui-knowledge-family-001/result.json)
+manager thấy G6.1Published/G6.2Draft khác title nhưng cùng nguồn/scope/model;
+không tự thu hồi. Mai thấy mình là tác giả nháp, hướng dẫn nhờ khác người duyệt,
+menu không có tự công bố; catalog tách Published/Draft, owner/reviewer rõ.
+Nhãn reviewernull sửa/retest; vùng bảng320px thiếu focus ghiFAIL, sửa tabindex/
+name và ArrowRight thực sự cuộn. 10ảnh;14pure/99form/18display/5native đạt.
+Native Nam chỉ thấy Published hiện hành và directDraftdenied, không thay bằng
+browser Nam. APIfixture2Knowledge/3commands/3events được tách, oldrows/native/
+MinhAn/role/grant giữ nguyên. Không claim directed lineage/fullWCAG/toànG7.
+
+
+### T42/UI-G2/G5/G7 mẫu — Linh đọc dự toán 12/12/2026
+
+[Run](../../evidence/runs/2026-12-12-c-ui-quote-customer-001/result.json): Linh
+đọc2Cái×60k/tổng120k, diff1→2/+20k và người duyệt lịch sử; menu chỉ quyết định,
+form tựbinding/name/UOM, nútchính vềcổngkhách. Chỉ mở/đóng, không duyệt/từchối.
+FAIL optionalItempopup và Select1option chưadefault được sửa/retest, giữ ảnh.
+Native vẫn deniedItem và finance nội bộ, no cost/charges/invoices trong DTO;
+8native/112form/18display/14family/7unit đạt. HashC/nativecounts giữ nguyên,
+khôngtransaction/grantmới. Form320pxfocus/khôngtràn là mẫu, chưa toànWCAG;
+role navigation ngoài Linh chỉoffline và toànG1/G7 còn thiếu.
+
+
+### T42/UI-G1/G7 mẫu — nhận mua bằng Lan 12/12/2026
+
+[Run](../../evidence/runs/2026-12-12-c-ui-receive-guards-001/result.json): Lan
+chỉ có allocate/receive, form chọnPO10 open2 thayPO9closed,0/0 và3>2 khóa,
+lỗi thiếu kho khóa. Picker ban đầu chào kho không operate, giữ record rồi sửa;
+chỉ kho G30 UI có grant được chọn. Một submit tạoPR00009 đúng1tốt/1lỗi và2SLE,
+SHDeventLan/nativepostingAdmin, allocated1/short1; sourceopen0 không gửi tiếp.
+Native PO approval bằng Mai API đãsửaAccountblocker, không Accounts User,
+chưa thay browser mua/duyệt UAT. 15ảnh/130offline/26native/2schema; oldcases/
+oldgrants/roles/G25 unchanged, newgrant chỉ khoUI có hạn. Native INR không phải
+bằng chứng muaVND/cost. G1formkhác/navrole/fullG7 vẫn pending.
+
+
+### T42/UI-G1/G7 mẫu — điều hướng Lan và Thảo
+
+[Run](../../evidence/runs/2026-12-12-c-ui-role-navigation-001/result.json):
+Lan thấy kho/mua, mở Demand rồi quay lại M06 cùng WO; Thảo chỉ thấy tài chính,
+đọc Material Use cũ rồi về M07 cùng WO. Sáu ảnh và giải thích từng màn;
+68navigation/130form/18display/14family offline đạt, native hashes/counts và
+Minh An C01 unchanged. Không transaction/grant mới. Đây là presentation test,
+không suy quyền server hoặc browser toàn role từ matrix offline. G1/G7 còn
+form lượng, purchase approval money context và full persona/responsive/error.
+
+
+### T42/UI-G1/G2/G7 mẫu — Mai đọc và duyệt mua
+
+[Run](../../evidence/runs/2026-12-12-c-ui-purchase-review-001/result.json):
+12ảnh, primaryPO11 và supplementPO13 mới Submitted đúng Mai khác Hùng, tổng
+800/900INR, mở2 từngnguồn/chưa nhận. UI đủ quantity/UOM/rate/native currency/
+line amount/net/thuế/tổng/kho/ngày/maker trước gửi; source/revision/hash tự mang.
+Lý do chưa nhận vào form chặn gửi, nhập lại/Tab rồi thành công; ảnhFAIL thao
+tác giữ nguyên. Nhãn Open sửa/retest; sample320px/dialog không tràn, bảngfocus
+ArrowRight thật. 151offline/18+20native/4schema/13preservation; manager vẫn
+deniedPO/Account, keeper/technician/customer/accountant deniedpurchase money,
+managerngoàiscope denied. Setup2WO/3PO riêng, browser2approvals; ca cũ/quyền/
+stock/payment giữ. Không suy VND/thuế, maker browser/concurrency hoặc toànG7.
+
+
+### T42/UI-G1/G2/G7 mẫu — Lan phân bổ và trả lỗi
+
+[Run](../../evidence/runs/2026-12-12-c-ui-quantity-sources-001/result.json):
+18ảnh, chỉ một hold chưagánmax1; quantity2/0,5 khóa,1đạt, Demand2→3/5 thiếu2,
+mở lại không chào hold đã gán. Return PR00010 ban đầu3lỗi/0trả/max3,4khóa,
+trả1→PR00011, max2; nativegood2 vàallocated3 giữ, tồnG32central3/reject2.
+186offline/16+15native/4schema/13preservation; đúng actorLan, không Accountread
+hoặc grantmới, oldrows/roles/G25 giữ. Source layout fullwidth và320px đọc lại;
+ảnh15 FAIL mở form giữ/retest16. Chưa chứng minh mọi đơn vị/concurrency/full
+G1/G7; mở lại form chỉ đọc, không trả thêm2 còn lại để làm đẹp báo cáo.
+
+
+### T42/UI-G1/G2/G3/G7 mẫu — kiểm kê đếm lại và duyệt chéo
+
+[Run](../../evidence/runs/2026-12-12-c-ui-stock-count-001/result.json):23ảnh.
+Nativecount00003 là APIsetup, không browsercreatecount. Lan gửi4/tệp1→Pending,
+Mai nhập3/tệp2→Pending, negative/fraction bị khóa và Mai selfapprove disabled;
+manager2 duyệt→Submitted/Resolved. Bảng5/3/−2Cái,held2; Bin3 và hold2, oldcases/
+roles/grants/G25 unchanged. Native SLE actual_qty0/qty_after3/value_difference
+−200VND theo StockReconciliation, không dùng actual_qty0 để suy không đổi tồn.
+Auditcontrolreadonly sửa/retest08, actorđếmlạimấtsauduyệt sửa/history21–22;
+lýdo chưa nhận bị chặn17 rồi đọc lại18. 222offline/21native/3schema/13preservation.
+Final File childreadonly code/offline chưa Pending browserretest; không suy
+đủ readonly từ chỉ ẩn Addrow. CreatecountUI/fullG1/G7/leastprivilege mọiManager
+vẫn NOT RUN/partial, không lặp giao dịch đã xong để bù ảnh.
+
+
+### T42/UI-G1/G2/G7 mẫu — tạo nháp và khóa bằng chứng duyệt
+
+[Run](../../evidence/runs/2026-12-12-c-ui-count-create-001/result.json):17ảnh,
+Lan tạoStockReconciliation00004 từUI, chặntrống/âm/lẻ,0cảnhbáo, sửa sốkhóa
+đối chiếu; đếm4→gửi→manager2duyệt, Submitted/Resolved, Bin4/hold2. Bấmchild
+FileởPending thấy disabled; khôngAdd/Delete, đủ browser retest khóa bảncuối
+C-D33. 237offline/17nativebefore/22nativeafter/8schema/13preservation đạt.
+APIsetup5commands10events/File riêng được nêu rõ, không browseruploadclaim.
+Khôngđổi ca cũ/roles/grants; khôngmạng. Hai NOTRUN củaG33 đã córunmới chứng
+minh, giữ kết quảcũ nguyên. ToànG1/G7 vàleastprivilege mọiManager vẫnpartial.
+
+
+### T42/UI-G1/G2/G7 mẫu — Lan giữ chỗ và Hùng ghi nhu cầu
+
+[Run](../../evidence/runs/2026-12-12-c-ui-material-input-001/result.json):18ảnh,
+Lanđọc5/2/3Cái,chặn4vượtmaxvà0,5tráiUOM; hạntrống→chọntươnglai→giữ1.
+Hùngđọc5/3/2, ghi tổngnhu cầu5Open cần14/12,khôngMR/PO; đọc lại cùngnguồn
+khóa duplicate, không demandthứhai. HạndefaultnowFAIL01sửa02; thiếufeedback
+FAIL06sửa07–08. Native10after/12before,277offline/4schema/13preservation đạt.
+Mẫu320px/InputTabđạt; không toànG7/userstudy/WCAG. Khôngthêmrole/grant,
+ca cũ/G25/G33/G34giữ nguyên; G1các form khác và nhiệm vụNam/Thảo còn tiếp.
+
+
+### T42/UI-G1/G2/G3/G7 mẫu — Nam dùng, Lan trả và quyền link kho
+
+[Run](../../evidence/runs/2026-12-12-c-ui-technician-custody-001/result.json):28ảnh.
+Namform lượngtrống/StartedvisitđúngWO/UOM chặn3/0,5/bỏvisit, consume1native00059;
+Lanformreturntrống/revision2readonly/chặn2>unused1, trả1native00060. Cuốitồn1/0,
+held0, Use1khônghoàn. PlanđủvẫncóconsumeFAIL17sửa18; finalpositiveplanlimit
+chưachạy vìconsume trướcpatch, khônggộp thànhPASS bảncuối. Menu/closuređạt.
+LinknativeNamdenydetail11vàworkspace15đãsửa/retest12/16, LanmởSubmitted20,
+không thêmquyềnAccount/role/grant. Tiêuđề02sửa13. 298offline/68nav/9before/
+7interim/22after native/8schema/13preservation đạt; mẫu320trướcplanpatch, không
+suyfullG7/WCAG. Giữca cũ. Tiếpfixturefinalplanpositive vànhiệmvụThảo.
+
+
+### T42/UI-G1/G2/G5/G7 mẫu — lập dự toán và final plan positive
+
+[Run](../../evidence/runs/2026-12-12-c-ui-estimate-compose-001/result.json):18ảnh.
+Form trống lượng/giá/hạn, VND chỉ đọc, xem lại total/UOM; thiếu và hạn quá khứ
+khóa, sửa giá khóa lại. Thảo tạo một dự toán150000VND, Linh duyệt đúng bản/hạn;
+khách không nhận cost và không gọi được finance nội bộ. Phiên bản payload4
+được chứng minh qua original command binding_hash, stale bị chặn/rollback.
+Nam giữ2/plan1, nhập2bị khóa, dùng1thành công trên bản cuối native00063; plan
+remaining0, giữ1dự phòng. Đóng gap cụ thể G36 final positive bằng ca mới.
+322offline/23native trước/19native sau/14schema/13preservation đạt. Mẫu320px
+không tràn, tablefocus và cuộn40px; không suy fullWCAG/userstudy. Ca cũ và
+role/grant giữ nguyên; chưa Charge/invoice/payment. ToànG1–G7 còn tiếp.
+
+
+### T42/UI-G1/G2/G5/G7 mẫu — ghi phí vật tư và giờ công
+
+[Run](../../evidence/runs/2026-12-12-c-ui-charge-reconcile-001/result.json): 19 ảnh.
+Đúng nguồn cùng công việc, chính sách chọn rõ, giá chỉ đọc, thiếu giá vốn/lý do
+khóa, bảo hành không thuộc quyền lợi bị chặn. Sửa căn cứ khóa bản xem cũ;
+nguồn đã đối soát không chào lại. Thảo ghi ba2vembldr: 1 Cái, giá bán 150000,
+giá vốn 100000 VND; chmr2rks94: 0,05 giờ tính khách × 300000, giá vốn dựa
+0,1 giờ thực tế × 100000. Native actor, source_key, cost basis, hai lệnh/ba
+sự kiện đúng. Không tạo hóa đơn/thanh toán/SLE/GL; ca cũ và role/grant giữ.
+362 offline/25 native trước/20 native sau/14 schema/13 bảo toàn. Giữ hai FAIL
+và retest; Material ghi trước patch chỉ bổ sung nhãn truy cập, không replay;
+Time ghi trên bản cuối. 320 px focus/ArrowRight cuộn 40 px đạt mẫu. Nhánh
+bảo hành dương/Goodwill UI, thuế/ngoại tệ và toàn G1–G7 chưa được suy PASS.
+
+
+### T42/UI-G1/G2/G4/G7 mẫu — chuẩn bị mua chính và mua bù
+
+[Run](../../evidence/runs/2026-12-12-c-ui-purchase-prepare-001/result.json): 17 ảnh.
+Hùng xem đúng MR/nguồn/quantity, giá và ngày trống, preview INR dự kiến, thay
+giá khóa xem cũ; thiếu lý do mua bù/draft trùng bị khóa. Hai đơn native mới
+đều Draft: 00016 qty2/rate400/total800 INR, 00017 qty4/rate450/total1800 INR.
+Đã mở chỉ đọc chứng từ native sau tạo, không Submit/receive. Native binding
+chứng payload/revision3 và6; stale trước submit MR bị từ chối không để lại
+bản ghi. Legacy 4 args chỉ kiểm signature, không suy full runtime legacy.
+389 offline/34 native trước/25 native sau/21 schema/13 bảo toàn đạt. Giữ
+FAIL quan sát16 và retest17; 320 px focus/cuộn40 px đạt mẫu. Không có thêm
+role/grant, toàn ca cũ giữ. Preview chưa thay tổng native sau thuế/tỷ giá;
+không kết luận G1–G7 hoặc WCAG hoàn tất từ hai mẫu mua.
+
+
+### T42/UI-G1/G2/G6/G7 mẫu — author/reviewer/technician
+
+[Run](../../evidence/runs/2026-12-12-c-ui-knowledge-personas-001/result.json) PARTIAL:
+19 ảnh Mai tạo bản nháp/reviewer khác công bố/Nam đọc G41.1 đúng scope/window.
+Tìm model/tên/version, Enter mở, 320 px không tràn; Draft gep46ridum bị chặn
+URL trực tiếp, giữ tài liệu cũ. Scope readonly không cần Company read; editor
+và chooser có tên; TH paste không gộp chữ, editor-only dirty có cảnh báo.
+400 form/68 nav/18 display/14 family/29 trước+20 sau native/7 schema/13 bảo toàn.
+Facts đã nhập trước vá không tồn tại: site thiếu field. Đã thêm optional JSON
+facts theo source bằng reload riêng Knowledge, giữ18row cũ, không backfill.
+Guard/native roundtrip rollback đạt; browser facts write sau vá NOT RUN.
+Không gọi toàn G7/WCAG hoặc C06 domain review PASS; chuẩn bị bàn giao theo
+steering người dùng, không mở thêm luồng để lấp bằng chứng.
+
+### T42/UI-C-D42 — tìm việc cần xử lý và gợi ý giá
+
+[Run](../../evidence/runs/2026-12-12-c-ui-worklists-pricing-001/result.json)
+kiểm browser Mai/Thảo: mở ca có tên từ danh sách, gợi ý chưa lập dự toán/chưa
+khai vật tư, giữ WO khi chuyển module; Thảo G25×1 tự điền150000VND từ nguồn
+đã duyệt có hạn, đổi lượng2 bỏ giá, giữ giá tay170000, xem lại tổng và khóa gửi
+khi sửa. 320px/Enter/focus/ArrowRight là kiểm mẫu, không phải toàn WCAG.
+400 form và10asyncpricecases offline,18native reads/deny/invalid và bảo toàn
+timestamp native cả khoảng browser đạt. Không có command/giao dịch/quyền mới.
+Ảnh9–19 sai capture target đã bị loại khỏi acceptance, giữ lịch sử và có ảnh
+đúng tab20 trở đi. Không lấy ảnh sai để chứng minh actor hoặc trạng thái form.
+Native positive Price List path chưa browser-test bằng Thảo vì không có quyền;
+không cấp quyền để biến kiểm thử thành PASS. Không kết luận full persona/state.
