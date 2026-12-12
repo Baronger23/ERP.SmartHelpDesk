@@ -1,0 +1,82 @@
+{
+  "checked_at": "2026-12-11T14:47:24.584Z",
+  "checks": {
+    "javascript_syntax": {
+      "status": "PASS",
+      "command": "node --check apps/smart_helpdesk/smart_helpdesk/public/js/customer_portal.js",
+      "exit_code": 0
+    },
+    "python_syntax": {
+      "status": "PASS",
+      "command": "python -m py_compile apps/smart_helpdesk/smart_helpdesk/install.py",
+      "exit_code": 0
+    },
+    "portal_diff_whitespace": {
+      "status": "PASS",
+      "exit_code": 0,
+      "note": "Git reports only LF-to-CRLF advisory for customer_portal.js"
+    },
+    "documentation": {
+      "status": "PASS",
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "managed_documents": 27
+    },
+    "source_sha256": {
+      "status": "PASS",
+      "files": {
+        "apps/smart_helpdesk/smart_helpdesk/install.py": true,
+        "apps/smart_helpdesk/smart_helpdesk/public/js/customer_portal.js": true,
+        "apps/smart_helpdesk/smart_helpdesk/public/css/portal.css": true,
+        "apps/smart_helpdesk/smart_helpdesk/www/customer.html": true,
+        "apps/smart_helpdesk/smart_helpdesk/www/shd_portal.html": true
+      }
+    },
+    "screenshot_files": {
+      "status": "PASS",
+      "count": 8,
+      "format": "JPEG"
+    },
+    "selected_token_contrast": {
+      "status": "PASS",
+      "method": "WCAG relative luminance, normal text threshold 4.5",
+      "pairs": [
+        {
+          "name": "primary text",
+          "foreground": "#1d4ed8",
+          "background": "#ffffff",
+          "ratio": 6.7,
+          "pass": true
+        },
+        {
+          "name": "body text",
+          "foreground": "#0f172a",
+          "background": "#f8fafc",
+          "ratio": 17.06,
+          "pass": true
+        },
+        {
+          "name": "muted text",
+          "foreground": "#475569",
+          "background": "#ffffff",
+          "ratio": 7.58,
+          "pass": true
+        }
+      ]
+    },
+    "browser_logout": {
+      "status": "PASS",
+      "route": "http://localhost:8000/customer",
+      "customer_login_link": true,
+      "logout_button": false
+    },
+    "credential_scan": {
+      "status": "PASS",
+      "reference": "credential-scan.json"
+    }
+  },
+  "limitations": [
+    "Selected-token contrast is not a full accessibility audit.",
+    "design.md CLI package is absent from this checkout."
+  ]
+}

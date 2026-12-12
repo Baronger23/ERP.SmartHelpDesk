@@ -3,6 +3,22 @@ import frappe
 from smart_helpdesk.schema import ROLES, field
 
 
+def sync_customer_portal_role():
+    """Keep existing portal roles web-only, including roles auto-created by DocType sync.
+
+    Native Role.save re-evaluates user types. Staff retain Desk through their
+    other Desk roles; no native document or accounting permission is granted.
+    """
+    if not frappe.db.exists("Role", "AIS Customer Portal"):
+        return False
+    role = frappe.get_doc("Role", "AIS Customer Portal")
+    if not role.desk_access:
+        return False
+    role.desk_access = 0
+    role.save(ignore_permissions=True)
+    return True
+
+
 def sync():
     """Additive, repeatable migration; never imports demo data or broadens native roles.
 
@@ -20,6 +36,7 @@ def sync():
             if not frappe.db.exists("Role", role):
                 frappe.get_doc({"doctype": "Role", "role_name": role,
                                 "desk_access": int(role != "AIS Customer Portal")}).insert(ignore_permissions=True)
+        sync_customer_portal_role()
         if not frappe.db.exists("Module Def", "Smart Helpdesk"):
             frappe.get_doc({"doctype": "Module Def", "module_name": "Smart Helpdesk", "app_name": "smart_helpdesk"}).insert(ignore_permissions=True)
         for name, fields in [

@@ -71,6 +71,11 @@ Thu hồi tài khoản qua disable User và thu hồi/đổi API secret. Thu h�
 
 ## 5. Portal và contract IC-01
 
+Phần mở rộng ERP 11/12/2026 có [plan và contract bổ sung](../delivery/customer-portal/plan.md),
+[CP-D01/02](../decisions/customer-portal.md). `/customer` là lối vào, `/shd_portal`
+có dashboard, hợp đồng, thiết bị, hóa đơn/công nợ. Native quyền kế toán không
+được cấp cho khách; API projection mới không đổi các IC-01 method cũ bên dưới.
+
 - `/shd_portal` yêu cầu đăng nhập user có AIS Customer Portal.
 - `portal_queries.list_requests(offset=0, limit=20)` trả envelope 1.0, items và page.
 - `portal_queries.intake_catalog()` trả site và thiết bị đang hoạt động đã lọc quyền.

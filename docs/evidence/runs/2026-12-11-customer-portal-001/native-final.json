@@ -1,0 +1,28 @@
+{
+  "scope": "customer_portal_native",
+  "checks": {
+    "partial_payment_native_balance": true,
+    "sales_only_invoice_projection": true,
+    "native_accounting_access_not_added": true,
+    "agreement_and_equipment_lists_scoped": true,
+    "equipment_detail_other_customer_denied": true,
+    "agreement_detail_other_customer_denied": true,
+    "unknown_invoice_same_denial": true,
+    "dashboard_matches_balance": true,
+    "invoice_other_customer_denied": true,
+    "invoice_list_and_balance_other_customer_empty": true,
+    "staff_cannot_use_customer_boundary": true,
+    "home_destinations": true,
+    "finance_revoke_removes_invoice_and_balance": true,
+    "negative_page_refused": true,
+    "future_event_guard_intact": true,
+    "future_refusal_created_no_request": true
+  },
+  "success": true,
+  "fixtures": {
+    "invoice": "ACC-SINV-2026-00001",
+    "payment": "ACC-PAY-2026-00001",
+    "equipment_b": "5fodev6thk",
+    "agreement_b": "5fpg62777i"
+  }
+}

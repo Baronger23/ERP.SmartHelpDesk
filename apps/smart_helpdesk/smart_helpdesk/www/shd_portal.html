@@ -1,20 +1,21 @@
 {% extends "templates/web.html" %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
 {% block page_content %}
-<main class="shd-app">
-  <header><h1>Dịch vụ bảo trì</h1><p>Gửi yêu cầu và theo dõi công việc tại thiết bị của bạn.</p></header>
-  <div role="status" id="shd-status" aria-live="polite"></div>
-  <section class="shd-panel">
-    <h2>Gửi yêu cầu</h2>
-    <form id="intake">
-      <label>Địa điểm<select name="site" required></select></label>
-      <label>Thiết bị<select name="equipment" required></select></label>
-      <label>Nội dung<textarea name="subject" maxlength="1000" required></textarea></label>
-      <button type="submit">Gửi yêu cầu</button>
-    </form>
-  </section>
-  <section class="shd-panel"><h2>Yêu cầu của bạn</h2><div id="requests"></div><button id="more" hidden>Xem thêm</button></section>
-  <section class="shd-panel" id="detail" hidden aria-live="polite"></section>
-</main>
+<div class="portal-shell">
+  <a class="skip-link" href="#portal-main">Đến nội dung</a>
+  <aside class="portal-sidebar" id="portal-sidebar"><a class="portal-brand" href="/shd_portal"><span class="brand-mark" aria-hidden="true">S</span><span>Smart HelpDesk<small>Cổng khách hàng</small></span></a><nav aria-label="Dịch vụ khách hàng">
+    <a href="#dashboard" data-view="dashboard"><span aria-hidden="true">◫</span>Tổng quan</a>
+    <a href="#requests" data-view="requests"><span aria-hidden="true">☷</span>Yêu cầu dịch vụ</a>
+    <a href="#agreements" data-view="agreements"><span aria-hidden="true">▤</span>Hợp đồng</a>
+    <a href="#equipment" data-view="equipment"><span aria-hidden="true">⚙</span>Thiết bị</a>
+    <a href="#invoices" data-view="invoices"><span aria-hidden="true">▥</span>Hóa đơn & công nợ</a>
+  </nav><div class="sidebar-help"><strong>Cần hỗ trợ bảo trì?</strong><p>Chọn địa điểm và thiết bị để gửi yêu cầu tới đơn vị bảo trì.</p><a href="#new">+ Gửi yêu cầu</a></div><a class="portal-home" href="/customer">Trang dịch vụ ↗</a></aside>
+  <div class="portal-workspace"><header class="portal-topbar"><button type="button" class="mobile-toggle secondary" id="nav-toggle" aria-controls="portal-sidebar" aria-expanded="false">☰ <span class="sr-only">Điều hướng</span></button><span>Không gian khách hàng</span><div class="portal-account"><span id="customer-name"></span><button type="button" id="portal-refresh" class="secondary">Làm mới</button><button type="button" id="portal-logout" class="secondary">Đăng xuất</button></div></header>
+    <main id="portal-main" tabindex="-1"><div id="portal-status" role="status" aria-live="polite"></div><div id="portal-content" aria-busy="true"><p>Đang tải không gian khách hàng…</p></div></main><footer class="portal-footer">Smart HelpDesk · Thông tin dịch vụ của doanh nghiệp bạn</footer>
+  </div>
+</div>
+<dialog id="portal-confirm" aria-labelledby="confirm-title"><form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-description"></p><label for="confirm-reason">Ghi nhận / lý do</label><textarea id="confirm-reason" maxlength="1000" required></textarea><div class="dialog-actions"><button value="cancel" class="secondary" formnovalidate>Quay lại</button><button value="confirm" id="confirm-submit">Xác nhận</button></div></form></dialog>
 {% endblock %}
-{% block style %}<link rel="stylesheet" href="/assets/smart_helpdesk/css/customer.css?v={{ asset_version }}">{% endblock %}
-{% block script %}<script src="/assets/smart_helpdesk/js/customer_portal.js?v={{ asset_version }}"></script>{% endblock %}
+{% block style %}<link rel="stylesheet" href="/assets/smart_helpdesk/css/portal.css?v=3">{% endblock %}
+{% block script %}<script src="/assets/smart_helpdesk/js/customer_portal.js?v=portal-3"></script>{% endblock %}

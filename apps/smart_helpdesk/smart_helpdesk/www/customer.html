@@ -1,0 +1,13 @@
+{% extends "templates/web.html" %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block page_content %}
+<main class="customer-entry">
+  <a class="portal-brand" href="/customer"><span class="brand-mark" aria-hidden="true">S</span><span>Smart HelpDesk<small>Dịch vụ bảo trì doanh nghiệp</small></span></a>
+  <div class="entry-grid">
+    <section class="entry-story"><p class="eyebrow">KHÔNG GIAN KHÁCH HÀNG</p><h1>Thiết bị luôn sẵn sàng.<br>Thông tin luôn rõ ràng.</h1><p>Gửi yêu cầu, theo dõi tiến độ bảo trì và quản lý thông tin dịch vụ của doanh nghiệp bạn trong cùng một không gian.</p><div class="entry-features"><span>01 · Yêu cầu & tiến độ</span><span>02 · Hợp đồng & thiết bị</span><span>03 · Hóa đơn & công nợ</span></div></section>
+    <section class="entry-card"><span class="badge">Cổng dịch vụ</span><h2>Chào mừng trở lại</h2><p>Đăng nhập bằng tài khoản khách hàng do đơn vị bảo trì cấp.</p><a class="portal-button" href="{% if has_portal %}/shd_portal{% else %}/login?redirect-to=/shd_portal{% endif %}">{% if has_portal %}Vào cổng khách hàng{% else %}Đăng nhập khách hàng{% endif %} →</a><p class="entry-help">Cần cấp tài khoản hoặc thay đổi quyền? Liên hệ đơn vị bảo trì của bạn.</p><div class="entry-staff"><span>Bạn là nhân viên?</span><a href="/login?redirect-to=/desk/smart-helpdesk">Đăng nhập Desk →</a></div></section>
+  </div><footer class="entry-footer">Smart HelpDesk · Dịch vụ bảo trì công nghiệp</footer>
+</main>
+{% endblock %}
+{% block style %}<link rel="stylesheet" href="/assets/smart_helpdesk/css/portal.css?v=3">{% endblock %}

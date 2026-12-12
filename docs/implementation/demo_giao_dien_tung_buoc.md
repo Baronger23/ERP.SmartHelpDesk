@@ -1,8 +1,13 @@
 # Tự kiểm thử Smart Helpdesk trên giao diện
 
-Status: Active | Scope: M01–M10, Portal, AI | Updated: 2026-12-08
+Status: Active | Scope: M01–M10, Portal, AI | Updated: 2026-12-12
 
 Hướng dẫn cho nhánh `codex/team-integration`, Frappe v16 và ERPNext v16. Dùng dữ liệu giả lập. Mỗi ca có vai trò, màn hình, dữ liệu nhập và kết quả cần đối chiếu. Mã chứng từ do site của bạn sinh ra, hãy lưu mã mới sau mỗi bước.
+
+**Quay M02/M03/M04/M08 trên bộ demo mới ở `shd.localhost:8000`:** dùng
+[kịch bản A–Z và tài khoản operations-demo-v2](demo_local.md#quay-demo-m02-m03-m04-m08).
+Tên `SHD Demo`, tài khoản `demo.*` và ca mẫu tích hợp bên dưới thuộc bộ cũ;
+không trộn với Company `GlowUP (Demo)` và tài khoản `demo.ops.*` của bộ mới.
 
 [Chuẩn bị](#chuan-bi) · [M01 Hợp đồng](#m01) · [M02 SLA](#m02) · [M03 KTV](#m03) · [M04 PM](#m04) · [M05 Kho](#m05) · [M06 Mua hàng](#m06) · [M07 Hóa đơn](#m07) · [M08 KPI](#m08) · [M09 Tri thức](#m09) · [M10 Quyền](#m10) · [Portal](#portal) · [AI](#ai) · [Ghi kết quả](#ghi-ket-qua)
 
@@ -300,6 +305,26 @@ Trong các mục dưới, tên ngắn `demo.customer.a`, `demo.dispatch`… dùn
 <a name="portal"></a>
 
 ## 12. Portal khách · Gửi yêu cầu, quyết định chi phí, nghiệm thu
+
+Từ bản mở rộng ERP 11/12/2026, khách bắt đầu tại **`/customer`** (hoặc `/` khi
+chưa đăng nhập) → **Đăng nhập khách hàng** → dashboard `/shd_portal`. Lối
+**Đăng nhập Desk** dành cho nhân viên. Trang Login Frappe giữ cơ chế mật khẩu,
+khôi phục và MFA đã cấu hình; portal không mở tự đăng ký hoặc cấp quyền tự động.
+
+Menu **Tổng quan** hiển thị tiến độ, số thiết bị/hợp đồng còn hiệu lực và dư nợ.
+**Hợp đồng** mở phạm vi, thời hạn và SLA; **Thiết bị** mở serial/model, địa điểm,
+lịch sử và lối báo sự cố. **Hóa đơn & công nợ** chỉ có hóa đơn dịch vụ đã phát
+hành: mở một hóa đơn để đối chiếu tổng tiền, đã thanh toán/đối trừ và còn phải
+trả. Dư nợ nhóm theo tiền tệ, không cộng khác currency. Dùng **Làm mới** để đọc
+lại nguồn; lỗi tải có thông báo riêng và không được hiểu là danh sách trống.
+
+Tài khoản khách cần role **AIS Customer Portal**, Service grant đúng
+company/customer/site; thêm Finance read nếu được xem dự toán/hóa đơn. Quyền
+quyết định phí/nghiệm thu cần Contact Authority còn hiệu lực và hạn mức phù hợp.
+Không cấp Accounts User cho khách. Việc chuẩn bị tài khoản/quyền do quản trị
+thực hiện qua M10; không ghi mật khẩu vào tài liệu hoặc evidence. Xem
+[contract bổ sung](../delivery/customer-portal/plan.md) và
+[bằng chứng portal ERP](../evidence/runs/2026-12-11-customer-portal-001/screens.html).
 
 **Mở** `/shd_portal` bằng hai phiên khách A/B riêng hoặc đổi tài khoản giữa các bước.
 

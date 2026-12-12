@@ -48,6 +48,13 @@ secondary lists, command, ID, quyền và dữ liệu gốc. Theo
 [thiết kế UI/UX](../design/operations-ui-ux.md). Không đồng nghĩa toàn bộ UAT,
 mobile ghi hoặc screen reader đã được nghiệm thu.
 
+Ngày 11/12/2026, người dùng giao hoàn thiện portal khách trên app ERP: lối đăng
+nhập rõ ràng, dashboard, yêu cầu, hợp đồng, thiết bị, hóa đơn/công nợ; giữ Desk
+cho nhân viên. Tham khảo UI nhánh `saas`, không đưa kiến trúc SaaS vào baseline.
+Xem [plan portal](../delivery/customer-portal/plan.md),
+[quyết định](../decisions/customer-portal.md) và
+[nghiệm thu](../delivery/customer-portal/acceptance.md).
+
 | Phần | Ownership theo phân công | Tài liệu thực hiện |
 |---|---|---|
 | M01/M10, portal/AI runtime, môi trường/tích hợp | Nhóm A — Bảo | Phân công/contract hiện có; chưa có task pack A mới được xác minh trong phiên này. |

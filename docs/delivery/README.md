@@ -226,6 +226,29 @@ ghi phạm vi đã chạy và chứng từ mẫu.
 
 ## Tình trạng công việc
 
+Portal ERP được mở rộng theo yêu cầu 11/12/2026: xem
+[plan](customer-portal/plan.md), [CP-D01/02](../decisions/customer-portal.md),
+[CP01–CP09](customer-portal/acceptance.md). **Implemented / Verified local** trên
+`codex/customer-portal`: [run CP](../evidence/runs/2026-12-11-customer-portal-001/result.json),
+[40 bước và ảnh](../evidence/runs/2026-12-11-customer-portal-001/screens.html).
+Khách A tạo Request `8gdsaimf85`, duyệt dự toán `8p76q4smub`, nghiệm thu WO
+`8p6ll7ail7` trên Edge; đối chiếu một biên nhận mỗi thao tác, đúng actor.
+Hợp đồng/thiết bị scoped; hóa đơn dịch vụ 120, đã thu50, dư70 khớp native.
+Khách B bị chặn nguồn A; Finance revoke bỏ cả invoice/detail/balance; nhân viên
+về Desk. Mobile390px và lỗi đọc/khôi phục đã kiểm. Giữ FAIL trung gian (nhãn
+Active, thời gian client, popup Frappe) và lần sửa/kiểm lại; setup site trắng
+và thao tác công cụ bị chặn được ghi riêng. Chỉ dữ liệu synthetic trên site mới
+`shd-test.customer-portal-1211.localhost`; không reset site dev, chưa commit/push,
+không suy production UAT, realtime Desk hoặc toàn bộ A/B/C Done.
+
+Theo phản hồi UI cùng ngày, đã chuẩn hóa role khách cũ và cấp tài khoản Website
+User riêng cho đúng xưởng demo trên site hiện tại; mật khẩu giữ ngoài Git.
+Sửa outer container để header chạm mép phải, làm lại form theo hai nhóm thông tin,
+thêm ngữ cảnh thiết bị và bộ đếm. [Run CP10/CP11](../evidence/runs/2026-12-11-customer-portal-ui-002/result.json)
+ghi login, geometry desktop/mobile và một Request demo mới `sir4slrok9` do khách
+gửi qua form. Các thay đổi operations-input-assist song song được giữ nguyên;
+không chuyển/reset nhánh hoặc claim đã có review/merge.
+
 | Phần/lát | Status | Bằng chứng hiện có | Còn thiếu / bước tiếp |
 |---|---|---|---|
 | Khung tài liệu DOC-GOV-001 | Verified (documentation) | Docs home/AGENTS/rule/manifest/task pack; checker đạt, 9 kiểm thử công cụ đạt. [Run artifact](../evidence/runs/2026-11-30-docs-001/result.json) | Duy trì theo rule; kết quả này không xác minh nghiệp vụ/runtime và không làm C01–C06 Done. |
