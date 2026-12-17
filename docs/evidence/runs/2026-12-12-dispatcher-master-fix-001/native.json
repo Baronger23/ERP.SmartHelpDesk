@@ -1,0 +1,456 @@
+{
+  "site": "shd-test.details-regression-1212.localhost",
+  "actor": "demo.ops.dispatch.1@example.invalid",
+  "observed_at": "2026-12-12T12:28:38.686460+00:00",
+  "checks": {
+    "no-native-Company-read-select": true,
+    "no-native-Customer-read-select": true,
+    "equipment-inherits-site-scope": true,
+    "PM-inherits-equipment-scope": true,
+    "PM-owner-current-actor": true,
+    "PM-owner-excludes-job-users": true,
+    "arbitrary-master-denied": true,
+    "unbounded-source-denied": true,
+    "role-denied-AIS Customer Portal": true,
+    "role-denied-AIS Field Technician": true,
+    "role-denied-AIS Warehouse Keeper": true,
+    "guest-denied": true,
+    "cross-customer-context-denied": true,
+    "read-only-context-denied": true,
+    "read-only-PM-context-denied": true,
+    "triage-owner-regression": true,
+    "equipment-command-created-active": true,
+    "equipment-command-idempotent": true,
+    "PM-command-created-draft": true,
+    "PM-zero-threshold-kept": true,
+    "PM-command-idempotent": true,
+    "forged-company-register-denied": true,
+    "forged-PM-site-register-denied": true,
+    "rollback-preserves-all-captured-tables": true
+  },
+  "count": 24,
+  "success": true,
+  "failures": [],
+  "before": {
+    "__Auth": {
+      "count": 37,
+      "sha256": "8adfb350ecd3810a45cdb06c6725333b185b68a42af7e739ebd45b46b9cce147"
+    },
+    "tabBin": {
+      "count": 14,
+      "sha256": "9912671d27c812fbfbfc85373e9e11bec77785992c0a07866e241a9d4b8010d5"
+    },
+    "tabGL Entry": {
+      "count": 1412,
+      "sha256": "9804bdc1c1520088d1500fae6823a88dd1fbd726f355fed57812702ccfe11b05"
+    },
+    "tabHas Role": {
+      "count": 864,
+      "sha256": "d0577fb23c8d25095b59ac9c23723a495b4214422928129814978f2a91bb3443"
+    },
+    "tabPayment Entry": {
+      "count": 168,
+      "sha256": "175ffb28fd286b5570b38289527f5883455519408df8a56de5b8457f10e1cd2c"
+    },
+    "tabSHD AI Run": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Acceptance": {
+      "count": 479,
+      "sha256": "18c6d4c8b0c79a8b7f998cd00d2221127c350bf8d32a770fe4231b948b837053"
+    },
+    "tabSHD Access Grant": {
+      "count": 127,
+      "sha256": "c897be870666d45d91158f0bba9b9906295c9c66f5ee51570f1ad7d01a028551"
+    },
+    "tabSHD Agent Approval": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Agent Checkpoint": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Agent Draft": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Agent Proposal": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Agent Receipt": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Agent Run": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Agent Step": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Agreement": {
+      "count": 22,
+      "sha256": "d31001037c48cbf294ac27b7f6991e87f0f7d2914ee97aead015528c3bed227c"
+    },
+    "tabSHD Charge": {
+      "count": 562,
+      "sha256": "822a0ea62cc8b4b5deaf2bb5d22c385a0a73fc67591f12ec7581d2107db2a669"
+    },
+    "tabSHD Command": {
+      "count": 8324,
+      "sha256": "a2e1911d13de31870d1186e12bc11068a7bac859668134d54e88cc031405776d"
+    },
+    "tabSHD Compatibility": {
+      "count": 82,
+      "sha256": "5ba5bb1c6b10df4023483b25998ad076034ab875fe30d31d471be1747331c36a"
+    },
+    "tabSHD Contact Authority": {
+      "count": 43,
+      "sha256": "d962f05eb3bf936abdd8e78241eda89f8fb9310b6fef26c6209eb1b354db0d4f"
+    },
+    "tabSHD Demand": {
+      "count": 12,
+      "sha256": "5c756d7f78f0cdbd8260396a6a0ef0e05e9d399c82de596a06ffbba2c45b6b06"
+    },
+    "tabSHD Demand Supply": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Entitlement": {
+      "count": 384,
+      "sha256": "4bae0d27a7f2bed782a28837f88f876dd8a31a023638fccdb60a45116b5855e3"
+    },
+    "tabSHD Equipment": {
+      "count": 70,
+      "sha256": "799d402895a29ef08da89e32b8397101d9f2f6f818d575e630ed27cbf4d39dc8"
+    },
+    "tabSHD Estimate": {
+      "count": 307,
+      "sha256": "33cccd39b317f54cf3d238796ffcbcf8279d25e5a628ab9c548e3a9757d62219"
+    },
+    "tabSHD Event": {
+      "count": 14596,
+      "sha256": "faecd27ec8c83fd5e46b98bf8a52481461842dbd584d404e57cc455694b27eb0"
+    },
+    "tabSHD Finding": {
+      "count": 49,
+      "sha256": "7b90567afaecef7fe84c4cfd9532a11c4bf67197d7c14276dab960fd5790292a"
+    },
+    "tabSHD Incident": {
+      "count": 397,
+      "sha256": "d34a4399bef41686e75eaf508db1791c30fe4f3490e5098ca258fbf089ef6d7e"
+    },
+    "tabSHD KPI Snapshot": {
+      "count": 32,
+      "sha256": "758e2df0e5c076668e0a704b4336d82f924611bef1d7f938f2047d994f246e7b"
+    },
+    "tabSHD Knowledge": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Knowledge Chunk": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Knowledge Generation": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Material Plan Line": {
+      "count": 316,
+      "sha256": "d81185e8d5378e882c80b5ade5fb8d418e78d66202b919781a0428878922b808"
+    },
+    "tabSHD Material Return": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Material Use": {
+      "count": 296,
+      "sha256": "4c0809d6cc2b3260c284e4257a0f9187f4a24b0b573669bc9a36f869613616a1"
+    },
+    "tabSHD PM Occurrence": {
+      "count": 251,
+      "sha256": "674f43e7fa7701b3e27eec47817db10f11e697909ebcb69d450f049c3800e5fa"
+    },
+    "tabSHD PM Plan": {
+      "count": 52,
+      "sha256": "928de0467d6f00b7aac881d287098a5a448f44804e4e736280b320d8835721dc"
+    },
+    "tabSHD Request": {
+      "count": 402,
+      "sha256": "e38270703fb7c14118e363d6b7e04158c059f93a09cca8032da733d5918fa9f2"
+    },
+    "tabSHD Reservation": {
+      "count": 296,
+      "sha256": "6ae546cf9db3cfe6fc7d1870cda5db8b43fdd13f6cf097932fd58400fe3a6273"
+    },
+    "tabSHD Site": {
+      "count": 22,
+      "sha256": "cbaf24fab3b7974deb014eb8ad33b636399fb134304114e1c679d001d806c08f"
+    },
+    "tabSHD Stock Review": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Supply Allocation": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Technician": {
+      "count": 20,
+      "sha256": "a29ae7cb3983525b9c9b11a0532b64ed339725c413e372f180fe94308f56dd8c"
+    },
+    "tabSHD Time Log": {
+      "count": 526,
+      "sha256": "4b3b90b152103516c2fc8f7bec1a88c30aabaed17c667af677f61f5b3714674f"
+    },
+    "tabSHD Visit": {
+      "count": 520,
+      "sha256": "2e8e9ba36c2c75f3e2c87a600a6c5ef99b925824571b39ed34f2eefdf98a2a9c"
+    },
+    "tabSHD Wait Interval": {
+      "count": 20,
+      "sha256": "beceb6aba1aaa2a3dbf64a28971033f335f7191bcfdd99bb3ddf0e7fe3be061e"
+    },
+    "tabSHD Work Order": {
+      "count": 628,
+      "sha256": "1c7dfddc6dfd7ed17de8dab7a29dafe59d200ee2db89feddf5c044d4c6f5a4fe"
+    },
+    "tabSHD Work Source": {
+      "count": 628,
+      "sha256": "a0bb6605a1ba1cbe8e9d1fb77e668f64e2cda51b9ea5a7b8953c647bae776e6f"
+    },
+    "tabSales Invoice": {
+      "count": 234,
+      "sha256": "e80818b4e66d1da7a0267b901e78b43d492130de8fc95645729ebab5fbcc2b5e"
+    },
+    "tabStock Entry": {
+      "count": 300,
+      "sha256": "8127a3be22c1f747faa3a06d3572c547da76cd005d80aef636baf0395c087303"
+    },
+    "tabStock Ledger Entry": {
+      "count": 310,
+      "sha256": "f766d3aa8b3ffb7cd0afb045f18a5dac2eea43fcc119f5f9655c7b0e3e6375fa"
+    }
+  },
+  "after": {
+    "__Auth": {
+      "count": 37,
+      "sha256": "8adfb350ecd3810a45cdb06c6725333b185b68a42af7e739ebd45b46b9cce147"
+    },
+    "tabBin": {
+      "count": 14,
+      "sha256": "9912671d27c812fbfbfc85373e9e11bec77785992c0a07866e241a9d4b8010d5"
+    },
+    "tabGL Entry": {
+      "count": 1412,
+      "sha256": "9804bdc1c1520088d1500fae6823a88dd1fbd726f355fed57812702ccfe11b05"
+    },
+    "tabHas Role": {
+      "count": 864,
+      "sha256": "d0577fb23c8d25095b59ac9c23723a495b4214422928129814978f2a91bb3443"
+    },
+    "tabPayment Entry": {
+      "count": 168,
+      "sha256": "175ffb28fd286b5570b38289527f5883455519408df8a56de5b8457f10e1cd2c"
+    },
+    "tabSHD AI Run": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Acceptance": {
+      "count": 479,
+      "sha256": "18c6d4c8b0c79a8b7f998cd00d2221127c350bf8d32a770fe4231b948b837053"
+    },
+    "tabSHD Access Grant": {
+      "count": 127,
+      "sha256": "c897be870666d45d91158f0bba9b9906295c9c66f5ee51570f1ad7d01a028551"
+    },
+    "tabSHD Agent Approval": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Agent Checkpoint": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Agent Draft": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Agent Proposal": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Agent Receipt": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Agent Run": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Agent Step": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Agreement": {
+      "count": 22,
+      "sha256": "d31001037c48cbf294ac27b7f6991e87f0f7d2914ee97aead015528c3bed227c"
+    },
+    "tabSHD Charge": {
+      "count": 562,
+      "sha256": "822a0ea62cc8b4b5deaf2bb5d22c385a0a73fc67591f12ec7581d2107db2a669"
+    },
+    "tabSHD Command": {
+      "count": 8324,
+      "sha256": "a2e1911d13de31870d1186e12bc11068a7bac859668134d54e88cc031405776d"
+    },
+    "tabSHD Compatibility": {
+      "count": 82,
+      "sha256": "5ba5bb1c6b10df4023483b25998ad076034ab875fe30d31d471be1747331c36a"
+    },
+    "tabSHD Contact Authority": {
+      "count": 43,
+      "sha256": "d962f05eb3bf936abdd8e78241eda89f8fb9310b6fef26c6209eb1b354db0d4f"
+    },
+    "tabSHD Demand": {
+      "count": 12,
+      "sha256": "5c756d7f78f0cdbd8260396a6a0ef0e05e9d399c82de596a06ffbba2c45b6b06"
+    },
+    "tabSHD Demand Supply": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Entitlement": {
+      "count": 384,
+      "sha256": "4bae0d27a7f2bed782a28837f88f876dd8a31a023638fccdb60a45116b5855e3"
+    },
+    "tabSHD Equipment": {
+      "count": 70,
+      "sha256": "799d402895a29ef08da89e32b8397101d9f2f6f818d575e630ed27cbf4d39dc8"
+    },
+    "tabSHD Estimate": {
+      "count": 307,
+      "sha256": "33cccd39b317f54cf3d238796ffcbcf8279d25e5a628ab9c548e3a9757d62219"
+    },
+    "tabSHD Event": {
+      "count": 14596,
+      "sha256": "faecd27ec8c83fd5e46b98bf8a52481461842dbd584d404e57cc455694b27eb0"
+    },
+    "tabSHD Finding": {
+      "count": 49,
+      "sha256": "7b90567afaecef7fe84c4cfd9532a11c4bf67197d7c14276dab960fd5790292a"
+    },
+    "tabSHD Incident": {
+      "count": 397,
+      "sha256": "d34a4399bef41686e75eaf508db1791c30fe4f3490e5098ca258fbf089ef6d7e"
+    },
+    "tabSHD KPI Snapshot": {
+      "count": 32,
+      "sha256": "758e2df0e5c076668e0a704b4336d82f924611bef1d7f938f2047d994f246e7b"
+    },
+    "tabSHD Knowledge": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Knowledge Chunk": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Knowledge Generation": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Material Plan Line": {
+      "count": 316,
+      "sha256": "d81185e8d5378e882c80b5ade5fb8d418e78d66202b919781a0428878922b808"
+    },
+    "tabSHD Material Return": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Material Use": {
+      "count": 296,
+      "sha256": "4c0809d6cc2b3260c284e4257a0f9187f4a24b0b573669bc9a36f869613616a1"
+    },
+    "tabSHD PM Occurrence": {
+      "count": 251,
+      "sha256": "674f43e7fa7701b3e27eec47817db10f11e697909ebcb69d450f049c3800e5fa"
+    },
+    "tabSHD PM Plan": {
+      "count": 52,
+      "sha256": "928de0467d6f00b7aac881d287098a5a448f44804e4e736280b320d8835721dc"
+    },
+    "tabSHD Request": {
+      "count": 402,
+      "sha256": "e38270703fb7c14118e363d6b7e04158c059f93a09cca8032da733d5918fa9f2"
+    },
+    "tabSHD Reservation": {
+      "count": 296,
+      "sha256": "6ae546cf9db3cfe6fc7d1870cda5db8b43fdd13f6cf097932fd58400fe3a6273"
+    },
+    "tabSHD Site": {
+      "count": 22,
+      "sha256": "cbaf24fab3b7974deb014eb8ad33b636399fb134304114e1c679d001d806c08f"
+    },
+    "tabSHD Stock Review": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Supply Allocation": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tabSHD Technician": {
+      "count": 20,
+      "sha256": "a29ae7cb3983525b9c9b11a0532b64ed339725c413e372f180fe94308f56dd8c"
+    },
+    "tabSHD Time Log": {
+      "count": 526,
+      "sha256": "4b3b90b152103516c2fc8f7bec1a88c30aabaed17c667af677f61f5b3714674f"
+    },
+    "tabSHD Visit": {
+      "count": 520,
+      "sha256": "2e8e9ba36c2c75f3e2c87a600a6c5ef99b925824571b39ed34f2eefdf98a2a9c"
+    },
+    "tabSHD Wait Interval": {
+      "count": 20,
+      "sha256": "beceb6aba1aaa2a3dbf64a28971033f335f7191bcfdd99bb3ddf0e7fe3be061e"
+    },
+    "tabSHD Work Order": {
+      "count": 628,
+      "sha256": "1c7dfddc6dfd7ed17de8dab7a29dafe59d200ee2db89feddf5c044d4c6f5a4fe"
+    },
+    "tabSHD Work Source": {
+      "count": 628,
+      "sha256": "a0bb6605a1ba1cbe8e9d1fb77e668f64e2cda51b9ea5a7b8953c647bae776e6f"
+    },
+    "tabSales Invoice": {
+      "count": 234,
+      "sha256": "e80818b4e66d1da7a0267b901e78b43d492130de8fc95645729ebab5fbcc2b5e"
+    },
+    "tabStock Entry": {
+      "count": 300,
+      "sha256": "8127a3be22c1f747faa3a06d3572c547da76cd005d80aef636baf0395c087303"
+    },
+    "tabStock Ledger Entry": {
+      "count": 310,
+      "sha256": "f766d3aa8b3ffb7cd0afb045f18a5dac2eea43fcc119f5f9655c7b0e3e6375fa"
+    }
+  },
+  "browser_fixture": {
+    "site": "a51pthdkkr",
+    "equipment": "a5path4mn0",
+    "scope": {
+      "company": "GlowUP (Demo)",
+      "customer": "Chế biến nông sản Việt Hưng (Demo)",
+      "site": "a51pthdkkr"
+    }
+  },
+  "credentials_available": true
+}

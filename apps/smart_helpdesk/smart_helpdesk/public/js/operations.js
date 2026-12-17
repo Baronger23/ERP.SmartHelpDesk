@@ -1731,16 +1731,92 @@
     dialog.show();
   }
 
+  function operationalMasterFields(recordType, fields) {
+    if (!['SHD Equipment', 'SHD PM Plan'].includes(recordType)) return fields;
+    const pm = recordType === 'SHD PM Plan', source = pm ? 'equipment' : 'site';
+    for (const key of pm ? ['company', 'customer', 'site'] : ['company', 'customer']) {
+      Object.assign(fields.find(f => f.fieldname === key), {
+        fieldtype:'Data', options:undefined, read_only:1, reqd:1, default:'',
+        description:pm ? 'Tự lấy từ thiết bị đã chọn.' : 'Tự lấy từ địa điểm đã chọn.'
+      });
+    }
+    Object.assign(fields.find(f => f.fieldname === source), {
+      reqd:1, default:'', description:pm ? 'Chọn thiết bị để lấy đúng địa điểm và khách hàng.' : 'Chọn địa điểm của khách hàng để xác định phạm vi thiết bị.'
+    });
+    if (pm) Object.assign(fields.find(f => f.fieldname === 'service_owner'), {
+      fieldtype:'Select', options:[{value:'',label:'Chọn thiết bị trước'}], default:'',
+      description:'Người phụ trách có quyền thao tác trong cùng phạm vi thiết bị.'
+    });
+    return [fields.find(f => f.fieldname === source), ...fields.filter(f => f.fieldname !== source),
+      {fieldname:'master_scope_status', fieldtype:'HTML'}];
+  }
+
+  function bindOperationalMaster(dialog, recordType) {
+    const pm = recordType === 'SHD PM Plan', key = pm ? 'equipment' : 'site';
+    const source = dialog.get_field(key), owner = pm ? dialog.get_field('service_owner') : null;
+    const inherited = pm ? ['company','customer','site'] : ['company','customer'];
+    let turn = 0, snapshot = null;
+    const message = text => dialog.get_field('master_scope_status').$wrapper.text(text);
+    const ready = () => snapshot && source.get_value() === snapshot.source.name &&
+      (!pm || snapshot.owners.some(row => row.name === owner.get_value()));
+    const updateButton = () => dialog.get_primary_btn().prop('disabled', !ready());
+    const load = async () => {
+      const id = ++turn, name = source.get_value();
+      snapshot = null; updateButton();
+      for (const field of inherited) dialog.set_value(field, '');
+      if (owner) {
+        owner.df.options = [{value:'',label:name ? 'Đang đọc người phụ trách…' : 'Chọn thiết bị trước'}];
+        owner.refresh(); dialog.set_value('service_owner', '');
+      }
+      message(name ? 'Đang đối chiếu nguồn và quyền thao tác…' : 'Chọn nguồn để tự lấy Công ty, Khách hàng và Địa điểm.');
+      if (!name) return;
+      try {
+        const {message:context} = await frappe.call({method:'smart_helpdesk.workflow_assist.master_context',
+          type:'POST', args:{record_type:recordType, source:name}, silent:true});
+        if (id !== turn || source.get_value() !== name) return;
+        if (context?.source?.doctype !== (pm ? 'SHD Equipment' : 'SHD Site') || context.source.name !== name ||
+            !['company','customer','site'].every(field => typeof context.scope?.[field] === 'string' && context.scope[field]) ||
+            (!pm && context.scope.site !== name) || !Array.isArray(context.owners)) throw Error('Invalid source context');
+        for (const field of inherited) {
+          if (id !== turn) return;
+          await dialog.set_value(field, context.scope[field]);
+        }
+        if (id !== turn) return;
+        if (owner) {
+          owner.df.options = [{value:'',label:'Chọn người phụ trách'}, ...context.owners.map(row => ({value:row.name,label:row.label}))];
+          owner.refresh();
+          await dialog.set_value('service_owner', context.suggested_owner || '');
+        }
+        if (id !== turn) return;
+        snapshot = context; updateButton();
+        message('Phạm vi: ' + [context.scope.company, context.scope.customer, context.site_title].join(' · '));
+      } catch (_) {
+        if (id === turn) { snapshot = null; updateButton(); message('Chưa đọc được nguồn có quyền thao tác. Chọn lại địa điểm hoặc thiết bị được phép.'); }
+      }
+    };
+    source.df.onchange = load;
+    if (owner) owner.df.onchange = updateButton;
+    updateButton();
+    message('Chọn nguồn để tự lấy Công ty, Khách hàng và Địa điểm.');
+    return {apply(payload) {
+      if (!ready() || payload[key] !== snapshot.source.name ||
+          !['company','customer','site'].every(field => payload[field] === snapshot.scope[field]) ||
+          (pm && !snapshot.owners.some(row => row.name === payload.service_owner))) return false;
+      return true;
+    }};
+  }
+
   async function openMaster(refresh, requestedType) {
     const {message:catalog} = await frappe.call('smart_helpdesk.api.master_catalog');
     function openFields(recordType) {
       if(!catalog[recordType]){frappe.msgprint('Bạn chưa có quyền tạo loại hồ sơ này.');return;}
-      const knowledge=recordType==='SHD Knowledge',intent=commandIntent();let knowledgeScopes=null;
+      const knowledge=recordType==='SHD Knowledge',operational=['SHD Equipment','SHD PM Plan'].includes(recordType),intent=commandIntent();let knowledgeScopes=null,masterScope=null;
       const titles={company:'Công ty',customer:'Khách hàng',site:'Địa điểm',title:'Tiêu đề tài liệu',model:'Model máy',document_version:'Phiên bản tài liệu',effective_from:'Có hiệu lực từ',effective_until:'Hết hiệu lực lúc',content:'Nội dung hướng dẫn',source_reference:'Nguồn và căn cứ',lesson_work_order:'Công việc nguồn bài học',facts:'Thông tin kỹ thuật có cấu trúc'};
-      const fields=catalog[recordType].filter(f=>!knowledge||!['version_key','reviewed_by'].includes(f.fieldname)).map(f=>({
+      let fields=catalog[recordType].filter(f=>!knowledge||!['version_key','reviewed_by'].includes(f.fieldname)).map(f=>({
         ...f,label:knowledge?(titles[f.fieldname]||f.label):(fieldLabels[f.fieldname]||f.label),
         fieldtype:f.fieldtype==='JSON'?'Code':f.fieldtype,options:f.fieldtype==='JSON'?'JSON':f.options
       }));
+      fields=operationalMasterFields(recordType,fields);
       if(recordType==='SHD PM Plan') {
         const checklist=fields.find(f=>f.fieldname==='checklist');
         Object.assign(checklist,{fieldtype:'Table',options:undefined,in_place_edit:true,data:[],
@@ -1766,6 +1842,8 @@
         size:'large',primary_action_label:knowledge?'Lưu bản nháp':'Lưu hồ sơ',
         async primary_action(input) {
           const payload={...input};
+          if(operational&&!masterScope?.apply(payload)){frappe.msgprint('Chọn nguồn được phép và chờ đọc đủ phạm vi trước khi lưu.');return;}
+          if(operational)delete payload.master_scope_status;
           if(knowledge){const scope=knowledgeScopes?.find(row=>row.id===payload.knowledge_scope);if(!scope||['company','customer','site'].some(k=>(payload[k]||null)!==(scope[k]||null))){frappe.msgprint('Chọn phạm vi tri thức được phép trước khi lưu.');return;}delete payload.knowledge_scope;}
           for(const f of catalog[recordType]) {
             if(recordType==='SHD PM Plan'&&f.fieldname==='checklist') {
@@ -1788,6 +1866,7 @@
           await submit('register',{record_type:recordType,values:payload},intent,dialog,refresh);
         }
       },profile);
+      if(operational)masterScope=bindOperationalMaster(dialog,recordType);
       if(knowledge) {
         const select=dialog.get_field('knowledge_scope');dialog.get_primary_btn().prop('disabled',true);
         select.df.onchange=async()=>{const scope=knowledgeScopes?.find(row=>row.id===dialog.get_value('knowledge_scope'));dialog.get_primary_btn().prop('disabled',!scope);for(const k of ['company','customer','site'])await dialog.set_value(k,scope?.[k]||'');};

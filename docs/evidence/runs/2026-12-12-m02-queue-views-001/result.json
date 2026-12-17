@@ -1,0 +1,142 @@
+{
+  "run_id": "2026-12-12-m02-queue-views-001",
+  "task_ids": [
+    "OI-D10",
+    "QV-01",
+    "QV-02",
+    "QV-03",
+    "QV-04",
+    "QV-05"
+  ],
+  "recorded_at": "2026-12-12T19:46:25.684308+07:00",
+  "layer": [
+    "native",
+    "browser",
+    "offline",
+    "documentation"
+  ],
+  "environment": {
+    "site": "shd.localhost",
+    "port": 8000,
+    "bench": "/home/viettrung1404/frappe-bench",
+    "browser": "existing visible Edge via chrome-devtools, background tab13, sequential read-only UI",
+    "viewports": [
+      "desktop restored to original",
+      "390x844"
+    ]
+  },
+  "code_ref": {
+    "sha": "e63fa17115c55c73d48ff143b9be6217116b3dca",
+    "branch": "codex/m02-queue-views",
+    "dirty": true,
+    "diff_sha256": "057694202691226f6340071519dce3d3b85882f8c612c62750b0e8a44a8eac93",
+    "task_source_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/api.py": "056afb43776e6fc4ede99655f7c7b913a3ac0cf43adb3d89271d220c1ea2ace4",
+      "apps/smart_helpdesk/smart_helpdesk/sla.py": "73ba557dd74b657cd561d646405ad6510ae5688bb43e133b4caf3ab43b8616ff",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/modules/intake.js": "d3cce3bd2a1aefea53a4094d572a4c975d96921c0ed672643c0476daf5023e5d",
+      "apps/smart_helpdesk/smart_helpdesk/public/css/modules/intake.css": "b6c7779ddff4056f83bb0afad5fc60cef4c5a552029d50cde33b7cd388b86de5",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/ops.js": "f8b5e5c889f2d80ee16d9684f50c61a6fb26305d955d471f3575e34a575e2b29",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_intake/shd_intake.js": "860dc1575c5b8d8f780ec91ff096cd7ac47873bd4886edd8ba4a3e2b9ed94cfa",
+      "apps/smart_helpdesk/smart_helpdesk/tests/test_b02_queue_views.py": "5073129c3bd0fee55b7a1695e0d3a8f28fb3c04d290499b375fcccaebcd4fcb5"
+    },
+    "preexisting_work": "Other worktree changes preserved; external documentation/workflow-assist edits during turn are not attributed to M02.",
+    "source_frozen_through_browser": true
+  },
+  "native": {
+    "artifact": "native.json",
+    "passed": 29,
+    "failed": 0,
+    "original_code_exact_comparisons": 5,
+    "fixed_time": true,
+    "write_commands_sent": 0
+  },
+  "browser": {
+    "steps": "steps.json",
+    "functional_passed": 11,
+    "product_failures_observed": 0,
+    "illustrated_file_coverage": "2/11 steps; remaining actual captures only in tool/chat history"
+  },
+  "preservation": {
+    "artifact": "data-preservation.json",
+    "tables": 58,
+    "unchanged_tables": 57,
+    "changed_tables": [
+      "User"
+    ],
+    "all_business_scope_sla_stock_accounting_role_tables_unchanged": true,
+    "user_change_explanation": "User table changed during active session; no row-level baseline captured, so exact field-level cause not asserted. No User write code added or user administration actions performed."
+  },
+  "compatibility": {
+    "other_module_source_modified": false,
+    "ops_loader_change": "Only M02 gets new CSS/JS URL; all other controllers retain existing asset URLs",
+    "schema_or_migration_changed": false,
+    "sla_classification_or_deadline_changed": false,
+    "seed_or_business_mutation": false
+  },
+  "results": [
+    {
+      "test_id": "QV-01",
+      "status": "PASS",
+      "actual": "Old source output exactly equal in5fixed-time cases after excluding only additive created_at."
+    },
+    {
+      "test_id": "QV-02",
+      "status": "PASS",
+      "actual": "Global creationDESC/nameASC before pages, same set/facts, no duplicates, whitelist guard."
+    },
+    {
+      "test_id": "QV-03",
+      "status": "PASS",
+      "actual": "Actual Edge selection/search/empty/pagination/detail/history + native combined filters."
+    },
+    {
+      "test_id": "QV-04",
+      "status": "PASS with preservation scope noted",
+      "actual": "Three existing roles same authorized set/facts; Guest denied;57tables unchanged, User changed separately."
+    },
+    {
+      "test_id": "QV-05",
+      "status": "PASS functional / PARTIAL saved images",
+      "actual": "Dropdown correct, mobile no overflow, M03 smoke passed;2screenshots saved, all steps captured inline."
+    }
+  ],
+  "retained_tool_findings": [
+    "Initial reload retained old fixed-URL module asset; M02-only loader version resolves cache without changing other controller URLs.",
+    "Select fill requires option text, not value; initial newest/Received value attempts failed before label-based success.",
+    "After detail rerender old element UIDs were stale; no app mutation; fresh snapshot used.",
+    "Mobile emulation reload requires waiting for controller; first capture was loading and not used for layout PASS.",
+    "Screenshot filePath rejected even within supplied workspace; PNG content exports exceeded64000byte auto-review limit. No limit bypass attempted; two existing JPEG captures fit under limit and were saved."
+  ],
+  "limitations": [
+    "No new Request/triage/stock/finance/PM mutation executed; presentation task is read-only.",
+    "No full M01–M10 or legacy Desk browser replay; default SLA source compatibility and M03 smoke establish bounded regression.",
+    "Design lint package absent; reused existing M02tokens; no package installed.",
+    "Full screenshot-file coverage blocked by tool path and payload limits; functional browser results and inline captures remain."
+  ],
+  "overall_status": "PASS functionality; PARTIAL screenshot-file evidence",
+  "started_at": "2026-12-12T19:40:16.708153+07:00",
+  "finished_at": "2026-12-12T19:47:00.883891+07:00",
+  "commands": [
+    {
+      "command": "read-only native test_b02_queue_views.run + old-source output comparison at fixed now",
+      "exit_code": 0,
+      "result": "native.json"
+    },
+    {
+      "command": "node --check intake.js; node --check ops.js; node --check shd_intake.js",
+      "exit_code": 0
+    },
+    {
+      "command": "Python ast parse api.py/sla.py/test_b02_queue_views.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ]
+}

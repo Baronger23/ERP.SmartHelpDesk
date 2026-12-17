@@ -106,3 +106,15 @@ command cũ; mở form trả Promise và lỗi phải được thông báo. Link
 không cần input; giá trị ID vẫn ở model. Chi tiết đóng và tiến trình ở Lịch sử;
 menu native list vẫn còn. Nhãn máy/người/thời gian phục vụ nhận diện, không
 rename chứng từ. Kết quả/giới hạn kiểm ở [tracker](../../delivery/README.md).
+
+
+## Hai cách xem hàng đợi — OI-D10
+
+Theo [OI-D10](../../decisions/operations-input-assist.md), mặc định Ưu tiên SLA
+vẫn xếp theo mức khẩn SLA và deadline còn nghĩa vụ. Dropdown SLA theo cùng
+thứ tự; không là các bước tuần tự hoặc mức Urgent/High/Medium/Low.
+Mới tạo nhất xếp creation giảm dần (name tăng dần khi bằng mốc), trước phân
+trang phía server. Mới tiếp nhận — chưa phân loại lọc `status=Received`, tách
+khỏi SLA. Chưa có hạn không được coi đạt SLA; ca Waiting có thể vẫn quá hạn.
+API thêm `sort_order` optional (`sla` mặc định, `newest`) và trường `created_at`
+ISO. Payload/validation command, scope, deadline và dữ liệu seed giữ nguyên.

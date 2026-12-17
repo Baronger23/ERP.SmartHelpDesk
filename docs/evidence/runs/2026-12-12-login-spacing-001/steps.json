@@ -1,0 +1,103 @@
+[
+  {
+    "case_id": "LOGIN-DESKTOP",
+    "actor": "Guest",
+    "route": "/login?redirect-to=/app-entry",
+    "site": "shd.localhost",
+    "host": "login-preview.localhost:8000",
+    "business_purpose": "Hiển thị màn đăng nhập sát mép trên, đọc/nhập được form trong viewport",
+    "action": "Mở login Guest và kiểm viewport 1451x690",
+    "expected": "Layout top0, wrapper padding-top0, không overflow ngang",
+    "actual": {
+      "actor": "Guest",
+      "site": "shd.localhost",
+      "viewport": {
+        "width": 1451,
+        "height": 690
+      },
+      "layout_top": 0,
+      "layout_height": 690.4000244140625,
+      "wrapper_padding_top": "0px",
+      "scroll_width": 1451,
+      "client_width": 1451,
+      "scroll_height": 690,
+      "rules": [
+        {
+          "selector": "body .page-content-wrapper",
+          "padding": "",
+          "paddingTop": "60px",
+          "url": "http://login-preview.localhost:8000/assets/frappe/dist/css/login.bundle.MVBXPBS4.css"
+        },
+        {
+          "selector": "body .page-content-wrapper",
+          "padding": "",
+          "paddingTop": "0px",
+          "url": "http://login-preview.localhost:8000/assets/frappe/dist/css/login.bundle.MVBXPBS4.css"
+        },
+        {
+          "selector": "body:has(.shd-login-layout) .page-content-wrapper",
+          "padding": "",
+          "paddingTop": "0px",
+          "url": "http://login-preview.localhost:8000/assets/smart_helpdesk/css/workspaces.css?v=login-2"
+        }
+      ],
+      "css": [
+        "http://login-preview.localhost:8000/assets/smart_helpdesk/css/workspaces.css?v=login-2"
+      ],
+      "credentialFieldsFilled": false
+    },
+    "status": "PASS",
+    "screenshot": "screenshots/02-after-desktop.jpg",
+    "document_ids": []
+  },
+  {
+    "case_id": "LOGIN-390",
+    "actor": "Guest",
+    "route": "/login?redirect-to=/app-entry",
+    "site": "shd.localhost",
+    "host": "login-preview.localhost:8000",
+    "business_purpose": "Hiển thị màn đăng nhập sát mép trên, đọc/nhập được form trong viewport",
+    "action": "Mở login Guest và kiểm viewport 390x844",
+    "expected": "Layout top0, wrapper padding-top0, không overflow ngang",
+    "actual": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "layout_top": 0,
+      "padding_top": "0px",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "story_height": 235,
+      "form_height": 892,
+      "form_present": true
+    },
+    "status": "PASS",
+    "screenshot": "screenshots/03-after-390.jpg",
+    "document_ids": []
+  },
+  {
+    "case_id": "LOGIN-320",
+    "actor": "Guest",
+    "route": "/login?redirect-to=/app-entry",
+    "site": "shd.localhost",
+    "host": "login-preview.localhost:8000",
+    "business_purpose": "Hiển thị màn đăng nhập sát mép trên, đọc/nhập được form trong viewport",
+    "action": "Mở login Guest và kiểm viewport 320x568",
+    "expected": "Layout top0, wrapper padding-top0, không overflow ngang",
+    "actual": {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "layout_top": 0,
+      "padding_top": "0px",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "form_present": true
+    },
+    "status": "PASS",
+    "screenshot": "screenshots/04-after-320.jpg",
+    "document_ids": []
+  }
+]

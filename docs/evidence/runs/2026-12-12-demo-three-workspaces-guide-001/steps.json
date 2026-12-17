@@ -1,0 +1,158 @@
+[
+  {
+    "case_id": "CUSTOMER-01",
+    "step_id": "CUSTOMER-01",
+    "observed_at": "2026-12-12T13:16:01.597Z",
+    "actor": "Customer",
+    "route": "/customer#new",
+    "business_purpose": "Form có Địa điểm, Thiết bị, Nội dung yêu cầu và nút Gửi yêu cầu",
+    "action": "Mở + Gửi yêu cầu; không gửi",
+    "expected": "Form có Địa điểm, Thiết bị, Nội dung yêu cầu và nút Gửi yêu cầu",
+    "actual": "Form đúng các trường; giới hạn nội dung 140 ký tự",
+    "status": "PASS",
+    "document_ids": {},
+    "screenshot": "screenshots/customer-new.jpg"
+  },
+  {
+    "case_id": "CUSTOMER-02",
+    "step_id": "CUSTOMER-02",
+    "observed_at": "2026-12-12T13:16:33.247Z",
+    "actor": "Customer",
+    "route": "/customer#new",
+    "business_purpose": "Danh sách máy thuộc site vừa chọn",
+    "action": "Chọn Nhà máy sản xuất An Phúc; không gửi",
+    "expected": "Danh sách máy thuộc site vừa chọn",
+    "actual": "Có MNK-01-01, MNK-01-03, TDC-01-02; máy đầu danh sách không mặc nhiên là máy đã chọn cho câu chuyện",
+    "status": "PASS",
+    "document_ids": {},
+    "screenshot": "screenshots/customer-machine-selected.jpg"
+  },
+  {
+    "case_id": "OPS-01",
+    "step_id": "OPS-01",
+    "observed_at": "2026-12-12T13:16:01.866Z",
+    "actor": "Dispatcher",
+    "route": "/ops?module=M02",
+    "business_purpose": "Có nút theo trạng thái và menu Thao tác khác",
+    "action": "Mở yêu cầu đang xử lý",
+    "expected": "Có nút theo trạng thái và menu Thao tác khác",
+    "actual": "Có Tạo gói công việc, Thao tác khác, tiến trình và thông tin nguồn",
+    "status": "PASS",
+    "document_ids": {
+      "request": "st4g735599"
+    },
+    "screenshot": "screenshots/ops-request.jpg"
+  },
+  {
+    "case_id": "TECH-01",
+    "step_id": "TECH-01",
+    "observed_at": "2026-12-12T13:16:01.723Z",
+    "actor": "Technician",
+    "route": "/tech?view=work&work_order_id=70g7gql4qa",
+    "business_purpose": "Chọn nghiệp vụ từ Thao tác rồi Ghi nhận",
+    "action": "Mở Ghi nhận thực hiện; không gửi",
+    "expected": "Chọn nghiệp vụ từ Thao tác rồi Ghi nhận",
+    "actual": "Đã xem form chọn thao tác; danh sách phụ thuộc trạng thái lượt",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "70g7gql4qa"
+    },
+    "screenshot": "screenshots/tech-action.jpg"
+  },
+  {
+    "case_id": "TECH-02",
+    "step_id": "TECH-02",
+    "observed_at": "2026-12-12T13:16:33.357Z",
+    "actor": "Technician",
+    "route": "/tech?view=work&work_order_id=70g7gql4qa",
+    "business_purpose": "Có tiêu chí, thông số và giá trị đo",
+    "action": "Chọn Xác nhận khôi phục; không gửi",
+    "expected": "Có tiêu chí, thông số và giá trị đo",
+    "actual": "Có Kết quả / tiêu chí thử máy, Tên thông số đo, Giá trị đo; không có trường đơn vị riêng",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "70g7gql4qa"
+    },
+    "screenshot": "screenshots/tech-restore-form.jpg"
+  },
+  {
+    "case_id": "OPS-02",
+    "step_id": "OPS-02",
+    "observed_at": "2026-12-12T13:16:33.460Z",
+    "actor": "Dispatcher",
+    "route": "/ops?module=M02",
+    "business_purpose": "Nguồn được kế thừa, nhập phạm vi",
+    "action": "Mở Tạo gói công việc rồi đóng; không gửi",
+    "expected": "Nguồn được kế thừa, nhập phạm vi",
+    "actual": "Có Phạm vi công việc, Tùy chọn gói công việc và Ghi nhận",
+    "status": "PASS",
+    "document_ids": {
+      "request": "st4g735599"
+    },
+    "screenshot": "screenshots/ops-create-work-dialog.jpg"
+  },
+  {
+    "case_id": "OPS-03",
+    "step_id": "OPS-03",
+    "observed_at": "2026-12-12T13:17:54.728Z",
+    "actor": "Dispatcher",
+    "route": "/ops?module=M04",
+    "business_purpose": "Đúng model/serial/site, có nhóm công việc và PM",
+    "action": "Tìm MNK-01-01 và mở hồ sơ",
+    "expected": "Đúng model/serial/site, có nhóm công việc và PM",
+    "actual": "MP Air-45, MP-2026-00001, Nhà máy sản xuất An Phúc; Công việc/Bảo trì/Bất thường/Hồ sơ",
+    "status": "PASS",
+    "document_ids": {
+      "equipment_code": "MNK-01-01"
+    },
+    "screenshot": "screenshots/ops-equipment-profile.jpg"
+  },
+  {
+    "case_id": "TECH-03",
+    "step_id": "TECH-03",
+    "observed_at": "2026-12-12T13:17:54.849Z",
+    "actor": "Technician",
+    "route": "/tech?view=work&work_order_id=de2i1v11lo",
+    "business_purpose": "Checklist nằm trong chi tiết công việc ở Tech",
+    "action": "Mở WO PM được giao; không bắt đầu hoặc ghi kết quả",
+    "expected": "Checklist nằm trong chi tiết công việc ở Tech",
+    "actual": "Có bảng Checklist bảo trì; chưa ghi nhận, đúng phạm vi công việc KTV",
+    "status": "PASS",
+    "document_ids": {
+      "work_order": "de2i1v11lo"
+    },
+    "screenshot": "screenshots/tech-pm-detail.jpg"
+  },
+  {
+    "case_id": "OPS-04",
+    "step_id": "OPS-04",
+    "observed_at": "2026-12-12T13:18:28.430Z",
+    "actor": "Dispatcher",
+    "route": "/ops?module=M08",
+    "business_purpose": "Mở nhóm nguồn từ KPI",
+    "action": "Mở KPI rồi bấm ô SLA phản hồi",
+    "expected": "Mở nhóm nguồn từ KPI",
+    "actual": "Có Chi tiết nguồn, Chỉ số/Nhóm nguồn, link về Request và phân trang",
+    "status": "PASS",
+    "document_ids": {
+      "request": "st4g735599"
+    },
+    "screenshot": "screenshots/ops-kpi-source.jpg"
+  },
+  {
+    "case_id": "OPS-05",
+    "step_id": "OPS-05",
+    "observed_at": "2026-12-12T13:19:32.256Z",
+    "actor": "Dispatcher",
+    "route": "/ops?module=M02",
+    "business_purpose": "Form có ưu tiên, căn cứ, owner và hợp đồng gợi ý",
+    "action": "Lọc Mới tiếp nhận, tìm Request và mở Phân loại; không gửi",
+    "expected": "Form có ưu tiên, căn cứ, owner và hợp đồng gợi ý",
+    "actual": "Đã thấy đúng form; hợp đồng Nhà máy sản xuất An Phúc được gợi ý",
+    "status": "PASS",
+    "document_ids": {
+      "request": "cusslgi3h8"
+    },
+    "screenshot": "screenshots/ops-triage-form.jpg"
+  }
+]

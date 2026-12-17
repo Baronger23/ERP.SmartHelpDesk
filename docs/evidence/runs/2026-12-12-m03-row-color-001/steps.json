@@ -1,0 +1,165 @@
+{
+  "run_id": "2026-12-12-m03-row-color-001",
+  "steps": [
+    {
+      "case_id": "DT-08",
+      "step_id": "diagnosis",
+      "screenshot": "screenshots/01-before-white.jpg",
+      "actor": "demo.ops.dispatch.1@example.invalid",
+      "role": "AIS Dispatcher",
+      "screen": "/ops?module=M03",
+      "business_purpose": "Xác định vì sao tiêu đề công việc biến mất.",
+      "action": "Mở Tác nghiệp KTV, đọc computed style.",
+      "expected": "Tái hiện chữ trắng trên nền trắng.",
+      "actual": "12 dòng; tiêu đề và dòng rgb(255,255,255), nền trắng.",
+      "status": "PASS",
+      "excluded_from_acceptance": false,
+      "document_ids": [
+        "70g7gql4qa"
+      ],
+      "at": "2026-12-12T20:08:58.595+07:00"
+    },
+    {
+      "case_id": "DT-08",
+      "step_id": "tech",
+      "screenshot": "screenshots/02-tech.jpg",
+      "actor": "demo.ops.dispatch.1@example.invalid",
+      "role": "AIS Dispatcher",
+      "screen": "/ops?module=M03",
+      "business_purpose": "Nhận diện công việc kỹ thuật trước khi mở.",
+      "action": "Sau cập nhật CSS, chọn Tác nghiệp KTV.",
+      "expected": "Tiêu đề tối trên nền trắng.",
+      "actual": "12 dòng; các tiêu đề đo được rgb(15,23,42).",
+      "status": "PASS",
+      "excluded_from_acceptance": false,
+      "document_ids": [
+        "70g7gql4qa"
+      ],
+      "at": "2026-12-12T20:10:37.718+07:00"
+    },
+    {
+      "case_id": "DT-08",
+      "step_id": "hover",
+      "screenshot": "screenshots/03-hover.jpg",
+      "actor": "demo.ops.dispatch.1@example.invalid",
+      "role": "AIS Dispatcher",
+      "screen": "/ops?module=M03",
+      "business_purpose": "Rê chuột vẫn đọc được tên việc.",
+      "action": "Hover dòng Lỗi máy nén bằng công cụ browser.",
+      "expected": "Chữ tối, nền sáng.",
+      "actual": "hover=true; chữ rgb(15,23,42), nền rgb(248,250,252).",
+      "status": "PASS",
+      "excluded_from_acceptance": false,
+      "document_ids": [
+        "70g7gql4qa"
+      ],
+      "at": "2026-12-12T20:10:46.819+07:00"
+    },
+    {
+      "case_id": "DT-08",
+      "step_id": "acceptance",
+      "screenshot": "screenshots/04-acceptance.jpg",
+      "actor": "demo.ops.dispatch.1@example.invalid",
+      "role": "AIS Dispatcher",
+      "screen": "/ops?module=M03",
+      "business_purpose": "Tìm đúng ca cần nghiệm thu.",
+      "action": "Chọn Nghiệm thu.",
+      "expected": "Tiêu đề hiện rõ trên nền trắng.",
+      "actual": "6 dòng có chữ rgb(15,23,42).",
+      "status": "PASS",
+      "excluded_from_acceptance": false,
+      "document_ids": [
+        "d64rjefg9b"
+      ],
+      "at": "2026-12-12T20:10:58.170+07:00"
+    },
+    {
+      "case_id": "DT-08",
+      "step_id": "history",
+      "screenshot": "screenshots/05-history.jpg",
+      "actor": "demo.ops.dispatch.1@example.invalid",
+      "role": "AIS Dispatcher",
+      "screen": "/ops?module=M03",
+      "business_purpose": "Tra lại công việc đã kết thúc.",
+      "action": "Chọn Lịch sử gói.",
+      "expected": "Tiêu đề hiện rõ trên nền trắng.",
+      "actual": "12 dòng có chữ rgb(15,23,42).",
+      "status": "PASS",
+      "excluded_from_acceptance": false,
+      "document_ids": [
+        "dqj7vjin5m"
+      ],
+      "at": "2026-12-12T20:10:59.209+07:00"
+    },
+    {
+      "case_id": "DT-08",
+      "step_id": "detail",
+      "screenshot": "screenshots/06-detail.jpg",
+      "actor": "demo.ops.dispatch.1@example.invalid",
+      "role": "AIS Dispatcher",
+      "screen": "/ops?module=M03",
+      "business_purpose": "Đọc hồ sơ của công việc vừa chọn.",
+      "action": "Mở dòng đầu lịch sử, không bấm hành động ghi.",
+      "expected": "Chi tiết đúng công việc.",
+      "actual": "Hiện Bảo trì BT-20-02 · hạn gốc 21/11/2026, kết quả và nghiệm thu.",
+      "status": "PASS",
+      "excluded_from_acceptance": false,
+      "document_ids": [
+        "dqj7vjin5m"
+      ],
+      "at": "2026-12-12T20:11:09.276+07:00"
+    },
+    {
+      "case_id": "DT-08",
+      "step_id": "selected",
+      "screenshot": "screenshots/07-selected.jpg",
+      "actor": "demo.ops.dispatch.1@example.invalid",
+      "role": "AIS Dispatcher",
+      "screen": "/ops?module=M03",
+      "business_purpose": "Quay về vẫn nhận diện được dòng đã chọn.",
+      "action": "Bấm Danh sách và focus dòng đã chọn.",
+      "expected": "Chữ tối trên nền chọn sáng.",
+      "actual": "visible=true, focused=true; chữ rgb(15,23,42), nền rgb(239,246,255).",
+      "status": "PASS",
+      "excluded_from_acceptance": false,
+      "document_ids": [
+        "dqj7vjin5m"
+      ],
+      "at": "2026-12-12T20:11:28.745+07:00"
+    },
+    {
+      "case_id": "DT-08",
+      "step_id": "mobile-precondition",
+      "screenshot": "screenshots/08-mobile.jpg",
+      "actor": "demo.ops.dispatch.1@example.invalid",
+      "role": "AIS Dispatcher",
+      "screen": "/ops?module=M03",
+      "business_purpose": "Xác minh đúng tab sau khi đổi viewport.",
+      "action": "Emulate390×844; kiểm active tab trước khi kết luận.",
+      "expected": "Lịch sử gói được giữ để kiểm màu.",
+      "actual": "Mobile emulation reload về Lịch điều phối, rows lịch sử=0; ảnh loại khỏi acceptance màu lịch sử.",
+      "status": "NOT RUN",
+      "excluded_from_acceptance": true,
+      "document_ids": [],
+      "at": "2026-12-12T20:11:36.755+07:00"
+    },
+    {
+      "case_id": "DT-08",
+      "step_id": "mobile-history",
+      "screenshot": "screenshots/09-mobile-history.jpg",
+      "actor": "demo.ops.dispatch.1@example.invalid",
+      "role": "AIS Dispatcher",
+      "screen": "/ops?module=M03",
+      "business_purpose": "Đọc tên công việc trên màn nhỏ.",
+      "action": "Mở Lịch sử gói sau reload, đợi12dòng.",
+      "expected": "Tiêu đề rõ và không tràn ngang.",
+      "actual": "12 dòng chữ tối, viewport390/scrollWidth390.",
+      "status": "PASS",
+      "excluded_from_acceptance": false,
+      "document_ids": [
+        "dqj7vjin5m"
+      ],
+      "at": "2026-12-12T20:12:07.077+07:00"
+    }
+  ]
+}

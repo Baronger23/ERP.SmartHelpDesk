@@ -1,0 +1,102 @@
+diff --git a/README.md b/README.md
+index cef6f8a..2a87a4a 100644
+--- a/README.md
++++ b/README.md
+@@ -47,12 +47,18 @@ worker. Lệnh `bench serve` chỉ bật web, không thay cho toàn bộ nhóm p
+ 
+ **3. Mở Edge và truy cập:**
+ 
+-- [Smart Helpdesk cho nhân viên](http://shd.localhost:8000/desk/smart-helpdesk).
++- [Không gian vận hành](http://shd.localhost:8000/ops).
++- [Công việc, trợ lý và tri thức cho kỹ thuật viên](http://shd.localhost:8000/tech).
+ - [Cổng khách hàng](http://shd.localhost:8000/customer).
+-- Mở thẳng [M02](http://shd.localhost:8000/desk/shd-intake),
+-  [M03](http://shd.localhost:8000/desk/shd-dispatch),
+-  [M04](http://shd.localhost:8000/desk/shd-maintenance) hoặc
+-  [M08](http://shd.localhost:8000/desk/shd-kpi).
++- Mở thẳng [M02](http://shd.localhost:8000/ops?module=M02),
++  [M03](http://shd.localhost:8000/ops?module=M03),
++  [M04](http://shd.localhost:8000/ops?module=M04) hoặc
++  [M08](http://shd.localhost:8000/ops?module=M08), theo quyền tài khoản.
++
++[Đăng nhập chung](http://shd.localhost:8000/login) tự chuyển đến khu vực theo
++vai trò. Quản lý vào Tech và có nút chuyển sang vận hành; kỹ thuật viên thuần
++chỉ dùng Tech. URL Desk cũ chuyển về khu vực được phép. Không cần đặt lại tài
++khoản hoặc nạp demo để dùng giao diện mới.
+ 
+ Đăng nhập bằng tài khoản và mật khẩu đang dùng trên site; không đặt lại mật
+ khẩu để khởi động. Các site thử `shd-test.*` là dữ liệu riêng, không phải site chính.
+@@ -81,6 +87,24 @@ liệu. Không cần chạy lại `new-site`, `install-app`, seed demo hay runne
+   bench start
+   ```
+ 
++### Sau khi pull bản cập nhật trên site hiện có
++
++Trong thư mục Bench ở Ubuntu, sao lưu trước rồi đồng bộ app/metadata và assets:
++
++```bash
++bench --site shd.localhost backup --with-files
++env/bin/pip install -e apps/smart_helpdesk
++bench --site shd.localhost migrate
++bench build --app smart_helpdesk
++bench --site shd.localhost clear-cache
++bench --site shd.localhost clear-website-cache
++```
++
++Nếu Bench đã chạy, dùng lại phiên đó và tải lại trang. Nếu chưa chạy, dùng bước
++khởi động ở trên. `migrate` đồng bộ cả Page roles của bản mới; không chạy
++`new-site`, seed hoặc runner dựng lại site để cập nhật. Bằng chứng local và
++giới hạn kiểm gần nhất nằm trong [delivery tracker](docs/delivery/README.md).
++
+ ### Cài mới Bench và site
+ 
+ Phần dưới dành cho môi trường chưa có Bench/site, không phải các bước khởi
+@@ -116,7 +140,7 @@ bench --site shd.localhost migrate
+ bench start
+ ```
+ 
+-Mở [workspace Smart Helpdesk](http://shd.localhost:8000/desk/smart-helpdesk),
++Mở [Smart Helpdesk](http://shd.localhost:8000/app-entry),
+ đăng nhập `Administrator` bằng mật khẩu đã đặt lúc tạo site (`admin` chỉ là
+ giá trị trong ví dụ cài mới ở trên), dùng **Tạo hồ sơ** và **Thao tác nghiệp vụ**.
+ Cài đặt xong, bench có các DocType SHD gồm Agent Run/Step/Checkpoint/Proposal/Approval/Receipt/Draft và Knowledge Generation/Chunk, workspace Smart Helpdesk và 8 vai trò AIS.
+diff --git a/docs/delivery/README.md b/docs/delivery/README.md
+index 39aacce..bf10c38 100644
+--- a/docs/delivery/README.md
++++ b/docs/delivery/README.md
+@@ -167,6 +167,35 @@ run này. Probe HTTP của lượt nạp trước chưa phát hiện được v
+ JavaScript ở `/desk`. Kết nối Edge MCP không phản hồi nên dùng phiên Edge thử
+ riêng qua Playwright; giới hạn điều khiển tab hiện có được giữ trong evidence.
+ 
++## Đồng bộ develop và chạy local — 12/12/2026
++
++Đã pull fast-forward `develop` từ `2bbbc4a` lên `e63fa17` (13 commit), bao gồm
++portal tại `4fd4bd5`; working tree trước tác vụ sạch. Nhánh làm việc local
++`codex/develop-local-start-2026-12-12` giữ source sản phẩm đúng bản develop,
++chỉ thêm hướng dẫn vận hành và [bằng chứng lần chạy](../evidence/runs/2026-12-12-develop-local-start-001/result.json).
++
++Bench WSL/site `shd.localhost:8000` được dùng lại; đã backup DB/public/private
++files, cài lại editable app, migrate metadata/Page roles, build assets và xóa
++cache. Không dựng lại site hoặc seed. Đăng nhập chung `/login`, vận hành `/ops`,
++kỹ thuật `/tech`, khách `/customer`; Desk cũ chuyển về khu vực theo vai trò.
++README hằng ngày đã cập nhật route và lệnh cập nhật site hiện có.
++
++Native/HTTP smoke đạt **591 checks**: 39 actor native phủ tám AIS role,
++đăng nhập HTTP bảy vai trò có credential tổng hợp hiện có, mười module cho
++quản lý, route từ chối, bootstrap, legacy redirect và 24 asset. Reviewer đã
++kiểm native; không có credential riêng cho HTTP, không đặt lại mật khẩu.
++23 Python tests, 414 form, 23 display, 54 navigation, 14 knowledge-family,
++10 async-price checks và syntax 22 JS thay đổi đạt; checker31tài liệu đạt.
++Lỗi reporter ghi HTTP200 đè trường PASS của24asset đã sửa từ kết quả request
++gốc, giữ file ban đầu; không phải lỗi sản phẩm và không chạy lại giao dịch.
++
++58/59 fingerprint không đổi, gồm toàn bộ SHD/kho/kế toán/auth/identity đã chụp.
++`Has Role` thay đổi đúng Page policy:11 assignment thêm,15 bỏ; đối chiếu backup
++cho thấy **User role assignments giữ nguyên**. Kết nối Edge bằng MCP autoConnect
++hai lần và endpoint WebSocket của cùng phiên đều timeout; browser/screenshot
++giữ **BLOCKED**, không suy UI UAT hoặc production PASS từ native/HTTP. Runtime
++đang phục vụ, run tổng thể PARTIAL vì thiếu lớp browser; không commit/push.
++
+ ## Rà soát nhập liệu M02/M03/M04/M08 — 11/12/2026
+ 
+ Đã khảo sát chỉ đọc trên `shd.localhost:8000` và đối chiếu source/runtime trong

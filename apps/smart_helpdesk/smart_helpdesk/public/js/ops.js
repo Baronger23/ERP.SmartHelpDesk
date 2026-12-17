@@ -250,9 +250,9 @@ frappe.ready(async () => {
       const controller = {M02:'intake',M03:'dispatch',M04:'maintenance',M08:'kpi'}[moduleId];
       frappe.pages[activeRoute] ||= {};
       if (moduleId === 'M02' || moduleId === 'M03') {
-        await frappe.require('/assets/smart_helpdesk/css/modules/' + controller + '.css?v=workspace-3.css');
+        await frappe.require('/assets/smart_helpdesk/css/modules/' + controller + '.css?v=' + (moduleId === 'M02' ? 'm02-queue-views-1.css' : 'm03-row-color-1.css'));
       }
-      await frappe.require('/assets/smart_helpdesk/js/modules/' + controller + '.js?v=workspace-1.js');
+      await frappe.require('/assets/smart_helpdesk/js/modules/' + controller + '.js?v=' + (moduleId === 'M02' ? 'm02-queue-views-1.js' : 'workspace-1.js'));
       frappe.pages[activeRoute].on_page_load(host);
     }
   } catch (error) { showError(error); }

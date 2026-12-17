@@ -1,0 +1,192 @@
+{
+  "run_id": "2026-12-12-dispatcher-master-fix-001",
+  "started_at": "2026-12-12T12:26:25.223Z",
+  "finished_at": "2026-12-12T12:45:33.802Z",
+  "task_ids": [
+    "OI-D09",
+    "MF-01",
+    "MF-02",
+    "MF-03",
+    "MF-04",
+    "MF-05"
+  ],
+  "code_ref": {
+    "base_sha": "e63fa17",
+    "branch": "codex/m02-queue-views",
+    "dirty": true,
+    "patch_ref": "source.patch",
+    "sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js": "defcacc59da32cafa3d72f3d22e59b6e65bb2523176ceb45adee3f96746512f5",
+      "apps/smart_helpdesk/smart_helpdesk/workflow_assist.py": "d635412eb3b46abaae5946296a7cbdef57b14120fd01874c655987aacb39f0b6",
+      "scripts/tests/check_purchase_supply_dialog.cjs": "38e13977188252da4831f831fc68e80c37dde7388d300b5be20417646c743fcb"
+    },
+    "existing_work": "Preserved earlier README/tracker and sync/diagnosis evidence",
+    "branch_at_start": "codex/develop-local-start-2026-12-12",
+    "branch_at_finish": "codex/m02-queue-views",
+    "product_patch_ref": "product.patch",
+    "concurrent_work": "Another workspace task switched the shared checkout to codex/m02-queue-views and changed M02 files during this task. Preserved all of that work; this task validates only the three listed source/test files and M04 behavior.",
+    "task_source_still_matches_verified_hashes": {
+      "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js": true,
+      "apps/smart_helpdesk/smart_helpdesk/workflow_assist.py": true,
+      "scripts/tests/check_purchase_supply_dialog.cjs": true
+    }
+  },
+  "layer": [
+    "offline",
+    "native",
+    "http",
+    "browser",
+    "documentation"
+  ],
+  "environment": {
+    "main_site": "shd.localhost",
+    "main_port": 8000,
+    "native_test_site": "shd-test.details-regression-1212.localhost",
+    "final_browser_site": "shd-test.details-regression-1212.localhost",
+    "final_browser_port": 8014,
+    "browser": "Existing visible Edge via chrome-devtools MCP, background same-profile task tabs",
+    "runtime": "Existing WSL Ubuntu Bench, Frappe16.33.1/ERPNext16.34.2"
+  },
+  "commands": [
+    {
+      "command": "node --check apps/smart_helpdesk/smart_helpdesk/public/js/operations.js",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/tests/check_purchase_supply_dialog.cjs",
+      "exit_code": 0,
+      "checks": 442
+    },
+    {
+      "command": "python -B -m unittest discover -s scripts/tests -p 'test_*.py'",
+      "exit_code": 0,
+      "checks": 23
+    },
+    {
+      "command": "native_checks.py via Bench Python on existing synthetic site",
+      "exit_code": 0,
+      "checks": 24,
+      "artifact": "native.json"
+    },
+    {
+      "command": "bench build --app smart_helpdesk; clear cache for main/test",
+      "exit_code": 0,
+      "artifact": "build.log"
+    },
+    {
+      "command": "chrome-devtools UI creation and source verification",
+      "artifact": "steps.json"
+    },
+    {
+      "command": "verify_isolated_browser.py",
+      "exit_code": 0,
+      "artifact": "isolated-browser-native.json"
+    },
+    {
+      "command": "retire_qa_records.py: guarded audited revoke on task-owned records only",
+      "exit_code": 0,
+      "artifact": "qa-retirement.json"
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 1,
+      "artifact": "docs-check.log",
+      "actual": "Final full-repository documentation checker fails on a missing M02 queue-views evidence link introduced by concurrent work; M04 evidence references exist. Earlier checker passed before that concurrent change."
+    }
+  ],
+  "results": [
+    {
+      "id": "MF-01",
+      "status": "PASS",
+      "expected": "Dispatcher opens both supported forms without native catalog Read/Select",
+      "actual": "Both forms opened with native Company/Customer permissions still false; context inherited from source"
+    },
+    {
+      "id": "MF-02",
+      "status": "PASS",
+      "expected": "Source inheritance and clearing/races/forged client payloads fail closed",
+      "actual": "442 offline form assertions including28 added checks; main read-only clear test, PM owner selection and actual creation passed"
+    },
+    {
+      "id": "MF-03",
+      "status": "PASS",
+      "expected": "Equipment Active and PM Draft, correct actor/scope,zero threshold,idempotency",
+      "actual": "24 rollback native checks and final isolated browser/DB verification passed",
+      "artifacts": [
+        "native.json",
+        "isolated-browser-native.json"
+      ]
+    },
+    {
+      "id": "MF-04",
+      "status": "PASS",
+      "expected": "Other roles, Guest, read-only, cross-customer and forged scope denied",
+      "actual": "Native command/read guards and offline payload/race assertions passed"
+    },
+    {
+      "id": "MF-05-INITIAL",
+      "status": "FAIL",
+      "expected": "Browser writes occur on the intended synthetic site",
+      "actual": "Port8000 served shd.localhost despite the test hostname. Two QA records were created on main. Both subsequently Revoked through existing audited command; no history deleted.",
+      "artifact": "qa-retirement.json"
+    },
+    {
+      "id": "MF-05-FINAL",
+      "status": "PASS",
+      "expected": "Explicit site binding, actual site check before writes,preservation and runtime restoration",
+      "actual": "Final port8014 bound to synthetic site, bootstrap.sitename asserted before writes;51tables existing-row hashes unchanged after excluding two creates/receipts/events. Test maintenance restored on; scheduler stayed disabled; task web server stopped.",
+      "artifact": "isolated-browser-native.json"
+    }
+  ],
+  "validation_history": [
+    {
+      "status": "FAIL",
+      "layer": "offline harness",
+      "actual": "Initial PM mock omitted COMMON scope/service_owner fields. Updated mock to shipped master_catalog schema;442 assertions subsequently passed."
+    },
+    {
+      "status": "FAIL",
+      "layer": "verification harness",
+      "actual": "Initial browser read-back used the intended test DB and found no rows; exposed actual-site mismatch. A later read-back used an invalid direct WO.equipment column; corrected to Request/Incident/PM references before any retirement writes."
+    },
+    {
+      "status": "RETRY",
+      "layer": "browser harness",
+      "actual": "Transient cur_dialog animation/result navigation races and one interrupted login handled by waiting for visible page readiness; no duplicate business submit."
+    }
+  ],
+  "incident": {
+    "site_alias_mismatch": true,
+    "main_equipment": "t2u5r5ntfk",
+    "main_plan": "tjos8vrpjp",
+    "resolution": "REVOKED_WITH_AUDIT_RETAINED",
+    "protected_tables_unchanged_on_retirement": true,
+    "audit_retained": true,
+    "remaining_main_records": "Two task-owned QA records remain Revoked with their create/revoke audit history"
+  },
+  "final_test_records": {
+    "equipment": "16ru21qjgb",
+    "plan": "1p15i89pe4",
+    "commands": [
+      "794f36456ecee3a0e39a257ac06749327db5732483259fe1dbe450991ab6812e",
+      "5961f5a2c0c83fc16b50c77fb96fe883ef81bf3841e2cdc439f0e600fb223edd"
+    ],
+    "events": [
+      "1p1aac8qp9",
+      "16s5kuobao"
+    ]
+  },
+  "steps_ref": "steps.json",
+  "limitations": [
+    "Initial site-isolation failure remains part of this run; overall run is not claimed PASS.",
+    "Targeted form/create verification only; no full M04 lifecycle, PM activation/scheduler, responsive/accessibility or production UAT.",
+    "Test helper had socket.io404/namespace errors; form HTTP commands succeeded. Main read-only tab had no console errors. Realtime is not accepted by this run.",
+    "Native fingerprints cover51 SHD/selected stock/accounting/auth/role tables, not every ERP table. Main site had parallel user activity; no whole-main-site unchanged claim.",
+    "No native permission, role, schema, core Frappe/ERPNext or command write-interface changes.",
+    "Final docs checker is blocked by concurrent M02 evidence link: docs/evidence/runs/2026-12-12-m02-queue-views-001/result.json. No result fabricated or concurrent docs reverted."
+  ],
+  "functional_status": "PASS",
+  "incident_status": "MITIGATED_WITH_AUDIT",
+  "overall_status": "PARTIAL",
+  "documentation_status": "BLOCKED_BY_CONCURRENT_M02_EVIDENCE_LINK"
+}

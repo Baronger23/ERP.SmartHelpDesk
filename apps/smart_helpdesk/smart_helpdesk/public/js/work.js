@@ -3,9 +3,13 @@ frappe.ready(async () => {
   const ui=SHD, list=document.querySelector('#work-list'), message=document.querySelector('#work-message');
   const form=document.querySelector('#work-form'), detail=document.querySelector('#work-detail');
   const listSection=document.querySelector('#assigned-work-section'), actionSection=document.querySelector('#work-action');
+  const sortControl=document.querySelector('#work-sort');
+  const initialSort=new URLSearchParams(location.search).get('sort');
+  sortControl.value=initialSort==='newest'?'newest':'schedule';
   const labels={start_visit:'Bắt đầu lượt tác nghiệp',finish_visit:'Kết thúc lượt tác nghiệp',log_time:'Ghi giờ công',consume:'Ghi tiêu hao vật tư',restore:'Xác nhận khôi phục',complete_pm:'Ghi nhận checklist bảo trì'};
   const fields={start_visit:['occurred_at'],finish_visit:['visit','occurred_at','outcome','evidence','completed'],log_time:['visit','hours','billable_hours'],consume:['visit','reservation','quantity'],restore:['occurred_at','outcome','metric','value'],complete_pm:['occurred_at']};
-  let current, request, revision=0, selectedAction;
+  let current, request, revision=0, selectedAction, listRevision=0;
+  const listParams=()=>new URLSearchParams({view:'work',...(sortControl.value==='newest'?{sort:'newest'}:{})});
   const states={Planned:'Đã lập kế hoạch',Assigned:'Đã phân công','In progress':'Đang thực hiện','Technically complete':'Hoàn tất kỹ thuật','Customer accepted':'Khách đã nghiệm thu',Closed:'Đã đóng',Cancelled:'Đã hủy',Held:'Đang giữ','Partially consumed':'Đã dùng một phần',Consumed:'Đã dùng hết',Transferred:'Đã bàn giao',Released:'Đã giải phóng'};
   const time=value=>{const m=String(value||'').match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}:\d{2})/);return m?m[3]+'/'+m[2]+'/'+m[1]+' · '+m[4]:'Chưa có lịch';};
   const nowInput=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,23);};
@@ -83,12 +87,22 @@ frappe.ready(async () => {
       }
       if(data.has_more)materials.append(ui.el('p','Hồ sơ dài đang hiển thị 100 dòng mỗi nhóm. Liên hệ điều phối để đối chiếu phần lịch sử còn lại.'));
       document.querySelector('#work-record').hidden=!data.allowed_actions.length;
-      history.replaceState(null,'','/tech?'+new URLSearchParams({view:'work',work_order_id:name}));
+      const params=listParams();params.set('work_order_id',name);
+      history.replaceState(null,'','/tech?'+params);
       message.textContent='';ui.focus(document.querySelector('#work-detail-title'));
     } catch(error){message.textContent=ui.error(error);ui.focus(message);}
   }
   async function refresh() {
-    const {work_orders:orders}=await ui.call('smart_helpdesk.agent_api.my_work',{},'GET');
+    const turn=++listRevision,sort=sortControl.value;
+    list.setAttribute('aria-busy','true');
+    let orders;
+    try {
+      ({work_orders:orders}=await ui.call('smart_helpdesk.agent_api.my_work',{sort},'GET'));
+    } catch(error) {
+      if(turn===listRevision){list.removeAttribute('aria-busy');list.replaceChildren(ui.el('p','Chưa tải được danh sách. Chọn lại cách sắp xếp để thử.','shd-empty'));document.querySelector('#work-count').textContent='';}
+      throw error;
+    }
+    if(turn!==listRevision)return;
     const stateLabels={Assigned:'Đã phân công','In progress':'Đang thực hiện','Technically complete':'Hoàn tất kỹ thuật','Customer accepted':'Khách đã nghiệm thu',Closed:'Đã đóng',Cancelled:'Đã hủy'};
     const cards=orders.map(row=>{
       const article=ui.el('article',null,'shd-panel shd-work-card'),header=ui.el('div',null,'shd-panel-head');
@@ -96,14 +110,22 @@ frappe.ready(async () => {
       const facts=ui.el('p',row.customer+' · '+time(row.scheduled_start)+(row.scheduled_end?' đến '+time(row.scheduled_end):''));
       const actions=ui.el('div',null,'shd-actions');
       actions.append(ui.button('Chi tiết công việc',event=>openWork(row.name,event.currentTarget)));
-      article.append(header,facts,actions);return article;
+      article.dataset.workOrder=row.name;
+      article.append(header,facts);
+      if(sort==='newest')article.append(ui.el('p','Tạo lúc '+time(row.creation),'shd-work-created'));
+      article.append(actions);return article;
     });
     list.replaceChildren(...(cards.length?cards:[ui.el('p','Chưa có công việc được phân công.','shd-empty')]));
-    list.removeAttribute('aria-busy');document.querySelector('#work-count').textContent=cards.length+' công việc';
+    list.removeAttribute('aria-busy');document.querySelector('#work-count').textContent='Hiển thị '+cards.length+' công việc'+(cards.length===50?' (tối đa 50)':'');
   }
+  sortControl.onchange=async()=>{
+    const turn=listRevision+1;
+    history.replaceState(null,'','/tech?'+listParams());message.textContent='Đang sắp xếp công việc…';
+    try{await refresh();if(turn===listRevision)message.textContent='';}catch(error){if(turn===listRevision)message.textContent=ui.error(error);}
+  };
   document.querySelector('#work-back').onclick=()=>{
     ++revision;detail.hidden=true;actionSection.hidden=true;listSection.hidden=false;current=null;request=null;
-    history.replaceState(null,'','/tech?view=work');
+    history.replaceState(null,'','/tech?'+listParams());
     if(selectedAction?.isConnected)ui.focus(selectedAction);else ui.focus(document.querySelector('.shd-page-head h1'));
   };
   document.querySelector('#work-record').onclick=showForm;

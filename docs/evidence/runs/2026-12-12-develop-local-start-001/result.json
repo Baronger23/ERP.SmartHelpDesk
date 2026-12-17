@@ -1,0 +1,174 @@
+{
+  "run_id": "2026-12-12-develop-local-start-001",
+  "started_at": "2026-12-12T16:32:00.827117+07:00",
+  "finished_at": "2026-12-12T16:39:31.9407524+07:00",
+  "task_ids": [
+    "LOCAL-DEVELOP-SYNC"
+  ],
+  "code_ref": {
+    "dirty": true,
+    "patch_ref": "documentation.patch",
+    "product_source_matches_origin_develop": true,
+    "branch": "codex/develop-local-start-2026-12-12",
+    "sha": "e63fa17115c55c73d48ff143b9be6217116b3dca",
+    "dirty_scope": "README, delivery tracker and evidence only; app/scripts unchanged from e63fa17"
+  },
+  "layer": [
+    "migration",
+    "offline",
+    "native",
+    "http",
+    "documentation"
+  ],
+  "environment": {
+    "bench": "/home/viettrung1404/frappe-bench",
+    "type": "existing local development site, synthetic demo accounts",
+    "web_port": 8000,
+    "realtime_port": 9000,
+    "runtime": {
+      "python": "3.14.10",
+      "frappe": "16.33.1",
+      "erpnext": "16.34.2",
+      "mariadb": "10.11.14-MariaDB-0ubuntu0.24.04.1"
+    },
+    "site": "shd.localhost",
+    "wsl_distribution": "Ubuntu"
+  },
+  "backup": {
+    "created_before_source_update": true,
+    "contains_private_data": "Backup remains outside Git",
+    "location": "/home/viettrung1404/frappe-bench/sites/shd.localhost/private/backups/20261212_163131-shd_localhost-*",
+    "database_and_public_private_files": true
+  },
+  "commands": [
+    {
+      "commits": 13,
+      "to": "e63fa17",
+      "from": "2bbbc4a",
+      "command": "git pull --ff-only origin develop --no-stat",
+      "exit_code": 0
+    },
+    {
+      "actual": "Successfully installed smart_helpdesk-0.2.0",
+      "command": "env/bin/pip install --no-deps -e apps/smart_helpdesk",
+      "exit_code": 0
+    },
+    {
+      "log_ref": "migrate-summary.log",
+      "command": "bench --site shd.localhost migrate",
+      "exit_code": 0
+    },
+    {
+      "log_ref": "build.log",
+      "command": "bench build --app smart_helpdesk",
+      "exit_code": 0
+    },
+    {
+      "command": "bench --site shd.localhost clear-cache; bench --site shd.localhost clear-website-cache",
+      "exit_code": 0
+    },
+    {
+      "initial_exit_code": 1,
+      "corrected_result_ref": "runtime-smoke.json",
+      "reason": "Reporter status key collision only; all recorded HTTP requests and native checks passed. Asset statuses corrected from original observations without rerunning requests.",
+      "command": "harness/runtime_smoke.py",
+      "initial_result_ref": "runtime-smoke-initial.json"
+    },
+    {
+      "results_ref": "offline-checks.json",
+      "command": "offline checks",
+      "exit_code": 0
+    },
+    {
+      "log_ref": "docs-check.log",
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "actual": "develop and origin/develop at e63fa17; product source matches; previous branch retained",
+      "id": "SYNC-GIT",
+      "expected": "Updated develop including existing portal commits",
+      "status": "PASS"
+    },
+    {
+      "actual": "Migration/build/cache completed; existing web, realtime, Redis, worker/scheduler retained",
+      "id": "SYNC-RUNTIME",
+      "expected": "Existing site serves new route and assets",
+      "artifacts": [
+        "build.log",
+        "migrate-summary.log"
+      ],
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "native_AIS_roles": 8,
+        "checks": 591,
+        "assets": 24,
+        "native_actors": 39,
+        "http_roles": 7
+      },
+      "id": "SYNC-ROLE-HTTP",
+      "expected": "Updated module policy, real synthetic HTTP sessions, routes and assets",
+      "artifacts": [
+        "runtime-smoke.json"
+      ],
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "unchanged_fingerprints": 58,
+        "total_fingerprints": 59,
+        "changes_only_page_policy": true,
+        "page_role_added": 11,
+        "page_role_removed": 15,
+        "only_changed": "tabHas Role",
+        "user_assignments_unchanged": true
+      },
+      "id": "SYNC-PRESERVATION",
+      "expected": "Business, ledger, auth and User roles preserved; Page policy intentionally synchronized",
+      "artifacts": [
+        "before.json",
+        "after-migrate.json",
+        "after-smoke.json",
+        "role-preservation.json"
+      ],
+      "status": "PASS"
+    },
+    {
+      "actual": "23 Python, 414 form, 23 display, 54 navigation, 14 knowledge-family, 10 async-price and 22 JS syntax",
+      "id": "SYNC-OFFLINE",
+      "expected": "Relevant offline checks and changed JS parse",
+      "artifacts": [
+        "offline-checks.json"
+      ],
+      "status": "PASS"
+    },
+    {
+      "actual": "README route/update instructions and tracker updated; 31 managed documents",
+      "id": "SYNC-DOCS",
+      "expected": "Maintained runbook/tracker with valid links",
+      "artifacts": [
+        "docs-check.log"
+      ],
+      "status": "PASS"
+    },
+    {
+      "actual": "MCP autoConnect timed out twice at 60s; existing Edge endpoint HTTP JSON discovery returned 404; explicit WebSocket via same chrome-devtools MCP version timed out after 25s. No browser restarted, foregrounded or separately launched.",
+      "id": "SYNC-BROWSER",
+      "expected": "Existing visible Edge background UI smoke and screenshots",
+      "status": "BLOCKED"
+    }
+  ],
+  "limitations": [
+    "No browser screenshots or rendered-JavaScript acceptance: existing Edge MCP connection unavailable.",
+    "HTTP login coverage has seven AIS roles with existing private synthetic credentials; Knowledge Reviewer covered natively only.",
+    "Read-only smoke; no new business transactions, concurrency, live AWS model calls, production readiness or complete M01-M10 UAT.",
+    "Fingerprints cover all SHD tables and selected native stock/accounting/auth/identity, not every ERP table. Normal login/session metadata may update.",
+    "Initial docs check ran before result.json existed and failed on that link; initial log retained, final checker rerun after evidence creation."
+  ],
+  "overall_status": "PARTIAL",
+  "local_service_status": "RUNNING_VERIFIED_NATIVE_HTTP"
+}

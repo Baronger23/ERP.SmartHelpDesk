@@ -124,3 +124,28 @@ Kiểm native trên site tổng hợp hiện có bằng `tests.role_permissions.
 workspace/finance regressions, không runner tạo site. Browser ảnh từng role,
 URL từ chối, chi tiết/PM/mobile và ca consume mới; đối chiếu native Stock Entry,
 SLE/GL, receipt/actor và bảo toàn ca cũ. Không suy ra full lifecycle UAT.
+
+## Khoảng đệm login — 12/12/2026
+
+Áp selector riêng cho login để bỏ khoảng60px dành cho navbar native đã ẩn;
+tăng version CSS, clear website cache. Kiểm Guest chỉ đọc trên alias preview
+cùng site main, đối chiếu viewport desktop/390/320 và lưu ảnh/geometry. Không
+đăng nhập, gửi form hoặc đổi quyền/data để kiểm một thay đổi spacing.
+
+## Sidebar Tech và sort công việc — RW-D06
+
+GET `smart_helpdesk.agent_api.my_work(sort='schedule')` chấp nhận `schedule`
+và `newest`; enum sai bị từ chối. Giữ Named Field Technician, technician=current
+user, get_list/scope, visits≤10 và reservations≤20 từng việc. Schedule giữ
+`scheduled_start desc` và response cũ; newest thêm creation, dùng
+`creation desc,name desc` trước giới hạn50. Không đổi write command/schema.
+
+Tech có class shell riêng cho sidebar fixed; nội dung giữ cột tương ứng, menu
+mobile dùng breakpoint700. Client hiển thị tiêu chí, giới hạn và mốc tạo ở mode
+mới, giữ sort qua deep link/detail/back; token lượt đọc chống response muộn.
+
+Kiểm native chỉ đọc trên site synthetic có sẵn với hai KTV159/84việc; browser
+trên alias riêng cùng site main chỉ GET/list/detail, không business command.
+Đối chiếu API với toàn danh sách có quyền, scope/default payload, rapid-sort,
+lỗi đọc client có kiểm soát và viewport1528/710/390/320. Giữ ảnh, giới hạn và
+lượt điều hướng chưa có precondition rõ trong evidence; không seed/migrate.

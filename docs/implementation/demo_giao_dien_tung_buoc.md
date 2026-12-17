@@ -4,10 +4,13 @@ Status: Active | Scope: M01–M10, Portal, AI | Updated: 2026-12-12
 
 Hướng dẫn cho nhánh `codex/team-integration`, Frappe v16 và ERPNext v16. Dùng dữ liệu giả lập. Mỗi ca có vai trò, màn hình, dữ liệu nhập và kết quả cần đối chiếu. Mã chứng từ do site của bạn sinh ra, hãy lưu mã mới sau mỗi bước.
 
-**Quay M02/M03/M04/M08 trên bộ demo mới ở `shd.localhost:8000`:** dùng
-[kịch bản A–Z và tài khoản operations-demo-v2](demo_local.md#quay-demo-m02-m03-m04-m08).
-Tên `SHD Demo`, tài khoản `demo.*` và ca mẫu tích hợp bên dưới thuộc bộ cũ;
-không trộn với Company `GlowUP (Demo)` và tài khoản `demo.ops.*` của bộ mới.
+**Giao diện hiện hành có `/login`, `/customer`, `/tech`, `/ops`.** Quay
+M02/M03/M04/M08 theo [kịch bản A–Z ba khu vực](demo_local.md#quay-demo-m02-m03-m04-m08):
+khách báo/nghiệm thu tại Customer; KTV chọn thao tác trong Ghi nhận thực hiện
+tại Tech; điều phối/quản lý dùng các module trong Ops. Các đường Desk,
+`/shd_work`, `/shd_portal` bên dưới là hướng dẫn nguồn/legacy, không phải nhãn
+nút mới. Dùng cùng host/site trong toàn phiên và không trộn Company `GlowUP
+(Demo)`/user `demo.ops.*` với bộ `SHD Demo`/user `demo.*`.
 
 [Chuẩn bị](#chuan-bi) · [M01 Hợp đồng](#m01) · [M02 SLA](#m02) · [M03 KTV](#m03) · [M04 PM](#m04) · [M05 Kho](#m05) · [M06 Mua hàng](#m06) · [M07 Hóa đơn](#m07) · [M08 KPI](#m08) · [M09 Tri thức](#m09) · [M10 Quyền](#m10) · [Portal](#portal) · [AI](#ai) · [Ghi kết quả](#ghi-ket-qua)
 

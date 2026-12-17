@@ -61,6 +61,11 @@
 .shd-m02 .m02-filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px 0; }
 .shd-m02 .m02-filters .form-control { background: white; border: 1px solid var(--m02-border); color: var(--m02-ink); }
 .shd-m02 .m02-search { flex: 1 1 190px; }
+.shd-m02 .m02-filter { display: flex; flex-direction: column; gap: 4px; flex: 1 1 175px; min-width: 0; margin: 0; font-weight: 400; }
+.shd-m02 .m02-filter > span { font-size: 12px; color: var(--m02-muted); }
+.shd-m02 .m02-filter .form-control { width: 100%; flex: none; }
+.shd-m02 .m02-filters > .m02-search { flex-basis: 100%; }
+.shd-m02 .m02-filter-help { padding: 8px 16px 0; color: var(--m02-muted); font-size: 12px; }
 .shd-m02 .m02-sla { flex: 0 1 175px; }
 .shd-m02 .m02-feedback { padding: 12px 16px; color: var(--m02-muted); font-size: 13px; }
 .shd-m02 .m02-record {
@@ -107,6 +112,7 @@
   .shd-m02 { padding: 12px; }
   .shd-m02 .m02-layout { grid-template-columns: 1fr; }
   .shd-m02 .m02-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shd-m02 .m02-filter { flex-basis: 100%; }
 }
 .shd-m02 .m02-modes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
 .shd-m02 .m02-modes button { color: #0f172a; background: #fff; border: 1px solid #e2e8f0; }

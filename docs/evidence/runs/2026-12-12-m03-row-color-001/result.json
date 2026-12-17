@@ -1,0 +1,82 @@
+{
+  "run_id": "2026-12-12-m03-row-color-001",
+  "started_at": "2026-12-12T20:08:58+07:00",
+  "finished_at": "2026-12-12T20:13:23.997+07:00",
+  "task_ids": [
+    "OI-D06",
+    "DT-08"
+  ],
+  "code_ref": {
+    "sha": "e63fa17115c55c73d48ff143b9be6217116b3dca",
+    "branch": "codex/m02-queue-views",
+    "dirty": true,
+    "patch": "product.patch",
+    "note": "Runtime patch includes pre-existing M02 loader URL edits, preserved. This task changes only M03 URL in that loader plus row CSS/Ops script version/Desk CSS import.",
+    "sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/public/css/modules/dispatch.css": "8cde086987e0619d07e8a5b268e07edf27e083fc37db2f9604c9f2c414e3d1dd",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/ops.js": "db556686810abcdb561b99d32077bf9a5726635412713d6a2ebe6efa9e7f0f12",
+      "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_dispatch/shd_dispatch.css": "5178fcae11160f288652ca3161c60d11ef77d326e00862dcb6c82e44fd38fbc4",
+      "apps/smart_helpdesk/smart_helpdesk/templates/includes/ops_assets.html": "f1f03b546a5c4842534fd5175863706de06061404e84718776fd40b3ebbb73cf"
+    }
+  },
+  "layer": "browser",
+  "environment": {
+    "os": "Windows + WSL Ubuntu",
+    "site": "shd.localhost",
+    "url": "http://shd.localhost:8000/ops?module=M03",
+    "browser": "Existing Microsoft Edge via chrome-devtools, background task tab46",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "node": "22.14.0",
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2"
+  },
+  "commands": [
+    {
+      "command": "node --check apps/smart_helpdesk/smart_helpdesk/public/js/ops.js",
+      "exit_code": 0
+    },
+    {
+      "command": "bench --site shd.localhost clear-website-cache",
+      "exit_code": 0
+    },
+    {
+      "command": "node ./node_modules/@google/design.md/dist/index.js lint DESIGN.md",
+      "exit_code": 1,
+      "actual": "MODULE_NOT_FOUND: local @google/design.md package is absent."
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "actual": "31 managed documents; manifest, local paths, authorities and redirects valid."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "DT-08",
+      "status": "PASS",
+      "expected": "Dark titles on light row backgrounds in all three review tabs; hover/selected readable; 390px history without horizontal overflow.",
+      "actual": "12 tech,6 acceptance,12 history rows. Titles rgb(15,23,42), normal white; hover rgb(248,250,252), selected rgb(239,246,255). History mobile390/390.",
+      "artifacts": [
+        "observations.json",
+        "steps.json"
+      ]
+    },
+    {
+      "id": "DESIGN-LINT",
+      "status": "BLOCKED",
+      "expected": "Run design skill linter.",
+      "actual": "Local @google/design.md CLI absent; no dependency installed for this CSS fix."
+    }
+  ],
+  "limitations": [
+    "Only read-only Ops UI; no business command submitted. No database immutability claim or native transaction/security acceptance.",
+    "Desk import updated and source checked, Desk UI not executed.",
+    "Not full accessibility or full responsive/lifecycle acceptance.",
+    "08-mobile.jpg captures schedule after mobile-emulation reload; excluded from history acceptance.09-mobile-history.jpg has correct active tab and populated rows."
+  ],
+  "overall_status": "PARTIAL"
+}

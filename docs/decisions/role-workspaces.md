@@ -63,6 +63,12 @@ ledger semantics. Đánh đổi: bundle controls lớn hơn một shell chỉ đ
 Link, DateTime, Table, dialog và thay đổi route trên browser. Xem lại khi cần
 frontend build độc lập hoặc tối ưu tải theo module.
 
+Sửa khoảng trống login ngày12/12: layout đã thay navbar nhưng wrapper native
+còn `padding-top:60px`. Chọn override riêng
+`body:has(.shd-login-layout) .page-content-wrapper` về0 và đổi cache version CSS
+của login. Giữ wrapper/layout ở các khu vực khác, không sửa Frappe core hoặc
+luồng xác thực. Kiểm offset và overflow desktop/390px/320px theo RW07.
+
 ## RW-D03 — Kế toán và quản trị vai trò ngay trong ứng dụng
 
 **Selected — 2026-12-12. Authority:** người dùng yêu cầu thao tác không qua Desk.
@@ -173,3 +179,28 @@ có xung đột; receipt replay giữ nguyên kiểm native User write.
 read vẫn cần bị chặn. Không cấp lại Stock User cho Tech để dùng form vật tư.
 Kiểm RW14–RW17 trên site tổng hợp hiện có, native rollback và Chrome DevTools;
 ca UI ghi dùng ý định mới, lưu source/receipt/ledger, không replay ca cũ.
+
+## RW-D06 — Sidebar Tech bám màn hình và thứ tự công việc rõ nghĩa
+
+**Selected — 2026-12-12. Authority:** người dùng báo sidebar Tech cuộn mất,
+hỏi thứ tự hiện tại và yêu cầu thêm sort mới nhất.
+
+Hiện tại API xếp `scheduled_start desc`, tối đa50 việc được giao; không phải
+mới tạo hoặc ưu tiên SLA. Giữ mặc định đó và ghi nhãn Lịch bắt đầu giảm dần.
+Thêm Mới tạo nhất theo `creation desc, name desc`, áp trong truy vấn có quyền
+trước LIMIT50. Chỉ mode mới trả thêm creation để UI giải thích mốc tạo; default
+giữ projection cũ. Hai mode vẫn chỉ đọc việc của chính KTV, qua get_list và
+scope/native permissions hiện có; không nhận chuỗi SQL order_by từ client.
+
+UI giữ lựa chọn trong URL khi xem chi tiết/quay lại/reload; bỏ response cũ khi
+đổi nhanh và xóa danh sách cũ nếu lượt đọc mới lỗi. Hiển thị rõ giới hạn50.
+
+Sidebar sticky đang bị khung cha cao một viewport giới hạn. Chọn fixed theo
+viewport cho class shell Tech riêng, dành cột2 cho nội dung và sidebar tự cuộn
+khi dài. Mobile giữ menu dưới topbar64px; grid duy trì tới breakpoint700 để
+không đè nội dung ở710px. Không đổi bố cục Ops/Customer hoặc quyền người dùng.
+Không chọn absolute vì vị trí đó vẫn theo khung tài liệu; không sort50thẻ ở
+client vì sẽ bỏ sót việc mới nằm ngoài lô đầu. Đánh đổi: mỗi lần đổi sort đọc
+lại danh sách có giới hạn. Kiểm RW18–19, source scope/default parity và ảnh
+desktop/tablet/mobile; xem lại khi cần phân trang toàn bộ hoặc sort theo thời
+điểm phân công (khác creation).

@@ -68,16 +68,16 @@ kiểm kê và `full_demo_knowledge.json` cho nguồn tri thức theo máy. File
 | Module hoặc màn hình | Dữ liệu và điểm bắt đầu |
 |---|---|
 | M01 — khách hàng/hợp đồng | Khách/site/máy, hợp đồng Active, quyền duyệt chi phí và nghiệm thu, ngày hiệu lực theo scope. Mở `/desk/shd-customers`. |
-| M02 — tiếp nhận/SLA | Request Received/Ready/Active/Restored/Accepted/Closed, ca chờ vật tư/khách và các mốc SLA. Mở `/desk/shd-intake`. |
-| M03 — điều phối/tác nghiệp | WO Planned/Assigned/In progress/Technically complete/Customer accepted, nhiều visit, callback và giờ công. Mở `/desk/shd-dispatch` hoặc `/shd_work` bằng KTV. |
-| M04 — thiết bị/PM | Lịch sử 62 máy trên hai công ty, kỳ PM đúng hạn/trễ/hoãn, checklist đang mở, finding Open/Monitoring/Repair pending. Mở `/desk/shd-maintenance`. |
+| M02 — tiếp nhận/SLA | Request Received/Ready/Active/Restored/Accepted/Closed, ca chờ vật tư/khách và các mốc SLA. Mở `/ops?module=M02`. |
+| M03 — điều phối/tác nghiệp | WO Planned/Assigned/In progress/Technically complete/Customer accepted, nhiều visit, callback và giờ công. Điều phối `/ops?module=M03`, KTV `/tech?view=work`. |
+| M04 — thiết bị/PM | Lịch sử 62 máy trên hai công ty, kỳ PM đúng hạn/trễ/hoãn, checklist đang mở, finding Open/Monitoring/Repair pending. Điều phối `/ops?module=M04`, KTV ghi checklist tại `/tech`. |
 | M05 — kho | Tồn native, giữ hàng/tiêu hao, kho cách ly, ca bàn giao lên kho xe đã dùng một phần và trả thừa, phiếu giữ hết hạn, kiểm kê chênh lệch chờ quản lý duyệt. Mở `/desk/shd-materials`. |
 | M06 — mua hàng | Demand mới, PO nháp chờ duyệt, PO đã duyệt chờ nhận, nhận thiếu/hàng lỗi, trả NCC và PO mua bù đã duyệt. Mở `/desk/shd-purchasing`. |
 | M07 — chi phí/hóa đơn | Dự toán chờ/duyệt/từ chối, charge có nguồn công/vật tư, invoice nháp/ghi sổ/hủy, trả đủ/một phần/chưa trả, thiếu giá vốn. Mở `/desk/shd-finance`. |
-| M08 — KPI | Live vận hành và snapshot v1/v2 trong sáu tháng, nguồn SLA/FTFR/PM và tài chính. Mở `/desk/shd-kpi`. |
+| M08 — KPI | Live vận hành và snapshot v1/v2 trong sáu tháng, nguồn SLA/FTFR/PM và tài chính. Mở `/ops?module=M08`. |
 | M09 — tri thức | Nguồn giả lập theo từng máy trong bộ full, bản nháp để công bố và lesson từ ca đã nghiệm thu. Mở `/desk/shd-knowledge-catalog` hoặc `/shd_knowledge`. |
 | M10 — quyền/audit | Nhân sự có vai trò và grant, khách giới hạn theo site, Contact Authority, SHD Command/Event từ các giao dịch thật. Mở `/desk/shd-administration`. |
-| Portal | Dùng user `demo.ops.customer.01@example.invalid` hoặc `demo.customer.a@example.invalid` tại `/shd_portal`. Chọn ca chờ duyệt/nghiệm thu từ manifest cùng công ty. |
+| Portal | Dùng user `demo.ops.customer.01@example.invalid` hoặc `demo.customer.a@example.invalid` tại `/customer`. Chọn ca chờ duyệt/nghiệm thu từ manifest cùng công ty. |
 | AI US-41–48 | Các Request/WO/PM/KPI có nguồn, ca vật tư và demand chưa MR trong `agent_demo.json`, quản lý thứ hai để kiểm maker/checker. Mở `/shd_agent` bằng persona theo story. |
 
 [Hướng dẫn UI từng bước](demo_giao_dien_tung_buoc.md) và
@@ -177,10 +177,12 @@ hóa đơn không xuất kho thêm lần nữa.
 
 ## Mở màn hình và lấy tài khoản
 
-- [M02 Tiếp nhận và SLA](http://shd.localhost:8000/desk/shd-intake).
-- [M03 Điều phối và tác nghiệp](http://shd.localhost:8000/desk/shd-dispatch).
-- [M04 Thiết bị và PM](http://shd.localhost:8000/desk/shd-maintenance).
-- [M08 KPI và tài chính](http://shd.localhost:8000/desk/shd-kpi).
+- [Customer — gửi yêu cầu và nghiệm thu](http://shd.localhost:8000/customer).
+- [Tech — công việc KTV và checklist](http://shd.localhost:8000/tech?view=work).
+- [Ops M02 — tiếp nhận và SLA](http://shd.localhost:8000/ops?module=M02).
+- [Ops M03 — điều phối](http://shd.localhost:8000/ops?module=M03).
+- [Ops M04 — thiết bị và PM](http://shd.localhost:8000/ops?module=M04).
+- [Ops M08 — KPI và tài chính](http://shd.localhost:8000/ops?module=M08).
 
 Administrator tiếp tục dùng mật khẩu hiện có. Các user mới có dạng
 `demo.ops.manager@example.invalid`, `demo.ops.dispatch.1@example.invalid`,
@@ -232,20 +234,34 @@ import, approval và recorded_at giữ thời gian máy chủ thực, không đ�
 
 ## Kịch bản quay demo M02 → M03 → M04 → M08 từ A đến Z
 
-Kịch bản dành cho video khoảng **20–25 phút**, quay một ca sửa mới từ đầu,
-rồi một kỳ PM mới và báo cáo từ dữ liệu đã có. Người trình diễn tự thao tác
-các vai trò; đây là dữ liệu và thông số giả lập. Có thể quay thành từng đoạn
-để cắt thời gian đăng nhập, nhưng giữ rõ tên vai trò và mã ca xuyên suốt.
+Kịch bản hiện hành dành cho **ba trang ứng dụng mới**, video khoảng
+**20–25 phút**. Trang thứ tư là `/login` dùng chung. Quay một ca sửa mới từ
+khách gửi yêu cầu, rồi một kỳ PM và báo cáo; giữ rõ vai trò và mã ca xuyên suốt.
 
-**Giới hạn kiểm tra khi soạn ngày 12/12/2026:** URL login trả HTTP 200;
-manifest và các hồ sơ mẫu dưới đây được đọc trực tiếp trong transaction
-READ ONLY rồi rollback. Đã đối chiếu code/nhãn UI hiện tại; chưa thực hiện
-thêm lượt browser hoặc giao dịch nào cho riêng kịch bản quay này. Trạng thái
-và mã bên dưới là điểm tham khảo của bộ demo hiện tại, cần xem lại trước quay.
+| Vai trò / màn hình | Route dùng khi quay | Nút hoặc đường vào chính |
+|---|---|---|
+| Khách | `/customer` | `+ Gửi yêu cầu`, `Yêu cầu dịch vụ`, `Nghiệm thu công việc` |
+| Điều phối M02 | `/ops?module=M02` | `M02 Tiếp nhận & SLA`, mở dòng → `Phân loại`, `Thao tác khác` |
+| Điều phối M03 | `/ops?module=M03` | `Lịch điều phối` → dòng công việc → `Phân công` |
+| KTV sửa/PM | `/tech?view=work` | `Công việc` → `Chi tiết công việc` → `Ghi nhận thực hiện` → chọn `Thao tác` → `Ghi nhận` |
+| Thiết bị/PM | `/ops?module=M04` | `Hồ sơ thiết bị`, `Kỳ bảo trì & bất thường` |
+| KPI | `/ops?module=M08` | `Tổng quan`, `Tài chính`, `Bản đã lưu`, `Chi tiết nguồn` |
+
+**Đối chiếu ngày 12/12/2026:** đã kết nối Edge đang mở, xem ba tab tại
+`http://shd.localhost:8000` bằng phiên khách/Nguyễn Minh Khôi/điều phối có sẵn;
+mở form và các màn M02/M03/M04/M08 ở nền, không gửi lệnh nghiệp vụ. Có
+[ảnh đối chiếu](../evidence/runs/2026-12-12-demo-three-workspaces-guide-001/screenshots/)
+và [phạm vi quan sát](../evidence/runs/2026-12-12-demo-three-workspaces-guide-001/result.json).
+PM ghi mới, nghiệm thu, quyền quản lý và tài chính được đối chiếu thêm từ
+controller/contract; chưa chạy lại toàn trình ghi bằng mọi vai trò. Các mã mẫu
+thuộc bộ demo hiện có; ca mới lấy mã sau khi bạn thực hiện, không sao chép mã cũ.
 
 ### A. Chuẩn bị trước khi bật ghi hình
 
-1. Mở URL M02 ở phần trên. Nếu trang hoạt động, dùng phiên Bench đang chạy.
+1. Mở `http://shd.localhost:8000/customer`, `/tech` và `/ops`. Nếu trang hoạt
+   động, dùng phiên Bench đang chạy. Các link trong kịch bản dùng host này;
+   nếu đang dùng site `localhost:8002`, đổi host đồng loạt và lấy tài khoản/
+   manifest của chính site đó, không trộn ID giữa hai site.
    Nếu chưa chạy, làm theo [Chạy Bench hằng ngày](../../README.md#chay-bench-hang-ngay).
    Không cần seed lại để quay; không dùng runner dựng lại site.
 2. Mở file tài khoản private bằng lệnh ở phần trên, chuẩn bị các email sau.
@@ -253,15 +269,16 @@ và mã bên dưới là điểm tham khảo của bộ demo hiện tại, cần
 
    | Vai trò | Email | Phần quay |
    |---|---|---|
-   | Điều phối | `demo.ops.dispatch.1@example.invalid` | M02, giao việc M03, tạo plan/kỳ và phân loại finding M04 |
-   | KTV | `demo.ops.tech.01@example.invalid` hoặc đúng người được phân công | Bắt đầu/kết thúc lượt, thử máy, ghi checklist |
-   | Khách An Phúc | `demo.ops.customer.01@example.invalid` | Nghiệm thu ca chính tại `/shd_portal` |
-   | Quản lý | `demo.ops.manager@example.invalid` | Kích hoạt kế hoạch PM, xem KPI và bản lưu |
-   | Kế toán | `demo.ops.accounting@example.invalid` | Đối chiếu tài chính nếu tách riêng vai trò quản lý |
+   | Điều phối | `demo.ops.dispatch.1@example.invalid` | `/ops`: M02, giao việc M03, tạo plan/kỳ và phân loại finding M04 |
+   | KTV | `demo.ops.tech.01@example.invalid` hoặc đúng người được phân công | `/tech`: bắt đầu/kết thúc lượt, thử máy, checklist; KTV thuần không vào Ops |
+   | Khách An Phúc | `demo.ops.customer.01@example.invalid` | `/customer`: gửi yêu cầu và nghiệm thu |
+   | Quản lý | `demo.ops.manager@example.invalid` | Mặc định có thể vào `/tech`; bấm `Chuyển sang vận hành` để kích hoạt plan/xem KPI ở `/ops` |
+   | Kế toán | `demo.ops.accounting@example.invalid` | `/ops`: đối chiếu tài chính nếu tách riêng vai trò quản lý |
 
-3. Dùng Edge đang mở. Tạo bookmark cho M02/M03/M04/M08 và portal khách.
-   Đổi tài khoản tuần tự trong tab tác nghiệp; các tab cùng profile dùng chung
-   phiên đăng nhập. Sau mỗi lần đổi, kiểm email/vai trò và tải lại trang cần dùng.
+3. Dùng Edge đang mở. Giữ lại các tab Customer/Tech/Ops đã được chuẩn bị đúng
+   tài khoản; không đăng xuất các phiên đó chỉ để tập lại. Nếu dùng cùng một
+   profile/phiên, các tab dùng chung đăng nhập: đổi tài khoản tuần tự và kiểm
+   tên hiển thị mỗi lần. Việc mở ba tab không tự tạo ba phiên độc lập.
 4. Chuẩn bị ghi hình 1920×1080 nếu màn hình hỗ trợ, 30 fps, zoom trình duyệt
    khoảng 100%. Thử mic 10 giây, nghe lại, tắt thông báo cá nhân. Để con trỏ
    dừng một nhịp trước nút quan trọng và giữ kết quả 2–3 giây sau khi lưu.
@@ -294,18 +311,33 @@ Mở trang Smart HelpDesk, giới thiệu bốn module và câu chuyện chung:
 > định kỳ và bất thường ở M04; cuối cùng đối chiếu chất lượng dịch vụ và
 > tài chính ở M08. Toàn bộ dữ liệu trong phần trình diễn là giả lập.”
 
-### C. M02 — tiếp nhận, phản hồi và tạo việc, khoảng 4 phút
+### C. Customer → Ops M02 — báo sự cố, phản hồi và tạo việc, khoảng 4–5 phút
 
-Đăng nhập **điều phối**, mở `/desk/shd-intake`.
+**Khách:** mở `/customer` → **+ Gửi yêu cầu** (hoặc `/customer#new`). Chọn
+**Địa điểm = Nhà máy sản xuất An Phúc**, sau đó chọn **Thiết bị = MNK-01-01 ·
+MP Air-45**. Không chọn máy đầu danh sách theo mặc định: Xưởng phụ trợ An Phúc
+có máy BT/BOM, khác máy nén của câu chuyện này. Nhập **Nội dung yêu cầu**
+`QUAY-1212-01 — Áp suất đường khí giảm khi chạy đủ tải`, trong giới hạn
+**140 ký tự** đang hiển thị. Bấm **Gửi yêu cầu →**. Giữ trang chi tiết kết quả,
+ghi **Mã yêu cầu**; khách không nhập các mốc thời gian trong form mới này.
+
+**Điều phối:** mở `/ops` → sidebar **M02 Tiếp nhận & SLA**. Chọn **Đang mở**,
+**Tiếp nhận = Mới tiếp nhận — chưa phân loại**, **Tình trạng SLA = Tất cả ca
+đang mở**, có thể chọn **Sắp xếp = Mới tạo nhất**, nhập mã ở **Tìm yêu cầu**.
+Đợi danh sách cập nhật rồi bấm dòng mới. Hai bộ lọc kết hợp với nhau; bộ lọc
+trễ hạn cũ có thể che mất ca mới chưa có SLA. Chưa có hạn không phải trong hạn.
+
+Trong chi tiết có một nút ưu tiên; các lệnh còn lại nằm trong **Thao tác khác
+của hồ sơ**. Menu **Thao tác khác** ở đầu trang là menu chung, khác menu này.
 
 | Bước / thao tác | Nội dung nhập hoặc điều cần chỉ | Kết quả cần giữ trong khung hình |
 |---|---|---|
-| 1. Tiếp nhận yêu cầu | Máy `MNK-01-01`; kiểm lại khách/site được kế thừa. Tiêu đề `QUAY-1212-01 — Áp suất đường khí giảm khi chạy đủ tải`. Mốc khách báo/nhận là thời gian thật, nhận không trước báo. | Request mới ở trạng thái Đã tiếp nhận; lưu mã Request. |
-| 2. Mở dòng vừa tạo → Phân loại | Mức `High`; lý do “Ảnh hưởng áp suất dây chuyền chính”; người phụ trách điều phối; hợp đồng Active An Phúc ở trên. Để tạo Incident mới. | Có Incident, quyền lợi/Entitlement và hai hạn SLA; lưu mã Incident. |
-| 3. Phản hồi khách | “Đã tiếp nhận; đang bố trí KTV kiểm tra máy nén khí.” Giữ thời điểm thực tế được gợi ý. | Có mốc phản hồi và kết quả nghĩa vụ phản hồi. |
-| 4. Ghi nhận chờ | “Chờ khách bàn giao cửa sổ dừng máy”; owner điều phối; ETA hợp lý, ví dụ sau 15 phút. | Có lý do, owner, ETA và khoảng chờ. Hai hạn SLA không đổi với No pause. |
+| 1. Kiểm yêu cầu khách vừa gửi | Đúng mã, máy MNK-01-01, site và nội dung. Không bấm Tiếp nhận yêu cầu để nhập lần hai. | Request Mới tiếp nhận, chưa có SLA trước phân loại. |
+| 2. Phân loại → form Phân loại và xác nhận quyền lợi | Mức ưu tiên **Cao**; Lý do / căn cứ “Ảnh hưởng áp suất dây chuyền chính”; Người chịu trách nhiệm điều phối; Phiên bản hợp đồng An Phúc đang gợi ý. Không chọn sự cố cũ trong mục tùy chọn. Bấm **Ghi nhận**. | Có Incident, quyền lợi/Entitlement và hai hạn SLA. Xem Tiến trình yêu cầu / Thông tin nguồn khi cần đối chiếu ID. |
+| 3. Phản hồi khách, hoặc Thao tác khác → Phản hồi khách | “Đã tiếp nhận; đang bố trí KTV kiểm tra máy nén khí.” Giữ thời điểm thực tế được gợi ý → **Ghi nhận**. | Có mốc phản hồi và kết quả nghĩa vụ phản hồi. |
+| 4. Thao tác khác → Ghi nhận chờ | “Chờ khách bàn giao cửa sổ dừng máy”; owner điều phối; ETA hợp lý, ví dụ sau 15 phút → **Ghi nhận**. | Có lý do, owner, ETA và khoảng chờ. Hai hạn SLA không đổi với No pause. |
 | 5. Kết thúc chờ | Sau khi mô tả khách đã cho phép tiếp cận máy, bấm Kết thúc chờ trên khoảng chờ đó. | Khoảng chờ đã kết thúc, ca tiếp tục xử lý. |
-| 6. Tạo gói công việc | Nguồn Incident của chính Request; gói `MAIN`; bật Bắt buộc để khôi phục; phạm vi “Kiểm tra, vệ sinh và điều chỉnh cụm lọc/điều áp; thử máy sau xử lý”. | WO ở trạng thái Planned/Đã lên kế hoạch; lưu mã WO. |
+| 6. Tạo gói công việc, hoặc Thao tác khác → Tạo gói công việc | Nhập **Phạm vi công việc** “Kiểm tra, vệ sinh và điều chỉnh cụm lọc/điều áp; thử máy sau xử lý”. Nguồn được kế thừa; trong **Tùy chọn gói công việc** giữ gói MAIN và Bắt buộc để khôi phục → **Ghi nhận**. | WO Planned/Chờ phân công; chuyển sang điều phối M03. Lưu mã WO, không tạo lại nếu đã có kết quả. |
 
 Lời thuyết minh:
 
@@ -321,37 +353,53 @@ Sau đó quay lại đúng Request mới trước khi chuyển M03.
 
 ### D. M03 — giao việc, thực hiện và nghiệm thu, khoảng 5–6 phút
 
-1. **Điều phối:** mở `/desk/shd-dispatch` → Lịch điều phối → tìm WO vừa tạo
-   → Phân công. Chọn KTV có kỹ năng `compressor` và slot trống hệ thống gợi ý.
+1. **Điều phối:** mở `/ops?module=M03` → **Lịch điều phối** → tab **Công việc
+   cần điều phối** → tìm WO vừa tạo; mở **Bộ lọc thêm: kỹ năng, gói, khách hàng**
+   nếu cần tìm theo mã. Bấm tên công việc → **Phân công** để mở form.
+   Chọn kỹ năng `compressor`, bấm **Gợi ý người & giờ trống**, chọn một gợi ý.
    `demo.ops.tech.01@example.invalid` là lựa chọn ban đầu; nếu không khả dụng,
    chọn người hợp lệ khác và dùng đúng tài khoản đó ở bước kế. Kiểm đầu/cuối
-   lịch, kỹ năng và điều kiện vật tư; ghi nhận để WO thành **Assigned**.
+   lịch, kỹ năng và điều kiện vật tư; bấm **Xác nhận phân công** để WO thành
+   **Assigned / Đã phân công**. Đổi người/lịch dùng **Đổi lịch / kỹ thuật viên**
+   rồi **Cập nhật lịch / Đổi KTV**; chọn gợi ý chưa phải đã lưu phân công.
 2. Chỉ lịch vừa có việc và nói: “Lịch phân công phải phù hợp kỹ năng, khả dụng,
    không chồng việc và đủ điều kiện vật tư.” Không cần tạo thêm ca xung đột
    trong video chính; có thể dành nhánh này cho đoạn phụ sau khi tập trước.
-3. **Đổi sang KTV đã được phân công**, mở `/shd_work` hoặc M03 → Tác nghiệp
-   KTV. Tìm cùng WO, kiểm máy, phạm vi và lịch. Bấm **Bắt đầu lượt**; trong
-   form thao tác tên đầy đủ là **Bắt đầu lượt tác nghiệp**. Kiểm Visit Started
-   và WO **In progress**. Lưu mã Visit.
-4. Chỉ chỗ ghi bằng chứng, nhập kết quả giả lập “Đã vệ sinh cụm lọc và điều
-   chỉnh van điều áp; máy chạy thử ổn định”, kèm mô tả bằng chứng/bản đính kèm
-   giả lập theo form. Bấm **Tiếp tục lượt** nếu chi tiết đang hiển thị nút này
-   để mở phần lượt hiện tại, rồi **Kết thúc lượt tác nghiệp**, chọn hoàn thành.
-   Kiểm Visit **Completed** trong **Các lượt**.
-5. **Giờ công là phần tùy chọn:** nếu ghi, dùng thời lượng thực của Visit và
-   giá trị gợi ý; ca không tính phí riêng thì giờ tính phí bằng 0. Không nhập
+3. **KTV đã được phân công:** mở `/tech` → **Công việc** → chọn Sắp xếp
+   **Mới tạo nhất** nếu cần → **Chi tiết công việc** của đúng WO.
+   Bấm **Ghi nhận thực hiện** → **Thao tác = Bắt đầu lượt tác nghiệp** → kiểm
+   **Thời điểm thực tế** → **Ghi nhận**. Kiểm thông báo thành công và trạng thái
+   **Đang thực hiện**. Các thao tác sau đều mở lại bằng Ghi nhận thực hiện;
+   không tìm các nút Thử máy/Tiếp tục lượt của màn Desk cũ trên Tech.
+4. Bấm **Ghi nhận thực hiện** → **Thao tác = Kết thúc lượt tác nghiệp**.
+   Chọn **Lượt tác nghiệp** đang mở; nhập **Kết quả / tiêu chí thử máy**
+   “Đã vệ sinh cụm lọc và điều chỉnh van điều áp; máy chạy thử ổn định”,
+   **Bằng chứng / ghi nhận** “Chạy thử, theo dõi áp suất ổn định”,
+   **Kết quả lượt = Hoàn thành công việc**, kiểm thời điểm → **Ghi nhận**.
+   Nếu chọn Cần quay lại, đó là lượt Incomplete; cần lượt hoàn thành sau để
+   khôi phục. Tech hiện không có tab Các lượt như chi tiết quản lý ở Ops;
+   đối chiếu lịch sử Visit qua công việc/nguồn ở Ops khi cần trình diễn sâu.
+5. **Giờ công là phần tùy chọn:** Ghi nhận thực hiện → Thao tác **Ghi giờ công**
+   → chọn lượt đã kết thúc, nhập **Giờ thực tế**, **Giờ tính phí** → Ghi nhận.
+   Ca không tính phí riêng thì giờ tính phí bằng 0. Không nhập
    0,25 giờ cho một lượt chỉ mới chạy một phút. Để minh họa lịch sử công dài,
    mở ca mẫu nhiều lượt ở bảng cuối mục này, thay vì sửa thời gian ca mới.
-6. Bấm **Thử máy**; form nghiệp vụ tên **Xác nhận khôi phục**. Nhập tiêu chí
-   “Áp suất ổn định sau vệ sinh/điều chỉnh”, số đo `pressure_bar = 7.4`, đơn vị
-   `bar` và mốc
-   thực tế không trước khi kết thúc Visit. Kiểm WO **Technically complete /
+6. **Ghi nhận thực hiện → Thao tác = Xác nhận khôi phục**. Nhập
+   **Kết quả / tiêu chí thử máy** “Áp suất ổn định sau vệ sinh/điều chỉnh”,
+   **Tên thông số đo = pressure_bar**, **Giá trị đo = 7.4**, kiểm thời điểm
+   không trước khi kết thúc Visit → **Ghi nhận**. Form Tech hiện không có ô
+   đơn vị riêng; pressure_bar thể hiện thông số áp suất bar của ca minh họa.
+   Kiểm WO **Technically complete /
    Hoàn tất kỹ thuật**. Giải thích kết thúc lượt và xác nhận khôi phục là hai mốc.
-7. **Đổi sang khách An Phúc**, mở `/shd_portal`, tìm đúng Request mới, xem
-   kết quả rồi **Nghiệm thu** cùng WO. Nhập “Đã kiểm tra, máy vận hành ổn định
-   và đồng ý nghiệm thu”. Kiểm có xác nhận nghiệm thu. Tài khoản phải có
+7. **Khách An Phúc:** `/customer` → **Yêu cầu dịch vụ** → mở đúng Request mới,
+   bấm **Làm mới** nếu trạng thái chưa cập nhật. Trong **Công việc bảo trì**,
+   chọn **Nghiệm thu công việc** của đúng WO. Hộp xác nhận có **Ghi nhận / lý do**:
+   nhập “Đã kiểm tra, máy vận hành ổn định và đồng ý nghiệm thu” → **Xác nhận**.
+   Kiểm có xác nhận nghiệm thu. Tài khoản phải có
    Contact Authority `Accept` còn hiệu lực đúng scope.
-8. **Đổi về điều phối**, M02 → Request mới → **Đóng yêu cầu**. Lý do “Đã khôi
+8. **Điều phối:** `/ops?module=M02` → **Đang mở**, xóa bộ lọc Mới tiếp nhận
+   và lọc SLA cũ, tìm Request mới → **Đóng yêu cầu** (hoặc Thao tác khác nếu
+   đang là lệnh phụ) → lý do → **Ghi nhận**. Lý do “Đã khôi
    phục, khách đã nghiệm thu, không còn khoảng chờ”. Kiểm **Closed** trong
    Lịch sử. Nếu có nhiều gói bắt buộc, phải nghiệm thu đủ tất cả trước khi đóng.
 
@@ -368,7 +416,8 @@ minh họa lịch sử. Không trình bày như các lượt của ca An Phúc m
 
 ### E. M04 — hồ sơ máy, PM và bất thường, khoảng 6–7 phút
 
-**E1. Hồ sơ máy.** Điều phối mở `/desk/shd-maintenance` → Hồ sơ thiết bị,
+**E1. Hồ sơ máy.** Điều phối mở `/ops` → sidebar **M04 Thiết bị & bảo trì**
+(`/ops?module=M04`) → **Hồ sơ thiết bị**,
 tìm `MNK-01-01`. Chỉ model/serial/khách/site và bốn mục **Công việc / Bảo trì /
 Bất thường / Hồ sơ**. Trong Công việc, mở lịch sử để tìm ca mới đã nghiệm thu;
 nó thuộc lịch sử, không còn là việc đang xử lý. Mở một dòng để thấy kết quả,
@@ -377,8 +426,9 @@ số lượt và ngày nghiệp vụ; quay lại đúng máy.
 Lời nói: “Hồ sơ máy gom lịch sử theo cùng thiết bị. Việc đang xử lý, chờ nghiệm
 thu và đã hoàn tất được tách riêng để điều phối nhìn đúng khối lượng tồn.”
 
-**E2. Tạo một kế hoạch riêng cho lần quay.** Điều phối bấm **Tạo kế hoạch
-bảo trì** ở Hồ sơ thiết bị. Chọn máy An Phúc, đặt tên nếu form có trường tên
+**E2. Tạo một kế hoạch riêng cho lần quay.** Từ chi tiết máy bấm **← Danh sách**
+để về danh mục nếu không thấy nút tạo; điều phối bấm **Tạo kế hoạch bảo trì**.
+Chọn máy An Phúc, đặt tên nếu form có trường tên
 `QUAY-1212-01 — PM máy nén khí`, hạn đầu là ngày quay, chu kỳ 30 ngày, owner
 điều phối. Nhập checklist bằng bảng dòng; kiểm đơn vị/ngưỡng trước khi lưu:
 
@@ -392,34 +442,44 @@ bảo trì** ở Hồ sơ thiết bị. Chọn máy An Phúc, đặt tên nếu 
 Nhập số thập phân bằng dấu chấm; mã từng bước do form tự tạo. Không áp các
 giá trị này cho model/đơn vị khác.
 
-**E3. Kích hoạt và sinh kỳ.** Lưu plan **Draft**, ghi mã plan. Đổi **quản lý**,
-mở máy → Hồ sơ / Kế hoạch bảo trì → **Kích hoạt kế hoạch**; trên form native
-có thể dùng **Duyệt và công bố phiên bản**. Kiểm **Active**. Đổi **điều phối**,
-vào Kỳ bảo trì & bất thường → **Chuẩn bị kỳ kế tiếp**, chọn đúng plan mới và
-kiểm ngày đề xuất. Sinh kỳ, lưu mã occurrence và WO `PM_MAIN`.
+**E3. Kích hoạt và sinh kỳ.** Lưu plan **Draft**, ghi mã plan. Đổi **quản lý**;
+nếu vào Tech, bấm **Chuyển sang vận hành** → M04 → mở máy → Hồ sơ / Kế hoạch
+bảo trì → **Kích hoạt kế hoạch**; trên hồ sơ nguồn trong Ops có thể dùng
+**Duyệt và công bố phiên bản**. Kiểm **Active**. Đổi **điều phối**,
+vào **Kỳ bảo trì & bất thường** → mở **Chuẩn bị kỳ kế tiếp**, chọn đúng plan
+mới và kiểm ngày đề xuất → **Chuẩn bị kỳ kế tiếp**. Lưu mã occurrence và WO
+`PM_MAIN`. Đổi sang chế độ PM có thể cần chọn lại thiết bị trong bộ lọc.
 
 Lời nói: “Kế hoạch phải được kích hoạt mới sinh kỳ. Mỗi kỳ giữ checklist và
 phiên bản kế hoạch nguồn. Chuẩn bị kỳ chưa tự phân công hoặc hoàn thành việc.”
 
-**E4. Phân công và bắt đầu PM.** Từ kỳ mới, bấm **Phân công** để sang M03.
-Chọn KTV có `compressor` và slot trống khác slot ca sửa vừa dùng. Nếu cần,
-chọn KTV khác có cùng kỹ năng. Đổi sang đúng KTV, **Bắt đầu lượt ở M03**, rồi
-quay lại kỳ PM bằng đường dẫn trong ngữ cảnh. Nếu checklist chỉ đọc, đọc
-thông báo bước còn thiếu; phải có WO đã phân công và đã bắt đầu làm.
+**E4. Phân công và bắt đầu PM.** Điều phối từ kỳ mới bấm **Phân công** để
+sang M03 trong Ops; chọn KTV có compressor và slot hợp lệ, xác nhận phân công.
+KTV mở **`/tech` → Công việc → Chi tiết công việc** của WO PM. Bảng
+**Checklist bảo trì** lúc này dùng để xem. Bấm **Ghi nhận thực hiện → Thao tác
+= Bắt đầu lượt tác nghiệp → Ghi nhận**. KTV tiếp tục tại Tech; không yêu cầu
+KTV thuần vào M04 hoặc mở một màn Ops không được cấp quyền.
 
-**E5. Ghi checklist và finding.** Đánh giá đủ ba bước như bảng. Khi nhập 7,2
-mm/s lớn hơn 4,5, kiểm gợi ý **Bất thường** và xác nhận kết quả. Thêm finding
-“Rung gối đỡ cao khi chạy tải”, mức High, owner điều phối và hạn ngày mai.
-Bấm ghi kết quả bảo trì. Kiểm kỳ **Completed**, số đo/đơn vị vẫn đúng và finding
-**Open**. Quay M03 kết thúc Visit PM; nếu làm tiếp đến khôi phục/nghiệm thu
-WO PM, thực hiện đủ các bước như M03, không suy từ Completed của kỳ PM.
+**E5. Ghi checklist và finding tại Tech.** **Ghi nhận thực hiện → Thao tác =
+Ghi nhận checklist bảo trì**. Đánh giá đủ ba bước như bảng. Mỗi bước có
+**Kết quả**, **Giá trị đo (đơn vị)** nếu có và **Ghi chú / lý do**. Nhập
+7.2 mm/s thì chọn **Bất thường**; form Tech không tự gợi ý ngưỡng như M04.
+Khi có bước bất thường, phần **Bất thường cần theo dõi** mở ra: điền **Mô tả
+bất thường** “Rung gối đỡ cao khi chạy tải”, **Mức độ = Cao**, kiểm **Người
+phụ trách** đã kế thừa, chỉnh **Hạn xử lý** ngày mai → **Ghi nhận**. Owner trên
+Tech là chỉ đọc; nếu chưa có/không đúng, điều phối cần kiểm dữ liệu nguồn.
+Kết quả checklist xuất hiện lại ở chi tiết công việc. Điều phối M04 → Làm mới
+để đối chiếu kỳ **Completed**, finding **Open**. KTV ở Tech ghi kết thúc Visit
+PM như phần D. Nếu làm tiếp đến khôi phục/nghiệm thu WO PM, thực hiện đủ các
+bước, không suy từ Completed của kỳ PM.
 
 Lời nói: “Checklist bắt đầu ở trạng thái chưa đánh giá; người thực hiện phải
 ghi đủ bước. Bất thường phải có người theo dõi và hạn. Hoàn thành kỳ bảo trì
 chưa có nghĩa bất thường đã được xử lý xong.”
 
-**E6. Chuyển bất thường thành việc sửa.** Đổi **điều phối**, mở chính finding
-vừa tạo → **Xác nhận phân loại bất thường** → `Repair`, lý do “Cần kiểm tra
+**E6. Chuyển bất thường thành việc sửa.** Điều phối `/ops?module=M04` →
+Kỳ bảo trì & bất thường → mở kỳ/finding vừa tạo → **Xác nhận phân loại bất
+thường** → `Repair`, lý do “Cần kiểm tra
 căn chỉnh cụm truyền động”. Kiểm finding **Repair pending** và Incident mới.
 Nếu muốn minh họa liên thông đầy đủ, mở Incident → **Tạo gói công việc**,
 nhập phạm vi sửa và ghi WO mới **Planned**. Bước phân loại tạo Incident;
@@ -435,12 +495,16 @@ thì phải đánh giá bất thường.
 
 ### F. M08 — đọc đúng KPI và truy về nguồn, khoảng 4–5 phút
 
-1. Đăng nhập **quản lý**, mở `/desk/shd-kpi`. Chọn Company `GlowUP (Demo)`.
+1. Đăng nhập **quản lý**, từ Tech bấm **Chuyển sang vận hành** nếu cần → sidebar
+   **M08 Báo cáo & KPI** (`/ops?module=M08`). Mở **Phạm vi: công ty, khách hàng,
+   địa điểm**, chọn Company `GlowUP (Demo)`.
    Xem **live / dữ liệu hiện tại** trước; chọn Hôm nay để cô lập ca vừa quay,
    hoặc kỳ tháng 12/2026 để thấy toàn bộ bộ demo. Kỳ tháng là
    `[01/12/2026 00:00, 01/01/2027 00:00)` theo giờ site. Nếu quay ở tháng khác,
    chuyển kỳ về tháng có dữ liệu mẫu thay vì kỳ hiện tại rỗng.
-2. Chỉ lần lượt **SLA phản hồi / SLA khôi phục / FTFR / PM đúng hạn gốc**.
+2. Tab **Tổng quan**: chỉ lần lượt **SLA phản hồi / SLA khôi phục / FTFR /
+   PM đúng hạn gốc**. Bấm trực tiếp một ô KPI để chuyển sang **Chi tiết nguồn**;
+   chọn **Chỉ số**, **Nhóm nguồn** và dùng **Sau →** nếu cần.
    Đọc tử số, mẫu số và ngoại lệ cùng với tỷ lệ. Mở Chi tiết nguồn, chọn nhóm
    và bucket phù hợp rồi mở Request/WO/PM. Tìm ca mới bằng khách/site và mã
    vừa ghi; nếu không nằm trong bucket đang xem, đổi nhóm/bucket.
@@ -466,7 +530,8 @@ thì phải đánh giá bất thường.
    mở hóa đơn khách khác. Kỳ doanh thu và cohort thanh toán có thể khác kỳ ca;
    nếu không thấy trong nhóm nguồn đang lọc, mở đúng hóa đơn native bằng Search
    và đọc ngày ghi sổ/phạm vi trước khi so sánh tổng.
-6. Chọn lại **Bản 1** tháng 12 (`eaha7vs1n3`), chỉ mốc dữ liệu/as_of và phiên
+6. Tab **Bản đã lưu** hoặc bộ chọn bản lưu: chọn lại **Bản 1** tháng 12
+   (`eaha7vs1n3`), chỉ mốc dữ liệu/as_of và phiên
    bản, làm mới và kiểm vẫn là bản đã chọn. Quay Bản 2 để giải thích cập nhật
    cùng kỳ có lineage; không gọi chênh lệch v1/v2 là tăng trưởng tháng.
    KPI/doanh thu theo mốc bản lưu; công nợ và phân bổ thanh toán có phần đọc
@@ -503,12 +568,14 @@ kiểm không có mật khẩu/token hoặc cửa sổ cá nhân trong video.
 
 | Hiện tượng | Kiểm và cách tiếp tục |
 |---|---|
-| Không thấy nút hoặc hồ sơ | Kiểm đúng tài khoản, company/customer/site, bộ lọc và trạng thái; tải lại sau đổi vai trò. Nút trong chi tiết có thể dùng nhãn ngắn, form nghiệp vụ có tên đầy đủ. |
+| Không thấy nút hoặc hồ sơ | Kiểm tài khoản/phạm vi/trạng thái. Ops: xem Thao tác khác trong hồ sơ, phân biệt menu chung đầu trang. Tech: mở Ghi nhận thực hiện rồi chọn Thao tác; không tìm nút trực tiếp của Desk cũ. |
+| Yêu cầu khách vừa gửi không xuất hiện | Ops M02: xóa lọc trễ hạn, chọn Đang mở, Mới tiếp nhận — chưa phân loại và Mới tạo nhất; nhập đúng mã, đợi tìm kiếm cập nhật. Sau phân loại/khôi phục, xóa lọc Mới tiếp nhận để tìm lại. |
+| Chọn sai máy so với câu chuyện | Customer: đổi Địa điểm trước, chọn đúng mã/model sau; không mặc định máy đầu danh sách là máy nén. |
 | Không phân công được | Xem kỹ năng, khung khả dụng, lịch trùng và điều kiện vật tư; chọn slot/người hợp lệ được gợi ý. |
 | Không bắt đầu lượt | WO phải Assigned; đăng nhập đúng KTV, không có Visit Started khác; nếu có dự toán/giữ chỗ phải còn hợp lệ. |
 | Không ghi khôi phục được | Kết thúc lượt đang mở, có ít nhất một Visit Completed, đủ tiêu chí/số đo và mốc không trước kết thúc lượt. |
 | Không nghiệm thu/đóng yêu cầu được | Authority Accept đúng scope/còn hiệu lực; tất cả WO bắt buộc đã nghiệm thu; kết thúc mọi khoảng chờ. Đóng yêu cầu không phụ thuộc việc đã thu tiền. |
-| Checklist chỉ xem được / ghi bị chặn | Đúng kỳ, đúng WO/KTV; phân công/bắt đầu trước, ghi đủ mỗi bước đúng một lần, đúng đơn vị và finding có owner/hạn nếu Abnormal. |
+| Checklist chỉ xem được / ghi bị chặn | KTV tại Tech: Ghi nhận thực hiện → Ghi nhận checklist bảo trì sau khi bắt đầu WO PM. Ghi đủ bước, số đo/đơn vị, finding và hạn. Phần bảng trong Chi tiết công việc là kết quả chỉ đọc. |
 | STALE_VERSION / STALE_APPROVAL | Tải lại và đọc nội dung mới trước khi thao tác; không gửi lại nội dung duyệt cũ. |
 | KPI rỗng / tài chính không có | Kiểm kỳ có dữ liệu, scope, live hay bản lưu và quyền Finance; chọn bản tháng 12 Bản 2 theo hướng dẫn. Không gọi N/A là 0%. |
 | Đã bấm ghi nhưng chưa rõ kết quả | Làm mới, kiểm trạng thái và biên nhận trước; không liên tục tạo thao tác mới. |

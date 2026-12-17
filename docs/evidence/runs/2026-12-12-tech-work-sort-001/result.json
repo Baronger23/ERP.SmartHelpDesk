@@ -1,0 +1,236 @@
+{
+  "run_id": "2026-12-12-tech-work-sort-001",
+  "started_at": "2026-12-12T12:59:10.412Z",
+  "finished_at": "2026-12-12T13:07:18.204Z",
+  "task_ids": [
+    "RW-D06",
+    "RW18",
+    "RW19"
+  ],
+  "code_ref": {
+    "base_sha": "e63fa17",
+    "branch": "codex/m02-queue-views",
+    "dirty": true,
+    "patch_ref": "product.patch",
+    "sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/agent_api.py": "910202c7d2bbd68dc8052a321e9af2bab8627d73000fee10f67af71a9df1c271",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/work.js": "817f431b11bdf611b68c147f629276bb230cca29b1d7c05a3b0ba1d12b922361",
+      "apps/smart_helpdesk/smart_helpdesk/public/css/workspaces.css": "401265c7dd1165588fae38a321409f6ba1231ea84e8b5fbf878d2ef547588043",
+      "apps/smart_helpdesk/smart_helpdesk/templates/includes/workspace_shell.html": "c66ea0f926f57c7a7e183afebc916fa2895b79f85260ae2d45147eff55e4c5ef",
+      "apps/smart_helpdesk/smart_helpdesk/templates/includes/work_content.html": "9ea3696eadc1f0dd0b9ee4ad5eec3db7d8e9e2091fd5315becf2ae4eb1cd7609",
+      "apps/smart_helpdesk/smart_helpdesk/www/tech.html": "3538cb2d7d6144038109ceace0cdc60e2ac9b99db49f0855029d19998be8b6ca",
+      "apps/smart_helpdesk/smart_helpdesk/tests/test_tech_work_sort.py": "59afaedf10903213f9ed95072f151b02049e5624092a8d77595d6c228bf5bef6"
+    },
+    "preserved_work": "Existing M02, M04 and login changes retained. Shared CSS/shell diff also includes prior login cache-version changes."
+  },
+  "layer": [
+    "native",
+    "http",
+    "browser",
+    "documentation"
+  ],
+  "environment": {
+    "native_site": "shd-test.details-regression-1212.localhost",
+    "browser_site": "shd.localhost",
+    "preview_host": "tech-preview.localhost:8000",
+    "actor": "demo.ops.tech.01@example.invalid",
+    "browser": "Existing visible Edge via chrome-devtools, same profile with host-scoped synthetic login; task tab only; no foregrounding"
+  },
+  "commands": [
+    {
+      "command": "node --check apps/smart_helpdesk/smart_helpdesk/public/js/work.js",
+      "exit_code": 0
+    },
+    {
+      "command": "native_check.py using Bench Python on existing synthetic site",
+      "exit_code": 0,
+      "checks": 28,
+      "artifact": "native.json"
+    },
+    {
+      "command": "bench --site shd.localhost clear-website-cache",
+      "exit_code": 0
+    },
+    {
+      "command": "chrome-devtools read-only list/detail/sort, scroll and viewport checks",
+      "artifact": "steps.json"
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "artifact": "docs-check.log",
+      "exit_code": 0
+    }
+  ],
+  "diagnosis": {
+    "before_sidebar": {
+      "position": "sticky",
+      "top": -728.7999877929688,
+      "height": 690.4000244140625,
+      "parent_height": 690.4000244140625,
+      "observation": "Sticky sidebar was constrained by its viewport-height parent while document content scrolled."
+    },
+    "previous_order": "scheduled_start desc, LIMIT50, current technician and native/scope-filtered records"
+  },
+  "results": [
+    {
+      "id": "RW18-DESKTOP",
+      "status": "PASS",
+      "expected": "Fixed Tech sidebar remains in viewport after long scroll without overlapping main column",
+      "actual": {
+        "position": "fixed",
+        "scrollY": 836,
+        "sidebar_top": 0,
+        "sidebar_bottom": 648,
+        "viewport_height": 648,
+        "main_left": 272,
+        "sidebar_width": 272
+      },
+      "artifact": "screenshots/02-sidebar-scroll.jpg"
+    },
+    {
+      "id": "RW18-RESPONSIVE",
+      "status": "PASS",
+      "expected": "Grid at710, narrow menu under topbar, no horizontal overflow at390/320",
+      "actual": {
+        "width710": {
+          "grid": "grid",
+          "sidebar_width": 232,
+          "main_left": 232,
+          "overflow": false
+        },
+        "width390": {
+          "sidebar_closed": true,
+          "main_left": 0,
+          "overflow": false,
+          "menu_top": 64,
+          "menu_bottom": 382.9,
+          "viewport_height": 844
+        },
+        "width320": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "select_width": 192
+        }
+      },
+      "artifacts": [
+        "screenshots/10-tablet-710.jpg",
+        "screenshots/11-mobile-390.jpg",
+        "screenshots/12-mobile-menu.jpg",
+        "screenshots/13-mobile-320.jpg"
+      ]
+    },
+    {
+      "id": "RW19-NATIVE",
+      "status": "PASS",
+      "expected": "Stable newest order over all assigned records before LIMIT50, default compatibility and scope",
+      "actual": {
+        "checks": 28,
+        "actors": [
+          {
+            "actor": "demo.ops.tech.01@example.invalid",
+            "total_assigned": 159,
+            "returned": 50,
+            "newest_ids": [
+              "dou5tqcs0u",
+              "dos7h1u8p7",
+              "dop506rhk1",
+              "dol21jeg2h",
+              "doiltgu8v9"
+            ],
+            "default_ids": [
+              "de2i1v11lo",
+              "d0rd266sqh",
+              "d0iis90bmi",
+              "d0q1nkfotn",
+              "d098pvce8p"
+            ]
+          },
+          {
+            "actor": "demo.ops.tech.02@example.invalid",
+            "total_assigned": 84,
+            "returned": 50,
+            "newest_ids": [
+              "dpn5ugett5",
+              "dpkab690sv",
+              "dpdq4mkqbd",
+              "dpainsqm6o",
+              "dp8skdo15k"
+            ],
+            "default_ids": [
+              "dpn5ugett5",
+              "d0upl9u6u8",
+              "d0aqfisla0",
+              "d0j8brbjjv",
+              "dk339n4npv"
+            ]
+          }
+        ],
+        "preserved_tables": 5
+      },
+      "artifact": "native.json"
+    },
+    {
+      "id": "RW19-BROWSER",
+      "status": "PASS",
+      "expected": "Newest matches live API, creation labels shown, URL/detail/back/reload keep sort",
+      "actual": {
+        "sort": "newest",
+        "first_id": "70g7gql4qa",
+        "second_id": "279ll2jhs5",
+        "creation_labels": 50,
+        "all_50_ids_match_API": true,
+        "detail_correct_source": true,
+        "detail_url": "?view=work&sort=newest&work_order_id=70g7gql4qa",
+        "back_url": "?view=work&sort=newest",
+        "reload_newest": true
+      },
+      "artifacts": [
+        "screenshots/03-newest.jpg",
+        "screenshots/09-newest-detail-confirmed.jpg",
+        "screenshots/10-tablet-710.jpg"
+      ]
+    },
+    {
+      "id": "RW19-CLIENT-RACE",
+      "status": "PASS",
+      "expected": "Late older response does not override final selection",
+      "actual": "Schedule response delayed700ms; final newest DOM matched all API IDs and busy/message cleared",
+      "artifact": "screenshots/06-race.jpg"
+    },
+    {
+      "id": "RW19-CLIENT-ERROR",
+      "status": "PASS",
+      "expected": "One controlled client read failure does not mislabel old rows as new sort, and selection retry recovers",
+      "actual": "Cards/count cleared on failure; real API retry restored50 cards with no error",
+      "artifacts": [
+        "screenshots/07-read-error.jpg",
+        "screenshots/08-recovered.jpg"
+      ]
+    }
+  ],
+  "steps_ref": "steps.json",
+  "historical_observations": [
+    {
+      "artifacts": [
+        "screenshots/04-detail.jpg",
+        "screenshots/05-back.jpg"
+      ],
+      "status": "EXCLUDED_FROM_NEWEST_ACCEPTANCE",
+      "actual": "Actual selection at first navigation was schedule, so these do not prove newest navigation. After explicit precondition check, newest/detail/back passed; detail screenshot09 and subsequent back/list state10 retained."
+    }
+  ],
+  "limitations": [
+    "Read-only feature verification; no business commands, scheduler changes, schema migration or seeding. Login/session metadata may change normally.",
+    "No full Tech write lifecycle, screen reader/contrast certification, server outage resilience or production performance claim.",
+    "Native preservation covers Work Order, Visit, Reservation, Has Role and Auth on the isolated fixture. No whole-main-database immutable claim during parallel user activity.",
+    "Newest means Work Order creation time, not assignment time; lists still return at most50 and do not add pagination.",
+    "Controlled delay/error tests only alter this task tab client request wrapper, restore the original SHD.call and do not simulate real server failure."
+  ],
+  "cleanup": {
+    "task_preview_logged_out": true,
+    "task_tab_closed": true,
+    "viewport_emulation_restored": true,
+    "other_tabs_and_sessions_preserved": true
+  },
+  "overall_status": "PASS"
+}

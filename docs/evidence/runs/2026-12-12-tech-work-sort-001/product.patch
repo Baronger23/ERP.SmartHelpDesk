@@ -1,0 +1,169 @@
+diff --git a/apps/smart_helpdesk/smart_helpdesk/agent_api.py b/apps/smart_helpdesk/smart_helpdesk/agent_api.py
+index f59d330..94cdab9 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/agent_api.py
++++ b/apps/smart_helpdesk/smart_helpdesk/agent_api.py
+@@ -200,11 +200,17 @@ def document(knowledge,generation=None):
+ 
+ 
+ @frappe.whitelist()
+-def my_work():
++def my_work(sort: str = "schedule"):
+     if frappe.session.user in {"Administrator","Guest"} or "AIS Field Technician" not in roles():
+         frappe.throw("Named field technician required",frappe.PermissionError)
++    orderings = {"schedule": "scheduled_start desc", "newest": "creation desc, name desc"}
++    if not isinstance(sort, str) or sort not in orderings:
++        frappe.throw("Unsupported work order sort")
++    fields = ["name","scope","customer","site","status","scheduled_start","scheduled_end","estimate"]
++    if sort == "newest":
++        fields.append("creation")
+     work=frappe.get_list("SHD Work Order",filters={"technician":frappe.session.user},
+-        fields=["name","scope","customer","site","status","scheduled_start","scheduled_end","estimate"],order_by="scheduled_start desc",limit_page_length=50)
++        fields=fields,order_by=orderings[sort],limit_page_length=50)
+     for row in work:
+         row["visits"]=frappe.get_list("SHD Visit",filters={"work_order":row.name},fields=["name","status","started_at","ended_at","outcome"],limit_page_length=10)
+         row["reservations"]=frappe.get_list("SHD Reservation",filters={"work_order":row.name,"status":["in",["Held","Partially consumed"]]},fields=["name","item","remaining_qty","expires_at"],limit_page_length=20)
+diff --git a/apps/smart_helpdesk/smart_helpdesk/public/css/workspaces.css b/apps/smart_helpdesk/smart_helpdesk/public/css/workspaces.css
+index a4a4b0a..13de540 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/public/css/workspaces.css
++++ b/apps/smart_helpdesk/smart_helpdesk/public/css/workspaces.css
+@@ -9,6 +9,13 @@ body:has(.shd-web-app) .web-footer,body:has(.shd-login-layout) .web-footer{displ
+ .shd-web-app .shd-nav a[aria-current=page]{background:#eff6ff;color:#1d4ed8;box-shadow:inset 3px 0 #1d4ed8;font-weight:600}
+ .shd-module-code{font-size:11px;color:#475569;flex-shrink:0;font-variant-numeric:tabular-nums}
+ .shd-app-body{min-width:0}
++.shd-tech-app{display:grid}
++.shd-tech-app .shd-sidebar{position:fixed;top:0;left:0;bottom:0}
++.shd-tech-app .shd-app-body{grid-column:2}
++.shd-work-list-head,.shd-work-list-controls{flex-wrap:wrap}
++.shd-work-list-controls{display:flex;align-items:center;gap:16px;max-width:100%}
++.shd-work-list-controls label{display:grid;gap:4px;max-width:100%}
++.shd-work-created{font-size:12px;color:#475569}
+ .shd-web-app .shd-work-layout{display:block}
+ .shd-web-app #work-detail{margin-bottom:24px}
+ .shd-web-app #work-detail h3{margin-top:24px}
+@@ -56,6 +63,8 @@ body:has(.shd-web-app) .web-footer,body:has(.shd-login-layout) .web-footer{displ
+ .shd-web-error{padding:24px;border:1px solid #dc2626;border-radius:12px;background:#fff;color:#0f172a}
+ .shd-web-app :focus-visible,.shd-login-layout :focus-visible{outline:2px solid #0284c7;outline-offset:3px}
+ .shd-login-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,1fr);min-height:100vh;width:100%;font-family:Inter,system-ui,sans-serif}
++/* Login replaces the website navbar, so its reserved top space is unnecessary. */
++body:has(.shd-login-layout) .page-content-wrapper{padding-top:0}
+ body:has(.shd-login-layout) main.container{padding:0;max-width:none}
+ body:has(.shd-login-layout) .page-header-wrapper,body:has(.shd-login-layout) .page-breadcrumbs{display:none}
+ body:has(.shd-login-layout) .page_content{padding:0}
+diff --git a/apps/smart_helpdesk/smart_helpdesk/public/js/work.js b/apps/smart_helpdesk/smart_helpdesk/public/js/work.js
+index 232f653..7f74713 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/public/js/work.js
++++ b/apps/smart_helpdesk/smart_helpdesk/public/js/work.js
+@@ -3,9 +3,13 @@ frappe.ready(async () => {
+   const ui=SHD, list=document.querySelector('#work-list'), message=document.querySelector('#work-message');
+   const form=document.querySelector('#work-form'), detail=document.querySelector('#work-detail');
+   const listSection=document.querySelector('#assigned-work-section'), actionSection=document.querySelector('#work-action');
++  const sortControl=document.querySelector('#work-sort');
++  const initialSort=new URLSearchParams(location.search).get('sort');
++  sortControl.value=initialSort==='newest'?'newest':'schedule';
+   const labels={start_visit:'Bắt đầu lượt tác nghiệp',finish_visit:'Kết thúc lượt tác nghiệp',log_time:'Ghi giờ công',consume:'Ghi tiêu hao vật tư',restore:'Xác nhận khôi phục',complete_pm:'Ghi nhận checklist bảo trì'};
+   const fields={start_visit:['occurred_at'],finish_visit:['visit','occurred_at','outcome','evidence','completed'],log_time:['visit','hours','billable_hours'],consume:['visit','reservation','quantity'],restore:['occurred_at','outcome','metric','value'],complete_pm:['occurred_at']};
+-  let current, request, revision=0, selectedAction;
++  let current, request, revision=0, selectedAction, listRevision=0;
++  const listParams=()=>new URLSearchParams({view:'work',...(sortControl.value==='newest'?{sort:'newest'}:{})});
+   const states={Planned:'Đã lập kế hoạch',Assigned:'Đã phân công','In progress':'Đang thực hiện','Technically complete':'Hoàn tất kỹ thuật','Customer accepted':'Khách đã nghiệm thu',Closed:'Đã đóng',Cancelled:'Đã hủy',Held:'Đang giữ','Partially consumed':'Đã dùng một phần',Consumed:'Đã dùng hết',Transferred:'Đã bàn giao',Released:'Đã giải phóng'};
+   const time=value=>{const m=String(value||'').match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}:\d{2})/);return m?m[3]+'/'+m[2]+'/'+m[1]+' · '+m[4]:'Chưa có lịch';};
+   const nowInput=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,23);};
+@@ -83,12 +87,22 @@ frappe.ready(async () => {
+       }
+       if(data.has_more)materials.append(ui.el('p','Hồ sơ dài đang hiển thị 100 dòng mỗi nhóm. Liên hệ điều phối để đối chiếu phần lịch sử còn lại.'));
+       document.querySelector('#work-record').hidden=!data.allowed_actions.length;
+-      history.replaceState(null,'','/tech?'+new URLSearchParams({view:'work',work_order_id:name}));
++      const params=listParams();params.set('work_order_id',name);
++      history.replaceState(null,'','/tech?'+params);
+       message.textContent='';ui.focus(document.querySelector('#work-detail-title'));
+     } catch(error){message.textContent=ui.error(error);ui.focus(message);}
+   }
+   async function refresh() {
+-    const {work_orders:orders}=await ui.call('smart_helpdesk.agent_api.my_work',{},'GET');
++    const turn=++listRevision,sort=sortControl.value;
++    list.setAttribute('aria-busy','true');
++    let orders;
++    try {
++      ({work_orders:orders}=await ui.call('smart_helpdesk.agent_api.my_work',{sort},'GET'));
++    } catch(error) {
++      if(turn===listRevision){list.removeAttribute('aria-busy');list.replaceChildren(ui.el('p','Chưa tải được danh sách. Chọn lại cách sắp xếp để thử.','shd-empty'));document.querySelector('#work-count').textContent='';}
++      throw error;
++    }
++    if(turn!==listRevision)return;
+     const stateLabels={Assigned:'Đã phân công','In progress':'Đang thực hiện','Technically complete':'Hoàn tất kỹ thuật','Customer accepted':'Khách đã nghiệm thu',Closed:'Đã đóng',Cancelled:'Đã hủy'};
+     const cards=orders.map(row=>{
+       const article=ui.el('article',null,'shd-panel shd-work-card'),header=ui.el('div',null,'shd-panel-head');
+@@ -96,14 +110,22 @@ frappe.ready(async () => {
+       const facts=ui.el('p',row.customer+' · '+time(row.scheduled_start)+(row.scheduled_end?' đến '+time(row.scheduled_end):''));
+       const actions=ui.el('div',null,'shd-actions');
+       actions.append(ui.button('Chi tiết công việc',event=>openWork(row.name,event.currentTarget)));
+-      article.append(header,facts,actions);return article;
++      article.dataset.workOrder=row.name;
++      article.append(header,facts);
++      if(sort==='newest')article.append(ui.el('p','Tạo lúc '+time(row.creation),'shd-work-created'));
++      article.append(actions);return article;
+     });
+     list.replaceChildren(...(cards.length?cards:[ui.el('p','Chưa có công việc được phân công.','shd-empty')]));
+-    list.removeAttribute('aria-busy');document.querySelector('#work-count').textContent=cards.length+' công việc';
++    list.removeAttribute('aria-busy');document.querySelector('#work-count').textContent='Hiển thị '+cards.length+' công việc'+(cards.length===50?' (tối đa 50)':'');
+   }
++  sortControl.onchange=async()=>{
++    const turn=listRevision+1;
++    history.replaceState(null,'','/tech?'+listParams());message.textContent='Đang sắp xếp công việc…';
++    try{await refresh();if(turn===listRevision)message.textContent='';}catch(error){if(turn===listRevision)message.textContent=ui.error(error);}
++  };
+   document.querySelector('#work-back').onclick=()=>{
+     ++revision;detail.hidden=true;actionSection.hidden=true;listSection.hidden=false;current=null;request=null;
+-    history.replaceState(null,'','/tech?view=work');
++    history.replaceState(null,'','/tech?'+listParams());
+     if(selectedAction?.isConnected)ui.focus(selectedAction);else ui.focus(document.querySelector('.shd-page-head h1'));
+   };
+   document.querySelector('#work-record').onclick=showForm;
+diff --git a/apps/smart_helpdesk/smart_helpdesk/templates/includes/work_content.html b/apps/smart_helpdesk/smart_helpdesk/templates/includes/work_content.html
+index 88bb20d..f46fcfc 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/templates/includes/work_content.html
++++ b/apps/smart_helpdesk/smart_helpdesk/templates/includes/work_content.html
+@@ -4,7 +4,7 @@
+   <p id="work-message" role="status" tabindex="-1" aria-live="polite"></p>
+   <div class="shd-layout shd-work-layout">
+   <section id="assigned-work-section">
+-    <div class="shd-panel-head"><h2>Lịch được phân công</h2><p id="work-count" class="shd-list-status"></p></div>
++    <div class="shd-panel-head shd-work-list-head"><h2>Lịch được phân công</h2><div class="shd-work-list-controls"><label for="work-sort">Sắp xếp<select id="work-sort"><option value="schedule">Lịch bắt đầu giảm dần</option><option value="newest">Mới tạo nhất</option></select></label><p id="work-count" class="shd-list-status"></p></div></div>
+     <div id="work-list" class="shd-work-grid" aria-busy="true"><p class="shd-empty">Đang tải công việc…</p></div>
+   </section>
+   <section id="work-detail" class="shd-panel" hidden aria-label="Chi tiết công việc được giao">
+diff --git a/apps/smart_helpdesk/smart_helpdesk/templates/includes/workspace_shell.html b/apps/smart_helpdesk/smart_helpdesk/templates/includes/workspace_shell.html
+index 4f60874..10c9eaf 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/templates/includes/workspace_shell.html
++++ b/apps/smart_helpdesk/smart_helpdesk/templates/includes/workspace_shell.html
+@@ -4,11 +4,11 @@
+ {% block banner %}{% endblock %}
+ {% block style %}
+ <link rel="stylesheet" href="/assets/smart_helpdesk/css/staff_workspace.css?v=1.5">
+-<link rel="stylesheet" href="/assets/smart_helpdesk/css/workspaces.css?v=2">
++<link rel="stylesheet" href="/assets/smart_helpdesk/css/workspaces.css?v=3">
+ <link rel="stylesheet" href="/assets/smart_helpdesk/css/agent_chat.css?v=1">
+ {% endblock %}
+ {% block content %}
+-<div class="shd-workspace shd-web-app" lang="vi" data-ops-access="{{ 1 if workspace_access.ops else 0 }}">
++<div class="shd-workspace shd-web-app {% block workspace_class %}{% endblock %}" lang="vi" data-ops-access="{{ 1 if workspace_access.ops else 0 }}">
+ <a class="shd-skip" href="#shd-main">Đến nội dung chính</a>
+ <aside class="shd-sidebar" id="workspace-nav">
+   <a class="shd-brand" href="/app-entry"><span class="shd-brand-mark" aria-hidden="true">AIS</span><strong>Smart HelpDesk</strong></a>
+diff --git a/apps/smart_helpdesk/smart_helpdesk/www/tech.html b/apps/smart_helpdesk/smart_helpdesk/www/tech.html
+index 2bacfa9..a76cb04 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/www/tech.html
++++ b/apps/smart_helpdesk/smart_helpdesk/www/tech.html
+@@ -1,4 +1,5 @@
+ {% extends "templates/includes/workspace_shell.html" %}
++{% block workspace_class %}shd-tech-app{% endblock %}
+ {% block area_label %}Kỹ thuật & quản lý{% endblock %}
+ {% block workspace_nav %}
+ {% for key, label in [('work','Công việc'),('assistant','Trợ lý nghiệp vụ'),('knowledge','Tri thức kỹ thuật')] %}
+@@ -19,5 +20,5 @@
+ {% elif view == 'assistant' %}<script src="/assets/smart_helpdesk/js/agent.js?v=4.4"></script>
+ {% elif view == 'knowledge' %}<script src="/assets/smart_helpdesk/js/knowledge.js?v=4.2"></script>
+ {% elif manager_work %}{% include "templates/includes/ops_assets.html" %}
+-{% else %}<script src="/assets/smart_helpdesk/js/work.js?v=7"></script>{% endif %}
++{% else %}<script src="/assets/smart_helpdesk/js/work.js?v=8"></script>{% endif %}
+ {% endblock %}
