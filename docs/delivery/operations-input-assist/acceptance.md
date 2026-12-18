@@ -84,7 +84,7 @@ Không gọi HTTP-backed DOM là browser acceptance hoặc toàn bộ DT đã Do
 | ID | Kết quả cần kiểm |
 |---|---|
 | DS-01 | Home có nguồn count theo actor/company, module chỉ hiện theo quyền Page; company khác scope bị chặn. |
-| DS-02 | Home/M01/M10 có Page nghiệp vụ, M02–M09 nhận cùng typography/màu/nút; menu không lặp bốn liên kết chuẩn và nhãn desktop đọc đủ. |
+| DS-02 | Home/M01/M10 có Page nghiệp vụ, M02–M09 nhận cùng typography/màu/nút; menu không lặp bốn liên kết chuẩn và nhãn desktop đọc đủ; nhãn nhiều dòng nằm trong khung link/hàng, không chồng nhau. |
 | DS-03 | M01/M10 có tabs, search, company/status, phân trang, mở nguồn; create-dialog chỉ xuất hiện theo master catalog và đúng loại hồ sơ. |
 | DS-04 | M10/authority tab được chặn theo vai trò, Customer/Guest không đọc API, payload command/event không được trả qua projection. |
 | DS-05 | Home legacy route chuyển đúng một lần; sau PR #6, nhân viên AIS gồm KTV/mixed role vào Desk theo CP-D04, khách vào Portal; fallback workspace khi chưa có Home Page; lặp sync không đổi navigation thêm. |

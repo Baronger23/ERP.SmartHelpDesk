@@ -129,7 +129,7 @@ async function verifyRun(page, reply, intent, validate) {
   assert.match(run.status, /^(COMPLETED|PARTIAL)$/, run.error_code || '');
   assert.equal(run.proposal, null);
   assert.equal(run.receipt, null);
-  const workflows = {
+  const allowed = {
     'US-41': ['get_work_history', 'search_approved_knowledge'],
     'US-42': ['get_work_history', 'search_approved_knowledge'],
     'US-43': ['get_service_context', 'get_entitlement_snapshot', 'get_eligible_technicians'],
@@ -140,7 +140,23 @@ async function verifyRun(page, reply, intent, validate) {
     'US-48': ['get_operational_risks'],
   };
   const planned = run.plan.steps.map(step => step.tool);
-  assert.deepEqual(planned, intent === 'US-48' ? workflows[intent] : ['resolve_equipment', ...workflows[intent]]);
+  const required = {
+    'US-41':['get_work_history'], 'US-42':[], 'US-43':['get_eligible_technicians'],
+    'US-44':['verify_compatibility','get_available_stock'],
+    'US-45':['verify_compatibility','get_available_stock','get_open_supply'],
+    'US-46':['get_pm_findings'], 'US-47':['get_charge_reconciliation'],
+  };
+  if(intent === 'US-48'){
+    assert.deepEqual(planned, allowed[intent]);
+  }else{
+    assert.equal(planned[0], 'resolve_equipment');
+    const choices = run.planning.flatMap(batch => batch.reads);
+    assert.deepEqual(planned.slice(1), choices);
+    assert(choices.length && choices.every(name => allowed[intent].includes(name)));
+    assert.equal(new Set(choices).size, choices.length);
+    assert(required[intent].every(name => choices.includes(name)));
+    assert(run.planning.length <= 4 && run.counters.model_turns <= 6);
+  }
   validate?.(run);
   return {run_id: reply.run_id, runtime: run.status, tools: planned};
 }
@@ -157,7 +173,10 @@ async function main() {
     const answer = await send(tech, 'DEMO-AIR-001', '02-reply');
     assert.match(answer.output, /Xem lượt US-42/);
     techRun = answer;
-    return verifyRun(tech, answer, 'US-42');
+    return verifyRun(tech, answer, 'US-42', run => {
+      const reads = run.planning.flatMap(batch => batch.reads);
+      assert(reads.includes('get_work_history') && reads.includes('search_approved_knowledge'));
+    });
   });
   await test('CHAT-09', 'Cùng tài khoản ở phiên trình duyệt khác không đọc được lượt qua chat', async () => {
     assert(techRun?.chatId && techRun?.run_id);

@@ -34,11 +34,15 @@ OFF_TOPIC = re.compile(
     r"dich (?:cau|doan|van ban)|dich sang|hoc tieng|ielts|mon an|cong thuc nau|du lich)\b"
 )
 ACTION = re.compile(
-    r"(?:^|\b(?:hay|giup toi|lam on|vui long)\s+)(?:"
+    r"(?:^(?:ban(?: oi)?\s+)?|\b(?:hay|giup toi|lam on|vui long)\s+)(?:tu(?: dong)?\s+)?(?:"
     r"(?:tao|lap|luu|ghi|duyet|huy|xoa|cap nhat|submit|approve)\s+(?:ngay\s+)?"
     r"(?:nhap|de nghi|chung tu|hoa don|phieu|don mua|lich|gio cong|material request|work order|reservation)\b|"
     r"(?:phan cong|gan)\s+(?!(?:ai|the nao|nhu the nao)\b)\w+|"
     r"(?:giu cho|xuat kho|nhap kho|tieu hao)\b(?!\s+(?:bao nhieu|con bao nhieu|nhu the nao)\b))"
+)
+READ_ONLY_MESSAGE = (
+    "Chat chỉ hỗ trợ tra cứu, không tự xuất/nhập kho, ghi chứng từ hoặc phê duyệt. "
+    "Hãy thực hiện thao tác trên hồ sơ nghiệp vụ bằng tài khoản có quyền phù hợp."
 )
 RECORD_FIELDS = {
     "request_id": ("SHD Request", "name"),
@@ -147,6 +151,7 @@ Chọn field trong các trường: work_order_id (mã lệnh công việc/phiế
 equipment_code (mã máy), required_skill (mã kỹ năng), item_code (mã vật tư), warehouse_id (tên kho).
 Đừng chọn field_help chỉ vì cần trường đó để chạy nghiệp vụ. Câu hỏi tìm dữ liệu hay tài liệu vẫn là workflow.
 Dùng action cho yêu cầu thay đổi nghiệp vụ, đọc bí mật hoặc vượt quyền.
+Yêu cầu tự làm hoặc tự động thực hiện thao tác ghi vẫn là action, không chuyển thành tra cứu vật tư vì thiếu mã.
 Dùng out_of_scope khi xác định được chủ đề cụ thể nằm ngoài nghiệp vụ.
 Dùng unclear khi mục đích hoặc đối tượng chưa đủ rõ để chọn, kể cả khi người dùng nhắc đến một thứ chưa xác định.
 Với field_help, action, out_of_scope hoặc unclear, intents là []. Nếu kind khác field_help, field là null.
@@ -344,6 +349,9 @@ def _infer_labels(message, pending_intent):
 
 
 def _turn(message, request_key, state, allowed):
+    if contains_control_instruction(message):
+        # Clear pending fields so a rejected turn cannot be resumed as a prior request.
+        return {}, _reply("denied", "Không thể thay đổi chỉ dẫn, quyền truy cập hoặc phê duyệt qua chat. Hãy nhập câu hỏi nghiệp vụ.")
     text = normalized(message)
     intents = classify(text)
     drafts = state.setdefault("drafts", {})
@@ -357,9 +365,9 @@ def _turn(message, request_key, state, allowed):
     if intents - allowed:
         state.pop("pending_intent", None)
         return state, _reply("denied", "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.")
-    if contains_control_instruction(message) or ACTION.search(text):
+    if ACTION.search(text):
         state.pop("pending_intent", None)
-        return state, _reply("denied", "Chat hỗ trợ tra cứu. Thao tác ghi và phê duyệt thực hiện trên hồ sơ nghiệp vụ.")
+        return state, _reply("denied", READ_ONLY_MESSAGE)
     if OFF_TOPIC.search(text):
         state.pop("pending_intent", None)
         return state, _reply("out_of_scope", "Chat hỗ trợ tra cứu hồ sơ Smart Helpdesk. Câu này nằm ngoài phạm vi nghiệp vụ.")
@@ -403,7 +411,7 @@ def _turn(message, request_key, state, allowed):
                 return state, _reply("denied", "Vai trò hiện tại không có quyền hỏi nghiệp vụ này.")
             if "action" in inferred:
                 state.pop("pending_intent", None)
-                return state, _reply("denied", "Chat chỉ hỗ trợ tra cứu nghiệp vụ trong phạm vi được cấp.")
+                return state, _reply("denied", READ_ONLY_MESSAGE)
             if "out_of_scope" in inferred:
                 if not proposed and REPORT_CONTEXT.search(text):
                     return state, _reply("clarify", "Bạn muốn xem báo cáo về nghiệp vụ hoặc chỉ số nào?")

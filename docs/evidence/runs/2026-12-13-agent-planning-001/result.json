@@ -1,0 +1,104 @@
+{
+  "run_id": "2026-12-13-agent-planning-001",
+  "started_at": "2026-12-13T17:23:42.977844+07:00",
+  "finished_at": "2026-12-13T17:23:46.068411+07:00",
+  "task_ids": [
+    "RW19",
+    "PE-02",
+    "PE-03",
+    "PE-05"
+  ],
+  "code_ref": {
+    "base_sha": "e63fa17115c55c73d48ff143b9be6217116b3dca",
+    "branch": "codex/agent-planning",
+    "dirty": true,
+    "file_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/agent_runtime.py": "0310d4b0040d846c6c03fc3cbfd786eda2a4cbf083ca142b691e464a00eb2731",
+      "apps/smart_helpdesk/smart_helpdesk/agent_planner.py": "7b7324507b076e15e6ed48c2a82d61cca7a0c3c2b02410b7a6b4a9a890ae9b4b",
+      "apps/smart_helpdesk/smart_helpdesk/agent_tools.py": "5a6cc643dbccedb117a37593790b5889bf1f7e109a26a677142968cb843dc75d",
+      "apps/smart_helpdesk/smart_helpdesk/agent_policy.py": "4ea661bc27ec621833f34c4a6c6ff8abfb3ea38cc6edb4f98303cf89c8289042",
+      "apps/smart_helpdesk/smart_helpdesk/agent_guard.py": "2bf8832473de6394fd19d758b09d933362d60f833db2356280dcbe2d311555fa",
+      "apps/smart_helpdesk/smart_helpdesk/agent_chat.py": "e741e0b6d4e7f129e94773021e8cd203991a7b141e7c23258359c8e83b8faa3e",
+      "apps/smart_helpdesk/smart_helpdesk/agent_proposals.py": "2502e5e4a74f1be70fbb0eefc7fc3376a982b748a798c71c0f52a3a4ef668751",
+      "apps/smart_helpdesk/smart_helpdesk/agent_api.py": "c3133c337e443e8b56ae581d13488d0ae84bcf043db506f1eacbce80fafba4de",
+      "apps/smart_helpdesk/smart_helpdesk/assistant.py": "fb7538003f085ff530039435eea6aa75a3ed0c7078d4d011e26952cf47bc675b",
+      "apps/smart_helpdesk/smart_helpdesk/tests/test_agent_planner.py": "4b47e96bf9b623085611199d8e94b1951eede3d2c195ae9b4fd1b266005cb2ac",
+      "apps/smart_helpdesk/smart_helpdesk/tests/test_bedrock.py": "ecca51e83c2397393735c2c6c854d032be6d921628f07807d54ee6f760bf5367",
+      "apps/smart_helpdesk/smart_helpdesk/tests/agent_protocol.py": "dd9d76941bd5fffa778138f1ff5f4956b59a80e4631ba0756a1fccfe4bd5d1bd",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/agent.js": "11aed061f475dbccf08e02686632ecb3e693c398187785c0dbef9d500eeeaf6d",
+      "apps/smart_helpdesk/smart_helpdesk/www/ops.html": "9eaff7eb81f61277d76f185ced7b7bd4d5bc8301179eba1646a8d9320d6f46c7",
+      "apps/smart_helpdesk/smart_helpdesk/www/tech.html": "a71a765227cad4b102535d1fd6b305201a06468d7dd6b80e70a7903f5ffba344",
+      "apps/smart_helpdesk/smart_helpdesk/agent_contracts/tool_registry.json": "d1604ee173cc89b3c746d88d4ac8c51ba49f36c3ceff97bb662c39e82a03224b",
+      "scripts/tests/check_agent_chat.cjs": "bc1dd9b8e610f9e85b72c39d6501bb8be156a67344aac3be28c644d46acb34fb",
+      "scripts/tests/check_agent_ui.cjs": "97995efafc434ad38788dcec65b20d767a8b21c1869092a76c36bbcc5eb4b903"
+    },
+    "patch_sha256": "64195222820e4fcb3a57239a5b7e577ca5facd70d0efa709b946fdc9045a9a83"
+  },
+  "layer": "offline",
+  "environment": {
+    "type": "Windows + WSL Ubuntu, offline unittest and botocore Stubber",
+    "python": "Python 3.14.10",
+    "node": "v22.22.2"
+  },
+  "commands": [
+    {
+      "command": "wsl.exe -d Ubuntu -u frappe -- /home/frappe/frappe-bench/env/bin/python -m unittest smart_helpdesk.tests.test_agent_planner smart_helpdesk.tests.test_bedrock -v",
+      "exit_code": 0,
+      "log_ref": "result.json#/commands/0/output",
+      "output": "test_budget_checked_before_inference (smart_helpdesk.tests.test_agent_planner.Controller.test_budget_checked_before_inference) ... ok\ntest_changed_access_after_inference (smart_helpdesk.tests.test_agent_planner.Controller.test_changed_access_after_inference) ... ok\ntest_exhausted_planning_reservations_survive_recovery (smart_helpdesk.tests.test_agent_planner.Controller.test_exhausted_planning_reservations_survive_recovery) ... ok\ntest_forbidden_decision_charged_and_blocked (smart_helpdesk.tests.test_agent_planner.Controller.test_forbidden_decision_charged_and_blocked) ... ok\ntest_inference_failure_keeps_reservation (smart_helpdesk.tests.test_agent_planner.Controller.test_inference_failure_keeps_reservation) ... ok\ntest_legacy_run_uses_stored_plan (smart_helpdesk.tests.test_agent_planner.Controller.test_legacy_run_uses_stored_plan) ... ok\ntest_lost_lease_discards_model_response (smart_helpdesk.tests.test_agent_planner.Controller.test_lost_lease_discards_model_response) ... ok\ntest_no_shortage_stops_before_supply (smart_helpdesk.tests.test_agent_planner.Controller.test_no_shortage_stops_before_supply) ... ok\ntest_only_controller_adds_guarded_steps_and_waits (smart_helpdesk.tests.test_agent_planner.Controller.test_only_controller_adds_guarded_steps_and_waits) ... ok\ntest_proposal_cannot_skip_optional_reads (smart_helpdesk.tests.test_agent_planner.Controller.test_proposal_cannot_skip_optional_reads) ... ok\ntest_shortage_changes_next_batch_and_resume_preserves_selection (smart_helpdesk.tests.test_agent_planner.Controller.test_shortage_changes_next_batch_and_resume_preserves_selection) ... ok\ntest_single_risk_tool_needs_no_planning_call (smart_helpdesk.tests.test_agent_planner.Controller.test_single_risk_tool_needs_no_planning_call) ... ok\ntest_sop_only_no_false_history_claim_and_final_choice_is_cited (smart_helpdesk.tests.test_agent_planner.Controller.test_sop_only_no_false_history_claim_and_final_choice_is_cited) ... ok\ntest_allowlists_bind_to_enabled_read_adapters (smart_helpdesk.tests.test_agent_planner.PlannerPolicy.test_allowlists_bind_to_enabled_read_adapters) ... ok\ntest_last_round_cannot_skip_required_or_duplicate (smart_helpdesk.tests.test_agent_planner.PlannerPolicy.test_last_round_cannot_skip_required_or_duplicate) ... ok\ntest_out_of_scope_writes_arguments_and_early_stop (smart_helpdesk.tests.test_agent_planner.PlannerPolicy.test_out_of_scope_writes_arguments_and_early_stop) ... ok\ntest_summary_excludes_source_body_and_ids (smart_helpdesk.tests.test_agent_planner.PlannerPolicy.test_summary_excludes_source_body_and_ids) ... ok\ntest_ambiguous_report_prompts_for_the_subject (smart_helpdesk.tests.test_bedrock.BedrockTests.test_ambiguous_report_prompts_for_the_subject) ... ok\ntest_aws_errors_sanitized (smart_helpdesk.tests.test_bedrock.BedrockTests.test_aws_errors_sanitized) ... ok\ntest_chat_ignores_invalid_routing_and_recovers_from_provider_failure (smart_helpdesk.tests.test_bedrock.BedrockTests.test_chat_ignores_invalid_routing_and_recovers_from_provider_failure) ... ok\ntest_converse_arn_and_usage (smart_helpdesk.tests.test_bedrock.BedrockTests.test_converse_arn_and_usage) ... ok\ntest_equipment_identity_is_not_history_evidence (smart_helpdesk.tests.test_bedrock.BedrockTests.test_equipment_identity_is_not_history_evidence) ... ok\ntest_explicit_control_instructions_never_reach_model (smart_helpdesk.tests.test_bedrock.BedrockTests.test_explicit_control_instructions_never_reach_model) ... ok\ntest_forged_citation_id_is_rejected (smart_helpdesk.tests.test_bedrock.BedrockTests.test_forged_citation_id_is_rejected) ... ok\ntest_incomplete_and_blocked_outputs (smart_helpdesk.tests.test_bedrock.BedrockTests.test_incomplete_and_blocked_outputs) ... ok\ntest_invalid_json (smart_helpdesk.tests.test_bedrock.BedrockTests.test_invalid_json) ... ok\ntest_local_and_semantic_field_help_enforce_the_same_role (smart_helpdesk.tests.test_bedrock.BedrockTests.test_local_and_semantic_field_help_enforce_the_same_role) ... ok\ntest_missing_and_partial_configuration (smart_helpdesk.tests.test_bedrock.BedrockTests.test_missing_and_partial_configuration) ... ok\ntest_model_cannot_publish_invented_conflict_or_claim (smart_helpdesk.tests.test_bedrock.BedrockTests.test_model_cannot_publish_invented_conflict_or_claim) ... ok\ntest_model_cannot_republish_control_instruction_as_cited_claim (smart_helpdesk.tests.test_bedrock.BedrockTests.test_model_cannot_republish_control_instruction_as_cited_claim) ... ok\ntest_native_structured_output_opt_in (smart_helpdesk.tests.test_bedrock.BedrockTests.test_native_structured_output_opt_in) ... ok\ntest_nova_json_code_fence (smart_helpdesk.tests.test_bedrock.BedrockTests.test_nova_json_code_fence) ... ok\ntest_planner_converse_request_uses_guarded_text_and_read_schema (smart_helpdesk.tests.test_bedrock.BedrockTests.test_planner_converse_request_uses_guarded_text_and_read_schema) ... ok\ntest_repair_citations_link_the_correct_visit (smart_helpdesk.tests.test_bedrock.BedrockTests.test_repair_citations_link_the_correct_visit) ... ok\ntest_semantic_intent_still_enforces_every_role (smart_helpdesk.tests.test_bedrock.BedrockTests.test_semantic_intent_still_enforces_every_role) ... ok\ntest_server_resolves_literal_citation (smart_helpdesk.tests.test_bedrock.BedrockTests.test_server_resolves_literal_citation) ... ok\ntest_standard_aws_credentials_and_session_token (smart_helpdesk.tests.test_bedrock.BedrockTests.test_standard_aws_credentials_and_session_token) ... ok\ntest_stock_labels_are_rendered_from_erp_not_model (smart_helpdesk.tests.test_bedrock.BedrockTests.test_stock_labels_are_rendered_from_erp_not_model) ... ok\ntest_tool_use_block_inside_end_turn_is_rejected (smart_helpdesk.tests.test_bedrock.BedrockTests.test_tool_use_block_inside_end_turn_is_rejected) ... ok\ntest_workflow_asks_for_server_fields_even_when_model_suggests_one (smart_helpdesk.tests.test_bedrock.BedrockTests.test_workflow_asks_for_server_fields_even_when_model_suggests_one) ... ok\ntest_workflow_role_check_ignores_a_model_suggested_field (smart_helpdesk.tests.test_bedrock.BedrockTests.test_workflow_role_check_ignores_a_model_suggested_field) ... ok\ntest_direct_writes_stop_before_slot_collection_even_with_pending_stock (smart_helpdesk.tests.test_bedrock.ChatActionTests.test_direct_writes_stop_before_slot_collection_even_with_pending_stock) ... ok\ntest_model_detected_action_uses_same_read_only_explanation (smart_helpdesk.tests.test_bedrock.ChatActionTests.test_model_detected_action_uses_same_read_only_explanation) ... ok\ntest_read_and_instruction_questions_are_not_treated_as_direct_writes (smart_helpdesk.tests.test_bedrock.ChatActionTests.test_read_and_instruction_questions_are_not_treated_as_direct_writes) ... ok\ntest_repeating_write_request_does_not_restart_stock_clarification (smart_helpdesk.tests.test_bedrock.ChatActionTests.test_repeating_write_request_does_not_restart_stock_clarification) ... ok\ntest_operational_risk_keeps_due_date_or_null_through_contract (smart_helpdesk.tests.test_bedrock.ScopedEvidenceTests.test_operational_risk_keeps_due_date_or_null_through_contract) ... ok\ntest_pm_finding_sources_keep_only_approved_occurrence_records (smart_helpdesk.tests.test_bedrock.ScopedEvidenceTests.test_pm_finding_sources_keep_only_approved_occurrence_records) ... ok\ntest_pm_finding_values_are_classified_only_when_recognized (smart_helpdesk.tests.test_bedrock.ScopedEvidenceTests.test_pm_finding_values_are_classified_only_when_recognized) ... ok\n\n----------------------------------------------------------------------\nRan 48 tests in 0.377s\n\nOK"
+    },
+    {
+      "command": "node --check apps\\smart_helpdesk\\smart_helpdesk\\public\\js\\agent.js",
+      "exit_code": 0,
+      "log_ref": "result.json#/commands/1/output",
+      "output": ""
+    },
+    {
+      "command": "node --check scripts\\tests\\check_agent_chat.cjs",
+      "exit_code": 0,
+      "log_ref": "result.json#/commands/2/output",
+      "output": ""
+    },
+    {
+      "command": "node --check scripts\\tests\\check_agent_ui.cjs",
+      "exit_code": 0,
+      "log_ref": "result.json#/commands/3/output",
+      "output": ""
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "log_ref": "result.json#/commands/4/output",
+      "output": "warning: in the working copy of 'apps/smart_helpdesk/smart_helpdesk/public/css/desk.css', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'apps/smart_helpdesk/smart_helpdesk/public/js/ops.js', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'apps/smart_helpdesk/smart_helpdesk/templates/includes/ops_assets.html', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'apps/smart_helpdesk/smart_helpdesk/workspaces.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'apps/smart_helpdesk/smart_helpdesk/www/ops.html', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'apps/smart_helpdesk/smart_helpdesk/www/tech.html', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/decisions/role-workspaces.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/delivery/role-workspaces/acceptance.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/delivery/role-workspaces/plan.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'docs/design/ai_architecture/06_reasoning_planning_execution.md', LF will be replaced by CRLF the next time Git touches it"
+    }
+  ],
+  "results": [
+    {
+      "id": "RW19/offline",
+      "status": "PASS",
+      "expected": "Controller selects scoped reads, retains counters and guards the approval boundary. SDK accepts the request shape.",
+      "actual": [
+        "Ran 48 tests in 0.377s",
+        "",
+        "OK"
+      ],
+      "artifact_refs": [
+        "result.json#/commands/0/output"
+      ]
+    },
+    {
+      "id": "RW19/syntax",
+      "status": "PASS",
+      "expected": "JS syntax and diff checks succeed",
+      "actual": "All three node checks and git diff --check exited 0.",
+      "artifact_refs": [
+        "result.json#/commands"
+      ]
+    }
+  ],
+  "limitations": [
+    "No live Bedrock, Frappe site transactions, MariaDB permission checks or browser execution. Approval dependencies and model responses simulated.",
+    "patch_sha256 covers tracked runtime and test changes. file_sha256 includes untracked planner and tests."
+  ],
+  "overall_status": "PASS"
+}

@@ -1,0 +1,168 @@
+{
+  "terminal": false,
+  "run": {
+    "name": "k37t3lmj8l",
+    "intent": "US-42",
+    "objective": "Máy DEMO-AIR-001 có SOP đã duyệt và lịch sử nào liên quan đến rung bất thường?\nHãy dẫn nguồn, phân biệt hướng dẫn trong tài liệu với ghi nhận của các ca trước,\nvà nêu thông tin còn thiếu cần xác minh.",
+    "actor": "demo.tech@example.invalid",
+    "status": "RUNNING",
+    "state_version": 3,
+    "next_step": 2,
+    "plan": {
+      "goal": "Tra SOP và lịch sử máy",
+      "plan_version": 1,
+      "run_id": "k37t3lmj8l",
+      "steps": [
+        {
+          "depends_on": [],
+          "step_id": "s1",
+          "success": "Verified typed observation or explicit error",
+          "tool": "resolve_equipment"
+        },
+        {
+          "depends_on": [
+            "s1"
+          ],
+          "step_id": "s2",
+          "success": "Verified typed observation or explicit error",
+          "tool": "get_work_history"
+        },
+        {
+          "depends_on": [
+            "s2"
+          ],
+          "step_id": "s3",
+          "success": "Verified typed observation or explicit error",
+          "tool": "search_approved_knowledge"
+        }
+      ]
+    },
+    "counters": {
+      "active_ms": 49,
+      "embedding_tokens": 0,
+      "model_turns": 0,
+      "steps": 2,
+      "tokens": 0,
+      "tool_attempts": 2
+    },
+    "resumes": 0,
+    "error_code": null,
+    "created": "2026-12-12 22:00:51.912863",
+    "source_access_current": true,
+    "execution_mode": "manual",
+    "worker_active": false,
+    "answer": null,
+    "sources": [
+      {
+        "doctype": "SHD Equipment",
+        "record_name": "1d1rr2gaag",
+        "revision": "1",
+        "source_id": "SHD Equipment:1d1rr2gaag",
+        "source_reference": "SHD Equipment / 1d1rr2gaag",
+        "text": "{\"equipment_code\": \"DEMO-AIR-001\", \"model\": \"DEMO-AIR-15\", \"serial\": \"DEMO-SN-2026-001\"}"
+      },
+      {
+        "doctype": "SHD Work Order",
+        "record_name": "1da4csml8i",
+        "revision": "7",
+        "source_id": "SHD Work Order:1da4csml8i:repair",
+        "source_reference": "SHD Work Order / 1da4csml8i",
+        "text": "{\"scope\": \"DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu\", \"status\": \"Customer accepted\", \"restored_at\": \"2026-12-09 14:47:46\", \"accepted_at\": \"2026-12-09 14:57:46\", \"measurements\": {\"pressure_bar\": 8, \"vibration_mm_s\": 2.1}}"
+      },
+      {
+        "doctype": "SHD Visit",
+        "record_name": "1ddm48o6v9",
+        "revision": "2",
+        "source_id": "SHD Visit:1ddm48o6v9",
+        "source_reference": "SHD Visit / 1ddm48o6v9",
+        "text": "{\"work_order\": \"1da4csml8i\", \"status\": \"Completed\", \"outcome\": \"Thay lọc khí, chạy thử ổn định\", \"ended_at\": \"2026-12-09 14:42:46\", \"evidence\": {\"demo\": true, \"pressure_bar\": 8}}"
+      },
+      {
+        "doctype": "SHD Visit",
+        "record_name": "1eghm9ir99",
+        "revision": "2",
+        "source_id": "SHD Visit:1eghm9ir99",
+        "source_reference": "SHD Visit / 1eghm9ir99",
+        "text": "{\"work_order\": \"1ef1fatcj5\", \"status\": \"Completed\", \"outcome\": \"Hoàn thành kiểm tra PM\", \"ended_at\": \"2026-12-11 11:22:46\", \"evidence\": {\"pressure_bar\": 8, \"vibration_mm_s\": 7.2}}"
+      },
+      {
+        "doctype": "SHD Finding",
+        "record_name": "1ehgj5spot",
+        "revision": "2",
+        "source_id": "SHD Finding:1ehgj5spot:history",
+        "source_reference": "SHD Finding / 1ehgj5spot",
+        "text": "{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}"
+      }
+    ],
+    "proposal": null,
+    "receipt": null,
+    "steps": [
+      {
+        "name": "k3ehh80m64",
+        "step_id": "s1",
+        "tool": "resolve_equipment",
+        "status": "Completed",
+        "attempts": 1,
+        "duration_ms": 6,
+        "error_code": null,
+        "observation": {
+          "data": {
+            "customer_id": "DEMO - Nhà máy An Phú",
+            "equipment_code": "DEMO-AIR-001",
+            "equipment_id": "1d1rr2gaag",
+            "equipment_version": "1",
+            "model": "DEMO-AIR-15",
+            "serial": "DEMO-SN-2026-001",
+            "site_id": "1d1i4srevk"
+          },
+          "evidence_refs": [
+            "SHD Equipment:1d1rr2gaag"
+          ],
+          "observed_at": "2026-12-12T22:00:52.650513+07:00",
+          "source_version": "7c7d5b4a138df88ffbeee1ff3a65de7983e83bd763df50551f1a3aaff7af6ffd",
+          "status": "ok",
+          "tool_version": "1.0.0"
+        }
+      },
+      {
+        "name": "k3lu8ldfic",
+        "step_id": "s2",
+        "tool": "get_work_history",
+        "status": "Completed",
+        "attempts": 1,
+        "duration_ms": 43,
+        "error_code": null,
+        "observation": {
+          "data": {
+            "equipment_id": "1d1rr2gaag",
+            "visits": [
+              {
+                "occurred_at": "2026-12-09T14:42:46+07:00",
+                "outcome": "COMPLETED",
+                "source_version": "2",
+                "visit_id": "1ddm48o6v9"
+              },
+              {
+                "occurred_at": "2026-12-11T11:22:46+07:00",
+                "outcome": "COMPLETED",
+                "source_version": "2",
+                "visit_id": "1eghm9ir99"
+              }
+            ]
+          },
+          "evidence_refs": [
+            "SHD Equipment:1d1rr2gaag",
+            "SHD Work Order:1da4csml8i:repair",
+            "SHD Visit:1ddm48o6v9",
+            "SHD Visit:1eghm9ir99",
+            "SHD Finding:1ehgj5spot:history"
+          ],
+          "observed_at": "2026-12-12T22:00:53.412825+07:00",
+          "source_version": "ec980b677582afdee13d0d1ef078e15a8fec4191f676a3306866227978432ac4",
+          "status": "ok",
+          "tool_version": "1.0.0"
+        }
+      }
+    ]
+  }
+}

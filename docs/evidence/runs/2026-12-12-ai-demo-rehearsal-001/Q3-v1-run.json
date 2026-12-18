@@ -1,0 +1,347 @@
+{
+  "name": "gtmvefigvt",
+  "intent": "US-42",
+  "objective": "Tra tài liệu VIDEO-SOP-AIR15 cho máy DEMO-AIR-001. Trong mục Dấu nhận diện\nnguồn PDF, mã xác nhận nguồn của biên bản kiểm chứng là gì?\nHãy trích nguyên văn, ghi phiên bản và số trang.",
+  "actor": "demo.tech@example.invalid",
+  "status": "PARTIAL",
+  "state_version": 6,
+  "next_step": 3,
+  "plan": {
+    "goal": "Tra SOP và lịch sử máy",
+    "plan_version": 1,
+    "run_id": "gtmvefigvt",
+    "steps": [
+      {
+        "depends_on": [],
+        "step_id": "s1",
+        "success": "Verified typed observation or explicit error",
+        "tool": "resolve_equipment"
+      },
+      {
+        "depends_on": [
+          "s1"
+        ],
+        "step_id": "s2",
+        "success": "Verified typed observation or explicit error",
+        "tool": "get_work_history"
+      },
+      {
+        "depends_on": [
+          "s2"
+        ],
+        "step_id": "s3",
+        "success": "Verified typed observation or explicit error",
+        "tool": "search_approved_knowledge"
+      }
+    ]
+  },
+  "counters": {
+    "active_ms": 3059,
+    "embedding_tokens": 86,
+    "model_turns": 1,
+    "steps": 4,
+    "tokens": 2018,
+    "tool_attempts": 3
+  },
+  "resumes": 0,
+  "error_code": null,
+  "created": "2026-12-12 21:55:27.080362",
+  "source_access_current": true,
+  "execution_mode": "queued",
+  "worker_active": false,
+  "answer": {
+    "claims": [
+      {
+        "quote": "{\"scope\": \"DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu\", \"status\": \"Customer accepted\", \"restored_at\": \"2026-12-09 14:47:46\", \"accepted_at\": \"2026-12-09 14:57:46\", \"measurements\": {\"pressure_bar\": 8, \"vibration_mm_s\": 2.1}}",
+        "source_id": "SHD Work Order:1da4csml8i:repair",
+        "text": "Hồ sơ ghi nhận đã khôi phục ngày 2026-12-09. Công việc: DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu. Khách hàng đã nghiệm thu."
+      },
+      {
+        "quote": "{\"work_order\": \"1da4csml8i\", \"status\": \"Completed\", \"outcome\": \"Thay lọc khí, chạy thử ổn định\", \"ended_at\": \"2026-12-09 14:42:46\", \"evidence\": {\"demo\": true, \"pressure_bar\": 8}}",
+        "source_id": "SHD Visit:1ddm48o6v9",
+        "text": "Kết quả buổi làm việc ngày 2026-12-09: Thay lọc khí, chạy thử ổn định"
+      },
+      {
+        "quote": "{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}",
+        "source_id": "SHD Finding:1ehgj5spot:history",
+        "text": "Phát hiện được ghi nhận: DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh. Trạng thái hồ sơ: Repair pending."
+      },
+      {
+        "quote": "SMART HELPDESK · KIỂM CHỨNG RAG\n\nPhiên bản VIDEO-v1 · Model DEMO-AIR-15 · DỮ LIỆU GIẢ LẬP\n\n\nB · Dấu nhận diện nguồn PDF\n\n\nBiên bản kiểm chứng nguồn PDF của VIDEO-SOP-AIR15.\n\nMã xác nhận nguồn: SEN-XANH-7429.\n\nNhãn bộ hồ sơ: BAO-CAO-SEN.\n\nNgười đối chiếu trong bộ demo: Giám sát tài liệu.\n\nDấu nhận diện thuộc nội dung của tài liệu tổng hợp này.\n\nTài liệu không quy định thông số an toàn, áp suất hay lịch bảo trì.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVIDEO-SOP-AIR15 · VIDEO-v1 · Trang 2/2",
+        "source_id": "g8464kmo6i",
+        "text": "Trích từ tài liệu tri thức đã duyệt."
+      },
+      {
+        "quote": "SMART HELPDESK · KIỂM CHỨNG RAG\n\nPhiên bản VIDEO-v1 · Model DEMO-AIR-15 · DỮ LIỆU GIẢ LẬP\n\n\nA · Phạm vi tài liệu\n\n\nDữ liệu tổng hợp phục vụ quay video Smart HelpDesk.\n\nTài liệu không phải hướng dẫn vận hành hoặc sửa chữa máy thật.\n\nModel thiết bị trong bộ demo: DEMO-AIR-15.\n\nMã máy dùng khi tra cứu: DEMO-AIR-001.\n\nChủ đề: biên bản kiểm chứng nguồn PDF.\n\nTham chiếu tài liệu: VIDEO-SOP-AIR15.\n\nMục B trên trang 2 chứa dấu nhận diện của phiên bản này.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVIDEO-SOP-AIR15 · VIDEO-v1 · Trang 1/2",
+        "source_id": "g7obkmbnfq",
+        "text": "Trích từ tài liệu tri thức đã duyệt."
+      }
+    ],
+    "conflicts": [],
+    "missing": [
+      "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+    ]
+  },
+  "sources": [
+    {
+      "doctype": "SHD Equipment",
+      "record_name": "1d1rr2gaag",
+      "revision": "1",
+      "source_id": "SHD Equipment:1d1rr2gaag",
+      "source_reference": "SHD Equipment / 1d1rr2gaag",
+      "text": "{\"equipment_code\": \"DEMO-AIR-001\", \"model\": \"DEMO-AIR-15\", \"serial\": \"DEMO-SN-2026-001\"}"
+    },
+    {
+      "doctype": "SHD Work Order",
+      "record_name": "1da4csml8i",
+      "revision": "7",
+      "source_id": "SHD Work Order:1da4csml8i:repair",
+      "source_reference": "SHD Work Order / 1da4csml8i",
+      "text": "{\"scope\": \"DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu\", \"status\": \"Customer accepted\", \"restored_at\": \"2026-12-09 14:47:46\", \"accepted_at\": \"2026-12-09 14:57:46\", \"measurements\": {\"pressure_bar\": 8, \"vibration_mm_s\": 2.1}}"
+    },
+    {
+      "doctype": "SHD Visit",
+      "record_name": "1ddm48o6v9",
+      "revision": "2",
+      "source_id": "SHD Visit:1ddm48o6v9",
+      "source_reference": "SHD Visit / 1ddm48o6v9",
+      "text": "{\"work_order\": \"1da4csml8i\", \"status\": \"Completed\", \"outcome\": \"Thay lọc khí, chạy thử ổn định\", \"ended_at\": \"2026-12-09 14:42:46\", \"evidence\": {\"demo\": true, \"pressure_bar\": 8}}"
+    },
+    {
+      "doctype": "SHD Visit",
+      "record_name": "1eghm9ir99",
+      "revision": "2",
+      "source_id": "SHD Visit:1eghm9ir99",
+      "source_reference": "SHD Visit / 1eghm9ir99",
+      "text": "{\"work_order\": \"1ef1fatcj5\", \"status\": \"Completed\", \"outcome\": \"Hoàn thành kiểm tra PM\", \"ended_at\": \"2026-12-11 11:22:46\", \"evidence\": {\"pressure_bar\": 8, \"vibration_mm_s\": 7.2}}"
+    },
+    {
+      "doctype": "SHD Finding",
+      "record_name": "1ehgj5spot",
+      "revision": "2",
+      "source_id": "SHD Finding:1ehgj5spot:history",
+      "source_reference": "SHD Finding / 1ehgj5spot",
+      "text": "{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}"
+    },
+    {
+      "content_hash": "bff72479f1f31ec9b09588c810e6bd56407076a294fa9407f3827c41b6036f2d",
+      "doctype": "SHD Knowledge Chunk",
+      "document_version": "VIDEO-v1",
+      "generation": "g75ab8aiod",
+      "knowledge": "g74r95u0j0",
+      "lexical_score": 14.84987772081557,
+      "page": 2,
+      "record_name": "g8464kmo6i",
+      "revision": 2,
+      "section": "Trang 2, đoạn 2",
+      "semantic_score": 0.7131996733117616,
+      "source_hash": "f46cd65b50754ba2140350601203763f1331a6874805c24630b698f736744b86",
+      "source_id": "g8464kmo6i",
+      "source_reference": "VIDEO-SOP-AIR15-CHROME02",
+      "text": "SMART HELPDESK · KIỂM CHỨNG RAG\n\nPhiên bản VIDEO-v1 · Model DEMO-AIR-15 · DỮ LIỆU GIẢ LẬP\n\n\nB · Dấu nhận diện nguồn PDF\n\n\nBiên bản kiểm chứng nguồn PDF của VIDEO-SOP-AIR15.\n\nMã xác nhận nguồn: SEN-XANH-7429.\n\nNhãn bộ hồ sơ: BAO-CAO-SEN.\n\nNgười đối chiếu trong bộ demo: Giám sát tài liệu.\n\nDấu nhận diện thuộc nội dung của tài liệu tổng hợp này.\n\nTài liệu không quy định thông số an toàn, áp suất hay lịch bảo trì.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVIDEO-SOP-AIR15 · VIDEO-v1 · Trang 2/2"
+    },
+    {
+      "content_hash": "5d1e221687fecdaa73d2b3b86ecab197928674d4cb23de8483720be70d07a51b",
+      "doctype": "SHD Knowledge Chunk",
+      "document_version": "VIDEO-v1",
+      "generation": "g75ab8aiod",
+      "knowledge": "g74r95u0j0",
+      "lexical_score": 15.722259655732735,
+      "page": 1,
+      "record_name": "g7obkmbnfq",
+      "revision": 2,
+      "section": "Trang 1, đoạn 1",
+      "semantic_score": 0.5433209452461589,
+      "source_hash": "f46cd65b50754ba2140350601203763f1331a6874805c24630b698f736744b86",
+      "source_id": "g7obkmbnfq",
+      "source_reference": "VIDEO-SOP-AIR15-CHROME02",
+      "text": "SMART HELPDESK · KIỂM CHỨNG RAG\n\nPhiên bản VIDEO-v1 · Model DEMO-AIR-15 · DỮ LIỆU GIẢ LẬP\n\n\nA · Phạm vi tài liệu\n\n\nDữ liệu tổng hợp phục vụ quay video Smart HelpDesk.\n\nTài liệu không phải hướng dẫn vận hành hoặc sửa chữa máy thật.\n\nModel thiết bị trong bộ demo: DEMO-AIR-15.\n\nMã máy dùng khi tra cứu: DEMO-AIR-001.\n\nChủ đề: biên bản kiểm chứng nguồn PDF.\n\nTham chiếu tài liệu: VIDEO-SOP-AIR15.\n\nMục B trên trang 2 chứa dấu nhận diện của phiên bản này.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVIDEO-SOP-AIR15 · VIDEO-v1 · Trang 1/2"
+    },
+    {
+      "content_hash": "c06c375f0a3c2d9052bb5275381da31e7159704efb0d276e785d9950fb0f3cfe",
+      "doctype": "SHD Knowledge Chunk",
+      "document_version": "DEMO-v1",
+      "generation": "3bvc418t8d",
+      "knowledge": "1ek2ltvob7",
+      "lexical_score": 3.343657518875237,
+      "page": 1,
+      "record_name": "3cchpguvvi",
+      "revision": 2,
+      "section": "Trang 1, đoạn 1",
+      "semantic_score": 0.3815106909343397,
+      "source_hash": "7c7dc7ea26d11da96d238ca1fda4c2fd05b24b9fd53d3276d511cb258f45c45f",
+      "source_id": "3cchpguvvi",
+      "source_reference": "SHD demo v1 - tài liệu giả lập 1",
+      "text": "Tài liệu giả lập để trình diễn, không phải hướng dẫn vận hành thực tế.Ghi nhận áp suất, kiểm tra lọc khí và so sánh thông số trước/sau xử lý. Tham chiếu ca thay lọc đã nghiệm thu."
+    },
+    {
+      "content_hash": "30e596c13b1a290d015bfd0769aefd400b73ba6742e53f7caa52e2b5df81c04e",
+      "doctype": "SHD Knowledge Chunk",
+      "document_version": "DEMO-v1",
+      "generation": "3cc6ogcsle",
+      "knowledge": "1ek2n4684p",
+      "lexical_score": 3.0237361324903205,
+      "page": 1,
+      "record_name": "3cpd822ot3",
+      "revision": 2,
+      "section": "Trang 1, đoạn 1",
+      "semantic_score": 0.34114051071374213,
+      "source_hash": "4ff3b38af651161c8113034e10c8303f6cf95591ba3dc8e0c7f581532e408fea",
+      "source_id": "3cpd822ot3",
+      "source_reference": "SHD demo v1 - tài liệu giả lập 2",
+      "text": "Tài liệu giả lập phục vụ demo.Khi checklist ghi nhận rung bất thường, tạo finding có người phụ trách và hạn xử lý. Điều phối phân loại Repair để mở Incident và Work Order liên kết."
+    }
+  ],
+  "proposal": null,
+  "receipt": null,
+  "steps": [
+    {
+      "name": "gtu6up0vlr",
+      "step_id": "s1",
+      "tool": "resolve_equipment",
+      "status": "Completed",
+      "attempts": 1,
+      "duration_ms": 65,
+      "error_code": null,
+      "observation": {
+        "data": {
+          "customer_id": "DEMO - Nhà máy An Phú",
+          "equipment_code": "DEMO-AIR-001",
+          "equipment_id": "1d1rr2gaag",
+          "equipment_version": "1",
+          "model": "DEMO-AIR-15",
+          "serial": "DEMO-SN-2026-001",
+          "site_id": "1d1i4srevk"
+        },
+        "evidence_refs": [
+          "SHD Equipment:1d1rr2gaag"
+        ],
+        "observed_at": "2026-12-12T21:55:27.965875+07:00",
+        "source_version": "7c7d5b4a138df88ffbeee1ff3a65de7983e83bd763df50551f1a3aaff7af6ffd",
+        "status": "ok",
+        "tool_version": "1.0.0"
+      }
+    },
+    {
+      "name": "gu022a718p",
+      "step_id": "s2",
+      "tool": "get_work_history",
+      "status": "Completed",
+      "attempts": 1,
+      "duration_ms": 296,
+      "error_code": null,
+      "observation": {
+        "data": {
+          "equipment_id": "1d1rr2gaag",
+          "visits": [
+            {
+              "occurred_at": "2026-12-09T14:42:46+07:00",
+              "outcome": "COMPLETED",
+              "source_version": "2",
+              "visit_id": "1ddm48o6v9"
+            },
+            {
+              "occurred_at": "2026-12-11T11:22:46+07:00",
+              "outcome": "COMPLETED",
+              "source_version": "2",
+              "visit_id": "1eghm9ir99"
+            }
+          ]
+        },
+        "evidence_refs": [
+          "SHD Equipment:1d1rr2gaag",
+          "SHD Work Order:1da4csml8i:repair",
+          "SHD Visit:1ddm48o6v9",
+          "SHD Visit:1eghm9ir99",
+          "SHD Finding:1ehgj5spot:history"
+        ],
+        "observed_at": "2026-12-12T21:55:28.327295+07:00",
+        "source_version": "ec980b677582afdee13d0d1ef078e15a8fec4191f676a3306866227978432ac4",
+        "status": "ok",
+        "tool_version": "1.0.0"
+      }
+    },
+    {
+      "name": "gu3eq6pnlv",
+      "step_id": "s3",
+      "tool": "search_approved_knowledge",
+      "status": "Completed",
+      "attempts": 1,
+      "duration_ms": 1527,
+      "error_code": null,
+      "observation": {
+        "data": {
+          "catalog_version": "98ec8d96aa81326a3c0409d8672c0fd0dc7e1dfb817ea74296ca2d14ac59994d",
+          "conflict": false,
+          "evidence": [
+            {
+              "content_hash": "bff72479f1f31ec9b09588c810e6bd56407076a294fa9407f3827c41b6036f2d",
+              "document_id": "g74r95u0j0",
+              "document_version": "VIDEO-v1",
+              "eligible": true,
+              "evidence_id": "g8464kmo6i",
+              "page": 2,
+              "support": "SUPPORTED"
+            },
+            {
+              "content_hash": "5d1e221687fecdaa73d2b3b86ecab197928674d4cb23de8483720be70d07a51b",
+              "document_id": "g74r95u0j0",
+              "document_version": "VIDEO-v1",
+              "eligible": true,
+              "evidence_id": "g7obkmbnfq",
+              "page": 1,
+              "support": "SUPPORTED"
+            },
+            {
+              "content_hash": "c06c375f0a3c2d9052bb5275381da31e7159704efb0d276e785d9950fb0f3cfe",
+              "document_id": "1ek2ltvob7",
+              "document_version": "DEMO-v1",
+              "eligible": true,
+              "evidence_id": "3cchpguvvi",
+              "page": 1,
+              "support": "SUPPORTED"
+            },
+            {
+              "content_hash": "30e596c13b1a290d015bfd0769aefd400b73ba6742e53f7caa52e2b5df81c04e",
+              "document_id": "1ek2n4684p",
+              "document_version": "DEMO-v1",
+              "eligible": true,
+              "evidence_id": "3cpd822ot3",
+              "page": 1,
+              "support": "SUPPORTED"
+            }
+          ],
+          "index_generation": "9f56f246d203e928998b110148282b6377a9c81cfe1bb5c294b70c9cea7ad3c9"
+        },
+        "evidence_refs": [
+          "SHD Equipment:1d1rr2gaag",
+          "SHD Work Order:1da4csml8i:repair",
+          "SHD Visit:1ddm48o6v9",
+          "SHD Visit:1eghm9ir99",
+          "SHD Finding:1ehgj5spot:history",
+          "g8464kmo6i",
+          "g7obkmbnfq",
+          "3cchpguvvi",
+          "3cpd822ot3"
+        ],
+        "observed_at": "2026-12-12T21:55:29.891970+07:00",
+        "source_version": "c1eba3d5413b72887490359b1f94e3a1510bfa1cee50b823a584866774229dfd",
+        "status": "ok",
+        "tool_version": "1.0.0"
+      }
+    },
+    {
+      "name": "gujc83p24n",
+      "step_id": "answer-v1",
+      "tool": "MODEL_FINALIZE",
+      "status": "Completed",
+      "attempts": 1,
+      "duration_ms": 0,
+      "error_code": null,
+      "observation": {
+        "claim_count": 5,
+        "token_count": 1932
+      }
+    }
+  ]
+}

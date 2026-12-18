@@ -16,7 +16,7 @@
 {% endblock %}
 {% block script %}{{ super() }}
 {% if view == 'source' %}<script src="/assets/smart_helpdesk/js/tech_source.js?v=2"></script>
-{% elif view == 'assistant' %}<script src="/assets/smart_helpdesk/js/agent.js?v=4.4"></script>
+{% elif view == 'assistant' %}<script src="/assets/smart_helpdesk/js/agent.js?v=5.1"></script>
 {% elif view == 'knowledge' %}<script src="/assets/smart_helpdesk/js/knowledge.js?v=4.2"></script>
 {% elif manager_work %}{% include "templates/includes/ops_assets.html" %}
 {% else %}<script src="/assets/smart_helpdesk/js/work.js?v=7"></script>{% endif %}

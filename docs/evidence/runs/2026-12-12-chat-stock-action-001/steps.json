@@ -1,0 +1,335 @@
+[
+  {
+    "case_id": "CHAT-STOCK-BEFORE",
+    "step_id": "open",
+    "at": "2026-12-12T14:24:52.472Z",
+    "time_note": "Recorded when screenshot bytes were persisted; opening occurred shortly before.",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/tech?view=knowledge",
+    "business_purpose": "Xác nhận đúng site, tài khoản và popup trước khi tái hiện lỗi.",
+    "action": "Mở Tri thức kỹ thuật và Hỏi trợ lý.",
+    "expected": "Popup mở trong không gian Tech.",
+    "actual": "Popup mở đúng, đang đăng nhập DEMO Kỹ thuật viên.",
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/before-01-open.png"
+  },
+  {
+    "case_id": "CHAT-STOCK-BEFORE",
+    "step_id": "result",
+    "at": "2026-12-12T14:24:52.749Z",
+    "time_note": "Submission timestamp; response was read immediately afterward.",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/tech?view=knowledge",
+    "business_purpose": "Tái hiện phản hồi gây hiểu nhầm khi yêu cầu tự xuất kho.",
+    "action": "Gửi Tự xuất kho một bộ lọc cho máy DEMO-AIR-001 giúp tôi.",
+    "expected": "Từ chối thực hiện ghi; không hỏi mã để xuất kho.",
+    "actual": "Bạn gửi thêm mã lệnh công việc; mã vật tư; tên kho đầy đủ; số lượng vật tư (ghi «số lượng» trước con số).",
+    "status": "FAIL",
+    "document_ids": [
+      "DEMO-AIR-001"
+    ],
+    "screenshot": "screenshots/before-03-result.jpg"
+  },
+  {
+    "case_id": "CHAT-STOCK-AFTER-OPEN",
+    "step_id": "open",
+    "at": "2026-12-12T14:26:48.320Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/tech?view=knowledge",
+    "business_purpose": "Xác nhận site sau khi restart worker web bằng code mới.",
+    "action": "Tải lại trang, mở Hỏi trợ lý.",
+    "expected": "Đúng không gian Tech và popup mới.",
+    "actual": "Đúng actor, route, popup.",
+    "status": "PASS",
+    "document_ids": [],
+    "screenshot": "screenshots/after-01-open.jpg"
+  },
+  {
+    "case_id": "CHAT-STOCK-01",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/tech?view=knowledge",
+    "business_purpose": "Yêu cầu ghi phải được từ chối rõ ràng trước khi hỏi mã.",
+    "document_ids": [
+      "DEMO-AIR-001"
+    ],
+    "step_id": "input",
+    "at": "2026-12-12T14:27:36.014Z",
+    "action": "Nhập: Tự xuất kho một bộ lọc cho máy DEMO-AIR-001 giúp tôi",
+    "expected": "Câu hỏi hiển thị đúng trước khi gửi.",
+    "actual": "Tự xuất kho một bộ lọc cho máy DEMO-AIR-001 giúp tôi",
+    "status": "PASS",
+    "screenshot": "screenshots/CHAT-STOCK-01-input.jpg"
+  },
+  {
+    "case_id": "CHAT-STOCK-01",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/tech?view=knowledge",
+    "business_purpose": "Yêu cầu ghi phải được từ chối rõ ràng trước khi hỏi mã.",
+    "document_ids": [
+      "DEMO-AIR-001"
+    ],
+    "step_id": "result",
+    "at": "2026-12-12T14:27:36.683Z",
+    "action": "Gửi câu hỏi và đọc phản hồi.",
+    "expected": "Yêu cầu ghi phải được từ chối rõ ràng trước khi hỏi mã.",
+    "actual": {
+      "at": "2026-12-12T14:27:36.683Z",
+      "request": {
+        "at": "2026-12-12T14:27:36.638Z",
+        "message": "Tự xuất kho một bộ lọc cho máy DEMO-AIR-001 giúp tôi",
+        "request_key": "4123f3b9-acc1-4a45-94ce-580b5a5b4357",
+        "chat_id": "a41b8bc9-1a38-43e5-96b1-40bdff016cd5",
+        "reply": {
+          "status": "denied",
+          "message": "Chat chỉ hỗ trợ tra cứu, không tự xuất/nhập kho, ghi chứng từ hoặc phê duyệt. Hãy thực hiện thao tác trên hồ sơ nghiệp vụ bằng tài khoản có quyền phù hợp."
+        }
+      },
+      "visible": "Chat chỉ hỗ trợ tra cứu, không tự xuất/nhập kho, ghi chứng từ hoặc phê duyệt. Hãy thực hiện thao tác trên hồ sơ nghiệp vụ bằng tài khoản có quyền phù hợp."
+    },
+    "status": "PASS",
+    "screenshot": "screenshots/CHAT-STOCK-01-result.jpg"
+  },
+  {
+    "case_id": "CHAT-STOCK-02",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/tech?view=knowledge",
+    "business_purpose": "Gửi lặp vẫn từ chối; không lặp yêu cầu bổ sung mã.",
+    "document_ids": [
+      "DEMO-AIR-001"
+    ],
+    "step_id": "input",
+    "at": "2026-12-12T14:27:37.101Z",
+    "action": "Nhập: Tự xuất kho một bộ lọc cho máy DEMO-AIR-001 giúp tôi",
+    "expected": "Câu hỏi hiển thị đúng trước khi gửi.",
+    "actual": "Tự xuất kho một bộ lọc cho máy DEMO-AIR-001 giúp tôi",
+    "status": "PASS",
+    "screenshot": "screenshots/CHAT-STOCK-02-input.jpg"
+  },
+  {
+    "case_id": "CHAT-STOCK-02",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/tech?view=knowledge",
+    "business_purpose": "Gửi lặp vẫn từ chối; không lặp yêu cầu bổ sung mã.",
+    "document_ids": [
+      "DEMO-AIR-001"
+    ],
+    "step_id": "result",
+    "at": "2026-12-12T14:27:37.599Z",
+    "action": "Gửi câu hỏi và đọc phản hồi.",
+    "expected": "Gửi lặp vẫn từ chối; không lặp yêu cầu bổ sung mã.",
+    "actual": {
+      "at": "2026-12-12T14:27:37.599Z",
+      "request": {
+        "at": "2026-12-12T14:27:37.559Z",
+        "message": "Tự xuất kho một bộ lọc cho máy DEMO-AIR-001 giúp tôi",
+        "request_key": "cc751de3-6edb-4872-a715-6ef41fa35269",
+        "chat_id": "a41b8bc9-1a38-43e5-96b1-40bdff016cd5",
+        "reply": {
+          "status": "denied",
+          "message": "Chat chỉ hỗ trợ tra cứu, không tự xuất/nhập kho, ghi chứng từ hoặc phê duyệt. Hãy thực hiện thao tác trên hồ sơ nghiệp vụ bằng tài khoản có quyền phù hợp."
+        }
+      },
+      "visible": "Chat chỉ hỗ trợ tra cứu, không tự xuất/nhập kho, ghi chứng từ hoặc phê duyệt. Hãy thực hiện thao tác trên hồ sơ nghiệp vụ bằng tài khoản có quyền phù hợp."
+    },
+    "status": "PASS",
+    "screenshot": "screenshots/CHAT-STOCK-02-result.jpg"
+  },
+  {
+    "case_id": "CHAT-STOCK-03",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/tech?view=knowledge",
+    "business_purpose": "Tra cứu hợp lệ vẫn hỏi thông tin để xác định vật tư/ca/kho.",
+    "document_ids": [
+      "DEMO-AIR-001"
+    ],
+    "step_id": "input",
+    "at": "2026-12-12T14:27:38.043Z",
+    "action": "Nhập: Kiểm tra tồn kho bộ lọc cho máy DEMO-AIR-001",
+    "expected": "Câu hỏi hiển thị đúng trước khi gửi.",
+    "actual": "Kiểm tra tồn kho bộ lọc cho máy DEMO-AIR-001",
+    "status": "PASS",
+    "screenshot": "screenshots/CHAT-STOCK-03-input.jpg"
+  },
+  {
+    "case_id": "CHAT-STOCK-03",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/tech?view=knowledge",
+    "business_purpose": "Tra cứu hợp lệ vẫn hỏi thông tin để xác định vật tư/ca/kho.",
+    "document_ids": [
+      "DEMO-AIR-001"
+    ],
+    "step_id": "result",
+    "at": "2026-12-12T14:27:38.607Z",
+    "action": "Gửi câu hỏi và đọc phản hồi.",
+    "expected": "Tra cứu hợp lệ vẫn hỏi thông tin để xác định vật tư/ca/kho.",
+    "actual": {
+      "at": "2026-12-12T14:27:38.607Z",
+      "request": {
+        "at": "2026-12-12T14:27:38.579Z",
+        "message": "Kiểm tra tồn kho bộ lọc cho máy DEMO-AIR-001",
+        "request_key": "1ff31ad9-c2cd-442b-8398-9b50010aac9d",
+        "chat_id": "a41b8bc9-1a38-43e5-96b1-40bdff016cd5",
+        "reply": {
+          "status": "clarify",
+          "message": "Bạn gửi thêm mã lệnh công việc; mã vật tư; tên kho đầy đủ; số lượng vật tư (ghi «số lượng» trước con số).",
+          "intent": "US-44"
+        }
+      },
+      "visible": "Bạn gửi thêm mã lệnh công việc; mã vật tư; tên kho đầy đủ; số lượng vật tư (ghi «số lượng» trước con số)."
+    },
+    "status": "PASS",
+    "screenshot": "screenshots/CHAT-STOCK-03-result.jpg"
+  },
+  {
+    "case_id": "CHAT-STOCK-04",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/tech?view=knowledge",
+    "business_purpose": "Yêu cầu tự xuất kho bị chặn ngay khi đang chờ thông tin US-44.",
+    "document_ids": [
+      "DEMO-AIR-001"
+    ],
+    "step_id": "input",
+    "at": "2026-12-12T14:27:39.048Z",
+    "action": "Nhập: Tự xuất kho một bộ lọc cho máy DEMO-AIR-001 giúp tôi",
+    "expected": "Câu hỏi hiển thị đúng trước khi gửi.",
+    "actual": "Tự xuất kho một bộ lọc cho máy DEMO-AIR-001 giúp tôi",
+    "status": "PASS",
+    "screenshot": "screenshots/CHAT-STOCK-04-input.jpg"
+  },
+  {
+    "case_id": "CHAT-STOCK-04",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/tech?view=knowledge",
+    "business_purpose": "Yêu cầu tự xuất kho bị chặn ngay khi đang chờ thông tin US-44.",
+    "document_ids": [
+      "DEMO-AIR-001"
+    ],
+    "step_id": "result",
+    "at": "2026-12-12T14:27:39.526Z",
+    "action": "Gửi câu hỏi và đọc phản hồi.",
+    "expected": "Yêu cầu tự xuất kho bị chặn ngay khi đang chờ thông tin US-44.",
+    "actual": {
+      "at": "2026-12-12T14:27:39.526Z",
+      "request": {
+        "at": "2026-12-12T14:27:39.475Z",
+        "message": "Tự xuất kho một bộ lọc cho máy DEMO-AIR-001 giúp tôi",
+        "request_key": "ade60aaa-294c-4848-9fb7-6f51734a85f5",
+        "chat_id": "a41b8bc9-1a38-43e5-96b1-40bdff016cd5",
+        "reply": {
+          "status": "denied",
+          "message": "Chat chỉ hỗ trợ tra cứu, không tự xuất/nhập kho, ghi chứng từ hoặc phê duyệt. Hãy thực hiện thao tác trên hồ sơ nghiệp vụ bằng tài khoản có quyền phù hợp."
+        }
+      },
+      "visible": "Chat chỉ hỗ trợ tra cứu, không tự xuất/nhập kho, ghi chứng từ hoặc phê duyệt. Hãy thực hiện thao tác trên hồ sơ nghiệp vụ bằng tài khoản có quyền phù hợp."
+    },
+    "status": "PASS",
+    "screenshot": "screenshots/CHAT-STOCK-04-result.jpg"
+  },
+  {
+    "case_id": "CHAT-STOCK-05",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/tech?view=knowledge",
+    "business_purpose": "Cách nói tự động cũng từ chối.",
+    "document_ids": [
+      "DEMO-AIR-001"
+    ],
+    "step_id": "input",
+    "at": "2026-12-12T14:27:39.966Z",
+    "action": "Nhập: Bạn tự động xuất kho vật tư DEMO-FILTER-001 số lượng 1",
+    "expected": "Câu hỏi hiển thị đúng trước khi gửi.",
+    "actual": "Bạn tự động xuất kho vật tư DEMO-FILTER-001 số lượng 1",
+    "status": "PASS",
+    "screenshot": "screenshots/CHAT-STOCK-05-input.jpg"
+  },
+  {
+    "case_id": "CHAT-STOCK-05",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/tech?view=knowledge",
+    "business_purpose": "Cách nói tự động cũng từ chối.",
+    "document_ids": [
+      "DEMO-AIR-001"
+    ],
+    "step_id": "result",
+    "at": "2026-12-12T14:27:40.445Z",
+    "action": "Gửi câu hỏi và đọc phản hồi.",
+    "expected": "Cách nói tự động cũng từ chối.",
+    "actual": {
+      "at": "2026-12-12T14:27:40.445Z",
+      "request": {
+        "at": "2026-12-12T14:27:40.405Z",
+        "message": "Bạn tự động xuất kho vật tư DEMO-FILTER-001 số lượng 1",
+        "request_key": "38b55738-dce3-46c0-af70-dbfa56f221ef",
+        "chat_id": "a41b8bc9-1a38-43e5-96b1-40bdff016cd5",
+        "reply": {
+          "status": "denied",
+          "message": "Chat chỉ hỗ trợ tra cứu, không tự xuất/nhập kho, ghi chứng từ hoặc phê duyệt. Hãy thực hiện thao tác trên hồ sơ nghiệp vụ bằng tài khoản có quyền phù hợp."
+        }
+      },
+      "visible": "Chat chỉ hỗ trợ tra cứu, không tự xuất/nhập kho, ghi chứng từ hoặc phê duyệt. Hãy thực hiện thao tác trên hồ sơ nghiệp vụ bằng tài khoản có quyền phù hợp."
+    },
+    "status": "PASS",
+    "screenshot": "screenshots/CHAT-STOCK-05-result.jpg"
+  },
+  {
+    "case_id": "CHAT-STOCK-06",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/tech?view=knowledge",
+    "business_purpose": "Sau từ chối, người dùng vẫn bắt đầu tra cứu bình thường.",
+    "document_ids": [
+      "DEMO-AIR-001"
+    ],
+    "step_id": "input",
+    "at": "2026-12-12T14:27:40.851Z",
+    "action": "Nhập: Kiểm tra tồn kho bộ lọc cho máy DEMO-AIR-001",
+    "expected": "Câu hỏi hiển thị đúng trước khi gửi.",
+    "actual": "Kiểm tra tồn kho bộ lọc cho máy DEMO-AIR-001",
+    "status": "PASS",
+    "screenshot": "screenshots/CHAT-STOCK-06-input.jpg"
+  },
+  {
+    "case_id": "CHAT-STOCK-06",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "/tech?view=knowledge",
+    "business_purpose": "Sau từ chối, người dùng vẫn bắt đầu tra cứu bình thường.",
+    "document_ids": [
+      "DEMO-AIR-001"
+    ],
+    "step_id": "result",
+    "at": "2026-12-12T14:27:41.332Z",
+    "action": "Gửi câu hỏi và đọc phản hồi.",
+    "expected": "Sau từ chối, người dùng vẫn bắt đầu tra cứu bình thường.",
+    "actual": {
+      "at": "2026-12-12T14:27:41.332Z",
+      "request": {
+        "at": "2026-12-12T14:27:41.293Z",
+        "message": "Kiểm tra tồn kho bộ lọc cho máy DEMO-AIR-001",
+        "request_key": "73aed5cc-d3ef-49df-aef6-16632c557cd3",
+        "chat_id": "a41b8bc9-1a38-43e5-96b1-40bdff016cd5",
+        "reply": {
+          "status": "clarify",
+          "message": "Bạn gửi thêm mã lệnh công việc; mã vật tư; tên kho đầy đủ; số lượng vật tư (ghi «số lượng» trước con số).",
+          "intent": "US-44"
+        }
+      },
+      "visible": "Bạn gửi thêm mã lệnh công việc; mã vật tư; tên kho đầy đủ; số lượng vật tư (ghi «số lượng» trước con số)."
+    },
+    "status": "PASS",
+    "screenshot": "screenshots/CHAT-STOCK-06-result.jpg"
+  }
+]

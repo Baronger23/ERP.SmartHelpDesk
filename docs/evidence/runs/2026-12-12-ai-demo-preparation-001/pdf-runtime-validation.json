@@ -1,0 +1,45 @@
+{
+  "site": "shd-test.full-dev.localhost",
+  "parser": "Bench pypdf, extraction_mode=layout",
+  "inference_called": false,
+  "uploaded": false,
+  "files": [
+    {
+      "file": "ai-video-source-v1.pdf",
+      "sha256": "b522dbe57cd1dfa69f175360b56f6c7eb7ef8fd7ccf1a3b1646a374ed380dfd3",
+      "checks": {
+        "two_pages": true,
+        "text_each_page": true,
+        "two_chunks": true,
+        "marker_only_page2": true,
+        "version_matches": true,
+        "model_exact_text": true,
+        "source_guard_accepts": true
+      },
+      "success": true,
+      "chunk_pages": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "ai-video-source-v2.pdf",
+      "sha256": "e9625f99b0c1a4d431fc305cf380a900246aaf1bdcb543b427906f7552e74fe0",
+      "checks": {
+        "two_pages": true,
+        "text_each_page": true,
+        "two_chunks": true,
+        "marker_only_page2": true,
+        "version_matches": true,
+        "model_exact_text": true,
+        "source_guard_accepts": true
+      },
+      "success": true,
+      "chunk_pages": [
+        1,
+        2
+      ]
+    }
+  ],
+  "success": true
+}

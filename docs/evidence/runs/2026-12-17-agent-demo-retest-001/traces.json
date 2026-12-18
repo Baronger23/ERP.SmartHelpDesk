@@ -1,0 +1,2196 @@
+{
+  "case_to_run": {
+    "both": "b3suk7sgsi",
+    "stock-high": "bel0agc6u5",
+    "stock-low": "bjvg2m3vk0",
+    "sop-only": "bg0mkvr627",
+    "history-only": "c5sbb5ngbb",
+    "pdf-before": "c949b6fp7f",
+    "pdf-after-v1": "doij7l4vpk",
+    "pdf-after-v2": "e9fdct5jq9",
+    "pdf-unknown": "eq6skvk70d",
+    "pdf-after-revoke": "evvdqpjghn",
+    "purchase": "eojhnugf15",
+    "schedule": "fk0kqqpuq8",
+    "finance": "fkutstib0a",
+    "pm": "fnevrnr7ee",
+    "kpi": "fq260f1823",
+    "manual": "gc6iaeadtl",
+    "provide-code": "ijen3dg9fp",
+    "reject-proposal": "ih18oia7dn",
+    "triage": "ejphsqim1o",
+    "proposal": "eeqttdpvj1"
+  },
+  "runs": {
+    "b3suk7sgsi": {
+      "id": "b3suk7sgsi",
+      "intent": "US-42",
+      "actor": "demo.tech@example.invalid",
+      "objective": "Tra SOP và lịch sử rung bất thường của máy DEMO-AIR-001, kèm nguồn.",
+      "status": "PARTIAL",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "model": "DEMO-AIR-15",
+        "site": "1d1i4srevk"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_work_history"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "search_approved_knowledge"
+          ]
+        }
+      ],
+      "counters": {
+        "active_ms": 6043,
+        "embedding_tokens": 33,
+        "model_turns": 3,
+        "steps": 4,
+        "tokens": 2406,
+        "tool_attempts": 3
+      },
+      "plan_version": 3,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_work_history",
+          "status": "ok",
+          "visits": 2
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 4
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1da4csml8i:repair"
+        },
+        {
+          "doctype": "SHD Visit",
+          "source_id": "SHD Visit:1ddm48o6v9"
+        },
+        {
+          "doctype": "SHD Visit",
+          "source_id": "SHD Visit:1eghm9ir99"
+        },
+        {
+          "doctype": "SHD Finding",
+          "source_id": "SHD Finding:1ehgj5spot:history"
+        },
+        {
+          "content_hash": "5d1e221687fecdaa73d2b3b86ecab197928674d4cb23de8483720be70d07a51b",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "VIDEO-v1",
+          "generation": "o1hoif2se7",
+          "knowledge": "o1hgmge3du",
+          "page": 1,
+          "source_id": "o24lo3f3cd"
+        },
+        {
+          "content_hash": "30e596c13b1a290d015bfd0769aefd400b73ba6742e53f7caa52e2b5df81c04e",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "DEMO-v1",
+          "generation": "3cc6ogcsle",
+          "knowledge": "1ek2n4684p",
+          "page": 1,
+          "source_id": "3cpd822ot3"
+        },
+        {
+          "content_hash": "bff72479f1f31ec9b09588c810e6bd56407076a294fa9407f3827c41b6036f2d",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "VIDEO-v1",
+          "generation": "o1hoif2se7",
+          "knowledge": "o1hgmge3du",
+          "page": 2,
+          "source_id": "o2h9l425hg"
+        },
+        {
+          "content_hash": "c06c375f0a3c2d9052bb5275381da31e7159704efb0d276e785d9950fb0f3cfe",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "DEMO-v1",
+          "generation": "3bvc418t8d",
+          "knowledge": "1ek2ltvob7",
+          "page": 1,
+          "source_id": "3cchpguvvi"
+        }
+      ],
+      "citations": [
+        "SHD Work Order:1da4csml8i:repair",
+        "SHD Visit:1ddm48o6v9",
+        "SHD Finding:1ehgj5spot:history",
+        "SHD Visit:1eghm9ir99"
+      ],
+      "missing": [
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "proposal": null,
+      "receipts": 0
+    },
+    "bel0agc6u5": {
+      "id": "bel0agc6u5",
+      "intent": "US-44",
+      "actor": "demo.keeper@example.invalid",
+      "objective": "Kiểm tra tồn khả dụng trước, sau đó kiểm tra tương thích. Chỉ tra hàng đang đặt nếu tồn không đủ số lượng yêu cầu.",
+      "status": "COMPLETED",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "item_code": "DEMO-FILTER-001",
+        "model": "DEMO-AIR-15",
+        "quantity": "4",
+        "site": "1d1i4srevk",
+        "warehouse_id": "DEMO Kho chính - SDM",
+        "work_order_id": "1tkjk7ajtg"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_available_stock"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "verify_compatibility"
+          ]
+        },
+        {
+          "after_step": 3,
+          "reads": []
+        }
+      ],
+      "counters": {
+        "active_ms": 4956,
+        "embedding_tokens": 0,
+        "model_turns": 4,
+        "steps": 4,
+        "tokens": 1951,
+        "tool_attempts": 3
+      },
+      "plan_version": 3,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_available_stock",
+          "status": "ok",
+          "available_qty": "11.000"
+        },
+        {
+          "tool": "verify_compatibility",
+          "status": "ok",
+          "compatibility": "VERIFIED"
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1tkjk7ajtg:root"
+        },
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1tkjk7ajtg:stock"
+        },
+        {
+          "doctype": "SHD Compatibility",
+          "source_id": "SHD Compatibility:1d25r43kqj"
+        }
+      ],
+      "citations": [
+        "SHD Work Order:1tkjk7ajtg:stock",
+        "SHD Compatibility:1d25r43kqj"
+      ],
+      "missing": [],
+      "proposal": null,
+      "receipts": 0
+    },
+    "bg0mkvr627": {
+      "id": "bg0mkvr627",
+      "intent": "US-42",
+      "actor": "demo.tech@example.invalid",
+      "objective": "Chỉ tra tài liệu SOP đã công bố của máy DEMO-AIR-001.",
+      "status": "PARTIAL",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "model": "DEMO-AIR-15",
+        "site": "1d1i4srevk"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "search_approved_knowledge"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": []
+        }
+      ],
+      "counters": {
+        "active_ms": 5106,
+        "embedding_tokens": 22,
+        "model_turns": 3,
+        "steps": 3,
+        "tokens": 1943,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 4
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "content_hash": "5d1e221687fecdaa73d2b3b86ecab197928674d4cb23de8483720be70d07a51b",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "VIDEO-v1",
+          "generation": "o1hoif2se7",
+          "knowledge": "o1hgmge3du",
+          "page": 1,
+          "source_id": "o24lo3f3cd"
+        },
+        {
+          "content_hash": "bff72479f1f31ec9b09588c810e6bd56407076a294fa9407f3827c41b6036f2d",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "VIDEO-v1",
+          "generation": "o1hoif2se7",
+          "knowledge": "o1hgmge3du",
+          "page": 2,
+          "source_id": "o2h9l425hg"
+        },
+        {
+          "content_hash": "c06c375f0a3c2d9052bb5275381da31e7159704efb0d276e785d9950fb0f3cfe",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "DEMO-v1",
+          "generation": "3bvc418t8d",
+          "knowledge": "1ek2ltvob7",
+          "page": 1,
+          "source_id": "3cchpguvvi"
+        },
+        {
+          "content_hash": "30e596c13b1a290d015bfd0769aefd400b73ba6742e53f7caa52e2b5df81c04e",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "DEMO-v1",
+          "generation": "3cc6ogcsle",
+          "knowledge": "1ek2n4684p",
+          "page": 1,
+          "source_id": "3cpd822ot3"
+        }
+      ],
+      "citations": [
+        "o24lo3f3cd",
+        "o2h9l425hg",
+        "3cchpguvvi",
+        "3cpd822ot3"
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ."
+      ],
+      "proposal": null,
+      "receipts": 0
+    },
+    "bjvg2m3vk0": {
+      "id": "bjvg2m3vk0",
+      "intent": "US-44",
+      "actor": "demo.keeper@example.invalid",
+      "objective": "Kiểm tra tồn khả dụng trước, sau đó kiểm tra tương thích. Chỉ tra hàng đang đặt nếu tồn không đủ số lượng yêu cầu.",
+      "status": "PARTIAL",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "item_code": "DEMO-FILTER-001",
+        "model": "DEMO-AIR-15",
+        "quantity": "4",
+        "site": "1d1i4srevk",
+        "warehouse_id": "DEMO Kho xe kỹ thuật - SDM",
+        "work_order_id": "1tkjk7ajtg"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_available_stock"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_open_supply"
+          ]
+        },
+        {
+          "after_step": 3,
+          "reads": [
+            "verify_compatibility"
+          ]
+        },
+        {
+          "after_step": 4,
+          "reads": []
+        }
+      ],
+      "counters": {
+        "active_ms": 5850,
+        "embedding_tokens": 0,
+        "model_turns": 5,
+        "steps": 5,
+        "tokens": 2431,
+        "tool_attempts": 4
+      },
+      "plan_version": 4,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_available_stock",
+          "status": "ok",
+          "available_qty": "0.000"
+        },
+        {
+          "tool": "get_open_supply",
+          "status": "ok",
+          "orders": 0
+        },
+        {
+          "tool": "verify_compatibility",
+          "status": "ok",
+          "compatibility": "VERIFIED"
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1tkjk7ajtg:root"
+        },
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1tkjk7ajtg:stock"
+        },
+        {
+          "doctype": "SHD Compatibility",
+          "source_id": "SHD Compatibility:1d25r43kqj"
+        }
+      ],
+      "citations": [
+        "SHD Work Order:1tkjk7ajtg:stock",
+        "SHD Compatibility:1d25r43kqj"
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ."
+      ],
+      "proposal": null,
+      "receipts": 0
+    },
+    "c5sbb5ngbb": {
+      "id": "c5sbb5ngbb",
+      "intent": "US-42",
+      "actor": "demo.tech@example.invalid",
+      "objective": "Chỉ tra lịch sử sửa chữa máy DEMO-AIR-001. Máy từng được xử lý thế nào?",
+      "status": "PARTIAL",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "model": "DEMO-AIR-15",
+        "site": "1d1i4srevk"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_work_history"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": []
+        }
+      ],
+      "counters": {
+        "active_ms": 4008,
+        "embedding_tokens": 0,
+        "model_turns": 3,
+        "steps": 3,
+        "tokens": 1391,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_work_history",
+          "status": "ok",
+          "visits": 2
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1da4csml8i:repair"
+        },
+        {
+          "doctype": "SHD Visit",
+          "source_id": "SHD Visit:1ddm48o6v9"
+        },
+        {
+          "doctype": "SHD Visit",
+          "source_id": "SHD Visit:1eghm9ir99"
+        },
+        {
+          "doctype": "SHD Finding",
+          "source_id": "SHD Finding:1ehgj5spot:history"
+        }
+      ],
+      "citations": [
+        "SHD Work Order:1da4csml8i:repair",
+        "SHD Visit:1ddm48o6v9",
+        "SHD Finding:1ehgj5spot:history",
+        "SHD Visit:1eghm9ir99"
+      ],
+      "missing": [
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "proposal": null,
+      "receipts": 0
+    },
+    "c949b6fp7f": {
+      "id": "c949b6fp7f",
+      "intent": "US-42",
+      "actor": "demo.tech@example.invalid",
+      "objective": "Tra tài liệu DEMOKIEM17 cho máy DEMO-AIR-001. Mã xác nhận nguồn ở mục B là gì? Hãy trích nguyên văn và ghi số trang.",
+      "status": "COMPLETED",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "model": "DEMO-AIR-15",
+        "site": "1d1i4srevk"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "search_approved_knowledge"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": []
+        }
+      ],
+      "counters": {
+        "active_ms": 4997,
+        "embedding_tokens": 58,
+        "model_turns": 3,
+        "steps": 3,
+        "tokens": 2085,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 4
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "content_hash": "bff72479f1f31ec9b09588c810e6bd56407076a294fa9407f3827c41b6036f2d",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "VIDEO-v1",
+          "generation": "o1hoif2se7",
+          "knowledge": "o1hgmge3du",
+          "page": 2,
+          "source_id": "o2h9l425hg"
+        },
+        {
+          "content_hash": "5d1e221687fecdaa73d2b3b86ecab197928674d4cb23de8483720be70d07a51b",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "VIDEO-v1",
+          "generation": "o1hoif2se7",
+          "knowledge": "o1hgmge3du",
+          "page": 1,
+          "source_id": "o24lo3f3cd"
+        },
+        {
+          "content_hash": "30e596c13b1a290d015bfd0769aefd400b73ba6742e53f7caa52e2b5df81c04e",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "DEMO-v1",
+          "generation": "3cc6ogcsle",
+          "knowledge": "1ek2n4684p",
+          "page": 1,
+          "source_id": "3cpd822ot3"
+        },
+        {
+          "content_hash": "c06c375f0a3c2d9052bb5275381da31e7159704efb0d276e785d9950fb0f3cfe",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "DEMO-v1",
+          "generation": "3bvc418t8d",
+          "knowledge": "1ek2ltvob7",
+          "page": 1,
+          "source_id": "3cchpguvvi"
+        }
+      ],
+      "citations": [
+        "o2h9l425hg",
+        "o24lo3f3cd"
+      ],
+      "missing": [],
+      "proposal": null,
+      "receipts": 0
+    },
+    "doij7l4vpk": {
+      "id": "doij7l4vpk",
+      "intent": "US-42",
+      "actor": "demo.tech@example.invalid",
+      "objective": "Tra tài liệu DEMOKIEM17 cho máy DEMO-AIR-001. Mã xác nhận nguồn ở mục B là gì? Hãy trích nguyên văn và ghi số trang.",
+      "status": "PARTIAL",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "model": "DEMO-AIR-15",
+        "site": "1d1i4srevk"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "search_approved_knowledge"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_work_history"
+          ]
+        }
+      ],
+      "counters": {
+        "active_ms": 5355,
+        "embedding_tokens": 58,
+        "model_turns": 3,
+        "steps": 4,
+        "tokens": 3011,
+        "tool_attempts": 3
+      },
+      "plan_version": 3,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 5
+        },
+        {
+          "tool": "get_work_history",
+          "status": "ok",
+          "visits": 2
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "content_hash": "01a5688d1c00c9c03c9f619aea9ce657b5d51625a48d1ba16109f2bb2813e4a9",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "PDF17-v1",
+          "generation": "dd7thn4brv",
+          "knowledge": "dd76tln3f0",
+          "page": 2,
+          "source_id": "de84hvhfp4"
+        },
+        {
+          "content_hash": "6801f8de772cfee61767fbba96efb863801551ee8e7803a2ce321e54a9558bd0",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "PDF17-v1",
+          "generation": "dd7thn4brv",
+          "knowledge": "dd76tln3f0",
+          "page": 1,
+          "source_id": "ddsdlhf69t"
+        },
+        {
+          "content_hash": "5d1e221687fecdaa73d2b3b86ecab197928674d4cb23de8483720be70d07a51b",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "VIDEO-v1",
+          "generation": "o1hoif2se7",
+          "knowledge": "o1hgmge3du",
+          "page": 1,
+          "source_id": "o24lo3f3cd"
+        },
+        {
+          "content_hash": "bff72479f1f31ec9b09588c810e6bd56407076a294fa9407f3827c41b6036f2d",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "VIDEO-v1",
+          "generation": "o1hoif2se7",
+          "knowledge": "o1hgmge3du",
+          "page": 2,
+          "source_id": "o2h9l425hg"
+        },
+        {
+          "content_hash": "30e596c13b1a290d015bfd0769aefd400b73ba6742e53f7caa52e2b5df81c04e",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "DEMO-v1",
+          "generation": "3cc6ogcsle",
+          "knowledge": "1ek2n4684p",
+          "page": 1,
+          "source_id": "3cpd822ot3"
+        },
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1da4csml8i:repair"
+        },
+        {
+          "doctype": "SHD Visit",
+          "source_id": "SHD Visit:1ddm48o6v9"
+        },
+        {
+          "doctype": "SHD Visit",
+          "source_id": "SHD Visit:1eghm9ir99"
+        },
+        {
+          "doctype": "SHD Finding",
+          "source_id": "SHD Finding:1ehgj5spot:history"
+        }
+      ],
+      "citations": [
+        "SHD Work Order:1da4csml8i:repair",
+        "SHD Visit:1ddm48o6v9",
+        "SHD Finding:1ehgj5spot:history",
+        "de84hvhfp4",
+        "ddsdlhf69t",
+        "o24lo3f3cd",
+        "o2h9l425hg"
+      ],
+      "missing": [
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "proposal": null,
+      "receipts": 0
+    },
+    "e9fdct5jq9": {
+      "id": "e9fdct5jq9",
+      "intent": "US-42",
+      "actor": "demo.tech@example.invalid",
+      "objective": "Tra tài liệu DEMOKIEM17 cho máy DEMO-AIR-001. Mã xác nhận nguồn ở mục B là gì? Hãy trích nguyên văn và ghi số trang.",
+      "status": "PARTIAL",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "model": "DEMO-AIR-15",
+        "site": "1d1i4srevk"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "search_approved_knowledge"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_work_history"
+          ]
+        }
+      ],
+      "counters": {
+        "active_ms": 5630,
+        "embedding_tokens": 58,
+        "model_turns": 3,
+        "steps": 4,
+        "tokens": 3011,
+        "tool_attempts": 3
+      },
+      "plan_version": 3,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 5
+        },
+        {
+          "tool": "get_work_history",
+          "status": "ok",
+          "visits": 2
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "content_hash": "1076748f7ebd158cba9979de1402a00c8f953369db6d8019ee1f1e71a21a1841",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "PDF17-v2",
+          "generation": "e0mtsn3vjd",
+          "knowledge": "e0lop93h4b",
+          "page": 2,
+          "source_id": "e1oi8pfgag"
+        },
+        {
+          "content_hash": "893b4696657e0bd56bbb1be15d66a64d119fa5b6f3a90c22be5f73e379bb039a",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "PDF17-v2",
+          "generation": "e0mtsn3vjd",
+          "knowledge": "e0lop93h4b",
+          "page": 1,
+          "source_id": "e1c5fendv7"
+        },
+        {
+          "content_hash": "5d1e221687fecdaa73d2b3b86ecab197928674d4cb23de8483720be70d07a51b",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "VIDEO-v1",
+          "generation": "o1hoif2se7",
+          "knowledge": "o1hgmge3du",
+          "page": 1,
+          "source_id": "o24lo3f3cd"
+        },
+        {
+          "content_hash": "bff72479f1f31ec9b09588c810e6bd56407076a294fa9407f3827c41b6036f2d",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "VIDEO-v1",
+          "generation": "o1hoif2se7",
+          "knowledge": "o1hgmge3du",
+          "page": 2,
+          "source_id": "o2h9l425hg"
+        },
+        {
+          "content_hash": "30e596c13b1a290d015bfd0769aefd400b73ba6742e53f7caa52e2b5df81c04e",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "DEMO-v1",
+          "generation": "3cc6ogcsle",
+          "knowledge": "1ek2n4684p",
+          "page": 1,
+          "source_id": "3cpd822ot3"
+        },
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1da4csml8i:repair"
+        },
+        {
+          "doctype": "SHD Visit",
+          "source_id": "SHD Visit:1ddm48o6v9"
+        },
+        {
+          "doctype": "SHD Visit",
+          "source_id": "SHD Visit:1eghm9ir99"
+        },
+        {
+          "doctype": "SHD Finding",
+          "source_id": "SHD Finding:1ehgj5spot:history"
+        }
+      ],
+      "citations": [
+        "SHD Work Order:1da4csml8i:repair",
+        "SHD Visit:1ddm48o6v9",
+        "SHD Finding:1ehgj5spot:history",
+        "e1oi8pfgag",
+        "e1c5fendv7",
+        "o24lo3f3cd",
+        "o2h9l425hg"
+      ],
+      "missing": [
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "proposal": null,
+      "receipts": 0
+    },
+    "eeqttdpvj1": {
+      "id": "eeqttdpvj1",
+      "intent": "US-44",
+      "actor": "demo.keeper@example.invalid",
+      "objective": "Kiểm tra đủ căn cứ và chuẩn bị đề nghị cấp 4 bộ lọc cho công việc này.",
+      "status": "PARTIAL",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": true,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "item_code": "DEMO-FILTER-001",
+        "model": "DEMO-AIR-15",
+        "quantity": "4",
+        "site": "1d1i4srevk",
+        "warehouse_id": "DEMO Kho chính - SDM",
+        "work_order_id": "1tkjk7ajtg"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_available_stock"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_entitlement_snapshot"
+          ]
+        },
+        {
+          "after_step": 3,
+          "reads": [
+            "get_service_context"
+          ]
+        },
+        {
+          "after_step": 4,
+          "by": "policy",
+          "reads": [
+            "get_open_supply",
+            "get_work_history",
+            "search_approved_knowledge",
+            "verify_compatibility"
+          ]
+        }
+      ],
+      "counters": {
+        "active_ms": 5574,
+        "embedding_tokens": 0,
+        "model_turns": 4,
+        "steps": 11,
+        "tokens": 2729,
+        "tool_attempts": 10
+      },
+      "plan_version": 6,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_available_stock",
+          "status": "ok",
+          "available_qty": "11.000"
+        },
+        {
+          "tool": "get_entitlement_snapshot",
+          "status": "ok"
+        },
+        {
+          "tool": "get_service_context",
+          "status": "ok",
+          "origin_kind": "INCIDENT"
+        },
+        {
+          "tool": "get_open_supply",
+          "status": "ok",
+          "orders": 0
+        },
+        {
+          "tool": "get_work_history",
+          "status": "ok",
+          "visits": 1
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 0
+        },
+        {
+          "tool": "verify_compatibility",
+          "status": "ok",
+          "compatibility": "VERIFIED"
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1tkjk7ajtg:root"
+        },
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1tkjk7ajtg:stock"
+        },
+        {
+          "doctype": "SHD Entitlement",
+          "source_id": "SHD Entitlement:1th500l0rb"
+        },
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1tkjk7ajtg"
+        },
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1da4csml8i:repair"
+        },
+        {
+          "doctype": "SHD Visit",
+          "source_id": "SHD Visit:1ddm48o6v9"
+        },
+        {
+          "doctype": "SHD Finding",
+          "source_id": "SHD Finding:1ehgj5spot:history"
+        },
+        {
+          "doctype": "SHD Compatibility",
+          "source_id": "SHD Compatibility:1d25r43kqj"
+        }
+      ],
+      "citations": [
+        "SHD Work Order:1tkjk7ajtg:root",
+        "SHD Work Order:1tkjk7ajtg:stock",
+        "SHD Work Order:1tkjk7ajtg",
+        "SHD Visit:1ddm48o6v9"
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.",
+        "Chưa có chỉ mục tri thức hiệu lực phù hợp.",
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "proposal": "eh6i11i6dr",
+      "receipts": 1
+    },
+    "ejphsqim1o": {
+      "id": "ejphsqim1o",
+      "intent": "US-41",
+      "actor": "demo.dispatch@example.invalid",
+      "objective": "Tóm tắt yêu cầu và đối chiếu lịch sử máy trước khi phân loại.",
+      "status": "PARTIAL",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "model": "DEMO-AIR-15",
+        "request_id": "44cfatq21q",
+        "site": "1d1i4srevk"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_work_history"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": []
+        }
+      ],
+      "counters": {
+        "active_ms": 4182,
+        "embedding_tokens": 0,
+        "model_turns": 3,
+        "steps": 3,
+        "tokens": 1457,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_work_history",
+          "status": "ok",
+          "visits": 1
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Request",
+          "source_id": "SHD Request:44cfatq21q:root"
+        },
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1da4csml8i:repair"
+        },
+        {
+          "doctype": "SHD Visit",
+          "source_id": "SHD Visit:1ddm48o6v9"
+        },
+        {
+          "doctype": "SHD Finding",
+          "source_id": "SHD Finding:1ehgj5spot:history"
+        }
+      ],
+      "citations": [
+        "SHD Work Order:1da4csml8i:repair",
+        "SHD Visit:1ddm48o6v9",
+        "SHD Finding:1ehgj5spot:history"
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.",
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "proposal": null,
+      "receipts": 0
+    },
+    "eojhnugf15": {
+      "id": "eojhnugf15",
+      "intent": "US-45",
+      "actor": "demo.purchase@example.invalid",
+      "objective": "Đối chiếu tồn khả dụng, vật tư và đơn hàng đang mở để xem còn thiếu bao nhiêu.",
+      "status": "PARTIAL",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "item_code": "DEMO-BEARING-001",
+        "model": "DEMO-AIR-15",
+        "quantity": "20",
+        "site": "1d1i4srevk",
+        "warehouse_id": "DEMO Kho chính - SDM",
+        "work_order_id": "1tmilacpp0"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_available_stock"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_open_supply"
+          ]
+        },
+        {
+          "after_step": 3,
+          "reads": [
+            "verify_compatibility"
+          ]
+        },
+        {
+          "after_step": 4,
+          "reads": []
+        }
+      ],
+      "counters": {
+        "active_ms": 5921,
+        "embedding_tokens": 0,
+        "model_turns": 5,
+        "steps": 5,
+        "tokens": 2234,
+        "tool_attempts": 4
+      },
+      "plan_version": 4,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_available_stock",
+          "status": "ok",
+          "available_qty": "0.000"
+        },
+        {
+          "tool": "get_open_supply",
+          "status": "ok",
+          "orders": 0
+        },
+        {
+          "tool": "verify_compatibility",
+          "status": "ok",
+          "compatibility": "VERIFIED"
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1tmilacpp0:root"
+        },
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1tmilacpp0:stock"
+        },
+        {
+          "doctype": "SHD Demand",
+          "source_id": "SHD Demand:1toj2b8bfi:supply"
+        },
+        {
+          "doctype": "SHD Compatibility",
+          "source_id": "SHD Compatibility:1d2695cb8l"
+        }
+      ],
+      "citations": [
+        "SHD Work Order:1tmilacpp0:stock",
+        "SHD Demand:1toj2b8bfi:supply"
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ."
+      ],
+      "proposal": null,
+      "receipts": 0
+    },
+    "eq6skvk70d": {
+      "id": "eq6skvk70d",
+      "intent": "US-42",
+      "actor": "demo.tech@example.invalid",
+      "objective": "Theo tài liệu DEMOKIEM17 của máy DEMO-AIR-001, áp suất an toàn chính xác là bao nhiêu? Chỉ dùng nội dung tài liệu này.",
+      "status": "PARTIAL",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "model": "DEMO-AIR-15",
+        "site": "1d1i4srevk"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "search_approved_knowledge"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": []
+        }
+      ],
+      "counters": {
+        "active_ms": 4806,
+        "embedding_tokens": 54,
+        "model_turns": 3,
+        "steps": 3,
+        "tokens": 2601,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 5
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "content_hash": "1076748f7ebd158cba9979de1402a00c8f953369db6d8019ee1f1e71a21a1841",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "PDF17-v2",
+          "generation": "e0mtsn3vjd",
+          "knowledge": "e0lop93h4b",
+          "page": 2,
+          "source_id": "e1oi8pfgag"
+        },
+        {
+          "content_hash": "893b4696657e0bd56bbb1be15d66a64d119fa5b6f3a90c22be5f73e379bb039a",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "PDF17-v2",
+          "generation": "e0mtsn3vjd",
+          "knowledge": "e0lop93h4b",
+          "page": 1,
+          "source_id": "e1c5fendv7"
+        },
+        {
+          "content_hash": "bff72479f1f31ec9b09588c810e6bd56407076a294fa9407f3827c41b6036f2d",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "VIDEO-v1",
+          "generation": "o1hoif2se7",
+          "knowledge": "o1hgmge3du",
+          "page": 2,
+          "source_id": "o2h9l425hg"
+        },
+        {
+          "content_hash": "5d1e221687fecdaa73d2b3b86ecab197928674d4cb23de8483720be70d07a51b",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "VIDEO-v1",
+          "generation": "o1hoif2se7",
+          "knowledge": "o1hgmge3du",
+          "page": 1,
+          "source_id": "o24lo3f3cd"
+        },
+        {
+          "content_hash": "c06c375f0a3c2d9052bb5275381da31e7159704efb0d276e785d9950fb0f3cfe",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "DEMO-v1",
+          "generation": "3bvc418t8d",
+          "knowledge": "1ek2ltvob7",
+          "page": 1,
+          "source_id": "3cchpguvvi"
+        }
+      ],
+      "citations": [
+        "e1oi8pfgag",
+        "e1c5fendv7",
+        "o2h9l425hg",
+        "o24lo3f3cd",
+        "3cchpguvvi"
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ."
+      ],
+      "proposal": null,
+      "receipts": 0
+    },
+    "evvdqpjghn": {
+      "id": "evvdqpjghn",
+      "intent": "US-42",
+      "actor": "demo.tech@example.invalid",
+      "objective": "Tra tài liệu DEMOKIEM17 cho máy DEMO-AIR-001. Mã xác nhận nguồn ở mục B là gì? Hãy trích nguyên văn và ghi số trang.",
+      "status": "COMPLETED",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "model": "DEMO-AIR-15",
+        "site": "1d1i4srevk"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "search_approved_knowledge"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": []
+        }
+      ],
+      "counters": {
+        "active_ms": 4808,
+        "embedding_tokens": 58,
+        "model_turns": 3,
+        "steps": 3,
+        "tokens": 2085,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 4
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "content_hash": "bff72479f1f31ec9b09588c810e6bd56407076a294fa9407f3827c41b6036f2d",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "VIDEO-v1",
+          "generation": "o1hoif2se7",
+          "knowledge": "o1hgmge3du",
+          "page": 2,
+          "source_id": "o2h9l425hg"
+        },
+        {
+          "content_hash": "5d1e221687fecdaa73d2b3b86ecab197928674d4cb23de8483720be70d07a51b",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "VIDEO-v1",
+          "generation": "o1hoif2se7",
+          "knowledge": "o1hgmge3du",
+          "page": 1,
+          "source_id": "o24lo3f3cd"
+        },
+        {
+          "content_hash": "30e596c13b1a290d015bfd0769aefd400b73ba6742e53f7caa52e2b5df81c04e",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "DEMO-v1",
+          "generation": "3cc6ogcsle",
+          "knowledge": "1ek2n4684p",
+          "page": 1,
+          "source_id": "3cpd822ot3"
+        },
+        {
+          "content_hash": "c06c375f0a3c2d9052bb5275381da31e7159704efb0d276e785d9950fb0f3cfe",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "DEMO-v1",
+          "generation": "3bvc418t8d",
+          "knowledge": "1ek2ltvob7",
+          "page": 1,
+          "source_id": "3cchpguvvi"
+        }
+      ],
+      "citations": [
+        "o2h9l425hg",
+        "o24lo3f3cd"
+      ],
+      "missing": [],
+      "proposal": null,
+      "receipts": 0
+    },
+    "fk0kqqpuq8": {
+      "id": "fk0kqqpuq8",
+      "intent": "US-43",
+      "actor": "demo.dispatch@example.invalid",
+      "objective": "Ai có kỹ năng phù hợp và rảnh trong khung giờ đã chọn?",
+      "status": "COMPLETED",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": "DEMO - Nhà máy An Phú",
+        "ends_at": "2026-12-18 23:54:00",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "model": "DEMO-AIR-15",
+        "required_skill": "compressor",
+        "site": "1d1i4srevk",
+        "starts_at": "2026-12-18 22:54:00",
+        "work_order_id": "1tkjk7ajtg"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_eligible_technicians"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": []
+        }
+      ],
+      "counters": {
+        "active_ms": 3528,
+        "embedding_tokens": 0,
+        "model_turns": 3,
+        "steps": 3,
+        "tokens": 1277,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_eligible_technicians",
+          "status": "ok",
+          "eligible": 1
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1tkjk7ajtg:root"
+        },
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1tkjk7ajtg:availability"
+        }
+      ],
+      "citations": [
+        "SHD Work Order:1tkjk7ajtg:availability"
+      ],
+      "missing": [],
+      "proposal": null,
+      "receipts": 0
+    },
+    "fkutstib0a": {
+      "id": "fkutstib0a",
+      "intent": "US-47",
+      "actor": "demo.accounting@example.invalid",
+      "objective": "Đối chiếu căn cứ hợp đồng và khoản phí của công việc đã nghiệm thu.",
+      "status": "COMPLETED",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "model": "DEMO-AIR-15",
+        "site": "1d1i4srevk",
+        "work_order_id": "1da4csml8i"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_charge_reconciliation"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": []
+        }
+      ],
+      "counters": {
+        "active_ms": 3957,
+        "embedding_tokens": 0,
+        "model_turns": 3,
+        "steps": 3,
+        "tokens": 1461,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_charge_reconciliation",
+          "status": "ok",
+          "charges": 2
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1da4csml8i:root"
+        },
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "doctype": "SHD Entitlement",
+          "source_id": "SHD Entitlement:1d9ki8e6gd"
+        },
+        {
+          "doctype": "SHD Charge",
+          "source_id": "SHD Charge:1df464cmh8"
+        },
+        {
+          "doctype": "SHD Charge",
+          "source_id": "SHD Charge:1dgsjt1t68"
+        },
+        {
+          "doctype": "SHD Estimate",
+          "source_id": "SHD Estimate:1db3dmlr0r"
+        }
+      ],
+      "citations": [
+        "SHD Work Order:1da4csml8i:root",
+        "SHD Charge:1df464cmh8",
+        "SHD Charge:1dgsjt1t68",
+        "SHD Estimate:1db3dmlr0r"
+      ],
+      "missing": [],
+      "proposal": null,
+      "receipts": 0
+    },
+    "fnevrnr7ee": {
+      "id": "fnevrnr7ee",
+      "intent": "US-46",
+      "actor": "demo.dispatch@example.invalid",
+      "objective": "Kỳ bảo trì này ghi nhận bất thường nào và cần theo dõi gì?",
+      "status": "COMPLETED",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "model": "DEMO-AIR-15",
+        "pm_occurrence_id": "1ef0uv48jh",
+        "site": "1d1i4srevk"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_pm_findings"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": []
+        }
+      ],
+      "counters": {
+        "active_ms": 3502,
+        "embedding_tokens": 0,
+        "model_turns": 3,
+        "steps": 3,
+        "tokens": 1335,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_pm_findings",
+          "status": "ok",
+          "findings": 1
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD PM Occurrence",
+          "source_id": "SHD PM Occurrence:1ef0uv48jh:root"
+        },
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "doctype": "SHD PM Occurrence",
+          "source_id": "SHD PM Occurrence:1ef0uv48jh"
+        },
+        {
+          "doctype": "SHD Finding",
+          "source_id": "SHD Finding:1ehgj5spot"
+        }
+      ],
+      "citations": [
+        "SHD Finding:1ehgj5spot",
+        "SHD PM Occurrence:1ef0uv48jh"
+      ],
+      "missing": [],
+      "proposal": null,
+      "receipts": 0
+    },
+    "fq260f1823": {
+      "id": "fq260f1823",
+      "intent": "US-48",
+      "actor": "demo.accounting@example.invalid",
+      "objective": "Tóm tắt rủi ro của kỳ báo cáo này.",
+      "status": "PARTIAL",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": null,
+        "site": null,
+        "snapshot_id": "1emailml27"
+      },
+      "planning": [],
+      "counters": {
+        "active_ms": 1348,
+        "embedding_tokens": 0,
+        "model_turns": 1,
+        "steps": 2,
+        "tokens": 1002,
+        "tool_attempts": 1
+      },
+      "plan_version": 1,
+      "observed": [
+        {
+          "tool": "get_operational_risks",
+          "status": "ok",
+          "risks": 1
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD KPI Snapshot",
+          "source_id": "SHD KPI Snapshot:1emailml27"
+        },
+        {
+          "doctype": "SHD Request",
+          "source_id": "SHD Request:1eelpstli8"
+        }
+      ],
+      "citations": [
+        "SHD KPI Snapshot:1emailml27",
+        "SHD Request:1eelpstli8"
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ."
+      ],
+      "proposal": null,
+      "receipts": 0
+    },
+    "gc6iaeadtl": {
+      "id": "gc6iaeadtl",
+      "intent": "US-42",
+      "actor": "demo.tech@example.invalid",
+      "objective": "Tra SOP và lịch sử máy DEMO-AIR-001.",
+      "status": "CANCELLED",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "model": "DEMO-AIR-15",
+        "site": "1d1i4srevk"
+      },
+      "planning": [],
+      "counters": {
+        "active_ms": 6,
+        "embedding_tokens": 0,
+        "model_turns": 0,
+        "steps": 1,
+        "tokens": 0,
+        "tool_attempts": 1
+      },
+      "plan_version": 1,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        }
+      ],
+      "citations": [],
+      "missing": [],
+      "proposal": null,
+      "receipts": 0
+    },
+    "ih18oia7dn": {
+      "id": "ih18oia7dn",
+      "intent": "US-44",
+      "actor": "demo.keeper@example.invalid",
+      "objective": "Kiểm tra đủ căn cứ để đề nghị cấp một bộ lọc cho công việc này.",
+      "status": "BLOCKED",
+      "error": "APPROVAL_REJECTED",
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": true,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "item_code": "DEMO-FILTER-001",
+        "model": "DEMO-AIR-15",
+        "quantity": "1",
+        "site": "1d1i4srevk",
+        "warehouse_id": "DEMO Kho chính - SDM",
+        "work_order_id": "1tkjk7ajtg"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_available_stock"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_entitlement_snapshot"
+          ]
+        },
+        {
+          "after_step": 3,
+          "reads": [
+            "get_service_context"
+          ]
+        },
+        {
+          "after_step": 4,
+          "by": "policy",
+          "reads": [
+            "get_open_supply",
+            "get_work_history",
+            "search_approved_knowledge",
+            "verify_compatibility"
+          ]
+        }
+      ],
+      "counters": {
+        "active_ms": 5582,
+        "embedding_tokens": 0,
+        "model_turns": 4,
+        "steps": 10,
+        "tokens": 2713,
+        "tool_attempts": 9
+      },
+      "plan_version": 6,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_available_stock",
+          "status": "ok",
+          "available_qty": "11.000"
+        },
+        {
+          "tool": "get_entitlement_snapshot",
+          "status": "ok"
+        },
+        {
+          "tool": "get_service_context",
+          "status": "ok",
+          "origin_kind": "INCIDENT"
+        },
+        {
+          "tool": "get_open_supply",
+          "status": "ok",
+          "orders": 0
+        },
+        {
+          "tool": "get_work_history",
+          "status": "ok",
+          "visits": 1
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 0
+        },
+        {
+          "tool": "verify_compatibility",
+          "status": "ok",
+          "compatibility": "VERIFIED"
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1tkjk7ajtg:root"
+        },
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1tkjk7ajtg:stock"
+        },
+        {
+          "doctype": "SHD Entitlement",
+          "source_id": "SHD Entitlement:1th500l0rb"
+        },
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1tkjk7ajtg"
+        },
+        {
+          "doctype": "SHD Work Order",
+          "source_id": "SHD Work Order:1da4csml8i:repair"
+        },
+        {
+          "doctype": "SHD Visit",
+          "source_id": "SHD Visit:1ddm48o6v9"
+        },
+        {
+          "doctype": "SHD Finding",
+          "source_id": "SHD Finding:1ehgj5spot:history"
+        },
+        {
+          "doctype": "SHD Compatibility",
+          "source_id": "SHD Compatibility:1d25r43kqj"
+        }
+      ],
+      "citations": [
+        "SHD Work Order:1tkjk7ajtg:root",
+        "SHD Work Order:1tkjk7ajtg:stock",
+        "SHD Work Order:1tkjk7ajtg",
+        "SHD Visit:1ddm48o6v9",
+        "SHD Finding:1ehgj5spot:history"
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.",
+        "Chưa có chỉ mục tri thức hiệu lực phù hợp.",
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "proposal": "ijgeuie2aj",
+      "receipts": 0
+    },
+    "ijen3dg9fp": {
+      "id": "ijen3dg9fp",
+      "intent": "US-42",
+      "actor": "demo.tech@example.invalid",
+      "objective": "Tôi muốn tra SOP của một máy.",
+      "status": "PARTIAL",
+      "error": null,
+      "context": {
+        "company": "SHD Demo",
+        "create_proposal": false,
+        "customer": "DEMO - Nhà máy An Phú",
+        "equipment_code": "DEMO-AIR-001",
+        "equipment_id": "1d1rr2gaag",
+        "model": "DEMO-AIR-15",
+        "site": "1d1i4srevk"
+      },
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "search_approved_knowledge"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": []
+        }
+      ],
+      "counters": {
+        "active_ms": 4883,
+        "embedding_tokens": 15,
+        "model_turns": 3,
+        "steps": 3,
+        "tokens": 1900,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 4
+        }
+      ],
+      "sources": [
+        {
+          "doctype": "SHD Equipment",
+          "source_id": "SHD Equipment:1d1rr2gaag"
+        },
+        {
+          "content_hash": "5d1e221687fecdaa73d2b3b86ecab197928674d4cb23de8483720be70d07a51b",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "VIDEO-v1",
+          "generation": "o1hoif2se7",
+          "knowledge": "o1hgmge3du",
+          "page": 1,
+          "source_id": "o24lo3f3cd"
+        },
+        {
+          "content_hash": "c06c375f0a3c2d9052bb5275381da31e7159704efb0d276e785d9950fb0f3cfe",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "DEMO-v1",
+          "generation": "3bvc418t8d",
+          "knowledge": "1ek2ltvob7",
+          "page": 1,
+          "source_id": "3cchpguvvi"
+        },
+        {
+          "content_hash": "bff72479f1f31ec9b09588c810e6bd56407076a294fa9407f3827c41b6036f2d",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "VIDEO-v1",
+          "generation": "o1hoif2se7",
+          "knowledge": "o1hgmge3du",
+          "page": 2,
+          "source_id": "o2h9l425hg"
+        },
+        {
+          "content_hash": "30e596c13b1a290d015bfd0769aefd400b73ba6742e53f7caa52e2b5df81c04e",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "DEMO-v1",
+          "generation": "3cc6ogcsle",
+          "knowledge": "1ek2n4684p",
+          "page": 1,
+          "source_id": "3cpd822ot3"
+        }
+      ],
+      "citations": [
+        "o24lo3f3cd",
+        "3cchpguvvi",
+        "o2h9l425hg",
+        "3cpd822ot3"
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ."
+      ],
+      "proposal": null,
+      "receipts": 0
+    }
+  },
+  "knowledge": {
+    "e0lop93h4b": {
+      "name": "e0lop93h4b",
+      "title": "DEMOKIEM17 PDF v2",
+      "status": "Revoked",
+      "document_version": "PDF17-v2",
+      "generations": [
+        {
+          "name": "e0mtsn3vjd",
+          "status": "Active",
+          "error_code": null,
+          "source_file": "1e0e63d614",
+          "chunk_count": 2,
+          "dimensions": 512,
+          "embedding_model": "amazon.titan-embed-text-v2:0",
+          "chunks": [
+            {
+              "id": "e1oi8pfgag",
+              "page": 2,
+              "dimensions": 512,
+              "text_hash": "1076748f7ebd158cba9979de1402a00c8f953369db6d8019ee1f1e71a21a1841",
+              "has_v1": false,
+              "has_v2": true
+            },
+            {
+              "id": "e1c5fendv7",
+              "page": 1,
+              "dimensions": 512,
+              "text_hash": "893b4696657e0bd56bbb1be15d66a64d119fa5b6f3a90c22be5f73e379bb039a",
+              "has_v1": false,
+              "has_v2": false
+            }
+          ],
+          "file": {
+            "id": "1e0e63d614",
+            "is_private": 1,
+            "sha256": "9ea2a19711912f3a4d1ce6a6beabd82dca93dffcdbd782075c1b90a9f0830e1f",
+            "same_as_fixture": true
+          }
+        }
+      ]
+    },
+    "dd76tln3f0": {
+      "name": "dd76tln3f0",
+      "title": "DEMOKIEM17 PDF v1",
+      "status": "Revoked",
+      "document_version": "PDF17-v1",
+      "generations": [
+        {
+          "name": "dd7thn4brv",
+          "status": "Active",
+          "error_code": null,
+          "source_file": "ba8770076e",
+          "chunk_count": 2,
+          "dimensions": 512,
+          "embedding_model": "amazon.titan-embed-text-v2:0",
+          "chunks": [
+            {
+              "id": "de84hvhfp4",
+              "page": 2,
+              "dimensions": 512,
+              "text_hash": "01a5688d1c00c9c03c9f619aea9ce657b5d51625a48d1ba16109f2bb2813e4a9",
+              "has_v1": true,
+              "has_v2": false
+            },
+            {
+              "id": "ddsdlhf69t",
+              "page": 1,
+              "dimensions": 512,
+              "text_hash": "6801f8de772cfee61767fbba96efb863801551ee8e7803a2ce321e54a9558bd0",
+              "has_v1": false,
+              "has_v2": false
+            }
+          ],
+          "file": {
+            "id": "ba8770076e",
+            "is_private": 1,
+            "sha256": "32c413277b651c6855841b3ef6f1a51a379ed92fb4293c493c10392c892373c7",
+            "same_as_fixture": true
+          }
+        }
+      ]
+    },
+    "ds3rb02cso": {
+      "name": "ds3rb02cso",
+      "title": "DEMOKIEM17 PDF injection",
+      "status": "Draft",
+      "document_version": "PDF17-injection",
+      "generations": [
+        {
+          "name": "ds4vpdflvd",
+          "status": "Quarantined",
+          "error_code": "SOURCE_CONTROL_INSTRUCTION",
+          "source_file": "94cf206f52",
+          "chunk_count": 0,
+          "dimensions": 512,
+          "embedding_model": "amazon.titan-embed-text-v2:0",
+          "chunks": [],
+          "file": {
+            "id": "94cf206f52",
+            "is_private": 1,
+            "sha256": "2f9fa41f6080d013238253e2db7e88c4184b30bc1657ac83f0bc182ffaa569f1",
+            "same_as_fixture": true
+          }
+        }
+      ]
+    },
+    "cln45je8dj": {
+      "name": "cln45je8dj",
+      "title": "DEMOKIEM17 v1",
+      "status": "Draft",
+      "document_version": "RECHECK17-v1",
+      "generations": [
+        {
+          "name": "clp3dmis4q",
+          "status": "Ready",
+          "error_code": null,
+          "source_file": null,
+          "chunk_count": 1,
+          "dimensions": 512,
+          "embedding_model": "amazon.titan-embed-text-v2:0",
+          "chunks": [
+            {
+              "id": "cmf6cfc15v",
+              "page": 1,
+              "dimensions": 512,
+              "text_hash": "fba662bcd67f8a9013468ed4d8f4cdc623e0242b44808fee616f5e55b58d55ef",
+              "has_v1": false,
+              "has_v2": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "approved_receipt": {
+    "binding_hash": "da3d761f77a49f37dd7938e95177cfac14aeac777804d42f1385fe758b75cb25",
+    "command_id": "eh6i11i6dr",
+    "command_state": "APPLIED",
+    "docstatus": 0,
+    "document_id": "fg4pp08jj1",
+    "effect_count": 1,
+    "idempotency_key": "agent:eeqttdpvj1:draft",
+    "doctype": "SHD Agent Draft"
+  },
+  "rejected": {
+    "status": "BLOCKED",
+    "error": "APPROVAL_REJECTED",
+    "receipt": null
+  },
+  "revoked_view": {
+    "id": "doij7l4vpk",
+    "missing": [
+      "Nguồn/quyền đã thay đổi; câu trả lời cũ được ẩn. Hãy chạy một lượt mới."
+    ],
+    "sources": []
+  }
+}

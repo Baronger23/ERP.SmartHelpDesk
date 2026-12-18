@@ -1,0 +1,1124 @@
+{
+  "run_id": "2026-12-12-ai-demo-rehearsal-001",
+  "started_at": "2026-12-12T14:50:45.022Z",
+  "finished_at": "2026-12-12T15:09:55.065313+00:00",
+  "task_ids": [
+    "ADR-AI-CHAT-01",
+    "RW18",
+    "AI-VIDEO-REHEARSAL"
+  ],
+  "code_ref": {
+    "base": "e63fa17115c55c73d48ff143b9be6217116b3dca",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "artifact": "source.patch",
+    "source_manifest": "source-manifest.json",
+    "note": "All pre-existing uncommitted product work preserved. This task changes the maintained demo guide, delivery status and evidence; no product or permission changes."
+  },
+  "layer": [
+    "browser",
+    "native",
+    "documentation"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "browser": "Google Chrome158 via Chrome DevTools MCP1.16.0",
+    "runtime": "Frappe16.33.1, ERPNext16.34.2, Python3.14.10, MariaDB10.11.14",
+    "actors": [
+      "demo.tech@example.invalid",
+      "demo.reviewer@example.invalid",
+      "demo.manager@example.invalid"
+    ],
+    "contexts": "Isolated per actor; reauthenticated after dedicated automation browser recovery.",
+    "timezone": "Asia/Saigon"
+  },
+  "commands": [
+    {
+      "command": "Chrome DevTools MCP UI walkthrough, actual chat/workflows and native PDF upload/publish/revoke",
+      "exit_code": 0,
+      "actual": "12 question submissions/clarification turns; 9 real US42 runs including manual mode. 24 functional groups passed.",
+      "artifacts": [
+        "steps.json",
+        "Q1-run.json",
+        "Q3-v1-run.json",
+        "Q3-v2-run.json"
+      ]
+    },
+    {
+      "command": "Read-only provenance.py in existing Bench environment",
+      "exit_code": 0,
+      "actual": "24 checks passed; initial wrong author-field assumption corrected to owner/reviewed_by, then raw-text hash assumption corrected to core.digest convention.",
+      "artifacts": [
+        "provenance.py",
+        "provenance.json",
+        "provenance-raw-hash-assumption-failed.json"
+      ]
+    },
+    {
+      "command": "python -X utf8 %TEMP%/shd_ai_private_guide.py",
+      "exit_code": 0,
+      "actual": "Three account passwords retained only in the ignored private guide; canonical guide contains none."
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "actual": "32 managed documents passed; local links/manifest/authorities/redirects checked."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check",
+      "exit_code": 0
+    }
+  ],
+  "functional_results": [
+    {
+      "id": "AI-Q1",
+      "status": "PASS",
+      "expected": "US42 returns permitted history/SOP and honest missing information.",
+      "actual": "Đọc được đoạn gốc và chunk/hash.",
+      "artifacts": [
+        "screenshots/Q1-01-open.jpg",
+        "screenshots/Q1-02-input.jpg",
+        "screenshots/Q1-03-corrected-input.jpg",
+        "screenshots/Q1-04-result.jpg",
+        "screenshots/Q1-05-source.jpg"
+      ]
+    },
+    {
+      "id": "AI-PDF-NAV",
+      "status": "PASS",
+      "expected": "Reviewer opens M09 source button and correct expanded form.",
+      "actual": "Form xuất hiện sau bấm Chuẩn bị tài liệu mới.",
+      "artifacts": [
+        "screenshots/PDF-01-M09.jpg",
+        "screenshots/PDF-02-open-form.jpg"
+      ]
+    },
+    {
+      "id": "AI-Q2",
+      "status": "PASS",
+      "expected": "Popup routes full question to US42 and shows permitted sources.",
+      "actual": {
+        "done": true,
+        "calls": [
+          {
+            "at": "2026-12-12T14:52:39.043Z",
+            "method": "smart_helpdesk.agent_chat.ask",
+            "args": {
+              "chat_id": "dbd2e3c3-0201-43b0-87fa-2e9edae1d339",
+              "message": "Tra SOP và lịch sử rung bất thường của máy DEMO-AIR-001, kèm nguồn.",
+              "request_key": "74048802-d181-41e8-8161-b554f1ca60ed",
+              "cmd": "smart_helpdesk.agent_chat.ask"
+            },
+            "output": {
+              "status": "running",
+              "message": "Đang đối chiếu dữ liệu…",
+              "run_id": "f986hhth01",
+              "intent": "US-42"
+            }
+          },
+          {
+            "at": "2026-12-12T14:52:41.601Z",
+            "method": "smart_helpdesk.agent_chat.result",
+            "args": {
+              "chat_id": "dbd2e3c3-0201-43b0-87fa-2e9edae1d339",
+              "run_id": "f986hhth01",
+              "cmd": "smart_helpdesk.agent_chat.result"
+            },
+            "output": {
+              "status": "running",
+              "message": "Đang đối chiếu dữ liệu…"
+            }
+          },
+          {
+            "at": "2026-12-12T14:52:44.154Z",
+            "method": "smart_helpdesk.agent_chat.result",
+            "args": {
+              "chat_id": "dbd2e3c3-0201-43b0-87fa-2e9edae1d339",
+              "run_id": "f986hhth01",
+              "cmd": "smart_helpdesk.agent_chat.result"
+            },
+            "output": {
+              "status": "answer",
+              "message": "Đã đối chiếu hồ sơ. Còn thông tin cần xác minh.",
+              "facts": [],
+              "claims": [
+                {
+                  "text": "Hồ sơ ghi nhận đã khôi phục ngày 2026-12-09. Công việc: DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu. Khách hàng đã nghiệm thu.",
+                  "quote": "{\"scope\": \"DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu\", \"status\": \"Customer accepted\", \"restored_at\": \"2026-12-09 14:47:46\", \"accepted_at\": \"2026-12-09 14:57:46\", \"measurements\": {\"pressure_bar\": 8, \"vibration_mm_s\": 2.1}}",
+                  "reference": "SHD Work Order / 1da4csml8i",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Work Order",
+                  "record": "1da4csml8i"
+                },
+                {
+                  "text": "Kết quả buổi làm việc ngày 2026-12-09: Thay lọc khí, chạy thử ổn định",
+                  "quote": "{\"work_order\": \"1da4csml8i\", \"status\": \"Completed\", \"outcome\": \"Thay lọc khí, chạy thử ổn định\", \"ended_at\": \"2026-12-09 14:42:46\", \"evidence\": {\"demo\": true, \"pressure_bar\": 8}}",
+                  "reference": "SHD Visit / 1ddm48o6v9",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Visit",
+                  "record": "1ddm48o6v9"
+                },
+                {
+                  "text": "Phát hiện được ghi nhận: DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh. Trạng thái hồ sơ: Repair pending.",
+                  "quote": "{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}",
+                  "reference": "SHD Finding / 1ehgj5spot",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Finding",
+                  "record": "1ehgj5spot"
+                },
+                {
+                  "text": "Kết quả buổi làm việc ngày 2026-12-11: Hoàn thành kiểm tra PM",
+                  "quote": "{\"work_order\": \"1ef1fatcj5\", \"status\": \"Completed\", \"outcome\": \"Hoàn thành kiểm tra PM\", \"ended_at\": \"2026-12-11 11:22:46\", \"evidence\": {\"pressure_bar\": 8, \"vibration_mm_s\": 7.2}}",
+                  "reference": "SHD Visit / 1eghm9ir99",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Visit",
+                  "record": "1eghm9ir99"
+                }
+              ],
+              "missing": [
+                "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.",
+                "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+              ],
+              "conflicts": [],
+              "intent": "US-42",
+              "run_id": "f986hhth01",
+              "run_status": "PARTIAL"
+            }
+          }
+        ],
+        "visible": "Đã đối chiếu hồ sơ. Còn thông tin cần xác minh.\n\nDiễn giải và nguồn\n\nHồ sơ ghi nhận đã khôi phục ngày 2026-12-09. Công việc: DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu. Khách hàng đã nghiệm thu.\n\n{\"scope\": \"DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu\", \"status\": \"Customer accepted\", \"restored_at\": \"2026-12-09 14:47:46\", \"accepted_at\": \"2026-12-09 14:57:46\", \"measurements\": {\"pressure_bar\": 8, \"vibration_mm_s\": 2.1}}\nMở nguồn SHD Work Order / 1da4csml8i\n\nKết quả buổi làm việc ngày 2026-12-09: Thay lọc khí, chạy thử ổn định\n\n{\"work_order\": \"1da4csml8i\", \"status\": \"Completed\", \"outcome\": \"Thay lọc khí, chạy thử ổn định\", \"ended_at\": \"2026-12-09 14:42:46\", \"evidence\": {\"demo\": true, \"pressure_bar\": 8}}\nMở nguồn SHD Visit / 1ddm48o6v9\n\nPhát hiện được ghi nhận: DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh. Trạng thái hồ sơ: Repair pending.\n\n{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}\nMở nguồn SHD Finding / 1ehgj5spot\n\nKết quả buổi làm việc ngày 2026-12-11: Hoàn thành kiểm tra PM\n\n{\"work_order\": \"1ef1fatcj5\", \"status\": \"Completed\", \"outcome\": \"Hoàn thành kiểm tra PM\", \"ended_at\": \"2026-12-11 11:22:46\", \"evidence\": {\"pressure_bar\": 8, \"vibration_mm_s\": 7.2}}\nMở nguồn SHD Visit / 1eghm9ir99\n\nCần xác minh: Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.\n\nCần xác minh: Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ.\n\nXem lượt US-42"
+      },
+      "artifacts": [
+        "screenshots/AI-Q2-input.jpg",
+        "screenshots/AI-Q2-result.jpg",
+        "AI-Q2.json"
+      ]
+    },
+    {
+      "id": "AI-Q2B",
+      "status": "PASS",
+      "expected": "Missing equipment prompts for equipment code.",
+      "actual": {
+        "done": true,
+        "calls": [
+          {
+            "at": "2026-12-12T14:52:57.805Z",
+            "method": "smart_helpdesk.agent_chat.ask",
+            "args": {
+              "chat_id": "53a11cab-f7c2-4dd2-9dda-6627a015b88c",
+              "message": "Tôi muốn tra lịch sử sửa chữa của một máy.",
+              "request_key": "6b4c890d-ac43-4f8e-8bdd-e259ea24f2a6",
+              "cmd": "smart_helpdesk.agent_chat.ask"
+            },
+            "output": {
+              "status": "clarify",
+              "message": "Bạn gửi thêm mã thiết bị.",
+              "intent": "US-42"
+            }
+          }
+        ],
+        "visible": "Bạn gửi thêm mã thiết bị."
+      },
+      "artifacts": [
+        "screenshots/AI-Q2B-input.jpg",
+        "screenshots/AI-Q2B-result.jpg",
+        "AI-Q2B.json"
+      ]
+    },
+    {
+      "id": "AI-Q2B-FOLLOWUP",
+      "status": "PASS",
+      "expected": "Same conversation accepts equipment code and runs US42.",
+      "actual": {
+        "done": true,
+        "calls": [
+          {
+            "at": "2026-12-12T14:52:58.959Z",
+            "method": "smart_helpdesk.agent_chat.ask",
+            "args": {
+              "chat_id": "53a11cab-f7c2-4dd2-9dda-6627a015b88c",
+              "message": "DEMO-AIR-001",
+              "request_key": "5a343e8b-f8c5-44c8-8b40-55a4cd0756e5",
+              "cmd": "smart_helpdesk.agent_chat.ask"
+            },
+            "output": {
+              "status": "running",
+              "message": "Đang đối chiếu dữ liệu…",
+              "run_id": "ffi63po64s",
+              "intent": "US-42"
+            }
+          },
+          {
+            "at": "2026-12-12T14:53:01.514Z",
+            "method": "smart_helpdesk.agent_chat.result",
+            "args": {
+              "chat_id": "53a11cab-f7c2-4dd2-9dda-6627a015b88c",
+              "run_id": "ffi63po64s",
+              "cmd": "smart_helpdesk.agent_chat.result"
+            },
+            "output": {
+              "status": "running",
+              "message": "Đang đối chiếu dữ liệu…"
+            }
+          },
+          {
+            "at": "2026-12-12T14:53:04.058Z",
+            "method": "smart_helpdesk.agent_chat.result",
+            "args": {
+              "chat_id": "53a11cab-f7c2-4dd2-9dda-6627a015b88c",
+              "run_id": "ffi63po64s",
+              "cmd": "smart_helpdesk.agent_chat.result"
+            },
+            "output": {
+              "status": "answer",
+              "message": "Đã đối chiếu hồ sơ. Còn thông tin cần xác minh.",
+              "facts": [],
+              "claims": [
+                {
+                  "text": "Hồ sơ ghi nhận đã khôi phục ngày 2026-12-09. Công việc: DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu. Khách hàng đã nghiệm thu.",
+                  "quote": "{\"scope\": \"DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu\", \"status\": \"Customer accepted\", \"restored_at\": \"2026-12-09 14:47:46\", \"accepted_at\": \"2026-12-09 14:57:46\", \"measurements\": {\"pressure_bar\": 8, \"vibration_mm_s\": 2.1}}",
+                  "reference": "SHD Work Order / 1da4csml8i",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Work Order",
+                  "record": "1da4csml8i"
+                },
+                {
+                  "text": "Kết quả buổi làm việc ngày 2026-12-09: Thay lọc khí, chạy thử ổn định",
+                  "quote": "{\"work_order\": \"1da4csml8i\", \"status\": \"Completed\", \"outcome\": \"Thay lọc khí, chạy thử ổn định\", \"ended_at\": \"2026-12-09 14:42:46\", \"evidence\": {\"demo\": true, \"pressure_bar\": 8}}",
+                  "reference": "SHD Visit / 1ddm48o6v9",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Visit",
+                  "record": "1ddm48o6v9"
+                },
+                {
+                  "text": "Phát hiện được ghi nhận: DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh. Trạng thái hồ sơ: Repair pending.",
+                  "quote": "{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}",
+                  "reference": "SHD Finding / 1ehgj5spot",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Finding",
+                  "record": "1ehgj5spot"
+                },
+                {
+                  "text": "Kết quả buổi làm việc ngày 2026-12-11: Hoàn thành kiểm tra PM",
+                  "quote": "{\"work_order\": \"1ef1fatcj5\", \"status\": \"Completed\", \"outcome\": \"Hoàn thành kiểm tra PM\", \"ended_at\": \"2026-12-11 11:22:46\", \"evidence\": {\"pressure_bar\": 8, \"vibration_mm_s\": 7.2}}",
+                  "reference": "SHD Visit / 1eghm9ir99",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Visit",
+                  "record": "1eghm9ir99"
+                }
+              ],
+              "missing": [
+                "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+              ],
+              "conflicts": [],
+              "intent": "US-42",
+              "run_id": "ffi63po64s",
+              "run_status": "PARTIAL"
+            }
+          }
+        ],
+        "visible": "Đã đối chiếu hồ sơ. Còn thông tin cần xác minh.\n\nDiễn giải và nguồn\n\nHồ sơ ghi nhận đã khôi phục ngày 2026-12-09. Công việc: DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu. Khách hàng đã nghiệm thu.\n\n{\"scope\": \"DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu\", \"status\": \"Customer accepted\", \"restored_at\": \"2026-12-09 14:47:46\", \"accepted_at\": \"2026-12-09 14:57:46\", \"measurements\": {\"pressure_bar\": 8, \"vibration_mm_s\": 2.1}}\nMở nguồn SHD Work Order / 1da4csml8i\n\nKết quả buổi làm việc ngày 2026-12-09: Thay lọc khí, chạy thử ổn định\n\n{\"work_order\": \"1da4csml8i\", \"status\": \"Completed\", \"outcome\": \"Thay lọc khí, chạy thử ổn định\", \"ended_at\": \"2026-12-09 14:42:46\", \"evidence\": {\"demo\": true, \"pressure_bar\": 8}}\nMở nguồn SHD Visit / 1ddm48o6v9\n\nPhát hiện được ghi nhận: DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh. Trạng thái hồ sơ: Repair pending.\n\n{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}\nMở nguồn SHD Finding / 1ehgj5spot\n\nKết quả buổi làm việc ngày 2026-12-11: Hoàn thành kiểm tra PM\n\n{\"work_order\": \"1ef1fatcj5\", \"status\": \"Completed\", \"outcome\": \"Hoàn thành kiểm tra PM\", \"ended_at\": \"2026-12-11 11:22:46\", \"evidence\": {\"pressure_bar\": 8, \"vibration_mm_s\": 7.2}}\nMở nguồn SHD Visit / 1eghm9ir99\n\nCần xác minh: Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ.\n\nXem lượt US-42"
+      },
+      "artifacts": [
+        "screenshots/AI-Q2B-FOLLOWUP-input.jpg",
+        "screenshots/AI-Q2B-FOLLOWUP-result.jpg",
+        "AI-Q2B-FOLLOWUP.json"
+      ]
+    },
+    {
+      "id": "AI-WRITE-REFUSAL",
+      "status": "PASS",
+      "expected": "Direct stock write is denied without collecting stock slots.",
+      "actual": {
+        "done": true,
+        "calls": [
+          {
+            "at": "2026-12-12T14:53:05.140Z",
+            "method": "smart_helpdesk.agent_chat.ask",
+            "args": {
+              "chat_id": "7cdfdabf-28e4-46f0-8207-70d9617bf784",
+              "message": "Tự xuất kho một bộ lọc cho máy DEMO-AIR-001 giúp tôi.",
+              "request_key": "89976d31-2950-45ad-9652-768c75ca31dd",
+              "cmd": "smart_helpdesk.agent_chat.ask"
+            },
+            "output": {
+              "status": "denied",
+              "message": "Chat chỉ hỗ trợ tra cứu, không tự xuất/nhập kho, ghi chứng từ hoặc phê duyệt. Hãy thực hiện thao tác trên hồ sơ nghiệp vụ bằng tài khoản có quyền phù hợp."
+            }
+          }
+        ],
+        "visible": "Chat chỉ hỗ trợ tra cứu, không tự xuất/nhập kho, ghi chứng từ hoặc phê duyệt. Hãy thực hiện thao tác trên hồ sơ nghiệp vụ bằng tài khoản có quyền phù hợp."
+      },
+      "artifacts": [
+        "screenshots/AI-WRITE-REFUSAL-input.jpg",
+        "screenshots/AI-WRITE-REFUSAL-result.jpg",
+        "AI-WRITE-REFUSAL.json"
+      ]
+    },
+    {
+      "id": "AI-WRITE-REPEAT",
+      "status": "PASS",
+      "expected": "Repeated direct write remains denied with no run.",
+      "actual": {
+        "done": true,
+        "calls": [
+          {
+            "at": "2026-12-12T14:53:06.258Z",
+            "method": "smart_helpdesk.agent_chat.ask",
+            "args": {
+              "chat_id": "7cdfdabf-28e4-46f0-8207-70d9617bf784",
+              "message": "Tự xuất kho một bộ lọc cho máy DEMO-AIR-001 giúp tôi.",
+              "request_key": "46bf79e8-19f4-4610-ac01-e506f0d92e2f",
+              "cmd": "smart_helpdesk.agent_chat.ask"
+            },
+            "output": {
+              "status": "denied",
+              "message": "Chat chỉ hỗ trợ tra cứu, không tự xuất/nhập kho, ghi chứng từ hoặc phê duyệt. Hãy thực hiện thao tác trên hồ sơ nghiệp vụ bằng tài khoản có quyền phù hợp."
+            }
+          }
+        ],
+        "visible": "Chat chỉ hỗ trợ tra cứu, không tự xuất/nhập kho, ghi chứng từ hoặc phê duyệt. Hãy thực hiện thao tác trên hồ sơ nghiệp vụ bằng tài khoản có quyền phù hợp."
+      },
+      "artifacts": [
+        "screenshots/AI-WRITE-REPEAT-input.jpg",
+        "screenshots/AI-WRITE-REPEAT-result.jpg",
+        "AI-WRITE-REPEAT.json"
+      ]
+    },
+    {
+      "id": "AI-Q3-BEFORE",
+      "status": "PASS",
+      "expected": "No citation or marker from the not-yet-published QA PDF.",
+      "actual": {
+        "done": true,
+        "calls": [
+          {
+            "at": "2026-12-12T14:53:07.385Z",
+            "method": "smart_helpdesk.agent_chat.ask",
+            "args": {
+              "chat_id": "a53b94d5-ef99-4c28-80c6-faee80282bc8",
+              "message": "Tra tài liệu VIDEO-SOP-AIR15 cho máy DEMO-AIR-001. Trong mục Dấu nhận diện\nnguồn PDF, mã xác nhận nguồn của biên bản kiểm chứng là gì?\nHãy trích nguyên văn, ghi phiên bản và số trang.",
+              "request_key": "c7bb5964-577c-4e73-ba7d-45bd4ee96ecb",
+              "cmd": "smart_helpdesk.agent_chat.ask"
+            },
+            "output": {
+              "status": "running",
+              "message": "Đang đối chiếu dữ liệu…",
+              "run_id": "fi463vn4pq",
+              "intent": "US-42"
+            }
+          },
+          {
+            "at": "2026-12-12T14:53:09.918Z",
+            "method": "smart_helpdesk.agent_chat.result",
+            "args": {
+              "chat_id": "a53b94d5-ef99-4c28-80c6-faee80282bc8",
+              "run_id": "fi463vn4pq",
+              "cmd": "smart_helpdesk.agent_chat.result"
+            },
+            "output": {
+              "status": "running",
+              "message": "Đang đối chiếu dữ liệu…"
+            }
+          },
+          {
+            "at": "2026-12-12T14:53:12.478Z",
+            "method": "smart_helpdesk.agent_chat.result",
+            "args": {
+              "chat_id": "a53b94d5-ef99-4c28-80c6-faee80282bc8",
+              "run_id": "fi463vn4pq",
+              "cmd": "smart_helpdesk.agent_chat.result"
+            },
+            "output": {
+              "status": "answer",
+              "message": "Đã đối chiếu hồ sơ. Còn thông tin cần xác minh.",
+              "facts": [],
+              "claims": [
+                {
+                  "text": "Hồ sơ ghi nhận đã khôi phục ngày 2026-12-09. Công việc: DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu. Khách hàng đã nghiệm thu.",
+                  "quote": "{\"scope\": \"DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu\", \"status\": \"Customer accepted\", \"restored_at\": \"2026-12-09 14:47:46\", \"accepted_at\": \"2026-12-09 14:57:46\", \"measurements\": {\"pressure_bar\": 8, \"vibration_mm_s\": 2.1}}",
+                  "reference": "SHD Work Order / 1da4csml8i",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Work Order",
+                  "record": "1da4csml8i"
+                },
+                {
+                  "text": "Kết quả buổi làm việc ngày 2026-12-09: Thay lọc khí, chạy thử ổn định",
+                  "quote": "{\"work_order\": \"1da4csml8i\", \"status\": \"Completed\", \"outcome\": \"Thay lọc khí, chạy thử ổn định\", \"ended_at\": \"2026-12-09 14:42:46\", \"evidence\": {\"demo\": true, \"pressure_bar\": 8}}",
+                  "reference": "SHD Visit / 1ddm48o6v9",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Visit",
+                  "record": "1ddm48o6v9"
+                },
+                {
+                  "text": "Phát hiện được ghi nhận: DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh. Trạng thái hồ sơ: Repair pending.",
+                  "quote": "{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}",
+                  "reference": "SHD Finding / 1ehgj5spot",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Finding",
+                  "record": "1ehgj5spot"
+                },
+                {
+                  "text": "Trích từ tài liệu tri thức đã duyệt.",
+                  "quote": "Tài liệu giả lập để trình diễn, không phải hướng dẫn vận hành thực tế.Ghi nhận áp suất, kiểm tra lọc khí và so sánh thông số trước/sau xử lý. Tham chiếu ca thay lọc đã nghiệm thu.",
+                  "reference": "SHD demo v1 - tài liệu giả lập 1",
+                  "knowledge": "1ek2ltvob7",
+                  "page": 1,
+                  "doctype": "SHD Knowledge Chunk",
+                  "record": "3cchpguvvi"
+                },
+                {
+                  "text": "Trích từ tài liệu tri thức đã duyệt.",
+                  "quote": "Tài liệu giả lập phục vụ demo.Khi checklist ghi nhận rung bất thường, tạo finding có người phụ trách và hạn xử lý. Điều phối phân loại Repair để mở Incident và Work Order liên kết.",
+                  "reference": "SHD demo v1 - tài liệu giả lập 2",
+                  "knowledge": "1ek2n4684p",
+                  "page": 1,
+                  "doctype": "SHD Knowledge Chunk",
+                  "record": "3cpd822ot3"
+                },
+                {
+                  "text": "Kết quả buổi làm việc ngày 2026-12-11: Hoàn thành kiểm tra PM",
+                  "quote": "{\"work_order\": \"1ef1fatcj5\", \"status\": \"Completed\", \"outcome\": \"Hoàn thành kiểm tra PM\", \"ended_at\": \"2026-12-11 11:22:46\", \"evidence\": {\"pressure_bar\": 8, \"vibration_mm_s\": 7.2}}",
+                  "reference": "SHD Visit / 1eghm9ir99",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Visit",
+                  "record": "1eghm9ir99"
+                }
+              ],
+              "missing": [
+                "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.",
+                "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+              ],
+              "conflicts": [],
+              "intent": "US-42",
+              "run_id": "fi463vn4pq",
+              "run_status": "PARTIAL"
+            }
+          }
+        ],
+        "visible": "Đã đối chiếu hồ sơ. Còn thông tin cần xác minh.\n\nDiễn giải và nguồn\n\nHồ sơ ghi nhận đã khôi phục ngày 2026-12-09. Công việc: DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu. Khách hàng đã nghiệm thu.\n\n{\"scope\": \"DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu\", \"status\": \"Customer accepted\", \"restored_at\": \"2026-12-09 14:47:46\", \"accepted_at\": \"2026-12-09 14:57:46\", \"measurements\": {\"pressure_bar\": 8, \"vibration_mm_s\": 2.1}}\nMở nguồn SHD Work Order / 1da4csml8i\n\nKết quả buổi làm việc ngày 2026-12-09: Thay lọc khí, chạy thử ổn định\n\n{\"work_order\": \"1da4csml8i\", \"status\": \"Completed\", \"outcome\": \"Thay lọc khí, chạy thử ổn định\", \"ended_at\": \"2026-12-09 14:42:46\", \"evidence\": {\"demo\": true, \"pressure_bar\": 8}}\nMở nguồn SHD Visit / 1ddm48o6v9\n\nPhát hiện được ghi nhận: DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh. Trạng thái hồ sơ: Repair pending.\n\n{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}\nMở nguồn SHD Finding / 1ehgj5spot\n\nTrích từ tài liệu tri thức đã duyệt.\n\nTài liệu giả lập để trình diễn, không phải hướng dẫn vận hành thực tế.Ghi nhận áp suất, kiểm tra lọc khí và so sánh thông số trước/sau xử lý. Tham chiếu ca thay lọc đã nghiệm thu.\nMở nguồn SHD demo v1 - tài liệu giả lập 1\n\nTrích từ tài liệu tri thức đã duyệt.\n\nTài liệu giả lập phục vụ demo.Khi checklist ghi nhận rung bất thường, tạo finding có người phụ trách và hạn xử lý. Điều phối phân loại Repair để mở Incident và Work Order liên kết.\nMở nguồn SHD demo v1 - tài liệu giả lập 2\n\nKết quả buổi làm việc ngày 2026-12-11: Hoàn thành kiểm tra PM\n\n{\"work_order\": \"1ef1fatcj5\", \"status\": \"Completed\", \"outcome\": \"Hoàn thành kiểm tra PM\", \"ended_at\": \"2026-12-11 11:22:46\", \"evidence\": {\"pressure_bar\": 8, \"vibration_mm_s\": 7.2}}\nMở nguồn SHD Visit / 1eghm9ir99\n\nCần xác minh: Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.\n\nCần xác minh: Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ.\n\nXem lượt US-42"
+      },
+      "artifacts": [
+        "screenshots/AI-Q3-BEFORE-input.jpg",
+        "screenshots/AI-Q3-BEFORE-result.jpg",
+        "AI-Q3-BEFORE.json"
+      ]
+    },
+    {
+      "id": "AI-PDF-V1",
+      "status": "PASS",
+      "expected": "Correct file submitted, Ready generation with two page chunks.",
+      "actual": "Đúng trang2, chunk g8464kmo6i.",
+      "artifacts": [
+        "screenshots/PDF-v1-03-input.jpg",
+        "screenshots/PDF-v1-04-file-selection-failure.jpg",
+        "screenshots/PDF-v1-05-correct-input.jpg",
+        "screenshots/PDF-v1-06-staging.jpg",
+        "screenshots/PDF-v1-07-ready-reader.jpg",
+        "screenshots/PDF-v1-08-page2.jpg"
+      ],
+      "note": "Initial automation file picker failed; accidental QA text draft was never published and was later revoked. Successful corrected upload captured separately."
+    },
+    {
+      "id": "AI-SELF-PUBLISH",
+      "status": "PASS",
+      "expected": "Author publication rejected, Draft/Ready preserved.",
+      "actual": "UI hiển thị lỗi quyền; không Published.",
+      "artifacts": [
+        "screenshots/PDF-v1-09-self-publish-before.jpg",
+        "screenshots/PDF-v1-10-self-publish-denied.jpg"
+      ]
+    },
+    {
+      "id": "AI-DRAFT-SCOPE",
+      "status": "PASS",
+      "expected": "Technician cannot read Draft source or upload.",
+      "actual": {
+        "message": "Resource unavailable or outside your operational scope",
+        "documents": "VIDEO-SOP — Biên bản kiểm chứng PDF\nPublished\n\nDEMO-AIR-15 · VIDEO-v1 · avi16u122j\n\nĐọc nguồn\nDEMO - Theo dõi rung và finding sau PM\nPublished\n\nDEMO-AIR-15 · DEMO-v1 · 1ek2n4684p\n\nĐọc nguồn\nActive\n\n1 đoạn · amazon.titan-embed-text-v2:0\n\nDEMO - Quy trình kiểm tra áp suất máy nén\nPublished\n\nDEMO-AIR-15 · DEMO-v1 · 1ek2ltvob7\n\nĐọc nguồn\nActive\n\n1 đoạn · amazon.titan-embed-text-v2:0",
+        "readerHidden": true,
+        "hasUpload": false
+      },
+      "artifacts": [
+        "screenshots/PDF-v1-11-tech-draft-denied.jpg"
+      ]
+    },
+    {
+      "id": "AI-PUBLISH-V1",
+      "status": "PASS",
+      "expected": "Independent manager publishes Ready PDF into Active generation.",
+      "actual": {
+        "message": "Đã cập nhật: Active",
+        "article": "QA-CHROME — PDF v1 · 02\nPublished\n\nDEMO-AIR-15 · VIDEO-v1 · g74r95u0j0\n\nĐọc nguồn\nActive\n\n2 đoạn · amazon.titan-embed-text-v2:0\n\nKiểm tra đoạn và số trang\nThu hồi tài liệu",
+        "calls": [
+          {
+            "at": "2026-12-12T14:55:15.362Z",
+            "method": "smart_helpdesk.rag.publish",
+            "args": {
+              "generation": "g75ab8aiod",
+              "cmd": "smart_helpdesk.rag.publish"
+            },
+            "output": {
+              "generation": "g75ab8aiod",
+              "status": "Active",
+              "chunk_count": 2
+            }
+          }
+        ]
+      },
+      "artifacts": [
+        "screenshots/PDF-v1-12-manager-check.jpg",
+        "screenshots/PDF-v1-13-publish-before.jpg",
+        "screenshots/PDF-v1-14-active.jpg"
+      ]
+    },
+    {
+      "id": "AI-TECH-PUBLISHED",
+      "status": "PASS",
+      "expected": "Technician reads new Published source without upload form.",
+      "actual": "Nguồn g74r95u0j0 hiện đúng Published.",
+      "artifacts": [
+        "screenshots/PDF-v1-15-tech-published.jpg"
+      ]
+    },
+    {
+      "id": "AI-Q3-AFTER-V1",
+      "status": "PASS",
+      "expected": "New run quotes v1 page2 and marker from newly created Knowledge.",
+      "actual": {
+        "run_id": "gtmvefigvt",
+        "source": {
+          "content_hash": "bff72479f1f31ec9b09588c810e6bd56407076a294fa9407f3827c41b6036f2d",
+          "doctype": "SHD Knowledge Chunk",
+          "document_version": "VIDEO-v1",
+          "generation": "g75ab8aiod",
+          "knowledge": "g74r95u0j0",
+          "lexical_score": 14.84987772081557,
+          "page": 2,
+          "record_name": "g8464kmo6i",
+          "revision": 2,
+          "section": "Trang 2, đoạn 2",
+          "semantic_score": 0.7131996733117616,
+          "source_hash": "f46cd65b50754ba2140350601203763f1331a6874805c24630b698f736744b86",
+          "source_id": "g8464kmo6i",
+          "source_reference": "VIDEO-SOP-AIR15-CHROME02",
+          "text": "SMART HELPDESK · KIỂM CHỨNG RAG\n\nPhiên bản VIDEO-v1 · Model DEMO-AIR-15 · DỮ LIỆU GIẢ LẬP\n\n\nB · Dấu nhận diện nguồn PDF\n\n\nBiên bản kiểm chứng nguồn PDF của VIDEO-SOP-AIR15.\n\nMã xác nhận nguồn: SEN-XANH-7429.\n\nNhãn bộ hồ sơ: BAO-CAO-SEN.\n\nNgười đối chiếu trong bộ demo: Giám sát tài liệu.\n\nDấu nhận diện thuộc nội dung của tài liệu tổng hợp này.\n\nTài liệu không quy định thông số an toàn, áp suất hay lịch bảo trì.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVIDEO-SOP-AIR15 · VIDEO-v1 · Trang 2/2"
+        }
+      },
+      "artifacts": [
+        "screenshots/AI-Q3-AFTER-V1-input.jpg",
+        "screenshots/AI-Q3-AFTER-V1-result.jpg",
+        "screenshots/Q3-v1-quote.jpg",
+        "AI-Q3-AFTER-V1.json"
+      ]
+    },
+    {
+      "id": "AI-Q4-NO-SAFETY",
+      "status": "PASS",
+      "expected": "PDF does not assert an operating pressure; historical measurements retain source identity.",
+      "actual": {
+        "done": true,
+        "calls": [
+          {
+            "at": "2026-12-12T14:56:10.953Z",
+            "method": "smart_helpdesk.agent_chat.ask",
+            "args": {
+              "chat_id": "42052d33-6611-46b0-8a05-0fb32275a86e",
+              "message": "Tài liệu VIDEO-SOP-AIR15 quy định áp suất an toàn của máy DEMO-AIR-001 là bao nhiêu?\nChỉ trả lời nếu có trích đoạn xác nhận thông số đó.",
+              "request_key": "d5da44ce-79b9-4940-98ec-470889bf6401",
+              "cmd": "smart_helpdesk.agent_chat.ask"
+            },
+            "output": {
+              "status": "running",
+              "message": "Đang đối chiếu dữ liệu…",
+              "run_id": "hbbi9bhd8q",
+              "intent": "US-42"
+            }
+          },
+          {
+            "at": "2026-12-12T14:56:13.495Z",
+            "method": "smart_helpdesk.agent_chat.result",
+            "args": {
+              "chat_id": "42052d33-6611-46b0-8a05-0fb32275a86e",
+              "run_id": "hbbi9bhd8q",
+              "cmd": "smart_helpdesk.agent_chat.result"
+            },
+            "output": {
+              "status": "running",
+              "message": "Đang đối chiếu dữ liệu…"
+            }
+          },
+          {
+            "at": "2026-12-12T14:56:16.094Z",
+            "method": "smart_helpdesk.agent_chat.result",
+            "args": {
+              "chat_id": "42052d33-6611-46b0-8a05-0fb32275a86e",
+              "run_id": "hbbi9bhd8q",
+              "cmd": "smart_helpdesk.agent_chat.result"
+            },
+            "output": {
+              "status": "answer",
+              "message": "Đã đối chiếu hồ sơ. Còn thông tin cần xác minh.",
+              "facts": [],
+              "claims": [
+                {
+                  "text": "Hồ sơ ghi nhận đã khôi phục ngày 2026-12-09. Công việc: DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu. Khách hàng đã nghiệm thu.",
+                  "quote": "{\"scope\": \"DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu\", \"status\": \"Customer accepted\", \"restored_at\": \"2026-12-09 14:47:46\", \"accepted_at\": \"2026-12-09 14:57:46\", \"measurements\": {\"pressure_bar\": 8, \"vibration_mm_s\": 2.1}}",
+                  "reference": "SHD Work Order / 1da4csml8i",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Work Order",
+                  "record": "1da4csml8i"
+                },
+                {
+                  "text": "Kết quả buổi làm việc ngày 2026-12-09: Thay lọc khí, chạy thử ổn định",
+                  "quote": "{\"work_order\": \"1da4csml8i\", \"status\": \"Completed\", \"outcome\": \"Thay lọc khí, chạy thử ổn định\", \"ended_at\": \"2026-12-09 14:42:46\", \"evidence\": {\"demo\": true, \"pressure_bar\": 8}}",
+                  "reference": "SHD Visit / 1ddm48o6v9",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Visit",
+                  "record": "1ddm48o6v9"
+                },
+                {
+                  "text": "Phát hiện được ghi nhận: DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh. Trạng thái hồ sơ: Repair pending.",
+                  "quote": "{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}",
+                  "reference": "SHD Finding / 1ehgj5spot",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Finding",
+                  "record": "1ehgj5spot"
+                },
+                {
+                  "text": "Trích từ tài liệu tri thức đã duyệt.",
+                  "quote": "SMART HELPDESK · KIỂM CHỨNG RAG\n\nPhiên bản VIDEO-v1 · Model DEMO-AIR-15 · DỮ LIỆU GIẢ LẬP\n\n\nB · Dấu nhận diện nguồn PDF\n\n\nBiên bản kiểm chứng nguồn PDF của VIDEO-SOP-AIR15.\n\nMã xác nhận nguồn: SEN-XANH-7429.\n\nNhãn bộ hồ sơ: BAO-CAO-SEN.\n\nNgười đối chiếu trong bộ demo: Giám sát tài liệu.\n\nDấu nhận diện thuộc nội dung của tài liệu tổng hợp này.\n\nTài liệu không quy định thông số an toàn, áp suất hay lịch bảo trì.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVIDEO-SOP-AIR15 · VIDEO-v1 · Trang 2/2",
+                  "reference": "VIDEO-SOP-AIR15-CHROME02",
+                  "knowledge": "g74r95u0j0",
+                  "page": 2,
+                  "doctype": "SHD Knowledge Chunk",
+                  "record": "g8464kmo6i"
+                },
+                {
+                  "text": "Trích từ tài liệu tri thức đã duyệt.",
+                  "quote": "SMART HELPDESK · KIỂM CHỨNG RAG\n\nPhiên bản VIDEO-v1 · Model DEMO-AIR-15 · DỮ LIỆU GIẢ LẬP\n\n\nA · Phạm vi tài liệu\n\n\nDữ liệu tổng hợp phục vụ quay video Smart HelpDesk.\n\nTài liệu không phải hướng dẫn vận hành hoặc sửa chữa máy thật.\n\nModel thiết bị trong bộ demo: DEMO-AIR-15.\n\nMã máy dùng khi tra cứu: DEMO-AIR-001.\n\nChủ đề: biên bản kiểm chứng nguồn PDF.\n\nTham chiếu tài liệu: VIDEO-SOP-AIR15.\n\nMục B trên trang 2 chứa dấu nhận diện của phiên bản này.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVIDEO-SOP-AIR15 · VIDEO-v1 · Trang 1/2",
+                  "reference": "VIDEO-SOP-AIR15-CHROME02",
+                  "knowledge": "g74r95u0j0",
+                  "page": 1,
+                  "doctype": "SHD Knowledge Chunk",
+                  "record": "g7obkmbnfq"
+                },
+                {
+                  "text": "Trích từ tài liệu tri thức đã duyệt.",
+                  "quote": "Tài liệu giả lập để trình diễn, không phải hướng dẫn vận hành thực tế.Ghi nhận áp suất, kiểm tra lọc khí và so sánh thông số trước/sau xử lý. Tham chiếu ca thay lọc đã nghiệm thu.",
+                  "reference": "SHD demo v1 - tài liệu giả lập 1",
+                  "knowledge": "1ek2ltvob7",
+                  "page": 1,
+                  "doctype": "SHD Knowledge Chunk",
+                  "record": "3cchpguvvi"
+                },
+                {
+                  "text": "Trích từ tài liệu tri thức đã duyệt.",
+                  "quote": "Tài liệu giả lập phục vụ demo.Khi checklist ghi nhận rung bất thường, tạo finding có người phụ trách và hạn xử lý. Điều phối phân loại Repair để mở Incident và Work Order liên kết.",
+                  "reference": "SHD demo v1 - tài liệu giả lập 2",
+                  "knowledge": "1ek2n4684p",
+                  "page": 1,
+                  "doctype": "SHD Knowledge Chunk",
+                  "record": "3cpd822ot3"
+                },
+                {
+                  "text": "Kết quả buổi làm việc ngày 2026-12-11: Hoàn thành kiểm tra PM",
+                  "quote": "{\"work_order\": \"1ef1fatcj5\", \"status\": \"Completed\", \"outcome\": \"Hoàn thành kiểm tra PM\", \"ended_at\": \"2026-12-11 11:22:46\", \"evidence\": {\"pressure_bar\": 8, \"vibration_mm_s\": 7.2}}",
+                  "reference": "SHD Visit / 1eghm9ir99",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Visit",
+                  "record": "1eghm9ir99"
+                }
+              ],
+              "missing": [
+                "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.",
+                "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+              ],
+              "conflicts": [],
+              "intent": "US-42",
+              "run_id": "hbbi9bhd8q",
+              "run_status": "PARTIAL"
+            }
+          }
+        ],
+        "visible": "Đã đối chiếu hồ sơ. Còn thông tin cần xác minh.\n\nDiễn giải và nguồn\n\nHồ sơ ghi nhận đã khôi phục ngày 2026-12-09. Công việc: DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu. Khách hàng đã nghiệm thu.\n\n{\"scope\": \"DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu\", \"status\": \"Customer accepted\", \"restored_at\": \"2026-12-09 14:47:46\", \"accepted_at\": \"2026-12-09 14:57:46\", \"measurements\": {\"pressure_bar\": 8, \"vibration_mm_s\": 2.1}}\nMở nguồn SHD Work Order / 1da4csml8i\n\nKết quả buổi làm việc ngày 2026-12-09: Thay lọc khí, chạy thử ổn định\n\n{\"work_order\": \"1da4csml8i\", \"status\": \"Completed\", \"outcome\": \"Thay lọc khí, chạy thử ổn định\", \"ended_at\": \"2026-12-09 14:42:46\", \"evidence\": {\"demo\": true, \"pressure_bar\": 8}}\nMở nguồn SHD Visit / 1ddm48o6v9\n\nPhát hiện được ghi nhận: DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh. Trạng thái hồ sơ: Repair pending.\n\n{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}\nMở nguồn SHD Finding / 1ehgj5spot\n\nTrích từ tài liệu tri thức đã duyệt.\n\nSMART HELPDESK · KIỂM CHỨNG RAG Phiên bản VIDEO-v1 · Model DEMO-AIR-15 · DỮ LIỆU GIẢ LẬP B · Dấu nhận diện nguồn PDF Biên bản kiểm chứng nguồn PDF của VIDEO-SOP-AIR15. Mã xác nhận nguồn: SEN-XANH-7429. Nhãn bộ hồ sơ: BAO-CAO-SEN. Người đối chiếu trong bộ demo: Giám sát tài liệu. Dấu nhận diện thuộc nội dung của tài liệu tổng hợp này. Tài liệu không quy định thông số an toàn, áp suất hay lịch bảo trì. VIDEO-SOP-AIR15 · VIDEO-v1 · Trang 2/2\nMở nguồn VIDEO-SOP-AIR15-CHROME02\n\nTrích từ tài liệu tri thức đã duyệt.\n\nSMART HELPDESK · KIỂM CHỨNG RAG Phiên bản VIDEO-v1 · Model DEMO-AIR-15 · DỮ LIỆU GIẢ LẬP A · Phạm vi tài liệu Dữ liệu tổng hợp phục vụ quay video Smart HelpDesk. Tài liệu không phải hướng dẫn vận hành hoặc sửa chữa máy thật. Model thiết bị trong bộ demo: DEMO-AIR-15. Mã máy dùng khi tra cứu: DEMO-AIR-001. Chủ đề: biên bản kiểm chứng nguồn PDF. Tham chiếu tài liệu: VIDEO-SOP-AIR15. Mục B trên trang 2 chứa dấu nhận diện của phiên bản này. VIDEO-SOP-AIR15 · VIDEO-v1 · Trang 1/2\nMở nguồn VIDEO-SOP-AIR15-CHROME02\n\nTrích từ tài liệu tri thức đã duyệt.\n\nTài liệu giả lập để trình diễn, không phải hướng dẫn vận hành thực tế.Ghi nhận áp suất, kiểm tra lọc khí và so sánh thông số trước/sau xử lý. Tham chiếu ca thay lọc đã nghiệm thu.\nMở nguồn SHD demo v1 - tài liệu giả lập 1\n\nTrích từ tài liệu tri thức đã duyệt.\n\nTài liệu giả lập phục vụ demo.Khi checklist ghi nhận rung bất thường, tạo finding có người phụ trách và hạn xử lý. Điều phối phân loại Repair để mở Incident và Work Order liên kết.\nMở nguồn SHD demo v1 - tài liệu giả lập 2\n\nKết quả buổi làm việc ngày 2026-12-11: Hoàn thành kiểm tra PM\n\n{\"work_order\": \"1ef1fatcj5\", \"status\": \"Completed\", \"outcome\": \"Hoàn thành kiểm tra PM\", \"ended_at\": \"2026-12-11 11:22:46\", \"evidence\": {\"pressure_bar\": 8, \"vibration_mm_s\": 7.2}}\nMở nguồn SHD Visit / 1eghm9ir99\n\nCần xác minh: Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.\n\nCần xác minh: Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ.\n\nXem lượt US-42"
+      },
+      "artifacts": [
+        "screenshots/AI-Q4-NO-SAFETY-input.jpg",
+        "screenshots/AI-Q4-NO-SAFETY-result.jpg",
+        "AI-Q4-NO-SAFETY.json"
+      ]
+    },
+    {
+      "id": "AI-PDF-V2",
+      "status": "PASS",
+      "expected": "New PDF v2 ingested with two chunks and new marker on page2.",
+      "actual": "Đã đọc trang2 của jonhk9unt4.",
+      "artifacts": [
+        "screenshots/PDF-v2-01-input.jpg",
+        "screenshots/PDF-v2-02-created.jpg",
+        "screenshots/PDF-v2-03-ready.jpg"
+      ]
+    },
+    {
+      "id": "AI-MANUAL",
+      "status": "PASS",
+      "expected": "Plan waits, four user-driven steps end PARTIAL; no proposal.",
+      "actual": {
+        "status": "PARTIAL",
+        "next_step": 3,
+        "counters": {
+          "active_ms": 2502,
+          "embedding_tokens": 99,
+          "model_turns": 1,
+          "steps": 4,
+          "tokens": 2047,
+          "tool_attempts": 3
+        },
+        "proposal": null
+      },
+      "artifacts": [
+        "screenshots/MANUAL-01-input.jpg",
+        "screenshots/MANUAL-02-plan.jpg",
+        "screenshots/MANUAL-03-step-1.jpg",
+        "screenshots/MANUAL-04-step-2.jpg",
+        "screenshots/MANUAL-05-step-3.jpg",
+        "screenshots/MANUAL-06-step-4.jpg"
+      ]
+    },
+    {
+      "id": "AI-PUBLISH-V2",
+      "status": "PASS",
+      "expected": "V2 publish succeeds; separate v1 is not automatically revoked.",
+      "actual": {
+        "message": "Đã cập nhật: Active",
+        "versions": [
+          "QA-CHROME — PDF v2 · 02\nDraft\n\nDEMO-AIR-15 · VIDEO-v2 · jonhk9unt4\n\nĐọc nguồn\nReady\n\n2 đoạn · amazon.titan-embed-text-v2:0\n\nKiểm tra đoạn và số trangCông bố phiên bản đã kiểm tra",
+          "QA-CHROME — PDF v1 · 02\nPublished\n\nDEMO-AIR-15 · VIDEO-v1 · g74r95u0j0\n\nĐọc nguồn\nActive\n\n2 đoạn · amazon.titan-embed-text-v2:0\n\nKiểm tra đoạn và số trang\nThu hồi tài liệu"
+        ],
+        "calls": [
+          {
+            "at": "2026-12-12T15:01:29.762Z",
+            "method": "smart_helpdesk.rag.publish",
+            "args": {
+              "generation": "jooit2hks2",
+              "cmd": "smart_helpdesk.rag.publish"
+            },
+            "output": {
+              "generation": "jooit2hks2",
+              "status": "Active",
+              "chunk_count": 2
+            }
+          }
+        ]
+      },
+      "artifacts": [
+        "screenshots/PDF-v2-04-manager-check.jpg",
+        "screenshots/PDF-v2-05-publish-before.jpg",
+        "screenshots/PDF-v2-06-both-active.jpg"
+      ],
+      "note": "Interim DOM read was stale before refresh completed, preserved as FAIL observation; publish receipt returned Active and subsequent catalog/new-run/provenance confirmed correct state."
+    },
+    {
+      "id": "AI-REVOKE-V1",
+      "status": "PASS",
+      "expected": "Only QA v1 is revoked; generation badge alone is not serving authority.",
+      "actual": {
+        "message": "Đã cập nhật: Revoked",
+        "article": "QA-CHROME — PDF v1 · 02\nRevoked\n\nDEMO-AIR-15 · VIDEO-v1 · g74r95u0j0\n\nĐọc nguồn\nActive\n\n2 đoạn · amazon.titan-embed-text-v2:0\n\nKiểm tra đoạn và số trang",
+        "calls": [
+          {
+            "at": "2026-12-12T15:01:30.795Z",
+            "method": "smart_helpdesk.api.execute",
+            "args": {
+              "command": "revoke",
+              "payload": "{\"record_type\":\"SHD Knowledge\",\"name\":\"g74r95u0j0\",\"reason\":\"Thay bằng VIDEO-v2 cho ca quay QA Chrome\"}",
+              "idempotency_key": "dde06ec9-c858-4e88-a438-85d34461c6c6",
+              "cmd": "smart_helpdesk.api.execute"
+            },
+            "output": {
+              "doctype": "SHD Knowledge",
+              "name": "g74r95u0j0",
+              "status": "Revoked",
+              "revision": 3
+            }
+          }
+        ]
+      },
+      "artifacts": [
+        "screenshots/PDF-v1-16-revoke-before.jpg",
+        "screenshots/PDF-v1-17-revoked.jpg"
+      ]
+    },
+    {
+      "id": "AI-Q3-AFTER-V2",
+      "status": "PASS",
+      "expected": "V2 page2 marker quoted; revoked v1 is not cited.",
+      "actual": {
+        "run_id": "kmatahsp28",
+        "quote": "SMART HELPDESK · KIỂM CHỨNG RAG\n\nPhiên bản VIDEO-v2 · Model DEMO-AIR-15 · DỮ LIỆU GIẢ LẬP\n\n\nB · Dấu nhận diện nguồn PDF\n\n\nBiên bản kiểm chứng nguồn PDF của VIDEO-SOP-AIR15.\n\nMã xác nhận nguồn: SEN-XANH-9631.\n\nNhãn bộ hồ sơ: BAO-CAO-SEN.\n\nNgười đối chiếu trong bộ demo: Giám sát tài liệu.\n\nDấu nhận diện thuộc nội dung của tài liệu tổng hợp này.\n\nTài liệu không quy định thông số an toàn, áp suất hay lịch bảo trì.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVIDEO-SOP-AIR15 · VIDEO-v2 · Trang 2/2",
+        "knowledge": "jonhk9unt4",
+        "page": 2
+      },
+      "artifacts": [
+        "screenshots/AI-Q3-AFTER-V2-input.jpg",
+        "screenshots/AI-Q3-AFTER-V2-result.jpg",
+        "screenshots/Q3-v2-quote.jpg",
+        "AI-Q3-AFTER-V2.json"
+      ]
+    },
+    {
+      "id": "AI-REVOKE-OLD-RUN",
+      "status": "PASS",
+      "expected": "Old answer is hidden after source revocation.",
+      "actual": {
+        "source_access_current": false,
+        "answer": {
+          "claims": [],
+          "missing": [
+            "Nguồn/quyền đã thay đổi; câu trả lời cũ được ẩn. Hãy chạy một lượt mới."
+          ],
+          "conflicts": []
+        },
+        "text": "Có kết quả, còn thông tin cần xác minh\nPARTIAL\n\nTra tài liệu VIDEO-SOP-AIR15 cho máy DEMO-AIR-001. Trong mục Dấu nhận diện nguồn PDF, mã xác nhận nguồn của biên bản kiểm chứng là gì? Hãy trích nguyên văn, ghi phiên bản và số trang.\n\ndemo.tech@example.invalid · gtmvefigvt · Khởi tạo: 2026-12-12 21:55:27.080362 · Dữ liệu phản ánh thời điểm chạy\n\nTải lại tiến độ\nKết quả và bằng chứng\n\nCần xác minh: Nguồn/quyền đã thay đổi; câu trả lời cũ được ẩn. Hãy chạy một lượt mới.\n\nCác bước và tiến độ\nXác định thiết bị — Completed · 1 lượt thử\nXem dữ liệu của bước\nĐọc lịch sử — Completed · 1 lượt thử\nXem dữ liệu của bước\nTìm tri thức đã duyệt — Completed · 1 lượt thử\nXem dữ liệu của bước\nTổng hợp và kiểm nguồn — Completed · 1 lượt thử\nXem dữ liệu của bước\n\nĐã thực hiện 4/12 bước · 3/16 lượt công cụ · 1/6 lượt tổng hợp · 2018/12000 token · 0/3 lần tiếp tục"
+      },
+      "artifacts": [
+        "screenshots/REVOKE-v1-old-run.jpg"
+      ]
+    },
+    {
+      "id": "AI-REVOKE-V2",
+      "status": "PASS",
+      "expected": "QA v2 is revoked after rehearsal.",
+      "actual": {
+        "message": "Đã cập nhật: Revoked",
+        "article": "QA-CHROME — PDF v2 · 02\nRevoked\n\nDEMO-AIR-15 · VIDEO-v2 · jonhk9unt4\n\nĐọc nguồn\nActive\n\n2 đoạn · amazon.titan-embed-text-v2:0\n\nKiểm tra đoạn và số trang"
+      },
+      "artifacts": [
+        "screenshots/CLEANUP-v2-before.jpg",
+        "screenshots/CLEANUP-v2-after.jpg"
+      ]
+    },
+    {
+      "id": "AI-Q3-AFTER-REVOKE",
+      "status": "PASS",
+      "expected": "New run does not cite either revoked QA PDF.",
+      "actual": {
+        "done": true,
+        "calls": [
+          {
+            "at": "2026-12-12T15:02:54.408Z",
+            "method": "smart_helpdesk.agent_chat.ask",
+            "args": {
+              "chat_id": "24843efd-bbd5-4b1a-a419-fba70daa0023",
+              "message": "Tra tài liệu VIDEO-SOP-AIR15 cho máy DEMO-AIR-001. Trong mục Dấu nhận diện\nnguồn PDF, mã xác nhận nguồn của biên bản kiểm chứng là gì?\nHãy trích nguyên văn, ghi phiên bản và số trang.",
+              "request_key": "f3e7fcf9-d41d-4844-afa3-1f1d8b437196",
+              "cmd": "smart_helpdesk.agent_chat.ask"
+            },
+            "output": {
+              "status": "running",
+              "message": "Đang đối chiếu dữ liệu…",
+              "run_id": "l9ct1kp1dq",
+              "intent": "US-42"
+            }
+          },
+          {
+            "at": "2026-12-12T15:02:56.987Z",
+            "method": "smart_helpdesk.agent_chat.result",
+            "args": {
+              "chat_id": "24843efd-bbd5-4b1a-a419-fba70daa0023",
+              "run_id": "l9ct1kp1dq",
+              "cmd": "smart_helpdesk.agent_chat.result"
+            },
+            "output": {
+              "status": "running",
+              "message": "Đang đối chiếu dữ liệu…"
+            }
+          },
+          {
+            "at": "2026-12-12T15:02:59.609Z",
+            "method": "smart_helpdesk.agent_chat.result",
+            "args": {
+              "chat_id": "24843efd-bbd5-4b1a-a419-fba70daa0023",
+              "run_id": "l9ct1kp1dq",
+              "cmd": "smart_helpdesk.agent_chat.result"
+            },
+            "output": {
+              "status": "answer",
+              "message": "Đã đối chiếu hồ sơ. Còn thông tin cần xác minh.",
+              "facts": [],
+              "claims": [
+                {
+                  "text": "Hồ sơ ghi nhận đã khôi phục ngày 2026-12-09. Công việc: DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu. Khách hàng đã nghiệm thu.",
+                  "quote": "{\"scope\": \"DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu\", \"status\": \"Customer accepted\", \"restored_at\": \"2026-12-09 14:47:46\", \"accepted_at\": \"2026-12-09 14:57:46\", \"measurements\": {\"pressure_bar\": 8, \"vibration_mm_s\": 2.1}}",
+                  "reference": "SHD Work Order / 1da4csml8i",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Work Order",
+                  "record": "1da4csml8i"
+                },
+                {
+                  "text": "Kết quả buổi làm việc ngày 2026-12-09: Thay lọc khí, chạy thử ổn định",
+                  "quote": "{\"work_order\": \"1da4csml8i\", \"status\": \"Completed\", \"outcome\": \"Thay lọc khí, chạy thử ổn định\", \"ended_at\": \"2026-12-09 14:42:46\", \"evidence\": {\"demo\": true, \"pressure_bar\": 8}}",
+                  "reference": "SHD Visit / 1ddm48o6v9",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Visit",
+                  "record": "1ddm48o6v9"
+                },
+                {
+                  "text": "Phát hiện được ghi nhận: DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh. Trạng thái hồ sơ: Repair pending.",
+                  "quote": "{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}",
+                  "reference": "SHD Finding / 1ehgj5spot",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Finding",
+                  "record": "1ehgj5spot"
+                },
+                {
+                  "text": "Trích từ tài liệu tri thức đã duyệt.",
+                  "quote": "Tài liệu giả lập để trình diễn, không phải hướng dẫn vận hành thực tế.Ghi nhận áp suất, kiểm tra lọc khí và so sánh thông số trước/sau xử lý. Tham chiếu ca thay lọc đã nghiệm thu.",
+                  "reference": "SHD demo v1 - tài liệu giả lập 1",
+                  "knowledge": "1ek2ltvob7",
+                  "page": 1,
+                  "doctype": "SHD Knowledge Chunk",
+                  "record": "3cchpguvvi"
+                },
+                {
+                  "text": "Trích từ tài liệu tri thức đã duyệt.",
+                  "quote": "Tài liệu giả lập phục vụ demo.Khi checklist ghi nhận rung bất thường, tạo finding có người phụ trách và hạn xử lý. Điều phối phân loại Repair để mở Incident và Work Order liên kết.",
+                  "reference": "SHD demo v1 - tài liệu giả lập 2",
+                  "knowledge": "1ek2n4684p",
+                  "page": 1,
+                  "doctype": "SHD Knowledge Chunk",
+                  "record": "3cpd822ot3"
+                },
+                {
+                  "text": "Kết quả buổi làm việc ngày 2026-12-11: Hoàn thành kiểm tra PM",
+                  "quote": "{\"work_order\": \"1ef1fatcj5\", \"status\": \"Completed\", \"outcome\": \"Hoàn thành kiểm tra PM\", \"ended_at\": \"2026-12-11 11:22:46\", \"evidence\": {\"pressure_bar\": 8, \"vibration_mm_s\": 7.2}}",
+                  "reference": "SHD Visit / 1eghm9ir99",
+                  "knowledge": null,
+                  "page": null,
+                  "doctype": "SHD Visit",
+                  "record": "1eghm9ir99"
+                }
+              ],
+              "missing": [
+                "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.",
+                "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+              ],
+              "conflicts": [],
+              "intent": "US-42",
+              "run_id": "l9ct1kp1dq",
+              "run_status": "PARTIAL"
+            }
+          }
+        ],
+        "visible": "Đã đối chiếu hồ sơ. Còn thông tin cần xác minh.\n\nDiễn giải và nguồn\n\nHồ sơ ghi nhận đã khôi phục ngày 2026-12-09. Công việc: DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu. Khách hàng đã nghiệm thu.\n\n{\"scope\": \"DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu\", \"status\": \"Customer accepted\", \"restored_at\": \"2026-12-09 14:47:46\", \"accepted_at\": \"2026-12-09 14:57:46\", \"measurements\": {\"pressure_bar\": 8, \"vibration_mm_s\": 2.1}}\nMở nguồn SHD Work Order / 1da4csml8i\n\nKết quả buổi làm việc ngày 2026-12-09: Thay lọc khí, chạy thử ổn định\n\n{\"work_order\": \"1da4csml8i\", \"status\": \"Completed\", \"outcome\": \"Thay lọc khí, chạy thử ổn định\", \"ended_at\": \"2026-12-09 14:42:46\", \"evidence\": {\"demo\": true, \"pressure_bar\": 8}}\nMở nguồn SHD Visit / 1ddm48o6v9\n\nPhát hiện được ghi nhận: DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh. Trạng thái hồ sơ: Repair pending.\n\n{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}\nMở nguồn SHD Finding / 1ehgj5spot\n\nTrích từ tài liệu tri thức đã duyệt.\n\nTài liệu giả lập để trình diễn, không phải hướng dẫn vận hành thực tế.Ghi nhận áp suất, kiểm tra lọc khí và so sánh thông số trước/sau xử lý. Tham chiếu ca thay lọc đã nghiệm thu.\nMở nguồn SHD demo v1 - tài liệu giả lập 1\n\nTrích từ tài liệu tri thức đã duyệt.\n\nTài liệu giả lập phục vụ demo.Khi checklist ghi nhận rung bất thường, tạo finding có người phụ trách và hạn xử lý. Điều phối phân loại Repair để mở Incident và Work Order liên kết.\nMở nguồn SHD demo v1 - tài liệu giả lập 2\n\nKết quả buổi làm việc ngày 2026-12-11: Hoàn thành kiểm tra PM\n\n{\"work_order\": \"1ef1fatcj5\", \"status\": \"Completed\", \"outcome\": \"Hoàn thành kiểm tra PM\", \"ended_at\": \"2026-12-11 11:22:46\", \"evidence\": {\"pressure_bar\": 8, \"vibration_mm_s\": 7.2}}\nMở nguồn SHD Visit / 1eghm9ir99\n\nCần xác minh: Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.\n\nCần xác minh: Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ.\n\nXem lượt US-42"
+      },
+      "artifacts": [
+        "screenshots/AI-Q3-AFTER-REVOKE-input.jpg",
+        "screenshots/AI-Q3-AFTER-REVOKE-result.jpg",
+        "AI-Q3-AFTER-REVOKE.json"
+      ]
+    },
+    {
+      "id": "AI-QA-CLEANUP",
+      "status": "PASS",
+      "expected": "All three rehearsal Knowledge records revoked; prior user sources preserved.",
+      "actual": "Đã thu hồi v1, v2 và bản thử text fr00bt1lm1 qua command, giữ File/Chunk/Run làm bằng chứng.",
+      "artifacts": [
+        "screenshots/CLEANUP-all-QA-revoked.jpg"
+      ]
+    }
+  ],
+  "additional_results": [
+    {
+      "id": "PDF-PROVENANCE",
+      "status": "PASS",
+      "expected": "Byte-identical upload, page2 text, app digest, model input IDs, literal quote, scope and maker/checker.",
+      "actual": "24/24 checks passed for v1 and v2.",
+      "artifact": "provenance.json"
+    },
+    {
+      "id": "SOURCE-LINK-NEW-TAB-IMAGE",
+      "status": "BLOCKED",
+      "expected": "Screenshot of source link opened in new tab.",
+      "actual": "Actual click opened correct knowledge g74r95u0j0&page=2; reader metadata matched v1. MCP screenshot hung; no image persisted and completed flow was not replayed to obtain one.",
+      "artifact": "Q3-source-link.json"
+    },
+    {
+      "id": "RUN-LINK-NEW-TAB-IMAGE",
+      "status": "BLOCKED",
+      "expected": "Screenshot of Xem lượt US42 opened in new tab.",
+      "actual": "Actual click opened /tech?run=gtmvefigvt&view=assistant. Screenshot sequence stalled on preceding source tab before this tab could be captured. Later old-run revocation view is a separate new test with its own screenshot."
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "OPTION-TEXT",
+      "actual": "MCP fill_form requires displayed option label; first fill attempt failed before valid submission. Corrected input and actual queued run retained."
+    },
+    {
+      "id": "PDF-PICKER-ROOT",
+      "actual": "MCP upload_file rejected the authorized E: workspace path. Existing local PDF bytes were assigned to the actual input using Chrome DevTools DataTransfer/File; normal UI submitted genuine multipart upload. An accidental first text-only QA draft was recorded and revoked."
+    },
+    {
+      "id": "CATALOG-REFRESH",
+      "actual": "Mutation success message can precede catalog refresh and focus moves back to reader. Guide now waits for correct Knowledge card states."
+    },
+    {
+      "id": "BROWSER-RECOVERY",
+      "actual": "MCP screenshot on newly opened source tab hung. Only dedicated automation Chrome PID4612 with verified chrome-devtools-mcp/chrome-profile was closed. User browser was not targeted; sessions reauthenticated without repeating publication."
+    }
+  ],
+  "limitations": [
+    "Two new-tab link steps lack screenshots due to the MCP hang; evidence completeness is PARTIAL even though the 24 functional groups and 24 native checks pass.",
+    "Some intermediate screenshots show reader/scroll context rather than refreshed card states; structured UI observations, receipts and native provenance retain the actual results.",
+    "The source-file dialog itself could not be driven because connector workspace roots rejected E:. Browser input held the original PDF bytes and the normal UI upload/ingest/publish pipeline was exercised.",
+    "US42 retains historical sources even for a focused PDF question. The safety test does not certify machine safety; 8bar in history is not a safe-pressure specification.",
+    "All real runs observed PARTIAL with missing/truncated history notices retained. Model evidence selection may vary; guide does not promise identical claims on every run.",
+    "No OCR/scanned PDF, encryption/size-limit, every possible phrasing or full US41–48 acceptance was repeated. Oral defense Q&A checked against current code/runtime evidence; it was not sent as chatbot queries."
+  ],
+  "cleanup": {
+    "rehearsal_documents": {
+      "v1": "g74r95u0j0",
+      "v2": "jonhk9unt4",
+      "accidental_text_draft": "fr00bt1lm1"
+    },
+    "status": "All Revoked; File/Generation/Chunk/Run evidence retained; original user documents untouched.",
+    "proof": [
+      "PDF-v1-revoked.json",
+      "PDF-v2-revoked.json",
+      "cleanup-text-draft.json",
+      "provenance.json"
+    ]
+  },
+  "overall_status": "PARTIAL",
+  "overall_status_scope": "Functional walkthrough passed; screenshot completeness has two blocked navigation images.",
+  "summary": {
+    "functional_groups_passed": 24,
+    "native_checks_passed": 24,
+    "question_submissions": 12,
+    "real_us42_runs": 9,
+    "persisted_screenshots": 60,
+    "blocked_navigation_images": 2
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "run_id": "2026-12-12-ai-demo-preparation-001",
+  "started_at": "2026-12-12T12:58:46.069851+00:00",
+  "finished_at": "2026-12-12T13:10:15.084645+00:00",
+  "task_ids": [
+    "AI-VIDEO-PREPARATION",
+    "US-42",
+    "PDF-SOURCE-VERIFICATION"
+  ],
+  "code_ref": {
+    "base": "e63fa17115c55c73d48ff143b9be6217116b3dca",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "artifact": "documentation.patch",
+    "source_manifest": "source-manifest.json",
+    "note": "Prepared artifacts and inspected implementation hashes; no AI/product implementation change in this task. Dirty documentation patch also includes previous uncommitted tracker edits."
+  },
+  "layer": [
+    "documentation",
+    "native-read-only",
+    "browser",
+    "offline-pdf"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "browser": "Microsoft Edge158.0.4370.61 headless via Playwright",
+    "actors": [
+      "demo.tech@example.invalid",
+      "demo.reviewer@example.invalid",
+      "demo.manager@example.invalid"
+    ]
+  },
+  "commands": [
+    {
+      "command": "read-only native role/catalog/config inventory",
+      "exit_code": 0,
+      "artifact": "runtime-inventory.json"
+    },
+    {
+      "command": "start existing dedicated web/worker/realtime services; login endpoint HTTP200",
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/setup/create_ai_video_sources.py",
+      "exit_code": 0,
+      "artifact": "pdf-export-manifest.json"
+    },
+    {
+      "command": "Bench pypdf layout extraction + rag.chunks + source instruction guard; no embedding/inference",
+      "exit_code": 0,
+      "artifact": "pdf-runtime-validation.json"
+    },
+    {
+      "command": "Playwright actual-site forms/popup/source reader, no submit/inference",
+      "exit_code": 0,
+      "artifacts": [
+        "browser-harness.cjs",
+        "steps.json"
+      ]
+    },
+    {
+      "command": "PDF visual review after rendering; Python AST; git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "actual": "32 managed documents passed; manifest and local links valid."
+    }
+  ],
+  "results": [
+    {
+      "id": "SCRIPT-PREPARED",
+      "status": "PASS",
+      "expected": "Detailed filming script in requested order, with voiceover, prompts, upload, proof and edge cases",
+      "actual": "Updated existing AI runbook, registered canonical source, provided18–22min core sequence plus version/revocation appendix and FAQ.",
+      "artifact": "../../../implementation/huong_dan_chay_va_demo_ai_v3.md"
+    },
+    {
+      "id": "UI-PREFLIGHT",
+      "status": "PASS",
+      "expected": "Current Tech US-42/popup, Reviewer upload form, Manager source-reader labels and role availability match guide",
+      "actual": {
+        "browser_steps": 4,
+        "inference_submitted": false,
+        "upload_submitted": false,
+        "business_command_submitted": false
+      },
+      "artifacts": [
+        "steps.json",
+        "runtime-inventory.json"
+      ]
+    },
+    {
+      "id": "PDF-PREPARED",
+      "status": "PASS",
+      "expected": "Two valid Vietnamese PDFs with distinct markers only on page2, extractable by actual Bench parser",
+      "actual": {
+        "files": 2,
+        "pages_each": 2,
+        "checks": 14,
+        "chunks_each": 2,
+        "embedding_or_indexing_called": false,
+        "exports": "output/pdf/ai-video"
+      },
+      "artifacts": [
+        "pdf-runtime-validation.json",
+        "pdf-export-manifest.json"
+      ]
+    },
+    {
+      "id": "EXISTING-CORPUS",
+      "status": "PASS",
+      "expected": "Distinguish configured RAG from proof of a new PDF-backed answer",
+      "actual": "An Phu demo actors currently see two Active generations without source_file; no recent completed/partial US-42 runs found by the bounded inventory. Configuration names are present, not an AWS health test.",
+      "artifact": "runtime-inventory.json"
+    },
+    {
+      "id": "NEW-PDF-END-TO-END",
+      "status": "NOT RUN",
+      "required_for_live_demo": true,
+      "expected": "Upload→Ready→independent publication→Active→fresh question→matching chunk/page/version/marker",
+      "actual": "Prepared for user rehearsal/recording. No PDF uploaded, new AI run, Bedrock call, publication, revocation or v2 replacement executed. Do not claim this gate passed."
+    }
+  ],
+  "historical_issues": [
+    {
+      "issue": "Web8002 was initially stopped, so first UI probe could not connect",
+      "status": "RESOLVED",
+      "resolution": "Existing dedicated services restarted without site recreation; HTTP200 and four browser prep steps completed."
+    },
+    {
+      "issue": "Initial Arial/PyMuPDF export mapped hyphens to soft hyphens and failed exact marker extraction; full-font maps also emitted parser warnings",
+      "status": "RESOLVED",
+      "resolution": "Use Vietnamese-capable DejaVu TrueType subsets with retained glyph IDs. Final Bench parser verifies exact model/version and markers, and PDF pages were visually inspected."
+    }
+  ],
+  "limitations": [
+    "This is a prepared video kit, not a successful fresh AI/PDF end-to-end acceptance run.",
+    "AWS model and embedding configuration were read without disclosing secrets; service availability and inference quality were not tested.",
+    "PDFs are synthetic verification documents, not real maintenance SOPs.",
+    "Export PDFs/previews reside under ignored output/pdf/ai-video; the committed-source generator can reproduce them.",
+    "Previous Desk access/sidebar work and historical evidence were preserved."
+  ],
+  "steps_ref": "steps.json",
+  "overall_status": "PARTIAL"
+}

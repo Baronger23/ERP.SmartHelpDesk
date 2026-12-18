@@ -1,0 +1,22 @@
+{
+  "message": "Đã cập nhật: Revoked",
+  "article": "QA-CHROME — PDF v1 · 02\nRevoked\n\nDEMO-AIR-15 · VIDEO-v1 · g74r95u0j0\n\nĐọc nguồn\nActive\n\n2 đoạn · amazon.titan-embed-text-v2:0\n\nKiểm tra đoạn và số trang",
+  "calls": [
+    {
+      "at": "2026-12-12T15:01:30.795Z",
+      "method": "smart_helpdesk.api.execute",
+      "args": {
+        "command": "revoke",
+        "payload": "{\"record_type\":\"SHD Knowledge\",\"name\":\"g74r95u0j0\",\"reason\":\"Thay bằng VIDEO-v2 cho ca quay QA Chrome\"}",
+        "idempotency_key": "dde06ec9-c858-4e88-a438-85d34461c6c6",
+        "cmd": "smart_helpdesk.api.execute"
+      },
+      "output": {
+        "doctype": "SHD Knowledge",
+        "name": "g74r95u0j0",
+        "status": "Revoked",
+        "revision": 3
+      }
+    }
+  ]
+}

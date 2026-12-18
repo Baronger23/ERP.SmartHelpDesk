@@ -1,7 +1,7 @@
 """Single orchestrator: typed plans, durable steps/checkpoints and fenced leases.
 
-Workflows select the smallest allowlisted plan for an explicit business intent.
-The model synthesizes evidence; it never dispatches writes or supplies identity.
+The model selects read batches within an authorized business intent.
+The controller supplies identity, arguments and all approval-bound steps.
 """
 import json
 import re
@@ -13,7 +13,7 @@ import frappe
 from frappe.utils import get_datetime, now_datetime
 from jsonschema import Draft202012Validator
 
-from smart_helpdesk import assistant, agent_proposals, agent_tools
+from smart_helpdesk import assistant, agent_planner, agent_proposals, agent_tools
 from smart_helpdesk.agent_guard import contains_control_instruction
 from smart_helpdesk.agent_policy import INTENTS, LIMITS, PROPOSAL_INTENTS, REGISTRY, TERMINAL, TOOLS, intents_for
 from smart_helpdesk.agent_storage import insert, save, preserve_identity
@@ -21,7 +21,7 @@ from smart_helpdesk.core import data, digest, scope
 from smart_helpdesk.query_contract import timestamp
 from smart_helpdesk.security import require, roles
 
-DEFINITION_VERSION="ais-frappe-v3.1"
+DEFINITION_VERSION="ais-frappe-v4"
 REQUIRED_FIELDS = {
     "US-41": ("request_id",),
     "US-42": ("equipment_code",),
@@ -71,6 +71,11 @@ def prepare_context(intent,objective,inputs):
     inputs=normalize_dates(inputs)
     if intent == "US-43" and get_datetime(inputs["starts_at"]) >= get_datetime(inputs["ends_at"]):
         frappe.throw("Giờ kết thúc phải sau giờ bắt đầu.")
+    if intent in {"US-44", "US-45"}:
+        # Both mandatory reads require native access. Reject before any paid inference.
+        for doctype in ("Warehouse", "Item"):
+            if not frappe.has_permission(doctype, "read"):
+                frappe.throw("Cần quyền đọc kho và vật tư cho tra cứu này.", frappe.PermissionError)
     values=dict(inputs)
     root=None
     roots={"request_id":"SHD Request","work_order_id":"SHD Work Order","pm_occurrence_id":"SHD PM Occurrence","snapshot_id":"SHD KPI Snapshot"}
@@ -110,22 +115,18 @@ def prepare_context(intent,objective,inputs):
     return values,ctx
 
 
-def plan(intent,run_id,create_proposal):
-    names=[] if intent=="US-48" else ["resolve_equipment"]
-    names += {
-        "US-41":["get_work_history","search_approved_knowledge"],
-        "US-42":["get_work_history","search_approved_knowledge"],
-        "US-43":["get_service_context","get_entitlement_snapshot","get_eligible_technicians"],
-        "US-44":["get_service_context","get_entitlement_snapshot","get_work_history","search_approved_knowledge","verify_compatibility","get_available_stock","get_open_supply"],
-        "US-45":["get_service_context","get_entitlement_snapshot","verify_compatibility","get_available_stock","get_open_supply"],
-        "US-46":["get_pm_findings","get_work_history","search_approved_knowledge"],
-        "US-47":["get_service_context","get_charge_reconciliation"],
-        "US-48":["get_operational_risks"],
-    }[intent]
-    if create_proposal:
-        names += ["prepare_proposal","commit_approved_proposal"]
-    result={"run_id":run_id,"plan_version":1,"goal":INTENTS[intent][0],
-        "steps":[{"step_id":f"s{i+1}","tool":name,"depends_on":[f"s{i}"] if i else [],"success":"Verified typed observation or explicit error"} for i,name in enumerate(names)]}
+def plan(intent,run_id):
+    first = agent_planner.RISK if intent == "US-48" else "resolve_equipment"
+    return _extend_plan({"run_id":run_id,"plan_version":0,"goal":INTENTS[intent][0],"steps":[]}, [first])
+
+
+def _extend_plan(current, names):
+    steps = list(current["steps"])
+    for name in names:
+        steps.append({"step_id":f"s{len(steps)+1}", "tool":name,
+                      "depends_on":[steps[-1]["step_id"]] if steps else [],
+                      "success":"Verified typed observation or explicit error"})
+    result = {**current, "steps":steps, "plan_version":current["plan_version"]+1}
     schema=json.loads((Path(__file__).parent/"agent_contracts/schemas/plan.schema.json").read_text())
     Draft202012Validator(schema).validate(result)
     return result
@@ -171,13 +172,13 @@ def start_run(intent,objective,inputs,request_key,mode="queued"):
     values["execution_mode"]=mode
     run_id=frappe.generate_hash(length=20)
     run=insert("SHD Agent Run",ctx.scope,{"actor":frappe.session.user,"intent":intent,"objective":objective.strip(),
-        "context":values,"plan":plan(intent,run_id,bool(values.get("create_proposal"))),"observations":[],"versions":ctx.versions,"sources":ctx.sources,
+        "context":values,"plan":plan(intent,run_id),"observations":[],"versions":ctx.versions,"sources":ctx.sources,
         "answer":None,"counters":{"steps":0,"tool_attempts":0,"model_turns":0,"tokens":0,"embedding_tokens":0,"active_ms":0},
         "state_version":0,"next_step":0,"resumes":0,"status":"CREATED","request_key":key,
         "registry_version":REGISTRY["registry_version"],"model":frappe.conf.get("shd_ai_model") or "unconfigured",
         "details":{"definition_version":DEFINITION_VERSION,"registry_hash":digest(REGISTRY),"flags":{}},"started_at":now_datetime()})
     # The persisted name is the run identity used by the validated plan.
-    save(run,{"plan":plan(intent,run.name,bool(values.get("create_proposal")))})
+    save(run,{"plan":plan(intent,run.name)})
     checkpoint(run,"created")
     if mode=="queued":
         frappe.enqueue("smart_helpdesk.agent_runtime.worker",run_id=run.name,enqueue_after_commit=True,timeout=120)
@@ -220,6 +221,84 @@ def _budget(counters,steps=0,attempts=0,tokens=0,model_turns=0):
         raise ValueError("BUDGET_EXCEEDED")
 
 
+def _choose_reads(run, token, options):
+    model = run.model
+    if model != (frappe.conf.get("shd_ai_model") or "unconfigured"):
+        raise ValueError("MODEL_VERSION_CHANGED")
+    if contains_control_instruction(run.objective):
+        raise ValueError("UNTRUSTED_MODEL_INPUT")
+    agent_tools.revalidate(agent_tools.Context(data(run.context)), data(run.versions))
+    payload = agent_planner.request(run.objective, options)
+    reserve = agent_planner.reserve(payload)
+    counters = data(run.counters)
+    _budget(counters, tokens=reserve, model_turns=1)
+    counters["model_turns"] += 1
+    counters["tokens"] += reserve
+    save(run, {"counters":counters, "lease_until":now_datetime()+timedelta(seconds=60)})
+    frappe.db.commit()  # Never hold the run lock across inference.
+    started = time.monotonic()
+    used = 0
+    try:
+        decision, used = assistant.generate(**payload)
+    finally:
+        run = _leased(run.name, token)
+        counters = data(run.counters)
+        counters["active_ms"] += int((time.monotonic()-started)*1000)
+        if used > 0:
+            counters["tokens"] += used - reserve
+        save(run, {"counters":counters})
+        frappe.db.commit()
+    run = _leased(run.name, token)
+    _budget(data(run.counters))
+    if model != run.model or model != (frappe.conf.get("shd_ai_model") or "unconfigured"):
+        raise ValueError("MODEL_VERSION_CHANGED")
+    agent_tools.revalidate(agent_tools.Context(data(run.context)), data(run.versions))
+    return run, agent_planner.validate(decision, payload)
+
+
+def _plan_next(run, token):
+    details = data(run.details) or {}
+    if details.get("definition_version") != DEFINITION_VERSION or details.get("planning_done"):
+        return run  # Older runs keep their stored plan, including pending approvals.
+    values = data(run.context)
+    proposal = values.get("create_proposal") is True
+    observations = data(run.observations) or []
+    if any(o["tool"] == "resolve_equipment" and o["result"]["status"] != "ok" for o in observations):
+        raise ValueError("INCOMPLETE_TOOL_EVIDENCE")
+    history = details.get("planning", [])
+    # Lost leases still consume a reserved model turn even without a saved decision.
+    rounds = max(len(history), data(run.counters)["model_turns"])
+    options = agent_planner.options(run.intent, observations, proposal, rounds)
+    names = []
+    if options and options["last_round"] and options["required"]:
+        # There is no remaining choice. Record this batch as policy, never as an AI decision.
+        names = options["required"]
+        history = [*history, {"after_step":int(run.next_step), "reads":names, "by":"policy"}]
+    elif options:
+        if "quantity" in values:
+            options["requested_qty"] = values["quantity"]
+        run, names = _choose_reads(run, token, options)
+        history = [*history, {"after_step":int(run.next_step), "reads":names}]
+    done = not names
+    if done and proposal:
+        _check_proposal_reads(run)
+        names = ["prepare_proposal", "commit_approved_proposal"]
+    current = data(run.plan)
+    save(run, {"plan":_extend_plan(current, names) if names else current,
+               "details":{**details, "planning":history, "planning_done":done}})
+    checkpoint(run, "plan_complete" if done else "plan_reads")
+    frappe.db.commit()
+    return _leased(run.name, token)
+
+
+def _check_proposal_reads(run):
+    if run.intent not in PROPOSAL_INTENTS or data(run.context).get("create_proposal") is not True:
+        raise ValueError("PROPOSAL_NOT_REQUESTED")
+    verified = {o["tool"] for o in data(run.observations) or [] if o["result"]["status"] == "ok"}
+    if (agent_planner.ALLOWED[run.intent] | {"resolve_equipment"}) - verified:
+        raise ValueError("INCOMPLETE_TOOL_EVIDENCE")
+
+
 def _error(error,run_id):
     from jsonschema.exceptions import ValidationError
     if isinstance(error,(TimeoutError,frappe.QueryTimeoutError)):
@@ -252,6 +331,9 @@ def _read_step(run_id,token,entry):
     run=_leased(run_id,token)
     values=data(run.context)
     tool=entry["tool"]
+    if data(run.details).get("definition_version") == DEFINITION_VERSION:
+        if tool not in agent_planner.ALLOWED[run.intent] and tool != "resolve_equipment":
+            raise ValueError("TOOL_NOT_ALLOWED")
     args=arguments(tool,values,run.objective)
     step=_step_record(run,entry["step_id"],tool,args)
     counters=data(run.counters)
@@ -345,7 +427,12 @@ def _finalize(run_id,token):
             model_sources.append({"source_id":source["source_id"],"text":body,"doctype":source["doctype"]})
             remaining-=len(body.encode("utf-8"))
     # Reserve a conservative UTF-8 byte bound before dispatch; replace by usage on success.
-    reserve=len(json.dumps({"question":run.objective,"evidence":model_sources},ensure_ascii=False).encode())+len(assistant.INSTRUCTIONS.encode())+len(json.dumps(assistant.OUTPUT_SCHEMA).encode())+2304
+    question = "["+run.intent+" — "+INTENTS[run.intent][0]+"] "+run.objective
+    reserve = assistant.selection_reserve(question, model_sources)
+    while len(model_sources) > 1 and counters["tokens"] + reserve > LIMITS["tokens"]:
+        model_sources.pop()
+        truncated = True
+        reserve = assistant.selection_reserve(question, model_sources)
     _budget(counters,tokens=reserve,model_turns=int(bool(model_sources)))
     if run.model!=(frappe.conf.get("shd_ai_model") or "unconfigured"):
         raise ValueError("MODEL_VERSION_CHANGED")
@@ -357,7 +444,7 @@ def _finalize(run_id,token):
     started=time.monotonic()
     if model_sources:
         try:
-            answer,used=assistant.generate_cited("["+run.intent+" — "+INTENTS[run.intent][0]+"] "+run.objective,model_sources)
+            answer,used=assistant.generate_cited(question,model_sources)
         except ValueError as error:
             if step.attempts != 1 or str(error) != "MODEL_INVALID_OUTPUT":
                 raise
@@ -391,7 +478,9 @@ def _finalize(run_id,token):
         answer,used={"claims":[],"missing":["Chưa có bằng chứng đủ quyền và hiệu lực."],"conflicts":[]},0
     selected = [claim["source_id"] for claim in answer["claims"]]
     answer["claims"] = assistant.render_citations(priority_ids + selected, sources)
-    if run.intent == "US-42" and not history_ids:
+    if run.intent == "US-42" and not history_ids and any(
+        o["tool"] == agent_planner.HISTORY and o["result"]["status"] == "ok" for o in data(run.observations) or []
+    ):
         answer["missing"].insert(0, "Chưa tìm thấy hồ sơ khôi phục sau sửa chữa trong lịch sử đã kiểm tra.")
     frappe.db.commit()  # End the old read snapshot before checking revocation and lease.
     run=_leased(run_id,token)
@@ -412,7 +501,8 @@ def _finalize(run_id,token):
     answer["conflicts"]=list(dict.fromkeys(answer["conflicts"]))[:8]
     assistant.verify(answer, sources)
     counters=data(run.counters)
-    counters["tokens"]=counters["tokens"]-reserve+used
+    if used > 0:
+        counters["tokens"]=counters["tokens"]-reserve+used
     counters["active_ms"]+=int((time.monotonic()-started)*1000)
     _budget(counters)
     save(step,{"status":"Completed","error_code":None,"observation":{"token_count":used,"claim_count":len(answer["claims"])}})
@@ -447,6 +537,9 @@ def execute_run(run_id,max_steps=12):
             _budget(data(run.counters))
             steps=data(run.plan)["steps"]
             if int(run.next_step)>=len(steps):
+                run = _plan_next(run, token)
+                steps = data(run.plan)["steps"]
+            if int(run.next_step)>=len(steps):
                 _finalize(run_id,token)
                 run=_leased(run_id,token)
                 answer=data(run.answer)
@@ -458,6 +551,8 @@ def execute_run(run_id,max_steps=12):
             if entry["tool"] not in {"prepare_proposal","commit_approved_proposal"}:
                 _read_step(run_id,token,entry)
                 continue
+            if data(run.details).get("definition_version") == DEFINITION_VERSION:
+                _check_proposal_reads(run)
             _finalize(run_id,token)
             run=_leased(run_id,token)
             counters=data(run.counters)

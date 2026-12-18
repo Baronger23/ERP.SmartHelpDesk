@@ -101,6 +101,9 @@
   function mount(wrapper, kind) {
     const config=configurations[kind];
     const page=frappe.ui.make_app_page({parent:wrapper,title:config.title,single_column:true});
+    if(kind==='knowledge'&&(frappe.session.user==='Administrator'||(frappe.user_roles||[]).some(role=>['AIS Service Manager','AIS Knowledge Reviewer'].includes(role)))) {
+      page.add_inner_button('Upload PDF và nguồn AI',()=>window.location.assign('/ops?view=knowledge'));
+    }
     const root=document.createElement('section');root.className='shd-module-page shd-delivery';root.dataset.kind=kind;page.main.append(root);
     const heading=text('header','',root,'shd-module-heading');
     text('p',config.module+' · SMART HELPDESK',heading,'shd-delivery-eyebrow');

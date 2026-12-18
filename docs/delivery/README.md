@@ -1,12 +1,103 @@
 # Delivery tracker
 
-Status: Active | Scope: whole product | Updated: 2026-12-12
+Status: Active | Scope: whole product | Updated: 2026-12-17
 
 Đây là nơi duy nhất duy trì trạng thái hiện tại và bước tiếp. Plan giữ thiết
 kế/thứ tự, decision giữ lý do, evidence giữ kết quả từng lần chạy. Cập nhật bảng
 này khi code/check/bằng chứng thay đổi; không tạo status report theo ngày cạnh tranh.
 
 ## Ứng dụng theo vai trò — Customer, Tech, Ops
+
+**RW19 — Kiểm lại và bàn giao hướng dẫn, 17/12/2026.** Cùng nhánh
+`codex/agent-planning`, [lượt kiểm mới](../evidence/runs/2026-12-17-agent-demo-retest-001/result.json)
+chạy Bedrock thật qua Chrome DevTools trên site 8002, đủ US-41–48,
+đối chứng tồn, hỏi bổ sung, hủy manual và payload guardrail. PDF mới có
+File riêng tư đúng SHA256, 2 chunk/nguồn và 512 chiều. Đã thử công bố
+khác người soạn, v1/v2, thu hồi và cách ly PDF injection thật. Quản lý duyệt
+run eeqttdpvj1 tạo SHD Agent Draft fg4pp08jj1 và một receipt, replay tuần
+tự không lặp, tồn vật lý vẫn 15. Đề nghị mới ih18oia7dn bị từ chối, không
+receipt. Ma trận 80 cặp role/intent khớp kỳ vọng. [Hướng dẫn chuẩn](../implementation/huong_dan_chay_va_demo_ai_v3.md)
+đã viết lại gồm kiến thức, phản biện, sơ đồ và bước quay các ca đã thử.
+Chưa kiểm concurrency, protocol dựng site cô lập, OCR mới hoặc mọi biến thể
+injection. Còn giới hạn relevance và câu trả lời PARTIAL, xem evidence.
+
+**RW19 — Agent tự chọn công cụ đọc, 13/12/2026.** Nhánh
+`codex/agent-planning` triển khai [RW-D08](../decisions/role-workspaces.md)
+cho lượt mới từ form và chat, lưu nhóm bước AI chọn và giữ kiểm duyệt
+trước khi ghi nháp. [Kiểm offline](../evidence/runs/2026-12-13-agent-planning-001/result.json)
+ban đầu đạt 48 test Python. [Thử thực tế và các lần sửa](../evidence/runs/2026-12-13-agent-live-001/result.json)
+trên site demo 8002 với Chrome DevTools, Nova Lite và MariaDB bao phủ
+US-41–48 qua sáu phiên vai trò. [Trace](../evidence/runs/2026-12-13-agent-live-001/traces.json)
+ghi nhận yêu cầu 4 bộ lọc tại kho tồn 11 dùng 1.951 token, kho tồn 0
+dùng 2.431 token và có thêm bước tra hàng đang đặt. Lượt kho trống
+là PARTIAL. Cùng ngày đã sửa lỗi chọn lặp, thiếu chặn chỉ dẫn thay đổi
+quyền, hiển thị kết quả cũ và đọc nguồn dư. [Ma trận quyền](../evidence/runs/2026-12-13-agent-live-001/authorization.json)
+khớp 80 cặp tài khoản và nghiệp vụ. Đề nghị thử bị quản lý từ chối, không
+có biên nhận ghi. [RW19](role-workspaces/acceptance.md) còn chờ protocol
+đầy đủ trên site cô lập, phê duyệt thành công và kiểm ghi nháp đúng một lần.
+Không suy từ kiểm lọc nguồn giả lập sang upload PDF thật ở lượt này.
+
+**Đối chiếu PDF TAKE04 của người dùng.** Chrome DevTools kiểm trực tiếp run
+`3gp8ovccer`: chỉ có hai nguồn SOP cũ. Tệp của Knowledge `251dnskdtd` đã
+được đọc thành2chunk và có mã PDF ở trang2, nhưng gắn Bình Minh trong khi
+máy được hỏi thuộc An Phú; generation `252c7etk2p` còn Ready, activated_at
+và published_by trống. Đây là hai điều kiện loại nguồn trước bước tổng hợp,
+không phải bằng chứng AI đã dùng PDF rồi bỏ mất trích dẫn. Đã sửa hướng dẫn
+phân biệt công bố catalog với kích hoạt generation, cách xử lý Published+
+Ready đúng/sai phạm vi và kiểm revoke theo ID/lượt mới, kể cả khi có bản PDF
+trùng nội dung. [Run chẩn đoán chỉ đọc](../evidence/runs/2026-12-12-ai-user-pdf-diagnosis-001/result.json).
+Không thay trạng thái hoặc phạm vi tài liệu người dùng trong lần đối chiếu.
+
+**Lối upload từ M09 — RW-D07/RW18.** Đã thêm nút **Upload PDF và nguồn AI**
+ở đầu M09 Ops/Desk cho Reviewer/Manager/Admin, mở form hiện có ngay trong Ops;
+không yêu cầu Reviewer chuyển Tech. Sidebar vẫn đánh dấu M09. Browser kiểm
+10 bước Reviewer Ops→form, Desk→Ops, Manager, Dispatcher không có nút/form và
+Tech vẫn chỉ đọc/không vào Ops đều đạt; không có request upload/inference
+hoặc command nghiệp vụ. [Run](../evidence/runs/2026-12-12-knowledge-source-navigation-001/result.json)
+giữ ảnh trước thiếu nút và sau sửa. Kịch bản quay, kể cả bản xuất riêng, được
+cập nhật theo đường bấm mới; đây chưa phải nghiệm thu upload PDF mới đầu-cuối.
+
+**Đã diễn tập kịch bản AI/PDF bằng Chrome DevTools.**
+[Hướng dẫn AI](../implementation/huong_dan_chay_va_demo_ai_v3.md) đã được sửa
+theo giao diện thật: M09→nguồn→form mở rộng, bắt buộc đổi Bình Minh mặc định
+sang An Phú, kiểm tên file trước gửi, đúng ID/Ready, manager công bố và chờ
+catalog Published+Active. Đã thực hiện12 lượt nhập/gửi của kịch bản, tạo9 run
+US-42 thật, gồm manual4 bước, popup hỏi bổ sung, từ chối ghi, Q3 trước/sau v1,
+v2 và thu hồi, cùng câu hỏi thông số không có trong PDF.24 nhóm chức năng đạt;
+24 đối chiếu native chỉ đọc đạt cho hai PDF: byte tệp, nội dung/trang/chunk,
+digest, vector512 chiều, nguồn trong input tổng hợp và literal quote.
+V1 lấy SEN-XANH-7429 ở trang2; v2 lấy SEN-XANH-9631 và bỏ v1 đã thu hồi;
+lượt v1 cũ ẩn bằng chứng đúng thiết kế. Ba hồ sơ QA đã thu hồi; giữ các SOP
+và hồ sơ người dùng. Hướng dẫn có câu trả lời thật PARTIAL, ảnh và thao tác
+cuộn/link, bản riêng có tài khoản được cập nhật cùng nguồn chuẩn.
+[Run diễn tập](../evidence/runs/2026-12-12-ai-demo-rehearsal-001/result.json)
+giữ lỗi công cụ chọn file, quan sát catalog trước refresh, giả định hash raw
+sai đã sửa và giới hạn hai bước link mở tab mới thiếu ảnh do MCP treo; overall
+evidence PARTIAL vì ảnh thiếu, không phải toàn bộ24 nhóm chức năng bị chặn.
+Không sửa product/permission để làm test đạt hoặc gọi kiểm này là toàn bộ UAT.
+[Run chuẩn bị](../evidence/runs/2026-12-12-ai-demo-preparation-001/result.json)
+là lịch sử trước khi thực sự upload/inference trong lượt diễn tập này.
+
+**Sửa chữ sidebar Desk bị đè — DS-02.** Trên site8002, nhãn M01 hai dòng cao
+39,2px nằm trong link native cố định28px nên tràn lên mục khác. Đã cho link
+sidebar expanded tự tăng chiều cao, padding dọc8px và giữ icon; CSS desk-3.
+Browser thật qua Playwright/Edge đạt bốn trạng thái M01/M03-hover-M02,
+desktop1024 và density125%: mười nhãn nằm trọn trong hàng, không chồng nhau.
+[Run sidebar](../evidence/runs/2026-12-12-desk-sidebar-wrap-001/result.json)
+giữ ảnh người dùng, số đo trước sửa và bốn ảnh sau; Chrome DevTools đo được
+baseline nhưng công cụ chụp treo nên đã dùng Playwright. Lượt này chỉ đọc,
+không kiểm thêm giao dịch; density125% không phải browser zoom.
+
+**Desk theo URL trực tiếp — RW-D06.** Đã bỏ hook ép Desk/App về ứng dụng trên
+site8002. System User có thể nhập `/desk` hoặc `/desk/shd-home`; native roles
+vẫn quyết định Page/record được mở. Không đổi giao diện, thêm nút, đổi role,
+grants hoặc điểm đến mặc định sau login. Đã kiểm Chrome Tech Desk, Admin Home
+Desk/Permission Manager, Tech M05 và Website User Desk bị từ chối; Tech/Ops/
+Customer giữ landing hiện có. Native498 policy +53 workspace +14 finance đạt,
+toàn bộ giao dịch kiểm rollback. [Run](../evidence/runs/2026-12-12-desk-direct-access-001/result.json)
+ghi ảnh từng bước; lần chụp cuối Admin Desk root bị công cụ browser treo nên
+chỉ xác nhận root bằng HTTP200 và các trang con bằng browser, không suy ảnh
+thiếu thành PASS.
 
 **Đồng bộ quyền theo RW-D05 — đã áp dụng trên site8002.** KTV thuần chỉ vào
 Tech, không Ops/M05; vật tư/tiêu hao/checklist PM nằm trong chi tiết ca được
@@ -391,6 +482,17 @@ lại trước thao tác tiếp theo. Code nằm ở `D:\PROJECT\ERP.SmartHelpDe
 ERPNext upstream trước đó là repo khác, không dùng để viết custom app này.
 
 ## Chat nhanh cho Trợ lý nghiệp vụ — 12/12/2026
+
+**Sửa yêu cầu “tự xuất kho” — CHAT-STOCK.** Bộ quy tắc bỏ sót tiền tố “tự”
+nên câu trong kịch bản video bị đưa vào làm rõ US-44. Đã chặn yêu cầu ghi
+trước thu thập mã với “tự/tự động/bạn ơi”, dùng lời giải thích rõ chỉ tra cứu
+cho cả nhánh cục bộ và action từ model. 30 kiểm thử có mô phỏng đạt; Chrome
+DevTools trên8002 đạt6/6 ca, gồm câu gốc, lặp, pending, tự động và tra cứu
+trước/sau từ chối. Snapshot MariaDB chỉ đọc của7 nhóm hồ sơ giữ nguyên số
+dòng và hash name/modified; không tạo run/proposal/chứng từ kho. Quyền Tech
+và tool ghi không đổi. [Run](../evidence/runs/2026-12-12-chat-stock-action-001/result.json)
+giữ lỗi trước sửa, ảnh từng bước sau sửa và giới hạn; không suy ra toàn bộ
+cách diễn đạt đều được nhận diện hoặc PDF đã được kiểm đầu-cuối.
 
 Đã triển khai popup chỉ tra cứu, nhận diện US-41–48 phía server và hỏi lại khi
 thiếu hoặc trùng mã hồ sơ. Chrome trên site demo `8001` xác minh 16 ca, gồm

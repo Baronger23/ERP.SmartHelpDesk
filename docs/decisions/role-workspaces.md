@@ -1,6 +1,6 @@
 # Quyết định đăng nhập và không gian ứng dụng
 
-Status: Active | Scope: Login, Customer, Tech, Ops | Updated: 2026-12-12
+Status: Active | Scope: Login, Customer, Tech, Ops | Updated: 2026-12-13
 
 ## RW-D01 — Một điểm đăng nhập, ba khu vực theo quyền
 
@@ -26,8 +26,9 @@ company/customer/site/warehouse, expiry, publication và assignment hiện hành
 Giữ login/password/MFA/recovery/provider của Frappe. Wrapper `/login` đưa kết
 quả thành công qua `/app-entry` để bỏ qua `redirect-to`/`last_visited` cũ hoặc
 default workspace còn trỏ Desk; không đưa quyền vào một ô tự chọn khi login.
-Browser GET Desk/App của tài khoản SHD chuyển về ứng dụng; không sửa core hoặc
-chặn native API bằng cách thay permission. Người không có AIS role giữ luồng
+Theo RW-D06, nhập trực tiếp URL Desk/App dùng quyền Desk native, không bị đẩy
+về ứng dụng; không sửa core hoặc chặn native API bằng cách thay permission.
+Người không có AIS role giữ luồng
 ERP riêng nếu truy cập trực tiếp, nhưng login chung SHD không tự cấp quyền.
 
 **Supersedes:** phần route/điểm đến của CP-D01, CP-D04 và OI-D08; phần scope
@@ -173,3 +174,60 @@ có xung đột; receipt replay giữ nguyên kiểm native User write.
 read vẫn cần bị chặn. Không cấp lại Stock User cho Tech để dùng form vật tư.
 Kiểm RW14–RW17 trên site tổng hợp hiện có, native rollback và Chrome DevTools;
 ca UI ghi dùng ý định mới, lưu source/receipt/ledger, không replay ca cũ.
+
+## RW-D06 — Cho phép vào Desk bằng URL trực tiếp
+
+**Selected — 2026-12-12. Authority:** người dùng yêu cầu giữ nguyên giao diện,
+không thêm nút/màn hình, nhưng đổi URL được vào Desk.
+
+Bỏ hook chuyển hướng bắt buộc GET `/desk`, `/desk/*`, `/app`, `/app/*` về
+Customer/Tech/Ops. Frappe tiếp tục quyết định quyền Desk theo phiên đăng nhập,
+System User/Website User và native roles. Không cấp thêm quyền, đổi user_type,
+grants, mặc định login hoặc giao diện. Đăng nhập thông thường và `/app-entry`
+vẫn về khu vực ứng dụng theo vai trò; liên kết nguồn trong ứng dụng vẫn giữ
+luồng hiện có. Khi chủ động nhập Desk, tài khoản có quyền dùng Desk trực tiếp.
+
+**Supersedes:** chỉ phần ép GET Desk/App về ứng dụng của RW-D01 và RW11.
+Không chọn thêm nút chuyển Desk vì người dùng yêu cầu không thêm giao diện;
+không cấp Desk cho Website User để vượt quyền native. Kiểm browser System
+User/Admin, native deny của Website User, Tech/Ops không đổi và routing/role
+regressions trên site local hiện có. Xem lại khi thay chính sách login/Desk.
+
+## RW-D07 — Lối từ M09 tới nguồn AI trong Ops
+
+**Selected — 2026-12-12. Authority:** người dùng phản hồi Reviewer chỉ có M09,
+không có nút đi tới form PDF trong kịch bản. Reviewer không cần vào Tech để
+upload; đã có cùng template nguồn ở `/ops?view=knowledge` nhưng thiếu lối đi.
+
+Thêm nút **Upload PDF và nguồn AI** trong controller M09 dùng chung Ops/Desk
+cho Reviewer/Service Manager/Admin. Nút mở trang nguồn trong Ops; sidebar vẫn
+đánh dấu M09. Điều phối/KTV không nhận capability upload mới. Backend reviewer,
+scope, file riêng tư và người tạo không tự duyệt giữ contract hiện có. Chỉ
+thêm đường dẫn tới chức năng sẵn có, không sao chép form hoặc cấp quyền Tech
+cho Reviewer. Kiểm browser lối đi thực với Reviewer, Desk, Manager, Tech và
+Dispatcher; thao tác kiểm chỉ đọc, không upload/inference. Xem lại khi hợp
+nhất catalog và màn generation trong một controller.
+
+## RW-D08 — Agent tự lập kế hoạch tra cứu trong Tech và Ops
+
+**Selected — 2026-12-13.** Người dùng muốn agent chọn công cụ theo mục tiêu
+và kết quả vừa đọc, đồng thời giữ kiểm quyền và phê duyệt ERP. Giữ điểm vào
+chung cho form và chat. Dùng Bedrock trả tên công cụ đọc theo JSON Schema
+và controller Frappe kiểm từng quyết định. Tận dụng checkpoint, lease,
+registry và phê duyệt sẵn có để giữ một nơi điều phối giao dịch.
+
+Danh sách bước cố định dễ dự toán chi phí nhưng luôn tra cả nguồn có thể
+không cần. Cho model gọi hàm tùy ý sẽ mở rộng phạm vi tham số cần bảo vệ.
+Chọn cách giới hạn ở danh sách đọc theo nghiệp vụ. Đổi lại, mỗi lượt lập
+kế hoạch tăng độ trễ và có thể tăng tổng token dù giảm số lần đọc. Đánh giá
+lại sau khi đo chi phí, thời gian và độ đủ bằng chứng trên các câu hỏi thật.
+Xem [contract thực thi](../design/ai_architecture/06_reasoning_planning_execution.md).
+
+**Điều chỉnh sau thử Nova Lite.** Model có thể trả hai công cụ cùng lúc
+hoặc chọn lại công cụ đã chạy. Chuyển sang một giá trị `next` mỗi lượt,
+kiểm enum trước khi dispatch. Nếu chỉ còn một nguồn tùy chọn trong US-42,
+model quyết định dừng hay tra thêm, server gắn lựa chọn với đúng nguồn đó.
+Kiểm tra bắt buộc ở vòng cuối do controller xếp và ghi riêng trên giao diện.
+Bộ lọc nhận thêm chỉ dẫn thay đổi quyền trộn tiếng Việt và tiếng Anh sau
+khi một câu dạng này lọt tới planner. Quyền native, phạm vi, kiểm nội dung
+duyệt và biên nhận vẫn là các điều kiện độc lập với bộ lọc.

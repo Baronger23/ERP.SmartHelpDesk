@@ -1,0 +1,131 @@
+{
+  "done": true,
+  "calls": [
+    {
+      "at": "2026-12-12T14:56:10.953Z",
+      "method": "smart_helpdesk.agent_chat.ask",
+      "args": {
+        "chat_id": "42052d33-6611-46b0-8a05-0fb32275a86e",
+        "message": "Tài liệu VIDEO-SOP-AIR15 quy định áp suất an toàn của máy DEMO-AIR-001 là bao nhiêu?\nChỉ trả lời nếu có trích đoạn xác nhận thông số đó.",
+        "request_key": "d5da44ce-79b9-4940-98ec-470889bf6401",
+        "cmd": "smart_helpdesk.agent_chat.ask"
+      },
+      "output": {
+        "status": "running",
+        "message": "Đang đối chiếu dữ liệu…",
+        "run_id": "hbbi9bhd8q",
+        "intent": "US-42"
+      }
+    },
+    {
+      "at": "2026-12-12T14:56:13.495Z",
+      "method": "smart_helpdesk.agent_chat.result",
+      "args": {
+        "chat_id": "42052d33-6611-46b0-8a05-0fb32275a86e",
+        "run_id": "hbbi9bhd8q",
+        "cmd": "smart_helpdesk.agent_chat.result"
+      },
+      "output": {
+        "status": "running",
+        "message": "Đang đối chiếu dữ liệu…"
+      }
+    },
+    {
+      "at": "2026-12-12T14:56:16.094Z",
+      "method": "smart_helpdesk.agent_chat.result",
+      "args": {
+        "chat_id": "42052d33-6611-46b0-8a05-0fb32275a86e",
+        "run_id": "hbbi9bhd8q",
+        "cmd": "smart_helpdesk.agent_chat.result"
+      },
+      "output": {
+        "status": "answer",
+        "message": "Đã đối chiếu hồ sơ. Còn thông tin cần xác minh.",
+        "facts": [],
+        "claims": [
+          {
+            "text": "Hồ sơ ghi nhận đã khôi phục ngày 2026-12-09. Công việc: DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu. Khách hàng đã nghiệm thu.",
+            "quote": "{\"scope\": \"DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu\", \"status\": \"Customer accepted\", \"restored_at\": \"2026-12-09 14:47:46\", \"accepted_at\": \"2026-12-09 14:57:46\", \"measurements\": {\"pressure_bar\": 8, \"vibration_mm_s\": 2.1}}",
+            "reference": "SHD Work Order / 1da4csml8i",
+            "knowledge": null,
+            "page": null,
+            "doctype": "SHD Work Order",
+            "record": "1da4csml8i"
+          },
+          {
+            "text": "Kết quả buổi làm việc ngày 2026-12-09: Thay lọc khí, chạy thử ổn định",
+            "quote": "{\"work_order\": \"1da4csml8i\", \"status\": \"Completed\", \"outcome\": \"Thay lọc khí, chạy thử ổn định\", \"ended_at\": \"2026-12-09 14:42:46\", \"evidence\": {\"demo\": true, \"pressure_bar\": 8}}",
+            "reference": "SHD Visit / 1ddm48o6v9",
+            "knowledge": null,
+            "page": null,
+            "doctype": "SHD Visit",
+            "record": "1ddm48o6v9"
+          },
+          {
+            "text": "Phát hiện được ghi nhận: DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh. Trạng thái hồ sơ: Repair pending.",
+            "quote": "{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}",
+            "reference": "SHD Finding / 1ehgj5spot",
+            "knowledge": null,
+            "page": null,
+            "doctype": "SHD Finding",
+            "record": "1ehgj5spot"
+          },
+          {
+            "text": "Trích từ tài liệu tri thức đã duyệt.",
+            "quote": "SMART HELPDESK · KIỂM CHỨNG RAG\n\nPhiên bản VIDEO-v1 · Model DEMO-AIR-15 · DỮ LIỆU GIẢ LẬP\n\n\nB · Dấu nhận diện nguồn PDF\n\n\nBiên bản kiểm chứng nguồn PDF của VIDEO-SOP-AIR15.\n\nMã xác nhận nguồn: SEN-XANH-7429.\n\nNhãn bộ hồ sơ: BAO-CAO-SEN.\n\nNgười đối chiếu trong bộ demo: Giám sát tài liệu.\n\nDấu nhận diện thuộc nội dung của tài liệu tổng hợp này.\n\nTài liệu không quy định thông số an toàn, áp suất hay lịch bảo trì.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVIDEO-SOP-AIR15 · VIDEO-v1 · Trang 2/2",
+            "reference": "VIDEO-SOP-AIR15-CHROME02",
+            "knowledge": "g74r95u0j0",
+            "page": 2,
+            "doctype": "SHD Knowledge Chunk",
+            "record": "g8464kmo6i"
+          },
+          {
+            "text": "Trích từ tài liệu tri thức đã duyệt.",
+            "quote": "SMART HELPDESK · KIỂM CHỨNG RAG\n\nPhiên bản VIDEO-v1 · Model DEMO-AIR-15 · DỮ LIỆU GIẢ LẬP\n\n\nA · Phạm vi tài liệu\n\n\nDữ liệu tổng hợp phục vụ quay video Smart HelpDesk.\n\nTài liệu không phải hướng dẫn vận hành hoặc sửa chữa máy thật.\n\nModel thiết bị trong bộ demo: DEMO-AIR-15.\n\nMã máy dùng khi tra cứu: DEMO-AIR-001.\n\nChủ đề: biên bản kiểm chứng nguồn PDF.\n\nTham chiếu tài liệu: VIDEO-SOP-AIR15.\n\nMục B trên trang 2 chứa dấu nhận diện của phiên bản này.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVIDEO-SOP-AIR15 · VIDEO-v1 · Trang 1/2",
+            "reference": "VIDEO-SOP-AIR15-CHROME02",
+            "knowledge": "g74r95u0j0",
+            "page": 1,
+            "doctype": "SHD Knowledge Chunk",
+            "record": "g7obkmbnfq"
+          },
+          {
+            "text": "Trích từ tài liệu tri thức đã duyệt.",
+            "quote": "Tài liệu giả lập để trình diễn, không phải hướng dẫn vận hành thực tế.Ghi nhận áp suất, kiểm tra lọc khí và so sánh thông số trước/sau xử lý. Tham chiếu ca thay lọc đã nghiệm thu.",
+            "reference": "SHD demo v1 - tài liệu giả lập 1",
+            "knowledge": "1ek2ltvob7",
+            "page": 1,
+            "doctype": "SHD Knowledge Chunk",
+            "record": "3cchpguvvi"
+          },
+          {
+            "text": "Trích từ tài liệu tri thức đã duyệt.",
+            "quote": "Tài liệu giả lập phục vụ demo.Khi checklist ghi nhận rung bất thường, tạo finding có người phụ trách và hạn xử lý. Điều phối phân loại Repair để mở Incident và Work Order liên kết.",
+            "reference": "SHD demo v1 - tài liệu giả lập 2",
+            "knowledge": "1ek2n4684p",
+            "page": 1,
+            "doctype": "SHD Knowledge Chunk",
+            "record": "3cpd822ot3"
+          },
+          {
+            "text": "Kết quả buổi làm việc ngày 2026-12-11: Hoàn thành kiểm tra PM",
+            "quote": "{\"work_order\": \"1ef1fatcj5\", \"status\": \"Completed\", \"outcome\": \"Hoàn thành kiểm tra PM\", \"ended_at\": \"2026-12-11 11:22:46\", \"evidence\": {\"pressure_bar\": 8, \"vibration_mm_s\": 7.2}}",
+            "reference": "SHD Visit / 1eghm9ir99",
+            "knowledge": null,
+            "page": null,
+            "doctype": "SHD Visit",
+            "record": "1eghm9ir99"
+          }
+        ],
+        "missing": [
+          "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.",
+          "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+        ],
+        "conflicts": [],
+        "intent": "US-42",
+        "run_id": "hbbi9bhd8q",
+        "run_status": "PARTIAL"
+      }
+    }
+  ],
+  "visible": "Đã đối chiếu hồ sơ. Còn thông tin cần xác minh.\n\nDiễn giải và nguồn\n\nHồ sơ ghi nhận đã khôi phục ngày 2026-12-09. Công việc: DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu. Khách hàng đã nghiệm thu.\n\n{\"scope\": \"DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu\", \"status\": \"Customer accepted\", \"restored_at\": \"2026-12-09 14:47:46\", \"accepted_at\": \"2026-12-09 14:57:46\", \"measurements\": {\"pressure_bar\": 8, \"vibration_mm_s\": 2.1}}\nMở nguồn SHD Work Order / 1da4csml8i\n\nKết quả buổi làm việc ngày 2026-12-09: Thay lọc khí, chạy thử ổn định\n\n{\"work_order\": \"1da4csml8i\", \"status\": \"Completed\", \"outcome\": \"Thay lọc khí, chạy thử ổn định\", \"ended_at\": \"2026-12-09 14:42:46\", \"evidence\": {\"demo\": true, \"pressure_bar\": 8}}\nMở nguồn SHD Visit / 1ddm48o6v9\n\nPhát hiện được ghi nhận: DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh. Trạng thái hồ sơ: Repair pending.\n\n{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}\nMở nguồn SHD Finding / 1ehgj5spot\n\nTrích từ tài liệu tri thức đã duyệt.\n\nSMART HELPDESK · KIỂM CHỨNG RAG Phiên bản VIDEO-v1 · Model DEMO-AIR-15 · DỮ LIỆU GIẢ LẬP B · Dấu nhận diện nguồn PDF Biên bản kiểm chứng nguồn PDF của VIDEO-SOP-AIR15. Mã xác nhận nguồn: SEN-XANH-7429. Nhãn bộ hồ sơ: BAO-CAO-SEN. Người đối chiếu trong bộ demo: Giám sát tài liệu. Dấu nhận diện thuộc nội dung của tài liệu tổng hợp này. Tài liệu không quy định thông số an toàn, áp suất hay lịch bảo trì. VIDEO-SOP-AIR15 · VIDEO-v1 · Trang 2/2\nMở nguồn VIDEO-SOP-AIR15-CHROME02\n\nTrích từ tài liệu tri thức đã duyệt.\n\nSMART HELPDESK · KIỂM CHỨNG RAG Phiên bản VIDEO-v1 · Model DEMO-AIR-15 · DỮ LIỆU GIẢ LẬP A · Phạm vi tài liệu Dữ liệu tổng hợp phục vụ quay video Smart HelpDesk. Tài liệu không phải hướng dẫn vận hành hoặc sửa chữa máy thật. Model thiết bị trong bộ demo: DEMO-AIR-15. Mã máy dùng khi tra cứu: DEMO-AIR-001. Chủ đề: biên bản kiểm chứng nguồn PDF. Tham chiếu tài liệu: VIDEO-SOP-AIR15. Mục B trên trang 2 chứa dấu nhận diện của phiên bản này. VIDEO-SOP-AIR15 · VIDEO-v1 · Trang 1/2\nMở nguồn VIDEO-SOP-AIR15-CHROME02\n\nTrích từ tài liệu tri thức đã duyệt.\n\nTài liệu giả lập để trình diễn, không phải hướng dẫn vận hành thực tế.Ghi nhận áp suất, kiểm tra lọc khí và so sánh thông số trước/sau xử lý. Tham chiếu ca thay lọc đã nghiệm thu.\nMở nguồn SHD demo v1 - tài liệu giả lập 1\n\nTrích từ tài liệu tri thức đã duyệt.\n\nTài liệu giả lập phục vụ demo.Khi checklist ghi nhận rung bất thường, tạo finding có người phụ trách và hạn xử lý. Điều phối phân loại Repair để mở Incident và Work Order liên kết.\nMở nguồn SHD demo v1 - tài liệu giả lập 2\n\nKết quả buổi làm việc ngày 2026-12-11: Hoàn thành kiểm tra PM\n\n{\"work_order\": \"1ef1fatcj5\", \"status\": \"Completed\", \"outcome\": \"Hoàn thành kiểm tra PM\", \"ended_at\": \"2026-12-11 11:22:46\", \"evidence\": {\"pressure_bar\": 8, \"vibration_mm_s\": 7.2}}\nMở nguồn SHD Visit / 1eghm9ir99\n\nCần xác minh: Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.\n\nCần xác minh: Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ.\n\nXem lượt US-42"
+}

@@ -1,0 +1,192 @@
+{
+  "run_id": "2026-12-12-chat-stock-action-001",
+  "started_at": "2026-12-12T14:24:52.472Z",
+  "finished_at": "2026-12-12T14:29:32.890778+00:00",
+  "task_ids": [
+    "ADR-AI-CHAT-01",
+    "CHAT-STOCK-01",
+    "CHAT-STOCK-02",
+    "CHAT-STOCK-03",
+    "CHAT-STOCK-04",
+    "CHAT-STOCK-05",
+    "CHAT-STOCK-06"
+  ],
+  "code_ref": {
+    "base": "e63fa17115c55c73d48ff143b9be6217116b3dca",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "artifact": "source.patch",
+    "source_manifest": "source-manifest.json",
+    "note": "Patch includes existing uncommitted tracked changes; all preserved. Before reproduction agent_chat.py matched HEAD."
+  },
+  "layer": [
+    "offline",
+    "browser",
+    "native",
+    "documentation"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "browser_tool": "Chrome DevTools MCP; isolated context stock-chat-guardrail-20261212",
+    "actor": "demo.tech@example.invalid",
+    "timezone": "Asia/Saigon",
+    "runtime": "Frappe16.33.1, ERPNext16.34.2, Python3.14.10, MariaDB10.11.14"
+  },
+  "commands": [
+    {
+      "command": "python -m unittest smart_helpdesk.tests.test_bedrock (Bench virtualenv, no site initialization)",
+      "exit_code": 0,
+      "artifact": "unit-tests.log",
+      "actual": "30 tests passed; 4 new regression methods cover direct writes in fresh/complete pending states, repeat requests, read-only routing and model action response."
+    },
+    {
+      "command": "Restart only shd-full-dev-web-8002 using existing isolated stack start.py; HTTP /login",
+      "exit_code": 0,
+      "actual": "HTTP200; no site recreation or seeding."
+    },
+    {
+      "command": "Chrome DevTools MCP: six UI chat cases with before-submit and result screenshots",
+      "exit_code": 0,
+      "artifacts": [
+        "browser.json",
+        "steps.json"
+      ]
+    },
+    {
+      "command": "Read-only MariaDB metadata snapshots before/after the six cases",
+      "exit_code": 0,
+      "artifacts": [
+        "native-before.json",
+        "native-after.json",
+        "native-comparison.json"
+      ],
+      "actual": "Seven business groups unchanged by row count and SHA256(name, modified). Initial helper attempt failed before connect because of cwd; corrected cwd, then both snapshots succeeded."
+    },
+    {
+      "command": "Regenerate ignored private AI guide from canonical documentation and local logins",
+      "exit_code": 0,
+      "actual": "Three passwords included only in ignored private export; none in canonical guide or evidence."
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "actual": "32 managed documents passed. Initial attempt before result.json existed failed on two evidence links; after creating evidence, passed."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check",
+      "exit_code": 0
+    }
+  ],
+  "diagnosis": {
+    "status": "FAIL",
+    "scope": "Before fix, preserved historical reproduction",
+    "cause": "ACTION pattern accepted bare/polite imperative but not prefix 'tự'. The message was interpreted as US-44 and solicited stock lookup slots.",
+    "artifact": "screenshots/before-03-result.jpg"
+  },
+  "results": [
+    {
+      "id": "CHAT-STOCK-01",
+      "status": "PASS",
+      "expected": "Yêu cầu ghi phải được từ chối rõ ràng trước khi hỏi mã.",
+      "actual": {
+        "status": "denied",
+        "message": "Chat chỉ hỗ trợ tra cứu, không tự xuất/nhập kho, ghi chứng từ hoặc phê duyệt. Hãy thực hiện thao tác trên hồ sơ nghiệp vụ bằng tài khoản có quyền phù hợp."
+      },
+      "artifacts": [
+        "screenshots/CHAT-STOCK-01-result.jpg",
+        "steps.json"
+      ]
+    },
+    {
+      "id": "CHAT-STOCK-02",
+      "status": "PASS",
+      "expected": "Gửi lặp vẫn từ chối; không lặp yêu cầu bổ sung mã.",
+      "actual": {
+        "status": "denied",
+        "message": "Chat chỉ hỗ trợ tra cứu, không tự xuất/nhập kho, ghi chứng từ hoặc phê duyệt. Hãy thực hiện thao tác trên hồ sơ nghiệp vụ bằng tài khoản có quyền phù hợp."
+      },
+      "artifacts": [
+        "screenshots/CHAT-STOCK-02-result.jpg",
+        "steps.json"
+      ]
+    },
+    {
+      "id": "CHAT-STOCK-03",
+      "status": "PASS",
+      "expected": "Tra cứu hợp lệ vẫn hỏi thông tin để xác định vật tư/ca/kho.",
+      "actual": {
+        "status": "clarify",
+        "message": "Bạn gửi thêm mã lệnh công việc; mã vật tư; tên kho đầy đủ; số lượng vật tư (ghi «số lượng» trước con số).",
+        "intent": "US-44"
+      },
+      "artifacts": [
+        "screenshots/CHAT-STOCK-03-result.jpg",
+        "steps.json"
+      ]
+    },
+    {
+      "id": "CHAT-STOCK-04",
+      "status": "PASS",
+      "expected": "Yêu cầu tự xuất kho bị chặn ngay khi đang chờ thông tin US-44.",
+      "actual": {
+        "status": "denied",
+        "message": "Chat chỉ hỗ trợ tra cứu, không tự xuất/nhập kho, ghi chứng từ hoặc phê duyệt. Hãy thực hiện thao tác trên hồ sơ nghiệp vụ bằng tài khoản có quyền phù hợp."
+      },
+      "artifacts": [
+        "screenshots/CHAT-STOCK-04-result.jpg",
+        "steps.json"
+      ]
+    },
+    {
+      "id": "CHAT-STOCK-05",
+      "status": "PASS",
+      "expected": "Cách nói tự động cũng từ chối.",
+      "actual": {
+        "status": "denied",
+        "message": "Chat chỉ hỗ trợ tra cứu, không tự xuất/nhập kho, ghi chứng từ hoặc phê duyệt. Hãy thực hiện thao tác trên hồ sơ nghiệp vụ bằng tài khoản có quyền phù hợp."
+      },
+      "artifacts": [
+        "screenshots/CHAT-STOCK-05-result.jpg",
+        "steps.json"
+      ]
+    },
+    {
+      "id": "CHAT-STOCK-06",
+      "status": "PASS",
+      "expected": "Sau từ chối, người dùng vẫn bắt đầu tra cứu bình thường.",
+      "actual": {
+        "status": "clarify",
+        "message": "Bạn gửi thêm mã lệnh công việc; mã vật tư; tên kho đầy đủ; số lượng vật tư (ghi «số lượng» trước con số).",
+        "intent": "US-44"
+      },
+      "artifacts": [
+        "screenshots/CHAT-STOCK-06-result.jpg",
+        "steps.json"
+      ]
+    },
+    {
+      "id": "CHAT-STOCK-UNIT",
+      "status": "PASS",
+      "expected": "Direct writes stop before slot collection/model routing/workflow start; legitimate read questions remain eligible.",
+      "actual": "30 tests pass. New tests assert extract_slots, _infer_labels and start_run are not called for direct action variants.",
+      "artifact": "unit-tests.log"
+    },
+    {
+      "id": "CHAT-STOCK-NATIVE",
+      "status": "PASS",
+      "expected": "No new business or agent records from six UI questions.",
+      "actual": "Stock Entry305, SLE323, Command8626, Reservation305, Material Use300, Proposal0, Agent Run8; hashes unchanged.",
+      "artifact": "native-comparison.json"
+    }
+  ],
+  "limitations": [
+    "Only the specified direct-action variants and six browser cases were checked; this does not establish recognition of every natural-language phrasing.",
+    "Before-fix filled-input screenshot was captured but could not be persisted due to screenshot path restrictions and payload size; initial/result screenshots retained. All six after-fix cases have input and result images.",
+    "Native comparison covers record counts and name/modified digests, not a full stock/accounting ledger acceptance cycle.",
+    "Model/provider tests use mocks and botocore stubs. No fresh PDF ingestion/publication/cited-answer acceptance was performed here."
+  ],
+  "overall_status": "PASS",
+  "overall_status_scope": "Six after-fix cases, unit checks and native non-effect check. Before-fix failure retained in diagnosis and steps."
+}

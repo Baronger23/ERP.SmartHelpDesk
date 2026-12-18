@@ -96,6 +96,7 @@ def get_run(run_id):
             }
     result={"name":run.name,"intent":run.intent,"objective":run.objective,"actor":run.actor,"status":run.status,
         "state_version":run.state_version,"next_step":run.next_step,"plan":data(run.plan),"counters":data(run.counters),
+        "planning":(data(run.details) or {}).get("planning", []) if source_access else [],
         "resumes":run.resumes,"error_code":run.error_code,"created":str(run.creation),"source_access_current":source_access,
         "execution_mode":(data(run.context) or {}).get("execution_mode","queued"),
         "worker_active":bool(run.lease_until and get_datetime(run.lease_until)>now_datetime()),

@@ -1,6 +1,6 @@
 # Smart HelpDesk — documentation home
 
-Status: Active | Scope: whole product | Updated: 2026-11-30
+Status: Active | Scope: whole product | Updated: 2026-12-12
 
 Đây là điểm vào duy nhất để tìm tài liệu đang được duy trì. Bộ tài liệu là nền
 để agent hiểu sản phẩm, quyết định, triển khai, kiểm chứng và bàn giao qua nhiều
@@ -27,6 +27,7 @@ phiên làm việc. Không cần đọc mọi file hoặc lịch sử chat trư�
 | Schema và mẫu API | [Contract nhóm](implementation/contract_tich_hop_nhom_3_nguoi.md), [IC-02](implementation/contracts/IC-02/README.md), [AI-1](implementation/ai1_erp_context.md) | Contract thực thi phải được version; mẫu không phải bằng chứng runtime. |
 | Cài/chạy/kiểm thử/phục hồi | [Operations index](operations/README.md) | Trỏ tới hướng dẫn vận hành hiện có; không duy trì hai bản lệnh cài. |
 | Tự kiểm thử trên giao diện | [Hướng dẫn thao tác M01–M10, Portal và AI](implementation/demo_giao_dien_tung_buoc.md) | Tài khoản, đường dẫn, ca thành công, ca bị chặn và đối chiếu chứng từ. |
+| Học, thuyết trình và quay demo AI Agent | [Kiến thức AI Agent, chatbot, RAG và kịch bản kiểm](implementation/huong_dan_chay_va_demo_ai_v3.md) | Harness, vector/MariaDB/pgvector, cosine/BM25, lời thuyết trình, thao tác theo vai trò, PDF, guardrail và phê duyệt. |
 | Kết quả đã kiểm chứng | [Evidence convention](evidence/README.md), report run có metadata | Giữ từng lần chạy và giới hạn, không ghi đè lịch sử. |
 | Chia kiểm thử browser cho Muse | [Testing rule](governance/testing.md), [phiếu C](delivery/c01-c06/muse.md) | Một gói theo batch, input thật và mẫu kết quả; không phải gửi DOM sau từng click. |
 | UI và design tokens | [DESIGN.md](../DESIGN.md) | Dùng trong Desk hiện có; không tạo một frontend riêng chỉ vì có bộ token. |

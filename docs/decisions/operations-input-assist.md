@@ -209,6 +209,13 @@ ngoài scope bị chặn; M10 giới hạn manager, dispatcher không đọc tab
 Audit list có các trường nhận diện/thời điểm, không trả payload command/event.
 Khách và Guest bị chặn. Contract đọc nằm trong thiết kế UI/UX.
 
+Bổ sung12/12 theo ảnh lỗi M01 của người dùng: nhãn được xuống dòng nhưng
+native `.item-anchor` cao28px làm chữ vượt hàng. Giữ nhãn đầy đủ và chiều
+rộng sidebar hiện có; link trong sidebar expanded dùng height auto, min-height
+42px, padding dọc8px và icon không co. Không chọn tăng rộng toàn sidebar hoặc
+thu nhỏ chữ để giấu lỗi. Tăng phiên bản CSS; kiểm containment/chồng hàng trên
+browser ở M01/M03, desktop hẹp và mật độ hiển thị125% (khác browser zoom).
+
 Sidebar đổi Home/M01/M10 sang Page và bỏ bốn mục Page trùng đã nhận diện theo
 cặp nhãn/đích chuẩn. Các tùy chỉnh khác giữ nguồn Workspace/Sidebar hiện có.
 Đường `/desk/smart-helpdesk` được router chuyển một lần tới Home mới. Các vai

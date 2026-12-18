@@ -3,7 +3,7 @@ frappe.ready(async()=>{
   const ui=SHD,form=document.querySelector('#agent-form'),message=document.querySelector('#agent-message'),result=document.querySelector('#agent-result');
   let catalog,runId,timer,mode='queued',request=null,renderedSignature=null,pendingAction=false,readSequence=0;
   const requirements={'US-41':['request_id'],'US-42':['equipment_code'],'US-43':['work_order_id','starts_at','ends_at','required_skill'],'US-44':['work_order_id','item_code','warehouse_id','quantity'],'US-45':['work_order_id','item_code','warehouse_id','quantity'],'US-46':['pm_occurrence_id'],'US-47':['work_order_id'],'US-48':['snapshot_id']};
-  const titles={CREATED:'Đã tạo kế hoạch',RUNNING:'Đang xử lý',WAITING_APPROVAL:'Chờ phê duyệt',COMPLETED:'Hoàn thành',PARTIAL:'Có kết quả, còn thông tin cần xác minh',BLOCKED:'Chưa đủ điều kiện tiếp tục',FAILED:'Lượt xử lý gặp lỗi',CANCELLED:'Đã hủy'};
+  const titles={CREATED:'Đã khởi tạo',RUNNING:'Đang xử lý',WAITING_APPROVAL:'Chờ phê duyệt',COMPLETED:'Hoàn thành',PARTIAL:'Có kết quả, còn thông tin cần xác minh',BLOCKED:'Chưa đủ điều kiện tiếp tục',FAILED:'Lượt xử lý gặp lỗi',CANCELLED:'Đã hủy'};
   const tools={resolve_equipment:'Xác định thiết bị',get_service_context:'Đọc công việc',get_entitlement_snapshot:'Kiểm tra quyền lợi',get_work_history:'Đọc lịch sử',search_approved_knowledge:'Tìm tri thức đã duyệt',verify_compatibility:'Kiểm tra tương thích',get_available_stock:'Kiểm tra tồn khả dụng',get_open_supply:'Kiểm tra hàng đang đặt',get_eligible_technicians:'Kiểm tra kỹ năng và lịch',get_pm_findings:'Đọc bất thường PM',get_charge_reconciliation:'Đối chiếu khoản phí',get_operational_risks:'Phân tích kỳ báo cáo',MODEL_FINALIZE:'Tổng hợp và kiểm nguồn',prepare_proposal:'Chuẩn bị đề nghị',commit_approved_proposal:'Lưu nháp đã duyệt',get_command_outcome:'Đối chiếu biên nhận đã ghi'};
   const examples={
     'US-41':'Tóm tắt yêu cầu và gợi ý cách phân loại.',
@@ -45,7 +45,15 @@ frappe.ready(async()=>{
     node.removeAttribute('aria-busy');
   }
   async function refresh(){catalog=await ui.call('smart_helpdesk.agent_api.catalog',{},'GET');history();}
-  async function start(selectedMode){if(!form.reportValidity())return;const intent=form.elements.intent.value,inputs={};for(const key of requirements[intent]){inputs[key]=form.elements[key].value;if(['starts_at','ends_at'].includes(key))inputs[key]=ui.iso(inputs[key]);}inputs.create_proposal=form.elements.create_proposal.checked;const signature=JSON.stringify({intent,inputs,objective:form.elements.objective.value,mode:selectedMode});if(!request||request.signature!==signature)request={signature,key:crypto.randomUUID()};form.querySelectorAll('button').forEach(b=>b.disabled=true);message.textContent='Đang tạo lượt xử lý…';try{const output=await ui.call('smart_helpdesk.agent_runtime.start_run',{intent,objective:form.elements.objective.value,inputs:JSON.stringify(inputs),request_key:request.key,mode:selectedMode});request=null;mode=selectedMode;await openRun(output.run_id,true);await refresh();message.textContent='Đã tạo lượt xử lý.';}catch(error){message.textContent=ui.error(error);}finally{form.querySelectorAll('button').forEach(b=>b.disabled=false);}}
+  async function start(selectedMode){
+    if(!form.reportValidity())return;
+    clearTimeout(timer);
+    readSequence++;
+    runId=null;
+    renderedSignature=null;
+    result.replaceChildren();
+    document.querySelectorAll('#agent-history [aria-current]').forEach(item=>item.removeAttribute('aria-current'));
+    const intent=form.elements.intent.value,inputs={};for(const key of requirements[intent]){inputs[key]=form.elements[key].value;if(['starts_at','ends_at'].includes(key))inputs[key]=ui.iso(inputs[key]);}inputs.create_proposal=form.elements.create_proposal.checked;const signature=JSON.stringify({intent,inputs,objective:form.elements.objective.value,mode:selectedMode});if(!request||request.signature!==signature)request={signature,key:crypto.randomUUID()};form.querySelectorAll('button').forEach(b=>b.disabled=true);message.textContent='Đang tạo lượt xử lý…';try{const output=await ui.call('smart_helpdesk.agent_runtime.start_run',{intent,objective:form.elements.objective.value,inputs:JSON.stringify(inputs),request_key:request.key,mode:selectedMode});request=null;mode=selectedMode;await openRun(output.run_id,true);await refresh();message.textContent='Đã tạo lượt xử lý.';}catch(error){message.textContent=ui.error(error);}finally{form.querySelectorAll('button').forEach(b=>b.disabled=false);}}
   async function openRun(id, moveFocus=false){
     if(runId!==id)renderedSignature=null;
     runId=id;
@@ -153,6 +161,11 @@ frappe.ready(async()=>{
       if(proposal.can_review&&['Pending','Approved'].includes(proposal.approval_status)){const review=document.createElement('form');const label=ui.el('label',null,'shd-check'),check=document.createElement('input');check.type='checkbox';check.required=true;label.append(check,ui.el('span','Tôi đã kiểm tra đúng nội dung, số lượng, nguồn và phạm vi của đề nghị này.'));const reasonLabel=ui.el('label','Lý do quyết định'),reason=document.createElement('textarea');reason.required=true;reason.maxLength=1000;reasonLabel.append(reason);review.append(label,reasonLabel);for(const [decision,title] of proposal.approval_status==='Pending'?[['Approve','Duyệt đề nghị'],['Reject','Từ chối đề nghị']]:[['Revoke','Thu hồi phê duyệt']])review.append(ui.button(title,()=>{if(review.reportValidity())action('smart_helpdesk.agent_proposals.decide',{proposal_id:proposal.name,binding_hash:proposal.binding_hash,decision,reason:reason.value});},decision!=='Approve'));section.append(review);}result.append(section);}
     if(run.receipt){const receipt=run.receipt;result.append(ui.el('h3','Đã lưu chứng từ nháp'),ui.el('p','Một lần ghi nhận · docstatus = '+receipt.docstatus),ui.link('Mở '+receipt.doctype+' '+receipt.document_id,'/desk/'+receipt.doctype.toLowerCase().replaceAll(' ','-')+'/'+encodeURIComponent(receipt.document_id)));}
     const trace=document.createElement('details');trace.open=true;trace.append(ui.el('summary','Các bước và tiến độ'));const list=ui.el('ol');const recorded=new Map(run.steps.map(step=>[step.step_id,step]));
+    for(const decision of run.planning||[]){
+      const actor=decision.by==='policy'?'Kiểm tra bắt buộc theo quy định':'AI chọn';
+      const choice=decision.reads.length?actor+' '+decision.reads.map(name=>tools[name]||name).join(' → '):'AI kết thúc tra cứu';
+      trace.append(ui.el('p','Sau bước '+decision.after_step+' · '+choice,'shd-muted'));
+    }
     const ordered=(run.plan?.steps||[]).map(step=>recorded.get(step.step_id)||{...step,status:'Chưa chạy',attempts:0});
     const finalizer=recorded.get('answer-v1');
     if(finalizer){
@@ -161,7 +174,7 @@ frappe.ready(async()=>{
     }
     const reconciler=recorded.get('reconcile-draft');
     if(reconciler)ordered.splice(Math.max(0,ordered.findIndex(step=>step.tool==='commit_approved_proposal')),0,reconciler);
-    for(const step of ordered){const item=ui.el('li');item.append(ui.el('strong',tools[step.tool]||step.tool),ui.el('span',' — '+step.status+' · '+step.attempts+' lượt thử'));if(step.error_code)item.append(ui.el('p',step.error_code,'shd-error'));const detail=document.createElement('details');detail.append(ui.el('summary','Xem dữ liệu của bước'),ui.el('pre',JSON.stringify(step.observation,null,2)));item.append(detail);list.append(item);}trace.append(list,ui.el('p','Đã thực hiện '+run.counters.steps+'/12 bước · '+run.counters.tool_attempts+'/16 lượt công cụ · '+run.counters.model_turns+'/6 lượt tổng hợp · '+run.counters.tokens+'/12000 token · '+run.resumes+'/3 lần tiếp tục','shd-muted'));result.append(trace);
+    for(const step of ordered){const item=ui.el('li');item.append(ui.el('strong',tools[step.tool]||step.tool),ui.el('span',' — '+step.status+' · '+step.attempts+' lượt thử'));if(step.error_code)item.append(ui.el('p',step.error_code,'shd-error'));const detail=document.createElement('details');detail.append(ui.el('summary','Xem dữ liệu của bước'),ui.el('pre',JSON.stringify(step.observation,null,2)));item.append(detail);list.append(item);}trace.append(list,ui.el('p','Đã thực hiện '+run.counters.steps+'/12 bước · '+run.counters.tool_attempts+'/16 lượt công cụ · '+run.counters.model_turns+'/6 lượt gọi mô hình · '+run.counters.tokens+'/12000 token · '+run.resumes+'/3 lần tiếp tục','shd-muted'));result.append(trace);
   }
   form.addEventListener('submit',event=>{event.preventDefault();start('queued');});form.elements.intent.addEventListener('change',showFields);document.querySelector('#plan-only').addEventListener('click',()=>start('manual'));document.querySelector('#refresh-runs').addEventListener('click',()=>refresh().catch(e=>message.textContent=ui.error(e)));
   try{await refresh();fillOptions();form.querySelectorAll('button').forEach(button=>button.disabled=!catalog.intents.length);const id=new URLSearchParams(location.search).get('run');if(id)await openRun(id);}catch(error){message.textContent=ui.error(error);}

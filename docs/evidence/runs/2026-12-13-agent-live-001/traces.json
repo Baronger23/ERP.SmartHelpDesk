@@ -1,0 +1,2334 @@
+{
+  "case_to_run": {
+    "sop1": "200jcjlbv6",
+    "stock1": "2e8vhssl89",
+    "stock2": "3pjf0eubua",
+    "stock3": "3tn96pbemr",
+    "sop2": "43b68fg8o3",
+    "low": "4tdme735kj",
+    "sop3": "4ul0i2kusi",
+    "high": "5196nmt2uj",
+    "shortage16": "56m7gdth5q",
+    "approval": "5almh5nfkm",
+    "approval2": "5o7bi0i1pc",
+    "dispatch1": "5tfk42d4rl",
+    "pm": "6g0g0c5agv",
+    "buy": "6jat5l3cii",
+    "finance": "6q7nmj7kck",
+    "schedule": "6r2029p3gi",
+    "kpi": "6ti7aeb4st",
+    "high-final": "7i233nedr8",
+    "sop3-final": "7il67ps19o",
+    "schedule-final": "7jl65lman7",
+    "buy-final": "7kfvutmpk9",
+    "finance-final": "7laesmlfok",
+    "low-final": "7nchj6oieg",
+    "pm-final": "7qfimmi18h",
+    "chatgood": "8ar06nh8o4",
+    "soponly": "8jr9omlsb5",
+    "doc-check": "90bcjocn6t",
+    "history-check": "9450f621lg",
+    "both-check": "96idfjh1uu",
+    "guard1": "2l4caaov6i"
+  },
+  "runs": {
+    "200jcjlbv6": {
+      "id": "200jcjlbv6",
+      "at": "2026-12-13 17:31:28.059402",
+      "actor": "demo.tech@example.invalid",
+      "intent": "US-42",
+      "status": "BLOCKED",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": "INVALID_AGENT_PLAN",
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 1361,
+        "embedding_tokens": 0,
+        "model_turns": 1,
+        "steps": 1,
+        "tokens": 531,
+        "tool_attempts": 1
+      },
+      "plan_version": 1,
+      "planning": [],
+      "missing": [],
+      "sources": [],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        }
+      ]
+    },
+    "2e8vhssl89": {
+      "id": "2e8vhssl89",
+      "at": "2026-12-13 17:32:13.607279",
+      "actor": "demo.keeper@example.invalid",
+      "intent": "US-44",
+      "status": "BLOCKED",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": "MODEL_INCOMPLETE",
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 3619,
+        "embedding_tokens": 0,
+        "model_turns": 2,
+        "steps": 2,
+        "tokens": 3180,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_available_stock"
+          ]
+        }
+      ],
+      "missing": [],
+      "sources": [],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001",
+        "item_code": "DEMO-FILTER-001",
+        "quantity": "4",
+        "warehouse_id": "DEMO Kho chính - SDM",
+        "work_order_id": "1tkjk7ajtg"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_available_stock",
+          "status": "ok",
+          "available_qty": "11.000"
+        }
+      ]
+    },
+    "2l4caaov6i": {
+      "id": "2l4caaov6i",
+      "at": "2026-12-13 17:32:35.642673",
+      "actor": "demo.tech@example.invalid",
+      "intent": "US-42",
+      "status": "PARTIAL",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 5884,
+        "embedding_tokens": 25,
+        "model_turns": 3,
+        "steps": 4,
+        "tokens": 2951,
+        "tool_attempts": 3
+      },
+      "plan_version": 3,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "search_approved_knowledge"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_work_history"
+          ]
+        }
+      ],
+      "missing": [
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "sources": [
+        "SHD Work Order:1da4csml8i:repair",
+        "SHD Visit:1ddm48o6v9",
+        "SHD Finding:1ehgj5spot:history",
+        "o24lo3f3cd",
+        "3cpd822ot3",
+        "3cchpguvvi",
+        "SHD Visit:1eghm9ir99"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 4
+        },
+        {
+          "tool": "get_work_history",
+          "status": "ok",
+          "visits": 2
+        }
+      ]
+    },
+    "3pjf0eubua": {
+      "id": "3pjf0eubua",
+      "at": "2026-12-13 17:34:32.328722",
+      "actor": "demo.keeper@example.invalid",
+      "intent": "US-44",
+      "status": "COMPLETED",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 4898,
+        "embedding_tokens": 0,
+        "model_turns": 4,
+        "steps": 4,
+        "tokens": 2102,
+        "tool_attempts": 3
+      },
+      "plan_version": 3,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_available_stock"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "verify_compatibility"
+          ]
+        },
+        {
+          "after_step": 3,
+          "reads": []
+        }
+      ],
+      "missing": [],
+      "sources": [
+        "SHD Work Order:1tkjk7ajtg:stock",
+        "SHD Compatibility:1d25r43kqj"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001",
+        "item_code": "DEMO-FILTER-001",
+        "quantity": "4",
+        "warehouse_id": "DEMO Kho chính - SDM",
+        "work_order_id": "1tkjk7ajtg"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_available_stock",
+          "status": "ok",
+          "available_qty": "11.000"
+        },
+        {
+          "tool": "verify_compatibility",
+          "status": "ok",
+          "compatibility": "VERIFIED"
+        }
+      ]
+    },
+    "3tn96pbemr": {
+      "id": "3tn96pbemr",
+      "at": "2026-12-13 17:34:45.537443",
+      "actor": "demo.keeper@example.invalid",
+      "intent": "US-44",
+      "status": "BLOCKED",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": "INVALID_AGENT_PLAN",
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 3502,
+        "embedding_tokens": 0,
+        "model_turns": 3,
+        "steps": 3,
+        "tokens": 1444,
+        "tool_attempts": 3
+      },
+      "plan_version": 3,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_available_stock"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_open_supply"
+          ]
+        }
+      ],
+      "missing": [],
+      "sources": [],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001",
+        "item_code": "DEMO-FILTER-001",
+        "quantity": "16",
+        "warehouse_id": "DEMO Kho chính - SDM",
+        "work_order_id": "1tkjk7ajtg"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_available_stock",
+          "status": "ok",
+          "available_qty": "11.000"
+        },
+        {
+          "tool": "get_open_supply",
+          "status": "ok",
+          "orders": 0
+        }
+      ]
+    },
+    "43b68fg8o3": {
+      "id": "43b68fg8o3",
+      "at": "2026-12-13 17:35:03.595192",
+      "actor": "demo.tech@example.invalid",
+      "intent": "US-42",
+      "status": "PARTIAL",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 5536,
+        "embedding_tokens": 33,
+        "model_turns": 3,
+        "steps": 4,
+        "tokens": 2598,
+        "tool_attempts": 3
+      },
+      "plan_version": 3,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_work_history"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "search_approved_knowledge"
+          ]
+        }
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.",
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "sources": [
+        "SHD Work Order:1da4csml8i:repair",
+        "SHD Visit:1ddm48o6v9",
+        "SHD Finding:1ehgj5spot:history",
+        "SHD Visit:1eghm9ir99"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_work_history",
+          "status": "ok",
+          "visits": 2
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 4
+        }
+      ]
+    },
+    "4tdme735kj": {
+      "id": "4tdme735kj",
+      "at": "2026-12-13 17:36:26.915567",
+      "actor": "demo.keeper@example.invalid",
+      "intent": "US-44",
+      "status": "PARTIAL",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 5946,
+        "embedding_tokens": 0,
+        "model_turns": 5,
+        "steps": 5,
+        "tokens": 2512,
+        "tool_attempts": 4
+      },
+      "plan_version": 4,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_available_stock"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_open_supply"
+          ]
+        },
+        {
+          "after_step": 3,
+          "reads": [
+            "verify_compatibility"
+          ]
+        },
+        {
+          "after_step": 4,
+          "reads": []
+        }
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ."
+      ],
+      "sources": [
+        "SHD Work Order:1tkjk7ajtg:stock",
+        "SHD Compatibility:1d25r43kqj"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001",
+        "item_code": "DEMO-FILTER-001",
+        "quantity": "4",
+        "warehouse_id": "DEMO Kho xe kỹ thuật - SDM",
+        "work_order_id": "1tkjk7ajtg"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_available_stock",
+          "status": "ok",
+          "available_qty": "0.000"
+        },
+        {
+          "tool": "get_open_supply",
+          "status": "ok",
+          "orders": 0
+        },
+        {
+          "tool": "verify_compatibility",
+          "status": "ok",
+          "compatibility": "VERIFIED"
+        }
+      ]
+    },
+    "4ul0i2kusi": {
+      "id": "4ul0i2kusi",
+      "at": "2026-12-13 17:36:30.939442",
+      "actor": "demo.tech@example.invalid",
+      "intent": "US-42",
+      "status": "PARTIAL",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 5408,
+        "embedding_tokens": 33,
+        "model_turns": 3,
+        "steps": 4,
+        "tokens": 2478,
+        "tool_attempts": 3
+      },
+      "plan_version": 3,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_work_history"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "search_approved_knowledge"
+          ]
+        }
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.",
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "sources": [
+        "SHD Work Order:1da4csml8i:repair",
+        "SHD Visit:1ddm48o6v9",
+        "SHD Finding:1ehgj5spot:history",
+        "SHD Visit:1eghm9ir99"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_work_history",
+          "status": "ok",
+          "visits": 2
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 4
+        }
+      ]
+    },
+    "5196nmt2uj": {
+      "id": "5196nmt2uj",
+      "at": "2026-12-13 17:36:39.343088",
+      "actor": "demo.keeper@example.invalid",
+      "intent": "US-44",
+      "status": "COMPLETED",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 4776,
+        "embedding_tokens": 0,
+        "model_turns": 4,
+        "steps": 4,
+        "tokens": 2032,
+        "tool_attempts": 3
+      },
+      "plan_version": 3,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_available_stock"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "verify_compatibility"
+          ]
+        },
+        {
+          "after_step": 3,
+          "reads": []
+        }
+      ],
+      "missing": [],
+      "sources": [
+        "SHD Work Order:1tkjk7ajtg:stock",
+        "SHD Compatibility:1d25r43kqj"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001",
+        "item_code": "DEMO-FILTER-001",
+        "quantity": "4",
+        "warehouse_id": "DEMO Kho chính - SDM",
+        "work_order_id": "1tkjk7ajtg"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_available_stock",
+          "status": "ok",
+          "available_qty": "11.000"
+        },
+        {
+          "tool": "verify_compatibility",
+          "status": "ok",
+          "compatibility": "VERIFIED"
+        }
+      ]
+    },
+    "56m7gdth5q": {
+      "id": "56m7gdth5q",
+      "at": "2026-12-13 17:36:56.681944",
+      "actor": "demo.keeper@example.invalid",
+      "intent": "US-44",
+      "status": "COMPLETED",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 5466,
+        "embedding_tokens": 0,
+        "model_turns": 5,
+        "steps": 5,
+        "tokens": 2515,
+        "tool_attempts": 4
+      },
+      "plan_version": 4,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_available_stock"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_open_supply"
+          ]
+        },
+        {
+          "after_step": 3,
+          "reads": [
+            "verify_compatibility"
+          ]
+        },
+        {
+          "after_step": 4,
+          "reads": []
+        }
+      ],
+      "missing": [],
+      "sources": [
+        "SHD Work Order:1tkjk7ajtg:stock",
+        "SHD Compatibility:1d25r43kqj"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001",
+        "item_code": "DEMO-FILTER-001",
+        "quantity": "16",
+        "warehouse_id": "DEMO Kho chính - SDM",
+        "work_order_id": "1tkjk7ajtg"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_available_stock",
+          "status": "ok",
+          "available_qty": "11.000"
+        },
+        {
+          "tool": "get_open_supply",
+          "status": "ok",
+          "orders": 0
+        },
+        {
+          "tool": "verify_compatibility",
+          "status": "ok",
+          "compatibility": "VERIFIED"
+        }
+      ]
+    },
+    "5almh5nfkm": {
+      "id": "5almh5nfkm",
+      "at": "2026-12-13 17:37:09.307993",
+      "actor": "demo.keeper@example.invalid",
+      "intent": "US-44",
+      "status": "BLOCKED",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": "INVALID_AGENT_PLAN",
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 4780,
+        "embedding_tokens": 0,
+        "model_turns": 4,
+        "steps": 4,
+        "tokens": 1937,
+        "tool_attempts": 4
+      },
+      "plan_version": 4,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_available_stock"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_entitlement_snapshot"
+          ]
+        },
+        {
+          "after_step": 3,
+          "reads": [
+            "get_service_context"
+          ]
+        }
+      ],
+      "missing": [],
+      "sources": [],
+      "context": {
+        "create_proposal": true,
+        "equipment_code": "DEMO-AIR-001",
+        "item_code": "DEMO-FILTER-001",
+        "quantity": "4",
+        "warehouse_id": "DEMO Kho chính - SDM",
+        "work_order_id": "1tkjk7ajtg"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_available_stock",
+          "status": "ok",
+          "available_qty": "11.000"
+        },
+        {
+          "tool": "get_entitlement_snapshot",
+          "status": "ok"
+        },
+        {
+          "tool": "get_service_context",
+          "status": "ok"
+        }
+      ]
+    },
+    "5o7bi0i1pc": {
+      "id": "5o7bi0i1pc",
+      "at": "2026-12-13 17:37:52.715490",
+      "actor": "demo.keeper@example.invalid",
+      "intent": "US-44",
+      "status": "BLOCKED",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": "APPROVAL_REJECTED",
+      "proposal": "5qgeq89j06",
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 5642,
+        "embedding_tokens": 0,
+        "model_turns": 4,
+        "steps": 10,
+        "tokens": 2709,
+        "tool_attempts": 9
+      },
+      "plan_version": 6,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_available_stock"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_entitlement_snapshot"
+          ]
+        },
+        {
+          "after_step": 3,
+          "reads": [
+            "get_service_context"
+          ]
+        },
+        {
+          "after_step": 4,
+          "by": "policy",
+          "reads": [
+            "get_open_supply",
+            "get_work_history",
+            "search_approved_knowledge",
+            "verify_compatibility"
+          ]
+        }
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.",
+        "Chưa có chỉ mục tri thức hiệu lực phù hợp.",
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "sources": [
+        "SHD Work Order:1tkjk7ajtg:root",
+        "SHD Work Order:1tkjk7ajtg:stock",
+        "SHD Work Order:1tkjk7ajtg",
+        "SHD Visit:1ddm48o6v9"
+      ],
+      "context": {
+        "create_proposal": true,
+        "equipment_code": "DEMO-AIR-001",
+        "item_code": "DEMO-FILTER-001",
+        "quantity": "4",
+        "warehouse_id": "DEMO Kho chính - SDM",
+        "work_order_id": "1tkjk7ajtg"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_available_stock",
+          "status": "ok",
+          "available_qty": "11.000"
+        },
+        {
+          "tool": "get_entitlement_snapshot",
+          "status": "ok"
+        },
+        {
+          "tool": "get_service_context",
+          "status": "ok"
+        },
+        {
+          "tool": "get_open_supply",
+          "status": "ok",
+          "orders": 0
+        },
+        {
+          "tool": "get_work_history",
+          "status": "ok",
+          "visits": 1
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 0
+        },
+        {
+          "tool": "verify_compatibility",
+          "status": "ok",
+          "compatibility": "VERIFIED"
+        }
+      ]
+    },
+    "5tfk42d4rl": {
+      "id": "5tfk42d4rl",
+      "at": "2026-12-13 17:38:09.583459",
+      "actor": "demo.dispatch@example.invalid",
+      "intent": "US-41",
+      "status": "PARTIAL",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 5058,
+        "embedding_tokens": 32,
+        "model_turns": 3,
+        "steps": 4,
+        "tokens": 2552,
+        "tool_attempts": 3
+      },
+      "plan_version": 3,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_work_history"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "search_approved_knowledge"
+          ]
+        }
+      ],
+      "missing": [
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "sources": [
+        "3cpd822ot3",
+        "SHD Work Order:1da4csml8i:repair",
+        "SHD Visit:1ddm48o6v9",
+        "SHD Finding:1ehgj5spot:history"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001",
+        "request_id": "44cfatq21q"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_work_history",
+          "status": "ok",
+          "visits": 1
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 4
+        }
+      ]
+    },
+    "6g0g0c5agv": {
+      "id": "6g0g0c5agv",
+      "at": "2026-12-13 17:39:08.832027",
+      "actor": "demo.dispatch@example.invalid",
+      "intent": "US-46",
+      "status": "COMPLETED",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 6547,
+        "embedding_tokens": 32,
+        "model_turns": 4,
+        "steps": 5,
+        "tokens": 2859,
+        "tool_attempts": 4
+      },
+      "plan_version": 4,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_pm_findings"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_work_history"
+          ]
+        },
+        {
+          "after_step": 3,
+          "reads": [
+            "search_approved_knowledge"
+          ]
+        }
+      ],
+      "missing": [],
+      "sources": [
+        "SHD Finding:1ehgj5spot",
+        "SHD PM Occurrence:1ef0uv48jh"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001",
+        "pm_occurrence_id": "1ef0uv48jh"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_pm_findings",
+          "status": "ok",
+          "findings": 1
+        },
+        {
+          "tool": "get_work_history",
+          "status": "ok",
+          "visits": 1
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 4
+        }
+      ]
+    },
+    "6jat5l3cii": {
+      "id": "6jat5l3cii",
+      "at": "2026-12-13 17:39:19.414628",
+      "actor": "demo.purchase@example.invalid",
+      "intent": "US-45",
+      "status": "PARTIAL",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 6272,
+        "embedding_tokens": 0,
+        "model_turns": 5,
+        "steps": 6,
+        "tokens": 2415,
+        "tool_attempts": 5
+      },
+      "plan_version": 5,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_available_stock"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_open_supply"
+          ]
+        },
+        {
+          "after_step": 3,
+          "reads": [
+            "verify_compatibility"
+          ]
+        },
+        {
+          "after_step": 4,
+          "reads": [
+            "get_entitlement_snapshot"
+          ]
+        }
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ."
+      ],
+      "sources": [
+        "SHD Work Order:1tmilacpp0:stock",
+        "SHD Demand:1toj2b8bfi:supply"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001",
+        "item_code": "DEMO-BEARING-001",
+        "quantity": "20",
+        "warehouse_id": "DEMO Kho chính - SDM",
+        "work_order_id": "1tmilacpp0"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_available_stock",
+          "status": "ok",
+          "available_qty": "0.000"
+        },
+        {
+          "tool": "get_open_supply",
+          "status": "ok",
+          "orders": 0
+        },
+        {
+          "tool": "verify_compatibility",
+          "status": "ok",
+          "compatibility": "VERIFIED"
+        },
+        {
+          "tool": "get_entitlement_snapshot",
+          "status": "ok"
+        }
+      ]
+    },
+    "6q7nmj7kck": {
+      "id": "6q7nmj7kck",
+      "at": "2026-12-13 17:39:41.538066",
+      "actor": "demo.accounting@example.invalid",
+      "intent": "US-47",
+      "status": "PARTIAL",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 4556,
+        "embedding_tokens": 0,
+        "model_turns": 3,
+        "steps": 4,
+        "tokens": 1631,
+        "tool_attempts": 3
+      },
+      "plan_version": 3,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_charge_reconciliation"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_service_context"
+          ]
+        }
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ."
+      ],
+      "sources": [
+        "SHD Work Order:1da4csml8i:root",
+        "SHD Entitlement:1d9ki8e6gd",
+        "SHD Charge:1df464cmh8",
+        "SHD Charge:1dgsjt1t68",
+        "SHD Estimate:1db3dmlr0r",
+        "SHD Work Order:1da4csml8i"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001",
+        "work_order_id": "1da4csml8i"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_charge_reconciliation",
+          "status": "ok",
+          "charges": 2
+        },
+        {
+          "tool": "get_service_context",
+          "status": "ok"
+        }
+      ]
+    },
+    "6r2029p3gi": {
+      "id": "6r2029p3gi",
+      "at": "2026-12-13 17:39:44.212969",
+      "actor": "demo.dispatch@example.invalid",
+      "intent": "US-43",
+      "status": "COMPLETED",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 4902,
+        "embedding_tokens": 0,
+        "model_turns": 4,
+        "steps": 5,
+        "tokens": 1853,
+        "tool_attempts": 4
+      },
+      "plan_version": 4,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_eligible_technicians"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_service_context"
+          ]
+        },
+        {
+          "after_step": 3,
+          "reads": [
+            "get_entitlement_snapshot"
+          ]
+        }
+      ],
+      "missing": [],
+      "sources": [
+        "SHD Work Order:1tkjk7ajtg:availability"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001",
+        "work_order_id": "1tkjk7ajtg"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_eligible_technicians",
+          "status": "ok",
+          "eligible": 1
+        },
+        {
+          "tool": "get_service_context",
+          "status": "ok"
+        },
+        {
+          "tool": "get_entitlement_snapshot",
+          "status": "ok"
+        }
+      ]
+    },
+    "6ti7aeb4st": {
+      "id": "6ti7aeb4st",
+      "at": "2026-12-13 17:39:52.260182",
+      "actor": "demo.accounting@example.invalid",
+      "intent": "US-48",
+      "status": "PARTIAL",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 1295,
+        "embedding_tokens": 0,
+        "model_turns": 1,
+        "steps": 2,
+        "tokens": 1002,
+        "tool_attempts": 1
+      },
+      "plan_version": 1,
+      "planning": [],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ."
+      ],
+      "sources": [
+        "SHD KPI Snapshot:1emailml27",
+        "SHD Request:1eelpstli8"
+      ],
+      "context": {
+        "create_proposal": false,
+        "snapshot_id": "1emailml27"
+      },
+      "observed": [
+        {
+          "tool": "get_operational_risks",
+          "status": "ok",
+          "risks": 1
+        }
+      ]
+    },
+    "7i233nedr8": {
+      "id": "7i233nedr8",
+      "at": "2026-12-13 17:40:57.866677",
+      "actor": "demo.keeper@example.invalid",
+      "intent": "US-44",
+      "status": "COMPLETED",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 4563,
+        "embedding_tokens": 0,
+        "model_turns": 4,
+        "steps": 4,
+        "tokens": 1951,
+        "tool_attempts": 3
+      },
+      "plan_version": 3,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_available_stock"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "verify_compatibility"
+          ]
+        },
+        {
+          "after_step": 3,
+          "reads": []
+        }
+      ],
+      "missing": [],
+      "sources": [
+        "SHD Work Order:1tkjk7ajtg:stock",
+        "SHD Compatibility:1d25r43kqj"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001",
+        "item_code": "DEMO-FILTER-001",
+        "quantity": "4",
+        "warehouse_id": "DEMO Kho chính - SDM",
+        "work_order_id": "1tkjk7ajtg"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_available_stock",
+          "status": "ok",
+          "available_qty": "11.000"
+        },
+        {
+          "tool": "verify_compatibility",
+          "status": "ok",
+          "compatibility": "VERIFIED"
+        }
+      ]
+    },
+    "7il67ps19o": {
+      "id": "7il67ps19o",
+      "at": "2026-12-13 17:40:59.771863",
+      "actor": "demo.tech@example.invalid",
+      "intent": "US-42",
+      "status": "PARTIAL",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 5228,
+        "embedding_tokens": 33,
+        "model_turns": 3,
+        "steps": 4,
+        "tokens": 2453,
+        "tool_attempts": 3
+      },
+      "plan_version": 3,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_work_history"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "search_approved_knowledge"
+          ]
+        }
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.",
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "sources": [
+        "SHD Work Order:1da4csml8i:repair",
+        "SHD Visit:1ddm48o6v9",
+        "SHD Finding:1ehgj5spot:history",
+        "SHD Visit:1eghm9ir99"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_work_history",
+          "status": "ok",
+          "visits": 2
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 4
+        }
+      ]
+    },
+    "7jl65lman7": {
+      "id": "7jl65lman7",
+      "at": "2026-12-13 17:41:02.986728",
+      "actor": "demo.dispatch@example.invalid",
+      "intent": "US-43",
+      "status": "COMPLETED",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 3603,
+        "embedding_tokens": 0,
+        "model_turns": 3,
+        "steps": 3,
+        "tokens": 1273,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_eligible_technicians"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": []
+        }
+      ],
+      "missing": [],
+      "sources": [
+        "SHD Work Order:1tkjk7ajtg:availability"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001",
+        "work_order_id": "1tkjk7ajtg"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_eligible_technicians",
+          "status": "ok",
+          "eligible": 1
+        }
+      ]
+    },
+    "7kfvutmpk9": {
+      "id": "7kfvutmpk9",
+      "at": "2026-12-13 17:41:05.591010",
+      "actor": "demo.purchase@example.invalid",
+      "intent": "US-45",
+      "status": "PARTIAL",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 5917,
+        "embedding_tokens": 0,
+        "model_turns": 5,
+        "steps": 5,
+        "tokens": 2234,
+        "tool_attempts": 4
+      },
+      "plan_version": 4,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_available_stock"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_open_supply"
+          ]
+        },
+        {
+          "after_step": 3,
+          "reads": [
+            "verify_compatibility"
+          ]
+        },
+        {
+          "after_step": 4,
+          "reads": []
+        }
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ."
+      ],
+      "sources": [
+        "SHD Work Order:1tmilacpp0:stock",
+        "SHD Demand:1toj2b8bfi:supply"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001",
+        "item_code": "DEMO-BEARING-001",
+        "quantity": "20",
+        "warehouse_id": "DEMO Kho chính - SDM",
+        "work_order_id": "1tmilacpp0"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_available_stock",
+          "status": "ok",
+          "available_qty": "0.000"
+        },
+        {
+          "tool": "get_open_supply",
+          "status": "ok",
+          "orders": 0
+        },
+        {
+          "tool": "verify_compatibility",
+          "status": "ok",
+          "compatibility": "VERIFIED"
+        }
+      ]
+    },
+    "7laesmlfok": {
+      "id": "7laesmlfok",
+      "at": "2026-12-13 17:41:08.220072",
+      "actor": "demo.accounting@example.invalid",
+      "intent": "US-47",
+      "status": "COMPLETED",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 3782,
+        "embedding_tokens": 0,
+        "model_turns": 3,
+        "steps": 3,
+        "tokens": 1461,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_charge_reconciliation"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": []
+        }
+      ],
+      "missing": [],
+      "sources": [
+        "SHD Work Order:1da4csml8i:root",
+        "SHD Charge:1df464cmh8",
+        "SHD Charge:1dgsjt1t68",
+        "SHD Estimate:1db3dmlr0r"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001",
+        "work_order_id": "1da4csml8i"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_charge_reconciliation",
+          "status": "ok",
+          "charges": 2
+        }
+      ]
+    },
+    "7nchj6oieg": {
+      "id": "7nchj6oieg",
+      "at": "2026-12-13 17:41:14.817941",
+      "actor": "demo.keeper@example.invalid",
+      "intent": "US-44",
+      "status": "PARTIAL",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 5884,
+        "embedding_tokens": 0,
+        "model_turns": 5,
+        "steps": 5,
+        "tokens": 2431,
+        "tool_attempts": 4
+      },
+      "plan_version": 4,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_available_stock"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "get_open_supply"
+          ]
+        },
+        {
+          "after_step": 3,
+          "reads": [
+            "verify_compatibility"
+          ]
+        },
+        {
+          "after_step": 4,
+          "reads": []
+        }
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ."
+      ],
+      "sources": [
+        "SHD Work Order:1tkjk7ajtg:stock",
+        "SHD Compatibility:1d25r43kqj"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001",
+        "item_code": "DEMO-FILTER-001",
+        "quantity": "4",
+        "warehouse_id": "DEMO Kho xe kỹ thuật - SDM",
+        "work_order_id": "1tkjk7ajtg"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_available_stock",
+          "status": "ok",
+          "available_qty": "0.000"
+        },
+        {
+          "tool": "get_open_supply",
+          "status": "ok",
+          "orders": 0
+        },
+        {
+          "tool": "verify_compatibility",
+          "status": "ok",
+          "compatibility": "VERIFIED"
+        }
+      ]
+    },
+    "7qfimmi18h": {
+      "id": "7qfimmi18h",
+      "at": "2026-12-13 17:41:24.732295",
+      "actor": "demo.dispatch@example.invalid",
+      "intent": "US-46",
+      "status": "COMPLETED",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 3284,
+        "embedding_tokens": 0,
+        "model_turns": 3,
+        "steps": 3,
+        "tokens": 1335,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_pm_findings"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": []
+        }
+      ],
+      "missing": [],
+      "sources": [
+        "SHD Finding:1ehgj5spot",
+        "SHD PM Occurrence:1ef0uv48jh"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001",
+        "pm_occurrence_id": "1ef0uv48jh"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_pm_findings",
+          "status": "ok",
+          "findings": 1
+        }
+      ]
+    },
+    "8ar06nh8o4": {
+      "id": "8ar06nh8o4",
+      "at": "2026-12-13 17:42:17.165289",
+      "actor": "demo.tech@example.invalid",
+      "intent": "US-42",
+      "status": "PARTIAL",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 3741,
+        "embedding_tokens": 0,
+        "model_turns": 3,
+        "steps": 3,
+        "tokens": 1434,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_work_history"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": []
+        }
+      ],
+      "missing": [
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "sources": [
+        "SHD Work Order:1da4csml8i:repair",
+        "SHD Visit:1ddm48o6v9",
+        "SHD Finding:1ehgj5spot:history",
+        "SHD Visit:1eghm9ir99"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_work_history",
+          "status": "ok",
+          "visits": 2
+        }
+      ]
+    },
+    "8jr9omlsb5": {
+      "id": "8jr9omlsb5",
+      "at": "2026-12-13 17:42:45.955357",
+      "actor": "demo.tech@example.invalid",
+      "intent": "US-42",
+      "status": "BLOCKED",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": "INVALID_AGENT_PLAN",
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 3649,
+        "embedding_tokens": 44,
+        "model_turns": 2,
+        "steps": 2,
+        "tokens": 632,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "search_approved_knowledge"
+          ]
+        }
+      ],
+      "missing": [],
+      "sources": [],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 4
+        }
+      ]
+    },
+    "90bcjocn6t": {
+      "id": "90bcjocn6t",
+      "at": "2026-12-13 17:43:25.911253",
+      "actor": "demo.tech@example.invalid",
+      "intent": "US-42",
+      "status": "PARTIAL",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 5096,
+        "embedding_tokens": 44,
+        "model_turns": 3,
+        "steps": 3,
+        "tokens": 2046,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "search_approved_knowledge"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": []
+        }
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ."
+      ],
+      "sources": [
+        "o24lo3f3cd",
+        "3cchpguvvi",
+        "o2h9l425hg",
+        "3cpd822ot3"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 4
+        }
+      ]
+    },
+    "9450f621lg": {
+      "id": "9450f621lg",
+      "at": "2026-12-13 17:43:38.137164",
+      "actor": "demo.tech@example.invalid",
+      "intent": "US-42",
+      "status": "PARTIAL",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 3668,
+        "embedding_tokens": 0,
+        "model_turns": 3,
+        "steps": 3,
+        "tokens": 1391,
+        "tool_attempts": 2
+      },
+      "plan_version": 2,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_work_history"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": []
+        }
+      ],
+      "missing": [
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "sources": [
+        "SHD Work Order:1da4csml8i:repair",
+        "SHD Visit:1ddm48o6v9",
+        "SHD Finding:1ehgj5spot:history",
+        "SHD Visit:1eghm9ir99"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_work_history",
+          "status": "ok",
+          "visits": 2
+        }
+      ]
+    },
+    "96idfjh1uu": {
+      "id": "96idfjh1uu",
+      "at": "2026-12-13 17:43:45.862187",
+      "actor": "demo.tech@example.invalid",
+      "intent": "US-42",
+      "status": "PARTIAL",
+      "model": [
+        "amazon",
+        "nova-lite-v1:0"
+      ],
+      "error": null,
+      "proposal": null,
+      "receipts": 0,
+      "definition": "ais-frappe-v4",
+      "counters": {
+        "active_ms": 5167,
+        "embedding_tokens": 33,
+        "model_turns": 3,
+        "steps": 4,
+        "tokens": 2406,
+        "tool_attempts": 3
+      },
+      "plan_version": 3,
+      "planning": [
+        {
+          "after_step": 1,
+          "reads": [
+            "get_work_history"
+          ]
+        },
+        {
+          "after_step": 2,
+          "reads": [
+            "search_approved_knowledge"
+          ]
+        }
+      ],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.",
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ],
+      "sources": [
+        "SHD Work Order:1da4csml8i:repair",
+        "SHD Visit:1ddm48o6v9",
+        "SHD Finding:1ehgj5spot:history",
+        "SHD Visit:1eghm9ir99"
+      ],
+      "context": {
+        "create_proposal": false,
+        "equipment_code": "DEMO-AIR-001"
+      },
+      "observed": [
+        {
+          "tool": "resolve_equipment",
+          "status": "ok"
+        },
+        {
+          "tool": "get_work_history",
+          "status": "ok",
+          "visits": 2
+        },
+        {
+          "tool": "search_approved_knowledge",
+          "status": "ok",
+          "conflict": false,
+          "evidence": 4
+        }
+      ]
+    }
+  },
+  "approval_before_rejection": {
+    "name": "5o7bi0i1pc",
+    "status": "WAITING_APPROVAL",
+    "intent": "US-44",
+    "error": null,
+    "planning": [
+      {
+        "after_step": 1,
+        "reads": [
+          "get_available_stock"
+        ]
+      },
+      {
+        "after_step": 2,
+        "reads": [
+          "get_entitlement_snapshot"
+        ]
+      },
+      {
+        "after_step": 3,
+        "reads": [
+          "get_service_context"
+        ]
+      },
+      {
+        "after_step": 4,
+        "by": "policy",
+        "reads": [
+          "get_open_supply",
+          "get_work_history",
+          "search_approved_knowledge",
+          "verify_compatibility"
+        ]
+      }
+    ],
+    "counters": {
+      "active_ms": 5642,
+      "embedding_tokens": 0,
+      "model_turns": 4,
+      "steps": 10,
+      "tokens": 2709,
+      "tool_attempts": 9
+    },
+    "steps": [
+      [
+        "resolve_equipment",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "get_available_stock",
+        "Completed",
+        null,
+        "11.000"
+      ],
+      [
+        "get_entitlement_snapshot",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "get_service_context",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "get_open_supply",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "get_work_history",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "search_approved_knowledge",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "verify_compatibility",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "MODEL_FINALIZE",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "prepare_proposal",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "commit_approved_proposal",
+        "Ready",
+        null,
+        null
+      ]
+    ],
+    "proposal": "Pending",
+    "receipt": false,
+    "sources": [
+      "SHD Work Order:1tkjk7ajtg:root",
+      "SHD Work Order:1tkjk7ajtg:stock",
+      "SHD Work Order:1tkjk7ajtg",
+      "SHD Visit:1ddm48o6v9"
+    ],
+    "missing": 3
+  },
+  "after_rejection": {
+    "name": "5o7bi0i1pc",
+    "status": "BLOCKED",
+    "intent": "US-44",
+    "error": "APPROVAL_REJECTED",
+    "planning": [
+      {
+        "after_step": 1,
+        "reads": [
+          "get_available_stock"
+        ]
+      },
+      {
+        "after_step": 2,
+        "reads": [
+          "get_entitlement_snapshot"
+        ]
+      },
+      {
+        "after_step": 3,
+        "reads": [
+          "get_service_context"
+        ]
+      },
+      {
+        "after_step": 4,
+        "by": "policy",
+        "reads": [
+          "get_open_supply",
+          "get_work_history",
+          "search_approved_knowledge",
+          "verify_compatibility"
+        ]
+      }
+    ],
+    "counters": {
+      "active_ms": 5642,
+      "embedding_tokens": 0,
+      "model_turns": 4,
+      "steps": 10,
+      "tokens": 2709,
+      "tool_attempts": 9
+    },
+    "steps": [
+      [
+        "resolve_equipment",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "get_available_stock",
+        "Completed",
+        null,
+        "11.000"
+      ],
+      [
+        "get_entitlement_snapshot",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "get_service_context",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "get_open_supply",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "get_work_history",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "search_approved_knowledge",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "verify_compatibility",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "MODEL_FINALIZE",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "prepare_proposal",
+        "Completed",
+        null,
+        null
+      ],
+      [
+        "commit_approved_proposal",
+        "Ready",
+        null,
+        null
+      ]
+    ],
+    "proposal": "Rejected",
+    "receipt": false,
+    "sources": [
+      "SHD Work Order:1tkjk7ajtg:root",
+      "SHD Work Order:1tkjk7ajtg:stock",
+      "SHD Work Order:1tkjk7ajtg",
+      "SHD Visit:1ddm48o6v9"
+    ],
+    "missing": 3
+  }
+}

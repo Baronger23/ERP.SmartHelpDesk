@@ -36,6 +36,11 @@ def _embedding(text,*args,**kwargs):
     return [1.0]+[0.0]*511
 
 
+def _choose(*, sources, **kwargs):
+    choices = kwargs["output_schema"]["properties"]["next"]["enum"]
+    return {"next": next((name for name in choices if name != "finish"), "finish")}, 32
+
+
 def run():
     if not frappe.local.site.startswith("shd-test."):
         raise RuntimeError("Isolated test site required")
@@ -61,7 +66,9 @@ def run():
         "facts":[{"key":"pressure","value":"8","unit":"bar"}],"source_reference":"Synthetic protocol source"}},frappe.generate_hash(length=20))["name"]
     execute("activate",{"record_type":"SHD Knowledge","name":knowledge},frappe.generate_hash(length=20))
     frappe.db.commit()
-    with patch.object(rag,"embed",side_effect=_embedding),patch.object(agent_runtime.assistant,"generate_cited",side_effect=_answer):
+    with (patch.object(rag,"embed",side_effect=_embedding),
+          patch.object(agent_runtime.assistant,"generate",side_effect=_choose),
+          patch.object(agent_runtime.assistant,"generate_cited",side_effect=_answer)):
         with patch.object(frappe,"enqueue"):
             generation=_as(acc.MANAGER,rag.ingest,knowledge)["generation"]
         frappe.db.commit()
@@ -216,7 +223,7 @@ def run():
             corrected = finish(acc.TECH,create(acc.TECH,"US-42",{"equipment_code":"ACC-EQ-001"}))
         assert corrected.status in {"COMPLETED","PARTIAL"}, corrected.error_code
         assert attempts == ["bad","ok"]
-        assert data(corrected.counters)["model_turns"] == 2 and data(corrected.counters)["steps"] == 4
+        assert data(corrected.counters)["model_turns"] == 4 and data(corrected.counters)["steps"] == 4
         assert not corrected.proposal_id
         checks["one_format_retry_preserves_step_and_model_budgets"]=True
 

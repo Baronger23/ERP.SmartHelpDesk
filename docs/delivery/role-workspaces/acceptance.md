@@ -1,6 +1,6 @@
 # Nghiệm thu đăng nhập và ứng dụng theo vai trò
 
-Status: Active | Scope: Login, Customer, Tech, Ops | Updated: 2026-12-12
+Status: Active | Scope: Login, Customer, Tech, Ops | Updated: 2026-12-13
 
 Theo [quyết định](../../decisions/role-workspaces.md) và [plan/contract](plan.md).
 Mỗi kết quả cần run thật; không coi menu hiển thị là bằng chứng quyền dữ liệu.
@@ -17,17 +17,26 @@ Mỗi kết quả cần run thật; không coi menu hiển thị là bằng ch�
 | RW08 | Thao tác ghi mới qua app, đúng actor/source/receipt; giữ revision/binding/idempotency/transaction. | Browser trước/sau ghi + native/audit. |
 | RW09 | Submit invoice/partial payment thực sự có GL/outstanding đúng, không xuất kho lần hai, replay không lặp, trái quyền/stale/overpayment bị chặn. | Native MariaDB rollback + browser form; không suy full production accounting. |
 | RW10 | M10 role admin chỉ native System Manager/Admin; giữ auth/native roles phù hợp, role xung đột chỉ thu hồi khi chọn rõ; cấm tự nâng quyền/self/system; đổi AIS role cập nhật landing. | Native rollback + browser form. |
-| RW11 | Legacy URL chuyển đúng, giữ source parameters; GET Desk của SHD về app; logout về login. | HTTP/browser. |
+| RW11 | Legacy URL chuyển đúng, giữ source parameters; theo RW-D06, nhập URL Desk/App trực tiếp dùng quyền native và không bị ép về app; login/logout giữ mặc định hiện có. | HTTP/browser. |
 | RW12 | Demo KTV không Stock User/Finance/All, vẫn đọc vật tư ca và consume đúng assignment; Keeper chỉ Stock User, Purchasing chỉ Purchase User ngoài AIS role; grant/role normalize lặp không đổi auth hoặc ledger. | Native real roles, scope/negative matrix, giao dịch mới rollback và browser. |
 | RW13 | M02 có dòng trắng, M03 danh sách toàn chiều rộng; M05/M06 lấy nhãn/đơn vị theo ca, không popup Item denial hoặc trả cost/valuation; source không hiện field cấm bằng0. | Chrome DevTools CSS/network, API positive/negative và desktop/mobile. |
 | RW14 | KTV thuần chỉ Tech, Ops/M05 và API Ops bị chặn; mọi role/module khớp Page JSON/runtime, sync metadata lặp không đổi. | Native47 actors/Guest + Chrome từng role/URL. |
 | RW15 | Doc/list của KTV chỉ nguồn liên quan assignment; grant All không mở Estimate; mixed role đọc rộng vẫn không ghi lượt/PM của người khác. | Native source/scope và command phủ định. |
 | RW16 | KTV có chi tiết/vật tư/PM trong Tech, consume mới có receipt đúng actor, Stock Entry/SLE đúng một lần; không lộ cost hoặc mở kho. | Browser form trước/sau + native ledger. |
 | RW17 | Đổi Keeper→Tech chặn Stock/Purchase roles còn sót; thu hồi rõ ràng thành Tech-only, không tự cấp native roles; replay không lặp. | Native transaction rollback + browser form M10. |
+| RW18 | Reviewer/Manager từ M09 Ops/Desk bấm Upload PDF và nguồn AI tới form trong Ops; M09 vẫn được đánh dấu. Tech/Dispatcher không có form upload hoặc quyền Tech mới cho Reviewer. | Browser thật, chỉ mở form, không upload/inference. |
+| RW19 | Form và chat chọn nguồn theo kết quả. US-42 hỏi cả SOP và lịch sử phải đọc đủ hai nguồn. US-44 có thể đổi bước theo tồn kho. Chặn tool lạ, tham số giả, lặp bước, vượt hạn mức, mất quyền và ghi khi chưa duyệt. Resume giữ kế hoạch và ngân sách. | Offline planner + SDK, native protocol trên site cô lập, browser và Bedrock thật đối chiếu trace, nguồn, approval và receipt. |
 
 Trạng thái thực và giới hạn duy trì ở [tracker](../README.md); evidence không
 được sửa mất FAIL. Đây là nghiệm thu lớp điều hướng/app integration, không
 tự thay toàn bộ UAT giao dịch của mười module hoặc kiểm MFA/OAuth chưa cấu hình.
+
+RW19 có [lượt kiểm 17/12](../../evidence/runs/2026-12-17-agent-demo-retest-001/result.json)
+cho tám nghiệp vụ, chọn nguồn, clarification/manual, PDF v1/v2/cách ly/thu
+hồi, 80 cặp tài khoản/nghiệp vụ, phê duyệt thành công, từ chối và replay
+tuần tự. Native protocol trên site dựng riêng và concurrency chưa kiểm
+trong lượt này. [Hướng dẫn thao tác](../../implementation/huong_dan_chay_va_demo_ai_v3.md)
+là tài liệu hiện hành để thực hành và quay lại.
 
 Lượt tích hợp trước: [run009](../../evidence/runs/2026-12-12-role-workspaces-009/result.json)
 giữ source snapshot, native50+14 và hồi quy browser cuối; mapping tới các lượt

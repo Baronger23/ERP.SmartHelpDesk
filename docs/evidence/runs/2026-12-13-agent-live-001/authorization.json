@@ -1,0 +1,118 @@
+{
+  "method": "Frappe authorized(intent) for each named demo actor + prepare_context on two active devices + two negative decide calls with rollback. Native approval checks occurred before manager rejection.",
+  "results": {
+    "tech": {
+      "expected": [
+        42,
+        44
+      ],
+      "allowed": [
+        42,
+        44
+      ],
+      "ok": true
+    },
+    "keeper": {
+      "expected": [
+        44
+      ],
+      "allowed": [
+        44
+      ],
+      "ok": true
+    },
+    "accounting": {
+      "expected": [
+        47,
+        48
+      ],
+      "allowed": [
+        47,
+        48
+      ],
+      "ok": true
+    },
+    "dispatch": {
+      "expected": [
+        41,
+        43,
+        46
+      ],
+      "allowed": [
+        41,
+        43,
+        46
+      ],
+      "ok": true
+    },
+    "purchase": {
+      "expected": [
+        45
+      ],
+      "allowed": [
+        45
+      ],
+      "ok": true
+    },
+    "manager": {
+      "expected": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "allowed": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "ok": true
+    },
+    "customer.a": {
+      "expected": [],
+      "allowed": [],
+      "ok": true
+    },
+    "reviewer": {
+      "expected": [],
+      "allowed": [],
+      "ok": true
+    },
+    "Administrator": {
+      "expected": [],
+      "allowed": [],
+      "ok": true
+    },
+    "Guest": {
+      "expected": [],
+      "allowed": [],
+      "ok": true
+    },
+    "DEMO-AIR-001": "allowed",
+    "DEMO-AIR-002": "denied",
+    "self_approve": "denied",
+    "changed_binding": "denied",
+    "approval": "Pending",
+    "receipt": 0
+  },
+  "pending_chat_test": {
+    "before_count": 55,
+    "after_count": 55,
+    "cases": [
+      "pending",
+      "guard-pending",
+      "wrong-site",
+      "wrong-role",
+      "mixed-role"
+    ]
+  }
+}

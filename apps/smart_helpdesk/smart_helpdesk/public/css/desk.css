@@ -28,7 +28,18 @@ body[data-shd-desk] .body-sidebar-container.expanded .standard-sidebar-item {
   margin: 2px 8px;
   border-radius: 8px;
 }
+body[data-shd-desk] .body-sidebar-container.expanded .standard-sidebar-item .item-anchor {
+  height: auto;
+  min-height: 42px;
+  min-width: 0;
+  padding-block: 8px;
+  white-space: normal;
+}
+body[data-shd-desk] .body-sidebar-container.expanded .sidebar-item-icon {
+  flex-shrink: 0;
+}
 body[data-shd-desk] .body-sidebar-container.expanded .sidebar-item-label {
+  min-width: 0;
   white-space: normal;
   overflow: visible;
   text-overflow: clip;

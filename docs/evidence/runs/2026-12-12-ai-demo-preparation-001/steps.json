@@ -1,0 +1,177 @@
+[
+  {
+    "case_id": "AI01-knowledge-assistance",
+    "step_id": 1,
+    "timestamp": "2026-12-12T13:03:03.900Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=assistant",
+    "purpose": "Chuẩn bị cảnh Hỗ trợ tri thức/US-42 trên giao diện hiện hành",
+    "action": "Đọc màn hình hoặc điền form nhưng không bấm Phân tích/Gửi/Tạo bản nháp; không gọi inference/upload",
+    "expected": "Nhãn và điều khiển thực khớp kịch bản quay",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=assistant",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "Trợ lý nghiệp vụ",
+        "Yêu cầu hỗ trợ",
+        "Các lượt xử lý"
+      ],
+      "buttons": [
+        "Đăng xuất",
+        "Phân tích",
+        "Tạo kế hoạch để chạy từng bước",
+        "Tải lại danh sách",
+        "Hỏi trợ lý"
+      ],
+      "intents": [
+        {
+          "value": "US-42",
+          "label": "US-42 · Tra SOP và lịch sử máy"
+        },
+        {
+          "value": "US-44",
+          "label": "US-44 · Kiểm tra và chuẩn bị vật tư"
+        }
+      ],
+      "uploadVisible": false,
+      "dialogOpen": false
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/AI01-knowledge-assistance.png"
+  },
+  {
+    "case_id": "AI02-popup",
+    "step_id": 2,
+    "timestamp": "2026-12-12T13:03:04.062Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=assistant",
+    "purpose": "Chuẩn bị cảnh chatbot popup; chưa gửi câu hỏi",
+    "action": "Đọc màn hình hoặc điền form nhưng không bấm Phân tích/Gửi/Tạo bản nháp; không gọi inference/upload",
+    "expected": "Nhãn và điều khiển thực khớp kịch bản quay",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=assistant",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "Trợ lý nghiệp vụ",
+        "Yêu cầu hỗ trợ",
+        "Các lượt xử lý",
+        "Hỏi trợ lý"
+      ],
+      "buttons": [
+        "Đăng xuất",
+        "Phân tích",
+        "Tạo kế hoạch để chạy từng bước",
+        "Tải lại danh sách",
+        "Hỏi trợ lý",
+        "×",
+        "Gửi",
+        "Cuộc trò chuyện mới"
+      ],
+      "intents": [
+        {
+          "value": "US-42",
+          "label": "US-42 · Tra SOP và lịch sử máy"
+        },
+        {
+          "value": "US-44",
+          "label": "US-44 · Kiểm tra và chuẩn bị vật tư"
+        }
+      ],
+      "uploadVisible": false,
+      "dialogOpen": true
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/AI02-popup.png"
+  },
+  {
+    "case_id": "AI03-upload-form-prepared",
+    "step_id": 3,
+    "timestamp": "2026-12-12T13:03:05.380Z",
+    "actor": "demo.reviewer@example.invalid",
+    "role": "AIS Knowledge Reviewer",
+    "route": "http://localhost:8002/ops?view=knowledge",
+    "purpose": "Form upload đã điền và chọn file cục bộ; chưa gửi lên site",
+    "action": "Đọc màn hình hoặc điền form nhưng không bấm Phân tích/Gửi/Tạo bản nháp; không gọi inference/upload",
+    "expected": "Nhãn và điều khiển thực khớp kịch bản quay",
+    "actual": {
+      "url": "http://localhost:8002/ops?view=knowledge",
+      "title": "Không gian vận hành",
+      "headings": [
+        "Tri thức kỹ thuật",
+        "Danh mục tài liệu",
+        "DEMO - Theo dõi rung và finding sau PM",
+        "DEMO - Quy trình kiểm tra áp suất máy nén",
+        "Nội dung tài liệu"
+      ],
+      "buttons": [
+        "Đăng xuất",
+        "Tải lại trạng thái",
+        "Đọc nguồn",
+        "Kiểm tra đoạn và số trang",
+        "Thu hồi tài liệu",
+        "Đọc nguồn",
+        "Kiểm tra đoạn và số trang",
+        "Thu hồi tài liệu",
+        "Tạo bản nháp và xử lý nguồn"
+      ],
+      "intents": [],
+      "uploadVisible": true,
+      "dialogOpen": false
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/AI03-upload-form-prepared.png"
+  },
+  {
+    "case_id": "AI04-source-reader",
+    "step_id": 4,
+    "timestamp": "2026-12-12T13:03:07.085Z",
+    "actor": "demo.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/tech?view=knowledge",
+    "purpose": "Màn đọc nguồn và số trang với tài liệu văn bản hiện có; không phải PDF mới",
+    "action": "Đọc màn hình hoặc điền form nhưng không bấm Phân tích/Gửi/Tạo bản nháp; không gọi inference/upload",
+    "expected": "Nhãn và điều khiển thực khớp kịch bản quay",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=knowledge",
+      "title": "Không gian kỹ thuật",
+      "headings": [
+        "Tri thức kỹ thuật",
+        "Danh mục tài liệu",
+        "DEMO - Theo dõi rung và finding sau PM",
+        "DEMO - Quy trình kiểm tra áp suất máy nén",
+        "DEMO - Theo dõi rung và finding sau PM",
+        "Trang 1 · Trang 1, đoạn 1"
+      ],
+      "buttons": [
+        "Đăng xuất",
+        "Tải lại trạng thái",
+        "Đọc nguồn",
+        "Kiểm tra đoạn và số trang",
+        "Thu hồi tài liệu",
+        "Đọc nguồn",
+        "Kiểm tra đoạn và số trang",
+        "Thu hồi tài liệu",
+        "Hỏi trợ lý"
+      ],
+      "intents": [],
+      "uploadVisible": true,
+      "dialogOpen": false
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/AI04-source-reader.png"
+  }
+]

@@ -1,0 +1,107 @@
+{
+  "run": {
+    "name": "gtmvefigvt",
+    "intent": "US-42",
+    "objective": "Tra tài liệu VIDEO-SOP-AIR15 cho máy DEMO-AIR-001. Trong mục Dấu nhận diện\nnguồn PDF, mã xác nhận nguồn của biên bản kiểm chứng là gì?\nHãy trích nguyên văn, ghi phiên bản và số trang.",
+    "actor": "demo.tech@example.invalid",
+    "status": "PARTIAL",
+    "state_version": 6,
+    "next_step": 3,
+    "plan": {
+      "goal": "Tra SOP và lịch sử máy",
+      "plan_version": 1,
+      "run_id": "gtmvefigvt",
+      "steps": [
+        {
+          "depends_on": [],
+          "step_id": "s1",
+          "success": "Verified typed observation or explicit error",
+          "tool": "resolve_equipment"
+        },
+        {
+          "depends_on": [
+            "s1"
+          ],
+          "step_id": "s2",
+          "success": "Verified typed observation or explicit error",
+          "tool": "get_work_history"
+        },
+        {
+          "depends_on": [
+            "s2"
+          ],
+          "step_id": "s3",
+          "success": "Verified typed observation or explicit error",
+          "tool": "search_approved_knowledge"
+        }
+      ]
+    },
+    "counters": {
+      "active_ms": 3059,
+      "embedding_tokens": 86,
+      "model_turns": 1,
+      "steps": 4,
+      "tokens": 2018,
+      "tool_attempts": 3
+    },
+    "resumes": 0,
+    "error_code": null,
+    "created": "2026-12-12 21:55:27.080362",
+    "source_access_current": false,
+    "execution_mode": "queued",
+    "worker_active": false,
+    "answer": {
+      "claims": [],
+      "missing": [
+        "Nguồn/quyền đã thay đổi; câu trả lời cũ được ẩn. Hãy chạy một lượt mới."
+      ],
+      "conflicts": []
+    },
+    "sources": [],
+    "proposal": null,
+    "receipt": null,
+    "steps": [
+      {
+        "name": "gtu6up0vlr",
+        "step_id": "s1",
+        "tool": "resolve_equipment",
+        "status": "Completed",
+        "attempts": 1,
+        "duration_ms": 65,
+        "error_code": null,
+        "observation": null
+      },
+      {
+        "name": "gu022a718p",
+        "step_id": "s2",
+        "tool": "get_work_history",
+        "status": "Completed",
+        "attempts": 1,
+        "duration_ms": 296,
+        "error_code": null,
+        "observation": null
+      },
+      {
+        "name": "gu3eq6pnlv",
+        "step_id": "s3",
+        "tool": "search_approved_knowledge",
+        "status": "Completed",
+        "attempts": 1,
+        "duration_ms": 1527,
+        "error_code": null,
+        "observation": null
+      },
+      {
+        "name": "gujc83p24n",
+        "step_id": "answer-v1",
+        "tool": "MODEL_FINALIZE",
+        "status": "Completed",
+        "attempts": 1,
+        "duration_ms": 0,
+        "error_code": null,
+        "observation": null
+      }
+    ]
+  },
+  "text": "Có kết quả, còn thông tin cần xác minh\nPARTIAL\n\nTra tài liệu VIDEO-SOP-AIR15 cho máy DEMO-AIR-001. Trong mục Dấu nhận diện nguồn PDF, mã xác nhận nguồn của biên bản kiểm chứng là gì? Hãy trích nguyên văn, ghi phiên bản và số trang.\n\ndemo.tech@example.invalid · gtmvefigvt · Khởi tạo: 2026-12-12 21:55:27.080362 · Dữ liệu phản ánh thời điểm chạy\n\nTải lại tiến độ\nKết quả và bằng chứng\n\nCần xác minh: Nguồn/quyền đã thay đổi; câu trả lời cũ được ẩn. Hãy chạy một lượt mới.\n\nCác bước và tiến độ\nXác định thiết bị — Completed · 1 lượt thử\nXem dữ liệu của bước\nĐọc lịch sử — Completed · 1 lượt thử\nXem dữ liệu của bước\nTìm tri thức đã duyệt — Completed · 1 lượt thử\nXem dữ liệu của bước\nTổng hợp và kiểm nguồn — Completed · 1 lượt thử\nXem dữ liệu của bước\n\nĐã thực hiện 4/12 bước · 3/16 lượt công cụ · 1/6 lượt tổng hợp · 2018/12000 token · 0/3 lần tiếp tục"
+}

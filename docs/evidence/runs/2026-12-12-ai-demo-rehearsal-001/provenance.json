@@ -1,0 +1,117 @@
+{
+  "at": "2026-12-12T15:07:37.398371+00:00",
+  "layer": "native-read-only",
+  "results": [
+    {
+      "version": "v1",
+      "knowledge": "g74r95u0j0",
+      "generation": "g75ab8aiod",
+      "file_id": "6a16c2094d",
+      "file_sha256": "b522dbe57cd1dfa69f175360b56f6c7eb7ef8fd7ccf1a3b1646a374ed380dfd3",
+      "page2_chunk": "g8464kmo6i",
+      "chunk_text_digest": "bff72479f1f31ec9b09588c810e6bd56407076a294fa9407f3827c41b6036f2d",
+      "chunk_raw_utf8_sha256": "05fe6ba68484d1915738affdf01b4dbb3b4712d138d09e4fee1181fd5375ed3c",
+      "chunk_digest_convention": "smart_helpdesk.core.digest(text): SHA256 of canonical JSON string, not raw UTF8 text",
+      "run_id": "gtmvefigvt",
+      "run_status": "PARTIAL",
+      "model": "amazon.nova-lite-v1:0",
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "current_document_status": "Revoked",
+      "checks": {
+        "uploaded_bytes_match_original": true,
+        "original_has_two_pages": true,
+        "two_chunks": true,
+        "page2_text_matches_pdf": true,
+        "text_hash_matches_app_digest": true,
+        "answer_quotes_page2_chunk": true,
+        "chunk_was_model_input": true,
+        "finalize_completed": true,
+        "marker_not_in_metadata_or_question": true,
+        "embedding_dimensions_512": true,
+        "an_phu_scope": true,
+        "independent_author_reviewer": true
+      }
+    },
+    {
+      "version": "v2",
+      "knowledge": "jonhk9unt4",
+      "generation": "jooit2hks2",
+      "file_id": "a479c5f8ad",
+      "file_sha256": "e9625f99b0c1a4d431fc305cf380a900246aaf1bdcb543b427906f7552e74fe0",
+      "page2_chunk": "jpl14bl4lq",
+      "chunk_text_digest": "4b11e507f90614d60483b2a59023f8ff59d414d550812ba643704112813387f2",
+      "chunk_raw_utf8_sha256": "48c8350afb109a9e4cfd406969dbce6a924c898dd221bdd085676f18953bc67e",
+      "chunk_digest_convention": "smart_helpdesk.core.digest(text): SHA256 of canonical JSON string, not raw UTF8 text",
+      "run_id": "kmatahsp28",
+      "run_status": "PARTIAL",
+      "model": "amazon.nova-lite-v1:0",
+      "embedding_model": "amazon.titan-embed-text-v2:0",
+      "current_document_status": "Revoked",
+      "checks": {
+        "uploaded_bytes_match_original": true,
+        "original_has_two_pages": true,
+        "two_chunks": true,
+        "page2_text_matches_pdf": true,
+        "text_hash_matches_app_digest": true,
+        "answer_quotes_page2_chunk": true,
+        "chunk_was_model_input": true,
+        "finalize_completed": true,
+        "marker_not_in_metadata_or_question": true,
+        "embedding_dimensions_512": true,
+        "an_phu_scope": true,
+        "independent_author_reviewer": true
+      }
+    }
+  ],
+  "final_catalog": [
+    {
+      "name": "fr00bt1lm1",
+      "title": "QA-CHROME — Biên bản kiểm chứng PDF · 01",
+      "status": "Revoked",
+      "customer": "DEMO - Nhà máy An Phú",
+      "site": "1d1i4srevk"
+    },
+    {
+      "name": "jonhk9unt4",
+      "title": "QA-CHROME — PDF v2 · 02",
+      "status": "Revoked",
+      "customer": "DEMO - Nhà máy An Phú",
+      "site": "1d1i4srevk"
+    },
+    {
+      "name": "g74r95u0j0",
+      "title": "QA-CHROME — PDF v1 · 02",
+      "status": "Revoked",
+      "customer": "DEMO - Nhà máy An Phú",
+      "site": "1d1i4srevk"
+    },
+    {
+      "name": "avi16u122j",
+      "title": "VIDEO-SOP — Biên bản kiểm chứng PDF",
+      "status": "Published",
+      "customer": "DEMO - Nhà máy Bình Minh",
+      "site": "1d29316duu"
+    },
+    {
+      "name": "6ple3tnj42",
+      "title": "VIDEO-SOP — Biên bản kiểm chứng PDF",
+      "status": "Revoked",
+      "customer": "DEMO - Nhà máy An Phú",
+      "site": "1d1i4srevk"
+    },
+    {
+      "name": "1ek2n4684p",
+      "title": "DEMO - Theo dõi rung và finding sau PM",
+      "status": "Published",
+      "customer": "DEMO - Nhà máy An Phú",
+      "site": "1d1i4srevk"
+    },
+    {
+      "name": "1ek2ltvob7",
+      "title": "DEMO - Quy trình kiểm tra áp suất máy nén",
+      "status": "Published",
+      "customer": "DEMO - Nhà máy An Phú",
+      "site": "1d1i4srevk"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "terminal": false,
+  "run": {
+    "name": "k37t3lmj8l",
+    "intent": "US-42",
+    "objective": "Máy DEMO-AIR-001 có SOP đã duyệt và lịch sử nào liên quan đến rung bất thường?\nHãy dẫn nguồn, phân biệt hướng dẫn trong tài liệu với ghi nhận của các ca trước,\nvà nêu thông tin còn thiếu cần xác minh.",
+    "actor": "demo.tech@example.invalid",
+    "status": "RUNNING",
+    "state_version": 2,
+    "next_step": 1,
+    "plan": {
+      "goal": "Tra SOP và lịch sử máy",
+      "plan_version": 1,
+      "run_id": "k37t3lmj8l",
+      "steps": [
+        {
+          "depends_on": [],
+          "step_id": "s1",
+          "success": "Verified typed observation or explicit error",
+          "tool": "resolve_equipment"
+        },
+        {
+          "depends_on": [
+            "s1"
+          ],
+          "step_id": "s2",
+          "success": "Verified typed observation or explicit error",
+          "tool": "get_work_history"
+        },
+        {
+          "depends_on": [
+            "s2"
+          ],
+          "step_id": "s3",
+          "success": "Verified typed observation or explicit error",
+          "tool": "search_approved_knowledge"
+        }
+      ]
+    },
+    "counters": {
+      "active_ms": 6,
+      "embedding_tokens": 0,
+      "model_turns": 0,
+      "steps": 1,
+      "tokens": 0,
+      "tool_attempts": 1
+    },
+    "resumes": 0,
+    "error_code": null,
+    "created": "2026-12-12 22:00:51.912863",
+    "source_access_current": true,
+    "execution_mode": "manual",
+    "worker_active": false,
+    "answer": null,
+    "sources": [
+      {
+        "doctype": "SHD Equipment",
+        "record_name": "1d1rr2gaag",
+        "revision": "1",
+        "source_id": "SHD Equipment:1d1rr2gaag",
+        "source_reference": "SHD Equipment / 1d1rr2gaag",
+        "text": "{\"equipment_code\": \"DEMO-AIR-001\", \"model\": \"DEMO-AIR-15\", \"serial\": \"DEMO-SN-2026-001\"}"
+      }
+    ],
+    "proposal": null,
+    "receipt": null,
+    "steps": [
+      {
+        "name": "k3ehh80m64",
+        "step_id": "s1",
+        "tool": "resolve_equipment",
+        "status": "Completed",
+        "attempts": 1,
+        "duration_ms": 6,
+        "error_code": null,
+        "observation": {
+          "data": {
+            "customer_id": "DEMO - Nhà máy An Phú",
+            "equipment_code": "DEMO-AIR-001",
+            "equipment_id": "1d1rr2gaag",
+            "equipment_version": "1",
+            "model": "DEMO-AIR-15",
+            "serial": "DEMO-SN-2026-001",
+            "site_id": "1d1i4srevk"
+          },
+          "evidence_refs": [
+            "SHD Equipment:1d1rr2gaag"
+          ],
+          "observed_at": "2026-12-12T22:00:52.650513+07:00",
+          "source_version": "7c7d5b4a138df88ffbeee1ff3a65de7983e83bd763df50551f1a3aaff7af6ffd",
+          "status": "ok",
+          "tool_version": "1.0.0"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "method": "Native Frappe authorized(intent) matrix, two prepare_context checks and negative decide operations with rollback before approval.",
+  "matrix": {
+    "tech": {
+      "expected": [
+        42,
+        44
+      ],
+      "actual": [
+        42,
+        44
+      ],
+      "pass": true
+    },
+    "keeper": {
+      "expected": [
+        44
+      ],
+      "actual": [
+        44
+      ],
+      "pass": true
+    },
+    "purchase": {
+      "expected": [
+        45
+      ],
+      "actual": [
+        45
+      ],
+      "pass": true
+    },
+    "dispatch": {
+      "expected": [
+        41,
+        43,
+        46
+      ],
+      "actual": [
+        41,
+        43,
+        46
+      ],
+      "pass": true
+    },
+    "accounting": {
+      "expected": [
+        47,
+        48
+      ],
+      "actual": [
+        47,
+        48
+      ],
+      "pass": true
+    },
+    "manager": {
+      "expected": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "actual": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "pass": true
+    },
+    "reviewer": {
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    "customer.a": {
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    "Administrator": {
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    "Guest": {
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    "DEMO-AIR-001": "allowed",
+    "DEMO-AIR-002": "denied",
+    "self_approve": "denied",
+    "changed_binding": "denied",
+    "receipt_before": 0,
+    "stock_before": "15.0"
+  },
+  "sequential_replay": {
+    "same_receipt": true,
+    "receipts": 1,
+    "drafts": 1,
+    "stock_after": "15.0",
+    "approval": "Approved",
+    "consumed": 1,
+    "draft": "fg4pp08jj1"
+  }
+}

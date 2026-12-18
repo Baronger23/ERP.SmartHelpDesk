@@ -534,7 +534,10 @@ dùng `openMaster` hiện có, xuất hiện theo master catalog của tài kho�
 
 `public/css/desk.css` cung cấp lớp chung theo `DESIGN.md` cho Home, Page
 `shd-*`, List/Form của DocType `SHD *`. Sidebar 264px ở desktop, nhãn đầy đủ
-và trạng thái đang chọn màu xanh. Tiêu đề module 28px, mobile 24px, card 12px,
+và trạng thái đang chọn màu xanh. Trong sidebar expanded, `.item-anchor` cao
+tự động theo nhãn/icon, tối thiểu42px, padding dọc8px; nhãn nhiều dòng phải
+nằm trọn trong khung link/hàng, không chồng hàng kế tiếp. Icon không co và
+label có min-width0 để xuống dòng đúng. Tiêu đề module 28px, mobile 24px, card 12px,
 border Slate 200 và nút chính Cobalt. Bảng dài cuộn trong vùng có nhãn/focus.
 Các màn M02–M09 tiếp tục dùng controller nghiệp vụ hiện có.
 

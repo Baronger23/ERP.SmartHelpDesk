@@ -1,0 +1,161 @@
+{
+  "run_id": "2026-12-12-ai-user-pdf-diagnosis-001",
+  "started_at": "2026-12-12T15:38:47.504Z",
+  "finished_at": "2026-12-12T15:42:12.885437+00:00",
+  "task_ids": [
+    "AI-UPLOAD-DIAG-01"
+  ],
+  "code_ref": {
+    "base": "e63fa17115c55c73d48ff143b9be6217116b3dca",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "artifact": "source.patch",
+    "source_manifest": "source-manifest.json",
+    "note": "Existing uncommitted product work preserved; this diagnosis changes only maintained guide/delivery documentation and evidence."
+  },
+  "layer": [
+    "browser",
+    "http",
+    "documentation"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "browser": "Chrome158 through Chrome DevTools MCP1.16.0",
+    "observer": "demo.manager@example.invalid",
+    "subject_actor": "demo.tech@example.invalid",
+    "subject_run": "3gp8ovccer"
+  },
+  "commands": [
+    {
+      "command": "Chrome DevTools: open existing user run, read scoped get_run/catalog/get_value, inspect exact Ready generation page2.",
+      "exit_code": 0,
+      "actual": "Read-only; no new inference/upload/activation/revocation.",
+      "artifacts": [
+        "browser-inventory.json",
+        "take04-metadata.json",
+        "take04-generation.json",
+        "take04-ready-page2.json",
+        "steps.json"
+      ]
+    },
+    {
+      "command": "Regenerate ignored private guide from maintained guide and existing local logins",
+      "exit_code": 0,
+      "actual": "3 account passwords retained only in ignored private export."
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "actual": "32 managed documents passed."
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "EXISTING-RUN-SOURCES",
+      "status": "PASS",
+      "expected": "Determine whether the user's response used their uploaded PDF.",
+      "actual": {
+        "run": "3gp8ovccer",
+        "status": "PARTIAL",
+        "created": "2026-12-12 22:27:11.312694",
+        "pdf_present": false,
+        "knowledge_sources": [
+          {
+            "knowledge": "1ek2ltvob7",
+            "page": 1,
+            "reference": "SHD demo v1 - tài liệu giả lập 1"
+          },
+          {
+            "knowledge": "1ek2n4684p",
+            "page": 1,
+            "reference": "SHD demo v1 - tài liệu giả lập 2"
+          }
+        ]
+      },
+      "artifact": "browser-inventory.json"
+    },
+    {
+      "id": "UPLOADED-PDF-PARSED",
+      "status": "PASS",
+      "expected": "Determine whether file extraction succeeded.",
+      "actual": {
+        "knowledge": "251dnskdtd",
+        "generation": "252c7etk2p",
+        "file": "891f2c7da5",
+        "chunks": 2,
+        "marker_in_ready_page2": true
+      },
+      "artifact": "take04-ready-page2.json"
+    },
+    {
+      "id": "ELIGIBILITY-BLOCKERS",
+      "status": "PASS",
+      "expected": "Identify actual source eligibility for equipment DEMO-AIR-001.",
+      "actual": {
+        "document": {
+          "name": "251dnskdtd",
+          "status": "Published",
+          "customer": "DEMO - Nhà máy Bình Minh",
+          "site": "1d29316duu",
+          "owner": "demo.reviewer@example.invalid",
+          "reviewed_by": "demo.manager@example.invalid",
+          "revision": 2,
+          "source_reference": "VIDEO-SOP-AIR15-take04",
+          "document_version": "VIDEO-v1",
+          "creation": "2026-12-12 22:24:51.370642",
+          "modified": "2026-12-12 22:25:17.531111"
+        },
+        "generation": {
+          "name": "252c7etk2p",
+          "knowledge": "251dnskdtd",
+          "status": "Ready",
+          "source_revision": 1,
+          "source_file": "891f2c7da5",
+          "dimensions": 512,
+          "activated_at": null,
+          "published_by": null,
+          "creation": "2026-12-12 22:24:51.450065",
+          "modified": "2026-12-12 22:24:54.694884"
+        },
+        "equipment_scope": {
+          "customer": "DEMO - Nhà máy An Phú",
+          "site": "1d1i4srevk"
+        },
+        "blockers": [
+          "Customer/site mismatch: PDF is Binh Minh, equipment is An Phu.",
+          "Index Ready, not Active; activated_at and published_by are null."
+        ]
+      },
+      "artifacts": [
+        "take04-metadata.json",
+        "take04-generation.json"
+      ]
+    }
+  ],
+  "historical_revoke_evidence": {
+    "run": "2026-12-12-ai-demo-rehearsal-001",
+    "v1_before_revoke": "gtmvefigvt",
+    "v2_excludes_revoked_v1": "kmatahsp28",
+    "new_run_after_revoke_both": "l9ct1kp1dq",
+    "artifacts": [
+      "../2026-12-12-ai-demo-rehearsal-001/Q3-v1-run.json",
+      "../2026-12-12-ai-demo-rehearsal-001/Q3-v2-run.json",
+      "../2026-12-12-ai-demo-rehearsal-001/AI-Q3-AFTER-REVOKE.json",
+      "../2026-12-12-ai-demo-rehearsal-001/Q3-v1-after-revoke.json"
+    ],
+    "note": "Previously executed real cases were read as historical evidence, not replayed or represented as a new publish/revoke test."
+  },
+  "limitations": [
+    "This is diagnosis of existing records. No user document was re-scoped, published, activated or revoked.",
+    "Current eligibility was observed live. The recorded run itself contains only the two old SOP sources; generation has never been activated.",
+    "A matching marker can remain retrievable from another eligible document with duplicate content. Existing rendered chat text is not a new retrieval request.",
+    "MCP evidence writer's Node state had expired; it was reinitialized and the already-read data was saved without repeating a business action."
+  ],
+  "overall_status": "PASS",
+  "overall_status_scope": "Read-only diagnosis of exact user run/source; not a claim that the currently ineligible PDF has been activated or returned."
+}

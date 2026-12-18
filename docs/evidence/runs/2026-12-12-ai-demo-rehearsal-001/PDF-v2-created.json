@@ -1,0 +1,30 @@
+{
+  "message": "Đã tạo bản nháp jonhk9unt4. Đang trích xuất và lập chỉ mục; kiểm tra đoạn/trang trước khi công bố.",
+  "created": {
+    "at": "2026-12-12T15:00:17.923Z",
+    "method": "smart_helpdesk.agent_api.create_knowledge",
+    "args": {
+      "values": "{\"company\":\"SHD Demo\",\"customer\":\"DEMO - Nhà máy An Phú\",\"site\":\"1d1i4srevk\",\"title\":\"QA-CHROME — PDF v2 · 02\",\"model\":\"DEMO-AIR-15\",\"document_version\":\"VIDEO-v2\",\"source_reference\":\"VIDEO-SOP-AIR15-CHROME02\",\"content\":\"Tài liệu tổng hợp phục vụ kiểm chứng truy xuất từ tệp PDF trong video demo.\",\"effective_from\":\"2026-12-12T13:59:00.000Z\",\"effective_until\":\"2027-12-12T14:59:00.000Z\"}",
+      "cmd": "smart_helpdesk.agent_api.create_knowledge"
+    },
+    "output": {
+      "doctype": "SHD Knowledge",
+      "name": "jonhk9unt4",
+      "status": "Draft",
+      "revision": 1
+    }
+  },
+  "ingest": {
+    "at": "2026-12-12T15:00:17.969Z",
+    "method": "smart_helpdesk.rag.ingest",
+    "args": {
+      "knowledge": "jonhk9unt4",
+      "file_id": "a479c5f8ad",
+      "cmd": "smart_helpdesk.rag.ingest"
+    },
+    "output": {
+      "generation": "jooit2hks2",
+      "status": "Staging"
+    }
+  }
+}

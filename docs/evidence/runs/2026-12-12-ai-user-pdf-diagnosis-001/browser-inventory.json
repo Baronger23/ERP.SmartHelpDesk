@@ -1,0 +1,457 @@
+{
+  "observedAt": "2026-12-12T15:38:47.272Z",
+  "actor": "demo.manager@example.invalid",
+  "run": {
+    "name": "3gp8ovccer",
+    "intent": "US-42",
+    "objective": "Tra tài liệu VIDEO-SOP-AIR15 cho máy DEMO-AIR-001. Trong mục Dấu nhận diện\nnguồn PDF, mã xác nhận nguồn của biên bản kiểm chứng là gì?",
+    "actor": "demo.tech@example.invalid",
+    "status": "PARTIAL",
+    "state_version": 6,
+    "next_step": 3,
+    "plan": {
+      "goal": "Tra SOP và lịch sử máy",
+      "plan_version": 1,
+      "run_id": "3gp8ovccer",
+      "steps": [
+        {
+          "depends_on": [],
+          "step_id": "s1",
+          "success": "Verified typed observation or explicit error",
+          "tool": "resolve_equipment"
+        },
+        {
+          "depends_on": [
+            "s1"
+          ],
+          "step_id": "s2",
+          "success": "Verified typed observation or explicit error",
+          "tool": "get_work_history"
+        },
+        {
+          "depends_on": [
+            "s2"
+          ],
+          "step_id": "s3",
+          "success": "Verified typed observation or explicit error",
+          "tool": "search_approved_knowledge"
+        }
+      ]
+    },
+    "counters": {
+      "active_ms": 2939,
+      "embedding_tokens": 62,
+      "model_turns": 1,
+      "steps": 4,
+      "tokens": 1202,
+      "tool_attempts": 3
+    },
+    "resumes": 0,
+    "error_code": null,
+    "created": "2026-12-12 22:27:11.312694",
+    "source_access_current": true,
+    "execution_mode": "queued",
+    "worker_active": false,
+    "answer": {
+      "claims": [
+        {
+          "quote": "{\"scope\": \"DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu\", \"status\": \"Customer accepted\", \"restored_at\": \"2026-12-09 14:47:46\", \"accepted_at\": \"2026-12-09 14:57:46\", \"measurements\": {\"pressure_bar\": 8, \"vibration_mm_s\": 2.1}}",
+          "source_id": "SHD Work Order:1da4csml8i:repair",
+          "text": "Hồ sơ ghi nhận đã khôi phục ngày 2026-12-09. Công việc: DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu. Khách hàng đã nghiệm thu."
+        },
+        {
+          "quote": "{\"work_order\": \"1da4csml8i\", \"status\": \"Completed\", \"outcome\": \"Thay lọc khí, chạy thử ổn định\", \"ended_at\": \"2026-12-09 14:42:46\", \"evidence\": {\"demo\": true, \"pressure_bar\": 8}}",
+          "source_id": "SHD Visit:1ddm48o6v9",
+          "text": "Kết quả buổi làm việc ngày 2026-12-09: Thay lọc khí, chạy thử ổn định"
+        },
+        {
+          "quote": "{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}",
+          "source_id": "SHD Finding:1ehgj5spot:history",
+          "text": "Phát hiện được ghi nhận: DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh. Trạng thái hồ sơ: Repair pending."
+        },
+        {
+          "quote": "Tài liệu giả lập để trình diễn, không phải hướng dẫn vận hành thực tế.Ghi nhận áp suất, kiểm tra lọc khí và so sánh thông số trước/sau xử lý. Tham chiếu ca thay lọc đã nghiệm thu.",
+          "source_id": "3cchpguvvi",
+          "text": "Trích từ tài liệu tri thức đã duyệt."
+        },
+        {
+          "quote": "Tài liệu giả lập phục vụ demo.Khi checklist ghi nhận rung bất thường, tạo finding có người phụ trách và hạn xử lý. Điều phối phân loại Repair để mở Incident và Work Order liên kết.",
+          "source_id": "3cpd822ot3",
+          "text": "Trích từ tài liệu tri thức đã duyệt."
+        },
+        {
+          "quote": "{\"work_order\": \"1ef1fatcj5\", \"status\": \"Completed\", \"outcome\": \"Hoàn thành kiểm tra PM\", \"ended_at\": \"2026-12-11 11:22:46\", \"evidence\": {\"pressure_bar\": 8, \"vibration_mm_s\": 7.2}}",
+          "source_id": "SHD Visit:1eghm9ir99",
+          "text": "Kết quả buổi làm việc ngày 2026-12-11: Hoàn thành kiểm tra PM"
+        }
+      ],
+      "conflicts": [],
+      "missing": [
+        "Chưa đủ bằng chứng trong các hồ sơ được kiểm tra để trả lời đầy đủ.",
+        "Nguồn đã giới hạn số mục/độ dài; cần mở hồ sơ để xem đầy đủ."
+      ]
+    },
+    "sources": [
+      {
+        "doctype": "SHD Equipment",
+        "record_name": "1d1rr2gaag",
+        "revision": "1",
+        "source_id": "SHD Equipment:1d1rr2gaag",
+        "source_reference": "SHD Equipment / 1d1rr2gaag",
+        "text": "{\"equipment_code\": \"DEMO-AIR-001\", \"model\": \"DEMO-AIR-15\", \"serial\": \"DEMO-SN-2026-001\"}"
+      },
+      {
+        "doctype": "SHD Work Order",
+        "record_name": "1da4csml8i",
+        "revision": "7",
+        "source_id": "SHD Work Order:1da4csml8i:repair",
+        "source_reference": "SHD Work Order / 1da4csml8i",
+        "text": "{\"scope\": \"DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu\", \"status\": \"Customer accepted\", \"restored_at\": \"2026-12-09 14:47:46\", \"accepted_at\": \"2026-12-09 14:57:46\", \"measurements\": {\"pressure_bar\": 8, \"vibration_mm_s\": 2.1}}"
+      },
+      {
+        "doctype": "SHD Visit",
+        "record_name": "1ddm48o6v9",
+        "revision": "2",
+        "source_id": "SHD Visit:1ddm48o6v9",
+        "source_reference": "SHD Visit / 1ddm48o6v9",
+        "text": "{\"work_order\": \"1da4csml8i\", \"status\": \"Completed\", \"outcome\": \"Thay lọc khí, chạy thử ổn định\", \"ended_at\": \"2026-12-09 14:42:46\", \"evidence\": {\"demo\": true, \"pressure_bar\": 8}}"
+      },
+      {
+        "doctype": "SHD Visit",
+        "record_name": "1eghm9ir99",
+        "revision": "2",
+        "source_id": "SHD Visit:1eghm9ir99",
+        "source_reference": "SHD Visit / 1eghm9ir99",
+        "text": "{\"work_order\": \"1ef1fatcj5\", \"status\": \"Completed\", \"outcome\": \"Hoàn thành kiểm tra PM\", \"ended_at\": \"2026-12-11 11:22:46\", \"evidence\": {\"pressure_bar\": 8, \"vibration_mm_s\": 7.2}}"
+      },
+      {
+        "doctype": "SHD Finding",
+        "record_name": "1ehgj5spot",
+        "revision": "2",
+        "source_id": "SHD Finding:1ehgj5spot:history",
+        "source_reference": "SHD Finding / 1ehgj5spot",
+        "text": "{\"description\": \"DEMO - Rung đầu nén 7.2 mm/s; cần kiểm tra căn chỉnh\", \"status\": \"Repair pending\"}"
+      },
+      {
+        "content_hash": "c06c375f0a3c2d9052bb5275381da31e7159704efb0d276e785d9950fb0f3cfe",
+        "doctype": "SHD Knowledge Chunk",
+        "document_version": "DEMO-v1",
+        "generation": "3bvc418t8d",
+        "knowledge": "1ek2ltvob7",
+        "lexical_score": 2.0815193623660826,
+        "page": 1,
+        "record_name": "3cchpguvvi",
+        "revision": 2,
+        "section": "Trang 1, đoạn 1",
+        "semantic_score": 0.37788493476651125,
+        "source_hash": "7c7dc7ea26d11da96d238ca1fda4c2fd05b24b9fd53d3276d511cb258f45c45f",
+        "source_id": "3cchpguvvi",
+        "source_reference": "SHD demo v1 - tài liệu giả lập 1",
+        "text": "Tài liệu giả lập để trình diễn, không phải hướng dẫn vận hành thực tế.Ghi nhận áp suất, kiểm tra lọc khí và so sánh thông số trước/sau xử lý. Tham chiếu ca thay lọc đã nghiệm thu."
+      },
+      {
+        "content_hash": "30e596c13b1a290d015bfd0769aefd400b73ba6742e53f7caa52e2b5df81c04e",
+        "doctype": "SHD Knowledge Chunk",
+        "document_version": "DEMO-v1",
+        "generation": "3cc6ogcsle",
+        "knowledge": "1ek2n4684p",
+        "lexical_score": 0.7414185304005549,
+        "page": 1,
+        "record_name": "3cpd822ot3",
+        "revision": 2,
+        "section": "Trang 1, đoạn 1",
+        "semantic_score": 0.351313431820364,
+        "source_hash": "4ff3b38af651161c8113034e10c8303f6cf95591ba3dc8e0c7f581532e408fea",
+        "source_id": "3cpd822ot3",
+        "source_reference": "SHD demo v1 - tài liệu giả lập 2",
+        "text": "Tài liệu giả lập phục vụ demo.Khi checklist ghi nhận rung bất thường, tạo finding có người phụ trách và hạn xử lý. Điều phối phân loại Repair để mở Incident và Work Order liên kết."
+      }
+    ],
+    "proposal": null,
+    "receipt": null,
+    "steps": [
+      {
+        "name": "3h0h54uc6e",
+        "step_id": "s1",
+        "tool": "resolve_equipment",
+        "status": "Completed",
+        "attempts": 1,
+        "duration_ms": 55,
+        "error_code": null,
+        "observation": {
+          "data": {
+            "customer_id": "DEMO - Nhà máy An Phú",
+            "equipment_code": "DEMO-AIR-001",
+            "equipment_id": "1d1rr2gaag",
+            "equipment_version": "1",
+            "model": "DEMO-AIR-15",
+            "serial": "DEMO-SN-2026-001",
+            "site_id": "1d1i4srevk"
+          },
+          "evidence_refs": [
+            "SHD Equipment:1d1rr2gaag"
+          ],
+          "observed_at": "2026-12-12T22:27:12.128946+07:00",
+          "source_version": "7c7d5b4a138df88ffbeee1ff3a65de7983e83bd763df50551f1a3aaff7af6ffd",
+          "status": "ok",
+          "tool_version": "1.0.0"
+        }
+      },
+      {
+        "name": "3h1lr2jj6n",
+        "step_id": "s2",
+        "tool": "get_work_history",
+        "status": "Completed",
+        "attempts": 1,
+        "duration_ms": 260,
+        "error_code": null,
+        "observation": {
+          "data": {
+            "equipment_id": "1d1rr2gaag",
+            "visits": [
+              {
+                "occurred_at": "2026-12-09T14:42:46+07:00",
+                "outcome": "COMPLETED",
+                "source_version": "2",
+                "visit_id": "1ddm48o6v9"
+              },
+              {
+                "occurred_at": "2026-12-11T11:22:46+07:00",
+                "outcome": "COMPLETED",
+                "source_version": "2",
+                "visit_id": "1eghm9ir99"
+              }
+            ]
+          },
+          "evidence_refs": [
+            "SHD Equipment:1d1rr2gaag",
+            "SHD Work Order:1da4csml8i:repair",
+            "SHD Visit:1ddm48o6v9",
+            "SHD Visit:1eghm9ir99",
+            "SHD Finding:1ehgj5spot:history"
+          ],
+          "observed_at": "2026-12-12T22:27:12.452036+07:00",
+          "source_version": "ec980b677582afdee13d0d1ef078e15a8fec4191f676a3306866227978432ac4",
+          "status": "ok",
+          "tool_version": "1.0.0"
+        }
+      },
+      {
+        "name": "3h4lijls1e",
+        "step_id": "s3",
+        "tool": "search_approved_knowledge",
+        "status": "Completed",
+        "attempts": 1,
+        "duration_ms": 1352,
+        "error_code": null,
+        "observation": {
+          "data": {
+            "catalog_version": "f167d5cf9a6f7f23679d8273b2087cb9b11ebc2f250b8f65bc969bb8c3f201f4",
+            "conflict": false,
+            "evidence": [
+              {
+                "content_hash": "c06c375f0a3c2d9052bb5275381da31e7159704efb0d276e785d9950fb0f3cfe",
+                "document_id": "1ek2ltvob7",
+                "document_version": "DEMO-v1",
+                "eligible": true,
+                "evidence_id": "3cchpguvvi",
+                "page": 1,
+                "support": "SUPPORTED"
+              },
+              {
+                "content_hash": "30e596c13b1a290d015bfd0769aefd400b73ba6742e53f7caa52e2b5df81c04e",
+                "document_id": "1ek2n4684p",
+                "document_version": "DEMO-v1",
+                "eligible": true,
+                "evidence_id": "3cpd822ot3",
+                "page": 1,
+                "support": "SUPPORTED"
+              }
+            ],
+            "index_generation": "285660f0079d5498b6a7a98dac4772efdab513ea410ebe6e96a0fb60e2e103e8"
+          },
+          "evidence_refs": [
+            "SHD Equipment:1d1rr2gaag",
+            "SHD Work Order:1da4csml8i:repair",
+            "SHD Visit:1ddm48o6v9",
+            "SHD Visit:1eghm9ir99",
+            "SHD Finding:1ehgj5spot:history",
+            "3cchpguvvi",
+            "3cpd822ot3"
+          ],
+          "observed_at": "2026-12-12T22:27:13.834468+07:00",
+          "source_version": "b6ffd846d019b8725dfe1fc09bd6c1aa04ccedd49e1ccc6c2acc0ae498fcc79a",
+          "status": "ok",
+          "tool_version": "1.0.0"
+        }
+      },
+      {
+        "name": "3hiamkgant",
+        "step_id": "answer-v1",
+        "tool": "MODEL_FINALIZE",
+        "status": "Completed",
+        "attempts": 1,
+        "duration_ms": 0,
+        "error_code": null,
+        "observation": {
+          "claim_count": 6,
+          "token_count": 1140
+        }
+      }
+    ]
+  },
+  "catalog": [
+    {
+      "name": "251dnskdtd",
+      "title": "VIDEO-SOP — Biên bản kiểm chứng PDF-take04",
+      "model": "DEMO-AIR-15",
+      "document_version": "VIDEO-v1",
+      "status": "Published",
+      "effective_from": "2026-12-12 21:20:00",
+      "effective_until": "2027-12-12 22:20:00",
+      "generations": [
+        {
+          "name": "252c7etk2p",
+          "status": "Ready",
+          "chunk_count": 2,
+          "error_code": null,
+          "embedding_model": "amazon.titan-embed-text-v2:0",
+          "source_file": "891f2c7da5"
+        }
+      ]
+    },
+    {
+      "name": "jonhk9unt4",
+      "title": "QA-CHROME — PDF v2 · 02",
+      "model": "DEMO-AIR-15",
+      "document_version": "VIDEO-v2",
+      "status": "Revoked",
+      "effective_from": "2026-12-12 20:59:00",
+      "effective_until": "2027-12-12 21:59:00",
+      "generations": [
+        {
+          "name": "jooit2hks2",
+          "status": "Active",
+          "chunk_count": 2,
+          "error_code": null,
+          "embedding_model": "amazon.titan-embed-text-v2:0",
+          "source_file": "a479c5f8ad"
+        }
+      ]
+    },
+    {
+      "name": "g74r95u0j0",
+      "title": "QA-CHROME — PDF v1 · 02",
+      "model": "DEMO-AIR-15",
+      "document_version": "VIDEO-v1",
+      "status": "Revoked",
+      "effective_from": "2026-12-12 20:52:00",
+      "effective_until": "2027-12-12 21:52:00",
+      "generations": [
+        {
+          "name": "g75ab8aiod",
+          "status": "Active",
+          "chunk_count": 2,
+          "error_code": null,
+          "embedding_model": "amazon.titan-embed-text-v2:0",
+          "source_file": "6a16c2094d"
+        }
+      ]
+    },
+    {
+      "name": "fr00bt1lm1",
+      "title": "QA-CHROME — Biên bản kiểm chứng PDF · 01",
+      "model": "DEMO-AIR-15",
+      "document_version": "VIDEO-v1",
+      "status": "Revoked",
+      "effective_from": "2026-12-12 20:52:00",
+      "effective_until": "2027-12-12 21:52:00",
+      "generations": [
+        {
+          "name": "fr0fgae9g3",
+          "status": "Ready",
+          "chunk_count": 1,
+          "error_code": null,
+          "embedding_model": "amazon.titan-embed-text-v2:0",
+          "source_file": null
+        }
+      ]
+    },
+    {
+      "name": "avi16u122j",
+      "title": "VIDEO-SOP — Biên bản kiểm chứng PDF",
+      "model": "DEMO-AIR-15",
+      "document_version": "VIDEO-v1",
+      "status": "Revoked",
+      "effective_from": "2026-12-12 20:44:00",
+      "effective_until": "2027-12-12 21:44:00",
+      "generations": [
+        {
+          "name": "avift7ufdq",
+          "status": "Ready",
+          "chunk_count": 2,
+          "error_code": null,
+          "embedding_model": "amazon.titan-embed-text-v2:0",
+          "source_file": "8e63497ec9"
+        }
+      ]
+    },
+    {
+      "name": "6ple3tnj42",
+      "title": "VIDEO-SOP — Biên bản kiểm chứng PDF",
+      "model": "DEMO-AIR-15",
+      "document_version": "VIDEO-v1",
+      "status": "Revoked",
+      "effective_from": "2026-12-12 20:33:00",
+      "effective_until": "2027-12-12 21:33:00",
+      "generations": [
+        {
+          "name": "6pn9nvm62d",
+          "status": "Ready",
+          "chunk_count": 2,
+          "error_code": null,
+          "embedding_model": "amazon.titan-embed-text-v2:0",
+          "source_file": "e92a6375ad"
+        }
+      ]
+    },
+    {
+      "name": "1ek2n4684p",
+      "title": "DEMO - Theo dõi rung và finding sau PM",
+      "model": "DEMO-AIR-15",
+      "document_version": "DEMO-v1",
+      "status": "Published",
+      "effective_from": "2026-11-12 12:22:46",
+      "effective_until": "2027-12-12 12:22:46",
+      "generations": [
+        {
+          "name": "3cc6ogcsle",
+          "status": "Active",
+          "chunk_count": 1,
+          "error_code": null,
+          "embedding_model": "amazon.titan-embed-text-v2:0",
+          "source_file": null
+        }
+      ]
+    },
+    {
+      "name": "1ek2ltvob7",
+      "title": "DEMO - Quy trình kiểm tra áp suất máy nén",
+      "model": "DEMO-AIR-15",
+      "document_version": "DEMO-v1",
+      "status": "Published",
+      "effective_from": "2026-11-12 12:22:46",
+      "effective_until": "2027-12-12 12:22:46",
+      "generations": [
+        {
+          "name": "3bvc418t8d",
+          "status": "Active",
+          "chunk_count": 1,
+          "error_code": null,
+          "embedding_model": "amazon.titan-embed-text-v2:0",
+          "source_file": null
+        }
+      ]
+    }
+  ]
+}

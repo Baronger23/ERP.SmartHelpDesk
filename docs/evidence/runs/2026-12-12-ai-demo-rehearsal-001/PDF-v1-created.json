@@ -1,0 +1,58 @@
+{
+  "message": "Đã tạo bản nháp g74r95u0j0. Đang trích xuất và lập chỉ mục; kiểm tra đoạn/trang trước khi công bố.",
+  "calls": [
+    {
+      "at": "2026-12-12T14:53:35.611Z",
+      "method": "smart_helpdesk.agent_api.create_knowledge",
+      "args": {
+        "values": "{\"company\":\"SHD Demo\",\"customer\":\"DEMO - Nhà máy An Phú\",\"site\":\"1d1i4srevk\",\"title\":\"QA-CHROME — Biên bản kiểm chứng PDF · 01\",\"model\":\"DEMO-AIR-15\",\"document_version\":\"VIDEO-v1\",\"source_reference\":\"VIDEO-SOP-AIR15-CHROME01\",\"content\":\"Tài liệu tổng hợp phục vụ kiểm chứng truy xuất từ tệp PDF trong video demo.\",\"effective_from\":\"2026-12-12T13:52:00.000Z\",\"effective_until\":\"2027-12-12T14:52:00.000Z\"}",
+        "cmd": "smart_helpdesk.agent_api.create_knowledge"
+      },
+      "output": {
+        "doctype": "SHD Knowledge",
+        "name": "fr00bt1lm1",
+        "status": "Draft",
+        "revision": 1
+      }
+    },
+    {
+      "at": "2026-12-12T14:53:35.628Z",
+      "method": "smart_helpdesk.rag.ingest",
+      "args": {
+        "knowledge": "fr00bt1lm1",
+        "cmd": "smart_helpdesk.rag.ingest"
+      },
+      "output": {
+        "generation": "fr0fgae9g3",
+        "status": "Staging"
+      }
+    },
+    {
+      "at": "2026-12-12T14:54:14.621Z",
+      "method": "smart_helpdesk.agent_api.create_knowledge",
+      "args": {
+        "values": "{\"company\":\"SHD Demo\",\"customer\":\"DEMO - Nhà máy An Phú\",\"site\":\"1d1i4srevk\",\"title\":\"QA-CHROME — PDF v1 · 02\",\"model\":\"DEMO-AIR-15\",\"document_version\":\"VIDEO-v1\",\"source_reference\":\"VIDEO-SOP-AIR15-CHROME02\",\"content\":\"Tài liệu tổng hợp phục vụ kiểm chứng truy xuất từ tệp PDF trong video demo.\",\"effective_from\":\"2026-12-12T13:52:00.000Z\",\"effective_until\":\"2027-12-12T14:52:00.000Z\"}",
+        "cmd": "smart_helpdesk.agent_api.create_knowledge"
+      },
+      "output": {
+        "doctype": "SHD Knowledge",
+        "name": "g74r95u0j0",
+        "status": "Draft",
+        "revision": 1
+      }
+    },
+    {
+      "at": "2026-12-12T14:54:14.665Z",
+      "method": "smart_helpdesk.rag.ingest",
+      "args": {
+        "knowledge": "g74r95u0j0",
+        "file_id": "6a16c2094d",
+        "cmd": "smart_helpdesk.rag.ingest"
+      },
+      "output": {
+        "generation": "g75ab8aiod",
+        "status": "Staging"
+      }
+    }
+  ]
+}

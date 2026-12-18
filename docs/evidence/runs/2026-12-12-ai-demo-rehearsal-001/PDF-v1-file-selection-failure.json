@@ -1,0 +1,273 @@
+{
+  "message": "Đã tạo bản nháp fr00bt1lm1. Đang trích xuất và lập chỉ mục; kiểm tra đoạn/trang trước khi công bố.",
+  "calls": [
+    {
+      "at": "2026-12-12T14:53:35.611Z",
+      "method": "smart_helpdesk.agent_api.create_knowledge",
+      "args": {
+        "values": "{\"company\":\"SHD Demo\",\"customer\":\"DEMO - Nhà máy An Phú\",\"site\":\"1d1i4srevk\",\"title\":\"QA-CHROME — Biên bản kiểm chứng PDF · 01\",\"model\":\"DEMO-AIR-15\",\"document_version\":\"VIDEO-v1\",\"source_reference\":\"VIDEO-SOP-AIR15-CHROME01\",\"content\":\"Tài liệu tổng hợp phục vụ kiểm chứng truy xuất từ tệp PDF trong video demo.\",\"effective_from\":\"2026-12-12T13:52:00.000Z\",\"effective_until\":\"2027-12-12T14:52:00.000Z\"}",
+        "cmd": "smart_helpdesk.agent_api.create_knowledge"
+      },
+      "output": {
+        "doctype": "SHD Knowledge",
+        "name": "fr00bt1lm1",
+        "status": "Draft",
+        "revision": 1
+      }
+    },
+    {
+      "at": "2026-12-12T14:53:35.628Z",
+      "method": "smart_helpdesk.rag.ingest",
+      "args": {
+        "knowledge": "fr00bt1lm1",
+        "cmd": "smart_helpdesk.rag.ingest"
+      },
+      "output": {
+        "generation": "fr0fgae9g3",
+        "status": "Staging"
+      }
+    },
+    {
+      "at": "2026-12-12T14:53:35.652Z",
+      "method": "smart_helpdesk.agent_api.knowledge_catalog",
+      "args": {
+        "cmd": "smart_helpdesk.agent_api.knowledge_catalog"
+      },
+      "output": {
+        "documents": [
+          {
+            "name": "fr00bt1lm1",
+            "title": "QA-CHROME — Biên bản kiểm chứng PDF · 01",
+            "model": "DEMO-AIR-15",
+            "document_version": "VIDEO-v1",
+            "status": "Draft",
+            "effective_from": "2026-12-12 20:52:00",
+            "effective_until": "2027-12-12 21:52:00",
+            "generations": [
+              {
+                "name": "fr0fgae9g3",
+                "status": "Staging",
+                "chunk_count": 0,
+                "error_code": null,
+                "embedding_model": "amazon.titan-embed-text-v2:0",
+                "source_file": null
+              }
+            ]
+          },
+          {
+            "name": "avi16u122j",
+            "title": "VIDEO-SOP — Biên bản kiểm chứng PDF",
+            "model": "DEMO-AIR-15",
+            "document_version": "VIDEO-v1",
+            "status": "Published",
+            "effective_from": "2026-12-12 20:44:00",
+            "effective_until": "2027-12-12 21:44:00",
+            "generations": [
+              {
+                "name": "avift7ufdq",
+                "status": "Ready",
+                "chunk_count": 2,
+                "error_code": null,
+                "embedding_model": "amazon.titan-embed-text-v2:0",
+                "source_file": "8e63497ec9"
+              }
+            ]
+          },
+          {
+            "name": "6ple3tnj42",
+            "title": "VIDEO-SOP — Biên bản kiểm chứng PDF",
+            "model": "DEMO-AIR-15",
+            "document_version": "VIDEO-v1",
+            "status": "Revoked",
+            "effective_from": "2026-12-12 20:33:00",
+            "effective_until": "2027-12-12 21:33:00",
+            "generations": [
+              {
+                "name": "6pn9nvm62d",
+                "status": "Ready",
+                "chunk_count": 2,
+                "error_code": null,
+                "embedding_model": "amazon.titan-embed-text-v2:0",
+                "source_file": "e92a6375ad"
+              }
+            ]
+          },
+          {
+            "name": "1ek2n4684p",
+            "title": "DEMO - Theo dõi rung và finding sau PM",
+            "model": "DEMO-AIR-15",
+            "document_version": "DEMO-v1",
+            "status": "Published",
+            "effective_from": "2026-11-12 12:22:46",
+            "effective_until": "2027-12-12 12:22:46",
+            "generations": [
+              {
+                "name": "3cc6ogcsle",
+                "status": "Active",
+                "chunk_count": 1,
+                "error_code": null,
+                "embedding_model": "amazon.titan-embed-text-v2:0",
+                "source_file": null
+              }
+            ]
+          },
+          {
+            "name": "1ek2ltvob7",
+            "title": "DEMO - Quy trình kiểm tra áp suất máy nén",
+            "model": "DEMO-AIR-15",
+            "document_version": "DEMO-v1",
+            "status": "Published",
+            "effective_from": "2026-11-12 12:22:46",
+            "effective_until": "2027-12-12 12:22:46",
+            "generations": [
+              {
+                "name": "3bvc418t8d",
+                "status": "Active",
+                "chunk_count": 1,
+                "error_code": null,
+                "embedding_model": "amazon.titan-embed-text-v2:0",
+                "source_file": null
+              }
+            ]
+          }
+        ],
+        "can_index": true,
+        "sites": [
+          {
+            "name": "1d29316duu",
+            "title": "DEMO - Xưởng Bình Minh",
+            "company": "SHD Demo",
+            "customer": "DEMO - Nhà máy Bình Minh"
+          },
+          {
+            "name": "1d1i4srevk",
+            "title": "DEMO - Xưởng An Phú",
+            "company": "SHD Demo",
+            "customer": "DEMO - Nhà máy An Phú"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-12T14:53:38.198Z",
+      "method": "smart_helpdesk.agent_api.knowledge_catalog",
+      "args": {
+        "cmd": "smart_helpdesk.agent_api.knowledge_catalog"
+      },
+      "output": {
+        "documents": [
+          {
+            "name": "fr00bt1lm1",
+            "title": "QA-CHROME — Biên bản kiểm chứng PDF · 01",
+            "model": "DEMO-AIR-15",
+            "document_version": "VIDEO-v1",
+            "status": "Draft",
+            "effective_from": "2026-12-12 20:52:00",
+            "effective_until": "2027-12-12 21:52:00",
+            "generations": [
+              {
+                "name": "fr0fgae9g3",
+                "status": "Ready",
+                "chunk_count": 1,
+                "error_code": null,
+                "embedding_model": "amazon.titan-embed-text-v2:0",
+                "source_file": null
+              }
+            ]
+          },
+          {
+            "name": "avi16u122j",
+            "title": "VIDEO-SOP — Biên bản kiểm chứng PDF",
+            "model": "DEMO-AIR-15",
+            "document_version": "VIDEO-v1",
+            "status": "Published",
+            "effective_from": "2026-12-12 20:44:00",
+            "effective_until": "2027-12-12 21:44:00",
+            "generations": [
+              {
+                "name": "avift7ufdq",
+                "status": "Ready",
+                "chunk_count": 2,
+                "error_code": null,
+                "embedding_model": "amazon.titan-embed-text-v2:0",
+                "source_file": "8e63497ec9"
+              }
+            ]
+          },
+          {
+            "name": "6ple3tnj42",
+            "title": "VIDEO-SOP — Biên bản kiểm chứng PDF",
+            "model": "DEMO-AIR-15",
+            "document_version": "VIDEO-v1",
+            "status": "Revoked",
+            "effective_from": "2026-12-12 20:33:00",
+            "effective_until": "2027-12-12 21:33:00",
+            "generations": [
+              {
+                "name": "6pn9nvm62d",
+                "status": "Ready",
+                "chunk_count": 2,
+                "error_code": null,
+                "embedding_model": "amazon.titan-embed-text-v2:0",
+                "source_file": "e92a6375ad"
+              }
+            ]
+          },
+          {
+            "name": "1ek2n4684p",
+            "title": "DEMO - Theo dõi rung và finding sau PM",
+            "model": "DEMO-AIR-15",
+            "document_version": "DEMO-v1",
+            "status": "Published",
+            "effective_from": "2026-11-12 12:22:46",
+            "effective_until": "2027-12-12 12:22:46",
+            "generations": [
+              {
+                "name": "3cc6ogcsle",
+                "status": "Active",
+                "chunk_count": 1,
+                "error_code": null,
+                "embedding_model": "amazon.titan-embed-text-v2:0",
+                "source_file": null
+              }
+            ]
+          },
+          {
+            "name": "1ek2ltvob7",
+            "title": "DEMO - Quy trình kiểm tra áp suất máy nén",
+            "model": "DEMO-AIR-15",
+            "document_version": "DEMO-v1",
+            "status": "Published",
+            "effective_from": "2026-11-12 12:22:46",
+            "effective_until": "2027-12-12 12:22:46",
+            "generations": [
+              {
+                "name": "3bvc418t8d",
+                "status": "Active",
+                "chunk_count": 1,
+                "error_code": null,
+                "embedding_model": "amazon.titan-embed-text-v2:0",
+                "source_file": null
+              }
+            ]
+          }
+        ],
+        "can_index": true,
+        "sites": [
+          {
+            "name": "1d29316duu",
+            "title": "DEMO - Xưởng Bình Minh",
+            "company": "SHD Demo",
+            "customer": "DEMO - Nhà máy Bình Minh"
+          },
+          {
+            "name": "1d1i4srevk",
+            "title": "DEMO - Xưởng An Phú",
+            "company": "SHD Demo",
+            "customer": "DEMO - Nhà máy An Phú"
+          }
+        ]
+      }
+    }
+  ]
+}

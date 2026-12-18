@@ -1,0 +1,140 @@
+{
+  "run_id": "2026-12-12-desk-direct-access-001",
+  "started_at": "2026-12-12T09:32:57.728Z",
+  "finished_at": "2026-12-12T09:39:13.591728+00:00",
+  "task_ids": [
+    "RW-D06",
+    "RW11",
+    "RW02",
+    "RW06"
+  ],
+  "code_ref": {
+    "base": "e63fa17115c55c73d48ff143b9be6217116b3dca",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "artifact": "source.patch",
+    "patch_sha256": "0ede13f4e439517d4bf7ab7b0d8258b592b8a9a7d2dae3cf6b23664e2a2a510f"
+  },
+  "layer": [
+    "native",
+    "browser",
+    "http",
+    "documentation"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "type": "existing synthetic full-demo site; not recreated",
+    "browser": "Chrome via Chrome DevTools MCP"
+  },
+  "commands": [
+    {
+      "command": "bench --site shd-test.full-dev.localhost clear-cache; restart dedicated web8002",
+      "exit_code": 0
+    },
+    {
+      "command": "existing-site tests.role_permissions.run + tests.workspaces.run + finance; transaction rollback",
+      "exit_code": 0,
+      "artifact": "native-regression.json"
+    },
+    {
+      "command": "Python AST on hooks.py/workspaces.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "actual": "31 managed documents; manifest, local paths, authorities and redirects valid."
+    }
+  ],
+  "results": [
+    {
+      "id": "DIRECT-DESK",
+      "status": "PASS",
+      "expected": "Native System Users enter Desk directly without forced app redirect",
+      "actual": "Tech root Desk rendered; Admin Desk Home and Role Permissions Manager rendered; Admin /desk and /desk/shd-home HTTP200 contain Desk boot, legacy /app redirects natively to /desk.",
+      "artifacts": [
+        "steps.json",
+        "http-admin.json"
+      ]
+    },
+    {
+      "id": "NATIVE-DENIALS",
+      "status": "PASS",
+      "expected": "Allowing URL navigation does not grant Page/business permissions",
+      "actual": "Tech M05 denied by native Page roles; customer Website User Desk denied403; Guest prompted to login.",
+      "artifacts": [
+        "steps.json"
+      ]
+    },
+    {
+      "id": "APP-UNCHANGED",
+      "status": "PASS",
+      "expected": "No frontend edits and role-based default app landing unchanged",
+      "actual": {
+        "frontend_changes": [],
+        "product_files": [
+          "apps/smart_helpdesk/smart_helpdesk/hooks.py",
+          "apps/smart_helpdesk/smart_helpdesk/workspaces.py"
+        ],
+        "browser_landing": [
+          "Tech→/tech",
+          "Admin→/ops",
+          "Customer→/customer"
+        ],
+        "policy": 498,
+        "workspace": 53,
+        "finance": 14,
+        "native_test_transactions": "rolled back"
+      },
+      "artifacts": [
+        "native-regression.json",
+        "steps.json"
+      ]
+    },
+    {
+      "id": "FINAL-ADMIN-ROOT-SCREENSHOT",
+      "status": "BLOCKED",
+      "required": false,
+      "expected": "Final screenshot of Administrator root Desk",
+      "actual": "Navigation returned /desk title Frappe; subsequent browser read/capture did not complete. Stopped stalled tool. Root HTTP200 and earlier native subpage browser checks remain separate evidence.",
+      "artifacts": [
+        "steps.json"
+      ]
+    }
+  ],
+  "historical_failures": [
+    {
+      "step": "D01-before-tech-redirect",
+      "issue": "Old request hook redirected /desk to /tech",
+      "resolved_by": [
+        "D03-tech-desk",
+        "D06-admin-desk-home"
+      ]
+    },
+    {
+      "step": "D02-restart-not-ready",
+      "issue": "First browser request ran before restarted web was ready",
+      "resolved_by": [
+        "curl login HTTP200",
+        "D03-tech-desk"
+      ]
+    },
+    {
+      "issue": "Capture helper initially used URL unavailable in tool JavaScript isolate",
+      "layer": "evidence tooling",
+      "resolution": "Used URL path string in helper, then captured D03; no business write/replay."
+    }
+  ],
+  "limitations": [
+    "One optional final Admin Desk root screenshot is missing because Chrome DevTools stopped returning results; no PASS claimed for that step.",
+    "No new full lifecycle UAT or MFA/IdP checks; native role/workspace/finance regressions were rerun on the existing site.",
+    "Only login/navigation/read browser actions were performed; native tests rolled back their writes."
+  ],
+  "steps_ref": "steps.json",
+  "overall_status": "PARTIAL"
+}

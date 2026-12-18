@@ -7,11 +7,10 @@ app_license = "MIT"
 required_apps = ["erpnext"]
 role_home_page = {"AIS Customer Portal": "customer"}
 get_website_user_home_page = "smart_helpdesk.staff_home.home"
-before_request = ["smart_helpdesk.workspaces.before_request"]
 extend_bootinfo = "smart_helpdesk.staff_home.extend_bootinfo"
 app_include_css = [
     "/assets/smart_helpdesk/css/agent_chat.css?v=1",
-    "/assets/smart_helpdesk/css/desk.css?v=desk-2.css",
+    "/assets/smart_helpdesk/css/desk.css?v=desk-3.css",
 ]
 app_include_js = [
     "/assets/smart_helpdesk/js/staff_common.js?v=4.1",

@@ -1,6 +1,6 @@
 # Kế hoạch và contract không gian ứng dụng
 
-Status: Active | Scope: Login, Customer, Tech, Ops | Updated: 2026-12-12
+Status: Active | Scope: Login, Customer, Tech, Ops | Updated: 2026-12-13
 
 Theo [RW-D01–03](../../decisions/role-workspaces.md). Trạng thái và bằng chứng
 ở [tracker](../README.md), tiêu chí ở [acceptance](acceptance.md).
@@ -16,6 +16,16 @@ Theo [RW-D01–03](../../decisions/role-workspaces.md). Trạng thái và bằng
    form trước/sau ghi mới, nguồn chứng từ. Không replay ca học cũ để bổ sung ảnh.
 5. Ghi evidence từng bước và giới hạn; kiểm docs/design/syntax và JS phù hợp.
 
+## Agent tra cứu trong form và chat
+
+Theo [RW-D08](../../decisions/role-workspaces.md), triển khai trên nhánh
+`codex/agent-planning`. Bắt đầu từ ngữ cảnh đã kiểm quyền, thêm từng nhóm
+bước đọc theo [contract](../../design/ai_architecture/06_reasoning_planning_execution.md).
+`get_run` trả `planning[]` gồm `after_step` và `reads` khi còn quyền nguồn.
+Màn trợ lý hiển thị lựa chọn và tổng lượt model. Trước khi nghiệm thu RW19,
+kiểm offline, kiểm giao dịch và thu hồi quyền trên site cô lập, sau đó
+đối chiếu trace với kết quả Bedrock và nguồn thật trong trình duyệt.
+
 ## Contract route và quyền
 
 | Route | Quyền vào | Nội dung |
@@ -27,6 +37,12 @@ Theo [RW-D01–03](../../decisions/role-workspaces.md). Trạng thái và bằng
 | `/ops` | AIS vận hành, Manager, System Manager hoặc Administrator | KTV thuần không được vào; tổng quan và sidebar theo Page permissions. |
 | `/ops?module=M01…M10` | Quyền Ops + module tương ứng | Controller nghiệp vụ dùng chung; sai module trả 403. |
 | `/ops?doctype=…&name=…` | Quyền Ops + module ánh xạ + native doc read | List/detail nguồn; field-level permissions vẫn áp. |
+| `/desk`, `/desk/*`, legacy `/app/*` | Native Frappe Desk permission | Nhập URL trực tiếp không bị ứng dụng ép chuyển về Tech/Ops; không thêm UI hoặc quyền. |
+
+Theo RW-D07, M09 Ops/Desk có nút **Upload PDF và nguồn AI** cho Reviewer,
+Service Manager/Admin, mở `/ops?view=knowledge`. Reviewer ở Ops dùng cùng
+form nguồn mà không cần quyền Tech. Sidebar giữ M09 đang chọn; capability
+upload/công bố vẫn do các API nguồn kiểm theo role/scope/người tạo.
 
 Module capability lấy `workspace_api.modules()` → Page permission runtime.
 Không tạo một ma trận role thứ hai lệch Page JSON. Role chỉ chọn khu vực/module;

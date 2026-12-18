@@ -1,0 +1,136 @@
+diff --git a/apps/smart_helpdesk/smart_helpdesk/hooks.py b/apps/smart_helpdesk/smart_helpdesk/hooks.py
+index 67d4673..6a793b4 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/hooks.py
++++ b/apps/smart_helpdesk/smart_helpdesk/hooks.py
+@@ -7,7 +7,6 @@ app_license = "MIT"
+ required_apps = ["erpnext"]
+ role_home_page = {"AIS Customer Portal": "customer"}
+ get_website_user_home_page = "smart_helpdesk.staff_home.home"
+-before_request = ["smart_helpdesk.workspaces.before_request"]
+ extend_bootinfo = "smart_helpdesk.staff_home.extend_bootinfo"
+ app_include_css = [
+     "/assets/smart_helpdesk/css/agent_chat.css?v=1",
+diff --git a/apps/smart_helpdesk/smart_helpdesk/workspaces.py b/apps/smart_helpdesk/smart_helpdesk/workspaces.py
+index 4a3c17f..e0969d7 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/workspaces.py
++++ b/apps/smart_helpdesk/smart_helpdesk/workspaces.py
+@@ -56,19 +56,3 @@ def context(context, area):
+     context.workspace_access = access()
+     context.named_staff = area in {"tech", "ops"}
+     context.full_name = frappe.db.get_value("User", frappe.session.user, "full_name")
+-
+-
+-def before_request():
+-    """Keep SHD's browser entry out of Desk, without changing native API rights."""
+-    request = frappe.local.request
+-    if not request or request.method != "GET" or frappe.session.user == "Guest":
+-        return
+-    path = request.path.rstrip("/")
+-    if path == "/desk" or path.startswith("/desk/") or path == "/app" or path.startswith("/app/"):
+-        if any(access().values()):
+-            # Frappe Redirect is handled by the website renderer, which has not
+-            # started at before_request. Use the HTTPException response path.
+-            from werkzeug.exceptions import HTTPException
+-            from werkzeug.utils import redirect as http_redirect
+-            raise HTTPException(response=http_redirect("/" + landing(), code=303))
+-
+diff --git a/docs/decisions/role-workspaces.md b/docs/decisions/role-workspaces.md
+index c8d58e1..3d85557 100644
+--- a/docs/decisions/role-workspaces.md
++++ b/docs/decisions/role-workspaces.md
+@@ -26,8 +26,9 @@ company/customer/site/warehouse, expiry, publication và assignment hiện hành
+ Giữ login/password/MFA/recovery/provider của Frappe. Wrapper `/login` đưa kết
+ quả thành công qua `/app-entry` để bỏ qua `redirect-to`/`last_visited` cũ hoặc
+ default workspace còn trỏ Desk; không đưa quyền vào một ô tự chọn khi login.
+-Browser GET Desk/App của tài khoản SHD chuyển về ứng dụng; không sửa core hoặc
+-chặn native API bằng cách thay permission. Người không có AIS role giữ luồng
++Theo RW-D06, nhập trực tiếp URL Desk/App dùng quyền Desk native, không bị đẩy
++về ứng dụng; không sửa core hoặc chặn native API bằng cách thay permission.
++Người không có AIS role giữ luồng
+ ERP riêng nếu truy cập trực tiếp, nhưng login chung SHD không tự cấp quyền.
+ 
+ **Supersedes:** phần route/điểm đến của CP-D01, CP-D04 và OI-D08; phần scope
+@@ -173,3 +174,21 @@ có xung đột; receipt replay giữ nguyên kiểm native User write.
+ read vẫn cần bị chặn. Không cấp lại Stock User cho Tech để dùng form vật tư.
+ Kiểm RW14–RW17 trên site tổng hợp hiện có, native rollback và Chrome DevTools;
+ ca UI ghi dùng ý định mới, lưu source/receipt/ledger, không replay ca cũ.
++
++## RW-D06 — Cho phép vào Desk bằng URL trực tiếp
++
++**Selected — 2026-12-12. Authority:** người dùng yêu cầu giữ nguyên giao diện,
++không thêm nút/màn hình, nhưng đổi URL được vào Desk.
++
++Bỏ hook chuyển hướng bắt buộc GET `/desk`, `/desk/*`, `/app`, `/app/*` về
++Customer/Tech/Ops. Frappe tiếp tục quyết định quyền Desk theo phiên đăng nhập,
++System User/Website User và native roles. Không cấp thêm quyền, đổi user_type,
++grants, mặc định login hoặc giao diện. Đăng nhập thông thường và `/app-entry`
++vẫn về khu vực ứng dụng theo vai trò; liên kết nguồn trong ứng dụng vẫn giữ
++luồng hiện có. Khi chủ động nhập Desk, tài khoản có quyền dùng Desk trực tiếp.
++
++**Supersedes:** chỉ phần ép GET Desk/App về ứng dụng của RW-D01 và RW11.
++Không chọn thêm nút chuyển Desk vì người dùng yêu cầu không thêm giao diện;
++không cấp Desk cho Website User để vượt quyền native. Kiểm browser System
++User/Admin, native deny của Website User, Tech/Ops không đổi và routing/role
++regressions trên site local hiện có. Xem lại khi thay chính sách login/Desk.
+diff --git a/docs/delivery/README.md b/docs/delivery/README.md
+index 39aacce..b799402 100644
+--- a/docs/delivery/README.md
++++ b/docs/delivery/README.md
+@@ -8,6 +8,17 @@ này khi code/check/bằng chứng thay đổi; không tạo status report theo
+ 
+ ## Ứng dụng theo vai trò — Customer, Tech, Ops
+ 
++**Desk theo URL trực tiếp — RW-D06.** Đã bỏ hook ép Desk/App về ứng dụng trên
++site8002. System User có thể nhập `/desk` hoặc `/desk/shd-home`; native roles
++vẫn quyết định Page/record được mở. Không đổi giao diện, thêm nút, đổi role,
++grants hoặc điểm đến mặc định sau login. Đã kiểm Chrome Tech Desk, Admin Home
++Desk/Permission Manager, Tech M05 và Website User Desk bị từ chối; Tech/Ops/
++Customer giữ landing hiện có. Native498 policy +53 workspace +14 finance đạt,
++toàn bộ giao dịch kiểm rollback. [Run](../evidence/runs/2026-12-12-desk-direct-access-001/result.json)
++ghi ảnh từng bước; lần chụp cuối Admin Desk root bị công cụ browser treo nên
++chỉ xác nhận root bằng HTTP200 và các trang con bằng browser, không suy ảnh
++thiếu thành PASS.
++
+ **Đồng bộ quyền theo RW-D05 — đã áp dụng trên site8002.** KTV thuần chỉ vào
+ Tech, không Ops/M05; vật tư/tiêu hao/checklist PM nằm trong chi tiết ca được
+ giao. Page JSON/runtime/Custom Role đã đồng bộ; kho M05/M06, mua M06, kế toán
+diff --git a/docs/delivery/role-workspaces/acceptance.md b/docs/delivery/role-workspaces/acceptance.md
+index 14551c7..b06d556 100644
+--- a/docs/delivery/role-workspaces/acceptance.md
++++ b/docs/delivery/role-workspaces/acceptance.md
+@@ -17,7 +17,7 @@ Mỗi kết quả cần run thật; không coi menu hiển thị là bằng ch
+ | RW08 | Thao tác ghi mới qua app, đúng actor/source/receipt; giữ revision/binding/idempotency/transaction. | Browser trước/sau ghi + native/audit. |
+ | RW09 | Submit invoice/partial payment thực sự có GL/outstanding đúng, không xuất kho lần hai, replay không lặp, trái quyền/stale/overpayment bị chặn. | Native MariaDB rollback + browser form; không suy full production accounting. |
+ | RW10 | M10 role admin chỉ native System Manager/Admin; giữ auth/native roles phù hợp, role xung đột chỉ thu hồi khi chọn rõ; cấm tự nâng quyền/self/system; đổi AIS role cập nhật landing. | Native rollback + browser form. |
+-| RW11 | Legacy URL chuyển đúng, giữ source parameters; GET Desk của SHD về app; logout về login. | HTTP/browser. |
++| RW11 | Legacy URL chuyển đúng, giữ source parameters; theo RW-D06, nhập URL Desk/App trực tiếp dùng quyền native và không bị ép về app; login/logout giữ mặc định hiện có. | HTTP/browser. |
+ | RW12 | Demo KTV không Stock User/Finance/All, vẫn đọc vật tư ca và consume đúng assignment; Keeper chỉ Stock User, Purchasing chỉ Purchase User ngoài AIS role; grant/role normalize lặp không đổi auth hoặc ledger. | Native real roles, scope/negative matrix, giao dịch mới rollback và browser. |
+ | RW13 | M02 có dòng trắng, M03 danh sách toàn chiều rộng; M05/M06 lấy nhãn/đơn vị theo ca, không popup Item denial hoặc trả cost/valuation; source không hiện field cấm bằng0. | Chrome DevTools CSS/network, API positive/negative và desktop/mobile. |
+ | RW14 | KTV thuần chỉ Tech, Ops/M05 và API Ops bị chặn; mọi role/module khớp Page JSON/runtime, sync metadata lặp không đổi. | Native47 actors/Guest + Chrome từng role/URL. |
+diff --git a/docs/delivery/role-workspaces/plan.md b/docs/delivery/role-workspaces/plan.md
+index 121ecbd..047ad8d 100644
+--- a/docs/delivery/role-workspaces/plan.md
++++ b/docs/delivery/role-workspaces/plan.md
+@@ -27,6 +27,7 @@ Theo [RW-D01–03](../../decisions/role-workspaces.md). Trạng thái và bằng
+ | `/ops` | AIS vận hành, Manager, System Manager hoặc Administrator | KTV thuần không được vào; tổng quan và sidebar theo Page permissions. |
+ | `/ops?module=M01…M10` | Quyền Ops + module tương ứng | Controller nghiệp vụ dùng chung; sai module trả 403. |
+ | `/ops?doctype=…&name=…` | Quyền Ops + module ánh xạ + native doc read | List/detail nguồn; field-level permissions vẫn áp. |
++| `/desk`, `/desk/*`, legacy `/app/*` | Native Frappe Desk permission | Nhập URL trực tiếp không bị ứng dụng ép chuyển về Tech/Ops; không thêm UI hoặc quyền. |
+ 
+ Module capability lấy `workspace_api.modules()` → Page permission runtime.
+ Không tạo một ma trận role thứ hai lệch Page JSON. Role chỉ chọn khu vực/module;
+diff --git a/docs/product/baseline.md b/docs/product/baseline.md
+index 308a0c6..ca186d4 100644
+--- a/docs/product/baseline.md
++++ b/docs/product/baseline.md
+@@ -18,6 +18,10 @@ giữ compatibility với [contract liên nhóm](../implementation/contract_tich
+ 
+ ## Phạm vi hoàn thiện
+ 
++Ngày12/12/2026, người dùng yêu cầu giữ nguyên giao diện nhưng nhập URL được
++vào Desk. [RW-D06](../decisions/role-workspaces.md) bỏ ép chuyển hướng Desk/App;
++login và ba khu vực mặc định giữ nguyên, quyền Desk theo Frappe native.
++
+ Ngày12/12/2026, người dùng yêu cầu kiểm lại giao diện bằng Chrome DevTools và
+ toàn bộ quyền theo vai trò, đặc biệt kho của kỹ thuật viên. Phạm vi gồm quyền
+ module/source/command/native, scope/assignment, chuẩn hóa quyền demo tối thiểu

@@ -1,0 +1,385 @@
+[
+  {
+    "case_id": "D01-before-tech-redirect",
+    "step_id": 1,
+    "timestamp": "2026-12-12T09:32:59.362Z",
+    "actor": "demo.tech@example.invalid",
+    "purpose": "Ghi nhận lỗi nhập Desk vẫn bị đẩy về Tech",
+    "action": "Đăng nhập bằng tài khoản tổng hợp và nhập URL trực tiếp trong Chrome DevTools; chỉ đọc",
+    "expected": "Theo yêu cầu mới, nhập /desk phải giữ Desk nếu là System User",
+    "actual": {
+      "url": "http://localhost:8002/tech",
+      "title": "Không gian kỹ thuật",
+      "actor": "demo.tech@example.invalid",
+      "headings": [
+        "Công việc của tôi",
+        "Lịch được phân công",
+        "DEMO - AI - Kiểm tra và chuẩn bị vật tư",
+        "QA phân quyền — tiêu hao vật tư ngay trong Công việc kỹ thuật",
+        "DEMO - Kiểm tra nhiệt độ đầu nén — đang thực hiện",
+        "PM checklist 1efpbh3b6o",
+        "DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu",
+        "DEMO - Bộ đầy đủ — ban-giao-va-tra-vat-tu"
+      ],
+      "denied": false,
+      "nativeDesk": false,
+      "appNav": [
+        "Công việc",
+        "Trợ lý nghiệp vụ",
+        "Tri thức kỹ thuật"
+      ]
+    },
+    "status": "FAIL",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/D01-before-tech-redirect.png",
+    "role": "AIS Field Technician"
+  },
+  {
+    "case_id": "D02-restart-not-ready",
+    "step_id": 2,
+    "timestamp": "2026-12-12T09:33:36.678Z",
+    "actor": "demo.tech@example.invalid",
+    "purpose": "Kiểm tra Desk ngay sau restart web",
+    "action": "Đăng nhập bằng tài khoản tổng hợp và nhập URL trực tiếp trong Chrome DevTools; chỉ đọc",
+    "expected": "Web phải sẵn sàng trước khi nghiệm thu Desk",
+    "actual": {
+      "url": "chrome-error://chromewebdata/",
+      "title": "localhost",
+      "headings": [
+        "This site can’t be reached"
+      ],
+      "denied": false,
+      "nativeDesk": false,
+      "appNav": []
+    },
+    "status": "FAIL",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/D02-restart-not-ready.png",
+    "role": "AIS Field Technician"
+  },
+  {
+    "case_id": "D03-tech-desk",
+    "step_id": 3,
+    "timestamp": "2026-12-12T09:33:50.370Z",
+    "actor": "demo.tech@example.invalid",
+    "purpose": "KTV là System User nhập /desk để vào Desk native",
+    "action": "Đăng nhập bằng tài khoản tổng hợp và nhập URL trực tiếp trong Chrome DevTools; chỉ đọc",
+    "expected": "Giữ URL /desk, native Desk tải theo quyền hiện có",
+    "actual": {
+      "url": "http://localhost:8002/desk",
+      "title": "Desktop",
+      "actor": "demo.tech@example.invalid",
+      "bootUser": "demo.tech@example.invalid",
+      "route": [
+        ""
+      ],
+      "headings": [],
+      "denied": false,
+      "nativeDesk": true,
+      "appNav": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/D03-tech-desk.png",
+    "role": "AIS Field Technician"
+  },
+  {
+    "case_id": "D04-tech-m05-native-denied",
+    "step_id": 4,
+    "timestamp": "2026-12-12T09:34:18.479Z",
+    "actor": "demo.tech@example.invalid",
+    "purpose": "Vào được Desk không cấp quyền module Kho cho KTV",
+    "action": "Đăng nhập bằng tài khoản tổng hợp và nhập URL trực tiếp trong Chrome DevTools; chỉ đọc",
+    "expected": "Page M05 vẫn từ chối bằng native Page roles",
+    "actual": {
+      "url": "http://localhost:8002/desk/shd-materials",
+      "title": "Frappe",
+      "actor": "demo.tech@example.invalid",
+      "bootUser": "demo.tech@example.invalid",
+      "route": [
+        "shd-materials"
+      ],
+      "headings": [],
+      "denied": true,
+      "nativeDesk": false,
+      "appNav": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/D04-tech-m05-native-denied.png",
+    "role": "AIS Field Technician"
+  },
+  {
+    "case_id": "D05-tech-app-unchanged",
+    "step_id": 5,
+    "timestamp": "2026-12-12T09:34:21.097Z",
+    "actor": "demo.tech@example.invalid",
+    "purpose": "Mở lại ứng dụng để đối chiếu giao diện và điểm đến mặc định",
+    "action": "Đăng nhập bằng tài khoản tổng hợp và nhập URL trực tiếp trong Chrome DevTools; chỉ đọc",
+    "expected": "Vẫn về /tech với ba mục Công việc/Trợ lý/Tri thức",
+    "actual": {
+      "url": "http://localhost:8002/tech",
+      "title": "Không gian kỹ thuật",
+      "actor": "demo.tech@example.invalid",
+      "headings": [
+        "Công việc của tôi",
+        "Lịch được phân công",
+        "DEMO - AI - Kiểm tra và chuẩn bị vật tư",
+        "QA phân quyền — tiêu hao vật tư ngay trong Công việc kỹ thuật",
+        "DEMO - Kiểm tra nhiệt độ đầu nén — đang thực hiện",
+        "PM checklist 1efpbh3b6o",
+        "DEMO - Máy nén áp suất thấp — đã sửa và nghiệm thu",
+        "DEMO - Bộ đầy đủ — ban-giao-va-tra-vat-tu"
+      ],
+      "denied": false,
+      "nativeDesk": false,
+      "appNav": [
+        "Công việc",
+        "Trợ lý nghiệp vụ",
+        "Tri thức kỹ thuật"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/D05-tech-app-unchanged.png",
+    "role": "AIS Field Technician"
+  },
+  {
+    "case_id": "D06-admin-desk-home",
+    "step_id": 6,
+    "timestamp": "2026-12-12T09:34:24.985Z",
+    "actor": "Administrator",
+    "purpose": "Quản trị nhập URL Desk và mở Home Desk hiện có",
+    "action": "Đăng nhập bằng tài khoản tổng hợp và nhập URL trực tiếp trong Chrome DevTools; chỉ đọc",
+    "expected": "Giữ /desk/shd-home, tải Home theo quyền Administrator",
+    "actual": {
+      "url": "http://localhost:8002/desk/shd-home",
+      "title": "Trang chủ",
+      "actor": "Administrator",
+      "bootUser": "Administrator",
+      "route": [
+        "shd-home"
+      ],
+      "headings": [
+        "Vận hành dịch vụ",
+        "Khách hàng & hợp đồng",
+        "Tiếp nhận & SLA",
+        "Điều phối & tác nghiệp",
+        "Thiết bị & bảo trì",
+        "Kho & vật tư",
+        "Mua hàng",
+        "Chi phí & hóa đơn",
+        "Báo cáo & KPI",
+        "Tri thức kỹ thuật",
+        "Quản trị & kiểm soát"
+      ],
+      "denied": false,
+      "nativeDesk": true,
+      "appNav": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/D06-admin-desk-home.png",
+    "role": "Administrator"
+  },
+  {
+    "case_id": "D07-admin-native-permissions",
+    "step_id": 7,
+    "timestamp": "2026-12-12T09:34:45.599Z",
+    "actor": "Administrator",
+    "purpose": "Quản trị mở trang phân quyền native bằng cách nhập URL",
+    "action": "Đăng nhập bằng tài khoản tổng hợp và nhập URL trực tiếp trong Chrome DevTools; chỉ đọc",
+    "expected": "Trang native Permission Manager tải trong Desk, chỉ xem",
+    "actual": {
+      "url": "http://localhost:8002/desk/permission-manager",
+      "title": "Role Permissions Manager",
+      "actor": "Administrator",
+      "bootUser": "Administrator",
+      "route": [
+        "permission-manager"
+      ],
+      "headings": [],
+      "denied": false,
+      "nativeDesk": true,
+      "appNav": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/D07-admin-native-permissions.png",
+    "role": "Administrator"
+  },
+  {
+    "case_id": "D08-admin-ops-unchanged",
+    "step_id": 8,
+    "timestamp": "2026-12-12T09:34:48.629Z",
+    "actor": "Administrator",
+    "purpose": "Mở lại điểm vào ứng dụng sau khi dùng Desk",
+    "action": "Đăng nhập bằng tài khoản tổng hợp và nhập URL trực tiếp trong Chrome DevTools; chỉ đọc",
+    "expected": "Vẫn về /ops với giao diện hiện có, không thêm nút hoặc mục mới",
+    "actual": {
+      "url": "http://localhost:8002/ops",
+      "title": "Không gian vận hành",
+      "actor": "Administrator",
+      "bootUser": "Administrator",
+      "route": [
+        "shd-home"
+      ],
+      "headings": [
+        "Trang chủ",
+        "Vận hành dịch vụ",
+        "Khách hàng & hợp đồng",
+        "Tiếp nhận & SLA",
+        "Điều phối & tác nghiệp",
+        "Thiết bị & bảo trì",
+        "Kho & vật tư",
+        "Mua hàng",
+        "Chi phí & hóa đơn",
+        "Báo cáo & KPI",
+        "Tri thức kỹ thuật",
+        "Quản trị & kiểm soát"
+      ],
+      "denied": false,
+      "nativeDesk": false,
+      "appNav": [
+        "Tổng quan",
+        "M01\nKhách hàng & hợp đồng",
+        "M02\nTiếp nhận & SLA",
+        "M03\nĐiều phối & tác nghiệp",
+        "M04\nThiết bị & bảo trì",
+        "M05\nKho & vật tư",
+        "M06\nMua hàng",
+        "M07\nChi phí & hóa đơn",
+        "M08\nBáo cáo & KPI",
+        "M09\nTri thức kỹ thuật",
+        "M10\nQuản trị & kiểm soát"
+      ]
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/D08-admin-ops-unchanged.png",
+    "role": "Administrator"
+  },
+  {
+    "case_id": "D09-customer-native-denied",
+    "step_id": 9,
+    "timestamp": "2026-12-12T09:34:53.239Z",
+    "actor": "demo.customer.a@example.invalid",
+    "purpose": "Khách Website User nhập Desk không được tự nâng quyền",
+    "action": "Đăng nhập bằng tài khoản tổng hợp và nhập URL trực tiếp trong Chrome DevTools; chỉ đọc",
+    "expected": "Frappe native từ chối Desk theo user_type",
+    "actual": {
+      "url": "http://localhost:8002/desk",
+      "title": "Not Permitted",
+      "actor": "demo.customer.a@example.invalid",
+      "headings": [],
+      "denied": true,
+      "nativeDesk": false,
+      "appNav": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/D09-customer-native-denied.png",
+    "role": "AIS Customer Portal (Website User)"
+  },
+  {
+    "case_id": "D10-customer-unchanged",
+    "step_id": 10,
+    "timestamp": "2026-12-12T09:34:56.864Z",
+    "actor": "demo.customer.a@example.invalid",
+    "purpose": "Khách mở lại Portal như trước",
+    "action": "Đăng nhập bằng tài khoản tổng hợp và nhập URL trực tiếp trong Chrome DevTools; chỉ đọc",
+    "expected": "Vẫn về /customer, dữ liệu và giao diện khách giữ nguyên",
+    "actual": {
+      "url": "http://localhost:8002/customer",
+      "title": "Dịch vụ bảo trì",
+      "actor": "demo.customer.a@example.invalid",
+      "headings": [
+        "Tổng quan dịch vụ",
+        "Công nợ dịch vụ",
+        "Yêu cầu gần đây"
+      ],
+      "denied": false,
+      "nativeDesk": false,
+      "appNav": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/D10-customer-unchanged.png",
+    "role": "AIS Customer Portal (Website User)"
+  },
+  {
+    "case_id": "D11-guest-login",
+    "step_id": 11,
+    "timestamp": "2026-12-12T09:35:21.159Z",
+    "actor": "Guest",
+    "purpose": "Chưa đăng nhập thử vào Desk",
+    "action": "Đăng nhập bằng tài khoản tổng hợp và nhập URL trực tiếp trong Chrome DevTools; chỉ đọc",
+    "expected": "Native Desk yêu cầu đăng nhập; không mở công việc hay tự cấp quyền",
+    "actual": {
+      "url": "http://localhost:8002/login?redirect-to=%2Fapp-entry",
+      "title": "Đăng nhập · Smart HelpDesk",
+      "actor": "Guest",
+      "headings": [
+        "Một tài khoản.\nĐúng không gian làm việc."
+      ],
+      "denied": false,
+      "nativeDesk": false,
+      "appNav": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/D11-guest-login.png",
+    "role": "Guest"
+  },
+  {
+    "case_id": "D12-admin-desk-final-capture",
+    "step_id": 12,
+    "timestamp": "2026-12-12T09:38:04.957Z",
+    "actor": "Administrator",
+    "purpose": "Chụp trạng thái cuối của Desk root bằng Administrator",
+    "action": "Điều hướng /desk thành công; evaluate/screenshot chờ không trả kết quả, đã dừng công cụ",
+    "expected": "Ảnh Desk root native theo quyền Administrator",
+    "actual": {
+      "last_navigation": "http://localhost:8002/desk",
+      "last_title": "Frappe",
+      "http_root": {
+        "status": 200,
+        "deskHTML": true
+      },
+      "other_browser_checks": [
+        "D06-admin-desk-home",
+        "D07-admin-native-permissions"
+      ]
+    },
+    "status": "BLOCKED",
+    "required": false,
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": null,
+    "limitation": "Chrome DevTools không trả kết quả kiểm/chụp cuối; không có bằng chứng ảnh cho bước này.",
+    "role": "Administrator"
+  }
+]

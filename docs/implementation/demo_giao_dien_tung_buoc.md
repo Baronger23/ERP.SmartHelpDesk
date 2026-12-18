@@ -342,6 +342,12 @@ thực hiện qua M10; không ghi mật khẩu vào tài liệu hoặc evidence.
 
 ## 13. AI · Tám workflow, phê duyệt, công cụ và ca biên
 
+**Quay video phần tri thức → popup → upload PDF trên site8002:** dùng
+[kịch bản hiện hành có lời dẫn và phép thử nguồn](huong_dan_chay_va_demo_ai_v3.md).
+Các URL canonical là `/tech?view=assistant`, `/tech?view=knowledge` và
+`/ops?view=knowledge` cho reviewer. Upload/Ready/Active là các mốc khác nhau;
+chỉ kết luận dùng PDF khi lượt mới trích đúng Knowledge/chunk/phiên bản/trang.
+
 **Mở** `/shd_agent` bằng tài khoản nhân viên đúng vai trò. Chạy model thật cần worker, cấu hình Bedrock Converse và Titan của site, cùng tài liệu đã Active nếu muốn có dẫn nguồn RAG. Xem [hướng dẫn Bench và Bedrock](huong_dan_chay_va_demo_ai_v3.md). Sử dụng dữ liệu giả lập và mục tiêu ngắn.
 
 **Đổi tài khoản** · Chạy story bằng persona ở bảng dưới. Với nháp US-44, `demo.tech` tạo lượt → `demo.manager` mở **cùng mã run** để duyệt → quay lại `demo.tech` tải tiến độ và mở nháp. Với tra SOP US-42, có thể dùng riêng phiên KTV từ lúc hỏi đến lúc mở nguồn.

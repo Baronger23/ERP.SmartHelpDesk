@@ -89,7 +89,7 @@ frappe.ready(async () => {
     };
     await frappe.require([
       '/assets/smart_helpdesk/js/c_ui.js?v=workspace-4.js', '/assets/smart_helpdesk/js/c_reconciliation.js',
-      '/assets/smart_helpdesk/js/operations.js', '/assets/smart_helpdesk/js/delivery.js?v=workspace-4.js',
+      '/assets/smart_helpdesk/js/operations.js', '/assets/smart_helpdesk/js/delivery.js?v=workspace-5.js',
       '/assets/smart_helpdesk/js/desk_pages.js'
     ]);
 

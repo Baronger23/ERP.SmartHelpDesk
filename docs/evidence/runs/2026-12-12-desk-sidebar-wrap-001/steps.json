@@ -1,0 +1,1301 @@
+[
+  {
+    "case_id": "S01-user-before",
+    "step_id": 0,
+    "timestamp": "2026-12-12T09:39:56.077084+00:00",
+    "timestamp_source": "Attachment file mtime; not an invented browser capture time",
+    "actor": "demo.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "Desk sidebar, supplied user screenshot",
+    "purpose": "Giữ ảnh lỗi gốc M01 và M03 bị tràn dòng",
+    "action": "Ảnh do người dùng cung cấp; Chrome DevTools đọc computed layout trước sửa",
+    "expected": "Nhãn nằm trọn trong link/hàng và không đè mục khác",
+    "actual": {
+      "measured_by": "Chrome DevTools evaluate_script on /desk/shd-customers before fix",
+      "M01": {
+        "row_top": 229,
+        "row_height": 42,
+        "anchor_height": 28,
+        "label_top": 223.40000915527344,
+        "label_height": 39.20000076293945
+      },
+      "M03": {
+        "row_top": 317,
+        "row_height": 42,
+        "anchor_height": 28,
+        "label_top": 311.3999938964844,
+        "label_height": 39.20000076293945
+      },
+      "failure": "Label extends above fixed-height anchor; long labels can be clipped/overlap hover and selection backgrounds"
+    },
+    "status": "FAIL",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/user-before-sidebar.png",
+    "screenshot_source": "User attachment copied unmodified; not a Codex browser screenshot",
+    "resolved_by": [
+      "S02-m01-desktop",
+      "S03-m03-hover-m02"
+    ]
+  },
+  {
+    "case_id": "S02-m01-desktop",
+    "step_id": 1,
+    "timestamp": "2026-12-12T09:46:25.814Z",
+    "actor": "demo.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/desk/shd-customers",
+    "purpose": "Đọc M01 và các nhãn module dài ở sidebar desktop1440px",
+    "action": "Mở trang Desk, đo vị trí từng nhãn và chụp browser thật bằng Playwright sau khi Chrome DevTools bị treo",
+    "expected": "Mười nhãn module nằm trong khung liên kết/hàng, không chồng nhau; CSS desk-3 tải",
+    "actual": {
+      "url": "http://localhost:8002/desk/shd-customers",
+      "actor": "demo.manager@example.invalid",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "dpr": 1
+      },
+      "fontStatus": "loaded",
+      "styles": [
+        "http://localhost:8002/assets/smart_helpdesk/css/desk.css?v=desk-3.css"
+      ],
+      "rows": [
+        {
+          "text": "M01 · Khách hàng & hợp đồng",
+          "row": {
+            "top": 246,
+            "bottom": 301.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 55.1875
+          },
+          "anchor": {
+            "top": 246,
+            "bottom": 301.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 55.1875
+          },
+          "label": {
+            "top": 254,
+            "bottom": 293.1875,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 39.1875
+          },
+          "contained": true
+        },
+        {
+          "text": "M02 · Tiếp nhận & SLA",
+          "row": {
+            "top": 303.1875,
+            "bottom": 349.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 303.1875,
+            "bottom": 349.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 316.390625,
+            "bottom": 335.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M03 · Điều phối & tác nghiệp",
+          "row": {
+            "top": 351.1875,
+            "bottom": 397.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 351.1875,
+            "bottom": 397.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 364.390625,
+            "bottom": 383.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M04 · Thiết bị & bảo trì",
+          "row": {
+            "top": 399.1875,
+            "bottom": 445.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 399.1875,
+            "bottom": 445.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 412.390625,
+            "bottom": 431.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M05 · Kho & vật tư",
+          "row": {
+            "top": 447.1875,
+            "bottom": 493.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 447.1875,
+            "bottom": 493.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 460.390625,
+            "bottom": 479.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M06 · Mua hàng",
+          "row": {
+            "top": 495.1875,
+            "bottom": 541.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 495.1875,
+            "bottom": 541.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 508.390625,
+            "bottom": 527.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M07 · Chi phí & hóa đơn",
+          "row": {
+            "top": 543.1875,
+            "bottom": 589.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 543.1875,
+            "bottom": 589.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 556.390625,
+            "bottom": 575.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M08 · Báo cáo & KPI",
+          "row": {
+            "top": 591.1875,
+            "bottom": 637.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 591.1875,
+            "bottom": 637.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 604.390625,
+            "bottom": 623.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M09 · Tri thức kỹ thuật",
+          "row": {
+            "top": 639.1875,
+            "bottom": 685.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 639.1875,
+            "bottom": 685.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 652.390625,
+            "bottom": 671.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M10 · Quản trị & kiểm soát",
+          "row": {
+            "top": 687.1875,
+            "bottom": 733.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 687.1875,
+            "bottom": 733.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 700.390625,
+            "bottom": 719.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        }
+      ],
+      "allContained": true,
+      "overlaps": [],
+      "wholePageOverflow": false,
+      "errors": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/S02-m01-desktop.png"
+  },
+  {
+    "case_id": "S03-m03-hover-m02",
+    "step_id": 2,
+    "timestamp": "2026-12-12T09:46:27.206Z",
+    "actor": "demo.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/desk/shd-dispatch",
+    "purpose": "M03 đang chọn và trỏ chuột M02 như ảnh người dùng, nhãn M01/M03 không đè chữ",
+    "action": "Mở trang Desk, đo vị trí từng nhãn và chụp browser thật bằng Playwright sau khi Chrome DevTools bị treo",
+    "expected": "Mười nhãn module nằm trong khung liên kết/hàng, không chồng nhau; CSS desk-3 tải",
+    "actual": {
+      "url": "http://localhost:8002/desk/shd-dispatch",
+      "actor": "demo.manager@example.invalid",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "dpr": 1
+      },
+      "fontStatus": "loaded",
+      "styles": [
+        "http://localhost:8002/assets/smart_helpdesk/css/desk.css?v=desk-3.css"
+      ],
+      "rows": [
+        {
+          "text": "M01 · Khách hàng & hợp đồng",
+          "row": {
+            "top": 246,
+            "bottom": 301.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 55.1875
+          },
+          "anchor": {
+            "top": 246,
+            "bottom": 301.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 55.1875
+          },
+          "label": {
+            "top": 254,
+            "bottom": 293.1875,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 39.1875
+          },
+          "contained": true
+        },
+        {
+          "text": "M02 · Tiếp nhận & SLA",
+          "row": {
+            "top": 303.1875,
+            "bottom": 349.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 303.1875,
+            "bottom": 349.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 316.390625,
+            "bottom": 335.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M03 · Điều phối & tác nghiệp",
+          "row": {
+            "top": 351.1875,
+            "bottom": 397.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 351.1875,
+            "bottom": 397.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 364.390625,
+            "bottom": 383.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M04 · Thiết bị & bảo trì",
+          "row": {
+            "top": 399.1875,
+            "bottom": 445.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 399.1875,
+            "bottom": 445.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 412.390625,
+            "bottom": 431.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M05 · Kho & vật tư",
+          "row": {
+            "top": 447.1875,
+            "bottom": 493.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 447.1875,
+            "bottom": 493.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 460.390625,
+            "bottom": 479.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M06 · Mua hàng",
+          "row": {
+            "top": 495.1875,
+            "bottom": 541.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 495.1875,
+            "bottom": 541.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 508.390625,
+            "bottom": 527.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M07 · Chi phí & hóa đơn",
+          "row": {
+            "top": 543.1875,
+            "bottom": 589.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 543.1875,
+            "bottom": 589.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 556.390625,
+            "bottom": 575.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M08 · Báo cáo & KPI",
+          "row": {
+            "top": 591.1875,
+            "bottom": 637.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 591.1875,
+            "bottom": 637.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 604.390625,
+            "bottom": 623.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M09 · Tri thức kỹ thuật",
+          "row": {
+            "top": 639.1875,
+            "bottom": 685.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 639.1875,
+            "bottom": 685.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 652.390625,
+            "bottom": 671.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M10 · Quản trị & kiểm soát",
+          "row": {
+            "top": 687.1875,
+            "bottom": 733.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 687.1875,
+            "bottom": 733.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 700.390625,
+            "bottom": 719.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        }
+      ],
+      "allContained": true,
+      "overlaps": [],
+      "wholePageOverflow": false,
+      "errors": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/S03-m03-hover-m02.png"
+  },
+  {
+    "case_id": "S04-narrow-desktop",
+    "step_id": 3,
+    "timestamp": "2026-12-12T09:46:27.995Z",
+    "actor": "demo.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/desk/shd-dispatch",
+    "purpose": "Đọc sidebar desktop hẹp1024px, hàng tự tăng theo nhãn dài",
+    "action": "Mở trang Desk, đo vị trí từng nhãn và chụp browser thật bằng Playwright sau khi Chrome DevTools bị treo",
+    "expected": "Mười nhãn module nằm trong khung liên kết/hàng, không chồng nhau; CSS desk-3 tải",
+    "actual": {
+      "url": "http://localhost:8002/desk/shd-dispatch",
+      "actor": "demo.manager@example.invalid",
+      "viewport": {
+        "width": 1024,
+        "height": 768,
+        "dpr": 1
+      },
+      "fontStatus": "loaded",
+      "styles": [
+        "http://localhost:8002/assets/smart_helpdesk/css/desk.css?v=desk-3.css"
+      ],
+      "rows": [
+        {
+          "text": "M01 · Khách hàng & hợp đồng",
+          "row": {
+            "top": 246,
+            "bottom": 301.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 55.1875
+          },
+          "anchor": {
+            "top": 246,
+            "bottom": 301.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 55.1875
+          },
+          "label": {
+            "top": 254,
+            "bottom": 293.1875,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 39.1875
+          },
+          "contained": true
+        },
+        {
+          "text": "M02 · Tiếp nhận & SLA",
+          "row": {
+            "top": 303.1875,
+            "bottom": 349.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 303.1875,
+            "bottom": 349.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 316.390625,
+            "bottom": 335.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M03 · Điều phối & tác nghiệp",
+          "row": {
+            "top": 351.1875,
+            "bottom": 397.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 351.1875,
+            "bottom": 397.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 364.390625,
+            "bottom": 383.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M04 · Thiết bị & bảo trì",
+          "row": {
+            "top": 399.1875,
+            "bottom": 445.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 399.1875,
+            "bottom": 445.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 412.390625,
+            "bottom": 431.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M05 · Kho & vật tư",
+          "row": {
+            "top": 447.1875,
+            "bottom": 493.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 447.1875,
+            "bottom": 493.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 460.390625,
+            "bottom": 479.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M06 · Mua hàng",
+          "row": {
+            "top": 495.1875,
+            "bottom": 541.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 495.1875,
+            "bottom": 541.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 508.390625,
+            "bottom": 527.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M07 · Chi phí & hóa đơn",
+          "row": {
+            "top": 543.1875,
+            "bottom": 589.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 543.1875,
+            "bottom": 589.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 556.390625,
+            "bottom": 575.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M08 · Báo cáo & KPI",
+          "row": {
+            "top": 591.1875,
+            "bottom": 637.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 591.1875,
+            "bottom": 637.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 604.390625,
+            "bottom": 623.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M09 · Tri thức kỹ thuật",
+          "row": {
+            "top": 639.1875,
+            "bottom": 685.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 639.1875,
+            "bottom": 685.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 652.390625,
+            "bottom": 671.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M10 · Quản trị & kiểm soát",
+          "row": {
+            "top": 687.1875,
+            "bottom": 733.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 687.1875,
+            "bottom": 733.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 700.390625,
+            "bottom": 719.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        }
+      ],
+      "allContained": true,
+      "overlaps": [],
+      "wholePageOverflow": false,
+      "errors": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/S04-narrow-desktop.png"
+  },
+  {
+    "case_id": "S05-scale125",
+    "step_id": 4,
+    "timestamp": "2026-12-12T09:46:29.604Z",
+    "actor": "demo.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/desk/shd-customers",
+    "purpose": "Đối chiếu ở mật độ hiển thị125%, cùng hình học sidebar264 CSSpx",
+    "action": "Emulate deviceScaleFactor1.25 trên Edge headless; không mô phỏng browser zoom",
+    "expected": "Nhãn M01/M03 và mười module nằm gọn trong hàng",
+    "actual": {
+      "url": "http://localhost:8002/desk/shd-customers",
+      "actor": "demo.manager@example.invalid",
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "dpr": 1.25
+      },
+      "fontStatus": "loaded",
+      "styles": [
+        "http://localhost:8002/assets/smart_helpdesk/css/desk.css?v=desk-3.css"
+      ],
+      "rows": [
+        {
+          "text": "M01 · Khách hàng & hợp đồng",
+          "row": {
+            "top": 246,
+            "bottom": 301.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 55.1875
+          },
+          "anchor": {
+            "top": 246,
+            "bottom": 301.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 55.1875
+          },
+          "label": {
+            "top": 254,
+            "bottom": 293.1875,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 39.1875
+          },
+          "contained": true
+        },
+        {
+          "text": "M02 · Tiếp nhận & SLA",
+          "row": {
+            "top": 303.1875,
+            "bottom": 349.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 303.1875,
+            "bottom": 349.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 316.390625,
+            "bottom": 335.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M03 · Điều phối & tác nghiệp",
+          "row": {
+            "top": 351.1875,
+            "bottom": 397.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 351.1875,
+            "bottom": 397.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 364.390625,
+            "bottom": 383.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M04 · Thiết bị & bảo trì",
+          "row": {
+            "top": 399.1875,
+            "bottom": 445.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 399.1875,
+            "bottom": 445.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 412.390625,
+            "bottom": 431.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M05 · Kho & vật tư",
+          "row": {
+            "top": 447.1875,
+            "bottom": 493.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 447.1875,
+            "bottom": 493.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 460.390625,
+            "bottom": 479.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M06 · Mua hàng",
+          "row": {
+            "top": 495.1875,
+            "bottom": 541.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 495.1875,
+            "bottom": 541.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 508.390625,
+            "bottom": 527.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M07 · Chi phí & hóa đơn",
+          "row": {
+            "top": 543.1875,
+            "bottom": 589.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 543.1875,
+            "bottom": 589.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 556.390625,
+            "bottom": 575.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M08 · Báo cáo & KPI",
+          "row": {
+            "top": 591.1875,
+            "bottom": 637.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 591.1875,
+            "bottom": 637.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 604.390625,
+            "bottom": 623.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M09 · Tri thức kỹ thuật",
+          "row": {
+            "top": 639.1875,
+            "bottom": 685.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 639.1875,
+            "bottom": 685.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 652.390625,
+            "bottom": 671.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        },
+        {
+          "text": "M10 · Quản trị & kiểm soát",
+          "row": {
+            "top": 687.1875,
+            "bottom": 733.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "anchor": {
+            "top": 687.1875,
+            "bottom": 733.1875,
+            "left": 17,
+            "right": 246,
+            "width": 229,
+            "height": 46
+          },
+          "label": {
+            "top": 700.390625,
+            "bottom": 719.984375,
+            "left": 49,
+            "right": 244,
+            "width": 195,
+            "height": 19.59375
+          },
+          "contained": true
+        }
+      ],
+      "allContained": true,
+      "overlaps": [],
+      "wholePageOverflow": false
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/S05-scale125.png"
+  }
+]

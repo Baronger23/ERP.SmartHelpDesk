@@ -1,0 +1,68 @@
+[
+  {
+    "case_id": "AI-USER-PDF",
+    "step_id": "user-run",
+    "actor": "demo.manager@example.invalid",
+    "route": "/tech?view=assistant&run=3gp8ovccer",
+    "business_purpose": "Đối chiếu đúng lượt người dùng gửi, không suy từ test cũ.",
+    "expected": "Xác định nguồn PDF có trong kết quả truy xuất không.",
+    "actual": "PARTIAL; sources chỉ có hai chunk SOP cũ, không có PDF TAKE04.",
+    "status": "FAIL",
+    "document_ids": [
+      "3gp8ovccer",
+      "251dnskdtd"
+    ],
+    "at": "2026-12-12T15:39:05.970Z",
+    "screenshot": "screenshots/01-user-run.jpg"
+  },
+  {
+    "case_id": "AI-USER-PDF",
+    "step_id": "index-state",
+    "actor": "demo.manager@example.invalid",
+    "route": "/tech?view=knowledge",
+    "business_purpose": "Phân biệt hồ sơ công bố với chỉ mục thật sự phục vụ AI.",
+    "expected": "Published+Ready không đủ điều kiện truy xuất.",
+    "actual": {
+      "document": {
+        "name": "251dnskdtd",
+        "status": "Published",
+        "customer": "DEMO - Nhà máy Bình Minh",
+        "site": "1d29316duu",
+        "owner": "demo.reviewer@example.invalid",
+        "reviewed_by": "demo.manager@example.invalid",
+        "revision": 2,
+        "source_reference": "VIDEO-SOP-AIR15-take04",
+        "document_version": "VIDEO-v1",
+        "creation": "2026-12-12 22:24:51.370642",
+        "modified": "2026-12-12 22:25:17.531111"
+      },
+      "card": "VIDEO-SOP — Biên bản kiểm chứng PDF-take04\nPublished\n\nDEMO-AIR-15 · VIDEO-v1 · 251dnskdtd\n\nĐọc nguồn\nReady\n\n2 đoạn · amazon.titan-embed-text-v2:0\n\nKiểm tra đoạn và số trangCông bố phiên bản đã kiểm tra\nThu hồi tài liệu"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "251dnskdtd",
+      "252c7etk2p"
+    ],
+    "at": "2026-12-12T15:40:10.048Z",
+    "screenshot": "screenshots/02-take04-not-active.jpg"
+  },
+  {
+    "case_id": "AI-USER-PDF",
+    "step_id": "parsed-source",
+    "actor": "demo.manager@example.invalid",
+    "route": "/tech?view=knowledge",
+    "business_purpose": "Kiểm PDF người dùng đã được đọc thật dù chưa phục vụ cho câu hỏi An Phú.",
+    "expected": "Ready source có đúng nội dung PDF v1 trang2.",
+    "actual": {
+      "page2": "Trang 2 · Trang 2, đoạn 2\n\nSMART HELPDESK · KIỂM CHỨNG RAG\n\nPhiên bản VIDEO-v1 · Model DEMO-AIR-15 · DỮ LIỆU GIẢ LẬP\n\n\nB · Dấu nhận diện nguồn PDF\n\n\nBiên bản kiểm chứng nguồn PDF của VIDEO-SOP-AIR15.\n\nMã xác nhận nguồn: SEN-XANH-7429.\n\nNhãn bộ hồ sơ: BAO-CAO-SEN.\n\nNgười đối chiếu trong bộ demo: Giám sát tài liệu.\n\nDấu nhận diện thuộc nội dung của tài liệu tổng hợp này.\n\nTài liệu không quy định thông số an toàn, áp suất hay lịch bảo trì.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVIDEO-SOP-AIR15 · VIDEO-v1 · Trang 2/2\n\n262836k3e0 · bff72479f1f31ec9b09588c810e6bd56407076a294fa9407f3827c41b6036f2d",
+      "header": "VIDEO-SOP — Biên bản kiểm chứng PDF-take04"
+    },
+    "status": "PASS",
+    "document_ids": [
+      "251dnskdtd",
+      "252c7etk2p"
+    ],
+    "at": "2026-12-12T15:40:10.767Z",
+    "screenshot": "screenshots/03-take04-extracted-page2.jpg"
+  }
+]

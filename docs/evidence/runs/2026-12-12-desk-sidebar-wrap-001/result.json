@@ -1,0 +1,108 @@
+{
+  "run_id": "2026-12-12-desk-sidebar-wrap-001",
+  "started_at": "2026-12-12T09:41:50.191529+00:00",
+  "finished_at": "2026-12-12T09:48:41.724651+00:00",
+  "task_ids": [
+    "OI-D08",
+    "DS-02",
+    "DS-06"
+  ],
+  "code_ref": {
+    "base": "e63fa17115c55c73d48ff143b9be6217116b3dca",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "artifact": "task.patch",
+    "patch_sha256": "1bcdcd072dde7fed0bff713cfeeba46cffb932a6a24f85366350826c15338110",
+    "tested_source_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/public/css/desk.css": "05a98a2ca26a987e17a8a19b960eb42139e4ab8b4be18624f2bf836c722c0dfd",
+      "apps/smart_helpdesk/smart_helpdesk/hooks.py": "e52e4ac1e1b38673a0d1cf1250bdb306161209419ee740d91b7b3376802f7f1a"
+    },
+    "prior_dirty_desk_access_changes_preserved": true
+  },
+  "layer": [
+    "browser",
+    "offline",
+    "documentation"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "engine": "Playwright / Microsoft Edge headless",
+    "browser_version": "158.0.4370.61",
+    "actor": "demo.manager@example.invalid"
+  },
+  "commands": [
+    {
+      "command": "Chrome DevTools evaluate_script on native Desk sidebar before fix",
+      "exit_code": 0,
+      "artifact": "steps.json"
+    },
+    {
+      "command": "clear-cache and restart dedicated web8002; wait for login HTTP200",
+      "exit_code": 0
+    },
+    {
+      "command": "node shd_sidebar_browser.cjs, real local site with read-only navigation",
+      "exit_code": 0,
+      "artifacts": [
+        "browser.json",
+        "browser-harness.cjs",
+        "steps.json"
+      ]
+    },
+    {
+      "command": "node node_modules/@google/design.md/dist/index.js lint DESIGN.md",
+      "exit_code": 0,
+      "actual": "0 errors, 0 warnings"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "actual": "31 managed documents passed; manifest, local paths, authorities and redirects valid."
+    }
+  ],
+  "results": [
+    {
+      "id": "SIDEBAR-WRAP",
+      "status": "PASS",
+      "expected": "Ten module labels stay inside anchors and rows without overlapping neighbours",
+      "actual": {
+        "browser_states": 4,
+        "labels_per_state": 10,
+        "uncontained_labels": 0,
+        "overlaps": 0,
+        "M01_two_line_label_height": 39.1875,
+        "M01_anchor_height": 55.1875,
+        "asset": "desk-3.css"
+      },
+      "artifacts": [
+        "steps.json",
+        "browser.json"
+      ]
+    },
+    {
+      "id": "SELECTED-HOVER",
+      "status": "PASS",
+      "expected": "M03 selected and M02 hovered retain intact text and backgrounds",
+      "actual": "Real browser state, screenshot manually inspected",
+      "artifact": "screenshots/S03-m03-hover-m02.png"
+    },
+    {
+      "id": "PRESERVE-PRIOR-WORK",
+      "status": "PASS",
+      "expected": "Keep previous native Desk access fix and existing appearance/permissions",
+      "actual": "Only new product delta is expanded-sidebar CSS plus asset revision; previous workspaces.py equals its saved snapshot; previous hooks differ only by desk-2→desk-3."
+    }
+  ],
+  "steps_ref": "steps.json",
+  "limitations": [
+    "Chrome DevTools screenshot call stalled; connection also stalled afterward, so after-fix captures use Playwright and a separate headless Edge context. No fabricated Chrome screenshot is used.",
+    "125% is device pixel density emulation, not browser zoom; no physical mobile/touch or screen-reader acceptance is claimed.",
+    "This visual change uses read-only browser navigation; no new stock/accounting or full module lifecycle tests were necessary."
+  ],
+  "overall_status": "PASS"
+}

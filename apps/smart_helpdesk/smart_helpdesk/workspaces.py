@@ -56,19 +56,3 @@ def context(context, area):
     context.workspace_access = access()
     context.named_staff = area in {"tech", "ops"}
     context.full_name = frappe.db.get_value("User", frappe.session.user, "full_name")
-
-
-def before_request():
-    """Keep SHD's browser entry out of Desk, without changing native API rights."""
-    request = frappe.local.request
-    if not request or request.method != "GET" or frappe.session.user == "Guest":
-        return
-    path = request.path.rstrip("/")
-    if path == "/desk" or path.startswith("/desk/") or path == "/app" or path.startswith("/app/"):
-        if any(access().values()):
-            # Frappe Redirect is handled by the website renderer, which has not
-            # started at before_request. Use the HTTPException response path.
-            from werkzeug.exceptions import HTTPException
-            from werkzeug.utils import redirect as http_redirect
-            raise HTTPException(response=http_redirect("/" + landing(), code=303))
-

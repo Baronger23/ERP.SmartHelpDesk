@@ -1,0 +1,251 @@
+{
+  "checked_at": "2026-12-12T12:58:46.069851+00:00",
+  "site": "shd-test.full-dev.localhost",
+  "inference_called": false,
+  "business_writes": false,
+  "configuration": {
+    "model": "amazon.nova-lite-v1:0",
+    "embedding_model": "amazon.titan-embed-text-v2:0",
+    "region": "us-east-1",
+    "explicit_credential_pair_present": true
+  },
+  "actors": {
+    "demo.tech@example.invalid": {
+      "can_index": false,
+      "documents_readable": 2,
+      "sites": [],
+      "active_generations": 2,
+      "active_file_generations": 0,
+      "sample_documents": [
+        {
+          "name": "1ek2n4684p",
+          "title": "DEMO - Theo dõi rung và finding sau PM",
+          "model": "DEMO-AIR-15",
+          "document_version": "DEMO-v1",
+          "status": "Published",
+          "effective_from": "2026-11-12 12:22:46",
+          "effective_until": "2027-12-12 12:22:46",
+          "generations": [
+            {
+              "name": "3cc6ogcsle",
+              "status": "Active",
+              "chunk_count": 1,
+              "error_code": null,
+              "embedding_model": "amazon.titan-embed-text-v2:0",
+              "source_file": null
+            }
+          ]
+        },
+        {
+          "name": "1ek2ltvob7",
+          "title": "DEMO - Quy trình kiểm tra áp suất máy nén",
+          "model": "DEMO-AIR-15",
+          "document_version": "DEMO-v1",
+          "status": "Published",
+          "effective_from": "2026-11-12 12:22:46",
+          "effective_until": "2027-12-12 12:22:46",
+          "generations": [
+            {
+              "name": "3bvc418t8d",
+              "status": "Active",
+              "chunk_count": 1,
+              "error_code": null,
+              "embedding_model": "amazon.titan-embed-text-v2:0",
+              "source_file": null
+            }
+          ]
+        }
+      ],
+      "intents": [
+        {
+          "id": "US-42",
+          "label": "Tra SOP và lịch sử máy"
+        },
+        {
+          "id": "US-44",
+          "label": "Kiểm tra và chuẩn bị vật tư"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "1d1rr2gaag",
+          "equipment_code": "DEMO-AIR-001",
+          "model": "DEMO-AIR-15",
+          "customer": "DEMO - Nhà máy An Phú",
+          "site": "1d1i4srevk"
+        }
+      ]
+    },
+    "demo.reviewer@example.invalid": {
+      "can_index": true,
+      "documents_readable": 2,
+      "sites": [
+        {
+          "name": "1d29316duu",
+          "title": "DEMO - Xưởng Bình Minh",
+          "company": "SHD Demo",
+          "customer": "DEMO - Nhà máy Bình Minh"
+        },
+        {
+          "name": "1d1i4srevk",
+          "title": "DEMO - Xưởng An Phú",
+          "company": "SHD Demo",
+          "customer": "DEMO - Nhà máy An Phú"
+        }
+      ],
+      "active_generations": 2,
+      "active_file_generations": 0,
+      "sample_documents": [
+        {
+          "name": "1ek2n4684p",
+          "title": "DEMO - Theo dõi rung và finding sau PM",
+          "model": "DEMO-AIR-15",
+          "document_version": "DEMO-v1",
+          "status": "Published",
+          "effective_from": "2026-11-12 12:22:46",
+          "effective_until": "2027-12-12 12:22:46",
+          "generations": [
+            {
+              "name": "3cc6ogcsle",
+              "status": "Active",
+              "chunk_count": 1,
+              "error_code": null,
+              "embedding_model": "amazon.titan-embed-text-v2:0",
+              "source_file": null
+            }
+          ]
+        },
+        {
+          "name": "1ek2ltvob7",
+          "title": "DEMO - Quy trình kiểm tra áp suất máy nén",
+          "model": "DEMO-AIR-15",
+          "document_version": "DEMO-v1",
+          "status": "Published",
+          "effective_from": "2026-11-12 12:22:46",
+          "effective_until": "2027-12-12 12:22:46",
+          "generations": [
+            {
+              "name": "3bvc418t8d",
+              "status": "Active",
+              "chunk_count": 1,
+              "error_code": null,
+              "embedding_model": "amazon.titan-embed-text-v2:0",
+              "source_file": null
+            }
+          ]
+        }
+      ]
+    },
+    "demo.manager@example.invalid": {
+      "can_index": true,
+      "documents_readable": 2,
+      "sites": [
+        {
+          "name": "1d29316duu",
+          "title": "DEMO - Xưởng Bình Minh",
+          "company": "SHD Demo",
+          "customer": "DEMO - Nhà máy Bình Minh"
+        },
+        {
+          "name": "1d1i4srevk",
+          "title": "DEMO - Xưởng An Phú",
+          "company": "SHD Demo",
+          "customer": "DEMO - Nhà máy An Phú"
+        }
+      ],
+      "active_generations": 2,
+      "active_file_generations": 0,
+      "sample_documents": [
+        {
+          "name": "1ek2n4684p",
+          "title": "DEMO - Theo dõi rung và finding sau PM",
+          "model": "DEMO-AIR-15",
+          "document_version": "DEMO-v1",
+          "status": "Published",
+          "effective_from": "2026-11-12 12:22:46",
+          "effective_until": "2027-12-12 12:22:46",
+          "generations": [
+            {
+              "name": "3cc6ogcsle",
+              "status": "Active",
+              "chunk_count": 1,
+              "error_code": null,
+              "embedding_model": "amazon.titan-embed-text-v2:0",
+              "source_file": null
+            }
+          ]
+        },
+        {
+          "name": "1ek2ltvob7",
+          "title": "DEMO - Quy trình kiểm tra áp suất máy nén",
+          "model": "DEMO-AIR-15",
+          "document_version": "DEMO-v1",
+          "status": "Published",
+          "effective_from": "2026-11-12 12:22:46",
+          "effective_until": "2027-12-12 12:22:46",
+          "generations": [
+            {
+              "name": "3bvc418t8d",
+              "status": "Active",
+              "chunk_count": 1,
+              "error_code": null,
+              "embedding_model": "amazon.titan-embed-text-v2:0",
+              "source_file": null
+            }
+          ]
+        }
+      ],
+      "intents": [
+        {
+          "id": "US-41",
+          "label": "Phân loại yêu cầu"
+        },
+        {
+          "id": "US-42",
+          "label": "Tra SOP và lịch sử máy"
+        },
+        {
+          "id": "US-43",
+          "label": "Đề nghị nhân sự và lịch"
+        },
+        {
+          "id": "US-44",
+          "label": "Kiểm tra và chuẩn bị vật tư"
+        },
+        {
+          "id": "US-45",
+          "label": "Kiểm tra thiếu hụt và đề nghị mua"
+        },
+        {
+          "id": "US-46",
+          "label": "Theo dõi bất thường PM"
+        },
+        {
+          "id": "US-47",
+          "label": "Giải thích hợp đồng và khoản phí"
+        },
+        {
+          "id": "US-48",
+          "label": "Phân tích rủi ro vận hành"
+        }
+      ],
+      "equipment": [
+        {
+          "name": "1d2pcgq8j9",
+          "equipment_code": "DEMO-AIR-002",
+          "model": "DEMO-AIR-15",
+          "customer": "DEMO - Nhà máy Bình Minh",
+          "site": "1d29316duu"
+        },
+        {
+          "name": "1d1rr2gaag",
+          "equipment_code": "DEMO-AIR-001",
+          "model": "DEMO-AIR-15",
+          "customer": "DEMO - Nhà máy An Phú",
+          "site": "1d1i4srevk"
+        }
+      ]
+    }
+  },
+  "recent_knowledge_runs": []
+}

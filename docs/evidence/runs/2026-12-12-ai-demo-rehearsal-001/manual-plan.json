@@ -1,0 +1,78 @@
+{
+  "text": "Đã tạo kế hoạch\nCREATED\n\nMáy DEMO-AIR-001 có SOP đã duyệt và lịch sử nào liên quan đến rung bất thường? Hãy dẫn nguồn, phân biệt hướng dẫn trong tài liệu với ghi nhận của các ca trước, và nêu thông tin còn thiếu cần xác minh.\n\ndemo.tech@example.invalid · k37t3lmj8l · Khởi tạo: 2026-12-12 22:00:51.912863 · Dữ liệu phản ánh thời điểm chạy\n\nChạy bước tiếp\nHủy lượt này\nTải lại tiến độ\nCác bước và tiến độ\nXác định thiết bị — Chưa chạy · 0 lượt thử\nXem dữ liệu của bước\nĐọc lịch sử — Chưa chạy · 0 lượt thử\nXem dữ liệu của bước\nTìm tri thức đã duyệt — Chưa chạy · 0 lượt thử\nXem dữ liệu của bước\n\nĐã thực hiện 0/12 bước · 0/16 lượt công cụ · 0/6 lượt tổng hợp · 0/12000 token · 0/3 lần tiếp tục",
+  "created": {
+    "at": "2026-12-12T15:00:51.388Z",
+    "method": "smart_helpdesk.agent_runtime.start_run",
+    "args": {
+      "intent": "US-42",
+      "objective": "Máy DEMO-AIR-001 có SOP đã duyệt và lịch sử nào liên quan đến rung bất thường?\nHãy dẫn nguồn, phân biệt hướng dẫn trong tài liệu với ghi nhận của các ca trước,\nvà nêu thông tin còn thiếu cần xác minh.",
+      "inputs": "{\"equipment_code\":\"DEMO-AIR-001\",\"create_proposal\":false}",
+      "request_key": "82e74304-b9ff-40ee-a52d-045c6541af4a",
+      "mode": "manual",
+      "cmd": "smart_helpdesk.agent_runtime.start_run"
+    },
+    "output": {
+      "run_id": "k37t3lmj8l",
+      "status": "CREATED"
+    }
+  },
+  "runs": {
+    "k37t3lmj8l": {
+      "name": "k37t3lmj8l",
+      "intent": "US-42",
+      "objective": "Máy DEMO-AIR-001 có SOP đã duyệt và lịch sử nào liên quan đến rung bất thường?\nHãy dẫn nguồn, phân biệt hướng dẫn trong tài liệu với ghi nhận của các ca trước,\nvà nêu thông tin còn thiếu cần xác minh.",
+      "actor": "demo.tech@example.invalid",
+      "status": "CREATED",
+      "state_version": 1,
+      "next_step": 0,
+      "plan": {
+        "goal": "Tra SOP và lịch sử máy",
+        "plan_version": 1,
+        "run_id": "k37t3lmj8l",
+        "steps": [
+          {
+            "depends_on": [],
+            "step_id": "s1",
+            "success": "Verified typed observation or explicit error",
+            "tool": "resolve_equipment"
+          },
+          {
+            "depends_on": [
+              "s1"
+            ],
+            "step_id": "s2",
+            "success": "Verified typed observation or explicit error",
+            "tool": "get_work_history"
+          },
+          {
+            "depends_on": [
+              "s2"
+            ],
+            "step_id": "s3",
+            "success": "Verified typed observation or explicit error",
+            "tool": "search_approved_knowledge"
+          }
+        ]
+      },
+      "counters": {
+        "active_ms": 0,
+        "embedding_tokens": 0,
+        "model_turns": 0,
+        "steps": 0,
+        "tokens": 0,
+        "tool_attempts": 0
+      },
+      "resumes": 0,
+      "error_code": null,
+      "created": "2026-12-12 22:00:51.912863",
+      "source_access_current": true,
+      "execution_mode": "manual",
+      "worker_active": false,
+      "answer": null,
+      "sources": [],
+      "proposal": null,
+      "receipt": null,
+      "steps": []
+    }
+  }
+}

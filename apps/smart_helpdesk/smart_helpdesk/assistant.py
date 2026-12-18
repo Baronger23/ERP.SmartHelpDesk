@@ -228,8 +228,7 @@ def history_citations(sources):
     return result
 
 
-def generate_cited(question, sources):
-    """Bedrock ranks references. All visible claims are rendered from authorized source content."""
+def _selection_input(sources):
     excerpts = {f"E{index}": source for index, source in enumerate(sources, start=1)}
     schema = {
         "type": "object",
@@ -240,10 +239,26 @@ def generate_cited(question, sources):
         "required": ["evidence_ids", "needs_more_evidence"],
         "additionalProperties": False,
     }
-    selection, tokens = generate(question, [
+    evidence = [
         {"source_id": key, "text": source["text"], "doctype": source.get("doctype")}
         for key, source in excerpts.items()
-    ], max_tokens=256, temperature=0, output_schema=schema, instructions=SELECTION_INSTRUCTIONS)
+    ]
+    return excerpts, schema, evidence
+
+
+def selection_reserve(question, sources):
+    if not sources:
+        return 0
+    _, schema, evidence = _selection_input(sources)
+    body = json.dumps({"question":question, "evidence":evidence}, ensure_ascii=False)
+    return len(body.encode()) + len(SELECTION_INSTRUCTIONS.encode()) + 2*len(json.dumps(schema).encode()) + 256 + 128
+
+
+def generate_cited(question, sources):
+    """Bedrock ranks references. All visible claims are rendered from authorized source content."""
+    excerpts, schema, evidence = _selection_input(sources)
+    selection, tokens = generate(question, evidence, max_tokens=256, temperature=0,
+                                 output_schema=schema, instructions=SELECTION_INSTRUCTIONS)
     if not Draft202012Validator(schema).is_valid(selection):
         raise ValueError("MODEL_INVALID_OUTPUT")
     claims = render_citations([excerpts[key]["source_id"] for key in selection["evidence_ids"]], sources)

@@ -1,0 +1,130 @@
+{
+  "run_id": "2026-12-12-knowledge-source-navigation-001",
+  "started_at": "2026-12-12T14:06:41.773Z",
+  "finished_at": "2026-12-12T14:11:08.149213+00:00",
+  "task_ids": [
+    "RW-D07",
+    "RW18"
+  ],
+  "code_ref": {
+    "base": "e63fa17115c55c73d48ff143b9be6217116b3dca",
+    "branch": "codex/role-workspaces",
+    "dirty": true,
+    "artifact": "source.patch",
+    "source_manifest": "source-manifest.json",
+    "note": "Full current diff for the listed files includes earlier uncommitted documentation edits; original user work retained."
+  },
+  "layer": [
+    "browser",
+    "offline",
+    "documentation"
+  ],
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "browser": "Microsoft Edge158.0.4370.61 headless via Playwright",
+    "actors": [
+      "demo.reviewer@example.invalid",
+      "demo.manager@example.invalid",
+      "demo.dispatch@example.invalid",
+      "demo.tech@example.invalid"
+    ]
+  },
+  "commands": [
+    {
+      "command": "clear-cache and restart dedicated web8002; wait for HTTP200",
+      "exit_code": 0
+    },
+    {
+      "command": "Playwright M09 Ops/Desk→source form and role negatives",
+      "exit_code": 0,
+      "artifacts": [
+        "browser.json",
+        "steps.json"
+      ]
+    },
+    {
+      "command": "node scripts/tests/check_c_ui.cjs",
+      "exit_code": 0,
+      "artifact": "check-0.json"
+    },
+    {
+      "command": "node scripts/tests/check_c_navigation.cjs",
+      "exit_code": 0,
+      "artifact": "check-1.json"
+    },
+    {
+      "command": "node design.md lint DESIGN.md",
+      "exit_code": 0,
+      "artifact": "check-2.json"
+    },
+    {
+      "command": "git diff --check; node --check delivery.js/ops.js",
+      "exit_code": 0,
+      "artifact": "check-3.json"
+    },
+    {
+      "command": "regenerate ignored private video guide from maintained guide and existing local logins",
+      "exit_code": 0,
+      "actual": "Three passwords retained only in ignored output/private export; no credential values stored in this run."
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "actual": "32 managed documents passed."
+    }
+  ],
+  "results": [
+    {
+      "id": "RW18-NAVIGATION",
+      "status": "PASS",
+      "expected": "Reviewer/Manager have a visible M09 entry to the existing PDF source form, without needing Tech",
+      "actual": {
+        "positive_and_negative_browser_checks": 10,
+        "screenshots": 11,
+        "reviewer_ops": true,
+        "reviewer_desk": true,
+        "manager": true,
+        "M09_active_on_source_page": true
+      },
+      "artifacts": [
+        "steps.json",
+        "browser.json"
+      ]
+    },
+    {
+      "id": "READ-ONLY-ROLES",
+      "status": "PASS",
+      "expected": "New navigation does not grant upload to Dispatcher/Tech",
+      "actual": "Dispatcher sees no upload button or form; Tech knowledge remains read-only and direct Ops access is denied.",
+      "artifacts": [
+        "steps.json"
+      ]
+    },
+    {
+      "id": "NO-BUSINESS-WRITES",
+      "status": "PASS",
+      "expected": "Navigation tests do not create knowledge, upload/index files, publish or invoke models",
+      "actual": [],
+      "artifact": "browser.json"
+    }
+  ],
+  "historical_failures": [
+    {
+      "case_id": "NAV-BEFORE",
+      "issue": "Reviewer had no M09 link to the source form",
+      "resolved_by": [
+        "02-reviewer-M09-link",
+        "03-reviewer-source-page",
+        "04-reviewer-upload-form"
+      ]
+    }
+  ],
+  "limitations": [
+    "This verifies navigation and form availability, not a new PDF upload→embedding→publication→AI citation run.",
+    "No backend role/grant/ownership policy was changed; native file/upload/publish guards remain as before.",
+    "Physical touch and screen-reader behavior were not assessed."
+  ],
+  "steps_ref": "steps.json",
+  "overall_status": "PASS"
+}

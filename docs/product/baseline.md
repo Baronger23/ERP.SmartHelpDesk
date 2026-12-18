@@ -1,6 +1,6 @@
 # Baseline sản phẩm Smart HelpDesk
 
-Status: Active | Scope: whole product | Updated: 2026-12-12
+Status: Active | Scope: whole product | Updated: 2026-12-13
 
 ## Sản phẩm và nguồn yêu cầu
 
@@ -17,6 +17,10 @@ Quyết định thực hiện C trong [sổ C](../decisions/c01-c06.md) cụ th�
 giữ compatibility với [contract liên nhóm](../implementation/contract_tich_hop_nhom_3_nguoi.md).
 
 ## Phạm vi hoàn thiện
+
+Ngày12/12/2026, người dùng yêu cầu giữ nguyên giao diện nhưng nhập URL được
+vào Desk. [RW-D06](../decisions/role-workspaces.md) bỏ ép chuyển hướng Desk/App;
+login và ba khu vực mặc định giữ nguyên, quyền Desk theo Frappe native.
 
 Ngày12/12/2026, người dùng yêu cầu kiểm lại giao diện bằng Chrome DevTools và
 toàn bộ quyền theo vai trò, đặc biệt kho của kỹ thuật viên. Phạm vi gồm quyền
@@ -104,8 +108,10 @@ return, gom nhiều demand một PO, credit-note/đa ngoại tệ/chia charge, O
 retrieval thuộc backlog X trừ khi có quyết định scope mới. Mua bù nhiều chứng từ
 cho **một** demand vẫn thuộc C03, không được bỏ với lý do X05 chưa chọn.
 
-AI context chỉ đọc hiện có không đồng nghĩa runtime model/Harness/hybrid RAG đã
-được xây dựng. Kiến trúc production/HA trong thiết kế không chứng minh môi
+Theo [RW-D08](../decisions/role-workspaces.md), agent chọn công cụ đọc trong
+phạm vi nghiệp vụ. ERP kiểm quyền, tham số và phê duyệt lưu nháp. Chat chỉ
+tra cứu. Xem [tracker](../delivery/README.md) để phân biệt code và các lớp
+đã kiểm. Kiến trúc production/HA trong thiết kế không chứng minh môi
 trường production đã được dựng/restore/load-test.
 
 ## Những ràng buộc giữ xuyên sản phẩm

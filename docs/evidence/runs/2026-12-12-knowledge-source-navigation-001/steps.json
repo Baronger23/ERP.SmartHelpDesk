@@ -1,0 +1,489 @@
+[
+  {
+    "case_id": "NAV-BEFORE",
+    "step_id": 1,
+    "timestamp": "2026-12-12T14:06:41.773Z",
+    "actor": "demo.reviewer@example.invalid",
+    "role": "AIS Knowledge Reviewer",
+    "route": "http://localhost:8002/ops?module=M09",
+    "purpose": "Ghi hiện trạng Reviewer không có lối từ M09 tới form nguồn AI",
+    "action": "Mở M09, chỉ đọc; không upload/inference",
+    "expected": "Có đường bấm trực tiếp đến quản lý nguồn AI trong Ops",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M09",
+      "actor": "demo.reviewer@example.invalid",
+      "headings": [
+        "Tri thức kỹ thuật",
+        "Tri thức kỹ thuật",
+        "Tài liệu"
+      ],
+      "buttons": [
+        "Đăng xuất",
+        "Tải lại",
+        "Tìm / tải lại danh sách",
+        "Mở tài liệu",
+        "Mở tài liệu",
+        "Trước",
+        "Tiếp",
+        "Thao tác nghiệp vụ",
+        "Tạo bản nháp",
+        "Thao tác",
+        "Thao tác",
+        "Trước",
+        "Tiếp"
+      ],
+      "hasCatalog": true,
+      "errors": []
+    },
+    "status": "FAIL",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/01-reviewer-before.png"
+  },
+  {
+    "case_id": "02-reviewer-M09-link",
+    "step_id": 2,
+    "timestamp": "2026-12-12T14:08:07.039Z",
+    "actor": "demo.reviewer@example.invalid",
+    "role": "AIS Knowledge Reviewer",
+    "route": "http://localhost:8002/ops?module=M09",
+    "purpose": "Reviewer thấy nút Upload PDF và nguồn AI ngay ở đầu M09",
+    "action": "Chỉ mở trang, bấm lối đi và mở form; không gửi dữ liệu",
+    "expected": "Reviewer thấy nút Upload PDF và nguồn AI ngay ở đầu M09",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M09",
+      "actor": "demo.reviewer@example.invalid",
+      "title": "Không gian vận hành",
+      "buttons": [
+        "Đăng xuất",
+        "Tải lại",
+        "Upload PDF và nguồn AI",
+        "Tìm / tải lại danh sách",
+        "Mở tài liệu",
+        "Mở tài liệu",
+        "Trước",
+        "Tiếp",
+        "Thao tác nghiệp vụ",
+        "Tạo bản nháp",
+        "Thao tác",
+        "Thao tác",
+        "Trước",
+        "Tiếp"
+      ],
+      "formVisible": false,
+      "prepareVisible": false,
+      "fields": [],
+      "activeNav": [
+        "/ops?module=M09"
+      ],
+      "fileInput": false,
+      "denied": false,
+      "errors": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/02-reviewer-M09-link.png"
+  },
+  {
+    "case_id": "03-reviewer-source-page",
+    "step_id": 3,
+    "timestamp": "2026-12-12T14:08:07.851Z",
+    "actor": "demo.reviewer@example.invalid",
+    "role": "AIS Knowledge Reviewer",
+    "route": "http://localhost:8002/ops?view=knowledge",
+    "purpose": "Nút mở trang nguồn trong Ops, M09 vẫn được đánh dấu trong sidebar",
+    "action": "Chỉ mở trang, bấm lối đi và mở form; không gửi dữ liệu",
+    "expected": "Nút mở trang nguồn trong Ops, M09 vẫn được đánh dấu trong sidebar",
+    "actual": {
+      "url": "http://localhost:8002/ops?view=knowledge",
+      "actor": "demo.reviewer@example.invalid",
+      "title": "Không gian vận hành",
+      "buttons": [
+        "Đăng xuất",
+        "Tải lại trạng thái",
+        "Đọc nguồn",
+        "Kiểm tra đoạn và số trang",
+        "Thu hồi tài liệu",
+        "Đọc nguồn",
+        "Kiểm tra đoạn và số trang",
+        "Thu hồi tài liệu",
+        ""
+      ],
+      "formVisible": true,
+      "prepareVisible": true,
+      "fields": [
+        "site",
+        "title",
+        "model",
+        "document_version",
+        "source_reference",
+        "effective_from",
+        "effective_until",
+        "content",
+        "source_file"
+      ],
+      "activeNav": [
+        "/ops?module=M09"
+      ],
+      "fileInput": true,
+      "denied": false,
+      "errors": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/03-reviewer-source-page.png"
+  },
+  {
+    "case_id": "04-reviewer-upload-form",
+    "step_id": 4,
+    "timestamp": "2026-12-12T14:08:08.334Z",
+    "actor": "demo.reviewer@example.invalid",
+    "role": "AIS Knowledge Reviewer",
+    "route": "http://localhost:8002/ops?view=knowledge",
+    "purpose": "Reviewer mở được form đúng nhãn và có trường chọn PDF",
+    "action": "Chỉ mở trang, bấm lối đi và mở form; không gửi dữ liệu",
+    "expected": "Reviewer mở được form đúng nhãn và có trường chọn PDF",
+    "actual": {
+      "url": "http://localhost:8002/ops?view=knowledge",
+      "actor": "demo.reviewer@example.invalid",
+      "title": "Không gian vận hành",
+      "buttons": [
+        "Đăng xuất",
+        "Tải lại trạng thái",
+        "Đọc nguồn",
+        "Kiểm tra đoạn và số trang",
+        "Thu hồi tài liệu",
+        "Đọc nguồn",
+        "Kiểm tra đoạn và số trang",
+        "Thu hồi tài liệu",
+        "Tạo bản nháp và xử lý nguồn"
+      ],
+      "formVisible": true,
+      "prepareVisible": true,
+      "fields": [
+        "site",
+        "title",
+        "model",
+        "document_version",
+        "source_reference",
+        "effective_from",
+        "effective_until",
+        "content",
+        "source_file"
+      ],
+      "activeNav": [
+        "/ops?module=M09"
+      ],
+      "fileInput": true,
+      "denied": false,
+      "errors": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/04-reviewer-upload-form.png"
+  },
+  {
+    "case_id": "05-reviewer-desk-link",
+    "step_id": 5,
+    "timestamp": "2026-12-12T14:08:11.824Z",
+    "actor": "demo.reviewer@example.invalid",
+    "role": "AIS Knowledge Reviewer",
+    "route": "http://localhost:8002/desk/shd-knowledge-catalog",
+    "purpose": "M09 Desk dùng cùng nút đi tới quản lý nguồn AI",
+    "action": "Chỉ mở trang, bấm lối đi và mở form; không gửi dữ liệu",
+    "expected": "M09 Desk dùng cùng nút đi tới quản lý nguồn AI",
+    "actual": {
+      "url": "http://localhost:8002/desk/shd-knowledge-catalog",
+      "actor": "demo.reviewer@example.invalid",
+      "title": "Tri thức kỹ thuật",
+      "buttons": [
+        "",
+        "",
+        "Upload PDF và nguồn AI",
+        "Tải lại",
+        "Tìm / tải lại danh sách",
+        "Mở tài liệu",
+        "Mở tài liệu",
+        "Trước",
+        "Tiếp",
+        "Thao tác nghiệp vụ",
+        "Tạo bản nháp",
+        "Thao tác",
+        "Thao tác",
+        "Trước",
+        "Tiếp"
+      ],
+      "formVisible": false,
+      "prepareVisible": false,
+      "fields": [],
+      "activeNav": [],
+      "fileInput": false,
+      "denied": false,
+      "errors": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/05-reviewer-desk-link.png"
+  },
+  {
+    "case_id": "06-reviewer-desk-destination",
+    "step_id": 6,
+    "timestamp": "2026-12-12T14:08:12.596Z",
+    "actor": "demo.reviewer@example.invalid",
+    "role": "AIS Knowledge Reviewer",
+    "route": "http://localhost:8002/ops?view=knowledge",
+    "purpose": "Từ Desk Reviewer vẫn đến Ops, không chuyển sang Tech",
+    "action": "Chỉ mở trang, bấm lối đi và mở form; không gửi dữ liệu",
+    "expected": "Từ Desk Reviewer vẫn đến Ops, không chuyển sang Tech",
+    "actual": {
+      "url": "http://localhost:8002/ops?view=knowledge",
+      "actor": "demo.reviewer@example.invalid",
+      "title": "Không gian vận hành",
+      "buttons": [
+        "Đăng xuất",
+        "Tải lại trạng thái",
+        "Đọc nguồn",
+        "Kiểm tra đoạn và số trang",
+        "Thu hồi tài liệu",
+        "Đọc nguồn",
+        "Kiểm tra đoạn và số trang",
+        "Thu hồi tài liệu",
+        ""
+      ],
+      "formVisible": true,
+      "prepareVisible": true,
+      "fields": [
+        "site",
+        "title",
+        "model",
+        "document_version",
+        "source_reference",
+        "effective_from",
+        "effective_until",
+        "content",
+        "source_file"
+      ],
+      "activeNav": [
+        "/ops?module=M09"
+      ],
+      "fileInput": true,
+      "denied": false,
+      "errors": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/06-reviewer-desk-destination.png"
+  },
+  {
+    "case_id": "07-manager-source-link",
+    "step_id": 7,
+    "timestamp": "2026-12-12T14:08:14.321Z",
+    "actor": "demo.manager@example.invalid",
+    "role": "AIS Service Manager",
+    "route": "http://localhost:8002/ops?view=knowledge",
+    "purpose": "Manager dùng được cùng lối đi trong M09",
+    "action": "Chỉ mở trang, bấm lối đi và mở form; không gửi dữ liệu",
+    "expected": "Manager dùng được cùng lối đi trong M09",
+    "actual": {
+      "url": "http://localhost:8002/ops?view=knowledge",
+      "actor": "demo.manager@example.invalid",
+      "title": "Không gian vận hành",
+      "buttons": [
+        "Đăng xuất",
+        "Tải lại trạng thái",
+        "Đọc nguồn",
+        "Kiểm tra đoạn và số trang",
+        "Thu hồi tài liệu",
+        "Đọc nguồn",
+        "Kiểm tra đoạn và số trang",
+        "Thu hồi tài liệu",
+        "",
+        "Hỏi trợ lý"
+      ],
+      "formVisible": true,
+      "prepareVisible": true,
+      "fields": [
+        "site",
+        "title",
+        "model",
+        "document_version",
+        "source_reference",
+        "effective_from",
+        "effective_until",
+        "content",
+        "source_file"
+      ],
+      "activeNav": [
+        "/ops?module=M09"
+      ],
+      "fileInput": true,
+      "denied": false,
+      "errors": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/07-manager-source-link.png"
+  },
+  {
+    "case_id": "08-dispatcher-no-upload-link",
+    "step_id": 8,
+    "timestamp": "2026-12-12T14:08:15.682Z",
+    "actor": "demo.dispatch@example.invalid",
+    "role": "AIS Dispatcher",
+    "route": "http://localhost:8002/ops?module=M09",
+    "purpose": "Điều phối đọc M09 nhưng không có nút quản lý nguồn AI",
+    "action": "Chỉ mở trang, bấm lối đi và mở form; không gửi dữ liệu",
+    "expected": "Điều phối đọc M09 nhưng không có nút quản lý nguồn AI",
+    "actual": {
+      "url": "http://localhost:8002/ops?module=M09",
+      "actor": "demo.dispatch@example.invalid",
+      "title": "Không gian vận hành",
+      "buttons": [
+        "Đăng xuất",
+        "Tải lại",
+        "Tìm / tải lại danh sách",
+        "Mở tài liệu",
+        "Mở tài liệu",
+        "Trước",
+        "Tiếp",
+        "Thao tác nghiệp vụ",
+        "Tạo bản nháp",
+        "Thao tác",
+        "Thao tác",
+        "Trước",
+        "Tiếp",
+        "Hỏi trợ lý"
+      ],
+      "formVisible": false,
+      "prepareVisible": false,
+      "fields": [],
+      "activeNav": [
+        "/ops?module=M09"
+      ],
+      "fileInput": false,
+      "denied": false,
+      "errors": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/08-dispatcher-no-upload-link.png"
+  },
+  {
+    "case_id": "09-dispatcher-read-only",
+    "step_id": 9,
+    "timestamp": "2026-12-12T14:08:16.446Z",
+    "actor": "demo.dispatch@example.invalid",
+    "role": "AIS Dispatcher",
+    "route": "http://localhost:8002/ops?view=knowledge",
+    "purpose": "Gõ URL nguồn trực tiếp không cấp form upload cho điều phối",
+    "action": "Chỉ mở trang, bấm lối đi và mở form; không gửi dữ liệu",
+    "expected": "Gõ URL nguồn trực tiếp không cấp form upload cho điều phối",
+    "actual": {
+      "url": "http://localhost:8002/ops?view=knowledge",
+      "actor": "demo.dispatch@example.invalid",
+      "title": "Không gian vận hành",
+      "buttons": [
+        "Đăng xuất",
+        "Tải lại trạng thái",
+        "Đọc nguồn",
+        "Đọc nguồn",
+        "Hỏi trợ lý"
+      ],
+      "formVisible": false,
+      "prepareVisible": false,
+      "fields": [],
+      "activeNav": [
+        "/ops?module=M09"
+      ],
+      "fileInput": false,
+      "denied": false,
+      "errors": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/09-dispatcher-read-only.png"
+  },
+  {
+    "case_id": "10-tech-read-only",
+    "step_id": 10,
+    "timestamp": "2026-12-12T14:08:17.607Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/tech?view=knowledge",
+    "purpose": "Tech giữ màn tri thức chỉ đọc, không có form upload",
+    "action": "Chỉ mở trang, bấm lối đi và mở form; không gửi dữ liệu",
+    "expected": "Tech giữ màn tri thức chỉ đọc, không có form upload",
+    "actual": {
+      "url": "http://localhost:8002/tech?view=knowledge",
+      "actor": "demo.tech@example.invalid",
+      "title": "Không gian kỹ thuật",
+      "buttons": [
+        "Đăng xuất",
+        "Tải lại trạng thái",
+        "Đọc nguồn",
+        "Đọc nguồn",
+        "Hỏi trợ lý"
+      ],
+      "formVisible": false,
+      "prepareVisible": false,
+      "fields": [],
+      "activeNav": [
+        "/tech?view=knowledge"
+      ],
+      "fileInput": false,
+      "denied": false,
+      "errors": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/10-tech-read-only.png"
+  },
+  {
+    "case_id": "11-tech-ops-denied",
+    "step_id": 11,
+    "timestamp": "2026-12-12T14:08:18.269Z",
+    "actor": "demo.tech@example.invalid",
+    "role": "AIS Field Technician",
+    "route": "http://localhost:8002/ops?view=knowledge",
+    "purpose": "Tech vẫn bị từ chối khi mở khu Ops",
+    "action": "Chỉ mở trang, bấm lối đi và mở form; không gửi dữ liệu",
+    "expected": "Tech vẫn bị từ chối khi mở khu Ops",
+    "actual": {
+      "url": "http://localhost:8002/ops?view=knowledge",
+      "actor": "demo.tech@example.invalid",
+      "title": "Not Permitted",
+      "buttons": [],
+      "formVisible": false,
+      "prepareVisible": false,
+      "fields": [],
+      "activeNav": [],
+      "fileInput": false,
+      "denied": true,
+      "errors": []
+    },
+    "status": "PASS",
+    "document_ids": [
+      "site:shd-test.full-dev.localhost"
+    ],
+    "screenshot": "screenshots/11-tech-ops-denied.png"
+  }
+]

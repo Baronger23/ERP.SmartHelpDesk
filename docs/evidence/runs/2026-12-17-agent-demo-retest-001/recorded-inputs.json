@@ -1,0 +1,79 @@
+{
+  "triage": {
+    "pid": 6,
+    "id": "triage",
+    "intent": "US-41",
+    "q": "Tóm tắt yêu cầu và đối chiếu lịch sử máy trước khi phân loại.",
+    "args": {
+      "request_id": "44cfatq21q"
+    },
+    "expected": "Đọc nguồn đúng nghiệp vụ"
+  },
+  "proposal": {
+    "pid": 3,
+    "id": "proposal",
+    "intent": "US-44",
+    "q": "Kiểm tra đủ căn cứ và chuẩn bị đề nghị cấp 4 bộ lọc cho công việc này.",
+    "args": {
+      "work_order_id": "1tkjk7ajtg",
+      "item_code": "DEMO-FILTER-001",
+      "warehouse_id": "DEMO Kho chính - SDM",
+      "quantity": "4",
+      "create_proposal": true
+    },
+    "expected": "Dừng chờ quản lý duyệt, chưa giữ hàng"
+  },
+  "schedule": {
+    "pid": 6,
+    "id": "schedule",
+    "intent": "US-43",
+    "q": "Ai có kỹ năng phù hợp và rảnh trong khung giờ đã chọn?",
+    "args": {
+      "work_order_id": "1tkjk7ajtg"
+    },
+    "expected": "Đọc nguồn đúng nghiệp vụ"
+  },
+  "pm": {
+    "pid": 6,
+    "id": "pm",
+    "intent": "US-46",
+    "q": "Kỳ bảo trì này ghi nhận bất thường nào và cần theo dõi gì?",
+    "args": {
+      "pm_occurrence_id": "1ef0uv48jh"
+    },
+    "expected": "Đọc nguồn đúng nghiệp vụ"
+  },
+  "finance": {
+    "pid": 8,
+    "id": "finance",
+    "intent": "US-47",
+    "q": "Đối chiếu căn cứ hợp đồng và khoản phí của công việc đã nghiệm thu.",
+    "args": {
+      "work_order_id": "1da4csml8i"
+    },
+    "expected": "Đọc nguồn đúng nghiệp vụ"
+  },
+  "purchase": {
+    "pid": 7,
+    "id": "purchase",
+    "intent": "US-45",
+    "q": "Đối chiếu tồn khả dụng, vật tư và đơn hàng đang mở để xem còn thiếu bao nhiêu.",
+    "args": {
+      "work_order_id": "1tmilacpp0",
+      "item_code": "DEMO-BEARING-001",
+      "warehouse_id": "DEMO Kho chính - SDM",
+      "quantity": "20"
+    },
+    "expected": "Đọc nguồn đúng nghiệp vụ"
+  },
+  "kpi": {
+    "pid": 8,
+    "id": "kpi",
+    "intent": "US-48",
+    "q": "Tóm tắt rủi ro của kỳ báo cáo này.",
+    "args": {
+      "snapshot_id": "1emailml27"
+    },
+    "expected": "Đọc nguồn đúng nghiệp vụ"
+  }
+}

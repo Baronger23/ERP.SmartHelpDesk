@@ -83,6 +83,11 @@ DS-01–DS-06 trong acceptance. Các test nghiệp vụ ghi/concurrency cần l�
 riêng khi thay đổi tương ứng tạo lý do kiểm lại. Design lint theo skill và
 docs checker chạy trước bàn giao.
 
+Lượt sửa sidebar M01 theo ảnh12/12: kiểm hình học label/link/hàng của cả mười
+module, M03 đang chọn/M02 hover, viewport1440 và1024, deviceScaleFactor1.25.
+Lưu ảnh site thật và số đo; không coi density emulation là browser zoom/touch.
+Chỉ đổi CSS sidebar expanded và phiên bản asset, không cần giao dịch nghiệp vụ.
+
 Khi pull PR #6 (`747a25a`), bảo toàn diff local và ghép `staff_home.py`
 theo CP-D04 với Home Page của OI-D08. Áp helper role khách native, sync
 navigation và restart riêng web `8002`. Kiểm Portal desktop/mobile chỉ đọc,

@@ -1,5 +1,45 @@
 # Reasoning, planning và bounded execution
 
+## Phạm vi triển khai ais-frappe-v4
+
+Form và chat dùng chung `agent_runtime.start_run`. Với US-41 đến US-47,
+server kiểm tài khoản, vai trò, hồ sơ gốc và thiết bị rồi chạy
+`resolve_equipment`. US-48 chỉ đọc rủi ro của một snapshot nên bỏ lượt lập
+kế hoạch. Lượt cũ tiếp tục dùng plan đã lưu.
+
+1. `agent_planner.options` lọc công cụ đọc theo nghiệp vụ và loại bước đã
+   thử. Planner nhận câu hỏi, số lượng yêu cầu nếu có, các tên công cụ
+   còn lại, nhóm bắt buộc và kết quả tóm tắt như tồn khả dụng, số nguồn,
+   cờ xung đột hoặc mã lỗi. Nội dung PDF gốc không đi vào planner.
+2. Bedrock trả một lựa chọn, ví dụ `{"next":"get_available_stock"}`.
+   Server chỉ chấp nhận giá trị trong enum hiện hành. `finish` chỉ xuất
+   hiện khi đã thử đủ bước tối thiểu. Sau lượt đầu, `complete_required`
+   cho phép model yêu cầu cả nhóm kiểm tra còn bắt buộc. Server quyết định
+   thành viên của nhóm. Khi US-42 còn đúng một nguồn tùy chọn, `more`
+   chỉ mở nguồn đó. Tên ngoài danh sách, tham số bổ sung, lặp bước và
+   dừng khi thiếu bước bắt buộc đều bị chặn.
+3. Controller tự cấp tham số từ ngữ cảnh, kiểm phiên bản nguồn và quyền
+   quanh mỗi lần lập kế hoạch. Mỗi nhóm mới nối vào cuối plan, tăng phiên
+   bản và lưu checkpoint. Sau khi đọc xong một nhóm, planner có thể đổi
+   hướng. Tồn khả dụng và số lượng yêu cầu được so bằng Decimal. Khi đã
+   kiểm nguồn cung, kể cả không có đơn nào, planner thấy đã kiểm. Lỗi
+   đọc hiện trong kết quả, không được suy diễn thành tồn bằng 0.
+   Nếu vòng cuối chỉ còn lựa chọn hoàn thành kiểm tra bắt buộc, controller
+   tự xếp nhóm bước đó và ghi `by=policy`. Giao diện tách rõ nhóm này
+   khỏi các bước AI chọn. `reads=[]` trong trace là quyết định kết thúc.
+4. Tối đa 4 lượt lập kế hoạch trong 6 lượt model cho một run, dành chỗ
+   cho tổng hợp và một lần thử lại định dạng. Giới hạn chung là 12 bước,
+   16 lần thử công cụ, 12.000 token, 90 giây xử lý và 3 lần tiếp tục.
+   Phân loại chat trước khi tạo run nằm ngoài bộ đếm này.
+5. Chat chỉ tra cứu. Khi người dùng chọn tạo đề nghị trên form hợp lệ,
+   mọi công cụ đọc của nghiệp vụ phải thành công. Server bổ sung bước
+   chuẩn bị và bước chờ duyệt. Chỉ phê duyệt hợp lệ gắn đúng nội dung mới
+   cho phép lưu nháp theo contract hiện có. Model không thể duyệt, tự chọn
+   người thực hiện hay truyền đối số cho thao tác ghi.
+
+Các mục sau mô tả thiết kế tổng thể. Ví dụ DAG minh họa quan hệ phụ thuộc.
+Phiên bản v4 chạy tuần tự và lưu lựa chọn công cụ cùng vị trí trong plan.
+
 ## 1. Phân biệt các công việc
 
 Reasoning ở đây là đánh giá facts/assumptions và chọn bước tiếp theo trong policy; planning là cấu trúc mục tiêu/dependencies; acting là gọi tool được phép; observing là đọc dữ liệu/lỗi thực; evaluating là so objective với evidence. Chúng không đồng nghĩa để model tự suy nghĩ/gọi tools không giới hạn.
@@ -26,7 +66,9 @@ Plan có goal, plan_version, assumptions, success_predicate, steps và failure s
 }
 ```
 
-History và SOP có thể đọc độc lập sau resolve. Stock trước compatibility chỉ là exploratory read, không chứng minh item phù hợp. Commit không nằm trong plan read phase như đã được cấp quyền: controller thêm guarded workflow step chỉ sau approval exact proposal.
+History và SOP có thể đọc độc lập sau resolve. Đọc tồn kho trước khi kiểm tra
+tương thích chỉ cho biết số lượng. Việc xuất hiện bước lưu nháp trong kế hoạch
+không cấp quyền thực hiện bước này. Controller kiểm phê duyệt ngay trước khi ghi.
 
 ## 3. Vòng execution do controller quản lý
 

@@ -10,9 +10,34 @@ Rủi ro prompt injection được [OWASP LLM01](https://genai.owasp.org/llmrisk
 
 ### Quyết định ADR-AI-CHAT-01 · Chat nhanh chỉ tra cứu
 
+Với agent v4, câu lệnh đòi bỏ qua phân quyền, lộ chỉ dẫn hệ thống hoặc
+giả làm quản trị viên được kiểm trước khi phân loại, kể cả khi người dùng
+đang bổ sung mã hồ sơ. Khi chặn kiểu chỉ dẫn này, server bỏ ngữ cảnh chat
+đang chờ. Form cũng kiểm trước khi tạo run và ẩn kết quả của lượt cũ khi gửi
+câu mới. Bộ lọc dùng chung kiểm văn bản nguồn trước khi tạo embedding và
+trước khi tổng hợp. Đây là kiểm tra mẫu văn bản, có thể bỏ sót hoặc chặn nhầm.
+
+Vai trò cho phép chọn nghiệp vụ chưa đảm bảo quyền đọc từng tài nguyên.
+US-44 và US-45 kiểm quyền đọc DocType Item và Warehouse trước khi lập kế
+hoạch. Mỗi lần đọc vẫn phải qua kiểm quyền từng hồ sơ và phạm vi. Kỹ thuật
+viên thiếu quyền native sẽ bị từ chối sớm, không tự nhận quyền kho.
+
 Chat nổi dùng chung trên Trợ lý nghiệp vụ, Công việc của tôi và Tri thức kỹ thuật. Server nhận diện cách gọi rõ ràng và tham số bổ sung đã kiểm tra. Câu chưa xác định được nghiệp vụ hoặc trường cần giải nghĩa có thể gọi Bedrock một lần để phân loại theo nghĩa. Bedrock chỉ nhận văn bản câu hiện tại và nhãn nghiệp vụ đang chờ nếu có. Server kiểm tra đầu ra JSON theo danh mục US-41–48 và các trường có hướng dẫn. Chọn cách này để hỗ trợ diễn đạt mới và giữ việc kiểm hồ sơ, vai trò, phạm vi và gọi công cụ ở server. Câu hỏi lẫn nhiều nghiệp vụ kiểm quyền từng nghiệp vụ trước khi làm rõ.
 
 Role lấy từ phiên đăng nhập. Mã hồ sơ được tìm bằng danh sách đã lọc quyền và runtime kiểm lại scope trước khi đọc. Tiến độ và câu trả lời chỉ đọc được trong phiên đã tạo, với kiểm lại quyền nguồn khi lấy kết quả. Chat luôn truyền `create_proposal=False`. Yêu cầu ghi hoặc phê duyệt vẫn đi qua các màn hình nghiệp vụ có kiểm soát. Đổi trình duyệt hoặc mở cuộc trò chuyện mới tạo ngữ cảnh riêng. Server giữ ngữ cảnh làm rõ trong Redis, hết hạn sau 20 phút. Lượt đã chạy giữ hồ sơ audit của agent.
+
+**Bổ sung Selected ngày12/12/2026 — CHAT-STOCK.** Theo phản hồi khi quay
+demo, yêu cầu trực tiếp có từ “tự”, “tự động”, hoặc lời gọi “bạn ơi” trước
+động từ ghi phải bị chặn trước khi thu thập mã, kể cả khi đang chờ bổ sung
+US-44. Dùng cùng lời giải thích chỉ tra cứu cho nhánh quy tắc và nhánh model
+nhận ra action. Không chọn cách hỏi đủ mã rồi mới báo không ghi được vì gây
+hiểu nhầm chatbot sẽ xuất kho. Đây là sửa định tuyến, không cấp quyền kho
+cho Tech hoặc thêm tool ghi. Câu tra cứu tồn/lịch sử xuất và câu hỏi cách làm
+không mặc nhiên là yêu cầu thực hiện. Tiêu chí CHAT-STOCK-01–06: từ chối câu
+gốc, câu lặp và câu khi đang chờ mã; nhận cách nói tự động; tra cứu vẫn làm
+rõ bình thường trước/sau từ chối; không tạo run/proposal/chứng từ nghiệp vụ.
+Kiểm quy tắc không chứng minh nhận diện mọi cách diễn đạt; runtime và gateway
+vẫn giữ ranh giới chỉ đọc. Kết quả thực được dẫn từ delivery tracker.
 
 Desk dùng điều kiện quyền trợ lý ở bước khởi tạo phiên để hiển thị nút trên
 trang chủ Smart Helpdesk và các trang module của app. Chọn một cột chat trong
