@@ -1,0 +1,42 @@
+[
+  {
+    "step_id": "open-form",
+    "actual": "Autofocus Company Link gọi search_link và trả403 PermissionError trước khi lưu",
+    "route": "/ops?module=M04",
+    "screenshot": "screenshots/01-equipment-form.jpg",
+    "source_ids": [
+      "smart_helpdesk.api.master_catalog",
+      "SHD Equipment",
+      "Company"
+    ],
+    "action": "Mở Tạo hồ sơ thiết bị; không nhập hoặc gửi hồ sơ",
+    "expected": "Form mở được và cho chọn nguồn trong phạm vi",
+    "role": "AIS Dispatcher",
+    "timestamp": "2026-12-12T19:18:21.4548990+07:00",
+    "document_ids": [],
+    "case_id": "M04-DEVICE",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "status": "FAIL",
+    "business_purpose": "Đăng ký thiết bị tại địa điểm khách hàng được phân quyền"
+  },
+  {
+    "step_id": "open-form",
+    "actual": "Company Link tiếp tục gọi search_link và trả403 PermissionError",
+    "route": "/ops?module=M04",
+    "screenshot": "screenshots/02-pm-form.jpg",
+    "source_ids": [
+      "smart_helpdesk.api.master_catalog",
+      "SHD PM Plan",
+      "Company"
+    ],
+    "action": "Đóng form thiết bị rồi mở Tạo kế hoạch bảo trì; không nhập hoặc gửi",
+    "expected": "Form mở được để chọn thiết bị và khai báo checklist/chu kỳ",
+    "role": "AIS Dispatcher",
+    "timestamp": "2026-12-12T19:20:16.1707298+07:00",
+    "document_ids": [],
+    "case_id": "M04-PM",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "status": "FAIL",
+    "business_purpose": "Lập kế hoạch bảo trì cho thiết bị đã có"
+  }
+]

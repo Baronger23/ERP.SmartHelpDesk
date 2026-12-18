@@ -1,0 +1,148 @@
+{
+  "run_id": "2026-12-12-login-spacing-001",
+  "started_at": "2026-12-12T12:53:44.627Z",
+  "finished_at": "2026-12-12T12:56:28.145Z",
+  "task_ids": [
+    "RW07-LOGIN-SPACING"
+  ],
+  "code_ref": {
+    "base_sha": "e63fa17",
+    "branch": "codex/m02-queue-views",
+    "dirty": true,
+    "patch_ref": "product.patch",
+    "scope": "Only login wrapper CSS and login CSS URL cache version; preserve parallel M02 and prior M04 work"
+  },
+  "layer": [
+    "browser",
+    "documentation"
+  ],
+  "environment": {
+    "site": "shd.localhost",
+    "guest_preview_host": "login-preview.localhost:8000",
+    "browser": "Existing visible Edge via chrome-devtools MCP; background task tab; viewport emulation only",
+    "timezone": "Asia/Saigon"
+  },
+  "commands": [
+    {
+      "command": "bench --site shd.localhost clear-website-cache",
+      "exit_code": 0
+    },
+    {
+      "command": "chrome-devtools Guest computed layout and screenshots at1451x690,390x844,320x568",
+      "actual": "All three targeted layout checks passed"
+    },
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "artifact": "docs-check.log",
+      "exit_code": 0
+    }
+  ],
+  "diagnosis": {
+    "initial_metrics": {
+      "viewport": {
+        "width": 1451,
+        "height": 690
+      },
+      "layout_top": 60,
+      "wrapper_padding_top": "60px",
+      "scroll_height": 750,
+      "url": "/?redirect-to=%2Fapp-entry"
+    },
+    "root_cause": "Native Frappe login CSS reserves60px top padding on page-content-wrapper although the custom login shell hides the navbar.",
+    "native_rule_source": "frappe login.bundle CSS: body .page-content-wrapper {padding-top:60px}",
+    "fix": "Scope padding-top:0 to body:has(.shd-login-layout) .page-content-wrapper; bump login CSS query to login-2"
+  },
+  "results": [
+    {
+      "id": "LOGIN-DESKTOP",
+      "metrics": {
+        "actor": "Guest",
+        "site": "shd.localhost",
+        "viewport": {
+          "width": 1451,
+          "height": 690
+        },
+        "layout_top": 0,
+        "layout_height": 690.4000244140625,
+        "wrapper_padding_top": "0px",
+        "scroll_width": 1451,
+        "client_width": 1451,
+        "scroll_height": 690,
+        "rules": [
+          {
+            "selector": "body .page-content-wrapper",
+            "padding": "",
+            "paddingTop": "60px",
+            "url": "http://login-preview.localhost:8000/assets/frappe/dist/css/login.bundle.MVBXPBS4.css"
+          },
+          {
+            "selector": "body .page-content-wrapper",
+            "padding": "",
+            "paddingTop": "0px",
+            "url": "http://login-preview.localhost:8000/assets/frappe/dist/css/login.bundle.MVBXPBS4.css"
+          },
+          {
+            "selector": "body:has(.shd-login-layout) .page-content-wrapper",
+            "padding": "",
+            "paddingTop": "0px",
+            "url": "http://login-preview.localhost:8000/assets/smart_helpdesk/css/workspaces.css?v=login-2"
+          }
+        ],
+        "css": [
+          "http://login-preview.localhost:8000/assets/smart_helpdesk/css/workspaces.css?v=login-2"
+        ],
+        "credentialFieldsFilled": false
+      },
+      "screenshot": "screenshots/02-after-desktop.jpg",
+      "status": "PASS"
+    },
+    {
+      "id": "LOGIN-390",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "layout_top": 0,
+        "padding_top": "0px",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "story_height": 235,
+        "form_height": 892,
+        "form_present": true
+      },
+      "screenshot": "screenshots/03-after-390.jpg",
+      "status": "PASS"
+    },
+    {
+      "id": "LOGIN-320",
+      "metrics": {
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "layout_top": 0,
+        "padding_top": "0px",
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "form_present": true
+      },
+      "screenshot": "screenshots/04-after-320.jpg",
+      "status": "PASS"
+    }
+  ],
+  "steps_ref": "steps.json",
+  "excluded_artifacts": [
+    {
+      "path": "screenshots/01-excluded-user-tab-changed.jpg",
+      "reason": "User signed in on original task tab between DOM measurement and capture; image shows Tech. Excluded from before/after acceptance, retained as historical capture error."
+    }
+  ],
+  "limitations": [
+    "Layout-only read-only verification; no authentication submit, user/password changes, business commands or data writes.",
+    "No usable before screenshot from the user tab; initial DOM measured60px and user supplied an actual screenshot. No before image reconstructed.",
+    "Mobile vertical scrolling and existing card height remain; this change fixes only the top offset and checks horizontal bounds.",
+    "Full accessibility, auth/MFA/provider and all-workspace UAT not rerun for this CSS change."
+  ],
+  "overall_status": "PASS"
+}

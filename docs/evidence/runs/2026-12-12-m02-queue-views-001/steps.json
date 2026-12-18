@@ -1,0 +1,162 @@
+[
+  {
+    "case_id": "QV-01-default",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "route": "/ops?module=M02",
+    "purpose": "Mặc định vận hành giữ ưu tiên SLA",
+    "action": "Mở M02 sau reload",
+    "expected": "124 ca; trễ phản hồi trước trễ khôi phục; thứ tự dropdown theo đúng hạng",
+    "actual": "Đúng default SLA và dropdown mới",
+    "functional_status": "PASS",
+    "source_uids": "3_69",
+    "screenshot": null,
+    "image_capture": "Actual chrome-devtools screenshot in this chat; file export unavailable",
+    "document_ids": []
+  },
+  {
+    "case_id": "QV-02-newest",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "route": "/ops?module=M02",
+    "purpose": "Tìm ca vừa nhập ngay trang1",
+    "action": "Chọn Mới tạo nhất",
+    "expected": "st4g735599 lên đầu trong124ca",
+    "actual": "Lỗi máy nén ở đầu, không đổi tổng124",
+    "functional_status": "PASS",
+    "source_uids": "3_69",
+    "screenshot": null,
+    "image_capture": "Actual chrome-devtools screenshot in this chat; file export unavailable",
+    "document_ids": [
+      "st4g735599"
+    ]
+  },
+  {
+    "case_id": "QV-03-received",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "route": "/ops?module=M02",
+    "purpose": "Chỉ xem ca mới tiếp nhận",
+    "action": "Chọn Mới tiếp nhận — chưa phân loại",
+    "expected": "19ca, trang1/2, newest vẫn chọn",
+    "actual": "19ca, st4g735599 đầu danh sách",
+    "functional_status": "PASS",
+    "source_uids": "3_56",
+    "screenshot": null,
+    "image_capture": "Actual chrome-devtools screenshot in this chat; file export unavailable",
+    "document_ids": [
+      "st4g735599"
+    ]
+  },
+  {
+    "case_id": "QV-03-empty",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "route": "/ops?module=M02",
+    "purpose": "Giải thích kết hợp bộ lọc không có kết quả",
+    "action": "Received + Trễ phản hồi",
+    "expected": "Không có kết quả; không lộ ca ngoài filter",
+    "actual": "Thông báo Chưa có yêu cầu khớp bộ lọc,0dòng",
+    "functional_status": "PASS",
+    "source_uids": "3_60",
+    "screenshot": null,
+    "image_capture": "Actual chrome-devtools screenshot in this chat; file export unavailable",
+    "document_ids": []
+  },
+  {
+    "case_id": "QV-03-pagination",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "route": "/ops?module=M02",
+    "purpose": "Xem phần còn lại và reset trang khi đổi sort",
+    "action": "Chọn Chưa có hạn SLA, Trang sau; đổi Ưu tiên SLA",
+    "expected": "Trang2 có7ca; đổi sort về trang1",
+    "actual": "Trang2/2 có7ca; đổi sort về1/2",
+    "functional_status": "PASS",
+    "source_uids": "3_89 / 3_69",
+    "screenshot": null,
+    "image_capture": "Actual chrome-devtools screenshot in this chat; file export unavailable",
+    "document_ids": []
+  },
+  {
+    "case_id": "QV-03-search",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "route": "/ops?module=M02",
+    "purpose": "Tìm đúng mã với các filter đang chọn",
+    "action": "Nhập st4g735599",
+    "expected": "1yêu cầu",
+    "actual": "Đúng1yêu cầu Lỗi máy nén",
+    "functional_status": "PASS",
+    "source_uids": "3_54",
+    "screenshot": null,
+    "image_capture": "Actual chrome-devtools screenshot in this chat; file export unavailable",
+    "document_ids": []
+  },
+  {
+    "case_id": "QV-03-detail-return",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "route": "/ops?module=M02",
+    "purpose": "Mở ca và quay lại giữ bộ lọc",
+    "action": "Mở Lỗi máy nén, Danh sách yêu cầu",
+    "expected": "Received/missing_deadline/newest/search giữ nguyên; không gửi Phân loại",
+    "actual": "Đúng lựa chọn; ca Received/không có hạn, hành động Phân loại hiện nhưng không gửi",
+    "functional_status": "PASS",
+    "source_uids": "6_2 / 7_1",
+    "screenshot": null,
+    "image_capture": "Actual chrome-devtools screenshot in this chat; file export unavailable",
+    "document_ids": []
+  },
+  {
+    "case_id": "QV-05-mobile",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "route": "/ops?module=M02",
+    "purpose": "Dùng bộ lọc trên điện thoại",
+    "action": "Emulate390x844, chờ tải xong",
+    "expected": "Select dọc, không tràn ngang",
+    "actual": "document.scrollWidth<=innerWidth; đã xem ảnh thật",
+    "functional_status": "PASS",
+    "source_uids": "8_21 / 8_34",
+    "screenshot": null,
+    "image_capture": "Actual chrome-devtools screenshot in this chat; file export unavailable",
+    "document_ids": []
+  },
+  {
+    "case_id": "QV-03-history",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "route": "/ops?module=M02",
+    "purpose": "History không bị tác động bởi filter mới",
+    "action": "Bấm Lịch sử",
+    "expected": "Ẩn3filter mới, giữ filter lịch sử, có dòng dữ liệu",
+    "actual": "History=true,12dòng, không tràn ngang",
+    "functional_status": "PASS",
+    "source_uids": "8_14",
+    "screenshot": "screenshots/history.jpg",
+    "image_capture": "Actual screenshot saved from returned tool image",
+    "document_ids": []
+  },
+  {
+    "case_id": "QV-05-m03",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "route": "/ops?module=M03",
+    "purpose": "Loader module khác vẫn dùng được",
+    "action": "Mở /ops?module=M03 chỉ đọc",
+    "expected": "M03 tải, không lỗi shell",
+    "actual": "shd-m03 hiện, heading đúng, errors=[]",
+    "functional_status": "PASS",
+    "source_uids": "navigate_page",
+    "screenshot": null,
+    "image_capture": "Actual chrome-devtools screenshot in this chat; file export unavailable",
+    "document_ids": []
+  },
+  {
+    "case_id": "QV-03-final-demo",
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "route": "/ops?module=M02",
+    "purpose": "Để sẵn chế độ dễ demo cho người dùng",
+    "action": "Quay lại M02; Received + Mới tạo nhất",
+    "expected": "19ca, st4g735599 đầu, không tràn",
+    "actual": "Đúng trạng thái cuối trên tab13",
+    "functional_status": "PASS",
+    "source_uids": "9_56 / 9_69",
+    "screenshot": "screenshots/new-intake-newest.jpg",
+    "image_capture": "Actual screenshot saved from returned tool image",
+    "document_ids": [
+      "st4g735599"
+    ]
+  }
+]

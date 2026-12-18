@@ -1,0 +1,82 @@
+{
+  "run_id": "2026-12-12-demo-three-workspaces-guide-001",
+  "started_at": "2026-12-12T13:15:18.410Z",
+  "finished_at": "2026-12-12T13:22:56.762Z",
+  "task_ids": [
+    "DEMO-GUIDE-CUSTOMER-TECH-OPS"
+  ],
+  "code_ref": {
+    "base_sha": "e63fa17115c55c73d48ff143b9be6217116b3dca",
+    "branch": "codex/m02-queue-views",
+    "dirty": true,
+    "source_manifest": "source-manifest.json"
+  },
+  "layer": [
+    "documentation",
+    "browser"
+  ],
+  "environment": {
+    "url": "http://shd.localhost:8000",
+    "browser": "Existing Microsoft Edge through chrome-devtools",
+    "pages": [
+      4,
+      13,
+      14
+    ],
+    "foreground": false
+  },
+  "commands": [
+    {
+      "action": "Direct UI inspection and opening forms",
+      "business_commands_submitted": 0
+    },
+    {
+      "action": "python scripts/docs/check_docs.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "scope": "31 managed documents; checker excludes heading anchors and runtime"
+    },
+    {
+      "action": "git diff --check -- docs/implementation/demo_local.md docs/implementation/demo_giao_dien_tung_buoc.md",
+      "status": "PASS",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "GUIDE-UI",
+      "status": "PASS",
+      "expected": "Identify current route/button/field names for requested guide",
+      "actual": "Observed Customer intake, Tech work/action/PM table, Ops M02/M03/M04/M08; refreshed canonical filming guide",
+      "artifact": "steps.json"
+    },
+    {
+      "id": "FULL-WRITE-UAT",
+      "status": "NOT RUN",
+      "actual": "No new business transaction or persona login changes performed"
+    }
+  ],
+  "artifacts": [
+    "steps.json",
+    "source-manifest.json",
+    "screenshots/"
+  ],
+  "limitations": [
+    "Read-only UI and unsent forms; does not establish full business transaction acceptance.",
+    "PM completion/acceptance and Manager/Finance paths additionally checked in current source/contract; these writes and roles not exercised in this browser pass.",
+    "Initial screenshot filePath calls were rejected by a tool workspace-root mismatch. Screenshots returned inline were subsequently saved unchanged through the available local filesystem tool.",
+    "A first attempt to save large inline image data exceeded the JavaScript review size limit; smaller file-write calls completed. Select value/text and stale UID retries were tooling issues, not product failures.",
+    "Screenshots cover the indexed observations, not every intermediate read/navigation during preparation."
+  ],
+  "overall_status": "PARTIAL",
+  "overall_reason": "Guide updated and observed UI paths checked; no full write UAT claimed.",
+  "session_restoration": {
+    "customer": "/customer#request/st4g735599",
+    "tech": "/tech?view=work&work_order_id=70g7gql4qa",
+    "ops": "/ops?module=M02",
+    "ops_sort": "newest",
+    "new_tabs": 0,
+    "login_changes": 0,
+    "business_writes": 0
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "site": "shd.localhost",
+  "actor": "demo.ops.dispatch.1@example.invalid",
+  "checks": {
+    "equipment-active": true,
+    "PM-draft": true,
+    "PM-source-equipment": true,
+    "same-scope": true,
+    "correct-actor": true,
+    "one-receipt-per-create": true,
+    "one-created-event-per-record": true,
+    "PM-zero-threshold": true,
+    "no-request-on-new-equipment": true,
+    "no-incident-on-new-equipment": true,
+    "no-periods-on-new-plan": true
+  },
+  "success": true,
+  "new_records": {
+    "SHD Equipment": "t2u5r5ntfk",
+    "SHD PM Plan": "tjos8vrpjp",
+    "SHD Command": [
+      "14b18ed876650e885bb8cc1bce322e39c921e03666598f025f0d2faa74d9e3bf",
+      "57b722d300cfc198b69a3783c4d8baf4b422e531062185f537513e5338bb2da3"
+    ],
+    "SHD Event": [
+      "tjopui8suj",
+      "t2v5os9a02"
+    ]
+  },
+  "browser_host": "shd-test.details-regression-1212.localhost:8000",
+  "site_mismatch_confirmed": true,
+  "business_writes": false,
+  "limitation": "Browser host alias was served by shd.localhost. Test-site rollback fingerprints cannot be used as a main-site preservation baseline."
+}

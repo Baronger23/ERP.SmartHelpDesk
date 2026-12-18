@@ -1,0 +1,37 @@
+[
+  {
+    "checks": 23,
+    "command": "python -B -m unittest discover -s scripts/tests -p 'test_*.py'",
+    "exit_code": 0
+  },
+  {
+    "checks": 414,
+    "command": "node scripts/tests/check_purchase_supply_dialog.cjs",
+    "exit_code": 0
+  },
+  {
+    "checks": 23,
+    "command": "node scripts/tests/check_c_ui.cjs",
+    "exit_code": 0
+  },
+  {
+    "checks": 54,
+    "command": "node scripts/tests/check_c_navigation.cjs",
+    "exit_code": 0
+  },
+  {
+    "checks": 14,
+    "command": "node scripts/tests/check_knowledge_family.cjs",
+    "exit_code": 0
+  },
+  {
+    "checks": 10,
+    "command": "node scripts/tests/check_estimate_price_suggestions.cjs",
+    "exit_code": 0
+  },
+  {
+    "files": 22,
+    "command": "node --check on 22 changed JS files",
+    "exit_code": 0
+  }
+]

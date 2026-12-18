@@ -1,0 +1,120 @@
+{
+  "success": true,
+  "count": 28,
+  "checks": {
+    "demo.ops.tech.01-newest-global-order": true,
+    "demo.ops.tech.01-default-order-preserved": true,
+    "demo.ops.tech.01-default-projection-preserved": true,
+    "demo.ops.tech.01-newest-creation-present": true,
+    "demo.ops.tech.01-bounded": true,
+    "demo.ops.tech.01-same-assigned-source-set": true,
+    "demo.ops.tech.01-invalid-sort-'bad'": true,
+    "demo.ops.tech.01-invalid-sort-'creation desc; DROP TABLE'": true,
+    "demo.ops.tech.01-invalid-sort-None": true,
+    "demo.ops.tech.01-invalid-sort-[]": true,
+    "demo.ops.tech.01-invalid-sort-{}": true,
+    "demo.ops.tech.02-newest-global-order": true,
+    "demo.ops.tech.02-default-order-preserved": true,
+    "demo.ops.tech.02-default-projection-preserved": true,
+    "demo.ops.tech.02-newest-creation-present": true,
+    "demo.ops.tech.02-bounded": true,
+    "demo.ops.tech.02-same-assigned-source-set": true,
+    "demo.ops.tech.02-invalid-sort-'bad'": true,
+    "demo.ops.tech.02-invalid-sort-'creation desc; DROP TABLE'": true,
+    "demo.ops.tech.02-invalid-sort-None": true,
+    "demo.ops.tech.02-invalid-sort-[]": true,
+    "demo.ops.tech.02-invalid-sort-{}": true,
+    "test-covers-more-than-50-assigned": true,
+    "non-technician-denied-Guest": true,
+    "non-technician-denied-Administrator": true,
+    "non-technician-denied-demo.ops.dispatch.1@example.invalid": true,
+    "non-technician-denied-demo.ops.customer.01@example.invalid": true,
+    "read-only-preservation": true
+  },
+  "actors": [
+    {
+      "actor": "demo.ops.tech.01@example.invalid",
+      "total_assigned": 159,
+      "returned": 50,
+      "newest_ids": [
+        "dou5tqcs0u",
+        "dos7h1u8p7",
+        "dop506rhk1",
+        "dol21jeg2h",
+        "doiltgu8v9"
+      ],
+      "default_ids": [
+        "de2i1v11lo",
+        "d0rd266sqh",
+        "d0iis90bmi",
+        "d0q1nkfotn",
+        "d098pvce8p"
+      ]
+    },
+    {
+      "actor": "demo.ops.tech.02@example.invalid",
+      "total_assigned": 84,
+      "returned": 50,
+      "newest_ids": [
+        "dpn5ugett5",
+        "dpkab690sv",
+        "dpdq4mkqbd",
+        "dpainsqm6o",
+        "dp8skdo15k"
+      ],
+      "default_ids": [
+        "dpn5ugett5",
+        "d0upl9u6u8",
+        "d0aqfisla0",
+        "d0j8brbjjv",
+        "dk339n4npv"
+      ]
+    }
+  ],
+  "before": {
+    "tabSHD Work Order": {
+      "count": 628,
+      "sha256": "1c7dfddc6dfd7ed17de8dab7a29dafe59d200ee2db89feddf5c044d4c6f5a4fe"
+    },
+    "tabSHD Visit": {
+      "count": 520,
+      "sha256": "2e8e9ba36c2c75f3e2c87a600a6c5ef99b925824571b39ed34f2eefdf98a2a9c"
+    },
+    "tabSHD Reservation": {
+      "count": 296,
+      "sha256": "6ae546cf9db3cfe6fc7d1870cda5db8b43fdd13f6cf097932fd58400fe3a6273"
+    },
+    "tabHas Role": {
+      "count": 864,
+      "sha256": "d0577fb23c8d25095b59ac9c23723a495b4214422928129814978f2a91bb3443"
+    },
+    "__Auth": {
+      "count": 37,
+      "sha256": "8adfb350ecd3810a45cdb06c6725333b185b68a42af7e739ebd45b46b9cce147"
+    }
+  },
+  "after": {
+    "tabSHD Work Order": {
+      "count": 628,
+      "sha256": "1c7dfddc6dfd7ed17de8dab7a29dafe59d200ee2db89feddf5c044d4c6f5a4fe"
+    },
+    "tabSHD Visit": {
+      "count": 520,
+      "sha256": "2e8e9ba36c2c75f3e2c87a600a6c5ef99b925824571b39ed34f2eefdf98a2a9c"
+    },
+    "tabSHD Reservation": {
+      "count": 296,
+      "sha256": "6ae546cf9db3cfe6fc7d1870cda5db8b43fdd13f6cf097932fd58400fe3a6273"
+    },
+    "tabHas Role": {
+      "count": 864,
+      "sha256": "d0577fb23c8d25095b59ac9c23723a495b4214422928129814978f2a91bb3443"
+    },
+    "__Auth": {
+      "count": 37,
+      "sha256": "8adfb350ecd3810a45cdb06c6725333b185b68a42af7e739ebd45b46b9cce147"
+    }
+  },
+  "failures": [],
+  "site": "shd-test.details-regression-1212.localhost"
+}

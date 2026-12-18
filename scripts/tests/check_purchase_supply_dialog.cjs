@@ -13,7 +13,7 @@ function harness(catalog, custody, masters, docs, versionReader) {
       dialogs.push(this);
     }
     async set_value(name,value){if(this.fields_dict[name])this.fields_dict[name].df.default=value;}
-    get_field(name){return this.fields_dict[name];}
+    get_field(name){if(name==='master_scope_status')return {$wrapper:{text(){}}};return this.fields_dict[name];}
     get_value(name){return this.fields_dict[name]?.get_value();}
     get_primary_btn(){return {prop:(key,value)=>{if(key==='disabled')this.primaryDisabled=value;}};}
     get_values(){return Object.fromEntries(Object.entries(this.fields_dict).map(([k,f])=>[k,f.get_value()]));}
@@ -26,6 +26,19 @@ function harness(catalog, custody, masters, docs, versionReader) {
       db:{get_doc:async(type,name)=>{if(docs instanceof Error)throw docs;if(typeof docs==='function')return docs(type,name);return docs?.[name]||{doctype:type,name,revision:7,purchase_order:'authorized-po'};}},
       ui:{open_dialogs:[],form:{on(){}},Dialog},call:async method=>{calls.push(method);if(typeof method==='object'){if(method.method==='smart_helpdesk.supply_queries.get_supply_status')return {message:docs?.__supply};if(method.method==='smart_helpdesk.stock_queries.get_material_input_context'){if(docs?.__material instanceof Error)throw docs.__material;return {message:typeof docs?.__material==='function'?await docs.__material(method.args):docs?.__material};}if(method.method==='smart_helpdesk.stock_queries.preview_stock_count'){if(docs?.__preview instanceof Error)throw docs.__preview;return {message:typeof docs?.__preview==='function'?await docs.__preview(method.args):docs?.__preview};}if(method.method==='smart_helpdesk.stock_queries.get_stock_count_context'){if(docs?.__stock instanceof Error)throw docs.__stock;return {message:docs?.__stock};}if(method.method.startsWith('smart_helpdesk.quantity_queries.')){if(docs?.__quantity instanceof Error)throw docs.__quantity;return {message:typeof docs?.__quantity==='function'?await docs.__quantity(method.args):docs?.__quantity};}if(method.method==='smart_helpdesk.knowledge_queries.get_authoring_scopes'){if(docs?.__authoring_scopes instanceof Error)throw docs.__authoring_scopes;return {message:docs?.__authoring_scopes||{data:{complete:true,scopes:[{id:'scope1',company:'Co',customer:'Customer',site:'site',site_title:'Site named'}]}}};}if(method.method==='smart_helpdesk.purchase_queries.preview_purchase_preparation'){if(docs?.__prepare instanceof Error)throw docs.__prepare;return {message:typeof docs?.__prepare==='function'?await docs.__prepare(method.args):docs?.__prepare};}if(method.method==='smart_helpdesk.purchase_queries.get_purchase_decision'){if(docs?.__purchase instanceof Error)throw docs.__purchase;return {message:docs?.__purchase};}if(method.method==='smart_helpdesk.finance_queries.get_charge_sources'){if(docs?.__charge_sources instanceof Error)throw docs.__charge_sources;return {message:typeof docs?.__charge_sources==='function'?await docs.__charge_sources(method.args):docs?.__charge_sources};}if(method.method==='smart_helpdesk.finance_queries.preview_charge'){if(docs?.__charge_preview instanceof Error)throw docs.__charge_preview;return {message:typeof docs?.__charge_preview==='function'?await docs.__charge_preview(method.args):docs?.__charge_preview};}if(method.method==='smart_helpdesk.finance_queries.preview_estimate'){if(docs?.__estimate_preview instanceof Error)throw docs.__estimate_preview;return {message:typeof docs?.__estimate_preview==='function'?await docs.__estimate_preview(method.args):docs?.__estimate_preview};}if(method.method==='smart_helpdesk.finance_queries.get_estimate_versions'){if(versionReader)return {message:await versionReader(method.args.estimate)};const d=typeof docs==='function'?await docs('SHD Estimate',method.args.estimate):docs?.[method.args.estimate];return {message:{data:{estimates:d?[{source:{name:d.name,revision:d.revision},lines_valid:true,lines:[{item:'G25',item_name:'Gioang',quantity:'2',rate:'60000',uom:'Cai'}],approval:{is_current:true,within_time:true}}]:[]}}};}if(custody instanceof Error)throw custody;return {message:typeof custody==='function'?custody(method.args.reservation):custody};}return {message:method==='smart_helpdesk.api.master_catalog'?masters:catalog};}}};
   const source=path.resolve(__dirname,'../../apps/smart_helpdesk/smart_helpdesk/public/js/operations.js');
+  const originalCall=context.frappe.call;
+  context.frappe.call=async method=>{
+    if(method?.method==='smart_helpdesk.workflow_assist.master_context'){
+      calls.push(method);
+      if(docs?.__master instanceof Error)throw docs.__master;
+      return {message:typeof docs?.__master==='function'?await docs.__master(method.args):docs?.__master};
+    }
+    return originalCall(method);
+  };
+  const originalDialog=context.frappe.ui.Dialog;
+  context.frappe.ui.Dialog=class extends originalDialog{
+    constructor(options){super(options);Object.values(this.fields_dict).forEach(field=>field.refresh=()=>{});}
+  };
   vm.runInNewContext(fs.readFileSync(source,'utf8'),context,{filename:source});
   return {api:context.window.shd_operations,dialogs,calls,fetches,messages};
 }
@@ -307,13 +320,43 @@ async function main(){
   h=harness([],null,masters);await h.api.openMaster(null);eq(h.dialogs[0].options.title,'Tạo hồ sơ nghiệp vụ');
   // Integration with develop: PM remains an editable checklist table, while
   // Knowledge retains its scoped rich-text/facts authoring flow above.
-  const pmMasters={'SHD PM Plan':[{fieldname:'equipment',fieldtype:'Link',options:'SHD Equipment'},{fieldname:'first_due',fieldtype:'Date'},{fieldname:'interval_days',fieldtype:'Int'},{fieldname:'checklist',fieldtype:'JSON'}]};
-  h=harness([],null,pmMasters);await h.api.openMaster(null,'SHD PM Plan');form=h.dialogs[0];
+  const masterCommon=[{fieldname:'company',fieldtype:'Link',options:'Company'},{fieldname:'customer',fieldtype:'Link',options:'Customer'},{fieldname:'site',fieldtype:'Link',options:'SHD Site'}];
+  const pmMasters={'SHD PM Plan':[...masterCommon,{fieldname:'equipment',fieldtype:'Link',options:'SHD Equipment'},{fieldname:'first_due',fieldtype:'Date'},{fieldname:'interval_days',fieldtype:'Int'},{fieldname:'checklist',fieldtype:'JSON'},{fieldname:'service_owner',fieldtype:'Link',options:'User'}]};
+  const pmScope={company:'Co',customer:'Customer',site:'site',service_owner:'manager@example.invalid'};
+  const pmContext={source:{doctype:'SHD Equipment',name:'machine'},scope:{company:'Co',customer:'Customer',site:'site'},site_title:'Site',owners:[{name:'manager@example.invalid',label:'Manager'}],suggested_owner:'manager@example.invalid'};
+  h=harness([],null,pmMasters,{__master:pmContext});await h.api.openMaster(null,'SHD PM Plan');form=h.dialogs[0];
+  eq(form.primaryDisabled,true);eq(form.options.fields[0].fieldname,'equipment');
+  for(const name of ['company','customer','site']){eq(form.fields_dict[name].df.fieldtype,'Data');eq(form.fields_dict[name].df.read_only,1);}
+  eq(form.fields_dict.service_owner.df.fieldtype,'Select');
+  await form.set_value('equipment','machine');await form.fields_dict.equipment.df.onchange();eq(form.primaryDisabled,false);
   eq(form.fields_dict.checklist.df.fieldtype,'Table');eq(form.fields_dict.first_due.df.label,'Ngày bảo trì đầu tiên');
   eq(form.$wrapper.classes.has('shd-c-command'),false);eq(form.$wrapper.classes.has('shd-readable-dialog'),true);
-  await form.options.primary_action({equipment:'machine',first_due:'2026-12-13',interval_days:30,checklist:[{label:'Đọc áp suất',min:'không phải số',max:'10'}]});eq(h.fetches.length,0);
-  await form.options.primary_action({equipment:'machine',first_due:'2026-12-13',interval_days:30,checklist:[{label:'Đọc áp suất',unit:'bar',min:'0',max:'10',idx:1,__islocal:1},{label:'Kiểm tra rò rỉ',min:'',max:''}]});
+  await form.options.primary_action({...pmScope,equipment:'machine',first_due:'2026-12-13',interval_days:30,checklist:[{label:'Đọc áp suất',min:'không phải số',max:'10'}]});eq(h.fetches.length,0);
+  await form.options.primary_action({...pmScope,equipment:'machine',first_due:'2026-12-13',interval_days:30,checklist:[{label:'Đọc áp suất',unit:'bar',min:'0',max:'10',idx:1,__islocal:1},{label:'Kiểm tra rò rỉ',min:'',max:''}]});
   eq(h.fetches.length,1);eq(JSON.stringify(h.fetches[0].payload.values.checklist),JSON.stringify([{key:'step-1',label:'Đọc áp suất',unit:'bar',min:0,max:10},{key:'step-2',label:'Kiểm tra rò rỉ'}]));
+  // Operational master sources lock inherited scope, ignore late responses and fail closed.
+  const equipmentMasters={'SHD Equipment':[...masterCommon,{fieldname:'equipment_code',fieldtype:'Data'},{fieldname:'model',fieldtype:'Data'},{fieldname:'serial_number',fieldtype:'Data'}]};
+  const scopeFor=name=>({source:{doctype:'SHD Site',name},scope:{company:'Co',customer:'Customer-'+name,site:name},site_title:name,owners:[]});
+  const pending={};
+  h=harness([],null,equipmentMasters,{__master:args=>new Promise(resolve=>pending[args.source]=resolve)});
+  await h.api.openMaster(null,'SHD Equipment');form=h.dialogs[0];
+  eq(form.options.fields[0].fieldname,'site');eq(form.primaryDisabled,true);eq(h.fetches.length,0);
+  await form.set_value('site','A');const first=form.fields_dict.site.df.onchange();
+  await form.set_value('site','B');const second=form.fields_dict.site.df.onchange();
+  pending.B(scopeFor('B'));await second;eq(form.get_value('customer'),'Customer-B');eq(form.primaryDisabled,false);
+  pending.A(scopeFor('A'));await first;eq(form.get_value('customer'),'Customer-B');
+  for(const forged of [{site:'A',company:'Co',customer:'Customer-A'},{site:'B',company:'Other',customer:'Customer-B'}]){
+    await form.options.primary_action(forged);eq(h.fetches.length,0);
+  }
+  await form.set_value('site','');await form.fields_dict.site.df.onchange();
+  eq(form.get_value('company'),'');eq(form.get_value('customer'),'');eq(form.primaryDisabled,true);
+  await form.options.primary_action(scopeFor('B').scope);eq(h.fetches.length,0);
+  for(const failure of [new Error('denied'),{...scopeFor('B'),source:{doctype:'SHD Site',name:'Other'}}]){
+    h=harness([],null,equipmentMasters,{__master:failure});await h.api.openMaster(null,'SHD Equipment');form=h.dialogs[0];
+    await form.set_value('site','B');await form.fields_dict.site.df.onchange();
+    eq(form.primaryDisabled,true);eq(form.get_value('company'),'');
+    await form.options.primary_action(scopeFor('B').scope);eq(h.fetches.length,0);
+  }
   h=harness([spec('activate',['record_type','name','expected_revision'])]);await h.api.openCommand({doctype:'SHD PM Plan',name:'plan',revision:3,status:'Draft'},null,{command:'activate'});form=h.dialogs[0];
   eq(form.options.primary_action_label,'Kích hoạt kế hoạch');eq(form.fields_dict.name.df.hidden,1);eq(form.fields_dict.name.df.read_only,1);eq(h.fetches.length,0);
   h=harness(catalog);await h.api.openCommand({doctype:'SHD Demand',name:'done-demand',status:'Fulfilled',purchase_order:'po'});

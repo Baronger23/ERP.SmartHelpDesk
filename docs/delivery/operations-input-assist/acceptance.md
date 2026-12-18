@@ -71,9 +71,11 @@ Không gọi HTTP-backed DOM là browser acceptance hoặc toàn bộ DT đã Do
 | DT-05 | PM chưa phân công/chưa bắt đầu/đang kiểm/đã hoàn thành có nội dung và hành động đúng; PM đã xong còn finding không mất theo dõi; không hứa lưu nháp khi chưa có backend. |
 | DT-06 | Từ M04 sang M03 và quay lại đúng máy/kỳ/bộ lọc/phân trang, bảo vệ draft và tránh dialog workspace lồng danh sách; thao tác bàn phím/mobile được kiểm thực. |
 | DT-07 | Đủ capability cũ, zero/null/công thực-tính phí/authority/revision/idempotency, private file/stock/native sources; người chỉ đọc/KTV không được giao không thấy hành động ghi không phù hợp. |
+| DT-08 | Tiêu đề dòng ở Tác nghiệp KTV/Nghiệm thu/Lịch sử gói dùng chữ tối trên nền sáng; hover/đã chọn vẫn đọc được,390px không tràn ngang. |
 
 | Phạm vi đã kiểm | Kết quả và giới hạn |
 |---|---|
+| DT-08 | [Run màu chữ](../../evidence/runs/2026-12-12-m03-row-color-001/result.json): ba tab có dữ liệu đọc được, hover/chọn giữ chữ tối,390px lịch sử không tràn; ảnh thực và computed styles. Không suy thành accessibility hoặc toàn bộ nghiệp vụ PASS. |
 | DT-01–05, DT-07 | 17 kiểm projection/security native, B04/B05 native, 13 ca đọc,7 ca ghi và1 đường chọn máy qua HTTP-backed DOM đạt; Edge đã thực hiện các luồng chính và 4 command có receipt. Các khả năng cũ có ánh xạ điểm vào trong run. Chưa đủ mọi vai trò UI. |
 | DT-06 | 8 ca DOM điều hướng/deep-link/draft/focus/làm mới số đếm đạt. Edge giữ trang2/dòng máy và PM/finding khi quay lại; phím thật1366×768 đạt, viewport390×844 không overflow ở các màn đã xem. Chưa thiết bị touch/screen reader. |
 | Bảo toàn | Main 59 bảng/33.129 row nghiệp vụ/native/auth trùng trước/sau; chỉ ghi ca thử trên hai clone mới, giữ backup và các site lịch sử. |
@@ -93,3 +95,37 @@ Không gọi HTTP-backed DOM là browser acceptance hoặc toàn bộ DT đã Do
 Kết quả và ảnh theo bước được dẫn từ tracker. Kiểm viewport không xác nhận
 thiết bị cảm ứng/screen reader hoặc mọi giao dịch cũ. Đánh giá thẩm mỹ/nghiệp
 vụ của người dùng tiếp nhận vẫn cần phản hồi thực tế.
+
+## Form master M04 — OI-D09
+
+| ID | Tiêu chí | Lớp kiểm |
+|---|---|---|
+| MF-01 | Dispatcher không có Company/Customer Read/Select vẫn mở được cả hai form, không tra các Link native đó. | Native + browser. |
+| MF-02 | Thiết bị kế thừa Site; PM kế thừa Equipment; clear/đổi nguồn xóa scope, khóa lưu; response muộn/forged payload không gửi. Owner PM theo nguồn được phép. | Offline async + browser + native. |
+| MF-03 | Tạo mới thiết bị Active và PM Draft đúng actor/scope; checklist giữ ngưỡng0; replay không thêm receipt/hồ sơ. | Native rollback + browser trước/sau + đọc DB. |
+| MF-04 | Guest/Portal/KTV/Keeper, arbitrary type/source, cross-customer, read-only grant và payload scope giả bị chặn; triage owner không đổi policy. | Native + offline. |
+| MF-05 | Giữ data/auth/roles/kho/kế toán cũ; đúng site browser trước ghi; dùng site synthetic, không reset hoặc sửa lịch sử, hoàn trả trạng thái runtime. | Fingerprints + site identity + audit. |
+
+[Lần sửa](../../evidence/runs/2026-12-12-dispatcher-master-fix-001/result.json)
+ghi24 native,442 offline form và luồng browser cuối trên site được chỉ định
+tường minh/cổng8014 đạt;51table existing-row hashes giữ nguyên sau hai create.
+MF-05 **FAIL ở lượt browser đầu**: alias8000 vẫn phục vụ main. Hai QA main đã
+Revoked qua command/audit,8table stock/accounting/auth/roles giữ nguyên lúc thu
+hồi; không xóa lịch sử. Lượt cuối xác nhận actual site trước ghi và hoàn trả
+maintenance, dừng helper. Giữ sự cố/rerun riêng; không đánh toàn run PASS hoặc
+suy ra toàn bộ M04/realtime/accessibility đã nghiệm thu.
+
+
+## M02 queue views — OI-D10
+
+| ID | Kết quả cần kiểm | Lớp |
+|---|---|---|
+| QV-01 | Optional sort mặc định giữ nguyên output cũ trừ created_at mới; SLA/rank/deadlines/summary không đổi. | Native đối chiếu source cũ tại fixed now |
+| QV-02 | Newest xếp creation DESC/name ASC trước phân trang, không trùng/mất ca; sort lạ bị từ chối. | Native query độc lập + Edge |
+| QV-03 | Received/SLA/search kết hợp; đổi filter/sort về trang1; quay lại chi tiết giữ lựa chọn; History không áp filter mới. | Native + Edge |
+| QV-04 | Scope/tập hồ sơ cùng dữ kiện không đổi theo sort, Guest bị chặn; dữ liệu nghiệp vụ/ledger giữ nguyên. | Native real actors + fingerprints |
+| QV-05 | Dropdown SLA đúng hạng, nhãn rõ;390px không tràn; loader module khác giữ nguyên và M03 đọc được. | Edge + source/syntax |
+
+[Lượt kiểm](../../evidence/runs/2026-12-12-m02-queue-views-001/result.json)
+giữ kết quả từng lớp và giới hạn xuất ảnh. Không chạy lại giao dịch ghi để
+kiểm tính năng chỉ đọc; không tuyên bố full regression tất cả module.

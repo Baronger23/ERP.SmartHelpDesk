@@ -43,3 +43,26 @@ ghi M01–M10, IdP/MFA hoặc dữ liệu ERP không gắn nguồn SHD đã nghi
 RW-D05/RW14–RW17 được kiểm trong
 [permissions policy](../../evidence/runs/2026-12-12-permissions-policy-001/result.json).
 Các FAIL trước sửa được giữ trong steps; kết quả cuối và giới hạn ở result.
+
+Lát spacing login của RW07 tại
+[run login spacing](../../evidence/runs/2026-12-12-login-spacing-001/result.json):
+desktop1451×690,390×844 và320×568 có layout top0/padding0, không overflow ngang.
+Chỉ xác nhận bố cục Guest; không gán PASS toàn RW07 hoặc kiểm lại auth/MFA từ
+lượt CSS này. Ảnh ban đầu bị chuyển sang Tech do tài khoản đang đăng nhập ở
+tab người dùng được loại khỏi acceptance; giữ đo DOM60px và ảnh người dùng
+làm finding, không dựng lại ảnh trước sửa.
+
+## Tech sidebar/sort — RW-D06
+
+| ID | Tiêu chí | Lớp kiểm |
+|---|---|---|
+| RW18 | Sidebar Tech giữ top0 khi cuộn dài, nội dung không nằm dưới sidebar; tablet710 giữ grid,390/320 menu không tràn và mở dưới topbar. | Browser geometry + screenshots. |
+| RW19 | Default schedule giữ order/projection; newest xếp toàn tập được giao trước50, đúng creation/name và không mở scope; URL/detail/back/reload giữ sort; response cũ không đè mới, lỗi đọc không trình bày dữ liệu cũ thành sort mới. | Native28 + browser/controlled client race/error. |
+
+[Run Tech](../../evidence/runs/2026-12-12-tech-work-sort-001/result.json) đạt
+native28, sidebar sau cuộn836px vẫn top0 và menu narrow không overflow. Browser
+đối chiếu IDs trực tiếp API, giữ newest qua detail/back/reload, request lịch
+chậm và một lần lỗi client được phục hồi. Hai ảnh điều hướng đầu thực tế ở
+mode schedule, không dùng chứng minh newest; lượt09 xác nhận precondition và
+giữ đúng nguồn/sort. Không suy full lifecycle UAT, server outage resilience,
+assignment-time sort hoặc phân trang mọi công việc từ lượt chỉ đọc này.

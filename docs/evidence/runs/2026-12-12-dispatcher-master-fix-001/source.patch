@@ -1,0 +1,743 @@
+diff --git a/README.md b/README.md
+index cef6f8a..695b79d 100644
+--- a/README.md
++++ b/README.md
+@@ -47,12 +47,18 @@ worker. Lệnh `bench serve` chỉ bật web, không thay cho toàn bộ nhóm p
+ 
+ **3. Mở Edge và truy cập:**
+ 
+-- [Smart Helpdesk cho nhân viên](http://shd.localhost:8000/desk/smart-helpdesk).
++- [Không gian vận hành](http://shd.localhost:8000/ops).
++- [Công việc, trợ lý và tri thức cho kỹ thuật viên](http://shd.localhost:8000/tech).
+ - [Cổng khách hàng](http://shd.localhost:8000/customer).
+-- Mở thẳng [M02](http://shd.localhost:8000/desk/shd-intake),
+-  [M03](http://shd.localhost:8000/desk/shd-dispatch),
+-  [M04](http://shd.localhost:8000/desk/shd-maintenance) hoặc
+-  [M08](http://shd.localhost:8000/desk/shd-kpi).
++- Mở thẳng [M02](http://shd.localhost:8000/ops?module=M02),
++  [M03](http://shd.localhost:8000/ops?module=M03),
++  [M04](http://shd.localhost:8000/ops?module=M04) hoặc
++  [M08](http://shd.localhost:8000/ops?module=M08), theo quyền tài khoản.
++
++[Đăng nhập chung](http://shd.localhost:8000/login) tự chuyển đến khu vực theo
++vai trò. Quản lý vào Tech và có nút chuyển sang vận hành; kỹ thuật viên thuần
++chỉ dùng Tech. URL Desk cũ chuyển về khu vực được phép. Không cần đặt lại tài
++khoản hoặc nạp demo để dùng giao diện mới.
+ 
+ Đăng nhập bằng tài khoản và mật khẩu đang dùng trên site; không đặt lại mật
+ khẩu để khởi động. Các site thử `shd-test.*` là dữ liệu riêng, không phải site chính.
+@@ -81,6 +87,31 @@ liệu. Không cần chạy lại `new-site`, `install-app`, seed demo hay runne
+   bench start
+   ```
+ 
++### Sau khi pull bản cập nhật trên site hiện có
++
++Trong thư mục Bench ở Ubuntu, sao lưu trước rồi đồng bộ app/metadata và assets:
++
++```bash
++bench --site shd.localhost backup --with-files
++env/bin/pip install -e apps/smart_helpdesk
++bench --site shd.localhost migrate
++bench build --app smart_helpdesk
++bench --site shd.localhost clear-cache
++bench --site shd.localhost clear-website-cache
++```
++
++Nếu Bench đã chạy, dùng lại phiên đó và tải lại trang. Nếu chưa chạy, dùng bước
++khởi động ở trên. `migrate` đồng bộ cả Page roles của bản mới; không chạy
++`new-site`, seed hoặc runner dựng lại site để cập nhật. Bằng chứng local và
++giới hạn kiểm gần nhất nằm trong [delivery tracker](docs/delivery/README.md).
++
++Khi kiểm trên site thử, đổi hostname ở cổng8000 chưa bảo đảm đổi site: phiên
++web hiện tại đã được xác nhận vẫn phục vụ `shd.localhost` qua alias thử. Dùng
++web riêng có `bench --site shd-test.<tên>.localhost serve --port <cổng-trống>`
++và đối chiếu `workspace_api.bootstrap().sitename`/`frappe.boot.sitename` trước
++khi ghi. Giữ scheduler site thử tắt và hoàn trả maintenance sau kiểm; chỉ dừng
++web kiểm thử do tác vụ tạo, không dừng Bench chính.
++
+ ### Cài mới Bench và site
+ 
+ Phần dưới dành cho môi trường chưa có Bench/site, không phải các bước khởi
+@@ -116,7 +147,7 @@ bench --site shd.localhost migrate
+ bench start
+ ```
+ 
+-Mở [workspace Smart Helpdesk](http://shd.localhost:8000/desk/smart-helpdesk),
++Mở [Smart Helpdesk](http://shd.localhost:8000/app-entry),
+ đăng nhập `Administrator` bằng mật khẩu đã đặt lúc tạo site (`admin` chỉ là
+ giá trị trong ví dụ cài mới ở trên), dùng **Tạo hồ sơ** và **Thao tác nghiệp vụ**.
+ Cài đặt xong, bench có các DocType SHD gồm Agent Run/Step/Checkpoint/Proposal/Approval/Receipt/Draft và Knowledge Generation/Chunk, workspace Smart Helpdesk và 8 vai trò AIS.
+diff --git a/apps/smart_helpdesk/smart_helpdesk/api.py b/apps/smart_helpdesk/smart_helpdesk/api.py
+index 16bb550..fc09fb6 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/api.py
++++ b/apps/smart_helpdesk/smart_helpdesk/api.py
+@@ -146,11 +146,11 @@ def master_catalog():
+ 
+ @frappe.whitelist(methods=["POST"])
+ def sla_queue(status=None, customer=None, site=None, owner=None, priority=None,
+-              sla_status=None, search=None, page=1, page_length=20):
++              sla_status=None, search=None, page=1, page_length=20, sort_order="sla"):
+     from smart_helpdesk.sla import get_sla_queue
+     return get_sla_queue(status=status, customer=customer, site=site, owner=owner,
+                          priority=priority, sla_status=sla_status, search=search,
+-                         page=page, page_length=page_length)
++                         page=page, page_length=page_length, sort_order=sort_order)
+ 
+ 
+ @frappe.whitelist(methods=["POST"])
+diff --git a/apps/smart_helpdesk/smart_helpdesk/public/css/modules/intake.css b/apps/smart_helpdesk/smart_helpdesk/public/css/modules/intake.css
+index 16b6222..16b1ae7 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/public/css/modules/intake.css
++++ b/apps/smart_helpdesk/smart_helpdesk/public/css/modules/intake.css
+@@ -61,6 +61,11 @@
+ .shd-m02 .m02-filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px 0; }
+ .shd-m02 .m02-filters .form-control { background: white; border: 1px solid var(--m02-border); color: var(--m02-ink); }
+ .shd-m02 .m02-search { flex: 1 1 190px; }
++.shd-m02 .m02-filter { display: flex; flex-direction: column; gap: 4px; flex: 1 1 175px; min-width: 0; margin: 0; font-weight: 400; }
++.shd-m02 .m02-filter > span { font-size: 12px; color: var(--m02-muted); }
++.shd-m02 .m02-filter .form-control { width: 100%; flex: none; }
++.shd-m02 .m02-filters > .m02-search { flex-basis: 100%; }
++.shd-m02 .m02-filter-help { padding: 8px 16px 0; color: var(--m02-muted); font-size: 12px; }
+ .shd-m02 .m02-sla { flex: 0 1 175px; }
+ .shd-m02 .m02-feedback { padding: 12px 16px; color: var(--m02-muted); font-size: 13px; }
+ .shd-m02 .m02-record {
+@@ -107,6 +112,7 @@
+   .shd-m02 { padding: 12px; }
+   .shd-m02 .m02-layout { grid-template-columns: 1fr; }
+   .shd-m02 .m02-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  .shd-m02 .m02-filter { flex-basis: 100%; }
+ }
+ .shd-m02 .m02-modes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+ .shd-m02 .m02-modes button { color: #0f172a; background: #fff; border: 1px solid #e2e8f0; }
+diff --git a/apps/smart_helpdesk/smart_helpdesk/public/js/modules/intake.js b/apps/smart_helpdesk/smart_helpdesk/public/js/modules/intake.js
+index 745e9c7..10c7e32 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/public/js/modules/intake.js
++++ b/apps/smart_helpdesk/smart_helpdesk/public/js/modules/intake.js
+@@ -4,9 +4,9 @@
+     '': 'Tất cả ca đang mở',
+     overdue_response: 'Trễ phản hồi',
+     overdue_restoration: 'Trễ khôi phục',
+-    on_wait: 'Đang chờ theo SLA',
+     due_soon: 'Sắp đến hạn',
+     missing_deadline: 'Chưa có hạn SLA',
++    on_wait: 'Đang chờ theo SLA',
+     on_track: 'Trong hạn'
+   };
+   const featured = ['', 'overdue_response', 'overdue_restoration', 'on_wait'];
+@@ -33,6 +33,8 @@
+       this.modeSearch = {open: '', history: ''};
+       this.historyStatus = '';
+       this.sla = '';
++      this.openStatus = '';
++      this.sortOrder = 'sla';
+       this.search = '';
+       this.loadRevision = 0;
+       this.detailRevision = 0;
+@@ -59,13 +61,28 @@
+             <section class="m02-panel m02-queue">
+               <div class="m02-filters">
+                 <input class="form-control m02-search" type="search" placeholder="Tìm mã ca, nội dung, khách hàng…" aria-label="Tìm yêu cầu">
+-                <select class="form-control m02-sla" aria-label="Lọc theo SLA">${Object.entries(slaLabels).map(([key, label]) =>
+-                  `<option value="${key}">${label}</option>`).join('')}</select>
++                <label class="m02-filter m02-open-filter"><span>Tiếp nhận</span>
++                  <select class="form-control m02-open-status" aria-label="Lọc theo tiếp nhận">
++                    <option value="">Tất cả trạng thái tiếp nhận</option>
++                    <option value="Received">Mới tiếp nhận — chưa phân loại</option>
++                  </select>
++                </label>
++                <label class="m02-filter m02-open-filter"><span>Tình trạng SLA</span>
++                  <select class="form-control m02-sla" aria-label="Lọc theo SLA">${Object.entries(slaLabels).map(([key, label]) =>
++                    `<option value="${key}">${label}</option>`).join('')}</select>
++                </label>
++                <label class="m02-filter m02-open-filter"><span>Sắp xếp</span>
++                  <select class="form-control m02-sort" aria-label="Sắp xếp yêu cầu">
++                    <option value="sla">Ưu tiên SLA</option>
++                    <option value="newest">Mới tạo nhất</option>
++                  </select>
++                </label>
+                 <select class="form-control m02-history-status" aria-label="Trạng thái trong lịch sử" hidden>
+                   <option value="">Tất cả trạng thái</option>
+                   ${Object.entries(historyStatuses).map(([value, label]) => `<option value="${value}">${label}</option>`).join('')}
+                 </select>
+               </div>
++              <p class="m02-filter-help"></p>
+               <p class="m02-feedback" role="status"></p>
+               <div class="m02-items"></div>
+               <div class="m02-pagination" hidden>
+@@ -79,6 +96,12 @@
+       this.root.on('click', '[data-sla]', e => this.filter(e.currentTarget.dataset.sla));
+       this.root.on('click', '[data-view]', e => this.showMode(e.currentTarget.dataset.view));
+       this.root.on('change', '.m02-sla', e => this.filter(e.target.value));
++      this.root.on('change', '.m02-open-status, .m02-sort', e => {
++        if (e.target.matches('.m02-open-status')) this.openStatus = e.target.value;
++        else this.sortOrder = e.target.value;
++        this.page = 1;
++        this.load();
++      });
+       this.root.on('change', '.m02-history-status', e => {
+         this.historyStatus = e.target.value;
+         this.page = 1;
+@@ -151,7 +174,8 @@
+       if (this.mode === 'open') {
+         const {message} = await frappe.call({
+           method: 'smart_helpdesk.api.sla_queue',
+-          args: {sla_status: this.sla, search: this.search, page: this.page, page_length: pageLength},
++          args: {status: this.openStatus, sort_order: this.sortOrder,
++            sla_status: this.sla, search: this.search, page: this.page, page_length: pageLength},
+           silent: true
+         });
+         return message;
+@@ -175,7 +199,10 @@
+       const history = this.mode === 'history';
+       const feedback = this.root.find('.m02-feedback');
+       feedback.text('Đang tải yêu cầu…');
+-      this.root.find('.m02-cards, .m02-sla').prop('hidden', history);
++      this.root.find('.m02-cards, .m02-open-filter, .m02-filter-help').prop('hidden', history);
++      this.root.find('.m02-filter-help').text(this.sortOrder === 'newest'
++        ? 'Mới tạo nhất lên đầu. Bộ lọc tiếp nhận và SLA được kết hợp; chưa có hạn không có nghĩa là trong hạn.'
++        : 'Ưu tiên SLA: trễ phản hồi → trễ khôi phục → sắp đến hạn → chưa có hạn → đang chờ → trong hạn. Chờ vẫn có thể quá hạn.');
+       this.root.find('.m02-history-status').prop('hidden', !history);
+       this.root.find('.m02-panel-heading h3').text(history ? 'Lịch sử yêu cầu' : 'Yêu cầu dịch vụ');
+       this.root.find('[data-view]').each((_, el) => el.setAttribute('aria-pressed', String(el.dataset.view === this.mode)));
+@@ -202,7 +229,7 @@
+         this.root.find('[data-sla]').each((_, el) => {
+           $(el).find('strong').text(data.summary?.[el.dataset.sla || 'total'] ?? 0);
+         });
+-        const emptyMessage = this.search || (history ? this.historyStatus : this.sla) ? 'Chưa có yêu cầu khớp bộ lọc.' :
++        const emptyMessage = this.search || (history ? this.historyStatus : this.sla || this.openStatus) ? 'Chưa có yêu cầu khớp bộ lọc.' :
+           history ? 'Chưa có yêu cầu trong lịch sử.' : 'Chưa có yêu cầu đang mở.';
+         feedback.text(data.items.length ? (history ? '' : `${data.total_count} yêu cầu`) : emptyMessage);
+         const hasNext = history ? data.hasMore : this.page < pages;
+@@ -264,7 +291,8 @@
+         item.time_remaining_restoration_min != null ? ['Hạn khôi phục', shd_operations.ui.time(item.restoration_due)] : [];
+       return `<button type="button" class="m02-record" data-request="${esc(item.request)}" aria-pressed="${item.request === this.selected}">
+         <span class="m02-row-title"><strong>${esc(item.subject || 'Yêu cầu dịch vụ')}</strong>
+-          <small>${[this.equipment.get(item.equipment),this.locations.get(item.site)].filter(Boolean).map(esc).join(' · ') || esc(item.customer || '')}</small></span>
++          <small>${[this.equipment.get(item.equipment),this.locations.get(item.site)].filter(Boolean).map(esc).join(' · ') || esc(item.customer || '')}</small>
++          <small><code>${esc(item.request)}</code>${item.created_at ? ` · Tạo lúc ${esc(shd_operations.ui.time(item.created_at))}` : ''}</small></span>
+         <span class="m02-row-status">${item.sla_status
+           ? badge(slaLabels[item.sla_status] || item.sla_label,tone(item.sla_status))
+           : badge(historyStatuses[item.status] || shd_operations.statusLabel(item.status))}</span>
+@@ -340,6 +368,8 @@
+         this.selected = record.name;
+         this.detailOpen = true;
+         this.search = record.name;
++        this.openStatus = '';
++        this.root.find('.m02-open-status').val('');
+         this.root.find('.m02-search').val(record.name);
+         this.filter('');
+       });
+diff --git a/apps/smart_helpdesk/smart_helpdesk/public/js/operations.js b/apps/smart_helpdesk/smart_helpdesk/public/js/operations.js
+index d569f21..d2c19eb 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/public/js/operations.js
++++ b/apps/smart_helpdesk/smart_helpdesk/public/js/operations.js
+@@ -1731,16 +1731,92 @@
+     dialog.show();
+   }
+ 
++  function operationalMasterFields(recordType, fields) {
++    if (!['SHD Equipment', 'SHD PM Plan'].includes(recordType)) return fields;
++    const pm = recordType === 'SHD PM Plan', source = pm ? 'equipment' : 'site';
++    for (const key of pm ? ['company', 'customer', 'site'] : ['company', 'customer']) {
++      Object.assign(fields.find(f => f.fieldname === key), {
++        fieldtype:'Data', options:undefined, read_only:1, reqd:1, default:'',
++        description:pm ? 'Tự lấy từ thiết bị đã chọn.' : 'Tự lấy từ địa điểm đã chọn.'
++      });
++    }
++    Object.assign(fields.find(f => f.fieldname === source), {
++      reqd:1, default:'', description:pm ? 'Chọn thiết bị để lấy đúng địa điểm và khách hàng.' : 'Chọn địa điểm của khách hàng để xác định phạm vi thiết bị.'
++    });
++    if (pm) Object.assign(fields.find(f => f.fieldname === 'service_owner'), {
++      fieldtype:'Select', options:[{value:'',label:'Chọn thiết bị trước'}], default:'',
++      description:'Người phụ trách có quyền thao tác trong cùng phạm vi thiết bị.'
++    });
++    return [fields.find(f => f.fieldname === source), ...fields.filter(f => f.fieldname !== source),
++      {fieldname:'master_scope_status', fieldtype:'HTML'}];
++  }
++
++  function bindOperationalMaster(dialog, recordType) {
++    const pm = recordType === 'SHD PM Plan', key = pm ? 'equipment' : 'site';
++    const source = dialog.get_field(key), owner = pm ? dialog.get_field('service_owner') : null;
++    const inherited = pm ? ['company','customer','site'] : ['company','customer'];
++    let turn = 0, snapshot = null;
++    const message = text => dialog.get_field('master_scope_status').$wrapper.text(text);
++    const ready = () => snapshot && source.get_value() === snapshot.source.name &&
++      (!pm || snapshot.owners.some(row => row.name === owner.get_value()));
++    const updateButton = () => dialog.get_primary_btn().prop('disabled', !ready());
++    const load = async () => {
++      const id = ++turn, name = source.get_value();
++      snapshot = null; updateButton();
++      for (const field of inherited) dialog.set_value(field, '');
++      if (owner) {
++        owner.df.options = [{value:'',label:name ? 'Đang đọc người phụ trách…' : 'Chọn thiết bị trước'}];
++        owner.refresh(); dialog.set_value('service_owner', '');
++      }
++      message(name ? 'Đang đối chiếu nguồn và quyền thao tác…' : 'Chọn nguồn để tự lấy Công ty, Khách hàng và Địa điểm.');
++      if (!name) return;
++      try {
++        const {message:context} = await frappe.call({method:'smart_helpdesk.workflow_assist.master_context',
++          type:'POST', args:{record_type:recordType, source:name}, silent:true});
++        if (id !== turn || source.get_value() !== name) return;
++        if (context?.source?.doctype !== (pm ? 'SHD Equipment' : 'SHD Site') || context.source.name !== name ||
++            !['company','customer','site'].every(field => typeof context.scope?.[field] === 'string' && context.scope[field]) ||
++            (!pm && context.scope.site !== name) || !Array.isArray(context.owners)) throw Error('Invalid source context');
++        for (const field of inherited) {
++          if (id !== turn) return;
++          await dialog.set_value(field, context.scope[field]);
++        }
++        if (id !== turn) return;
++        if (owner) {
++          owner.df.options = [{value:'',label:'Chọn người phụ trách'}, ...context.owners.map(row => ({value:row.name,label:row.label}))];
++          owner.refresh();
++          await dialog.set_value('service_owner', context.suggested_owner || '');
++        }
++        if (id !== turn) return;
++        snapshot = context; updateButton();
++        message('Phạm vi: ' + [context.scope.company, context.scope.customer, context.site_title].join(' · '));
++      } catch (_) {
++        if (id === turn) { snapshot = null; updateButton(); message('Chưa đọc được nguồn có quyền thao tác. Chọn lại địa điểm hoặc thiết bị được phép.'); }
++      }
++    };
++    source.df.onchange = load;
++    if (owner) owner.df.onchange = updateButton;
++    updateButton();
++    message('Chọn nguồn để tự lấy Công ty, Khách hàng và Địa điểm.');
++    return {apply(payload) {
++      if (!ready() || payload[key] !== snapshot.source.name ||
++          !['company','customer','site'].every(field => payload[field] === snapshot.scope[field]) ||
++          (pm && !snapshot.owners.some(row => row.name === payload.service_owner))) return false;
++      return true;
++    }};
++  }
++
+   async function openMaster(refresh, requestedType) {
+     const {message:catalog} = await frappe.call('smart_helpdesk.api.master_catalog');
+     function openFields(recordType) {
+       if(!catalog[recordType]){frappe.msgprint('Bạn chưa có quyền tạo loại hồ sơ này.');return;}
+-      const knowledge=recordType==='SHD Knowledge',intent=commandIntent();let knowledgeScopes=null;
++      const knowledge=recordType==='SHD Knowledge',operational=['SHD Equipment','SHD PM Plan'].includes(recordType),intent=commandIntent();let knowledgeScopes=null,masterScope=null;
+       const titles={company:'Công ty',customer:'Khách hàng',site:'Địa điểm',title:'Tiêu đề tài liệu',model:'Model máy',document_version:'Phiên bản tài liệu',effective_from:'Có hiệu lực từ',effective_until:'Hết hiệu lực lúc',content:'Nội dung hướng dẫn',source_reference:'Nguồn và căn cứ',lesson_work_order:'Công việc nguồn bài học',facts:'Thông tin kỹ thuật có cấu trúc'};
+-      const fields=catalog[recordType].filter(f=>!knowledge||!['version_key','reviewed_by'].includes(f.fieldname)).map(f=>({
++      let fields=catalog[recordType].filter(f=>!knowledge||!['version_key','reviewed_by'].includes(f.fieldname)).map(f=>({
+         ...f,label:knowledge?(titles[f.fieldname]||f.label):(fieldLabels[f.fieldname]||f.label),
+         fieldtype:f.fieldtype==='JSON'?'Code':f.fieldtype,options:f.fieldtype==='JSON'?'JSON':f.options
+       }));
++      fields=operationalMasterFields(recordType,fields);
+       if(recordType==='SHD PM Plan') {
+         const checklist=fields.find(f=>f.fieldname==='checklist');
+         Object.assign(checklist,{fieldtype:'Table',options:undefined,in_place_edit:true,data:[],
+@@ -1766,6 +1842,8 @@
+         size:'large',primary_action_label:knowledge?'Lưu bản nháp':'Lưu hồ sơ',
+         async primary_action(input) {
+           const payload={...input};
++          if(operational&&!masterScope?.apply(payload)){frappe.msgprint('Chọn nguồn được phép và chờ đọc đủ phạm vi trước khi lưu.');return;}
++          if(operational)delete payload.master_scope_status;
+           if(knowledge){const scope=knowledgeScopes?.find(row=>row.id===payload.knowledge_scope);if(!scope||['company','customer','site'].some(k=>(payload[k]||null)!==(scope[k]||null))){frappe.msgprint('Chọn phạm vi tri thức được phép trước khi lưu.');return;}delete payload.knowledge_scope;}
+           for(const f of catalog[recordType]) {
+             if(recordType==='SHD PM Plan'&&f.fieldname==='checklist') {
+@@ -1788,6 +1866,7 @@
+           await submit('register',{record_type:recordType,values:payload},intent,dialog,refresh);
+         }
+       },profile);
++      if(operational)masterScope=bindOperationalMaster(dialog,recordType);
+       if(knowledge) {
+         const select=dialog.get_field('knowledge_scope');dialog.get_primary_btn().prop('disabled',true);
+         select.df.onchange=async()=>{const scope=knowledgeScopes?.find(row=>row.id===dialog.get_value('knowledge_scope'));dialog.get_primary_btn().prop('disabled',!scope);for(const k of ['company','customer','site'])await dialog.set_value(k,scope?.[k]||'');};
+diff --git a/apps/smart_helpdesk/smart_helpdesk/public/js/ops.js b/apps/smart_helpdesk/smart_helpdesk/public/js/ops.js
+index d47a446..990b0f4 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/public/js/ops.js
++++ b/apps/smart_helpdesk/smart_helpdesk/public/js/ops.js
+@@ -250,9 +250,9 @@ frappe.ready(async () => {
+       const controller = {M02:'intake',M03:'dispatch',M04:'maintenance',M08:'kpi'}[moduleId];
+       frappe.pages[activeRoute] ||= {};
+       if (moduleId === 'M02' || moduleId === 'M03') {
+-        await frappe.require('/assets/smart_helpdesk/css/modules/' + controller + '.css?v=workspace-3.css');
++        await frappe.require('/assets/smart_helpdesk/css/modules/' + controller + '.css?v=' + (moduleId === 'M02' ? 'm02-queue-views-1.css' : 'workspace-3.css'));
+       }
+-      await frappe.require('/assets/smart_helpdesk/js/modules/' + controller + '.js?v=workspace-1.js');
++      await frappe.require('/assets/smart_helpdesk/js/modules/' + controller + '.js?v=' + (moduleId === 'M02' ? 'm02-queue-views-1.js' : 'workspace-1.js'));
+       frappe.pages[activeRoute].on_page_load(host);
+     }
+   } catch (error) { showError(error); }
+diff --git a/apps/smart_helpdesk/smart_helpdesk/sla.py b/apps/smart_helpdesk/smart_helpdesk/sla.py
+index f6211bc..86a576c 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/sla.py
++++ b/apps/smart_helpdesk/smart_helpdesk/sla.py
+@@ -135,7 +135,7 @@ def _empty_queue_response(page, page_length, tz_name):
+ 
+ 
+ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=None,
+-                  sla_status=None, search=None, page=1, page_length=20):
++                  sla_status=None, search=None, page=1, page_length=20, sort_order="sla"):
+     """Scoped, server-paginated service request queue with authoritative SLA tracking."""
+     import frappe
+     from frappe.utils import get_datetime, now_datetime
+@@ -144,6 +144,9 @@ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=No
+     if not user or user == "Guest":
+         frappe.throw("Authentication required", frappe.PermissionError)
+ 
++    if sort_order not in ("sla", "newest"):
++        frappe.throw("Unsupported queue sort order")
++
+     page = max(1, int(page or 1))
+     page_length = min(100, max(1, int(page_length or 20)))
+     tz_name = site_timezone()
+@@ -285,6 +288,7 @@ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=No
+             "is_waiting": is_waiting,
+             "status": r.status,
+             "subject": r.subject or "",
++            "created_at": iso_timestamp(r.creation, tz_name),
+             "sla_status": s_status,
+             "sla_label": s_label,
+             "sla_color": s_color,
+@@ -294,7 +298,12 @@ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=No
+         }
+         computed.append(item)
+ 
+-    computed.sort(key=lambda row: row.pop("_sort_key"))
++    if sort_order == "sla":
++        computed.sort(key=lambda row: row["_sort_key"])
++    # For newest, retain the scoped query's creation DESC/name ASC order.
++    # Both modes operate before filtering/pagination and preserve SLA facts.
++    for item in computed:
++        item.pop("_sort_key")
+ 
+     filtered = computed
+     if sla_status:
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_intake/shd_intake.js b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_intake/shd_intake.js
+index 08d7dfc..08a2d0b 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_intake/shd_intake.js
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_intake/shd_intake.js
+@@ -1,6 +1,6 @@
+ // Shared controller is also used by /ops and /tech.
+ frappe.pages['shd-intake'].on_page_load = wrapper => {
+-  frappe.require('/assets/smart_helpdesk/js/modules/intake.js?v=workspace-1.js', () => {
++  frappe.require('/assets/smart_helpdesk/js/modules/intake.js?v=m02-queue-views-1.js', () => {
+     frappe.pages['shd-intake'].on_page_load(wrapper);
+   });
+ };
+diff --git a/apps/smart_helpdesk/smart_helpdesk/workflow_assist.py b/apps/smart_helpdesk/smart_helpdesk/workflow_assist.py
+index 5f7d001..0513c32 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/workflow_assist.py
++++ b/apps/smart_helpdesk/smart_helpdesk/workflow_assist.py
+@@ -28,6 +28,42 @@ def equipment_query(doctype, txt, searchfield, start, page_len, filters=None):
+         start=max(cint(start), 0), page_length=min(max(cint(page_len), 1), 50), as_list=True)
+ 
+ 
++def _service_owners(doc):
++    candidates = set(frappe.get_all("Has Role", filters={"parenttype": "User",
++        "role": ["in", ["AIS Dispatcher", "AIS Service Manager"]]}, pluck="parent"))
++    candidates.difference_update(frappe.conf.get(key) for key in (
++        "shd_scheduler_user", "shd_report_user", "shd_notification_user"))
++    owners = []
++    for user in frappe.get_all("User", filters={"enabled": 1, "name": ["in", sorted(candidates)]},
++                              fields=["name", "full_name"], order_by="full_name asc") if candidates else []:
++        if permits(doc, "operate", user=user.name):
++            owners.append({"name": user.name, "label": user.full_name or user.name})
++    if frappe.session.user == "Administrator":
++        owners.insert(0, {"name": "Administrator", "label": "Administrator"})
++    return owners
++
++
++@frappe.whitelist(methods=["POST"])
++def master_context(record_type: str, source: str):
++    """Inherit operational scope without granting access to native ERP catalogs."""
++    _dispatcher()
++    source_type = {"SHD Equipment": "SHD Site", "SHD PM Plan": "SHD Equipment"}.get(record_type)
++    if not source_type or not isinstance(source, str) or not source or len(source) > 140:
++        frappe.throw("A supported operational master and source are required")
++    doc = read(source_type, source, "operate")
++    doc.check_permission("read")
++    site = doc if source_type == "SHD Site" else read("SHD Site", doc.site, "operate")
++    site.check_permission("read")
++    if not site.company or not site.customer or (doc.company, doc.customer) != (site.company, site.customer):
++        frappe.throw("Source does not belong to customer/company")
++    owners = _service_owners(doc) if record_type == "SHD PM Plan" else []
++    return {"source": {"doctype": source_type, "name": doc.name},
++            "scope": {"company": site.company, "customer": site.customer, "site": site.name},
++            "site_title": site.title or site.name, "owners": owners,
++            "suggested_owner": next((o["name"] for o in owners if o["name"] == frappe.session.user),
++                                    owners[0]["name"] if len(owners) == 1 else None)}
++
++
+ @frappe.whitelist(methods=["POST"])
+ def triage_suggestions(request):
+     _dispatcher()
+@@ -42,17 +78,7 @@ def triage_suggestions(request):
+         if anchor and (not row.equipment or row.equipment == doc.equipment) and \
+                 get_datetime(row.valid_from) <= get_datetime(anchor) < get_datetime(row.valid_until):
+             agreements.append({"name": row.name, "label": row.title or row.name})
+-    candidates = set(frappe.get_all("Has Role", filters={"parenttype": "User",
+-        "role": ["in", ["AIS Dispatcher", "AIS Service Manager"]]}, pluck="parent"))
+-    candidates.difference_update(frappe.conf.get(key) for key in (
+-        "shd_scheduler_user", "shd_report_user", "shd_notification_user"))
+-    owners = []
+-    for user in frappe.get_all("User", filters={"enabled": 1, "name": ["in", sorted(candidates)]},
+-                              fields=["name", "full_name"], order_by="full_name asc") if candidates else []:
+-        if permits(doc, "operate", user=user.name):
+-            owners.append({"name": user.name, "label": user.full_name or user.name})
+-    if frappe.session.user == "Administrator":
+-        owners.insert(0, {"name": "Administrator", "label": "Administrator"})
++    owners = _service_owners(doc)
+     return {"agreements": agreements, "owners": owners,
+             "suggested_agreement": agreements[0]["name"] if len(agreements) == 1 else None,
+             "suggested_owner": next((o["name"] for o in owners if o["name"] == frappe.session.user),
+diff --git a/docs/decisions/operations-input-assist.md b/docs/decisions/operations-input-assist.md
+index 1c90a2e..aedca1d 100644
+--- a/docs/decisions/operations-input-assist.md
++++ b/docs/decisions/operations-input-assist.md
+@@ -228,3 +228,28 @@ Kiểm cần có số liệu đúng nguồn, quyền/cross-company, sync lặp 
+ Home cũ, M01/M10 tabs/search/source/create-dialog, M02–M09 hồi quy trình bày,
+ desktop/mobile và bảo toàn dữ liệu. Đánh đổi là thêm ba Page và hai endpoint
+ đọc trong app. Xem lại khi vai trò/module hoặc yêu cầu theme thay đổi.
++
++## OI-D09 — Nguồn có quyền cho form thiết bị và kế hoạch PM
++
++**Selected — 2026-12-12. Authority:** người dùng xác nhận sửa lỗi Dispatcher
++tạo thiết bị/kế hoạch bảo trì sau chẩn đoán HTTP403 Company.
++
++`register` cho phép Dispatcher tạo hai master, nhưng form chung tra Company
++và Customer native bằng Link trong khi role không có Read/Select. Chọn form
++thiết bị lấy SHD Site trước; form PM lấy SHD Equipment trước. Công ty/khách
++(và Site của PM) là Data chỉ đọc, kế thừa nguồn; không cấp thêm quyền catalog.
++Người phụ trách PM là Select từ cùng chính sách gợi ý owner của triage:
++enabled Dispatcher/Manager có operate trên nguồn, loại tài khoản job.
++
++Endpoint đọc `workflow_assist.master_context` chỉ nhận hai master, kiểm native
++read và operate của nguồn/Site, trả scope và owner cần cho form. UI khóa lưu
++khi thiếu/đang đọc nguồn, xóa scope cũ khi đổi/xóa, bỏ response muộn và chặn
++payload khác context. `register` tiếp tục kiểm role, source/same_scope/grant
++và idempotency phía server; không thay quyền ghi native hoặc command payload.
++
++Không chọn cấp Company/Customer Read rộng vì danh mục native không phải nguồn
++phạm vi công việc; không chọn che popup vì form vẫn cần scope hợp lệ. Tái dùng
++nguồn Site/Equipment và chính sách owner hiện có giảm thêm một ma trận quyền.
++Đánh đổi: thêm một lần đọc theo nguồn trước lưu. Kiểm MF-01–05, source race,
++read-only/trái scope, ngưỡng0 và receipts thực. Xem lại khi thêm loại master,
++thay quyền nguồn hoặc quy tắc người phụ trách.
+diff --git a/docs/delivery/README.md b/docs/delivery/README.md
+index 39aacce..1915eaf 100644
+--- a/docs/delivery/README.md
++++ b/docs/delivery/README.md
+@@ -167,6 +167,61 @@ run này. Probe HTTP của lượt nạp trước chưa phát hiện được v
+ JavaScript ở `/desk`. Kết nối Edge MCP không phản hồi nên dùng phiên Edge thử
+ riêng qua Playwright; giới hạn điều khiển tab hiện có được giữ trong evidence.
+ 
++## Đồng bộ develop và chạy local — 12/12/2026
++
++Đã pull fast-forward `develop` từ `2bbbc4a` lên `e63fa17` (13 commit), bao gồm
++portal tại `4fd4bd5`; working tree trước tác vụ sạch. Nhánh làm việc local
++`codex/develop-local-start-2026-12-12` giữ source sản phẩm đúng bản develop,
++chỉ thêm hướng dẫn vận hành và [bằng chứng lần chạy](../evidence/runs/2026-12-12-develop-local-start-001/result.json).
++
++Bench WSL/site `shd.localhost:8000` được dùng lại; đã backup DB/public/private
++files, cài lại editable app, migrate metadata/Page roles, build assets và xóa
++cache. Không dựng lại site hoặc seed. Đăng nhập chung `/login`, vận hành `/ops`,
++kỹ thuật `/tech`, khách `/customer`; Desk cũ chuyển về khu vực theo vai trò.
++README hằng ngày đã cập nhật route và lệnh cập nhật site hiện có.
++
++Native/HTTP smoke đạt **591 checks**: 39 actor native phủ tám AIS role,
++đăng nhập HTTP bảy vai trò có credential tổng hợp hiện có, mười module cho
++quản lý, route từ chối, bootstrap, legacy redirect và 24 asset. Reviewer đã
++kiểm native; không có credential riêng cho HTTP, không đặt lại mật khẩu.
++23 Python tests, 414 form, 23 display, 54 navigation, 14 knowledge-family,
++10 async-price checks và syntax 22 JS thay đổi đạt; checker31tài liệu đạt.
++Lỗi reporter ghi HTTP200 đè trường PASS của24asset đã sửa từ kết quả request
++gốc, giữ file ban đầu; không phải lỗi sản phẩm và không chạy lại giao dịch.
++
++58/59 fingerprint không đổi, gồm toàn bộ SHD/kho/kế toán/auth/identity đã chụp.
++`Has Role` thay đổi đúng Page policy:11 assignment thêm,15 bỏ; đối chiếu backup
++cho thấy **User role assignments giữ nguyên**. Kết nối Edge bằng MCP autoConnect
++hai lần và endpoint WebSocket của cùng phiên đều timeout; browser/screenshot
++giữ **BLOCKED**, không suy UI UAT hoặc production PASS từ native/HTTP. Runtime
++đang phục vụ, run tổng thể PARTIAL vì thiếu lớp browser; không commit/push.
++
++## Finding Dispatcher tạo thiết bị/kế hoạch PM — 12/12/2026
++
++[Lượt chẩn đoán](../evidence/runs/2026-12-12-dispatcher-master-diagnosis-001/result.json)
++tái hiện trên Edge hiện có bằng `demo.ops.dispatch.1@example.invalid`: cả hai
++form M04 gọi native `search_link` cho Company khi mở, nhận403. Tài khoản có
++quyền register hai loại hồ sơ qua command nhưng không có native Company/Customer
++read/select. `openMaster` đang giữ hai field Link native từ COMMON nên UI không
++khớp quyền nghiệp vụ. Đây là gap của form chưa được phủ bởi smoke chỉ đọc trước.
++
++**Đã sửa và kiểm các luồng mục tiêu** theo OI-D09 trong
++[run sửa](../evidence/runs/2026-12-12-dispatcher-master-fix-001/result.json).
++Thiết bị chọn Site rồi kế thừa company/customer; PM chọn Equipment rồi kế
++thừa scope và owner có quyền. Không cấp native Company/Customer/User Read.
++Context kiểm native read/operate, UI clear/lock/race, command giữ validation
++và idempotency.24 native rollback,442 form và23Python đạt; browser tạo thiết
++bị Active/PM Draft (giữ ngưỡng0) trên đúng site thử/cổng8014,51table existing
++rows giữ nguyên. Native-only tests không thay browser acceptance.
++
++Giữ sự cố **FAIL site isolation ở lượt đầu**: alias thử trên8000 thực tế phục
++vụ main, tạo Equipment `t2u5r5ntfk` và PM `tjos8vrpjp`. Cả hai đã Revoked bằng
++command có audit; không xóa history hoặc nới quyền.8table kho/kế toán/auth/
++roles giữ nguyên khi thu hồi. Lượt cuối kiểm bootstrap.sitename trước gửi,
++dùng web `--site` riêng; maintenance site thử đã hoàn trả và helper đã dừng.
++Run tổng thể PARTIAL do sự cố vận hành được giữ, functionality mục tiêu PASS;
++không full M04/realtime/mobile UAT hoặc commit/push. Main8000 tiếp tục phục vụ.
++
+ ## Rà soát nhập liệu M02/M03/M04/M08 — 11/12/2026
+ 
+ Đã khảo sát chỉ đọc trên `shd.localhost:8000` và đối chiếu source/runtime trong
+diff --git a/docs/delivery/operations-input-assist/acceptance.md b/docs/delivery/operations-input-assist/acceptance.md
+index 012f455..1db5694 100644
+--- a/docs/delivery/operations-input-assist/acceptance.md
++++ b/docs/delivery/operations-input-assist/acceptance.md
+@@ -93,3 +93,22 @@ Không gọi HTTP-backed DOM là browser acceptance hoặc toàn bộ DT đã Do
+ Kết quả và ảnh theo bước được dẫn từ tracker. Kiểm viewport không xác nhận
+ thiết bị cảm ứng/screen reader hoặc mọi giao dịch cũ. Đánh giá thẩm mỹ/nghiệp
+ vụ của người dùng tiếp nhận vẫn cần phản hồi thực tế.
++
++## Form master M04 — OI-D09
++
++| ID | Tiêu chí | Lớp kiểm |
++|---|---|---|
++| MF-01 | Dispatcher không có Company/Customer Read/Select vẫn mở được cả hai form, không tra các Link native đó. | Native + browser. |
++| MF-02 | Thiết bị kế thừa Site; PM kế thừa Equipment; clear/đổi nguồn xóa scope, khóa lưu; response muộn/forged payload không gửi. Owner PM theo nguồn được phép. | Offline async + browser + native. |
++| MF-03 | Tạo mới thiết bị Active và PM Draft đúng actor/scope; checklist giữ ngưỡng0; replay không thêm receipt/hồ sơ. | Native rollback + browser trước/sau + đọc DB. |
++| MF-04 | Guest/Portal/KTV/Keeper, arbitrary type/source, cross-customer, read-only grant và payload scope giả bị chặn; triage owner không đổi policy. | Native + offline. |
++| MF-05 | Giữ data/auth/roles/kho/kế toán cũ; đúng site browser trước ghi; dùng site synthetic, không reset hoặc sửa lịch sử, hoàn trả trạng thái runtime. | Fingerprints + site identity + audit. |
++
++[Lần sửa](../../evidence/runs/2026-12-12-dispatcher-master-fix-001/result.json)
++ghi24 native,442 offline form và luồng browser cuối trên site được chỉ định
++tường minh/cổng8014 đạt;51table existing-row hashes giữ nguyên sau hai create.
++MF-05 **FAIL ở lượt browser đầu**: alias8000 vẫn phục vụ main. Hai QA main đã
++Revoked qua command/audit,8table stock/accounting/auth/roles giữ nguyên lúc thu
++hồi; không xóa lịch sử. Lượt cuối xác nhận actual site trước ghi và hoàn trả
++maintenance, dừng helper. Giữ sự cố/rerun riêng; không đánh toàn run PASS hoặc
++suy ra toàn bộ M04/realtime/accessibility đã nghiệm thu.
+diff --git a/docs/delivery/operations-input-assist/plan.md b/docs/delivery/operations-input-assist/plan.md
+index b15e9ef..59c4c78 100644
+--- a/docs/delivery/operations-input-assist/plan.md
++++ b/docs/delivery/operations-input-assist/plan.md
+@@ -88,3 +88,17 @@ theo CP-D04 với Home Page của OI-D08. Áp helper role khách native, sync
+ navigation và restart riêng web `8002`. Kiểm Portal desktop/mobile chỉ đọc,
+ Home quản lý, landing/chat và fingerprint dữ liệu; không seed/replay giao
+ dịch. Kết quả thực được dẫn từ tracker và run riêng của lần pull.
++
++## Sửa form master M04 theo OI-D09
++
++1. Giữ lỗi gốc của Dispatcher trong run chẩn đoán; không cấp native catalog
++   roles để che lỗi. Thiết bị lấy Site, PM lấy Equipment rồi kế thừa scope.
++2. Thêm endpoint đọc có native read/operate và owner theo cùng policy triage;
++   khóa gửi/clear/response race ở client, giữ command/validation server.
++3. Kiểm native rollback trên site synthetic có sẵn; kiểm thật site phục vụ từ
++   bootstrap.sitename trước khi ghi browser, dùng web có `--site` và cổng riêng.
++   Hostname thử trên cổng8000 đã được chứng minh vẫn phục vụ main; giữ sự cố và
++   hai QA main đã revoke bằng command/audit, không xóa hoặc sửa evidence cũ.
++4. Nghiệm thu MF-01–05 theo từng lớp; ảnh trước/sau ghi và đối chiếu receipts,
++   existing-row hashes. Khôi phục maintenance/scheduler state và dừng helper
++   do tác vụ tạo. Ghi kết quả thật trong tracker và run của lần sửa.
+diff --git a/docs/design/operations-ui-ux.md b/docs/design/operations-ui-ux.md
+index a3750c9..cb2a5c5 100644
+--- a/docs/design/operations-ui-ux.md
++++ b/docs/design/operations-ui-ux.md
+@@ -565,3 +565,25 @@ cũ tiếp tục giữ layout/data của nó; route cũ chuyển một lần san
+ Page đã có trong boot permissions. Site chưa sync Page dùng landing cũ tới
+ khi app được migrate; source dùng chung vẫn có nhánh tương thích này.
+ Các tiêu chí DS trong acceptance giữ điều kiện kiểm và giới hạn thực tế.
++
++## Form thiết bị/kế hoạch PM — OI-D09
++
++Thiết bị chọn địa điểm trước rồi kế thừa company/customer chỉ đọc. PM chọn
++thiết bị trước rồi kế thừa company/customer/site; owner là danh sách có quyền
++trên nguồn. Không mở Link Company/Customer/User native trong hai form này.
++
++POST `smart_helpdesk.workflow_assist.master_context(record_type,source)`:
++
++- Chỉ Dispatcher/Manager/Administrator; `record_type` là SHD Equipment hoặc
++  SHD PM Plan, source là tên Site/Equipment tương ứng, dài1–140 ký tự.
++- Cần native read và SHD operate trên nguồn và Site liên quan; kiểm association
++  company/customer. Không đọc danh mục native Company/Customer cho caller.
++- Trả `source:{doctype,name}`, `scope:{company,customer,site}`, `site_title`,
++  `owners:[{name,label}]`, `suggested_owner`. Equipment trả owners rỗng. PM dùng
++  cùng helper owner với triage, chỉ users enabled và loại scheduler/report/job.
++- UI chỉ mở lưu sau khi context khớp nguồn hiện tại và owner được chọn hợp lệ.
++  Thay/xóa nguồn xóa field kế thừa, khóa gửi; response cũ không ghi đè lựa chọn
++  mới. Payload khác scope/source bị chặn tại form; server vẫn tái kiểm register.
++
++Không đổi chữ ký `api.execute(register)`, schema, approval, native permissions
++hoặc cơ chế audit/idempotency. Các master khác giữ form riêng hiện có.
+diff --git a/scripts/tests/check_purchase_supply_dialog.cjs b/scripts/tests/check_purchase_supply_dialog.cjs
+index bf94827..a993b6b 100644
+--- a/scripts/tests/check_purchase_supply_dialog.cjs
++++ b/scripts/tests/check_purchase_supply_dialog.cjs
+@@ -13,7 +13,7 @@ function harness(catalog, custody, masters, docs, versionReader) {
+       dialogs.push(this);
+     }
+     async set_value(name,value){if(this.fields_dict[name])this.fields_dict[name].df.default=value;}
+-    get_field(name){return this.fields_dict[name];}
++    get_field(name){if(name==='master_scope_status')return {$wrapper:{text(){}}};return this.fields_dict[name];}
+     get_value(name){return this.fields_dict[name]?.get_value();}
+     get_primary_btn(){return {prop:(key,value)=>{if(key==='disabled')this.primaryDisabled=value;}};}
+     get_values(){return Object.fromEntries(Object.entries(this.fields_dict).map(([k,f])=>[k,f.get_value()]));}
+@@ -26,6 +26,19 @@ function harness(catalog, custody, masters, docs, versionReader) {
+       db:{get_doc:async(type,name)=>{if(docs instanceof Error)throw docs;if(typeof docs==='function')return docs(type,name);return docs?.[name]||{doctype:type,name,revision:7,purchase_order:'authorized-po'};}},
+       ui:{open_dialogs:[],form:{on(){}},Dialog},call:async method=>{calls.push(method);if(typeof method==='object'){if(method.method==='smart_helpdesk.supply_queries.get_supply_status')return {message:docs?.__supply};if(method.method==='smart_helpdesk.stock_queries.get_material_input_context'){if(docs?.__material instanceof Error)throw docs.__material;return {message:typeof docs?.__material==='function'?await docs.__material(method.args):docs?.__material};}if(method.method==='smart_helpdesk.stock_queries.preview_stock_count'){if(docs?.__preview instanceof Error)throw docs.__preview;return {message:typeof docs?.__preview==='function'?await docs.__preview(method.args):docs?.__preview};}if(method.method==='smart_helpdesk.stock_queries.get_stock_count_context'){if(docs?.__stock instanceof Error)throw docs.__stock;return {message:docs?.__stock};}if(method.method.startsWith('smart_helpdesk.quantity_queries.')){if(docs?.__quantity instanceof Error)throw docs.__quantity;return {message:typeof docs?.__quantity==='function'?await docs.__quantity(method.args):docs?.__quantity};}if(method.method==='smart_helpdesk.knowledge_queries.get_authoring_scopes'){if(docs?.__authoring_scopes instanceof Error)throw docs.__authoring_scopes;return {message:docs?.__authoring_scopes||{data:{complete:true,scopes:[{id:'scope1',company:'Co',customer:'Customer',site:'site',site_title:'Site named'}]}}};}if(method.method==='smart_helpdesk.purchase_queries.preview_purchase_preparation'){if(docs?.__prepare instanceof Error)throw docs.__prepare;return {message:typeof docs?.__prepare==='function'?await docs.__prepare(method.args):docs?.__prepare};}if(method.method==='smart_helpdesk.purchase_queries.get_purchase_decision'){if(docs?.__purchase instanceof Error)throw docs.__purchase;return {message:docs?.__purchase};}if(method.method==='smart_helpdesk.finance_queries.get_charge_sources'){if(docs?.__charge_sources instanceof Error)throw docs.__charge_sources;return {message:typeof docs?.__charge_sources==='function'?await docs.__charge_sources(method.args):docs?.__charge_sources};}if(method.method==='smart_helpdesk.finance_queries.preview_charge'){if(docs?.__charge_preview instanceof Error)throw docs.__charge_preview;return {message:typeof docs?.__charge_preview==='function'?await docs.__charge_preview(method.args):docs?.__charge_preview};}if(method.method==='smart_helpdesk.finance_queries.preview_estimate'){if(docs?.__estimate_preview instanceof Error)throw docs.__estimate_preview;return {message:typeof docs?.__estimate_preview==='function'?await docs.__estimate_preview(method.args):docs?.__estimate_preview};}if(method.method==='smart_helpdesk.finance_queries.get_estimate_versions'){if(versionReader)return {message:await versionReader(method.args.estimate)};const d=typeof docs==='function'?await docs('SHD Estimate',method.args.estimate):docs?.[method.args.estimate];return {message:{data:{estimates:d?[{source:{name:d.name,revision:d.revision},lines_valid:true,lines:[{item:'G25',item_name:'Gioang',quantity:'2',rate:'60000',uom:'Cai'}],approval:{is_current:true,within_time:true}}]:[]}}};}if(custody instanceof Error)throw custody;return {message:typeof custody==='function'?custody(method.args.reservation):custody};}return {message:method==='smart_helpdesk.api.master_catalog'?masters:catalog};}}};
+   const source=path.resolve(__dirname,'../../apps/smart_helpdesk/smart_helpdesk/public/js/operations.js');
++  const originalCall=context.frappe.call;
++  context.frappe.call=async method=>{
++    if(method?.method==='smart_helpdesk.workflow_assist.master_context'){
++      calls.push(method);
++      if(docs?.__master instanceof Error)throw docs.__master;
++      return {message:typeof docs?.__master==='function'?await docs.__master(method.args):docs?.__master};
++    }
++    return originalCall(method);
++  };
++  const originalDialog=context.frappe.ui.Dialog;
++  context.frappe.ui.Dialog=class extends originalDialog{
++    constructor(options){super(options);Object.values(this.fields_dict).forEach(field=>field.refresh=()=>{});}
++  };
+   vm.runInNewContext(fs.readFileSync(source,'utf8'),context,{filename:source});
+   return {api:context.window.shd_operations,dialogs,calls,fetches,messages};
+ }
+@@ -307,13 +320,43 @@ async function main(){
+   h=harness([],null,masters);await h.api.openMaster(null);eq(h.dialogs[0].options.title,'Tạo hồ sơ nghiệp vụ');
+   // Integration with develop: PM remains an editable checklist table, while
+   // Knowledge retains its scoped rich-text/facts authoring flow above.
+-  const pmMasters={'SHD PM Plan':[{fieldname:'equipment',fieldtype:'Link',options:'SHD Equipment'},{fieldname:'first_due',fieldtype:'Date'},{fieldname:'interval_days',fieldtype:'Int'},{fieldname:'checklist',fieldtype:'JSON'}]};
+-  h=harness([],null,pmMasters);await h.api.openMaster(null,'SHD PM Plan');form=h.dialogs[0];
++  const masterCommon=[{fieldname:'company',fieldtype:'Link',options:'Company'},{fieldname:'customer',fieldtype:'Link',options:'Customer'},{fieldname:'site',fieldtype:'Link',options:'SHD Site'}];
++  const pmMasters={'SHD PM Plan':[...masterCommon,{fieldname:'equipment',fieldtype:'Link',options:'SHD Equipment'},{fieldname:'first_due',fieldtype:'Date'},{fieldname:'interval_days',fieldtype:'Int'},{fieldname:'checklist',fieldtype:'JSON'},{fieldname:'service_owner',fieldtype:'Link',options:'User'}]};
++  const pmScope={company:'Co',customer:'Customer',site:'site',service_owner:'manager@example.invalid'};
++  const pmContext={source:{doctype:'SHD Equipment',name:'machine'},scope:{company:'Co',customer:'Customer',site:'site'},site_title:'Site',owners:[{name:'manager@example.invalid',label:'Manager'}],suggested_owner:'manager@example.invalid'};
++  h=harness([],null,pmMasters,{__master:pmContext});await h.api.openMaster(null,'SHD PM Plan');form=h.dialogs[0];
++  eq(form.primaryDisabled,true);eq(form.options.fields[0].fieldname,'equipment');
++  for(const name of ['company','customer','site']){eq(form.fields_dict[name].df.fieldtype,'Data');eq(form.fields_dict[name].df.read_only,1);}
++  eq(form.fields_dict.service_owner.df.fieldtype,'Select');
++  await form.set_value('equipment','machine');await form.fields_dict.equipment.df.onchange();eq(form.primaryDisabled,false);
+   eq(form.fields_dict.checklist.df.fieldtype,'Table');eq(form.fields_dict.first_due.df.label,'Ngày bảo trì đầu tiên');
+   eq(form.$wrapper.classes.has('shd-c-command'),false);eq(form.$wrapper.classes.has('shd-readable-dialog'),true);
+-  await form.options.primary_action({equipment:'machine',first_due:'2026-12-13',interval_days:30,checklist:[{label:'Đọc áp suất',min:'không phải số',max:'10'}]});eq(h.fetches.length,0);
+-  await form.options.primary_action({equipment:'machine',first_due:'2026-12-13',interval_days:30,checklist:[{label:'Đọc áp suất',unit:'bar',min:'0',max:'10',idx:1,__islocal:1},{label:'Kiểm tra rò rỉ',min:'',max:''}]});
++  await form.options.primary_action({...pmScope,equipment:'machine',first_due:'2026-12-13',interval_days:30,checklist:[{label:'Đọc áp suất',min:'không phải số',max:'10'}]});eq(h.fetches.length,0);
++  await form.options.primary_action({...pmScope,equipment:'machine',first_due:'2026-12-13',interval_days:30,checklist:[{label:'Đọc áp suất',unit:'bar',min:'0',max:'10',idx:1,__islocal:1},{label:'Kiểm tra rò rỉ',min:'',max:''}]});
+   eq(h.fetches.length,1);eq(JSON.stringify(h.fetches[0].payload.values.checklist),JSON.stringify([{key:'step-1',label:'Đọc áp suất',unit:'bar',min:0,max:10},{key:'step-2',label:'Kiểm tra rò rỉ'}]));
++  // Operational master sources lock inherited scope, ignore late responses and fail closed.
++  const equipmentMasters={'SHD Equipment':[...masterCommon,{fieldname:'equipment_code',fieldtype:'Data'},{fieldname:'model',fieldtype:'Data'},{fieldname:'serial_number',fieldtype:'Data'}]};
++  const scopeFor=name=>({source:{doctype:'SHD Site',name},scope:{company:'Co',customer:'Customer-'+name,site:name},site_title:name,owners:[]});
++  const pending={};
++  h=harness([],null,equipmentMasters,{__master:args=>new Promise(resolve=>pending[args.source]=resolve)});
++  await h.api.openMaster(null,'SHD Equipment');form=h.dialogs[0];
++  eq(form.options.fields[0].fieldname,'site');eq(form.primaryDisabled,true);eq(h.fetches.length,0);
++  await form.set_value('site','A');const first=form.fields_dict.site.df.onchange();
++  await form.set_value('site','B');const second=form.fields_dict.site.df.onchange();
++  pending.B(scopeFor('B'));await second;eq(form.get_value('customer'),'Customer-B');eq(form.primaryDisabled,false);
++  pending.A(scopeFor('A'));await first;eq(form.get_value('customer'),'Customer-B');
++  for(const forged of [{site:'A',company:'Co',customer:'Customer-A'},{site:'B',company:'Other',customer:'Customer-B'}]){
++    await form.options.primary_action(forged);eq(h.fetches.length,0);
++  }
++  await form.set_value('site','');await form.fields_dict.site.df.onchange();
++  eq(form.get_value('company'),'');eq(form.get_value('customer'),'');eq(form.primaryDisabled,true);
++  await form.options.primary_action(scopeFor('B').scope);eq(h.fetches.length,0);
++  for(const failure of [new Error('denied'),{...scopeFor('B'),source:{doctype:'SHD Site',name:'Other'}}]){
++    h=harness([],null,equipmentMasters,{__master:failure});await h.api.openMaster(null,'SHD Equipment');form=h.dialogs[0];
++    await form.set_value('site','B');await form.fields_dict.site.df.onchange();
++    eq(form.primaryDisabled,true);eq(form.get_value('company'),'');
++    await form.options.primary_action(scopeFor('B').scope);eq(h.fetches.length,0);
++  }
+   h=harness([spec('activate',['record_type','name','expected_revision'])]);await h.api.openCommand({doctype:'SHD PM Plan',name:'plan',revision:3,status:'Draft'},null,{command:'activate'});form=h.dialogs[0];
+   eq(form.options.primary_action_label,'Kích hoạt kế hoạch');eq(form.fields_dict.name.df.hidden,1);eq(form.fields_dict.name.df.read_only,1);eq(h.fetches.length,0);
+   h=harness(catalog);await h.api.openCommand({doctype:'SHD Demand',name:'done-demand',status:'Fulfilled',purchase_order:'po'});

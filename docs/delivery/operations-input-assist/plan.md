@@ -68,6 +68,10 @@ thực, lỗi ban đầu cùng giới hạn trong run. Đối chiếu fingerprin
 native trên các clone riêng và HTTP/DOM có phiên đăng nhập thật. Không gán
 HTTP-backed DOM thành browser/ảnh/layout acceptance. Kết quả ở tracker.
 
+Sửa màu tiêu đề ba danh sách M03: kiểm CSS chung/button, đặt màu chữ theo
+scope dòng, giữ nền hover/đã chọn sáng; tăng asset version Ops/Desk. Đối chiếu
+computed style và ảnh Edge ở cả ba tab, hover/chọn và màn390px, chỉ đọc hồ sơ.
+
 ## Đồng bộ Home và module Desk — OI-D08
 
 Theo yêu cầu 12/12, dùng site tổng hợp `shd-test.full-dev.localhost:8002`
@@ -88,3 +92,29 @@ theo CP-D04 với Home Page của OI-D08. Áp helper role khách native, sync
 navigation và restart riêng web `8002`. Kiểm Portal desktop/mobile chỉ đọc,
 Home quản lý, landing/chat và fingerprint dữ liệu; không seed/replay giao
 dịch. Kết quả thực được dẫn từ tracker và run riêng của lần pull.
+
+## Sửa form master M04 theo OI-D09
+
+1. Giữ lỗi gốc của Dispatcher trong run chẩn đoán; không cấp native catalog
+   roles để che lỗi. Thiết bị lấy Site, PM lấy Equipment rồi kế thừa scope.
+2. Thêm endpoint đọc có native read/operate và owner theo cùng policy triage;
+   khóa gửi/clear/response race ở client, giữ command/validation server.
+3. Kiểm native rollback trên site synthetic có sẵn; kiểm thật site phục vụ từ
+   bootstrap.sitename trước khi ghi browser, dùng web có `--site` và cổng riêng.
+   Hostname thử trên cổng8000 đã được chứng minh vẫn phục vụ main; giữ sự cố và
+   hai QA main đã revoke bằng command/audit, không xóa hoặc sửa evidence cũ.
+4. Nghiệm thu MF-01–05 theo từng lớp; ảnh trước/sau ghi và đối chiếu receipts,
+   existing-row hashes. Khôi phục maintenance/scheduler state và dừng helper
+   do tác vụ tạo. Ghi kết quả thật trong tracker và run của lần sửa.
+
+
+## Hàng đợi M02 theo OI-D10
+
+1. Giữ snapshot diff cũ và fingerprints dữ liệu; không seed/migrate/ghi ca.
+2. Thêm optional sort server trước phân trang, mặc định tương thích; dùng status
+   Received hiện có. Controller/CSS M02 có nhãn riêng và loader version riêng.
+3. So mặc định với source cũ tại cùng thời điểm; kiểm newest qua mọi trang,
+   kết hợp status/SLA/search, tập hồ sơ/quyền và Guest. Browser trực tiếp chọn
+   sort/filter, trang2→đổi lựa chọn về1, chi tiết→quay lại, History,390px/M03.
+4. Ghi QV-01–05, source hashes, phạm vi bảo toàn và giới hạn lưu screenshot;
+   cập nhật contract M02, tracker và docs check. Không sửa diff công việc khác.

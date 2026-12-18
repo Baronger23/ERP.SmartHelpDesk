@@ -6,6 +6,63 @@ Status: Active | Scope: whole product | Updated: 2026-12-12
 kế/thứ tự, decision giữ lý do, evidence giữ kết quả từng lần chạy. Cập nhật bảng
 này khi code/check/bằng chứng thay đổi; không tạo status report theo ngày cạnh tranh.
 
+## M03: màu tiêu đề danh sách — 12/12/2026
+
+M03 đã sửa chữ trắng trên nền trắng ở Tác nghiệp KTV/Nghiệm thu/Lịch sử gói
+theo OI-D06/DT-08: đặt foreground của dòng riêng, giữ nền hover/chọn sáng và
+tăng CSS version ở Ops/Desk. [Run chỉ đọc](../evidence/runs/2026-12-12-m03-row-color-001/result.json)
+kiểm ba tab populated, hover/chọn và390px; lưu ảnh thực. Không gửi business
+command, không thay API/quyền; Desk asset được cập nhật nhưng chưa kiểm UI Desk.
+Docs/syntax/diff checks đạt; design lint BLOCKED vì thiếu gói local
+`@google/design.md`, nên run ghi PARTIAL ngoài gate browser DT-08 đã đạt.
+
+## Tech: sidebar cố định và Mới tạo nhất — 12/12/2026
+
+Theo RW-D06, sidebar Tech chuyển fixed theo viewport, nội dung ở cột2 và menu
+mobile giữ dưới topbar. Work thêm Sắp xếp: Lịch bắt đầu giảm dần (default cũ)
+hoặc Mới tạo nhất (creation/name giảm dần trước50); có mốc tạo và nhãn giới
+hạn50. URL giữ sort khi xem chi tiết/quay lại/reload, response muộn không đè
+lựa chọn cuối và lỗi đọc xóa danh sách cũ. Không nới quyền hoặc đổi write API.
+
+[Run chỉ đọc](../evidence/runs/2026-12-12-tech-work-sort-001/result.json):28native
+trên site thử, hai KTV159/84việc, default projection/order và scope đúng,5table
+fingerprint giữ nguyên. Browser main qua alias Tech riêng kiểm default/newest,
+scroll, detail/back/reload, client race/error và1528/710/390/320;13ảnh lưu thật.
+Hai ảnh điều hướng đầu ở schedule không dùng chốt newest; lượt có precondition
+newest xác nhận đúng nguồn/sort. Không business command/seed/migrate hoặc đổi
+role/data. Không full Tech lifecycle/accessibility/server outage acceptance.
+
+## Sửa khoảng trống phía trên login — 12/12/2026
+
+Đã bỏ `padding-top:60px` của wrapper native riêng khi có layout login và tăng
+CSS version; không đổi auth/form hoặc layout Ops/Tech. [Run chỉ đọc](../evidence/runs/2026-12-12-login-spacing-001/result.json)
+đo top60→0, desktop1451×690 hết phần cuộn thừa60px,390/320px không overflow
+ngang. Ba ảnh sau sửa lưu thật, một ảnh tab người dùng đã chuyển Tech được
+loại khỏi acceptance. Không đăng nhập/gửi form, không có business commands;
+chưa suy full responsive/accessibility hoặc auth regression từ lát CSS này.
+
+## M02: mới tiếp nhận và mới tạo nhất — 12/12/2026
+
+[OI-D10](../decisions/operations-input-assist.md) triển khai trên nhánh
+`codex/m02-queue-views`, site `shd.localhost:8000`. M02 thêm sort Mới tạo nhất
+trên toàn query trước phân trang, status Received tách khỏi SLA, dropdown theo
+đúng hạng SLA và mã/thời điểm tạo trên mỗi dòng. Mặc định Ưu tiên SLA giữ nguyên;
+không seed, migrate hoặc gửi business command. Các loader chỉ đổi asset URL M02.
+
+[Run thực](../evidence/runs/2026-12-12-m02-queue-views-001/result.json)
+ghi 29/29 native checks,5 đối chiếu chính xác output cũ ở fixed time,11 bước
+browser đọc/lọc/phân trang/tìm/chi tiết/History/mobile/M03. Ca mới
+`st4g735599` lên đầu khi chọn newest; Received có19 ca. Scope theo3actor và
+Guest giữ nguyên;57/58 bảng fingerprint không đổi, gồm nghiệp vụ/SLA/kho/GL/
+quyền. Bảng User đổi trong phiên hoạt động, không có row-level baseline nên
+không khẳng định nguyên nhân hoặc toàn database bất biến.
+
+Ảnh thực đã capture qua Edge ở nền;2file JPEG được lưu. Export các ảnh PNG
+còn lại bị giới hạn đường dẫn/payload công cụ; `steps.json` nêu thiếu file,
+không gọi bộ báo cáo ảnh đầy đủ. Không full M01–M10 hoặc giao dịch ghi; M03
+smoke và default-API parity là phạm vi hồi quy. Giữ mọi diff công việc khác;
+chưa commit/push/merge. Để demo chọn Received + Mới tạo nhất trên M02.
+
 ## Ứng dụng theo vai trò — Customer, Tech, Ops
 
 **Đồng bộ quyền theo RW-D05 — đã áp dụng trên site8002.** KTV thuần chỉ vào
@@ -166,6 +223,61 @@ Kiểm browser ở đường đăng nhập, `/desk` và workspace SHD được g
 run này. Probe HTTP của lượt nạp trước chưa phát hiện được vòng chuyển trang
 JavaScript ở `/desk`. Kết nối Edge MCP không phản hồi nên dùng phiên Edge thử
 riêng qua Playwright; giới hạn điều khiển tab hiện có được giữ trong evidence.
+
+## Đồng bộ develop và chạy local — 12/12/2026
+
+Đã pull fast-forward `develop` từ `2bbbc4a` lên `e63fa17` (13 commit), bao gồm
+portal tại `4fd4bd5`; working tree trước tác vụ sạch. Nhánh làm việc local
+`codex/develop-local-start-2026-12-12` giữ source sản phẩm đúng bản develop,
+chỉ thêm hướng dẫn vận hành và [bằng chứng lần chạy](../evidence/runs/2026-12-12-develop-local-start-001/result.json).
+
+Bench WSL/site `shd.localhost:8000` được dùng lại; đã backup DB/public/private
+files, cài lại editable app, migrate metadata/Page roles, build assets và xóa
+cache. Không dựng lại site hoặc seed. Đăng nhập chung `/login`, vận hành `/ops`,
+kỹ thuật `/tech`, khách `/customer`; Desk cũ chuyển về khu vực theo vai trò.
+README hằng ngày đã cập nhật route và lệnh cập nhật site hiện có.
+
+Native/HTTP smoke đạt **591 checks**: 39 actor native phủ tám AIS role,
+đăng nhập HTTP bảy vai trò có credential tổng hợp hiện có, mười module cho
+quản lý, route từ chối, bootstrap, legacy redirect và 24 asset. Reviewer đã
+kiểm native; không có credential riêng cho HTTP, không đặt lại mật khẩu.
+23 Python tests, 414 form, 23 display, 54 navigation, 14 knowledge-family,
+10 async-price checks và syntax 22 JS thay đổi đạt; checker31tài liệu đạt.
+Lỗi reporter ghi HTTP200 đè trường PASS của24asset đã sửa từ kết quả request
+gốc, giữ file ban đầu; không phải lỗi sản phẩm và không chạy lại giao dịch.
+
+58/59 fingerprint không đổi, gồm toàn bộ SHD/kho/kế toán/auth/identity đã chụp.
+`Has Role` thay đổi đúng Page policy:11 assignment thêm,15 bỏ; đối chiếu backup
+cho thấy **User role assignments giữ nguyên**. Kết nối Edge bằng MCP autoConnect
+hai lần và endpoint WebSocket của cùng phiên đều timeout; browser/screenshot
+giữ **BLOCKED**, không suy UI UAT hoặc production PASS từ native/HTTP. Runtime
+đang phục vụ, run tổng thể PARTIAL vì thiếu lớp browser; không commit/push.
+
+## Finding Dispatcher tạo thiết bị/kế hoạch PM — 12/12/2026
+
+[Lượt chẩn đoán](../evidence/runs/2026-12-12-dispatcher-master-diagnosis-001/result.json)
+tái hiện trên Edge hiện có bằng `demo.ops.dispatch.1@example.invalid`: cả hai
+form M04 gọi native `search_link` cho Company khi mở, nhận403. Tài khoản có
+quyền register hai loại hồ sơ qua command nhưng không có native Company/Customer
+read/select. `openMaster` đang giữ hai field Link native từ COMMON nên UI không
+khớp quyền nghiệp vụ. Đây là gap của form chưa được phủ bởi smoke chỉ đọc trước.
+
+**Đã sửa và kiểm các luồng mục tiêu** theo OI-D09 trong
+[run sửa](../evidence/runs/2026-12-12-dispatcher-master-fix-001/result.json).
+Thiết bị chọn Site rồi kế thừa company/customer; PM chọn Equipment rồi kế
+thừa scope và owner có quyền. Không cấp native Company/Customer/User Read.
+Context kiểm native read/operate, UI clear/lock/race, command giữ validation
+và idempotency.24 native rollback,442 form và23Python đạt; browser tạo thiết
+bị Active/PM Draft (giữ ngưỡng0) trên đúng site thử/cổng8014,51table existing
+rows giữ nguyên. Native-only tests không thay browser acceptance.
+
+Giữ sự cố **FAIL site isolation ở lượt đầu**: alias thử trên8000 thực tế phục
+vụ main, tạo Equipment `t2u5r5ntfk` và PM `tjos8vrpjp`. Cả hai đã Revoked bằng
+command có audit; không xóa history hoặc nới quyền.8table kho/kế toán/auth/
+roles giữ nguyên khi thu hồi. Lượt cuối kiểm bootstrap.sitename trước gửi,
+dùng web `--site` riêng; maintenance site thử đã hoàn trả và helper đã dừng.
+Run tổng thể PARTIAL do sự cố vận hành được giữ, functionality mục tiêu PASS;
+không full M04/realtime/mobile UAT hoặc commit/push. Main8000 tiếp tục phục vụ.
 
 ## Rà soát nhập liệu M02/M03/M04/M08 — 11/12/2026
 

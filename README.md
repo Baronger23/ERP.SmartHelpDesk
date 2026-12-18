@@ -47,12 +47,18 @@ worker. Lệnh `bench serve` chỉ bật web, không thay cho toàn bộ nhóm p
 
 **3. Mở Edge và truy cập:**
 
-- [Smart Helpdesk cho nhân viên](http://shd.localhost:8000/desk/smart-helpdesk).
+- [Không gian vận hành](http://shd.localhost:8000/ops).
+- [Công việc, trợ lý và tri thức cho kỹ thuật viên](http://shd.localhost:8000/tech).
 - [Cổng khách hàng](http://shd.localhost:8000/customer).
-- Mở thẳng [M02](http://shd.localhost:8000/desk/shd-intake),
-  [M03](http://shd.localhost:8000/desk/shd-dispatch),
-  [M04](http://shd.localhost:8000/desk/shd-maintenance) hoặc
-  [M08](http://shd.localhost:8000/desk/shd-kpi).
+- Mở thẳng [M02](http://shd.localhost:8000/ops?module=M02),
+  [M03](http://shd.localhost:8000/ops?module=M03),
+  [M04](http://shd.localhost:8000/ops?module=M04) hoặc
+  [M08](http://shd.localhost:8000/ops?module=M08), theo quyền tài khoản.
+
+[Đăng nhập chung](http://shd.localhost:8000/login) tự chuyển đến khu vực theo
+vai trò. Quản lý vào Tech và có nút chuyển sang vận hành; kỹ thuật viên thuần
+chỉ dùng Tech. URL Desk cũ chuyển về khu vực được phép. Không cần đặt lại tài
+khoản hoặc nạp demo để dùng giao diện mới.
 
 Đăng nhập bằng tài khoản và mật khẩu đang dùng trên site; không đặt lại mật
 khẩu để khởi động. Các site thử `shd-test.*` là dữ liệu riêng, không phải site chính.
@@ -80,6 +86,31 @@ liệu. Không cần chạy lại `new-site`, `install-app`, seed demo hay runne
   bench --site shd.localhost clear-cache
   bench start
   ```
+
+### Sau khi pull bản cập nhật trên site hiện có
+
+Trong thư mục Bench ở Ubuntu, sao lưu trước rồi đồng bộ app/metadata và assets:
+
+```bash
+bench --site shd.localhost backup --with-files
+env/bin/pip install -e apps/smart_helpdesk
+bench --site shd.localhost migrate
+bench build --app smart_helpdesk
+bench --site shd.localhost clear-cache
+bench --site shd.localhost clear-website-cache
+```
+
+Nếu Bench đã chạy, dùng lại phiên đó và tải lại trang. Nếu chưa chạy, dùng bước
+khởi động ở trên. `migrate` đồng bộ cả Page roles của bản mới; không chạy
+`new-site`, seed hoặc runner dựng lại site để cập nhật. Bằng chứng local và
+giới hạn kiểm gần nhất nằm trong [delivery tracker](docs/delivery/README.md).
+
+Khi kiểm trên site thử, đổi hostname ở cổng8000 chưa bảo đảm đổi site: phiên
+web hiện tại đã được xác nhận vẫn phục vụ `shd.localhost` qua alias thử. Dùng
+web riêng có `bench --site shd-test.<tên>.localhost serve --port <cổng-trống>`
+và đối chiếu `workspace_api.bootstrap().sitename`/`frappe.boot.sitename` trước
+khi ghi. Giữ scheduler site thử tắt và hoàn trả maintenance sau kiểm; chỉ dừng
+web kiểm thử do tác vụ tạo, không dừng Bench chính.
 
 ### Cài mới Bench và site
 
@@ -116,7 +147,7 @@ bench --site shd.localhost migrate
 bench start
 ```
 
-Mở [workspace Smart Helpdesk](http://shd.localhost:8000/desk/smart-helpdesk),
+Mở [Smart Helpdesk](http://shd.localhost:8000/app-entry),
 đăng nhập `Administrator` bằng mật khẩu đã đặt lúc tạo site (`admin` chỉ là
 giá trị trong ví dụ cài mới ở trên), dùng **Tạo hồ sơ** và **Thao tác nghiệp vụ**.
 Cài đặt xong, bench có các DocType SHD gồm Agent Run/Step/Checkpoint/Proposal/Approval/Receipt/Draft và Knowledge Generation/Chunk, workspace Smart Helpdesk và 8 vai trò AIS.
