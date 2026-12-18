@@ -146,11 +146,11 @@ def master_catalog():
 
 @frappe.whitelist(methods=["POST"])
 def sla_queue(status=None, customer=None, site=None, owner=None, priority=None,
-              sla_status=None, search=None, page=1, page_length=20):
+              sla_status=None, search=None, page=1, page_length=20, sort_order="sla"):
     from smart_helpdesk.sla import get_sla_queue
     return get_sla_queue(status=status, customer=customer, site=site, owner=owner,
                          priority=priority, sla_status=sla_status, search=search,
-                         page=page, page_length=page_length)
+                         page=page, page_length=page_length, sort_order=sort_order)
 
 
 @frappe.whitelist(methods=["POST"])

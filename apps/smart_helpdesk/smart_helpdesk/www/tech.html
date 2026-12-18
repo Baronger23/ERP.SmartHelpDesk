@@ -1,4 +1,5 @@
 {% extends "templates/includes/workspace_shell.html" %}
+{% block workspace_class %}shd-tech-app{% endblock %}
 {% block area_label %}Kỹ thuật & quản lý{% endblock %}
 {% block workspace_nav %}
 {% for key, label in [('work','Công việc'),('assistant','Trợ lý nghiệp vụ'),('knowledge','Tri thức kỹ thuật')] %}
@@ -19,5 +20,5 @@
 {% elif view == 'assistant' %}<script src="/assets/smart_helpdesk/js/agent.js?v=5.1"></script>
 {% elif view == 'knowledge' %}<script src="/assets/smart_helpdesk/js/knowledge.js?v=4.2"></script>
 {% elif manager_work %}{% include "templates/includes/ops_assets.html" %}
-{% else %}<script src="/assets/smart_helpdesk/js/work.js?v=7"></script>{% endif %}
+{% else %}<script src="/assets/smart_helpdesk/js/work.js?v=8"></script>{% endif %}
 {% endblock %}

@@ -355,6 +355,10 @@ gần hành động liên quan. Giữ liên kết ca/máy và trạng thái khi 
 
 ### 5.2. Từng form và thao tác
 
+Các dòng chọn công việc ở Tác nghiệp KTV/Nghiệm thu/Lịch sử gói có chữ tối
+`#0f172a` trên nền trắng; hover nền `#f8fafc`, đã chọn nền `#eff6ff`.
+Foreground khai báo trên dòng riêng để không kế thừa chữ trắng của nút chính.
+
 | Form / thao tác | Đề xuất | Điều bắt buộc giữ |
 |---|---|---|
 | Phân công / đổi KTV / đổi lịch — browser UX03-01 | Tên công việc ở header; chọn KTV theo tên/kỹ năng; đề xuất người/slot trước, chỉnh tay trong cùng panel. Một nút Xác nhận; precheck tóm tắt cạnh nút, chi tiết mở thêm | KTV, required_skill, giờ đầu/cuối, expected_revision; server kiểm kỹ năng/booking/vật tư lại khi ghi |
@@ -568,3 +572,25 @@ cũ tiếp tục giữ layout/data của nó; route cũ chuyển một lần san
 Page đã có trong boot permissions. Site chưa sync Page dùng landing cũ tới
 khi app được migrate; source dùng chung vẫn có nhánh tương thích này.
 Các tiêu chí DS trong acceptance giữ điều kiện kiểm và giới hạn thực tế.
+
+## Form thiết bị/kế hoạch PM — OI-D09
+
+Thiết bị chọn địa điểm trước rồi kế thừa company/customer chỉ đọc. PM chọn
+thiết bị trước rồi kế thừa company/customer/site; owner là danh sách có quyền
+trên nguồn. Không mở Link Company/Customer/User native trong hai form này.
+
+POST `smart_helpdesk.workflow_assist.master_context(record_type,source)`:
+
+- Chỉ Dispatcher/Manager/Administrator; `record_type` là SHD Equipment hoặc
+  SHD PM Plan, source là tên Site/Equipment tương ứng, dài1–140 ký tự.
+- Cần native read và SHD operate trên nguồn và Site liên quan; kiểm association
+  company/customer. Không đọc danh mục native Company/Customer cho caller.
+- Trả `source:{doctype,name}`, `scope:{company,customer,site}`, `site_title`,
+  `owners:[{name,label}]`, `suggested_owner`. Equipment trả owners rỗng. PM dùng
+  cùng helper owner với triage, chỉ users enabled và loại scheduler/report/job.
+- UI chỉ mở lưu sau khi context khớp nguồn hiện tại và owner được chọn hợp lệ.
+  Thay/xóa nguồn xóa field kế thừa, khóa gửi; response cũ không ghi đè lựa chọn
+  mới. Payload khác scope/source bị chặn tại form; server vẫn tái kiểm register.
+
+Không đổi chữ ký `api.execute(register)`, schema, approval, native permissions
+hoặc cơ chế audit/idempotency. Các master khác giữ form riêng hiện có.

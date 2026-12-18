@@ -4,11 +4,11 @@
 {% block banner %}{% endblock %}
 {% block style %}
 <link rel="stylesheet" href="/assets/smart_helpdesk/css/staff_workspace.css?v=1.5">
-<link rel="stylesheet" href="/assets/smart_helpdesk/css/workspaces.css?v=2">
+<link rel="stylesheet" href="/assets/smart_helpdesk/css/workspaces.css?v=3">
 <link rel="stylesheet" href="/assets/smart_helpdesk/css/agent_chat.css?v=1">
 {% endblock %}
 {% block content %}
-<div class="shd-workspace shd-web-app" lang="vi" data-ops-access="{{ 1 if workspace_access.ops else 0 }}">
+<div class="shd-workspace shd-web-app {% block workspace_class %}{% endblock %}" lang="vi" data-ops-access="{{ 1 if workspace_access.ops else 0 }}">
 <a class="shd-skip" href="#shd-main">Đến nội dung chính</a>
 <aside class="shd-sidebar" id="workspace-nav">
   <a class="shd-brand" href="/app-entry"><span class="shd-brand-mark" aria-hidden="true">AIS</span><strong>Smart HelpDesk</strong></a>

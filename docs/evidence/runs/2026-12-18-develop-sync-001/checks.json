@@ -1,0 +1,346 @@
+{
+  "started_at": "2026-12-18T10:43:39.099491+07:00",
+  "finished_at": "2026-12-18T10:43:55.451013+07:00",
+  "code_ref": {
+    "base_sha": "99fdfab8812bb9cdbd633313ca1d66a956c3bcea",
+    "branch": "codex/agent-planning",
+    "merge_head": "ecc4de07de5bab299d484a4a86a46965fe7c301c",
+    "dirty": true,
+    "file_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/agent_api.py": "ce71521a9008f6740131297dd686519a9ec611b1c41f1073f78e151bad271d2a",
+      "apps/smart_helpdesk/smart_helpdesk/agent_runtime.py": "c428c4f6b8247c81d6a5d9a43eabf355c474e1d1a4be5f9c1153e43a1c757e05",
+      "apps/smart_helpdesk/smart_helpdesk/agent_planner.py": "5cfa601eebec96d58132b3327e6510ffb544c48a4eef340c429844865c4c10ce",
+      "apps/smart_helpdesk/smart_helpdesk/agent_guard.py": "dde5bce8022a7f6ae96c5962b3c479b7ce418b9ca26414c292a77575cac1f0dd",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js": "b938670703919d3b8e621b30a29ddd12ece5e1723f728b306c51ccf044cec1c1",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/ops.js": "49adc9a2bfe430d64ae906a97e18d79b1c36d5771b46c3d15c35328460460717",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/delivery.js": "f4fdfb23b1cd03f5ed969f50cd84894c0da3d2792670449ce2c33a087c44eac8",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/work.js": "817f431b11bdf611b68c147f629276bb230cca29b1d7c05a3b0ba1d12b922361",
+      "apps/smart_helpdesk/smart_helpdesk/stock_queries.py": "d076818d05002ecc4abbe51b8d2eb26ab99bcdb01a04870835321d5aff9cef89",
+      "apps/smart_helpdesk/smart_helpdesk/workflow_assist.py": "d635412eb3b46abaae5946296a7cbdef57b14120fd01874c655987aacb39f0b6",
+      "apps/smart_helpdesk/smart_helpdesk/sla.py": "73ba557dd74b657cd561d646405ad6510ae5688bb43e133b4caf3ab43b8616ff",
+      "apps/smart_helpdesk/smart_helpdesk/www/tech.html": "e2fa6d522825af291d5cbeece802a6b4105d431ab65f3a91a83ff661838212be"
+    },
+    "staged_tree_sha": "6f419348e5828955eccfe0d569a21819df42bb94"
+  },
+  "commands": [
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "output": "Documentation checks passed: 32 managed documents; manifest, local paths, authorities and redirects valid.\nScope: adopted legacy files checked for existence only; no remote URL, heading-anchor or runtime verification.",
+      "log_ref": "checks.json#/commands/0/output"
+    },
+    {
+      "command": "wsl.exe -d Ubuntu -u frappe -- /home/frappe/frappe-bench/env/bin/python -m unittest smart_helpdesk.tests.test_agent_planner smart_helpdesk.tests.test_bedrock",
+      "exit_code": 0,
+      "output": "......................................................\n----------------------------------------------------------------------\nRan 54 tests in 0.323s\n\nOK",
+      "log_ref": "checks.json#/commands/1/output"
+    },
+    {
+      "command": "node scripts/tests/check_material_plan_warehouses.cjs",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"cases\":15,\"layer\":\"offline async picker and payload guards\",\"limitations\":\"Not native or browser acceptance\"}",
+      "log_ref": "checks.json#/commands/2/output"
+    },
+    {
+      "command": "node scripts/tests/check_purchase_supply_dialog.cjs",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"layer\":\"offline JS forms\",\"checks\":442,\"limitations\":\"Mocked schema/default/menu and payload adapter; no live HTTP, native permission or DB writes.\"}",
+      "log_ref": "checks.json#/commands/3/output"
+    },
+    {
+      "command": "wsl.exe -d Ubuntu -u frappe -- /home/frappe/frappe-bench/env/bin/python -",
+      "exit_code": 0,
+      "output": "{\"m02_queue\": {\"success\": true, \"count\": 29, \"checks\": [{\"id\": \"nonempty-multi-page-positive-control\", \"passed\": true}, {\"id\": \"same-total-and-summary\", \"passed\": true}, {\"id\": \"same-visible-facts\", \"passed\": true}, {\"id\": \"global-newest-before-pagination\", \"passed\": true}, {\"id\": \"no-duplicates-across-pages\", \"passed\": true}, {\"id\": \"explicit-default-compatible\", \"passed\": true}, {\"id\": \"rpc-forwards-new-sort\", \"passed\": true}, {\"id\": \"original-sla-group-order\", \"passed\": true}, {\"id\": \"private-sort-key-not-returned\", \"passed\": true}, {\"id\": \"sla-received-state-only\", \"passed\": true}, {\"id\": \"sla-combined-filters\", \"passed\": true}, {\"id\": \"sla-search-with-filter\", \"passed\": true}, {\"id\": \"newest-received-state-only\", \"passed\": true}, {\"id\": \"newest-combined-filters\", \"passed\": true}, {\"id\": \"newest-search-with-filter\", \"passed\": true}, {\"id\": \"AIS Dispatcher-actor-exists\", \"passed\": true}, {\"id\": \"AIS Dispatcher-same-authorized-set\", \"passed\": true}, {\"id\": \"AIS Dispatcher-same-authorized-facts\", \"passed\": true}, {\"id\": \"AIS Customer Portal-actor-exists\", \"passed\": true}, {\"id\": \"AIS Customer Portal-same-authorized-set\", \"passed\": true}, {\"id\": \"AIS Customer Portal-same-authorized-facts\", \"passed\": true}, {\"id\": \"AIS Field Technician-actor-exists\", \"passed\": true}, {\"id\": \"AIS Field Technician-same-authorized-set\", \"passed\": true}, {\"id\": \"AIS Field Technician-same-authorized-facts\", \"passed\": true}, {\"id\": \"reject-invalid-sort-creation desc\", \"passed\": true}, {\"id\": \"reject-invalid-sort-\", \"passed\": true}, {\"id\": \"reject-invalid-sort-oldest\", \"passed\": true}, {\"id\": \"reject-invalid-sort-None\", \"passed\": true}, {\"id\": \"guest-still-denied\", \"passed\": true}], \"failures\": []}, \"tech_work\": {\"success\": true, \"count\": 28, \"checks\": {\"demo.ops.tech.01-newest-global-order\": true, \"demo.ops.tech.01-default-order-preserved\": true, \"demo.ops.tech.01-default-projection-preserved\": true, \"demo.ops.tech.01-newest-creation-present\": true, \"demo.ops.tech.01-bounded\": true, \"demo.ops.tech.01-same-assigned-source-set\": true, \"demo.ops.tech.01-invalid-sort-'bad'\": true, \"demo.ops.tech.01-invalid-sort-'creation desc; DROP TABLE'\": true, \"demo.ops.tech.01-invalid-sort-None\": true, \"demo.ops.tech.01-invalid-sort-[]\": true, \"demo.ops.tech.01-invalid-sort-{}\": true, \"demo.ops.tech.02-newest-global-order\": true, \"demo.ops.tech.02-default-order-preserved\": true, \"demo.ops.tech.02-default-projection-preserved\": true, \"demo.ops.tech.02-newest-creation-present\": true, \"demo.ops.tech.02-bounded\": true, \"demo.ops.tech.02-same-assigned-source-set\": true, \"demo.ops.tech.02-invalid-sort-'bad'\": true, \"demo.ops.tech.02-invalid-sort-'creation desc; DROP TABLE'\": true, \"demo.ops.tech.02-invalid-sort-None\": true, \"demo.ops.tech.02-invalid-sort-[]\": true, \"demo.ops.tech.02-invalid-sort-{}\": true, \"test-covers-more-than-50-assigned\": true, \"non-technician-denied-Guest\": true, \"non-technician-denied-Administrator\": true, \"non-technician-denied-demo.ops.dispatch.1@example.invalid\": true, \"non-technician-denied-demo.ops.customer.01@example.invalid\": true, \"read-only-preservation\": true}, \"failures\": []}}",
+      "log_ref": "checks.json#/commands/4/output"
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 0,
+      "output": "",
+      "log_ref": "checks.json#/commands/5/output"
+    }
+  ],
+  "syntax": [
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/agent_api.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/agent_chat.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/agent_guard.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/agent_planner.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/agent_runtime.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/api.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/assistant.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/hooks.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/public/js/agent.js",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/public/js/delivery.js",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/public/js/modules/intake.js",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/public/js/ops.js",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/public/js/work.js",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/sla.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_finance/shd_finance.js",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_intake/shd_intake.js",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_knowledge_catalog/shd_knowledge_catalog.js",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_materials/shd_materials.js",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_purchasing/shd_purchasing.js",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/stock_queries.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/tests/agent_protocol.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/tests/test_agent_planner.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/tests/test_b02_queue_views.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/tests/test_bedrock.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/tests/test_tech_work_sort.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/workflow_assist.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "apps/smart_helpdesk/smart_helpdesk/workspaces.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/runs/2026-12-12-ai-demo-preparation-001/browser-harness.cjs",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/runs/2026-12-12-ai-demo-rehearsal-001/provenance.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/runs/2026-12-12-chat-stock-action-001/snapshot.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/runs/2026-12-12-desk-sidebar-wrap-001/browser-harness.cjs",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/runs/2026-12-12-desk-sidebar-wrap-001/source/hooks.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/runs/2026-12-12-develop-local-start-001/harness/role_preservation.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/runs/2026-12-12-develop-local-start-001/harness/runtime_smoke.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/runs/2026-12-12-develop-local-start-001/harness/runtime_snapshot.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/runs/2026-12-12-dispatcher-master-diagnosis-001/native_probe.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/runs/2026-12-12-dispatcher-master-fix-001/native_checks.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/runs/2026-12-12-dispatcher-master-fix-001/retire_qa_records.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/runs/2026-12-12-dispatcher-master-fix-001/verify_browser_records.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/runs/2026-12-12-dispatcher-master-fix-001/verify_isolated_browser.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/runs/2026-12-12-knowledge-source-navigation-001/shd_source_nav_after.cjs",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/runs/2026-12-12-knowledge-source-navigation-001/shd_source_nav_before.cjs",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/runs/2026-12-12-tech-work-sort-001/native_check.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "docs/evidence/runs/2026-12-17-agent-demo-retest-001/generate_fixtures.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "scripts/setup/create_ai_video_sources.py",
+      "language": "Python",
+      "exit_code": 0
+    },
+    {
+      "path": "scripts/tests/check_agent_chat.cjs",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "scripts/tests/check_agent_ui.cjs",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "scripts/tests/check_material_plan_warehouses.cjs",
+      "language": "JS",
+      "exit_code": 0
+    },
+    {
+      "path": "scripts/tests/check_purchase_supply_dialog.cjs",
+      "language": "JS",
+      "exit_code": 0
+    }
+  ],
+  "http": [
+    {
+      "route": "/login",
+      "status": 200,
+      "bytes": 29622
+    },
+    {
+      "route": "/assets/smart_helpdesk/js/agent.js?v=5.1",
+      "status": 200,
+      "bytes": 17956,
+      "matches_checkout": true
+    },
+    {
+      "route": "/assets/smart_helpdesk/js/operations.js",
+      "status": 200,
+      "bytes": 444701,
+      "matches_checkout": true
+    },
+    {
+      "route": "/assets/smart_helpdesk/js/delivery.js",
+      "status": 200,
+      "bytes": 34067,
+      "matches_checkout": true
+    },
+    {
+      "route": "/assets/smart_helpdesk/js/work.js?v=8",
+      "status": 200,
+      "bytes": 14780,
+      "matches_checkout": true
+    }
+  ]
+}

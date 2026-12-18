@@ -4,9 +4,9 @@
     '': 'Tất cả ca đang mở',
     overdue_response: 'Trễ phản hồi',
     overdue_restoration: 'Trễ khôi phục',
-    on_wait: 'Đang chờ theo SLA',
     due_soon: 'Sắp đến hạn',
     missing_deadline: 'Chưa có hạn SLA',
+    on_wait: 'Đang chờ theo SLA',
     on_track: 'Trong hạn'
   };
   const featured = ['', 'overdue_response', 'overdue_restoration', 'on_wait'];
@@ -33,6 +33,8 @@
       this.modeSearch = {open: '', history: ''};
       this.historyStatus = '';
       this.sla = '';
+      this.openStatus = '';
+      this.sortOrder = 'sla';
       this.search = '';
       this.loadRevision = 0;
       this.detailRevision = 0;
@@ -59,13 +61,28 @@
             <section class="m02-panel m02-queue">
               <div class="m02-filters">
                 <input class="form-control m02-search" type="search" placeholder="Tìm mã ca, nội dung, khách hàng…" aria-label="Tìm yêu cầu">
-                <select class="form-control m02-sla" aria-label="Lọc theo SLA">${Object.entries(slaLabels).map(([key, label]) =>
-                  `<option value="${key}">${label}</option>`).join('')}</select>
+                <label class="m02-filter m02-open-filter"><span>Tiếp nhận</span>
+                  <select class="form-control m02-open-status" aria-label="Lọc theo tiếp nhận">
+                    <option value="">Tất cả trạng thái tiếp nhận</option>
+                    <option value="Received">Mới tiếp nhận — chưa phân loại</option>
+                  </select>
+                </label>
+                <label class="m02-filter m02-open-filter"><span>Tình trạng SLA</span>
+                  <select class="form-control m02-sla" aria-label="Lọc theo SLA">${Object.entries(slaLabels).map(([key, label]) =>
+                    `<option value="${key}">${label}</option>`).join('')}</select>
+                </label>
+                <label class="m02-filter m02-open-filter"><span>Sắp xếp</span>
+                  <select class="form-control m02-sort" aria-label="Sắp xếp yêu cầu">
+                    <option value="sla">Ưu tiên SLA</option>
+                    <option value="newest">Mới tạo nhất</option>
+                  </select>
+                </label>
                 <select class="form-control m02-history-status" aria-label="Trạng thái trong lịch sử" hidden>
                   <option value="">Tất cả trạng thái</option>
                   ${Object.entries(historyStatuses).map(([value, label]) => `<option value="${value}">${label}</option>`).join('')}
                 </select>
               </div>
+              <p class="m02-filter-help"></p>
               <p class="m02-feedback" role="status"></p>
               <div class="m02-items"></div>
               <div class="m02-pagination" hidden>
@@ -79,6 +96,12 @@
       this.root.on('click', '[data-sla]', e => this.filter(e.currentTarget.dataset.sla));
       this.root.on('click', '[data-view]', e => this.showMode(e.currentTarget.dataset.view));
       this.root.on('change', '.m02-sla', e => this.filter(e.target.value));
+      this.root.on('change', '.m02-open-status, .m02-sort', e => {
+        if (e.target.matches('.m02-open-status')) this.openStatus = e.target.value;
+        else this.sortOrder = e.target.value;
+        this.page = 1;
+        this.load();
+      });
       this.root.on('change', '.m02-history-status', e => {
         this.historyStatus = e.target.value;
         this.page = 1;
@@ -151,7 +174,8 @@
       if (this.mode === 'open') {
         const {message} = await frappe.call({
           method: 'smart_helpdesk.api.sla_queue',
-          args: {sla_status: this.sla, search: this.search, page: this.page, page_length: pageLength},
+          args: {status: this.openStatus, sort_order: this.sortOrder,
+            sla_status: this.sla, search: this.search, page: this.page, page_length: pageLength},
           silent: true
         });
         return message;
@@ -175,7 +199,10 @@
       const history = this.mode === 'history';
       const feedback = this.root.find('.m02-feedback');
       feedback.text('Đang tải yêu cầu…');
-      this.root.find('.m02-cards, .m02-sla').prop('hidden', history);
+      this.root.find('.m02-cards, .m02-open-filter, .m02-filter-help').prop('hidden', history);
+      this.root.find('.m02-filter-help').text(this.sortOrder === 'newest'
+        ? 'Mới tạo nhất lên đầu. Bộ lọc tiếp nhận và SLA được kết hợp; chưa có hạn không có nghĩa là trong hạn.'
+        : 'Ưu tiên SLA: trễ phản hồi → trễ khôi phục → sắp đến hạn → chưa có hạn → đang chờ → trong hạn. Chờ vẫn có thể quá hạn.');
       this.root.find('.m02-history-status').prop('hidden', !history);
       this.root.find('.m02-panel-heading h3').text(history ? 'Lịch sử yêu cầu' : 'Yêu cầu dịch vụ');
       this.root.find('[data-view]').each((_, el) => el.setAttribute('aria-pressed', String(el.dataset.view === this.mode)));
@@ -202,7 +229,7 @@
         this.root.find('[data-sla]').each((_, el) => {
           $(el).find('strong').text(data.summary?.[el.dataset.sla || 'total'] ?? 0);
         });
-        const emptyMessage = this.search || (history ? this.historyStatus : this.sla) ? 'Chưa có yêu cầu khớp bộ lọc.' :
+        const emptyMessage = this.search || (history ? this.historyStatus : this.sla || this.openStatus) ? 'Chưa có yêu cầu khớp bộ lọc.' :
           history ? 'Chưa có yêu cầu trong lịch sử.' : 'Chưa có yêu cầu đang mở.';
         feedback.text(data.items.length ? (history ? '' : `${data.total_count} yêu cầu`) : emptyMessage);
         const hasNext = history ? data.hasMore : this.page < pages;
@@ -264,7 +291,8 @@
         item.time_remaining_restoration_min != null ? ['Hạn khôi phục', shd_operations.ui.time(item.restoration_due)] : [];
       return `<button type="button" class="m02-record" data-request="${esc(item.request)}" aria-pressed="${item.request === this.selected}">
         <span class="m02-row-title"><strong>${esc(item.subject || 'Yêu cầu dịch vụ')}</strong>
-          <small>${[this.equipment.get(item.equipment),this.locations.get(item.site)].filter(Boolean).map(esc).join(' · ') || esc(item.customer || '')}</small></span>
+          <small>${[this.equipment.get(item.equipment),this.locations.get(item.site)].filter(Boolean).map(esc).join(' · ') || esc(item.customer || '')}</small>
+          <small><code>${esc(item.request)}</code>${item.created_at ? ` · Tạo lúc ${esc(shd_operations.ui.time(item.created_at))}` : ''}</small></span>
         <span class="m02-row-status">${item.sla_status
           ? badge(slaLabels[item.sla_status] || item.sla_label,tone(item.sla_status))
           : badge(historyStatuses[item.status] || shd_operations.statusLabel(item.status))}</span>
@@ -340,6 +368,8 @@
         this.selected = record.name;
         this.detailOpen = true;
         this.search = record.name;
+        this.openStatus = '';
+        this.root.find('.m02-open-status').val('');
         this.root.find('.m02-search').val(record.name);
         this.filter('');
       });

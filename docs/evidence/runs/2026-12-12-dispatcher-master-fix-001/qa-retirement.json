@@ -1,0 +1,91 @@
+{
+  "site": "shd.localhost",
+  "actor": "Administrator",
+  "method": "Existing api.execute revoke command",
+  "records": [
+    {
+      "doctype": "SHD PM Plan",
+      "name": "tjos8vrpjp",
+      "status": "Revoked",
+      "revision": 2
+    },
+    {
+      "doctype": "SHD Equipment",
+      "name": "t2u5r5ntfk",
+      "status": "Revoked",
+      "revision": 2
+    }
+  ],
+  "status": "REVOKED_WITH_AUDIT_RETAINED",
+  "before": {
+    "__Auth": {
+      "count": 37,
+      "sha256": "8adfb350ecd3810a45cdb06c6725333b185b68a42af7e739ebd45b46b9cce147"
+    },
+    "tabHas Role": {
+      "count": 835,
+      "sha256": "8ed151e3f0dfa43e82a4a78847e2f3d395a770ef2b4f25bc600409be3c3a33b6"
+    },
+    "tabBin": {
+      "count": 12,
+      "sha256": "db7736863a978a1a4e6ae4ef7a37796b03ed8789c096b1931e4594a1dba5e01f"
+    },
+    "tabStock Entry": {
+      "count": 297,
+      "sha256": "62be22a38d756d8b08ff0a70ffdf3254a4305eb73f611775d844d5197af709df"
+    },
+    "tabStock Ledger Entry": {
+      "count": 307,
+      "sha256": "ed16f407f49ab024db384e89d49f03b72da299616288e87058d09fc155bd94b5"
+    },
+    "tabGL Entry": {
+      "count": 1406,
+      "sha256": "905c8978e23662d32d8dc8270b5fe3a031dec38753d7b378768324ae6e4518c9"
+    },
+    "tabSales Invoice": {
+      "count": 234,
+      "sha256": "e80818b4e66d1da7a0267b901e78b43d492130de8fc95645729ebab5fbcc2b5e"
+    },
+    "tabPayment Entry": {
+      "count": 168,
+      "sha256": "175ffb28fd286b5570b38289527f5883455519408df8a56de5b8457f10e1cd2c"
+    }
+  },
+  "after": {
+    "__Auth": {
+      "count": 37,
+      "sha256": "8adfb350ecd3810a45cdb06c6725333b185b68a42af7e739ebd45b46b9cce147"
+    },
+    "tabHas Role": {
+      "count": 835,
+      "sha256": "8ed151e3f0dfa43e82a4a78847e2f3d395a770ef2b4f25bc600409be3c3a33b6"
+    },
+    "tabBin": {
+      "count": 12,
+      "sha256": "db7736863a978a1a4e6ae4ef7a37796b03ed8789c096b1931e4594a1dba5e01f"
+    },
+    "tabStock Entry": {
+      "count": 297,
+      "sha256": "62be22a38d756d8b08ff0a70ffdf3254a4305eb73f611775d844d5197af709df"
+    },
+    "tabStock Ledger Entry": {
+      "count": 307,
+      "sha256": "ed16f407f49ab024db384e89d49f03b72da299616288e87058d09fc155bd94b5"
+    },
+    "tabGL Entry": {
+      "count": 1406,
+      "sha256": "905c8978e23662d32d8dc8270b5fe3a031dec38753d7b378768324ae6e4518c9"
+    },
+    "tabSales Invoice": {
+      "count": 234,
+      "sha256": "e80818b4e66d1da7a0267b901e78b43d492130de8fc95645729ebab5fbcc2b5e"
+    },
+    "tabPayment Entry": {
+      "count": 168,
+      "sha256": "175ffb28fd286b5570b38289527f5883455519408df8a56de5b8457f10e1cd2c"
+    }
+  },
+  "protected_tables_unchanged": true,
+  "deleted_records": 0,
+  "role_changes": false
+}

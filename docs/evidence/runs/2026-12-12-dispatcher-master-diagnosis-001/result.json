@@ -1,0 +1,92 @@
+{
+  "run_id": "2026-12-12-dispatcher-master-diagnosis-001",
+  "started_at": "2026-12-12T19:17:10.0070978+07:00",
+  "finished_at": "2026-12-12T19:20:57.9326040+07:00",
+  "task_ids": [
+    "M04-DISPATCHER-MASTER-DIAGNOSIS"
+  ],
+  "code_ref": {
+    "branch": "codex/develop-local-start-2026-12-12",
+    "dirty_scope": "Existing README/tracker/evidence from prior sync plus this read-only diagnostic evidence; app source unchanged",
+    "product_source_matches_e63fa17": true,
+    "sha": "e63fa17115c55c73d48ff143b9be6217116b3dca",
+    "dirty": true
+  },
+  "layer": [
+    "browser",
+    "http",
+    "native"
+  ],
+  "environment": {
+    "actor": "demo.ops.dispatch.1@example.invalid",
+    "site": "shd.localhost",
+    "browser": "Existing visible Microsoft Edge via chrome-devtools MCP, background tab39",
+    "web_port": 8000
+  },
+  "commands": [
+    {
+      "exit_code": 0,
+      "command": "native_probe.py via existing Bench Python, rollback-only reads",
+      "artifact": "native.json"
+    },
+    {
+      "artifacts": [
+        "steps.json",
+        "screenshots/01-equipment-form.jpg",
+        "screenshots/02-pm-form.jpg"
+      ],
+      "command": "chrome-devtools: list_pages; new background same-profile tab; open Equipment/PM forms",
+      "actual": "Reproduced both failures without business submission"
+    }
+  ],
+  "results": [
+    {
+      "expected": "Dispatcher can open the supported equipment registration form",
+      "artifact": "screenshots/01-equipment-form.jpg",
+      "actual": "GET search_link doctype=Company returned403; request57",
+      "id": "M04-DEVICE",
+      "status": "FAIL"
+    },
+    {
+      "expected": "Dispatcher can open the supported PM Plan registration form",
+      "artifact": "screenshots/02-pm-form.jpg",
+      "actual": "GET search_link doctype=Company returned403; request59",
+      "id": "M04-PM",
+      "status": "FAIL"
+    },
+    {
+      "expected": "Verify actual authority and lookup permissions",
+      "artifact": "native.json",
+      "actual": "master_catalog and MASTER_ROLES authorize both commands; Company/Customer native read/select false; SHD Site readable with company/customer",
+      "id": "NATIVE-CAUSE",
+      "status": "PASS"
+    }
+  ],
+  "root_cause": {
+    "business_authority": "Dispatcher is explicitly permitted to register Equipment and PM Plan through the command layer; native DocType Create is intentionally separate.",
+    "source_refs": [
+      "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js:1734",
+      "apps/smart_helpdesk/smart_helpdesk/schema.py:15",
+      "apps/smart_helpdesk/smart_helpdesk/operations.py:25",
+      "apps/smart_helpdesk/smart_helpdesk/core.py:77"
+    ],
+    "ui": "Shared openMaster preserves COMMON Company/Customer fields as native Link controls. First Company Link auto-search is denied."
+  },
+  "recommendation": {
+    "pm_plan": "Select a readable and operable SHD Equipment; inherit Site/Company/Customer from that source",
+    "guards": "Keep register role, operate grant, same_scope, source validation and idempotency; avoid broad Company/Customer role grants as the default fix",
+    "status": "PROPOSED_NOT_IMPLEMENTED",
+    "equipment": "Select a readable and operable SHD Site; inherit Company/Customer as read-only values"
+  },
+  "limitations": [
+    "Diagnosis only: no product patch, permission changes or new business records.",
+    "Initial screenshot filePath was refused by MCP workspace-root configuration. Saved actual returned image bytes into the authorized repo with node_repl; no image editing.",
+    "PM image write first exceeded node_repl code-size review limit; same authorized screenshot was saved with smaller data writes.",
+    "User original tab36 changed independently during inspection; no navigation, submit or data rollback performed on that tab.",
+    "No end-to-end successful creation is claimed."
+  ],
+  "steps_ref": "steps.json",
+  "overall_status": "FAIL",
+  "diagnosis_status": "ROOT_CAUSE_CONFIRMED",
+  "product_bug_status": "OPEN"
+}

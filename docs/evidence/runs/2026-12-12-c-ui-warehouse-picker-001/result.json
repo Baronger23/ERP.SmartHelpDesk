@@ -1,0 +1,58 @@
+{
+  "run_id": "2026-12-12-c-ui-warehouse-picker-001",
+  "started_at": "2026-12-12T12:11:43.207724+07:00",
+  "finished_at": "2026-12-12T12:23:03.896213+07:00",
+  "task_ids": [
+    "UI-C-D43"
+  ],
+  "code_ref": {
+    "branch": "codex/c-ui-research-closeout-2026-12-12",
+    "base": "f3bc042db2ca723d2a762d9a43ac0349a8e18cb9",
+    "dirty": true,
+    "patch": "source.patch",
+    "sha256": "7a87bc23176fa1d7283ec7d9c9c9cca860bb523f25109807da616e6dd90ed50b",
+    "new_test": "../../../..//scripts/tests/check_material_plan_warehouses.cjs"
+  },
+  "environment": {
+    "site": "shd-test.final.localhost:8000",
+    "actor": "Mai",
+    "browser": "IAB tab 6, separate from original unsaved form"
+  },
+  "results": [
+    {
+      "id": "warehouse-picker",
+      "status": "PASS",
+      "expected": "Only existing authorized warehouses; no native permission popup",
+      "actual": "Two Minh An warehouses selectable; G25 quantity1 entered; no submit",
+      "artifacts": [
+        "steps.json",
+        "native-results.json"
+      ]
+    },
+    {
+      "id": "preservation",
+      "status": "PASS",
+      "expected": "No business transaction or grant change",
+      "actual": "54 tables and TH02 checkpoint identical before/after",
+      "artifacts": [
+        "native-before.json",
+        "native-after.json"
+      ]
+    },
+    {
+      "id": "offline",
+      "status": "PASS",
+      "expected": "Async source and payload guards plus regressions",
+      "actual": "15 picker cases,414 forms,10 price,68 navigation,18 display,7 operations UI checks passed"
+    }
+  ],
+  "limitations": [
+    "Business submit deliberately NOT RUN; user is practicing TH02 manually.",
+    "Intermediate stale asset form required hard refresh; native harness first used nonexistent total field, corrected to status-only.",
+    "Native TAB created an extra unsaved row; removed only that local draft row before final capture.",
+    "07-no-plan-created.png captured during close transition: excluded; 08 is the confirmed closed state.",
+    "No exhaustive persona/expired-grant fixture browser coverage; no flaky-network testing.",
+    "PR5 was already merged at12:05 +07; this fix remains uncommitted locally."
+  ],
+  "overall_status": "PASS_SCOPED_READ_ONLY_UI"
+}

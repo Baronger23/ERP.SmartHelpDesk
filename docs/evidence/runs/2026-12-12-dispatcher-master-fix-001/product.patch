@@ -1,0 +1,263 @@
+diff --git a/apps/smart_helpdesk/smart_helpdesk/public/js/operations.js b/apps/smart_helpdesk/smart_helpdesk/public/js/operations.js
+index d569f21..d2c19eb 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/public/js/operations.js
++++ b/apps/smart_helpdesk/smart_helpdesk/public/js/operations.js
+@@ -1731,16 +1731,92 @@
+     dialog.show();
+   }
+ 
++  function operationalMasterFields(recordType, fields) {
++    if (!['SHD Equipment', 'SHD PM Plan'].includes(recordType)) return fields;
++    const pm = recordType === 'SHD PM Plan', source = pm ? 'equipment' : 'site';
++    for (const key of pm ? ['company', 'customer', 'site'] : ['company', 'customer']) {
++      Object.assign(fields.find(f => f.fieldname === key), {
++        fieldtype:'Data', options:undefined, read_only:1, reqd:1, default:'',
++        description:pm ? 'Tự lấy từ thiết bị đã chọn.' : 'Tự lấy từ địa điểm đã chọn.'
++      });
++    }
++    Object.assign(fields.find(f => f.fieldname === source), {
++      reqd:1, default:'', description:pm ? 'Chọn thiết bị để lấy đúng địa điểm và khách hàng.' : 'Chọn địa điểm của khách hàng để xác định phạm vi thiết bị.'
++    });
++    if (pm) Object.assign(fields.find(f => f.fieldname === 'service_owner'), {
++      fieldtype:'Select', options:[{value:'',label:'Chọn thiết bị trước'}], default:'',
++      description:'Người phụ trách có quyền thao tác trong cùng phạm vi thiết bị.'
++    });
++    return [fields.find(f => f.fieldname === source), ...fields.filter(f => f.fieldname !== source),
++      {fieldname:'master_scope_status', fieldtype:'HTML'}];
++  }
++
++  function bindOperationalMaster(dialog, recordType) {
++    const pm = recordType === 'SHD PM Plan', key = pm ? 'equipment' : 'site';
++    const source = dialog.get_field(key), owner = pm ? dialog.get_field('service_owner') : null;
++    const inherited = pm ? ['company','customer','site'] : ['company','customer'];
++    let turn = 0, snapshot = null;
++    const message = text => dialog.get_field('master_scope_status').$wrapper.text(text);
++    const ready = () => snapshot && source.get_value() === snapshot.source.name &&
++      (!pm || snapshot.owners.some(row => row.name === owner.get_value()));
++    const updateButton = () => dialog.get_primary_btn().prop('disabled', !ready());
++    const load = async () => {
++      const id = ++turn, name = source.get_value();
++      snapshot = null; updateButton();
++      for (const field of inherited) dialog.set_value(field, '');
++      if (owner) {
++        owner.df.options = [{value:'',label:name ? 'Đang đọc người phụ trách…' : 'Chọn thiết bị trước'}];
++        owner.refresh(); dialog.set_value('service_owner', '');
++      }
++      message(name ? 'Đang đối chiếu nguồn và quyền thao tác…' : 'Chọn nguồn để tự lấy Công ty, Khách hàng và Địa điểm.');
++      if (!name) return;
++      try {
++        const {message:context} = await frappe.call({method:'smart_helpdesk.workflow_assist.master_context',
++          type:'POST', args:{record_type:recordType, source:name}, silent:true});
++        if (id !== turn || source.get_value() !== name) return;
++        if (context?.source?.doctype !== (pm ? 'SHD Equipment' : 'SHD Site') || context.source.name !== name ||
++            !['company','customer','site'].every(field => typeof context.scope?.[field] === 'string' && context.scope[field]) ||
++            (!pm && context.scope.site !== name) || !Array.isArray(context.owners)) throw Error('Invalid source context');
++        for (const field of inherited) {
++          if (id !== turn) return;
++          await dialog.set_value(field, context.scope[field]);
++        }
++        if (id !== turn) return;
++        if (owner) {
++          owner.df.options = [{value:'',label:'Chọn người phụ trách'}, ...context.owners.map(row => ({value:row.name,label:row.label}))];
++          owner.refresh();
++          await dialog.set_value('service_owner', context.suggested_owner || '');
++        }
++        if (id !== turn) return;
++        snapshot = context; updateButton();
++        message('Phạm vi: ' + [context.scope.company, context.scope.customer, context.site_title].join(' · '));
++      } catch (_) {
++        if (id === turn) { snapshot = null; updateButton(); message('Chưa đọc được nguồn có quyền thao tác. Chọn lại địa điểm hoặc thiết bị được phép.'); }
++      }
++    };
++    source.df.onchange = load;
++    if (owner) owner.df.onchange = updateButton;
++    updateButton();
++    message('Chọn nguồn để tự lấy Công ty, Khách hàng và Địa điểm.');
++    return {apply(payload) {
++      if (!ready() || payload[key] !== snapshot.source.name ||
++          !['company','customer','site'].every(field => payload[field] === snapshot.scope[field]) ||
++          (pm && !snapshot.owners.some(row => row.name === payload.service_owner))) return false;
++      return true;
++    }};
++  }
++
+   async function openMaster(refresh, requestedType) {
+     const {message:catalog} = await frappe.call('smart_helpdesk.api.master_catalog');
+     function openFields(recordType) {
+       if(!catalog[recordType]){frappe.msgprint('Bạn chưa có quyền tạo loại hồ sơ này.');return;}
+-      const knowledge=recordType==='SHD Knowledge',intent=commandIntent();let knowledgeScopes=null;
++      const knowledge=recordType==='SHD Knowledge',operational=['SHD Equipment','SHD PM Plan'].includes(recordType),intent=commandIntent();let knowledgeScopes=null,masterScope=null;
+       const titles={company:'Công ty',customer:'Khách hàng',site:'Địa điểm',title:'Tiêu đề tài liệu',model:'Model máy',document_version:'Phiên bản tài liệu',effective_from:'Có hiệu lực từ',effective_until:'Hết hiệu lực lúc',content:'Nội dung hướng dẫn',source_reference:'Nguồn và căn cứ',lesson_work_order:'Công việc nguồn bài học',facts:'Thông tin kỹ thuật có cấu trúc'};
+-      const fields=catalog[recordType].filter(f=>!knowledge||!['version_key','reviewed_by'].includes(f.fieldname)).map(f=>({
++      let fields=catalog[recordType].filter(f=>!knowledge||!['version_key','reviewed_by'].includes(f.fieldname)).map(f=>({
+         ...f,label:knowledge?(titles[f.fieldname]||f.label):(fieldLabels[f.fieldname]||f.label),
+         fieldtype:f.fieldtype==='JSON'?'Code':f.fieldtype,options:f.fieldtype==='JSON'?'JSON':f.options
+       }));
++      fields=operationalMasterFields(recordType,fields);
+       if(recordType==='SHD PM Plan') {
+         const checklist=fields.find(f=>f.fieldname==='checklist');
+         Object.assign(checklist,{fieldtype:'Table',options:undefined,in_place_edit:true,data:[],
+@@ -1766,6 +1842,8 @@
+         size:'large',primary_action_label:knowledge?'Lưu bản nháp':'Lưu hồ sơ',
+         async primary_action(input) {
+           const payload={...input};
++          if(operational&&!masterScope?.apply(payload)){frappe.msgprint('Chọn nguồn được phép và chờ đọc đủ phạm vi trước khi lưu.');return;}
++          if(operational)delete payload.master_scope_status;
+           if(knowledge){const scope=knowledgeScopes?.find(row=>row.id===payload.knowledge_scope);if(!scope||['company','customer','site'].some(k=>(payload[k]||null)!==(scope[k]||null))){frappe.msgprint('Chọn phạm vi tri thức được phép trước khi lưu.');return;}delete payload.knowledge_scope;}
+           for(const f of catalog[recordType]) {
+             if(recordType==='SHD PM Plan'&&f.fieldname==='checklist') {
+@@ -1788,6 +1866,7 @@
+           await submit('register',{record_type:recordType,values:payload},intent,dialog,refresh);
+         }
+       },profile);
++      if(operational)masterScope=bindOperationalMaster(dialog,recordType);
+       if(knowledge) {
+         const select=dialog.get_field('knowledge_scope');dialog.get_primary_btn().prop('disabled',true);
+         select.df.onchange=async()=>{const scope=knowledgeScopes?.find(row=>row.id===dialog.get_value('knowledge_scope'));dialog.get_primary_btn().prop('disabled',!scope);for(const k of ['company','customer','site'])await dialog.set_value(k,scope?.[k]||'');};
+diff --git a/apps/smart_helpdesk/smart_helpdesk/workflow_assist.py b/apps/smart_helpdesk/smart_helpdesk/workflow_assist.py
+index 5f7d001..0513c32 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/workflow_assist.py
++++ b/apps/smart_helpdesk/smart_helpdesk/workflow_assist.py
+@@ -28,6 +28,42 @@ def equipment_query(doctype, txt, searchfield, start, page_len, filters=None):
+         start=max(cint(start), 0), page_length=min(max(cint(page_len), 1), 50), as_list=True)
+ 
+ 
++def _service_owners(doc):
++    candidates = set(frappe.get_all("Has Role", filters={"parenttype": "User",
++        "role": ["in", ["AIS Dispatcher", "AIS Service Manager"]]}, pluck="parent"))
++    candidates.difference_update(frappe.conf.get(key) for key in (
++        "shd_scheduler_user", "shd_report_user", "shd_notification_user"))
++    owners = []
++    for user in frappe.get_all("User", filters={"enabled": 1, "name": ["in", sorted(candidates)]},
++                              fields=["name", "full_name"], order_by="full_name asc") if candidates else []:
++        if permits(doc, "operate", user=user.name):
++            owners.append({"name": user.name, "label": user.full_name or user.name})
++    if frappe.session.user == "Administrator":
++        owners.insert(0, {"name": "Administrator", "label": "Administrator"})
++    return owners
++
++
++@frappe.whitelist(methods=["POST"])
++def master_context(record_type: str, source: str):
++    """Inherit operational scope without granting access to native ERP catalogs."""
++    _dispatcher()
++    source_type = {"SHD Equipment": "SHD Site", "SHD PM Plan": "SHD Equipment"}.get(record_type)
++    if not source_type or not isinstance(source, str) or not source or len(source) > 140:
++        frappe.throw("A supported operational master and source are required")
++    doc = read(source_type, source, "operate")
++    doc.check_permission("read")
++    site = doc if source_type == "SHD Site" else read("SHD Site", doc.site, "operate")
++    site.check_permission("read")
++    if not site.company or not site.customer or (doc.company, doc.customer) != (site.company, site.customer):
++        frappe.throw("Source does not belong to customer/company")
++    owners = _service_owners(doc) if record_type == "SHD PM Plan" else []
++    return {"source": {"doctype": source_type, "name": doc.name},
++            "scope": {"company": site.company, "customer": site.customer, "site": site.name},
++            "site_title": site.title or site.name, "owners": owners,
++            "suggested_owner": next((o["name"] for o in owners if o["name"] == frappe.session.user),
++                                    owners[0]["name"] if len(owners) == 1 else None)}
++
++
+ @frappe.whitelist(methods=["POST"])
+ def triage_suggestions(request):
+     _dispatcher()
+@@ -42,17 +78,7 @@ def triage_suggestions(request):
+         if anchor and (not row.equipment or row.equipment == doc.equipment) and \
+                 get_datetime(row.valid_from) <= get_datetime(anchor) < get_datetime(row.valid_until):
+             agreements.append({"name": row.name, "label": row.title or row.name})
+-    candidates = set(frappe.get_all("Has Role", filters={"parenttype": "User",
+-        "role": ["in", ["AIS Dispatcher", "AIS Service Manager"]]}, pluck="parent"))
+-    candidates.difference_update(frappe.conf.get(key) for key in (
+-        "shd_scheduler_user", "shd_report_user", "shd_notification_user"))
+-    owners = []
+-    for user in frappe.get_all("User", filters={"enabled": 1, "name": ["in", sorted(candidates)]},
+-                              fields=["name", "full_name"], order_by="full_name asc") if candidates else []:
+-        if permits(doc, "operate", user=user.name):
+-            owners.append({"name": user.name, "label": user.full_name or user.name})
+-    if frappe.session.user == "Administrator":
+-        owners.insert(0, {"name": "Administrator", "label": "Administrator"})
++    owners = _service_owners(doc)
+     return {"agreements": agreements, "owners": owners,
+             "suggested_agreement": agreements[0]["name"] if len(agreements) == 1 else None,
+             "suggested_owner": next((o["name"] for o in owners if o["name"] == frappe.session.user),
+diff --git a/scripts/tests/check_purchase_supply_dialog.cjs b/scripts/tests/check_purchase_supply_dialog.cjs
+index bf94827..a993b6b 100644
+--- a/scripts/tests/check_purchase_supply_dialog.cjs
++++ b/scripts/tests/check_purchase_supply_dialog.cjs
+@@ -13,7 +13,7 @@ function harness(catalog, custody, masters, docs, versionReader) {
+       dialogs.push(this);
+     }
+     async set_value(name,value){if(this.fields_dict[name])this.fields_dict[name].df.default=value;}
+-    get_field(name){return this.fields_dict[name];}
++    get_field(name){if(name==='master_scope_status')return {$wrapper:{text(){}}};return this.fields_dict[name];}
+     get_value(name){return this.fields_dict[name]?.get_value();}
+     get_primary_btn(){return {prop:(key,value)=>{if(key==='disabled')this.primaryDisabled=value;}};}
+     get_values(){return Object.fromEntries(Object.entries(this.fields_dict).map(([k,f])=>[k,f.get_value()]));}
+@@ -26,6 +26,19 @@ function harness(catalog, custody, masters, docs, versionReader) {
+       db:{get_doc:async(type,name)=>{if(docs instanceof Error)throw docs;if(typeof docs==='function')return docs(type,name);return docs?.[name]||{doctype:type,name,revision:7,purchase_order:'authorized-po'};}},
+       ui:{open_dialogs:[],form:{on(){}},Dialog},call:async method=>{calls.push(method);if(typeof method==='object'){if(method.method==='smart_helpdesk.supply_queries.get_supply_status')return {message:docs?.__supply};if(method.method==='smart_helpdesk.stock_queries.get_material_input_context'){if(docs?.__material instanceof Error)throw docs.__material;return {message:typeof docs?.__material==='function'?await docs.__material(method.args):docs?.__material};}if(method.method==='smart_helpdesk.stock_queries.preview_stock_count'){if(docs?.__preview instanceof Error)throw docs.__preview;return {message:typeof docs?.__preview==='function'?await docs.__preview(method.args):docs?.__preview};}if(method.method==='smart_helpdesk.stock_queries.get_stock_count_context'){if(docs?.__stock instanceof Error)throw docs.__stock;return {message:docs?.__stock};}if(method.method.startsWith('smart_helpdesk.quantity_queries.')){if(docs?.__quantity instanceof Error)throw docs.__quantity;return {message:typeof docs?.__quantity==='function'?await docs.__quantity(method.args):docs?.__quantity};}if(method.method==='smart_helpdesk.knowledge_queries.get_authoring_scopes'){if(docs?.__authoring_scopes instanceof Error)throw docs.__authoring_scopes;return {message:docs?.__authoring_scopes||{data:{complete:true,scopes:[{id:'scope1',company:'Co',customer:'Customer',site:'site',site_title:'Site named'}]}}};}if(method.method==='smart_helpdesk.purchase_queries.preview_purchase_preparation'){if(docs?.__prepare instanceof Error)throw docs.__prepare;return {message:typeof docs?.__prepare==='function'?await docs.__prepare(method.args):docs?.__prepare};}if(method.method==='smart_helpdesk.purchase_queries.get_purchase_decision'){if(docs?.__purchase instanceof Error)throw docs.__purchase;return {message:docs?.__purchase};}if(method.method==='smart_helpdesk.finance_queries.get_charge_sources'){if(docs?.__charge_sources instanceof Error)throw docs.__charge_sources;return {message:typeof docs?.__charge_sources==='function'?await docs.__charge_sources(method.args):docs?.__charge_sources};}if(method.method==='smart_helpdesk.finance_queries.preview_charge'){if(docs?.__charge_preview instanceof Error)throw docs.__charge_preview;return {message:typeof docs?.__charge_preview==='function'?await docs.__charge_preview(method.args):docs?.__charge_preview};}if(method.method==='smart_helpdesk.finance_queries.preview_estimate'){if(docs?.__estimate_preview instanceof Error)throw docs.__estimate_preview;return {message:typeof docs?.__estimate_preview==='function'?await docs.__estimate_preview(method.args):docs?.__estimate_preview};}if(method.method==='smart_helpdesk.finance_queries.get_estimate_versions'){if(versionReader)return {message:await versionReader(method.args.estimate)};const d=typeof docs==='function'?await docs('SHD Estimate',method.args.estimate):docs?.[method.args.estimate];return {message:{data:{estimates:d?[{source:{name:d.name,revision:d.revision},lines_valid:true,lines:[{item:'G25',item_name:'Gioang',quantity:'2',rate:'60000',uom:'Cai'}],approval:{is_current:true,within_time:true}}]:[]}}};}if(custody instanceof Error)throw custody;return {message:typeof custody==='function'?custody(method.args.reservation):custody};}return {message:method==='smart_helpdesk.api.master_catalog'?masters:catalog};}}};
+   const source=path.resolve(__dirname,'../../apps/smart_helpdesk/smart_helpdesk/public/js/operations.js');
++  const originalCall=context.frappe.call;
++  context.frappe.call=async method=>{
++    if(method?.method==='smart_helpdesk.workflow_assist.master_context'){
++      calls.push(method);
++      if(docs?.__master instanceof Error)throw docs.__master;
++      return {message:typeof docs?.__master==='function'?await docs.__master(method.args):docs?.__master};
++    }
++    return originalCall(method);
++  };
++  const originalDialog=context.frappe.ui.Dialog;
++  context.frappe.ui.Dialog=class extends originalDialog{
++    constructor(options){super(options);Object.values(this.fields_dict).forEach(field=>field.refresh=()=>{});}
++  };
+   vm.runInNewContext(fs.readFileSync(source,'utf8'),context,{filename:source});
+   return {api:context.window.shd_operations,dialogs,calls,fetches,messages};
+ }
+@@ -307,13 +320,43 @@ async function main(){
+   h=harness([],null,masters);await h.api.openMaster(null);eq(h.dialogs[0].options.title,'Tạo hồ sơ nghiệp vụ');
+   // Integration with develop: PM remains an editable checklist table, while
+   // Knowledge retains its scoped rich-text/facts authoring flow above.
+-  const pmMasters={'SHD PM Plan':[{fieldname:'equipment',fieldtype:'Link',options:'SHD Equipment'},{fieldname:'first_due',fieldtype:'Date'},{fieldname:'interval_days',fieldtype:'Int'},{fieldname:'checklist',fieldtype:'JSON'}]};
+-  h=harness([],null,pmMasters);await h.api.openMaster(null,'SHD PM Plan');form=h.dialogs[0];
++  const masterCommon=[{fieldname:'company',fieldtype:'Link',options:'Company'},{fieldname:'customer',fieldtype:'Link',options:'Customer'},{fieldname:'site',fieldtype:'Link',options:'SHD Site'}];
++  const pmMasters={'SHD PM Plan':[...masterCommon,{fieldname:'equipment',fieldtype:'Link',options:'SHD Equipment'},{fieldname:'first_due',fieldtype:'Date'},{fieldname:'interval_days',fieldtype:'Int'},{fieldname:'checklist',fieldtype:'JSON'},{fieldname:'service_owner',fieldtype:'Link',options:'User'}]};
++  const pmScope={company:'Co',customer:'Customer',site:'site',service_owner:'manager@example.invalid'};
++  const pmContext={source:{doctype:'SHD Equipment',name:'machine'},scope:{company:'Co',customer:'Customer',site:'site'},site_title:'Site',owners:[{name:'manager@example.invalid',label:'Manager'}],suggested_owner:'manager@example.invalid'};
++  h=harness([],null,pmMasters,{__master:pmContext});await h.api.openMaster(null,'SHD PM Plan');form=h.dialogs[0];
++  eq(form.primaryDisabled,true);eq(form.options.fields[0].fieldname,'equipment');
++  for(const name of ['company','customer','site']){eq(form.fields_dict[name].df.fieldtype,'Data');eq(form.fields_dict[name].df.read_only,1);}
++  eq(form.fields_dict.service_owner.df.fieldtype,'Select');
++  await form.set_value('equipment','machine');await form.fields_dict.equipment.df.onchange();eq(form.primaryDisabled,false);
+   eq(form.fields_dict.checklist.df.fieldtype,'Table');eq(form.fields_dict.first_due.df.label,'Ngày bảo trì đầu tiên');
+   eq(form.$wrapper.classes.has('shd-c-command'),false);eq(form.$wrapper.classes.has('shd-readable-dialog'),true);
+-  await form.options.primary_action({equipment:'machine',first_due:'2026-12-13',interval_days:30,checklist:[{label:'Đọc áp suất',min:'không phải số',max:'10'}]});eq(h.fetches.length,0);
+-  await form.options.primary_action({equipment:'machine',first_due:'2026-12-13',interval_days:30,checklist:[{label:'Đọc áp suất',unit:'bar',min:'0',max:'10',idx:1,__islocal:1},{label:'Kiểm tra rò rỉ',min:'',max:''}]});
++  await form.options.primary_action({...pmScope,equipment:'machine',first_due:'2026-12-13',interval_days:30,checklist:[{label:'Đọc áp suất',min:'không phải số',max:'10'}]});eq(h.fetches.length,0);
++  await form.options.primary_action({...pmScope,equipment:'machine',first_due:'2026-12-13',interval_days:30,checklist:[{label:'Đọc áp suất',unit:'bar',min:'0',max:'10',idx:1,__islocal:1},{label:'Kiểm tra rò rỉ',min:'',max:''}]});
+   eq(h.fetches.length,1);eq(JSON.stringify(h.fetches[0].payload.values.checklist),JSON.stringify([{key:'step-1',label:'Đọc áp suất',unit:'bar',min:0,max:10},{key:'step-2',label:'Kiểm tra rò rỉ'}]));
++  // Operational master sources lock inherited scope, ignore late responses and fail closed.
++  const equipmentMasters={'SHD Equipment':[...masterCommon,{fieldname:'equipment_code',fieldtype:'Data'},{fieldname:'model',fieldtype:'Data'},{fieldname:'serial_number',fieldtype:'Data'}]};
++  const scopeFor=name=>({source:{doctype:'SHD Site',name},scope:{company:'Co',customer:'Customer-'+name,site:name},site_title:name,owners:[]});
++  const pending={};
++  h=harness([],null,equipmentMasters,{__master:args=>new Promise(resolve=>pending[args.source]=resolve)});
++  await h.api.openMaster(null,'SHD Equipment');form=h.dialogs[0];
++  eq(form.options.fields[0].fieldname,'site');eq(form.primaryDisabled,true);eq(h.fetches.length,0);
++  await form.set_value('site','A');const first=form.fields_dict.site.df.onchange();
++  await form.set_value('site','B');const second=form.fields_dict.site.df.onchange();
++  pending.B(scopeFor('B'));await second;eq(form.get_value('customer'),'Customer-B');eq(form.primaryDisabled,false);
++  pending.A(scopeFor('A'));await first;eq(form.get_value('customer'),'Customer-B');
++  for(const forged of [{site:'A',company:'Co',customer:'Customer-A'},{site:'B',company:'Other',customer:'Customer-B'}]){
++    await form.options.primary_action(forged);eq(h.fetches.length,0);
++  }
++  await form.set_value('site','');await form.fields_dict.site.df.onchange();
++  eq(form.get_value('company'),'');eq(form.get_value('customer'),'');eq(form.primaryDisabled,true);
++  await form.options.primary_action(scopeFor('B').scope);eq(h.fetches.length,0);
++  for(const failure of [new Error('denied'),{...scopeFor('B'),source:{doctype:'SHD Site',name:'Other'}}]){
++    h=harness([],null,equipmentMasters,{__master:failure});await h.api.openMaster(null,'SHD Equipment');form=h.dialogs[0];
++    await form.set_value('site','B');await form.fields_dict.site.df.onchange();
++    eq(form.primaryDisabled,true);eq(form.get_value('company'),'');
++    await form.options.primary_action(scopeFor('B').scope);eq(h.fetches.length,0);
++  }
+   h=harness([spec('activate',['record_type','name','expected_revision'])]);await h.api.openCommand({doctype:'SHD PM Plan',name:'plan',revision:3,status:'Draft'},null,{command:'activate'});form=h.dialogs[0];
+   eq(form.options.primary_action_label,'Kích hoạt kế hoạch');eq(form.fields_dict.name.df.hidden,1);eq(form.fields_dict.name.df.read_only,1);eq(h.fetches.length,0);
+   h=harness(catalog);await h.api.openCommand({doctype:'SHD Demand',name:'done-demand',status:'Fulfilled',purchase_order:'po'});

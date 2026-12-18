@@ -1,0 +1,84 @@
+{
+  "observed_at": "2026-12-12T12:19:35.262508+00:00",
+  "site": "shd.localhost",
+  "actor": "demo.ops.dispatch.1@example.invalid",
+  "roles": [
+    "AIS Dispatcher",
+    "All",
+    "Guest",
+    "Desk User"
+  ],
+  "permissions": {
+    "Company": {
+      "read": false,
+      "select": false,
+      "create": false
+    },
+    "Customer": {
+      "read": false,
+      "select": false,
+      "create": false
+    },
+    "SHD Site": {
+      "read": true,
+      "select": true,
+      "create": false
+    },
+    "SHD Equipment": {
+      "read": true,
+      "select": true,
+      "create": false
+    },
+    "SHD PM Plan": {
+      "read": true,
+      "select": true,
+      "create": false
+    }
+  },
+  "Company_search_link": {
+    "denied": true,
+    "exception": "PermissionError"
+  },
+  "catalog_allows_equipment": true,
+  "catalog_allows_PM_plan": true,
+  "scope_fields": {
+    "SHD Equipment": [
+      {
+        "fieldname": "company",
+        "fieldtype": "Link",
+        "options": "Company"
+      },
+      {
+        "fieldname": "customer",
+        "fieldtype": "Link",
+        "options": "Customer"
+      },
+      {
+        "fieldname": "site",
+        "fieldtype": "Link",
+        "options": "SHD Site"
+      }
+    ],
+    "SHD PM Plan": [
+      {
+        "fieldname": "company",
+        "fieldtype": "Link",
+        "options": "Company"
+      },
+      {
+        "fieldname": "customer",
+        "fieldtype": "Link",
+        "options": "Customer"
+      },
+      {
+        "fieldname": "site",
+        "fieldtype": "Link",
+        "options": "SHD Site"
+      }
+    ]
+  },
+  "readable_site_exists": true,
+  "readable_site_has_company_customer": true,
+  "business_writes": false,
+  "role_changes": false
+}

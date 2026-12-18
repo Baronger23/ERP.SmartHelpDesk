@@ -28,6 +28,42 @@ def equipment_query(doctype, txt, searchfield, start, page_len, filters=None):
         start=max(cint(start), 0), page_length=min(max(cint(page_len), 1), 50), as_list=True)
 
 
+def _service_owners(doc):
+    candidates = set(frappe.get_all("Has Role", filters={"parenttype": "User",
+        "role": ["in", ["AIS Dispatcher", "AIS Service Manager"]]}, pluck="parent"))
+    candidates.difference_update(frappe.conf.get(key) for key in (
+        "shd_scheduler_user", "shd_report_user", "shd_notification_user"))
+    owners = []
+    for user in frappe.get_all("User", filters={"enabled": 1, "name": ["in", sorted(candidates)]},
+                              fields=["name", "full_name"], order_by="full_name asc") if candidates else []:
+        if permits(doc, "operate", user=user.name):
+            owners.append({"name": user.name, "label": user.full_name or user.name})
+    if frappe.session.user == "Administrator":
+        owners.insert(0, {"name": "Administrator", "label": "Administrator"})
+    return owners
+
+
+@frappe.whitelist(methods=["POST"])
+def master_context(record_type: str, source: str):
+    """Inherit operational scope without granting access to native ERP catalogs."""
+    _dispatcher()
+    source_type = {"SHD Equipment": "SHD Site", "SHD PM Plan": "SHD Equipment"}.get(record_type)
+    if not source_type or not isinstance(source, str) or not source or len(source) > 140:
+        frappe.throw("A supported operational master and source are required")
+    doc = read(source_type, source, "operate")
+    doc.check_permission("read")
+    site = doc if source_type == "SHD Site" else read("SHD Site", doc.site, "operate")
+    site.check_permission("read")
+    if not site.company or not site.customer or (doc.company, doc.customer) != (site.company, site.customer):
+        frappe.throw("Source does not belong to customer/company")
+    owners = _service_owners(doc) if record_type == "SHD PM Plan" else []
+    return {"source": {"doctype": source_type, "name": doc.name},
+            "scope": {"company": site.company, "customer": site.customer, "site": site.name},
+            "site_title": site.title or site.name, "owners": owners,
+            "suggested_owner": next((o["name"] for o in owners if o["name"] == frappe.session.user),
+                                    owners[0]["name"] if len(owners) == 1 else None)}
+
+
 @frappe.whitelist(methods=["POST"])
 def triage_suggestions(request):
     _dispatcher()
@@ -42,17 +78,7 @@ def triage_suggestions(request):
         if anchor and (not row.equipment or row.equipment == doc.equipment) and \
                 get_datetime(row.valid_from) <= get_datetime(anchor) < get_datetime(row.valid_until):
             agreements.append({"name": row.name, "label": row.title or row.name})
-    candidates = set(frappe.get_all("Has Role", filters={"parenttype": "User",
-        "role": ["in", ["AIS Dispatcher", "AIS Service Manager"]]}, pluck="parent"))
-    candidates.difference_update(frappe.conf.get(key) for key in (
-        "shd_scheduler_user", "shd_report_user", "shd_notification_user"))
-    owners = []
-    for user in frappe.get_all("User", filters={"enabled": 1, "name": ["in", sorted(candidates)]},
-                              fields=["name", "full_name"], order_by="full_name asc") if candidates else []:
-        if permits(doc, "operate", user=user.name):
-            owners.append({"name": user.name, "label": user.full_name or user.name})
-    if frappe.session.user == "Administrator":
-        owners.insert(0, {"name": "Administrator", "label": "Administrator"})
+    owners = _service_owners(doc)
     return {"agreements": agreements, "owners": owners,
             "suggested_agreement": agreements[0]["name"] if len(agreements) == 1 else None,
             "suggested_owner": next((o["name"] for o in owners if o["name"] == frappe.session.user),

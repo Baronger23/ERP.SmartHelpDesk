@@ -715,3 +715,16 @@ Form điền ô trống, không ghi đè giá tay, không áp response cũ. Hai 
 shd_selling_price_list/shd_price_status bị bỏ trước command propose_estimate;
 command/binding/approval/ledger không đổi. Không gọi get_all/ignore_permissions
 để vượt quyền đọc native price. Giá vốn không dùng làm giá bán dự toán.
+
+
+#### Kho lập kế hoạch 1.0 — C-D43
+
+POST smart_helpdesk.stock_queries.get_material_plan_warehouses(work_order_id)
+trả data.source(doctype,name,revision,modified),warehouses(name,title),complete,
+can_declare. Chỉ Dispatcher/Service Manager hoặc Administrator, WO read+operate.
+Ứng viên từ grant Inventory/All còn hiệu lực có named warehouse,read+operate,
+đúng scope; actor native Warehouse read có thêm get_list theo native permission.
+Tối đa200, không đầy đủ thì complete=false; kho phải active leaf cùng company,
+không quarantine, có stock_scope read+operate. Không trả tồn/giá hay cấp quyền.
+Command declare_materials và server validation không đổi. UI-only HTML không
+đi vào payload, requirements giữ item/warehouse/quantity.

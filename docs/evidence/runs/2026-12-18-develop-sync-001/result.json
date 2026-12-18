@@ -1,0 +1,133 @@
+{
+  "run_id": "2026-12-18-develop-sync-001",
+  "started_at": "2026-12-18T10:43:39.099491+07:00",
+  "finished_at": "2026-12-18T10:43:55.451013+07:00",
+  "task_ids": [
+    "DEVELOP-SYNC",
+    "RW19",
+    "RW20",
+    "RW21"
+  ],
+  "code_ref": {
+    "base_sha": "99fdfab8812bb9cdbd633313ca1d66a956c3bcea",
+    "branch": "codex/agent-planning",
+    "merge_head": "ecc4de07de5bab299d484a4a86a46965fe7c301c",
+    "dirty": true,
+    "file_sha256": {
+      "apps/smart_helpdesk/smart_helpdesk/agent_api.py": "ce71521a9008f6740131297dd686519a9ec611b1c41f1073f78e151bad271d2a",
+      "apps/smart_helpdesk/smart_helpdesk/agent_runtime.py": "c428c4f6b8247c81d6a5d9a43eabf355c474e1d1a4be5f9c1153e43a1c757e05",
+      "apps/smart_helpdesk/smart_helpdesk/agent_planner.py": "5cfa601eebec96d58132b3327e6510ffb544c48a4eef340c429844865c4c10ce",
+      "apps/smart_helpdesk/smart_helpdesk/agent_guard.py": "dde5bce8022a7f6ae96c5962b3c479b7ce418b9ca26414c292a77575cac1f0dd",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/operations.js": "b938670703919d3b8e621b30a29ddd12ece5e1723f728b306c51ccf044cec1c1",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/ops.js": "49adc9a2bfe430d64ae906a97e18d79b1c36d5771b46c3d15c35328460460717",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/delivery.js": "f4fdfb23b1cd03f5ed969f50cd84894c0da3d2792670449ce2c33a087c44eac8",
+      "apps/smart_helpdesk/smart_helpdesk/public/js/work.js": "817f431b11bdf611b68c147f629276bb230cca29b1d7c05a3b0ba1d12b922361",
+      "apps/smart_helpdesk/smart_helpdesk/stock_queries.py": "d076818d05002ecc4abbe51b8d2eb26ab99bcdb01a04870835321d5aff9cef89",
+      "apps/smart_helpdesk/smart_helpdesk/workflow_assist.py": "d635412eb3b46abaae5946296a7cbdef57b14120fd01874c655987aacb39f0b6",
+      "apps/smart_helpdesk/smart_helpdesk/sla.py": "73ba557dd74b657cd561d646405ad6510ae5688bb43e133b4caf3ab43b8616ff",
+      "apps/smart_helpdesk/smart_helpdesk/www/tech.html": "e2fa6d522825af291d5cbeece802a6b4105d431ab65f3a91a83ff661838212be"
+    },
+    "staged_tree_sha": "6f419348e5828955eccfe0d569a21819df42bb94",
+    "artifact_ref": "checks.json"
+  },
+  "layer": "native",
+  "environment": {
+    "site": "shd-test.full-dev.localhost",
+    "url": "http://localhost:8002",
+    "runtime": "WSL Ubuntu Frappe 16.33.1 / MariaDB 10.11.14",
+    "data": "synthetic existing site, no fixture recreation"
+  },
+  "commands": [
+    {
+      "command": "python scripts/docs/check_docs.py",
+      "exit_code": 0,
+      "log_ref": "checks.json#/commands/0/output"
+    },
+    {
+      "command": "wsl.exe -d Ubuntu -u frappe -- /home/frappe/frappe-bench/env/bin/python -m unittest smart_helpdesk.tests.test_agent_planner smart_helpdesk.tests.test_bedrock",
+      "exit_code": 0,
+      "log_ref": "checks.json#/commands/1/output"
+    },
+    {
+      "command": "node scripts/tests/check_material_plan_warehouses.cjs",
+      "exit_code": 0,
+      "log_ref": "checks.json#/commands/2/output"
+    },
+    {
+      "command": "node scripts/tests/check_purchase_supply_dialog.cjs",
+      "exit_code": 0,
+      "log_ref": "checks.json#/commands/3/output"
+    },
+    {
+      "command": "wsl.exe -d Ubuntu -u frappe -- /home/frappe/frappe-bench/env/bin/python -",
+      "exit_code": 0,
+      "log_ref": "checks.json#/commands/4/output"
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 0,
+      "log_ref": "checks.json#/commands/5/output"
+    }
+  ],
+  "results": [
+    {
+      "id": "AI-offline",
+      "status": "PASS",
+      "expected": "Existing planner and Bedrock client behavior preserved",
+      "actual": "54 unittest tests passed",
+      "artifact_refs": [
+        "checks.json#/commands/1"
+      ]
+    },
+    {
+      "id": "M02-native",
+      "status": "PASS",
+      "expected": "Queue filtering, pagination and role scopes preserved",
+      "actual": "29 read-only native checks passed",
+      "artifact_refs": [
+        "checks.json#/commands/4"
+      ]
+    },
+    {
+      "id": "Tech-native",
+      "status": "PASS",
+      "expected": "Default/newest order, assignment and authorization preserved",
+      "actual": "28 read-only native checks passed including data preservation",
+      "artifact_refs": [
+        "checks.json#/commands/4"
+      ]
+    },
+    {
+      "id": "Forms-offline",
+      "status": "PASS",
+      "expected": "Scoped warehouse picker and command forms accept valid inputs and reject invalid inputs",
+      "actual": "15 picker cases and 442 form checks passed",
+      "artifact_refs": [
+        "checks.json#/commands/2",
+        "checks.json#/commands/3"
+      ]
+    },
+    {
+      "id": "Syntax-and-HTTP",
+      "status": "PASS",
+      "expected": "Merged code parses and served assets match current checkout",
+      "actual": "50 syntax checks passed. Login and four assets HTTP 200. All four asset bodies match the checkout.",
+      "artifact_refs": [
+        "checks.json#/syntax",
+        "checks.json#/http"
+      ]
+    }
+  ],
+  "integration": {
+    "local_snapshot": "99fdfab",
+    "fetched_develop": "ecc4de0",
+    "resolution": "Four asset-loader conflicts resolved using merged source fingerprints. Both decision histories preserved. Tech sidebar/sort remapped to RW-D09/RW20-RW21, legacy evidence unchanged. Agent and Tech API additions retained.",
+    "runtime": "Application assets built successfully. Cache cleared. Web and idle worker restarted to load merged code."
+  },
+  "limitations": [
+    "No fresh full browser or live Bedrock scenario replay after merge. Existing evidence from 17 December remains scoped to its recorded code.",
+    "No site recreation, schema migration, stock/accounting writes or concurrency acceptance.",
+    "Video preview under output remains local according to the repository ignore rules."
+  ],
+  "overall_status": "PASS"
+}

@@ -89,7 +89,7 @@ frappe.ready(async () => {
     };
     await frappe.require([
       '/assets/smart_helpdesk/js/c_ui.js?v=workspace-4.js', '/assets/smart_helpdesk/js/c_reconciliation.js',
-      '/assets/smart_helpdesk/js/operations.js', '/assets/smart_helpdesk/js/delivery.js?v=workspace-5.js',
+      '/assets/smart_helpdesk/js/operations.js?v=c-ux-b93867070391.js', '/assets/smart_helpdesk/js/delivery.js?v=c-ux-f4fdfb23b1cd.js',
       '/assets/smart_helpdesk/js/desk_pages.js'
     ]);
 
@@ -250,9 +250,9 @@ frappe.ready(async () => {
       const controller = {M02:'intake',M03:'dispatch',M04:'maintenance',M08:'kpi'}[moduleId];
       frappe.pages[activeRoute] ||= {};
       if (moduleId === 'M02' || moduleId === 'M03') {
-        await frappe.require('/assets/smart_helpdesk/css/modules/' + controller + '.css?v=workspace-3.css');
+        await frappe.require('/assets/smart_helpdesk/css/modules/' + controller + '.css?v=' + (moduleId === 'M02' ? 'm02-queue-views-1.css' : 'm03-row-color-1.css'));
       }
-      await frappe.require('/assets/smart_helpdesk/js/modules/' + controller + '.js?v=workspace-1.js');
+      await frappe.require('/assets/smart_helpdesk/js/modules/' + controller + '.js?v=' + (moduleId === 'M02' ? 'm02-queue-views-1.js' : 'workspace-1.js'));
       frappe.pages[activeRoute].on_page_load(host);
     }
   } catch (error) { showError(error); }

@@ -1,0 +1,48 @@
+diff --git a/apps/smart_helpdesk/smart_helpdesk/public/css/modules/dispatch.css b/apps/smart_helpdesk/smart_helpdesk/public/css/modules/dispatch.css
+index 2689491..61bcaf7 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/public/css/modules/dispatch.css
++++ b/apps/smart_helpdesk/smart_helpdesk/public/css/modules/dispatch.css
+@@ -54,8 +54,10 @@
+   border-bottom: 1px solid #e2e8f0;
+   text-align: left;
+   background: #fff;
++  color: #0f172a;
+   overflow-wrap: anywhere;
+ }
++.shd-m03 .m03-review-row:hover { background: #f8fafc; color: #0f172a; }
+ .shd-m03 .m03-review-row:last-child { border-bottom-right-radius: 12px; border-bottom-left-radius: 12px; }
+ .shd-m03 .m03-review-row span { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+ .shd-m03 .m03-review-row small, .shd-m03 .m03-review-code { color: #475569; }
+diff --git a/apps/smart_helpdesk/smart_helpdesk/public/js/ops.js b/apps/smart_helpdesk/smart_helpdesk/public/js/ops.js
+index d47a446..be97406 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/public/js/ops.js
++++ b/apps/smart_helpdesk/smart_helpdesk/public/js/ops.js
+@@ -250,9 +250,9 @@ frappe.ready(async () => {
+       const controller = {M02:'intake',M03:'dispatch',M04:'maintenance',M08:'kpi'}[moduleId];
+       frappe.pages[activeRoute] ||= {};
+       if (moduleId === 'M02' || moduleId === 'M03') {
+-        await frappe.require('/assets/smart_helpdesk/css/modules/' + controller + '.css?v=workspace-3.css');
++        await frappe.require('/assets/smart_helpdesk/css/modules/' + controller + '.css?v=' + (moduleId === 'M02' ? 'm02-queue-views-1.css' : 'm03-row-color-1.css'));
+       }
+-      await frappe.require('/assets/smart_helpdesk/js/modules/' + controller + '.js?v=workspace-1.js');
++      await frappe.require('/assets/smart_helpdesk/js/modules/' + controller + '.js?v=' + (moduleId === 'M02' ? 'm02-queue-views-1.js' : 'workspace-1.js'));
+       frappe.pages[activeRoute].on_page_load(host);
+     }
+   } catch (error) { showError(error); }
+diff --git a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_dispatch/shd_dispatch.css b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_dispatch/shd_dispatch.css
+index 4b2b61b..18cd2bb 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_dispatch/shd_dispatch.css
++++ b/apps/smart_helpdesk/smart_helpdesk/smart_helpdesk/page/shd_dispatch/shd_dispatch.css
+@@ -1 +1 @@
+-@import url('/assets/smart_helpdesk/css/modules/dispatch.css?v=workspace-3');
++@import url('/assets/smart_helpdesk/css/modules/dispatch.css?v=m03-row-color-1');
+diff --git a/apps/smart_helpdesk/smart_helpdesk/templates/includes/ops_assets.html b/apps/smart_helpdesk/smart_helpdesk/templates/includes/ops_assets.html
+index 54f913b..d8c149f 100644
+--- a/apps/smart_helpdesk/smart_helpdesk/templates/includes/ops_assets.html
++++ b/apps/smart_helpdesk/smart_helpdesk/templates/includes/ops_assets.html
+@@ -4,4 +4,4 @@
+ <link rel="stylesheet" href="/assets/smart_helpdesk/css/desk.css">
+ <link rel="stylesheet" href="/assets/smart_helpdesk/css/workspaces.css?v=1">
+ {{ include_script('shd_workspace.bundle.js') }}
+-<script src="/assets/smart_helpdesk/js/ops.js?v=6"></script>
++<script src="/assets/smart_helpdesk/js/ops.js?v=7"></script>

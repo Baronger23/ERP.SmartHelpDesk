@@ -1,0 +1,2872 @@
+{
+  "observed_at": "2026-12-12T09:35:55.787041+00:00",
+  "site": "shd.localhost",
+  "runtime": {
+    "python": "3.14.10",
+    "frappe": "16.33.1",
+    "erpnext": "16.34.2",
+    "mariadb": "10.11.14-MariaDB-0ubuntu0.24.04.1"
+  },
+  "native_actor_count": 39,
+  "role_coverage": {
+    "AIS Field Technician": 19,
+    "AIS Dispatcher": 4,
+    "AIS Service Manager": 2,
+    "AIS Customer Portal": 12,
+    "AIS Billing Accountant": 3,
+    "AIS Knowledge Reviewer": 1,
+    "AIS Purchasing": 2,
+    "AIS Warehouse Keeper": 2
+  },
+  "http_roles": [
+    "AIS Field Technician",
+    "AIS Customer Portal",
+    "AIS Billing Accountant",
+    "AIS Purchasing",
+    "AIS Warehouse Keeper",
+    "AIS Dispatcher",
+    "AIS Service Manager"
+  ],
+  "assets": {
+    "/assets/erpnext/images/erpnext-favicon.svg": {
+      "status": 200,
+      "bytes": 455
+    },
+    "/assets/frappe/dist/css/website.bundle.UCEQI3WX.css": {
+      "status": 200,
+      "bytes": 568897
+    },
+    "/assets/erpnext/dist/css/erpnext-web.bundle.6XJHC47O.css": {
+      "status": 200,
+      "bytes": 3537
+    },
+    "/assets/frappe/dist/css/login.bundle.MVBXPBS4.css": {
+      "status": 200,
+      "bytes": 61969
+    },
+    "/assets/smart_helpdesk/css/workspaces.css?v=1": {
+      "status": 200,
+      "bytes": 8330
+    },
+    "/assets/erpnext/images/erpnext-logo.svg": {
+      "status": 200,
+      "bytes": 501
+    },
+    "/assets/frappe/dist/js/frappe-web.bundle.JKCWB5S5.js": {
+      "status": 200,
+      "bytes": 1568680
+    },
+    "/assets/smart_helpdesk/css/staff_workspace.css?v=1.5": {
+      "status": 200,
+      "bytes": 12198
+    },
+    "/assets/smart_helpdesk/css/workspaces.css?v=2": {
+      "status": 200,
+      "bytes": 8330
+    },
+    "/assets/smart_helpdesk/css/agent_chat.css?v=1": {
+      "status": 200,
+      "bytes": 5705
+    },
+    "/assets/smart_helpdesk/js/staff_common.js?v=5": {
+      "status": 200,
+      "bytes": 3228
+    },
+    "/assets/smart_helpdesk/js/workspace_shell.js?v=2": {
+      "status": 200,
+      "bytes": 3513
+    },
+    "/assets/smart_helpdesk/js/agent_chat.js?v=1.2": {
+      "status": 200,
+      "bytes": 6395
+    },
+    "/assets/smart_helpdesk/js/work.js?v=7": {
+      "status": 200,
+      "bytes": 13411
+    },
+    "/assets/smart_helpdesk/js/agent.js?v=4.4": {
+      "status": 200,
+      "bytes": 17331
+    },
+    "/assets/smart_helpdesk/js/knowledge.js?v=4.2": {
+      "status": 200,
+      "bytes": 7321
+    },
+    "/assets/smart_helpdesk/css/portal.css?v=3": {
+      "status": 200,
+      "bytes": 19402
+    },
+    "/assets/smart_helpdesk/js/customer_portal.js?v=portal-3": {
+      "status": 200,
+      "bytes": 36739
+    },
+    "/assets/smart_helpdesk/dist/css/shd_workspace.bundle.ZVM34RMZ.css": {
+      "status": 200,
+      "bytes": 661197
+    },
+    "/assets/smart_helpdesk/css/shd_module.css": {
+      "status": 200,
+      "bytes": 1151
+    },
+    "/assets/smart_helpdesk/css/delivery.css": {
+      "status": 200,
+      "bytes": 6473
+    },
+    "/assets/smart_helpdesk/css/desk.css": {
+      "status": 200,
+      "bytes": 8337
+    },
+    "/assets/smart_helpdesk/dist/js/shd_workspace.bundle.3RBIYQPL.js": {
+      "status": 200,
+      "bytes": 1114722
+    },
+    "/assets/smart_helpdesk/js/ops.js?v=6": {
+      "status": 200,
+      "bytes": 18136
+    }
+  },
+  "checks": [
+    {
+      "id": "native-0-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-0-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-0-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-0-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-0-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-0-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-0-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-0-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-0-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-0-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-0-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-0-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-1-modules",
+      "status": "PASS",
+      "expected": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "actual": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ]
+    },
+    {
+      "id": "native-1-bootstrap",
+      "status": "PASS"
+    },
+    {
+      "id": "native-2-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-2-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-2-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-2-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-2-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-2-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-2-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-2-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-2-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-2-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-2-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-2-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-2-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-2-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-3-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-3-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-3-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-3-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-3-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-3-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-3-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-3-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-3-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-3-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-3-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-3-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-3-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-3-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-4-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-4-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-4-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-4-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-4-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-4-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-4-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-4-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-4-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-4-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-4-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-4-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-4-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-4-assigned-d954r2s0oe",
+      "status": "PASS"
+    },
+    {
+      "id": "native-4-no-cost-d954r2s0oe",
+      "status": "PASS"
+    },
+    {
+      "id": "native-4-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-5-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-5-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-5-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-5-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-5-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-5-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-5-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-5-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-5-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-5-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-5-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-5-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-5-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-5-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-6-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-6-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-6-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-6-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-6-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-6-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-6-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-6-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-6-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-6-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-6-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-6-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-6-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-6-assigned-di609e2tl1",
+      "status": "PASS"
+    },
+    {
+      "id": "native-6-no-cost-di609e2tl1",
+      "status": "PASS"
+    },
+    {
+      "id": "native-6-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-7-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-7-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-7-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-7-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-7-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-7-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-7-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-7-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-7-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-7-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-7-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-7-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-7-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-7-assigned-d6vj789cnh",
+      "status": "PASS"
+    },
+    {
+      "id": "native-7-no-cost-d6vj789cnh",
+      "status": "PASS"
+    },
+    {
+      "id": "native-7-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-8-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-8-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-8-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-8-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-8-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-8-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-8-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-8-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-8-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-8-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-8-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-8-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-8-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-8-assigned-dn84teeci5",
+      "status": "PASS"
+    },
+    {
+      "id": "native-8-no-cost-dn84teeci5",
+      "status": "PASS"
+    },
+    {
+      "id": "native-8-assigned-d6p71gi38t",
+      "status": "PASS"
+    },
+    {
+      "id": "native-8-no-cost-d6p71gi38t",
+      "status": "PASS"
+    },
+    {
+      "id": "native-8-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-9-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-9-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-9-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-9-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-9-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-9-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-9-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-9-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-9-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-9-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-9-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-9-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-9-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-9-assigned-d6i8dc4lm0",
+      "status": "PASS"
+    },
+    {
+      "id": "native-9-no-cost-d6i8dc4lm0",
+      "status": "PASS"
+    },
+    {
+      "id": "native-9-assigned-d1ouk8ejfi",
+      "status": "PASS"
+    },
+    {
+      "id": "native-9-no-cost-d1ouk8ejfi",
+      "status": "PASS"
+    },
+    {
+      "id": "native-9-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-10-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-10-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-10-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-10-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-10-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-10-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-10-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-10-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-10-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-10-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-10-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-10-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-10-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-10-assigned-d5btc1okmt",
+      "status": "PASS"
+    },
+    {
+      "id": "native-10-no-cost-d5btc1okmt",
+      "status": "PASS"
+    },
+    {
+      "id": "native-10-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-11-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-11-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-11-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-11-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-11-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-11-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-11-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-11-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-11-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-11-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-11-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-11-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-11-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-11-assigned-doa7bgq28t",
+      "status": "PASS"
+    },
+    {
+      "id": "native-11-no-cost-doa7bgq28t",
+      "status": "PASS"
+    },
+    {
+      "id": "native-11-assigned-dlvi704lqo",
+      "status": "PASS"
+    },
+    {
+      "id": "native-11-no-cost-dlvi704lqo",
+      "status": "PASS"
+    },
+    {
+      "id": "native-11-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-12-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-12-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-12-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-12-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-12-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-12-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-12-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-12-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-12-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-12-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-12-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-12-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-12-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-12-assigned-dogh93s604",
+      "status": "PASS"
+    },
+    {
+      "id": "native-12-no-cost-dogh93s604",
+      "status": "PASS"
+    },
+    {
+      "id": "native-12-assigned-dodela8gl8",
+      "status": "PASS"
+    },
+    {
+      "id": "native-12-no-cost-dodela8gl8",
+      "status": "PASS"
+    },
+    {
+      "id": "native-12-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-13-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-13-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-13-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-13-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-13-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-13-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-13-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-13-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-13-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-13-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-13-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-13-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-13-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-13-assigned-dq91pb3tuq",
+      "status": "PASS"
+    },
+    {
+      "id": "native-13-no-cost-dq91pb3tuq",
+      "status": "PASS"
+    },
+    {
+      "id": "native-13-assigned-do7r9nc2hd",
+      "status": "PASS"
+    },
+    {
+      "id": "native-13-no-cost-do7r9nc2hd",
+      "status": "PASS"
+    },
+    {
+      "id": "native-13-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-14-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-14-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-14-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-14-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-14-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-14-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-14-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-14-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-14-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-14-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-14-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-14-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-14-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-14-assigned-dqj7vjin5m",
+      "status": "PASS"
+    },
+    {
+      "id": "native-14-no-cost-dqj7vjin5m",
+      "status": "PASS"
+    },
+    {
+      "id": "native-14-assigned-dqggnscu6d",
+      "status": "PASS"
+    },
+    {
+      "id": "native-14-no-cost-dqggnscu6d",
+      "status": "PASS"
+    },
+    {
+      "id": "native-14-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-15-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-15-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-15-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-15-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-15-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-15-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-15-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-15-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-15-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-15-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-15-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-15-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-15-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-15-assigned-dq3ad9del8",
+      "status": "PASS"
+    },
+    {
+      "id": "native-15-no-cost-dq3ad9del8",
+      "status": "PASS"
+    },
+    {
+      "id": "native-15-assigned-dprrj6mog9",
+      "status": "PASS"
+    },
+    {
+      "id": "native-15-no-cost-dprrj6mog9",
+      "status": "PASS"
+    },
+    {
+      "id": "native-15-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-16-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-16-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-16-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-16-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-16-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-16-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-16-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-16-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-16-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-16-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-16-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-16-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-16-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-16-assigned-dpn5ugett5",
+      "status": "PASS"
+    },
+    {
+      "id": "native-16-no-cost-dpn5ugett5",
+      "status": "PASS"
+    },
+    {
+      "id": "native-16-assigned-dpkab690sv",
+      "status": "PASS"
+    },
+    {
+      "id": "native-16-no-cost-dpkab690sv",
+      "status": "PASS"
+    },
+    {
+      "id": "native-16-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-17-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-17-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-17-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-17-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-17-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-17-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-17-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-17-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-17-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-17-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-17-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-17-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-17-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-17-assigned-dou5tqcs0u",
+      "status": "PASS"
+    },
+    {
+      "id": "native-17-no-cost-dou5tqcs0u",
+      "status": "PASS"
+    },
+    {
+      "id": "native-17-assigned-dos7h1u8p7",
+      "status": "PASS"
+    },
+    {
+      "id": "native-17-no-cost-dos7h1u8p7",
+      "status": "PASS"
+    },
+    {
+      "id": "native-17-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-18-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-18-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-18-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-18-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-18-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-18-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-18-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-18-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-18-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-18-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-18-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-18-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-19-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-19-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-19-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-19-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-19-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-19-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-19-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-19-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-19-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-19-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-19-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-19-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-20-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-20-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-20-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-20-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-20-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-20-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-20-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-20-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-20-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-20-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-20-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-20-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-21-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-21-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-21-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-21-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-21-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-21-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-21-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-21-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-21-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-21-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-21-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-21-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-22-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-22-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-22-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-22-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-22-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-22-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-22-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-22-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-22-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-22-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-22-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-22-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-23-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-23-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-23-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-23-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-23-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-23-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-23-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-23-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-23-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-23-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-23-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-23-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-24-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-24-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-24-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-24-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-24-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-24-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-24-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-24-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-24-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-24-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-24-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-24-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-25-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-25-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-25-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-25-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-25-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-25-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-25-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-25-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-25-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-25-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-25-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-25-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-26-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-26-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-26-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-26-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-26-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-26-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-26-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-26-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-26-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-26-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-26-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-26-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-27-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-27-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-27-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-27-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-27-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-27-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-27-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-27-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-27-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-27-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-27-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-27-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-28-modules",
+      "status": "PASS",
+      "expected": [
+        "M07",
+        "M08"
+      ],
+      "actual": [
+        "M07",
+        "M08"
+      ]
+    },
+    {
+      "id": "native-28-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-28-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-28-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-28-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-28-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-28-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-28-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-28-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-28-bootstrap",
+      "status": "PASS"
+    },
+    {
+      "id": "native-29-modules",
+      "status": "PASS",
+      "expected": [
+        "M06"
+      ],
+      "actual": [
+        "M06"
+      ]
+    },
+    {
+      "id": "native-29-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-29-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-29-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-29-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-29-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-29-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-29-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-29-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-29-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-29-bootstrap",
+      "status": "PASS"
+    },
+    {
+      "id": "native-30-modules",
+      "status": "PASS",
+      "expected": [
+        "M05",
+        "M06"
+      ],
+      "actual": [
+        "M05",
+        "M06"
+      ]
+    },
+    {
+      "id": "native-30-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-30-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-30-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-30-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-30-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-30-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-30-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-30-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-30-bootstrap",
+      "status": "PASS"
+    },
+    {
+      "id": "native-31-modules",
+      "status": "PASS",
+      "expected": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M08",
+        "M09"
+      ],
+      "actual": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M08",
+        "M09"
+      ]
+    },
+    {
+      "id": "native-31-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-31-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-31-bootstrap",
+      "status": "PASS"
+    },
+    {
+      "id": "native-32-modules",
+      "status": "PASS",
+      "expected": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M08",
+        "M09"
+      ],
+      "actual": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M08",
+        "M09"
+      ]
+    },
+    {
+      "id": "native-32-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-32-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-32-bootstrap",
+      "status": "PASS"
+    },
+    {
+      "id": "native-33-modules",
+      "status": "PASS",
+      "expected": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "actual": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ]
+    },
+    {
+      "id": "native-33-bootstrap",
+      "status": "PASS"
+    },
+    {
+      "id": "native-34-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-34-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-34-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-34-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-34-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-34-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-34-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-34-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-34-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-34-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-34-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-34-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-35-modules",
+      "status": "PASS",
+      "expected": [
+        "M07",
+        "M08"
+      ],
+      "actual": [
+        "M07",
+        "M08"
+      ]
+    },
+    {
+      "id": "native-35-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-35-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-35-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-35-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-35-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-35-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-35-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-35-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-35-bootstrap",
+      "status": "PASS"
+    },
+    {
+      "id": "native-36-modules",
+      "status": "PASS",
+      "expected": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M08",
+        "M09"
+      ],
+      "actual": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M08",
+        "M09"
+      ]
+    },
+    {
+      "id": "native-36-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-36-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-36-bootstrap",
+      "status": "PASS"
+    },
+    {
+      "id": "native-37-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-37-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-37-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-37-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-37-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-37-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-37-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-37-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-37-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-37-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-37-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-37-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-37-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-37-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-38-modules",
+      "status": "PASS",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "native-38-denied-M01",
+      "status": "PASS"
+    },
+    {
+      "id": "native-38-denied-M02",
+      "status": "PASS"
+    },
+    {
+      "id": "native-38-denied-M03",
+      "status": "PASS"
+    },
+    {
+      "id": "native-38-denied-M04",
+      "status": "PASS"
+    },
+    {
+      "id": "native-38-denied-M05",
+      "status": "PASS"
+    },
+    {
+      "id": "native-38-denied-M06",
+      "status": "PASS"
+    },
+    {
+      "id": "native-38-denied-M07",
+      "status": "PASS"
+    },
+    {
+      "id": "native-38-denied-M08",
+      "status": "PASS"
+    },
+    {
+      "id": "native-38-denied-M09",
+      "status": "PASS"
+    },
+    {
+      "id": "native-38-denied-M10",
+      "status": "PASS"
+    },
+    {
+      "id": "native-38-bootstrap-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "native-38-tech-only",
+      "status": "PASS"
+    },
+    {
+      "id": "native-38-finance-source-denied",
+      "status": "PASS"
+    },
+    {
+      "id": "http-guest-/login",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "id": "http-guest-/ops",
+      "status": "PASS",
+      "expected": 301,
+      "actual": 301
+    },
+    {
+      "id": "http-guest-/tech",
+      "status": "PASS",
+      "expected": 301,
+      "actual": 301
+    },
+    {
+      "id": "login-AIS Field Technician",
+      "status": "PASS",
+      "actual": 200
+    },
+    {
+      "id": "http-AIS Field Technician-/tech",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Field Technician"
+    },
+    {
+      "id": "shell-AIS Field Technician",
+      "status": "PASS"
+    },
+    {
+      "id": "http-AIS Field Technician-/tech?view=assistant",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Field Technician"
+    },
+    {
+      "id": "http-AIS Field Technician-/tech?view=knowledge",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Field Technician"
+    },
+    {
+      "id": "http-AIS Field Technician-/ops",
+      "status": "PASS",
+      "expected": 403,
+      "actual": 403,
+      "actor": "AIS Field Technician"
+    },
+    {
+      "id": "http-tech-bootstrap-denied",
+      "status": "PASS",
+      "actual": 403
+    },
+    {
+      "id": "legacy-AIS Field Technician",
+      "status": "PASS",
+      "actual": 303,
+      "location": "/tech"
+    },
+    {
+      "id": "login-AIS Customer Portal",
+      "status": "PASS",
+      "actual": 200
+    },
+    {
+      "id": "http-AIS Customer Portal-/customer",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Customer Portal"
+    },
+    {
+      "id": "shell-AIS Customer Portal",
+      "status": "PASS"
+    },
+    {
+      "id": "http-AIS Customer Portal-/ops",
+      "status": "PASS",
+      "expected": 403,
+      "actual": 403,
+      "actor": "AIS Customer Portal"
+    },
+    {
+      "id": "http-AIS Customer Portal-/tech",
+      "status": "PASS",
+      "expected": 403,
+      "actual": 403,
+      "actor": "AIS Customer Portal"
+    },
+    {
+      "id": "legacy-AIS Customer Portal",
+      "status": "PASS",
+      "actual": 303,
+      "location": "/customer"
+    },
+    {
+      "id": "login-AIS Billing Accountant",
+      "status": "PASS",
+      "actual": 200
+    },
+    {
+      "id": "http-AIS Billing Accountant-/ops",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Billing Accountant"
+    },
+    {
+      "id": "shell-AIS Billing Accountant",
+      "status": "PASS"
+    },
+    {
+      "id": "http-AIS Billing Accountant-/ops",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Billing Accountant"
+    },
+    {
+      "id": "http-bootstrap-AIS Billing Accountant",
+      "status": "PASS",
+      "actual": 200
+    },
+    {
+      "id": "http-AIS Billing Accountant-/ops?module=M07",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Billing Accountant"
+    },
+    {
+      "id": "http-AIS Billing Accountant-/ops?module=M08",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Billing Accountant"
+    },
+    {
+      "id": "legacy-AIS Billing Accountant",
+      "status": "PASS",
+      "actual": 303,
+      "location": "/ops"
+    },
+    {
+      "id": "login-AIS Purchasing",
+      "status": "PASS",
+      "actual": 200
+    },
+    {
+      "id": "http-AIS Purchasing-/ops",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Purchasing"
+    },
+    {
+      "id": "shell-AIS Purchasing",
+      "status": "PASS"
+    },
+    {
+      "id": "http-AIS Purchasing-/ops",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Purchasing"
+    },
+    {
+      "id": "http-bootstrap-AIS Purchasing",
+      "status": "PASS",
+      "actual": 200
+    },
+    {
+      "id": "http-AIS Purchasing-/ops?module=M06",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Purchasing"
+    },
+    {
+      "id": "legacy-AIS Purchasing",
+      "status": "PASS",
+      "actual": 303,
+      "location": "/ops"
+    },
+    {
+      "id": "login-AIS Warehouse Keeper",
+      "status": "PASS",
+      "actual": 200
+    },
+    {
+      "id": "http-AIS Warehouse Keeper-/ops",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Warehouse Keeper"
+    },
+    {
+      "id": "shell-AIS Warehouse Keeper",
+      "status": "PASS"
+    },
+    {
+      "id": "http-AIS Warehouse Keeper-/ops",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Warehouse Keeper"
+    },
+    {
+      "id": "http-bootstrap-AIS Warehouse Keeper",
+      "status": "PASS",
+      "actual": 200
+    },
+    {
+      "id": "http-AIS Warehouse Keeper-/ops?module=M05",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Warehouse Keeper"
+    },
+    {
+      "id": "http-AIS Warehouse Keeper-/ops?module=M06",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Warehouse Keeper"
+    },
+    {
+      "id": "legacy-AIS Warehouse Keeper",
+      "status": "PASS",
+      "actual": 303,
+      "location": "/ops"
+    },
+    {
+      "id": "login-AIS Dispatcher",
+      "status": "PASS",
+      "actual": 200
+    },
+    {
+      "id": "http-AIS Dispatcher-/ops",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Dispatcher"
+    },
+    {
+      "id": "shell-AIS Dispatcher",
+      "status": "PASS"
+    },
+    {
+      "id": "http-AIS Dispatcher-/ops",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Dispatcher"
+    },
+    {
+      "id": "http-bootstrap-AIS Dispatcher",
+      "status": "PASS",
+      "actual": 200
+    },
+    {
+      "id": "http-AIS Dispatcher-/ops?module=M01",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Dispatcher"
+    },
+    {
+      "id": "http-AIS Dispatcher-/ops?module=M02",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Dispatcher"
+    },
+    {
+      "id": "http-AIS Dispatcher-/ops?module=M03",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Dispatcher"
+    },
+    {
+      "id": "http-AIS Dispatcher-/ops?module=M04",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Dispatcher"
+    },
+    {
+      "id": "http-AIS Dispatcher-/ops?module=M05",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Dispatcher"
+    },
+    {
+      "id": "http-AIS Dispatcher-/ops?module=M06",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Dispatcher"
+    },
+    {
+      "id": "http-AIS Dispatcher-/ops?module=M08",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Dispatcher"
+    },
+    {
+      "id": "http-AIS Dispatcher-/ops?module=M09",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Dispatcher"
+    },
+    {
+      "id": "legacy-AIS Dispatcher",
+      "status": "PASS",
+      "actual": 303,
+      "location": "/ops"
+    },
+    {
+      "id": "login-AIS Service Manager",
+      "status": "PASS",
+      "actual": 200
+    },
+    {
+      "id": "http-AIS Service Manager-/tech",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Service Manager"
+    },
+    {
+      "id": "shell-AIS Service Manager",
+      "status": "PASS"
+    },
+    {
+      "id": "http-AIS Service Manager-/ops",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Service Manager"
+    },
+    {
+      "id": "http-bootstrap-AIS Service Manager",
+      "status": "PASS",
+      "actual": 200
+    },
+    {
+      "id": "http-AIS Service Manager-/ops?module=M01",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Service Manager"
+    },
+    {
+      "id": "http-AIS Service Manager-/ops?module=M02",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Service Manager"
+    },
+    {
+      "id": "http-AIS Service Manager-/ops?module=M03",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Service Manager"
+    },
+    {
+      "id": "http-AIS Service Manager-/ops?module=M04",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Service Manager"
+    },
+    {
+      "id": "http-AIS Service Manager-/ops?module=M05",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Service Manager"
+    },
+    {
+      "id": "http-AIS Service Manager-/ops?module=M06",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Service Manager"
+    },
+    {
+      "id": "http-AIS Service Manager-/ops?module=M07",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Service Manager"
+    },
+    {
+      "id": "http-AIS Service Manager-/ops?module=M08",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Service Manager"
+    },
+    {
+      "id": "http-AIS Service Manager-/ops?module=M09",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Service Manager"
+    },
+    {
+      "id": "http-AIS Service Manager-/ops?module=M10",
+      "status": "PASS",
+      "expected": 200,
+      "actual": 200,
+      "actor": "AIS Service Manager"
+    },
+    {
+      "id": "legacy-AIS Service Manager",
+      "status": "PASS",
+      "actual": 303,
+      "location": "/tech"
+    },
+    {
+      "id": "asset-/assets/erpnext/images/erpnext-favicon.svg",
+      "status": 200,
+      "bytes": 455
+    },
+    {
+      "id": "asset-/assets/frappe/dist/css/website.bundle.UCEQI3WX.css",
+      "status": 200,
+      "bytes": 568897
+    },
+    {
+      "id": "asset-/assets/erpnext/dist/css/erpnext-web.bundle.6XJHC47O.css",
+      "status": 200,
+      "bytes": 3537
+    },
+    {
+      "id": "asset-/assets/frappe/dist/css/login.bundle.MVBXPBS4.css",
+      "status": 200,
+      "bytes": 61969
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/css/workspaces.css?v=1",
+      "status": 200,
+      "bytes": 8330
+    },
+    {
+      "id": "asset-/assets/erpnext/images/erpnext-logo.svg",
+      "status": 200,
+      "bytes": 501
+    },
+    {
+      "id": "asset-/assets/frappe/dist/js/frappe-web.bundle.JKCWB5S5.js",
+      "status": 200,
+      "bytes": 1568680
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/css/staff_workspace.css?v=1.5",
+      "status": 200,
+      "bytes": 12198
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/css/workspaces.css?v=2",
+      "status": 200,
+      "bytes": 8330
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/css/agent_chat.css?v=1",
+      "status": 200,
+      "bytes": 5705
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/js/staff_common.js?v=5",
+      "status": 200,
+      "bytes": 3228
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/js/workspace_shell.js?v=2",
+      "status": 200,
+      "bytes": 3513
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/js/agent_chat.js?v=1.2",
+      "status": 200,
+      "bytes": 6395
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/js/work.js?v=7",
+      "status": 200,
+      "bytes": 13411
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/js/agent.js?v=4.4",
+      "status": 200,
+      "bytes": 17331
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/js/knowledge.js?v=4.2",
+      "status": 200,
+      "bytes": 7321
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/css/portal.css?v=3",
+      "status": 200,
+      "bytes": 19402
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/js/customer_portal.js?v=portal-3",
+      "status": 200,
+      "bytes": 36739
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/dist/css/shd_workspace.bundle.ZVM34RMZ.css",
+      "status": 200,
+      "bytes": 661197
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/css/shd_module.css",
+      "status": 200,
+      "bytes": 1151
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/css/delivery.css",
+      "status": 200,
+      "bytes": 6473
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/css/desk.css",
+      "status": 200,
+      "bytes": 8337
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/dist/js/shd_workspace.bundle.3RBIYQPL.js",
+      "status": 200,
+      "bytes": 1114722
+    },
+    {
+      "id": "asset-/assets/smart_helpdesk/js/ops.js?v=6",
+      "status": 200,
+      "bytes": 18136
+    }
+  ],
+  "count": 591,
+  "failures": [],
+  "success": false
+}

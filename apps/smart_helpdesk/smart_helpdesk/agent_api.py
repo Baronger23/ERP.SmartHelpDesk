@@ -201,11 +201,17 @@ def document(knowledge,generation=None):
 
 
 @frappe.whitelist()
-def my_work():
+def my_work(sort: str = "schedule"):
     if frappe.session.user in {"Administrator","Guest"} or "AIS Field Technician" not in roles():
         frappe.throw("Named field technician required",frappe.PermissionError)
+    orderings = {"schedule": "scheduled_start desc", "newest": "creation desc, name desc"}
+    if not isinstance(sort, str) or sort not in orderings:
+        frappe.throw("Unsupported work order sort")
+    fields = ["name","scope","customer","site","status","scheduled_start","scheduled_end","estimate"]
+    if sort == "newest":
+        fields.append("creation")
     work=frappe.get_list("SHD Work Order",filters={"technician":frappe.session.user},
-        fields=["name","scope","customer","site","status","scheduled_start","scheduled_end","estimate"],order_by="scheduled_start desc",limit_page_length=50)
+        fields=fields,order_by=orderings[sort],limit_page_length=50)
     for row in work:
         row["visits"]=frappe.get_list("SHD Visit",filters={"work_order":row.name},fields=["name","status","started_at","ended_at","outcome"],limit_page_length=10)
         row["reservations"]=frappe.get_list("SHD Reservation",filters={"work_order":row.name,"status":["in",["Held","Partially consumed"]]},fields=["name","item","remaining_qty","expires_at"],limit_page_length=20)

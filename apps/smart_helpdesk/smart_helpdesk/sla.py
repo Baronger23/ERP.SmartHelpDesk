@@ -135,7 +135,7 @@ def _empty_queue_response(page, page_length, tz_name):
 
 
 def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=None,
-                  sla_status=None, search=None, page=1, page_length=20):
+                  sla_status=None, search=None, page=1, page_length=20, sort_order="sla"):
     """Scoped, server-paginated service request queue with authoritative SLA tracking."""
     import frappe
     from frappe.utils import get_datetime, now_datetime
@@ -143,6 +143,9 @@ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=No
     user = frappe.session.user
     if not user or user == "Guest":
         frappe.throw("Authentication required", frappe.PermissionError)
+
+    if sort_order not in ("sla", "newest"):
+        frappe.throw("Unsupported queue sort order")
 
     page = max(1, int(page or 1))
     page_length = min(100, max(1, int(page_length or 20)))
@@ -285,6 +288,7 @@ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=No
             "is_waiting": is_waiting,
             "status": r.status,
             "subject": r.subject or "",
+            "created_at": iso_timestamp(r.creation, tz_name),
             "sla_status": s_status,
             "sla_label": s_label,
             "sla_color": s_color,
@@ -294,7 +298,12 @@ def get_sla_queue(status=None, customer=None, site=None, owner=None, priority=No
         }
         computed.append(item)
 
-    computed.sort(key=lambda row: row.pop("_sort_key"))
+    if sort_order == "sla":
+        computed.sort(key=lambda row: row["_sort_key"])
+    # For newest, retain the scoped query's creation DESC/name ASC order.
+    # Both modes operate before filtering/pagination and preserve SLA facts.
+    for item in computed:
+        item.pop("_sort_key")
 
     filtered = computed
     if sla_status:

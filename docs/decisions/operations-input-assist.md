@@ -154,6 +154,12 @@ Kiểm tra Edge phát hiện cần đặt lại đầy đủ nhóm lọc khi ch�
 PM tự sinh dùng mô tả nghiệp vụ ở tóm tắt; giá trị gốc vẫn xem được trong
 Hồ sơ/Thông tin nguồn. Khi mở form, ẩn điểm mở trùng với thao tác đang nhập.
 
+Sửa màu danh sách M03 ngày12/12: ba tab Tác nghiệp KTV/Nghiệm thu/Lịch sử
+dùng chữ `#0f172a` trên nền sáng ở trạng thái thường, hover và đã chọn.
+Đặt foreground riêng cho `.m03-review-row` vì CSS button chung có chữ trắng;
+không đổi màu mọi button hoặc dùng `!important`. Tăng asset version ở Ops và
+Desk để bản CSS sửa được tải lại; không đổi controller/API hay dữ liệu.
+
 ## OI-D07 — Site mới và bộ dữ liệu để kiểm toàn bộ module
 
 Selected — 12/12/2026. Người dùng yêu cầu cập nhật `develop`, chạy một site mới
@@ -235,3 +241,54 @@ Kiểm cần có số liệu đúng nguồn, quyền/cross-company, sync lặp �
 Home cũ, M01/M10 tabs/search/source/create-dialog, M02–M09 hồi quy trình bày,
 desktop/mobile và bảo toàn dữ liệu. Đánh đổi là thêm ba Page và hai endpoint
 đọc trong app. Xem lại khi vai trò/module hoặc yêu cầu theme thay đổi.
+
+## OI-D09 — Nguồn có quyền cho form thiết bị và kế hoạch PM
+
+**Selected — 2026-12-12. Authority:** người dùng xác nhận sửa lỗi Dispatcher
+tạo thiết bị/kế hoạch bảo trì sau chẩn đoán HTTP403 Company.
+
+`register` cho phép Dispatcher tạo hai master, nhưng form chung tra Company
+và Customer native bằng Link trong khi role không có Read/Select. Chọn form
+thiết bị lấy SHD Site trước; form PM lấy SHD Equipment trước. Công ty/khách
+(và Site của PM) là Data chỉ đọc, kế thừa nguồn; không cấp thêm quyền catalog.
+Người phụ trách PM là Select từ cùng chính sách gợi ý owner của triage:
+enabled Dispatcher/Manager có operate trên nguồn, loại tài khoản job.
+
+Endpoint đọc `workflow_assist.master_context` chỉ nhận hai master, kiểm native
+read và operate của nguồn/Site, trả scope và owner cần cho form. UI khóa lưu
+khi thiếu/đang đọc nguồn, xóa scope cũ khi đổi/xóa, bỏ response muộn và chặn
+payload khác context. `register` tiếp tục kiểm role, source/same_scope/grant
+và idempotency phía server; không thay quyền ghi native hoặc command payload.
+
+Không chọn cấp Company/Customer Read rộng vì danh mục native không phải nguồn
+phạm vi công việc; không chọn che popup vì form vẫn cần scope hợp lệ. Tái dùng
+nguồn Site/Equipment và chính sách owner hiện có giảm thêm một ma trận quyền.
+Đánh đổi: thêm một lần đọc theo nguồn trước lưu. Kiểm MF-01–05, source race,
+read-only/trái scope, ngưỡng0 và receipts thực. Xem lại khi thêm loại master,
+thay quyền nguồn hoặc quy tắc người phụ trách.
+
+
+## OI-D10 — Hai cách xem hàng đợi M02, không đổi SLA
+
+**Selected — 2026-12-12. Authority:** người dùng yêu cầu thêm Mới tạo nhất,
+lọc Mới tiếp nhận và xếp bộ lọc dễ hiểu; giữ dữ liệu/SLA/module khác.
+
+M02 tách ba lựa chọn: tiếp nhận (tất cả hoặc `Received`), nhóm SLA và sắp xếp.
+`Ưu tiên SLA` mặc định giữ nguyên thứ tự trễ phản hồi → trễ khôi phục → sắp đến
+hạn → thiếu hạn → đang chờ → trong hạn, cùng deadline/name tie-break cũ.
+`Mới tạo nhất` dùng `creation DESC, name ASC` trên query có quyền trước phân
+trang; không dùng received_at vì người nhập có thể ghi nhận báo lỗi trong quá
+khứ. Lọc mới tiếp nhận là status, không đồng nhất với missing_deadline. Các
+bộ lọc kết hợp; thay lựa chọn về trang1, quay lại từ chi tiết giữ lựa chọn.
+
+API `sla_queue` thêm optional `sort_order=sla|newest`, mặc định `sla`, từ chối
+giá trị khác; thêm `created_at` ISO để đọc mã/thời điểm trên dòng. Không đổi
+công thức SLA, deadline, summary semantics, scope/query permissions, nghiệp vụ
+ghi hoặc schema. Summary theo bộ lọc status/customer/site hiện hành trước
+search/SLA filter như API cũ. Nhãn/dropdown M02 theo đúng thứ tự nhóm SLA.
+M02 asset version đổi riêng trong loader Ops/Desk, module khác giữ URL cũ.
+
+Không chọn sửa seed, dời deadline, đóng ca cũ hoặc sort từng trang ở client:
+những cách đó làm sai dữ liệu hoặc không đưa ca mới lên đầu toàn danh sách.
+Chỉ đổi presentation/query ordering và giữ dữ liệu. Kiểm QV-01–05 ở acceptance,
+read-only native/Edge, hash bảng nghiệp vụ; không suy thành full M01–M10 UAT.
